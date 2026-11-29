@@ -1,0 +1,1517 @@
+{
+ "kategorie": "K02 Gamification, Zertifikate, Badges",
+ "stand": "2026-11-14",
+ "kern_abdeckung": {
+  "badges": "Fakt (Code moodle/moodle MOODLE_503_STABLE, abgerufen 2026-11-14): Kern-Badges mit automatischer Vergabe nach Kurs-/Aktivitätsabschluss, Kompetenz, Kohorte, Profil, Kursset; Ablaufdatum, Ausrichtungen (Alignments), Backpack-Export nach Open Badges 2.0/2.1, Canvas Credentials seit 5.1; Block 'Neueste Badges'. Open Badges 3.0 nicht implementiert (keine V3-Konstante, nur vorbereitende Klasse achievement_credential).",
+  "fortschritt": "Fakt (kern-plugins-moodle-5.3.1.txt): Completion, availability_completion, block_completionstatus, block_selfcompletion, report_completion, report_progress, Kursfortschritt im Dashboard. Meilenstein-Rückmeldung und eigenes Zieldatum fehlen.",
+  "zertifikate": "Fakt: keine Zertifikatsfunktion im Kern 5.3.1.",
+  "gamification": "Fakt: keine Punkte/Level/Ranglisten im Kern; H5P (mod_h5pactivity) für Lernspiele.",
+  "pflichtschulungen": "Fakt: Kohorten, enrol_cohort, tool_cohortroles, Kurs-Zurücksetzen, Messaging; Annahme nach Liste: keine Fristen, Zyklen, Eskalation oder Compliance-Matrix im Kern.",
+  "kompetenzen": "tool_lp, report_competency für Lernpläne und Kompetenz-Alignments von Badges."
+ },
+ "bewertungen": [
+  {
+   "komponente": "mod_customcert",
+   "name": "Custom certificate",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 34281,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Mark Nelson (mdjnelson), Community-Maintainer (Marketplace 2026-11-14)",
+   "pflege": {
+    "letztes_release": "2026-11-01 (Version 5.3.4, API 2026-11-14)",
+    "letzter_commit": "2026-11-11 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE-Datei, 395/395 PHP-Dateien mit GPL-Header, Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Fakt: 9 veröffentlichte GitHub Security Advisories im Jahr 2026, darunter GHSA-8pjr-j7r4-ccjx / CVE-2026-30884 (kritisch, CVSS 3.1 9.6, Autorisierungsumgehung über Kursgrenzen, behoben in 5.0.3 und 4.4.9) sowie 1x hoch (GHSA-q482-gjmc-jw88, Passwort-Hash-Leck über save_element, 2026-10-06) und mehrere mittel/niedrig. Bewertung: Maintainer reagiert und veröffentlicht Advisories transparent; die Häufung zeigt aber eine große Angriffsfläche (Element-Editor, Web-Services). Folge: Bündelung nur mit verbindlichem Patch-Prozess (Abo der Advisories, Update binnen 72 h bei kritisch). Prüfer: Anzahl 9 und Schweregrade (1 kritisch, 1 hoch, 5 mittel, 2 niedrig; veröffentlicht 2026-03-15 bis 2026-10-25) per WebFetch der Advisory-Seite am 2026-11-14 bestätigt. Die behobenen Versionen 5.0.3/4.4.9 stammen nur aus cvelogic.com (Sekundärquelle, nicht direkt verifiziert).",
+    "quelle": "https://github.com/mdjnelson/moodle-mod_customcert/security/advisories (abgerufen 2026-11-14); https://www.cvelogic.com/cve/CVE-2026-30884 (abgerufen 2026-11-14)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Fakt: PDF-Erzeugung über die Kern-Klasse pdf (TCPDF) laut Code (classes/service/pdf_generation_service.php). Annahme: TCPDF erzeugt keine getaggten PDFs, PDF/UA (US-E11-007 AK3, US-E08-002) ist damit nicht erreichbar; zu verifizieren in Phase 3 mit veraPDF. Web-Oberflächen nutzen Mustache-Templates ohne Inline-Skripte (Evidenz-Skript). Drag-and-drop-Editor ist für Tastaturbedienung ungeprüft.",
+   "performance": "Einschätzung: unkritisch; PDF wird bei Abruf serverseitig erzeugt, Sammel-Download als Hintergrund-Task (classes/task/generate_site_certificates_download_task.php). Kein Lasttest vorhanden.",
+   "codequalitaet": "96 PHPUnit-Testdateien, 11 Behat-Features, GitHub-Actions-CI, 395/395 GPL-Header, keine Drittbibliotheken, keine CDN-Verweise, 0 Inline-Skripte (Evidenz-Skript 2026-11-14). Gut.",
+   "kern_ueberschneidung": "Kern 5.3.1 hat keine Zertifikatsfunktion (nur Badges). Keine Überschneidung.",
+   "entscheidung": "B",
+   "begruendung": "Erfüllt alle B-Kriterien: kostenlos, GPL-3.0, 5.0 bis 5.3, Privacy Provider mit Metadaten, keine CDN-/Tracker-Verweise, aktiver Maintainer, mit Abstand meistinstalliertes Plugin (34281 Sites). Deckt Prüfcode und öffentliche Prüfseite (verify_certificate.php), QR-Code, Gültig-bis-Element (element/expiry) und Site-Vorlagen ab. Lücken zu den Akzeptanzkriterien (Fakt aus Code-Durchsicht): Prüfseite zeigt vollen Namen und Profil-Link (US-E08-002 AK2), ausgestellte PDFs werden nicht archiviert, sondern nach Code-Durchsicht bei Abruf aus der aktuellen Vorlage erzeugt (Annahme, US-E08-002 AK3), Vorlagen übernehmen kein Mandanten-Branding (US-E08-003 AK1), PDF/UA fehlt (US-E11-007 AK3).",
+   "story_ids": [
+    "US-E08-002",
+    "US-E08-003",
+    "US-E11-007",
+    "US-E07-010",
+    "US-E08-009"
+   ],
+   "aufwand_pt": 8,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPL-3.0 wie Gesamtprodukt; keine Folgen. Eigene Ergänzungen (Element-Plugins customcertelement_*) ebenfalls GPL-3.0.",
+   "upstream_option": "Zusammenarbeit mit Maintainer klar besser als Fork: Upstream-Beiträge für (1) Archivierung des PDFs bei Ausstellung, (2) Einstellung zur Datenminimierung der Prüfseite (alternativ Theme-Template-Override von mod_customcert/verify_certificate_result, Clean-Core-konform), (3) Branding-Voreinstellung für Vorlagen über Hook. 8 PT (Schätzung) für Integration, Presets und Abstimmung; Upstream-Beiträge siehe neu:customcert_upstream.",
+   "mvp": true,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "tool_certificate",
+   "name": "Workplace certificate manager",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 10708,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Moodle Workplace plugins (Moodle HQ, Marketplace 2026-11-14)",
+   "pflege": {
+    "letztes_release": "2026-10-06 (5.0.11, API 2026-11-14)",
+    "letzter_commit": "2026-10-06 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Dateiköpfen (146/146 Dateien; keine LICENSE-Datei im Repo)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "GitHub-Advisory-Seite: keine veröffentlichten Advisories. Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "https://github.com/moodleworkplace/moodle-tool_certificate/security/advisories (abgerufen 2026-11-14)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Fakt: PDF über Kern-Klasse pdf (TCPDF), gleiche PDF/UA-Annahme wie mod_customcert. Oberflächen auf Kern-Komponenten (Report Builder) aufgebaut (Einschätzung aus Code-Struktur).",
+   "performance": "Einschätzung: unkritisch; ausgestellte PDFs werden in der Dateiablage gespeichert (Filearea issues, classes/template.php), dadurch kein erneutes Rendern beim Abruf.",
+   "codequalitaet": "25 PHPUnit-Testdateien, 11 Behat-Features, CI vorhanden, 146/146 GPL-Header, keine Drittbibliotheken, keine CDN-Verweise (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Keine Kernfunktion für Zertifikate.",
+   "entscheidung": "D",
+   "begruendung": "Fachlich stark (archivierte PDFs erfüllen US-E08-002 AK3, zentrale Vorlagen auf System- und Kategorieebene, Ablaufdatum, Prüfseite), aber Moodle 5.3 laut API am Stichtag nicht freigegeben und zwei Plugins (mit mod_coursecertificate) nötig. Zwei parallele Zertifikatssysteme widersprechen dem schlanken Suite-Ansatz. Als dokumentierte Ausweichoption führen, falls Upstream-Beiträge bei mod_customcert scheitern.",
+   "story_ids": [
+    "US-E08-002",
+    "US-E08-003",
+    "US-E11-007"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL-3.0; keine Folgen, aber Abhängigkeit von Moodle-HQ-Roadmap (Workplace-Produkt).",
+   "upstream_option": "Bei Wechsel: Freigabe für 5.3 beim Maintainer anfragen statt Fork. Konzept der PDF-Archivierung als Vorlage für den Upstream-Beitrag zu mod_customcert nutzen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_coursecertificate",
+   "name": "Workplace course certificate",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 9659,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Moodle Workplace plugins (Moodle HQ)",
+   "pflege": {
+    "letztes_release": "2026-10-06 (5.0.11, API 2026-11-14)",
+    "letzter_commit": "2026-10-06 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Dateiköpfen (45/45)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14 (keine Treffer)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht separat geprüft; Ausgabe über tool_certificate.",
+   "performance": "Einschätzung: unkritisch (dünne Aktivitätshülle).",
+   "codequalitaet": "10 PHPUnit, 6 Behat, CI, 45/45 GPL-Header (Evidenz-Skript 2026-11-14). null_provider plausibel, da Personendaten in tool_certificate liegen.",
+   "kern_ueberschneidung": "Keine.",
+   "entscheidung": "D",
+   "begruendung": "Nur zusammen mit tool_certificate sinnvoll; folgt dessen Entscheidung D.",
+   "story_ids": [
+    "US-E08-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "GPL-3.0; keine.",
+   "upstream_option": "Siehe tool_certificate.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_simplecertificate",
+   "name": "Simple Certificate",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 5130,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "David Herney u. a. (Marketplace 2026-11-14), Repo bozoh",
+   "pflege": {
+    "letztes_release": "2026-04-06 (5.1.1, API 2026-11-14)",
+    "letzter_commit": "2026-11-04 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Dateiköpfen (45/45)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft; TCPDF wie Kern (Annahme: kein PDF/UA).",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "2 PHPUnit, 5 Behat, keine CI, 45/45 GPL-Header (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Keine.",
+   "entscheidung": "D",
+   "begruendung": "Unterstützt laut API nur 5.0 und 5.1, keine CI, funktional von mod_customcert abgedeckt. Kein Mehrwert gegenüber B-Kandidat.",
+   "story_ids": [
+    "US-E08-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "GPL-3.0; keine.",
+   "upstream_option": "Keine Zusammenarbeit nötig.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_certificatebeautiful",
+   "name": "Beautiful Certificate",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 2881,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Eduardo Kraus (Einzelentwickler, Marketplace 2026-11-14)",
+   "pflege": {
+    "letztes_release": "2026-10-27 (3.2.21, API 2026-11-14)",
+    "letzter_commit": "2026-11-02 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 für Code (LICENSE, 127/127 Header); laut thirdpartylibs.xml zusätzlich 15 Zertifikatsvorlagen unter 'Free Freepik Terms', Schriften unter '1001Fonts Free For Personal Use License' und 'Demo' bzw. ohne Lizenzangabe, mPDF als GPL-2.0-only deklariert (Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": false,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Einschätzung: GrapesJS-Editor (HTML-Baukasten) ohne nachgewiesene Tastaturbedienbarkeit; nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "4 PHPUnit, 0 Behat. CDN-Verweise cdnjs.cloudflare und google-analytics (Evidenz-Skript 2026-11-14); Fakt aus Code: google-analytics-Verweis liegt in gebündelter TOAST-UI-Bibliothek (_editor/js/tui/tui-code-snippet*.js).",
+   "kern_ueberschneidung": "Keine.",
+   "entscheidung": "D",
+   "begruendung": "Ausschlussgründe: Tracker-Verweis (Google Analytics in gebündelter TUI-Bibliothek) und CDN-Verweis verletzen 'keine externen CDNs/Tracker'; Freepik-Lizenz der Vorlagen, Personal-Use- und Demo-Lizenzen gebündelter Schriften sowie mPDF (GPL-2.0-only laut thirdpartylibs.xml) sind nicht GPL-3.0-kompatibel; die Freepik-Lizenz verbietet die Weiterverteilung in der Regel (Annahme, Lizenztext nicht geprüft).",
+   "story_ids": [
+    "US-E08-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Bündelung würde nicht GPL-kompatible Grafiken und Schriften (Freepik, 1001Fonts Personal Use, Demo-Fonts) weiterverteilen; mPDF ist als GPL-2.0-only deklariert und damit nicht mit GPL-3.0 kombinierbar. Nicht zulässig.",
+   "upstream_option": "Nicht verfolgen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_certstudio",
+   "name": "Certificate Studio",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 81,
+    "quelle": "https://marketplace.moodle.com/plugins/mod_certstudio",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Letstudy Group (Marketplace 2026-11-14)",
+   "pflege": {
+    "letztes_release": "2026-10-12 (1.0.1, API 2026-11-14)",
+    "letzter_commit": "2026-10-12 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Dateiköpfen (167/167); Drittbibliotheken interact.js, jsPDF, JSZip, qrcode.js (MIT)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft; clientseitige PDF-Erzeugung mit jsPDF (Annahme: kein PDF/UA).",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "7 PHPUnit, 0 Behat, keine CI, CDN-Verweis cdnjs.cloudflare (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Keine.",
+   "entscheidung": "D",
+   "begruendung": "Sehr junges Plugin (Version 1.0.1, 81 Sites), CDN-Verweis, keine CI; kein Vorteil gegenüber mod_customcert.",
+   "story_ids": [
+    "US-E08-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "GPL-3.0 plus MIT; kompatibel.",
+   "upstream_option": "Nicht verfolgen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_xp",
+   "name": "Level Up XP - Gamification",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 11792,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Frédéric Massart (FMCorz, Marketplace 2026-11-14); kommerzielles Add-on 'Level Up XP+' separat (levelup.plus)",
+   "pflege": {
+    "letztes_release": "2026-10-03 (Version 21.0, API 2026-11-14)",
+    "letzter_commit": "2026-10-03 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Dateiköpfen (472/472); keine LICENSE-Datei im Repo (Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "GitHub-Advisory-Seite: keine veröffentlichten Advisories; keine CVE in WebSearch. moodle.org-Advisories gesperrt, daher nicht abschließend verifiziert.",
+    "quelle": "https://github.com/FMCorz/moodle-block_xp/security/advisories (abgerufen 2026-11-14)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft. Fakt: 2 Templates mit Inline-Skripten (rules-page-loading-*.mustache), relevant für CSP. Einschätzung: Fortschrittsbalken und Level-Abzeichen müssen in Phase 3 mit axe-core und dem Screenreader NVDA geprüft werden.",
+   "performance": "Einschätzung: ereignisbasiert (Event-Observer schreibt Punkte), Log-Bereinigung per Task (collection_logger_purge). Bei großen Kursen Last durch Observer; kein Lasttest vorhanden.",
+   "codequalitaet": "Schwach getestet: 1 PHPUnit-Datei (tests/dummy_test.php), 1 Behat-Feature; CI vorhanden; 472/472 GPL-Header; keine Drittbibliotheken, keine CDN-Verweise (Evidenz-Skript 2026-11-14). Fakt aus Code: Telemetrie 'usagereport' ist ab Werk an (classes/local/config/default_admin_config.php: usagereport => 1) und sendet Site-URL, Version und Nutzungsstatistik an den Entwickler; Rangliste ab Werk an mit Klarnamen (default_course_world_config.php: enableladder => true, identitymode => IDENTITY_ON). Prüfer-Verifikation (raw.githubusercontent.com, Branch master, 2026-11-14): default_admin_config.php usagereport => 1, enableladder => 1, identitymode => IDENTITY_ON bestätigt.",
+   "kern_ueberschneidung": "Kern 5.3.1 hat keine Punkte/Level. Badges des Kerns sind kein Ersatz.",
+   "entscheidung": "B",
+   "begruendung": "Erfüllt B-Kriterien formal (kostenlos, GPL, 5.0 bis 5.3, Privacy Provider, keine CDN-Verweise, plausibler Maintainer, 11792 Sites). Bedingungen: (1) Telemetrie per forced_plugin_settings auf 0 festsetzen (ab Werk an, Tracker-Charakter, behebbar); (2) Rangliste ab Werk aus und Identität anonym (ADR-0007, US-E08-006 AK4); (3) personenbezogene Punkte-Berichte für Lehrende per Rollen-Preset entziehen (US-E08-006 AK5); (4) Opt-out 'Punkte ausblenden' je Lernende ist nach Code-Durchsicht nicht vorhanden (Annahme, US-E08-006 AK2) und muss upstream oder als Theme-Erweiterung ergänzt werden. Kein Bündeln des kommerziellen XP+-Add-ons.",
+   "story_ids": [
+    "US-E08-006",
+    "US-E08-007"
+   ],
+   "aufwand_pt": 6,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL-3.0; keine. Marken 'Level Up XP' nicht im White-Label-Branding verwenden (Annahme, Markenrecht prüfen).",
+   "upstream_option": "Zusammenarbeit sinnvoller als Fork: Upstream-Vorschläge für Opt-out je Lernende, pseudonymes Opt-in der Rangliste (US-E08-007) und Telemetrie ab Werk aus. Maintainer finanziert sich über XP+; Abstimmung, dass Kernfunktionen nicht in XP+ verschoben werden. 6 PT (Schätzung) für Presets, Rollen-Konfiguration und Tests.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "availability_xp",
+   "name": "Level Up XP Availability",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 2452,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Frédéric Massart",
+   "pflege": {
+    "letztes_release": "2026-10-03 (2.2.3, API 2026-11-14)",
+    "letzter_commit": "2026-10-02 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Dateiköpfen (7/7)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nutzt Kern-Formular der Voraussetzungen (Einschätzung).",
+   "performance": "Unkritisch (Einschätzung).",
+   "codequalitaet": "0 PHPUnit, 1 Behat, CI, 7/7 GPL-Header (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern-Voraussetzungen (availability_completion, _grade) decken Freischaltung nach Leistung ab; XP-Level ist Zusatz.",
+   "entscheidung": "B",
+   "begruendung": "Kleines, sauberes Begleit-Plugin zu block_xp; nur zusammen mit block_xp aktivierbar. Geringer Mehrwert, geringes Risiko.",
+   "story_ids": [
+    "US-E08-006"
+   ],
+   "aufwand_pt": 0.5,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "GPL-3.0; keine.",
+   "upstream_option": "Keine Änderungen nötig.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "block_stash",
+   "name": "Stash",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 2075,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Adrian Greeve, Frédéric Massart",
+   "pflege": {
+    "letztes_release": "2026-06-08 (2.2.2, API 2026-11-14)",
+    "letzter_commit": "2026-10-21 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Dateiköpfen (119/119)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "4 PHPUnit, 1 Behat, keine CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Keine.",
+   "entscheidung": "D",
+   "begruendung": "Sammel- und Tauschmechanik ohne Story-Bezug; 5.3 laut API nicht freigegeben; Tausch zwischen Lernenden erzeugt Vergleich und Druck (Nähe zu US-E08-011). Kein Bedarf.",
+   "story_ids": [
+    "US-E08-011"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "GPL-3.0; keine.",
+   "upstream_option": "Nicht verfolgen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_game",
+   "name": "Block Game",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 965,
+    "quelle": "https://marketplace.moodle.com/plugins/block_game",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Jota (JotaDF), Einzelentwickler",
+   "pflege": {
+    "letztes_release": "2025-10-22 (2.0, API 2026-11-14)",
+    "letzter_commit": "2025-10-22 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 27/27 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "0 PHPUnit, 0 Behat, keine CI (Evidenz-Skript 2026-11-14); laut Marketplace nur MySQL und PostgreSQL.",
+   "kern_ueberschneidung": "Keine.",
+   "entscheidung": "D",
+   "begruendung": "Seit über 12 Monaten kein Release, nur 5.0/5.1, keine Tests, Rangliste mit Avataren als Kernfunktion (ADR-0007). block_xp deckt den Bedarf besser.",
+   "story_ids": [
+    "US-E08-006",
+    "US-E08-007"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "GPL-3.0; keine.",
+   "upstream_option": "Nicht verfolgen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_game",
+   "name": "Game",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 8697,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Vasilis Daloukas (bdaloukas)",
+   "pflege": {
+    "letztes_release": "2026-10-08 (API 2026-11-14)",
+    "letzter_commit": "2026-10-08 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 63/63 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Einschätzung: Spiele wie Galgenmännchen, Kreuzworträtsel, Sudoku sind visuell; Barrierefreiheit unwahrscheinlich ohne Nacharbeit (nicht geprüft).",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "0 PHPUnit, 0 Behat, CI vorhanden, requires 2010112400 (sehr alte Mindestversion), Evidenz-Skript 2026-11-14.",
+   "kern_ueberschneidung": "Kern-H5P (mod_h5pactivity, contentbank) bietet Kreuzworträtsel, Lückentext, Memory, Drag and Drop.",
+   "entscheidung": "A",
+   "begruendung": "Lernspiele sind über Kern-H5P ausreichend abgedeckt; mod_game ohne Tests und mit fraglicher Barrierefreiheit. Kein Story-Bezug im MVP.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine (nicht gebündelt).",
+   "upstream_option": "Nicht nötig.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_ranking",
+   "name": "Ranking block",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 1329,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Willian Mano (conecti.me)",
+   "pflege": {
+    "letztes_release": "2024-09-20 (API 2026-11-14)",
+    "letzter_commit": "2024-09-20 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "verwaist"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Dateiköpfen (23/23)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "fehlt",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "1 PHPUnit, 0 Behat, keine CI, Privacy Provider fehlt (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Keine.",
+   "entscheidung": "D",
+   "begruendung": "Keine 5.x-Unterstützung, Privacy Provider fehlt, öffentliche Rangliste widerspricht ADR-0007.",
+   "story_ids": [
+    "US-E08-007"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine (nicht gebündelt).",
+   "upstream_option": "Nicht verfolgen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_leaderboard",
+   "name": "Leaderboard",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 13,
+    "quelle": "https://marketplace.moodle.com/plugins/local_leaderboard",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "RST (rudykartson)",
+   "pflege": {
+    "letztes_release": "2026-10-13 (1.0.1, API 2026-11-14)",
+    "letzter_commit": "2026-10-13 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 20/20 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "0 PHPUnit, 0 Behat, CI vorhanden (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Keine.",
+   "entscheidung": "D",
+   "begruendung": "Sehr geringe Verbreitung (13 Sites), keine Tests, 'competitive rankings' als Kernzweck (README) widerspricht ADR-0007; block_xp deckt Punkte ab.",
+   "story_ids": [
+    "US-E08-006",
+    "US-E08-007"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Nicht verfolgen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_completion_progress",
+   "name": "Completion Progress",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 18489,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Jonathon Fowler",
+   "pflege": {
+    "letztes_release": "2026-10-12 (API 2026-11-14)",
+    "letzter_commit": "2026-10-12 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 30/30 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Einschätzung: farbcodierte Kästchenleiste, Bedeutung über Farbe ist für WCAG 1.4.1 kritisch; nicht geprüft.",
+   "performance": "Einschätzung: unkritisch.",
+   "codequalitaet": "6 PHPUnit, 2 Behat, CI, 30/30 GPL-Header (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Kursfortschritt in 'Meine Kurse' und Kursübersicht, block_completionstatus, report_progress, report_completion.",
+   "entscheidung": "B",
+   "begruendung": "Angeglichen an K01 (Primärbewertung, B, nicht MVP) in der Vollständigkeitsprüfung 2026-11-14. US-E08-005 bleibt über Kern plus neu:theme_fortschritt (C) abgedeckt; das Plugin wird optional gebündelt, per Feature-Flag ab Werk aus. Die Lehrenden-Übersicht ist personenbezogene Auswertung und im Mitbestimmungs-Paket (ADR-0007) zu dokumentieren. Bisherige Bewertung hier: A.",
+   "story_ids": [
+    "US-E08-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL v3, Quellcode mitliefern.",
+   "upstream_option": "Nicht nötig; kann bei Kundenwunsch optional nachinstalliert werden (Annahme).",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k01-kursformate-navigation.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "block_personalstreak",
+   "name": "Personal Study Streak",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 0,
+    "quelle": "https://marketplace.moodle.com/plugins/block_personalstreak",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Eduardo Kraus (Einzelentwickler)",
+   "pflege": {
+    "letztes_release": "2026-10-15 (1.0.9, API 2026-11-14)",
+    "letzter_commit": "2026-10-15 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 29/29 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Einschätzung laut README: tägliche Konsolidierung, kein Log-Scan beim Rendern.",
+   "codequalitaet": "3 PHPUnit, 0 Behat, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Keine.",
+   "entscheidung": "D",
+   "begruendung": "Serien-Zähler widersprechen US-E08-008 (keine Streaks mit Verlust) und US-E08-011; 0 Installationen laut Marketplace.",
+   "story_ids": [
+    "US-E08-008",
+    "US-E08-011"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Nicht verfolgen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_personalprogress",
+   "name": "Personal Progress",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 0,
+    "quelle": "https://marketplace.moodle.com/plugins/block_personalprogress",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Eduardo Kraus (Einzelentwickler)",
+   "pflege": {
+    "letztes_release": "2026-10-15 (1.0.7, API 2026-11-14)",
+    "letzter_commit": "2026-10-15 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 18/18 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "3 PHPUnit, 0 Behat, CI (Evidenz-Skript 2026-11-14). Aggregiert Daten aus weiteren Plugins desselben Autors (local_personalgoals, block_personalstreak).",
+   "kern_ueberschneidung": "Teilweise Kern-Kursfortschritt.",
+   "entscheidung": "D",
+   "begruendung": "Leitidee (nur Vergleich mit sich selbst) passt zu US-E08-005, aber 0 Installationen, Abhängigkeiten zu weiteren Einzelplugins. Idee in neu:theme_fortschritt übernehmen.",
+   "story_ids": [
+    "US-E08-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Ideenaustausch, kein Bündeln.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_automatic_badges",
+   "name": "Automatic Badges",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 42,
+    "quelle": "https://marketplace.moodle.com/plugins/local_automatic_badges",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Cristian J. Lamus, Daniela Alexandra Patiño Davila",
+   "pflege": {
+    "letztes_release": "2026-04-17 (1.1.1, API 2026-11-14)",
+    "letzter_commit": "2026-04-17 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Dateiköpfen (45/45); Font Awesome, Fabric.js, SortableJS (MIT/OFL/CC BY)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "0 PHPUnit, 0 Behat, CI, CDN-Verweis maxcdn (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern-Badges vergeben automatisch nach Kursabschluss, Aktivitätsabschluss, Kompetenz, Kohorte, Profil (badges/criteria, Kern 5.3.1).",
+   "entscheidung": "D",
+   "begruendung": "Kern deckt US-E08-001 ab; Plugin mit CDN-Verweis, ohne Tests, 42 Sites.",
+   "story_ids": [
+    "US-E08-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Nicht verfolgen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_obf",
+   "name": "Open Badge Factory",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 597,
+    "quelle": "https://marketplace.moodle.com/plugins/local_obf",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Open Badge Factory Oy (Antti Koskinen u. a.)",
+   "pflege": {
+    "letztes_release": "2026-09-21 (2.0.5, API 2026-11-14)",
+    "letzter_commit": "2026-09-21 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 81/81 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Abhängig vom externen Dienst.",
+   "codequalitaet": "8 PHPUnit, 6 Behat, keine CI, CDN-Verweise cdn.jsdelivr, maxcdn, bootstrapcdn (Evidenz-Skript 2026-11-14). null_provider, obwohl laut README Badges über einen externen Dienst ausgestellt werden (Widerspruch, zu prüfen).",
+   "kern_ueberschneidung": "Kern-Badges (OB 2.0/2.1).",
+   "entscheidung": "D",
+   "begruendung": "Laut README erfordert Version 2.0.0+ ein kostenpflichtiges Pro-Abo bei Open Badge Factory (externer SaaS-Dienst): faktisch kostenpflichtige Abhängigkeit. Zusätzlich CDN-Verweise und fraglicher null_provider. Laut Anbieter-Webinar (openbadgefactory.com, 2025-11-06) unterstützt OBF Open Badges 3.0, als Kundenoption denkbar, nicht bündelbar. Korrektur 2026-11-23: Der Privacy Provider ist vollständig (metadata); die frühere Angabe null_provider beruhte auf einem Erkennungsfehler im Evidenz-Skript (Wort nur im Kommentar). Entscheidung unverändert, die übrigen Gründe tragen.",
+   "story_ids": [
+    "US-E08-004"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Code GPL, aber Dienstvertrag mit Drittanbieter nötig.",
+   "upstream_option": "Nicht bündeln; Integration höchstens als kundenseitige Option dokumentieren.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_openeducationbadges",
+   "name": "Open Educational Badges",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 16,
+    "quelle": "https://marketplace.moodle.com/plugins/local_openeducationbadges",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "mycelia gGmbH (Tiago Joao, Fatima Khan)",
+   "pflege": {
+    "letztes_release": "2026-08-12 (1.2.0, API 2026-11-14)",
+    "letzter_commit": "2026-08-12 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 31/31 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Abhängig vom externen Dienst openbadges.education.",
+   "codequalitaet": "0 PHPUnit, 0 Behat, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern-Badges.",
+   "entscheidung": "D",
+   "begruendung": "Laut API keine 5.x-Unterstützung; erfordert Konto auf externer Plattform. Anbieter sitzt in Deutschland (Annahme aus Firmenform gGmbH, nicht verifiziert) und ist potenzieller Partner für Open Badges 3.0.",
+   "story_ids": [
+    "US-E08-004"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine (nicht gebündelt).",
+   "upstream_option": "Kontakt als möglicher Partner für OB-3.0-Upstream-Arbeit prüfen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_kopere_recert",
+   "name": "Recertification",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 497,
+    "quelle": "https://marketplace.moodle.com/plugins/local_kopere_recert",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Eduardo Kraus (Einzelentwickler)",
+   "pflege": {
+    "letztes_release": "2026-11-01 (1.9.18, API 2026-11-14)",
+    "letzter_commit": "2026-11-02 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 142/142 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Einschätzung laut README: Ausführung je Nutzer/Kurs unter Lock und delegierter Transaktion; Last bei Massen-Rezertifizierung ungeprüft.",
+   "codequalitaet": "12 PHPUnit, 0 Behat, CI, keine CDN-Verweise (Evidenz-Skript 2026-11-14). README beschreibt Archivierung vor Rücksetzung (Historie bleibt erhalten).",
+   "kern_ueberschneidung": "Kern: Kurs-Zurücksetzen (course reset) ohne Zyklen und ohne Nachweishistorie.",
+   "entscheidung": "D",
+   "begruendung": "Erfüllt B-Kriterien formal und passt fachlich zu US-E11-003 AK2 (Historie vor Rücksetzung). Für eine Must-MVP-Kernfunktion ist ein Einzelentwickler ohne Behat-Tests und mit einem weiteren Plugin mit Tracker-Bibliothek (mod_certificatebeautiful) aber zu riskant. Vorerst nicht bündeln; Code-Review in Phase 3 entscheidet über Wechsel zu B oder Nutzung als Referenz.",
+   "story_ids": [
+    "US-E11-003",
+    "US-E07-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL-3.0; bei Nutzung keine Folgen.",
+   "upstream_option": "Kooperation mit Maintainer prüfen (Schnittstelle für Zyklussteuerung aus neu:local_pflichtschulungen); bei positivem Review B statt Eigenbau der Archiv-/Reset-Logik.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_recompletion",
+   "name": "Course recompletion",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 2141,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Dan Marsden",
+   "pflege": {
+    "letztes_release": "2026-10-15 (API 2026-11-14)",
+    "letzter_commit": "nicht gescannt (kein Repo in API)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": true,
+   "lizenz": "GPL-3.0-or-later laut Dateikopf (classes/privacy/provider.php im öffentlichen Repo danmarsden/moodle-local_recompletion, Branch MOODLE_503_STABLE, raw.githubusercontent.com 2026-11-14); keine LICENSE-Datei; nicht im Evidenz-Skript gescannt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "Nicht mit Evidenz-Skript gescannt (API ohne Repo-Angabe). Stichprobe raw.githubusercontent.com 2026-11-14: Privacy Provider mit Metadaten vorhanden (core_privacy metadata provider, Felder userid, course, timeenrolled, timestarted, timecompleted); Branch MOODLE_503_STABLE: supported [503, 503], requires 2026090300.",
+   "kern_ueberschneidung": "Kern: Kurs-Zurücksetzen ohne Zyklus.",
+   "entscheidung": "D",
+   "begruendung": "Laut API kostenpflichtig, Marketplace-Preis US$25/year (popularitaet.json, Abruf 2026-11-14). Regel: keine kostenpflichtigen Plugins bündeln. Fachlich passend für US-E11-003 (Mehrwert hoch); Code öffentlich unter GPL, daher Kooperation mit dem Maintainer statt Nachbau ernsthaft prüfen.",
+   "story_ids": [
+    "US-E11-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Code GPL-3.0-or-later (Dateikopf), aber Bezahlmodell im Marketplace; Bündelung widerspricht der Projektregel unabhängig von der Lizenz. Klärung mit Maintainer (z. B. Sponsoring statt Lizenzkauf je Kunde).",
+   "upstream_option": "Lizenz- und Bezahlstatus beim Maintainer klären; falls Code GPL und kostenlos verteilbar, Kooperation statt Eigenbau prüfen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_compliance",
+   "name": "Compliance",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 0,
+    "quelle": "https://marketplace.moodle.com/plugins/local_compliance",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Anorak Labs",
+   "pflege": {
+    "letztes_release": "2026-10-14 (0.1.0, alpha, API 2026-11-14)",
+    "letzter_commit": "nicht gescannt (kein Repo)",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": true,
+   "lizenz": "nicht verifiziert",
+   "gpl_kompatibel": null,
+   "sicherheit": {
+    "befund": "nicht verifiziert",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "fehlt",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "Nicht gescannt (kein öffentliches Repo).",
+   "kern_ueberschneidung": "Keine.",
+   "entscheidung": "D",
+   "begruendung": "Kostenpflichtig (API 'ja'; Marketplace-Preisoption 'Pro Annual $49 USD/year', marketplace.moodle.com/plugins/local_compliance, Abruf 2026-11-14), Alpha, nur 5.2/5.3. Nur zur Dokumentation des Marktumfelds.",
+   "story_ids": [
+    "US-E11-001",
+    "US-E11-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Nicht bündelbar.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_dynamic_cohorts",
+   "name": "Dynamic cohorts",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": 2060,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Dmitrii Metelkin, Catalyst IT",
+   "pflege": {
+    "letztes_release": "2026-03-31 (API 2026-11-14)",
+    "letzter_commit": "2026-09-30 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Dateiköpfen (70/70)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern gefunden (Suche 2026-11-14); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Admin-Oberfläche, nicht geprüft.",
+   "performance": "Einschätzung: regelbasierte Synchronisation per Cron; bei großen Nutzerzahlen zu testen.",
+   "codequalitaet": "19 PHPUnit, 0 Behat, CI, keine CDN-Verweise (Evidenz-Skript 2026-11-14). Fakt: version.php im Branch master unterstützt nur [404, 501] (raw.githubusercontent.com, abgerufen 2026-11-14); auch im Repo keine 5.2/5.3-Linie.",
+   "kern_ueberschneidung": "Kern: Kohorten manuell, enrol_cohort; keine regelbasierte Kohortenpflege (Kern 5.3.1).",
+   "entscheidung": "C",
+   "begruendung": "Deckt US-E11-001 AK1/AK2 (Regeln auf Profilfelder, automatische Pflege) zusammen mit Kern-enrol_cohort fachlich ab. B ist nach Regel derzeit nicht zulässig: keine Freigabe für 5.2/5.3 laut API und laut version.php im Repo (supported [404, 501]), letztes Release 2026-03-31; Zielversionen 5.2 und 5.3 LTS wären ungedeckt. Daher C als Upstream-Beitrag (Portierung und Tests für 5.2/5.3, Vorschau 'Anzahl betroffener Personen' für US-E11-001 AK3). Wechsel zu B erst nach veröffentlichter Freigabe durch Catalyst IT. Fallback: Regelzuweisung in neu:local_pflichtschulungen. Überschneidung mit K06, dort gleich anpassen.",
+   "story_ids": [
+    "US-E11-001"
+   ],
+   "aufwand_pt": 5,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPL-3.0; keine.",
+   "upstream_option": "Upstream-Beitrag an Catalyst IT (Freigabe 5.2/5.3, Behat-Tests, AK3-Vorschau) statt Fork. 5 PT (Schätzung, inkl. Review-Runden); vorher Rückfrage beim Maintainer, ob 5.2/5.3 bereits in Arbeit ist.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "core_badges",
+   "name": "Kern-Badges (badges, blocks/badges)",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernbestandteil",
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Build 20261112)",
+    "letzter_commit": "n/a",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kernkomponente, Sicherheitspflege über Moodle-Security-Releases (Fakt allgemein); historisch z. B. CVE-2022-30599 (SQL-Injection in Badge-Kriterien, behoben 4.0.1) laut https://tenable.com/cve/CVE-2022-30599 (abgerufen 2026-11-14).",
+    "quelle": "https://tenable.com/cve/CVE-2022-30599"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kern-Oberflächen, WCAG-Konformität des Kerns gilt; Alternativtext für Badge-Bild ist im Kern vorhanden (Annahme, in Phase 3 prüfen).",
+   "performance": "Badge-Vergabe per Event/Cron; US-E08-001 AK1 (15 Minuten) mit Cron-Intervall erfüllbar (Annahme).",
+   "codequalitaet": "Kern, umfassende Tests.",
+   "kern_ueberschneidung": "Fakt (Code MOODLE_503_STABLE, 2026-11-14): Konstanten OPEN_BADGES_V1, OPEN_BADGES_V2, OPEN_BADGES_V2P1, keine V3-Konstante; Klasse core_badges\\achievement_credential bereits vorbereitet ('from OBv3.0 onwards'), Kriterien: Aktivität, Kurs, Kursset, Kompetenz, Kohorte, Profil, manuell, anderes Badge; Ablaufdatum, Backpack-Verbindung (inkl. Canvas Credentials seit 5.1).",
+   "entscheidung": "A",
+   "begruendung": "US-E08-001 (Badge bei Abschluss) und US-E08-009 (Teilen über öffentliche Badge-Seite, Backpack) sind mit Kernkonfiguration und Preset abgedeckt. Lücke: Standardbild im Mandanten-Design (AK3) als kleine Eigenentwicklung. Open Badges 3.0 fehlt im Kern 5.3.1.",
+   "story_ids": [
+    "US-E08-001",
+    "US-E08-009",
+    "US-E08-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "OB 3.0 als Upstream-Beitrag zum Kern (MDL-82147, MDL-85622), siehe neu:core_badges_ob3.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:local_pflichtschulungen",
+   "name": "Pflichtschulungen (Zuweisung, Fristen, Zyklen, Erinnerung, Eskalation, Team-Sicht)",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "n/a, Eigenentwicklung; OWASP ASVS L2 nach US-E19-001",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Ziel WCAG 2.2 AA; Team-Matrix als Datentabelle nach US-E11-006 AK4.",
+   "performance": "Cron-basierte Statusberechnung, historisierte Statustabelle für Stichtagsberichte (US-E25-002); Lasttest mit 10000 Nutzenden als Abnahme (Annahme).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, CI, Privacy Provider mit Export und Löschung.",
+   "kern_ueberschneidung": "Nutzt Kern: enrol_cohort/enrol_manual, Completion, Messaging API, Report Builder, Kalender; ergänzt um Regeln, Fristen, Zyklen, Eskalation. Kein Kern-Patch.",
+   "entscheidung": "C",
+   "begruendung": "Must-MVP-Stories US-E11-001 bis US-E11-007 werden weder vom Kern noch von einem bündelbaren Plugin abgedeckt (local_recompletion und local_compliance kostenpflichtig, local_kopere_recert vorerst nicht gebündelt). Zentrales Differenzierungsmerkmal für Unternehmen und öffentliche Hand. Aufwandsschätzung vom Prüfer angehoben: 8 Must/Should-MVP-Stories mit zusammen 28 Akzeptanzkriterien (US-E11-006 allein 7) sind mit 45 PT nicht plausibel abgedeckt.",
+   "story_ids": [
+    "US-E11-001",
+    "US-E11-002",
+    "US-E11-003",
+    "US-E11-004",
+    "US-E11-005",
+    "US-E11-006",
+    "US-E11-008",
+    "US-E11-009",
+    "US-E11-010",
+    "US-E11-011",
+    "US-E07-010"
+   ],
+   "aufwand_pt": 60,
+   "risiko": "hoch",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPL-3.0, Veröffentlichung als Open Source; keine Lizenzfolgen für Kunden.",
+   "upstream_option": "Vor Start Spike (ca. 3 PT, Schätzung): (a) tool_mucertify/tool_muprog (in K06 als B für R2 bewertet) für Zyklen, Rezertifizierung und Benachrichtigung an Vorgesetzte, (b) local_recompletion (GPL-Code, aber kostenpflichtig) und local_kopere_recert für Reset-/Archivlogik. Wiederverwendung könnte geschätzt 10 bis 20 PT sparen. Team-Sicht und Eskalation ab Werk aus (ADR-0007). Schätzung 60 PT (Spanne 50 bis 70) für MVP-Umfang US-E11-001 bis US-E11-008 inkl. Privacy Provider, Report-Builder-Quellen, historisierter Statustabelle (US-E25-002), PHPUnit/Behat und A11y-Prüfung; R2-Stories zusätzlich ca. 15 PT (Schätzung).",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:customcert_upstream",
+   "name": "Zertifikats-Erweiterungen für mod_customcert (Archiv, Prüfseite, Branding, Gültigkeit aus Zyklus)",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "n/a, Eigenentwicklung; OWASP ASVS L2 nach US-E19-001",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "PDF/UA ist mit TCPDF voraussichtlich nicht erreichbar (Annahme); separate Machbarkeitsprüfung.",
+   "performance": "Archivierung erhöht Speicherbedarf je Ausstellung (Schätzung 100 bis 300 KB je PDF).",
+   "codequalitaet": "Beiträge mit PHPUnit/Behat nach Upstream-Standard.",
+   "kern_ueberschneidung": "Keine.",
+   "entscheidung": "C",
+   "begruendung": "Schließt die Lücken von mod_customcert zu US-E08-002 AK2/AK3, US-E08-003 AK1 und US-E11-007 AK1/AK2. Bevorzugt als Pull Requests upstream, nur falls abgelehnt als eigene customcertelement_*/local-Ergänzung.",
+   "story_ids": [
+    "US-E08-002",
+    "US-E08-003",
+    "US-E11-007"
+   ],
+   "aufwand_pt": 12,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPL-3.0, Beiträge gehen in das Upstream-Projekt ein.",
+   "upstream_option": "Upstream first: Abstimmung mit Mark Nelson vor Implementierung.",
+   "mvp": true,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "neu:pdfua_nachweise",
+   "name": "Barrierefreie PDF-Nachweise (PDF/UA) für Zertifikate und Punktekonto",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "n/a, Eigenentwicklung; OWASP ASVS L2 nach US-E19-001",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Ziel: getaggtes PDF mit Dokumentsprache, geprüft mit veraPDF (US-E11-007 AK3).",
+   "performance": "Serverseitige Erzeugung; Bibliothek noch offen.",
+   "codequalitaet": "Geplant mit Tests gegen veraPDF.",
+   "kern_ueberschneidung": "Kern liefert TCPDF; Annahme: keine Tagged-PDF-Unterstützung.",
+   "entscheidung": "C",
+   "begruendung": "US-E11-007 AK3 ist Must/MVP und weder durch Kern noch durch Zertifikats-Plugins erfüllbar (Annahme, zu verifizieren). Benötigt GPL-kompatible PDF-Bibliothek mit Tagging; Auswahl offen.",
+   "story_ids": [
+    "US-E11-007",
+    "US-E08-002",
+    "US-E11-012"
+   ],
+   "aufwand_pt": 15,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Abhängig von gewählter Bibliothek; nur GPL-kompatible Lizenzen zulässig.",
+   "upstream_option": "Bedarf im Moodle-Tracker als Kern-Thema einbringen (PDF-Barrierefreiheit betrifft auch Kern-Exporte); ggf. Kooperation mit mod_customcert.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:theme_fortschritt",
+   "name": "Fortschrittsanzeige und Abschlussseite im Boost-Child-Theme",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "n/a, Eigenentwicklung; OWASP ASVS L2 nach US-E19-001",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht modale Rückmeldung (aria-live polite), prefers-reduced-motion, Text statt Farbe.",
+   "performance": "Nutzt Kern-Completion-API, Caching je Nutzer und Kurs.",
+   "codequalitaet": "Geplant: Behat und axe-core.",
+   "kern_ueberschneidung": "Kern liefert Kursfortschritt in Prozent; Meilenstein-Rückmeldung, eigenes Zieldatum und Abschlussseite fehlen.",
+   "entscheidung": "C",
+   "begruendung": "US-E08-005 ist Must/MVP; Meilensteine und privates Zieldatum (AK1, AK4 bis AK6) sind im Kern nicht vorhanden. Zieldatum als Nutzerpräferenz speichern, für Dritte nicht sichtbar. US-E08-010 (Could, R2) baut darauf auf.",
+   "story_ids": [
+    "US-E08-005",
+    "US-E08-010"
+   ],
+   "aufwand_pt": 8,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPL-3.0 (Theme).",
+   "upstream_option": "Kein Upstream nötig; Idee 'nur Selbstvergleich' ggf. als Moodle-Idee einbringen.",
+   "mvp": true,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "neu:badge_preset",
+   "name": "Badge-Preset (Standardbild im Mandanten-Design, Kriterium Kursabschluss vorbelegt)",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "n/a, Eigenentwicklung; OWASP ASVS L2 nach US-E19-001",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Alternativtext-Pflichtfeld.",
+   "performance": "Bilderzeugung einmalig beim Anlegen.",
+   "codequalitaet": "Geplant: PHPUnit.",
+   "kern_ueberschneidung": "Kern-Badges; Preset setzt nur Voreinstellungen über Kern-API/Hooks.",
+   "entscheidung": "C",
+   "begruendung": "US-E08-001 AK3 (Standardbild im Mandanten-Design) fehlt im Kern; kleiner Baustein der Steuerkonsole.",
+   "story_ids": [
+    "US-E08-001"
+   ],
+   "aufwand_pt": 4,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL-3.0.",
+   "upstream_option": "Bei Eignung als Kern-Verbesserung vorschlagen.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:core_badges_ob3",
+   "name": "Open Badges 3.0 (Verifiable Credentials) als Upstream-Beitrag zum Kern",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "n/a, Eigenentwicklung; OWASP ASVS L2 nach US-E19-001",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Kern-Oberflächen.",
+   "performance": "Signatur je Ausstellung; Statusliste für Widerruf.",
+   "codequalitaet": "Nach Kern-Standards (PHPUnit, Behat).",
+   "kern_ueberschneidung": "Kern 5.3.1 bereitet OB 3.0 vor (achievement_credential), unterstützt aber nur 2.0/2.1; Tracker MDL-82147/MDL-85622 offen (laut WebSearch 2026-11-14, Tracker gesperrt, nicht verifiziert).",
+   "entscheidung": "C",
+   "begruendung": "US-E08-004 (Should, R2). Eigenes Plugin würde parallel zur Kern-Roadmap laufen; Mitarbeit am Kern ist nachhaltiger. Fallback: schlankes Plugin über Kern-Events. Schlüsselverwaltung je Mandant in E19.",
+   "story_ids": [
+    "US-E08-004"
+   ],
+   "aufwand_pt": 45,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL-3.0, Beitrag zum Kern.",
+   "upstream_option": "Upstream first: Kontakt Moodle HQ (Badges-Team) zu MDL-82147; mögliche Partner mycelia (Open Educational Badges) und OBF. Aufwand 45 PT (Schätzung, Spanne 35 bis 60): Verifiable-Credentials-Signatur, Schlüsselverwaltung, Widerrufs-Statusliste, Kern-Review-Zyklen mit Moodle HQ.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:xp_pseudonym_rangliste",
+   "name": "Pseudonyme Opt-in-Rangliste für block_xp (Upstream-Beitrag)",
+   "kategorie": "Gamification, Zertifikate, Badges",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "n/a, Eigenentwicklung; OWASP ASVS L2 nach US-E19-001",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Tabelle mit Kopfzeilen.",
+   "performance": "Cache 5 Minuten (US-E08-007 AK3).",
+   "codequalitaet": "Nach Upstream-Standard.",
+   "kern_ueberschneidung": "Keine.",
+   "entscheidung": "C",
+   "begruendung": "US-E08-007 (Could, R3): block_xp bietet Anonymisierung, aber kein Opt-in mit Pseudonym und keine Mindestgröße 5 (Annahme nach Code-Durchsicht der Default-Konfiguration). Freigabe nach ADR-0007.",
+   "story_ids": [
+    "US-E08-007",
+    "US-E08-006"
+   ],
+   "aufwand_pt": 6,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "GPL-3.0.",
+   "upstream_option": "Als Pull Request an block_xp; Fork vermeiden.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  }
+ ],
+ "eigenentwicklungen_begruendung": "Für die Must-MVP-Stories aus E11 (Pflichtschulungen) gibt es kein bündelbares Plugin: die passenden Lösungen sind kostenpflichtig (local_recompletion, local_compliance) oder für eine Kernfunktion noch zu riskant (local_kopere_recert). Zertifikate werden über mod_customcert gebündelt; die Lücken (Archiv, Datenminimierung der Prüfseite, Branding, Gültigkeit) werden upstream geschlossen. PDF/UA erfordert eine eigene Lösung. US-E08-005 erfordert Theme-Arbeit. Open Badges 3.0 soll als Kern-Beitrag entstehen statt als Parallel-Plugin. Regelbasierte Zuweisung (US-E11-001) über Upstream-Beitrag zu tool_dynamic_cohorts (5.2/5.3 fehlen), Fallback in neu:local_pflichtschulungen. Vor dem Eigenbau der Pflichtschulungen Spike gegen tool_mucertify (K06). Alle Aufwände sind Schätzungen.",
+ "offene_punkte": [
+  "PDF/UA: Annahme, dass TCPDF (Kern) keine getaggten PDFs erzeugt, in Phase 3 mit veraPDF verifizieren; GPL-kompatible Alternative auswählen.",
+  "mod_customcert: Code-Annahme 'PDF wird bei Abruf neu erzeugt, nicht archiviert' (US-E08-002 AK3) mit Maintainer und Test bestätigen; Upstream-Bereitschaft für Archiv, Prüfseiten-Datenminimierung und Branding-Hook klären.",
+  "mod_customcert: 9 Security Advisories in 2026 (darunter CVE-2026-30884, kritisch): verbindlichen Patch-Prozess (GitHub-Advisory-Abo, Update-SLA) im Betrieb (E23) festlegen.",
+  "block_xp: Telemetrie 'usagereport' ab Werk an; per forced_plugin_settings dauerhaft deaktivieren und in Abnahme prüfen. Rangliste und Klarnamen ab Werk aus. Opt-out je Lernende (US-E08-006 AK2) fehlt vermutlich: mit Maintainer abstimmen.",
+  "local_recompletion: Code öffentlich unter GPL-3.0-or-later (Dateikopf) mit Privacy Provider, aber laut API kostenpflichtig (Marketplace US$25/year). Mit Maintainer Sponsoring/Kooperation klären.",
+  "local_kopere_recert: Code-Review und Gespräch mit Maintainer in Phase 3; bei positivem Ergebnis Wechsel von D zu B für die Archiv-/Reset-Logik in E11.",
+  "tool_dynamic_cohorts: 5.2/5.3-Freigabe fehlt laut API und version.php (supported [404, 501]); daher C (Upstream-Beitrag) statt B. Rückfrage bei Catalyst IT; K06 angleichen.",
+  "Open Badges 3.0: Stand MDL-82147/MDL-85622 nur über WebSearch-Sekundärquellen (Tracker gesperrt); direkten Kontakt zu Moodle HQ für Upstream-Beitrag aufnehmen.",
+  "Installationszahlen stammen aus dem Moodle Marketplace (Primärquelle, Abruf 2026-11-14); Feld 'art' daher 'Primärquelle Moodle Marketplace' gemäß popularitaet-methodik.md statt 'Sekundärquelle'.",
+  "Sicherheitshistorie aller Plugins außer mod_customcert, block_xp und tool_certificate nur über WebSearch ohne Treffer geprüft; moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert.",
+  "US-E08-008 (Lernrhythmus, R3) und US-E11-012 (Fortbildungspunkte, R2) sind nicht Must/MVP und hier nicht als Eigenentwicklung bewertet; in Release-Planung R2/R3 aufnehmen (Schätzung jeweils 5 bzw. 12 PT, nicht belastbar).",
+  "ADR-0007: Team-Sicht, Eskalation (E11-005/006) und Ranglisten nur nach dokumentierter Freigabe; Feature-Flags ab Werk aus.",
+  "Feld installationen.art: Schema erlaubt nur 'Sekundärquelle|nicht verifiziert'; hier 'Primärquelle Moodle Marketplace' gemäß popularitaet-methodik.md beibehalten, weil beide Schema-Werte sachlich falsch wären. Bei Zusammenführung einheitlich entscheiden.",
+  "Spike Pflichtschulungen: tool_mucertify/tool_muprog (K06) gegen Eigenbau neu:local_pflichtschulungen (60 PT) abwägen, bevor Entwicklung startet."
+ ],
+ "pruefung": {
+  "geprueft_am": "2026-11-14",
+  "korrekturen": [
+   "tool_dynamic_cohorts: Entscheidung B -> C (Upstream-Beitrag). B-Regel verletzt: laut API und version.php (master, supported [404, 501], raw.githubusercontent.com 2026-11-14) keine Unterstützung für 5.2/5.3. Aufwand 3 -> 5 PT (Schätzung inkl. Review-Runden). K06 führt das Plugin noch als B und muss angeglichen werden.",
+   "local_recompletion: privacy_api 'fehlt' -> 'metadata' (Privacy Provider im öffentlichen Repo nachgewiesen, raw.githubusercontent.com 2026-11-14); Lizenz 'nicht verifiziert' -> GPL-3.0-or-later laut Dateikopf, gpl_kompatibel null -> true; Preisangabe 'Standard' durch US$25/year (popularitaet.json) ersetzt. Entscheidung D bleibt (kostenpflichtig).",
+   "local_compliance: Preisangabe des Marketplace ergänzt (Pro Annual $49 USD/year, Abruf 2026-11-14).",
+   "mod_certificatebeautiful: Lizenzangabe unvollständig; ergänzt um Schriften mit Personal-Use-/Demo-Lizenz und mPDF (GPL-2.0-only) laut Evidenz. D bleibt.",
+   "block_xp: 'NVD' (Schwachstellendatenbank) in der Barrierefreiheitsprüfung zu 'Screenreader NVDA' korrigiert; fehlende LICENSE-Datei vermerkt; Telemetrie- und Ranglisten-Defaults im Code bestätigt.",
+   "neu:local_pflichtschulungen: Aufwand 45 -> 60 PT (Schätzung, Spanne 50 bis 70); Grobzerlegung: Zuweisung 5, Fristen 4, Zyklen/Archiv 10, Erinnerung 4, Eskalation 5, Team-Sicht 8, Zertifikatsgültigkeit 2, Compliance-Matrix 6, Privacy 2, Report Builder 3, Tests/CI 8, A11y/QA 3. Alternative tool_mucertify aus K06 als Spike ergänzt.",
+   "neu:core_badges_ob3: Aufwand 30 -> 45 PT (Schätzung); Kernbeitrag mit Signatur, Schlüsselverwaltung, Widerruf und HQ-Review ist mit 30 PT optimistisch.",
+   "mod_customcert: 9 GitHub Security Advisories per WebFetch bestätigt (keine Korrektur der Zahl), Herkunft der Patch-Versionen als Sekundärquelle gekennzeichnet.",
+   "Installationszahlen: 10 Einzelwerte (Plugin-Seiten) per curl marketplace.moodle.com am 2026-11-14 nachgeprüft, alle übereinstimmend; Top-192-Werte stimmen mit popularitaet.json überein. Feld 'art' weicht vom Schema-Enum ab, sachlich korrekt, als offener Punkt vermerkt.",
+   "Abgleich Versionen, Bezahlstatus und letztes Release aller 23 Drittplugins gegen plugin-verzeichnis.tsv und Evidenz-Datei: keine weiteren Abweichungen. Story-IDs alle in stories.csv vorhanden; alle Must-MVP-Stories aus E08 und E11 abgedeckt."
+  ],
+  "vollstaendigkeitspruefung": [
+   "block_completion_progress: Entscheidung A auf B angeglichen (Widerspruch zu K01 und K05).",
+   "Als Doppelbewertung markiert (Feld doppelbewertung, Primärbewertung in früherer Kategorie): block_completion_progress."
+  ]
+ }
+}

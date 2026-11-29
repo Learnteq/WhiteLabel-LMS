@@ -1,0 +1,204 @@
+{
+  "produkt": "MoodleCloud",
+  "hersteller": "Moodle Pty Ltd (Moodle HQ)",
+  "sitz": "Nicht verifiziert: Perth, Australien (Annahme; Herstellerseiten am Abrufdatum nicht erreichbar).",
+  "zielmarkt": "Fakt: Gehostetes Moodle LMS in festen Paketen für kleine Organisationen bis 750 Nutzer laut offizieller Preisseite. Annahme: Lehrende, kleine Schulen, Vereine, Kleinst-Bildungsanbieter.",
+  "stand": "2026-11-14",
+  "kurzprofil": "Kurzprofil. Fakt: MoodleCloud ist das Hosting-Angebot von Moodle HQ für Moodle LMS in Stufenpaketen (Starter, Mini, Small, Medium, Standard) mit Nutzer- und Speichergrenzen, kostenloser Testphase für Starter und Kursverkauf über Stripe ab Small. Preise werden öffentlich ausgewiesen, schwanken aber zwischen Seitenständen; konkrete Beträge daher nicht verifiziert. Hosting-Regionen laut Drittquelle AU (Sydney), EU (Irland), US (Oregon), nicht verifiziert. Bewertung: Einstiegsangebot ohne Mandantenfähigkeit und mit eingeschränkter Plugin-Freiheit (laut Wettbewerberangabe, nicht verifiziert); Konkurrenz für [PRODUKTNAME] nur im Kleinstsegment und als Preisanker.",
+  "kriterien": {
+    "K01": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Annahme: Standard-Moodle-LMS-Oberfläche.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K02": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Annahme: Moodle-LMS-Kernfunktionen.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K03": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Annahme: Moodle App mit planabhängigen Offline-Grenzen.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K04": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Annahme: Moodle-LMS-Kernfunktionen.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K05": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Annahme: nur Badges und Abschlussverfolgung des Kerns.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K06": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Annahme: Moodle-LMS-Report-Builder.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K07": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Annahme: KI-Subsystem des Moodle-LMS-Kerns; Freischaltung in MoodleCloud nicht belegt.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K08": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Annahme: keine Workplace-Funktionen wie Dynamic Rules oder Zertifizierungen.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K09": {
+      "bewertung": 2,
+      "befund": "Fakt (ältere Quelle aus der Moodle-3-Zeit): MoodleCloud erlaubt nur Kern-Themes und Kern-Plugins; Zusatz-Plugins und eigene Integrationen sind nicht installierbar. Annahme: LTI als Kernfunktion nutzbar; SAML2-SSO als Zusatz-Plugin daher nicht verfügbar. Nicht verifiziert: aktueller Stand 2026. Bewertung: Standards nur im Umfang des Kerns, keine Erweiterbarkeit.",
+      "staerken": [
+        "Kernstandards wie LTI und H5P (Annahme)"
+      ],
+      "schwaechen": [
+        "Keine Zusatz-Plugins",
+        "SSO-Optionen nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://packtpub.com/en-dk/product/moodle-theme-development-9781786463210/chapter/1-an-introduction-to-moodle-3-and-moodlecloud-1/section/learning-moodle-and-moodlecloud-ch01lvl1sec04",
+          "titel": "Learning Moodle and MoodleCloud (Fachbuchauszug, Moodle 3)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K10": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Keine Quelle zu Mandantenfähigkeit oder White-Label. Annahme: eine Instanz je Kunde, kein Mandantenmodell.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K11": {
+      "bewertung": 2,
+      "befund": "Fakt: Kursverkauf über Stripe-Integration in den Paketen Small, Medium und Standard; nicht in Starter und Mini. Bewertung: einfacher Bezahl-Einschreibeweg, kein Shop.",
+      "staerken": [
+        "Stripe-Bezahlung ab Small"
+      ],
+      "schwaechen": [
+        "Kein Kursverkauf in kleinen Paketen",
+        "Kein Shop"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.moodlecloud.com/pricing/",
+          "titel": "MoodleCloud Pricing: Online course creation made easy (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.moodlecloud.com/?p=857",
+          "titel": "What you need to know about MoodleCloud Plans (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K12": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Annahme: entspricht Moodle LMS (WCAG 2.2 AA Erklärung für den Kern); kein MoodleCloud-spezifischer ACR gefunden.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K13": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Drittquelle (Status pending) nennt Regionswahl AU (Sydney), EU (Irland), US (Oregon) bei Anmeldung. AVV, Subprozessoren und Drittlandtransfer nicht belegt.",
+      "staerken": [],
+      "schwaechen": [
+        "Keine Herstellerquelle zur Region abrufbar"
+      ],
+      "quellen": [
+        {
+          "url": "https://edit.tosdr.org/points/29197",
+          "titel": "ToS;DR Eintrag zu MoodleCloud Hosting-Regionen (Drittquelle, Status pending)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K14": {
+      "bewertung": 3,
+      "befund": "Fakt: Basis ist Moodle LMS unter GPLv3. Laut Drittanbieter-Anleitung ist ein Umzug von MoodleCloud auf eigenes Moodle möglich (Backup über den Support, Wartungsmodus). Nicht verifiziert: Site-Export als Zip mit Datenverzeichnis und SQL-Dump direkt über das Kundenportal (nur in gesperrter Forenquelle genannt). Bewertung: geringer Lock-in durch offene Basis, Wechsel aber vom Anbieter-Support abhängig.",
+      "staerken": [
+        "Offene Moodle-Basis",
+        "Umzug auf eigenes Hosting möglich"
+      ],
+      "schwaechen": [
+        "Export-Ablauf nicht herstellerseitig belegt",
+        "Keine Plugin-Freiheit"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.e-learndesign.scot/moodle-quick-guides/moodlecloud-to-moodle/",
+          "titel": "MoodleCloud to Moodle (Drittanbieter-Anleitung, Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K15": {
+      "bewertung": 4,
+      "befund": "Fakt: Öffentliche Preisseite mit Paketen nach Nutzerzahl und Speicher (Starter 50 Nutzer und 1 GB, Mini 100 und 2,5 GB, Small 200 und 5 GB, Medium 500 und 20 GB, Standard 750 und 50 GB), kostenlose Starter-Testphase ohne Kreditkarte; 2020 wurde zeitweise ein Paket bis 1000 Nutzer angekündigt. Nicht verifiziert: aktuelle Beträge, da verschiedene Seitenstände abweichende Jahrespreise zeigen. Bewertung: transparent und günstig, aber hart gedeckelt.",
+      "staerken": [
+        "Öffentliche Paketpreise",
+        "Testphase ohne Kreditkarte"
+      ],
+      "schwaechen": [
+        "Obergrenze 750 Nutzer",
+        "Aktuelle Beträge nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.moodlecloud.com/pricing/",
+          "titel": "MoodleCloud Pricing: Online course creation made easy (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.moodlecloud.com/?p=857",
+          "titel": "What you need to know about MoodleCloud Plans (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://moodle.com/news/new-moodlecloud-plans-1000-users",
+          "titel": "New MoodleCloud plans for up to 1000 users (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    }
+  },
+  "besondere_features": [
+    {
+      "feature": "Selbstbedienungs-Paketmodell",
+      "beschreibung": "Feste Pakete nach Nutzerzahl und Speicher mit Testphase ohne Kreditkarte.",
+      "quelle": "https://www.moodlecloud.com/pricing/",
+      "relevant_fuer_zielgruppe": "Kleine Bildungsanbieter, Schulen, Vereine"
+    },
+    {
+      "feature": "Stripe-Kursverkauf",
+      "beschreibung": "Bezahlte Einschreibung über Stripe ab Paket Small.",
+      "quelle": "https://www.moodlecloud.com/?p=857",
+      "relevant_fuer_zielgruppe": "Kleine Bildungsanbieter"
+    }
+  ],
+  "nicht_erreichbar": [
+    "https://moodle.com/solutions/moodlecloud/",
+    "https://moodlecloud.com/",
+    "https://www.moodlecloud.com/pricing/ (Volltext nicht abrufbar, nur Seitenauszug genutzt)",
+    "https://moodle.org/mod/forum/discuss.php?d=428084 (Domain gesperrt, nicht verwendet)"
+  ]
+}

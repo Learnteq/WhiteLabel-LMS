@@ -1,0 +1,1699 @@
+{
+ "kategorie": "K03 Kommunikation, Anwesenheit, Termine (Epic E09 plus Bezüge E02-011, E04-007, E11-004, E15-005)",
+ "stand": "2026-11-14",
+ "kern_abdeckung": "Fakten (kern-plugins-moodle-5.3.1.txt und Code MOODLE_503_STABLE auf raw.githubusercontent.com, Abruf 2026-11-14): Moodle 5.3.1 enthält mod_bigbluebuttonbn (Live-Sitzungen, US-E09-001), mod_forum mit Ankündigungsforum und Digest, block_news_items, Messaging mit Direkt- und Gruppenkonversationen, Ausgabeprozessoren popup, email, airnotifier, sms, Kommunikationsprovider matrix und customlink, Kalender mit iCal-Export und -Import, block_calendar_month, block_calendar_upcoming, Gruppenmodus, mod_data, mod_wiki, mod_choice, Fälligkeitsbenachrichtigungen mod_assign (assign_due_soon, assign_overdue, assign_due_digest). Nicht im Kern: Anwesenheitserfassung (US-E09-007), Terminbuchung/Sprechstunden (US-E09-010), Erreichbarkeitszeiten (US-E09-008), bidirektionales CalDAV (US-E09-004), per-Nutzer-Reset des Kalender-Tokens (US-E09-003 AK3; Token = sha1(userid . Passwort-Hash . Site-Salt)), Chat-Aktivität (mod_chat seit 5.0 nicht mehr im Kern, im Plugin-Verzeichnis nicht gelistet), Atto-Editor. Empfehlung: block_online_users im Preset deaktivieren (ADR-0007). Theme-Anteile (Kurs-Header-Ankündigung, Abo-Dialog, Forum-Optik, gruppierte Benachrichtigungen) sind Eigenarbeit im Boost-Child-Theme.",
+ "bewertungen": [
+  {
+   "komponente": "mod_attendance",
+   "name": "Attendance",
+   "kategorie": "Anwesenheit",
+   "installationen": {
+    "wert": 24309,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Dan Marsden / Catalyst IT (Repo github.com/danmarsden; ursprünglicher Autor Artem Andreev laut @copyright)",
+   "pflege": {
+    "letztes_release": "2026-11-12",
+    "letzter_commit": "2026-11-13",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (135/135), keine Lizenzdatei erkannt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht auditiert. Erfassungsseite ist eine große Tabelle mit Radiobuttons je Person und Status; Tastaturbedienung und Tabellenbeschriftung im Rahmen der WCAG-Prüfung zu testen (Annahme). QR-Code-Selbsterfassung braucht eine Alternative ohne Kamera (Passwort-Variante laut Sprachstring 'studentpassword' in lang/en/attendance.php vorhanden).",
+   "performance": "Nicht gemessen; Berichte über viele Sitzungen und Teilnehmende können groß werden (Annahme). Rotierender QR-Code nutzt Polling (Intervall-Einstellung rotateqrcodeinterval, Standard 15 s, settings.php).",
+   "codequalitaet": "10 PHPUnit-Dateien, 6 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 135/135 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: jquery.qrcode.js (MIT), CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2026081800 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Keine Anwesenheitsfunktion im Kern 5.3.1 (kern-plugins-moodle-5.3.1.txt). mod_bigbluebuttonbn protokolliert nur Raumbeitritte.",
+   "entscheidung": "B",
+   "begruendung": "Erfüllt alle Bündelkriterien: kostenlos, GPL, 5.0 bis 5.3 laut API, Release 2026-11-12, Privacy Provider metadata, keine CDN-Verweise, CI und Tests. Funktionen für US-E09-007 vorhanden (Code-Sichtung): 'Set status for all' (setallstatuses) für AK1, rotierender QR-Code mit Standard 15 s für AK2 (rotateqrcodeinterval). AK3 über Feature-Flag der Suite. Drittbibliothek jquery.qrcode.js (MIT) GPL-kompatibel. Prüfernachtrag (Fakt, raw.githubusercontent.com, Abruf 2026-11-14): Das Plugin wird je Moodle-Version in getrennten Branches gepflegt: master und MOODLE_503_STABLE (release 2026111201, requires 2026081800, supported [503, 503]), MOODLE_501_STABLE (release 2026042103, supported [501, 502]), MOODLE_500_STABLE (release 2025122105, supported [500, 500]). Die API-Angabe 5.0 bis 5.3 ist die Vereinigung über alle Releases; die Distribution muss je Zielversion den passenden Branch pinnen, der 5.0-Zweig erhielt zuletzt im Dezember 2025 ein Release. ADR-0007: Die Option \"Automatic marking\" (automark) markiert Teilnehmende anhand des ersten Kurszugriffs (lang/en/attendance.php, Zeilen 84 bis 87) und ist damit aktivitätsbasierte Verhaltensauswertung; im Preset deaktivieren bzw. sperren. In Unternehmens-Presets ist das Kurs-Flag ab Werk aus, Weitergabe von Anwesenheitsberichten an Führungskräfte nur nach dokumentierter Freigabe.",
+   "story_ids": [
+    "US-E09-007"
+   ],
+   "aufwand_pt": 5,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPL-3.0-or-later; mitgelieferte MIT-Bibliothek (jquery.qrcode.js) im NOTICE/Third-Party-Verzeichnis der Distribution nennen.",
+   "upstream_option": "Kein Fork. Fehlende Barrierefreiheitsbefunde und deutsche Strings (AMOS) als Upstream-Beiträge an das Repo danmarsden/moodle-mod_attendance; Aufwand 5 PT ist Schätzung für Preset (inkl. Sperre automark), Branch-Pinning für 5.0, 5.1/5.2 und 5.3, Barrierefreiheitsprüfung und Behat-Test im eigenen CI. Im Unternehmenskontext Anwesenheitsberichte nach ADR-0007 bewerten (Leistungskontrolle).",
+   "mvp": true,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "block_attendance",
+   "name": "Attendance (Block)",
+   "kategorie": "Anwesenheit",
+   "installationen": {
+    "wert": 3443,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Dan Marsden / Catalyst IT",
+   "pflege": {
+    "letztes_release": "2025-11-10",
+    "letzter_commit": "2026-08-25",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (5/5), keine Lizenzdatei erkannt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft; reiner Linkblock (Annahme: geringes Risiko).",
+   "performance": "Unkritisch, 5 PHP-Dateien (Evidenz-Skript 2026-11-14).",
+   "codequalitaet": "0 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 5/5 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2025041400 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Schnellzugriff auf mod_attendance; Navigation zur Aktivität leistet der Kern-Kursindex.",
+   "entscheidung": "D",
+   "begruendung": "Nur 5.0 und 5.1 laut API, Release 2025-11-10, keine PHPUnit-Tests. Komfortfunktion ohne Story-Bezug; mod_attendance ist über die Kursseite erreichbar.",
+   "story_ids": [
+    "US-E09-007"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine Maßnahme; bei Bedarf Maintainer zu 5.2/5.3-Release anfragen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_attendanceregister",
+   "name": "Attendance Register",
+   "kategorie": "Anwesenheit",
+   "installationen": {
+    "wert": 1888,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "CINECA (Repo CinecaElearning), Pflegeperson nicht verifiziert",
+   "pflege": {
+    "letztes_release": "2025-04-09",
+    "letzter_commit": "2017-12-07",
+    "bewertung": "verwaist"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (25/29), keine Lizenzdatei erkannt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "fehlt",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Berechnet Online-Zeiten aus Logdaten (Annahme laut Plugin-Zweck), potenziell teuer bei großen Logtabellen.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 25/29 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2014051200 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Keine; Funktion (Online-Zeit je Person) widerspricht ADR-0007.",
+   "entscheidung": "D",
+   "begruendung": "Keine 5.x-Unterstützung laut API, letzter Commit 2017-12-07, kein Privacy Provider, GPL-Header nur 25/29. Zweck (Verweildauer je Person) ist Verhaltensmonitoring und nach ADR-0007 ausgeschlossen.",
+   "story_ids": [
+    "US-E09-011"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_scheduler",
+   "name": "Scheduler",
+   "kategorie": "Terminbuchung",
+   "installationen": {
+    "wert": 5581,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Learnweb, Universität Münster (Repo learnweb), ursprünglich Henning Bostelmann",
+   "pflege": {
+    "letztes_release": "2026-08-05",
+    "letzter_commit": "2026-08-04",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (73/73), keine Lizenzdatei erkannt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht auditiert; Slot-Listen als Tabellen, Buchung per Button (Annahme). 12 Behat-Features decken Kernabläufe ab (Evidenz-Skript 2026-11-14).",
+   "performance": "Nicht gemessen; unkritisch erwartet (Annahme).",
+   "codequalitaet": "5 PHPUnit-Dateien, 12 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 73/73 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100712 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern hat keine Terminbuchung. Kalenderereignisse und Benachrichtigungen nutzt das Plugin über Kern-APIs (messageprovider bookingnotification, lang/en/scheduler.php).",
+   "entscheidung": "B",
+   "begruendung": "Kostenlos, GPL, Privacy metadata, keine CDN-Verweise, CI mit Testmatrix 4.5 bis 5.2 (CHANGES.md), plausibler Maintainer (Universität). Einschränkung: Unterstützung laut API und version.php ($plugin->supported = [500, 502]) nur bis 5.2, kein 5.3-Release (letztes Release 2026-08-05). Deckt US-E09-010 AK1 (Belegung, Bestätigung) und AK2 (Stornierung, guardtime) ab. Kein iCal-Anhang in Bestätigungen gefunden (grep mailtemplatelib.php), kein BigBlueButton-Link (AK3). Bündelung erst ab R2 und nur nach 5.3-Freigabe.",
+   "story_ids": [
+    "US-E09-010"
+   ],
+   "aufwand_pt": 8,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL-3.0-or-later; eigene Beiträge (iCal, BBB) ebenfalls GPL, Copyright bleibt bei Learnteq bzw. Beitragenden.",
+   "upstream_option": "Upstream vor Fork: 5.3-Kompatibilität prüfen und als PR beitragen, iCal-Anhang (AK1) und optionalen BBB-Raum (AK3) als PRs an learnweb/moodle-mod_scheduler. Aufwand 8 PT ist Schätzung (3 PT 5.3-Test, 2 PT iCal, 3 PT BBB-Option). Fallback mod_organizer.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "mod_organizer",
+   "name": "Organizer",
+   "kategorie": "Terminbuchung",
+   "installationen": {
+    "wert": 1399,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Academic Moodle Cooperation (AMC, österreichische Hochschulen)",
+   "pflege": {
+    "letztes_release": "2026-08-13",
+    "letzter_commit": "2026-08-17",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (69/69), keine Lizenzdatei erkannt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "0 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 69/69 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2026042000 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Wie mod_scheduler; keine Kernfunktion.",
+   "entscheidung": "D",
+   "begruendung": "Erfüllt Basiskriterien (GPL, Privacy metadata, CI), aber nur 1 Behat-Feature und 0 PHPUnit-Dateien; aktueller Stand im Repo verlangt requires 2026042000 (Moodle 5.2, Annahme anhand der Versionsnummer), API nennt 5.0 bis 5.2, kein 5.3. Funktional überlappt es mit mod_scheduler; zwei Buchungsmodule erhöhen Pflegeaufwand.",
+   "story_ids": [
+    "US-E09-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Fallback, falls mod_scheduler 5.3 nicht erreicht; dann Gespräch mit AMC.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_booking",
+   "name": "Booking",
+   "kategorie": "Terminbuchung / Veranstaltungen",
+   "installationen": {
+    "wert": 1579,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Wunderbyte GmbH (Wien), Repo https://github.com/Wunderbyte-GmbH/moodle-mod_booking",
+   "pflege": {
+    "letztes_release": "2026-11-05",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": true,
+   "lizenz": "GPL-3.0 (Lizenzdatei LICENSE im Repo github.com/Wunderbyte-GmbH/moodle-mod_booking, Branch main; Dateiheader \"GNU GPL v3 or later\"; raw.githubusercontent.com, Abruf 2026-11-14). Pro-Funktionen laut README Abschnitt \"Features in PRO version\" kostenpflichtig, deren Lizenzbedingungen nicht verifiziert.",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt; https://moodle.org/plugins/mod_booking nur als Suchtreffer"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "Nicht mit dem Evidenz-Skript geprüft (API nennt kein Repo). Stichprobe im GitHub-Repo main (raw.githubusercontent.com, Abruf 2026-11-14): classes/privacy/provider.php implementiert core_privacy\\local\\metadata\\provider; version.php: requires 2024100700, supported [405, 503], release 10.0.8. Tests und CI nicht geprüft.",
+   "kern_ueberschneidung": "Veranstaltungsbuchung mit Kontingenten, keine Kernfunktion; für Story-Umfang (Sprechstunden) überdimensioniert.",
+   "entscheidung": "D",
+   "begruendung": "API 2026-11-14 kennzeichnet das Plugin als kostenpflichtig; das GitHub-Repo enthält eine GPL-3.0-Lizenzdatei, die README listet \"Features in PRO version\" (Freemium-Modell, raw.githubusercontent.com, Abruf 2026-11-14). Privacy Provider metadata ist vorhanden (Korrektur der Prüfung). Ausschlussgrund bleibt die Projektregel: keine kostenpflichtigen Plugins bzw. Plugins mit Bezahlfunktionen bündeln. Zudem für den Story-Umfang (Sprechstunden, Could/R2) überdimensioniert.",
+   "story_ids": [
+    "US-E09-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Nicht gebündelt. Freie Basis GPL-3.0; Lizenz und Bezug der Pro-Funktionen nicht verifiziert.",
+   "upstream_option": "Für Kunden mit Veranstaltungsmanagement als separat lizenzierbare Integration dokumentieren, nicht Teil der Distribution.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_facetoface",
+   "name": "Facetoface",
+   "kategorie": "Präsenzveranstaltungen",
+   "installationen": {
+    "wert": 1440,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Catalyst IT",
+   "pflege": {
+    "letztes_release": "2025-12-18",
+    "letzter_commit": "2026-08-25",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei), GPL-Header 84/84",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "12 PHPUnit-Dateien, 5 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 84/84 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2023100900 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Präsenztermine mit Anmeldung; Kern hat keine Entsprechung.",
+   "entscheidung": "D",
+   "begruendung": "Keine 5.x-Unterstützung laut API (höchstens 4.5, Release 2025-12-18). Ansonsten solide (Privacy metadata, GPL-3.0-Lizenzdatei, 12 PHPUnit, CI). Keine Story verlangt Präsenzseminarverwaltung im MVP.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Bei späterem Bedarf (Präsenzschulungen im Unternehmen) Catalyst nach 5.x-Planung fragen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_icalsender",
+   "name": "iCalSender",
+   "kategorie": "Termine / Kalender",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in Marketplace-Top-192 (popularitaet.json, Untergrenze 1309 Sites); keine Sekundärquelle gefunden",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Mario Vitale, tutorrio (laut @copyright)",
+   "pflege": {
+    "letztes_release": "2026-08-18",
+    "letzter_commit": "2026-08-19",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (19/19), keine Lizenzdatei erkannt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Keine eigene Oberfläche außer Einstellungen; E-Mails mit ICS-Anhang (Annahme: unkritisch).",
+   "performance": "Löst bei jedem Kurs-Kalenderereignis E-Mails an alle Eingeschriebenen aus (README); bei großen Kursen Last auf Mail-Relay (Annahme).",
+   "codequalitaet": "4 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 19/19 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2021051704.00 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern bietet iCal-Export und Abo-URL (calendar/export.php), aber keine ICS-Einladungen per E-Mail.",
+   "entscheidung": "D",
+   "begruendung": "Reife laut version.php MATURITY_BETA, nur 5.0 bis 5.2, Single-Maintainer-Firma. Massen-E-Mails mit ICS bei jedem Termin widersprechen US-E02-011 (gebündelte Benachrichtigungen). Abo-URL (US-E09-003) reicht für MVP.",
+   "story_ids": [
+    "US-E09-003",
+    "US-E09-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Idee (ICS-Anhang) besser direkt in mod_scheduler upstream einbringen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_mail",
+   "name": "Mail",
+   "kategorie": "Nachrichten",
+   "installationen": {
+    "wert": 3961,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Marc Català, Albert Gasset (README); Version 2.0 gefördert durch UNIMOODLE/NextGenerationEU",
+   "pflege": {
+    "letztes_release": "2026-10-05",
+    "letzter_commit": "2026-10-05",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (60/60), keine Lizenzdatei erkannt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft; eigene Svelte-Oberfläche (svelte/build) neben Kern-Messaging bedeutet zweites UI-Muster, das separat WCAG-geprüft werden muss (Annahme).",
+   "performance": "Nicht gemessen; eigenes Frontend-Bundle (Svelte/Vite) zusätzlich zum Kern-JS (Annahme).",
+   "codequalitaet": "19 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 60/60 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern-Messaging (message/, Konversationen privat und Gruppe, MESSAGE_CONVERSATION_TYPE_GROUP in message/classes/api.php MOODLE_503_STABLE) plus Benachrichtigungen per popup, email, airnotifier deckt Direktnachrichten ab.",
+   "entscheidung": "A",
+   "begruendung": "Plugin selbst wäre bündelfähig (GPL-Header 60/60; eine Lizenzdatei LICENSES erkannte das Evidenz-Skript nicht, Angabe daher nicht verifiziert, 5.0 bis 5.3, Release 2026-10-05, Privacy metadata, 19 PHPUnit-Dateien; kein GitHub-Actions-CI, da GitLab). Aber US-E09-008 legt Kern-Messaging als Basis fest; ein paralleles Postfachsystem verdoppelt Kommunikationskanäle, Benachrichtigungseinstellungen und Barrierefreiheitsprüfung. Kern reicht.",
+   "story_ids": [
+    "US-E09-008",
+    "US-E02-011"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Bei Kundenwunsch nach E-Mail-ähnlichem Postfach erneut prüfen (gute Kandidatur für B ab R2).",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_quickmail",
+   "name": "Quickmail",
+   "kategorie": "Nachrichten / Massenmail",
+   "installationen": {
+    "wert": 3347,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Louisiana State University (lsuonline)",
+   "pflege": {
+    "letztes_release": "2026-01-07",
+    "letzter_commit": "2026-01-07",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (245/245), keine Lizenzdatei erkannt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "fehlt",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "48 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 245/245 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2022041900 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Nachricht an ausgewählte Teilnehmende über Teilnehmerseite, Ankündigungsforum mit Sofortversand.",
+   "entscheidung": "D",
+   "begruendung": "Keine 5.x-Unterstützung laut API (bis 4.5), kein Privacy Provider (Evidenz-Skript 2026-11-14), obwohl personenbezogene Nachrichten gespeichert werden. Funktion durch Kern abgedeckt.",
+   "story_ids": [
+    "US-E09-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_clampmail",
+   "name": "CLAMPMail",
+   "kategorie": "Nachrichten / Massenmail",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in Marketplace-Top-192 (popularitaet.json, Untergrenze 1309 Sites); keine Sekundärquelle gefunden",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "CLAMP (Collaborative Liberal Arts Moodle Project), Fork von Quickmail (LSU)",
+   "pflege": {
+    "letztes_release": "2026-10-06",
+    "letzter_commit": "2026-10-06",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (29/29), keine Lizenzdatei erkannt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft; 8 Behat-Features (Evidenz-Skript 2026-11-14).",
+   "performance": "Unkritisch erwartet (Annahme).",
+   "codequalitaet": "2 PHPUnit-Dateien, 8 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 29/29 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern deckt Kursrundmails über Ankündigungsforum (Sofortversand) und Teilnehmerseite (Nachricht an Auswahl) ab.",
+   "entscheidung": "A",
+   "begruendung": "Bündelfähig (5.0 bis 5.3, Privacy metadata, CI), aber E-Mail-Versand am Messaging-System vorbei unterläuft Nutzerpräferenzen aus US-E02-011 und doppelt US-E09-005. Kern reicht.",
+   "story_ids": [
+    "US-E09-005",
+    "US-E02-011"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_messageteacher",
+   "name": "Message My Teacher",
+   "kategorie": "Nachrichten",
+   "installationen": {
+    "wert": 1358,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Mark Johnson",
+   "pflege": {
+    "letztes_release": "2025-04-14",
+    "letzter_commit": "2025-04-14",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (15/15), keine Lizenzdatei erkannt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Unkritisch.",
+   "codequalitaet": "0 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 15/15 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2025041400 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Kurskontakte (coursecontact) auf Kursübersicht, Profil-Link 'Nachricht senden', Messaging-Drawer.",
+   "entscheidung": "A",
+   "begruendung": "Nur 5.0 laut API, letzter Commit 2025-04-14, null_provider. Funktion (Lehrende anschreiben) im Kern vorhanden; Einstieg im Kurs-Header gehört ins Theme.",
+   "story_ids": [
+    "US-E09-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_people",
+   "name": "People",
+   "kategorie": "Nachrichten / Kurskontakte",
+   "installationen": {
+    "wert": 1689,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Alexander Bias, moodle-an-hochschulen e.V. (Ulm)",
+   "pflege": {
+    "letztes_release": "2026-11-10",
+    "letzter_commit": "2026-11-10",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei), GPL-Header 9/9",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft; einfache Liste (Annahme).",
+   "performance": "Unkritisch.",
+   "codequalitaet": "1 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 9/9 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2026100500 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern zeigt Kurskontakte auf der Kursübersicht und die Teilnehmerseite.",
+   "entscheidung": "D",
+   "begruendung": "Erfüllt alle Bündelkriterien (5.0 bis 5.3, Release 2026-11-10, GPL-3.0, CI, null_provider zulässig da keine Speicherung). Keine Story verlangt den Block; Lehrendenkontakt im Kurs-Header (Theme) ist der geplante Weg. Nicht bündeln, um die Suite klein zu halten.",
+   "story_ids": [
+    "US-E09-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Bei Kundenwunsch als B nachrüstbar ohne Anpassung.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_contact",
+   "name": "Contact Form",
+   "kategorie": "Kontakt / Support",
+   "installationen": {
+    "wert": 4809,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Michael Milette, TNG Consulting",
+   "pflege": {
+    "letztes_release": "2026-05-16",
+    "letzter_commit": "2026-05-15",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei), GPL-Header 6/6",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft; erzeugt Formulare über Filter-Shortcodes (Annahme).",
+   "performance": "Unkritisch.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 6/6 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2019052000 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3 enthält Kontaktformular zum Site-Support (user/contactsitesupport.php, seit 4.0, Annahme nicht im Code geprüft).",
+   "entscheidung": "D",
+   "begruendung": "Bündelfähig (5.0 bis 5.3, GPL-3.0, null_provider). Kein Bezug zu E09; Support-Kontakt gehört zur Kategorie Betrieb/Support. Keine Doppelfunktion zum Kern bündeln.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "An Kategorie Support/Betrieb übergeben.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_mailtest",
+   "name": "Moodle eMail Test",
+   "kategorie": "E-Mail-Betrieb",
+   "installationen": {
+    "wert": 11398,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Michael Milette, TNG Consulting",
+   "pflege": {
+    "letztes_release": "2026-04-21",
+    "letzter_commit": "2026-04-23",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei), GPL-Header 7/7",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Admin-Werkzeug, nicht geprüft.",
+   "performance": "Unkritisch.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 7/7 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2013040500 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern enthält 'Test outgoing mail configuration' (Fakt: public/admin/testoutgoingmailconf.php in MOODLE_503_STABLE vorhanden, HTTP 200, raw.githubusercontent.com, Abruf 2026-11-14).",
+   "entscheidung": "A",
+   "begruendung": "Bündelfähig (5.0 bis 5.3, GPL-3.0), aber Kern-Testseite plus Betriebsmonitoring (E23) reichen für Testversand (US-E15-005 AK3 verlangt Testversand gebrandeter Mails, das ist Teil des eigenen E-Mail-Vorlagen-Plugins). Im SaaS betreibt Learnteq das Mail-Relay selbst.",
+   "story_ids": [
+    "US-E15-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Als internes Betriebswerkzeug nutzbar, nicht in Kundendistribution.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_reminders",
+   "name": "Event Reminders",
+   "kategorie": "Benachrichtigungen / Erinnerungen",
+   "installationen": {
+    "wert": 3348,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Isuru Madushanka Weerarathna (Einzelperson)",
+   "pflege": {
+    "letztes_release": "2025-08-24",
+    "letzter_commit": "2025-08-24",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (30/30), keine Lizenzdatei erkannt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "E-Mail-/Nachrichtentexte, nicht geprüft.",
+   "performance": "Cron-basiert, nicht gemessen.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 30/30 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2018051700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3: mod_assign sendet assign_due_soon, assign_overdue, assign_due_digest (mod/assign/db/messages.php, MOODLE_503_STABLE); Fristen in Timeline-Block und Kalender.",
+   "entscheidung": "D",
+   "begruendung": "Nur 5.0 laut API, letztes Release 2025-08-24, requires 2018051700, keine Tests, null_provider obwohl Erinnerungen an Personen versendet werden (Versandprotokoll nicht geprüft). Kriterium aktuelle Versionen verfehlt. Pflichtschulungs-Erinnerungen (US-E11-004) liegen im eigenen E11-Plugin.",
+   "story_ids": [
+    "US-E11-004",
+    "US-E04-007"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Kein Fork; Erinnerungslogik im E11-Plugin über Kern Message API umsetzen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_reengagement",
+   "name": "Reengagement",
+   "kategorie": "Benachrichtigungen / Erinnerungen",
+   "installationen": {
+    "wert": 4629,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Catalyst IT",
+   "pflege": {
+    "letztes_release": "2024-08-13",
+    "letzter_commit": "2026-02-27",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (28/28), keine Lizenzdatei erkannt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "1 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 28/28 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024081000 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Teilweise über Kern-Benachrichtigungen bei Fristen.",
+   "entscheidung": "D",
+   "begruendung": "Keine 5.x-Unterstützung laut API (bis 4.4, Release 2024-08-13), obwohl letzter Commit 2026-02-27. Kriterium nicht erfüllt.",
+   "story_ids": [
+    "US-E08-008",
+    "US-E11-004"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Catalyst zu 5.x-Release fragen; erneute Prüfung zu R3.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_pulse",
+   "name": "Pulse",
+   "kategorie": "Benachrichtigungen / Erinnerungen",
+   "installationen": {
+    "wert": 1440,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "bdecent gmbh",
+   "pflege": {
+    "letztes_release": "2025-11-19",
+    "letzter_commit": "2026-08-14",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei), GPL-Header 64/64",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "3 PHPUnit-Dateien, 4 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 64/64 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Teilweise Kern-Benachrichtigungen.",
+   "entscheidung": "D",
+   "begruendung": "Nur 5.0 laut API. README bewirbt kostenpflichtige Erweiterung PulsePro (Presets, Reaktionen, Berichte); Open-Core-Modell erschwert White-Label-Bündelung. Kriterium aktuelle Versionen verfehlt.",
+   "story_ids": [
+    "US-E11-004"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_moodleoverflow",
+   "name": "Moodleoverflow",
+   "kategorie": "Forum",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in Marketplace-Top-192 (popularitaet.json, Untergrenze 1309 Sites); keine Sekundärquelle gefunden",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnweb, Universität Münster",
+   "pflege": {
+    "letztes_release": "2026-07-07",
+    "letzter_commit": "2026-11-13",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei), GPL-Header 128/128",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft; 17 Behat-Features (Evidenz-Skript 2026-11-14).",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "19 PHPUnit-Dateien, 17 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 128/128 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700.00 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "mod_forum im Kern (Diskussionen, Frage-und-Antwort-Typ, Bewertung, Zusammenfassungsbericht forum/report/summary).",
+   "entscheidung": "D",
+   "begruendung": "Qualität gut (GPL-3.0, Privacy metadata, CI, 19 PHPUnit), aber API und version.php nur 5.0 bis 5.2 ($plugin->supported = [405, 502]). Keine Story verlangt Frage-Antwort-Voting; US-E09-006 wird mit mod_forum und Theme umgesetzt.",
+   "story_ids": [
+    "US-E09-006"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine; bei Hochschulkunden ab R2 neu prüfen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_board",
+   "name": "Board - collaboration post-it board activity for Moodle",
+   "kategorie": "Kollaboration",
+   "installationen": {
+    "wert": 4289,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Brickfield Education Labs (Irland), Anbieter von Barrierefreiheitswerkzeugen",
+   "pflege": {
+    "letztes_release": "2026-11-09",
+    "letzter_commit": "2026-11-09",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (115/115), keine Lizenzdatei erkannt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "README erklärt Konformität mit WCAG 2.2 AA, Tastaturzugang, Fokusindikatoren, prefers-reduced-motion und forced-colors (Selbstauskunft, nicht auditiert).",
+   "performance": "Nicht gemessen; Echtzeit-Aktualisierung per Polling (Annahme).",
+   "codequalitaet": "33 PHPUnit-Dateien, 14 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 115/115 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: jQuery UI - Sortable Only (GPL), CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern hat keine Pinnwand; mod_data, mod_wiki, mod_forum decken Gruppenbereich (US-E09-009) laut Story ab.",
+   "entscheidung": "B",
+   "begruendung": "Erfüllt alle Bündelkriterien: 5.0 bis 5.3, Release 2026-11-09, Privacy metadata, 33 PHPUnit, 14 Behat, CI, keine CDN-Verweise, jQuery UI Sortable (GPL). Einschränkung: Einstellung allowyoutube ist standardmäßig 1 (settings.php); YouTube-Einbettung lädt externe Inhalte und muss im Preset auf 0 stehen. Optional ab R2 für Gruppenarbeit.",
+   "story_ids": [
+    "US-E09-009"
+   ],
+   "aufwand_pt": 2,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL-3.0-or-later; jQuery UI (GPL/MIT) im Third-Party-Verzeichnis nennen.",
+   "upstream_option": "Kein Fork. Vorschlag upstream: allowyoutube standardmäßig aus oder Zwei-Klick-Einbettung. Aufwand 2 PT ist Schätzung für Preset und Prüfung.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "mod_kanban",
+   "name": "Kanban board",
+   "kategorie": "Kollaboration",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in Marketplace-Top-192 (popularitaet.json, Untergrenze 1309 Sites); keine Sekundärquelle gefunden",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "ISB Bayern / ByCS (Repo bycs-lp)",
+   "pflege": {
+    "letztes_release": "2026-11-03",
+    "letzter_commit": "2026-11-10",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei), GPL-Header 45/45",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht auditiert; Drag-and-drop-Karten brauchen Tastaturalternative (Annahme, zu prüfen).",
+   "performance": "Live-Aktualisierung per Polling, Intervall liveupdatetime (settings.php).",
+   "codequalitaet": "8 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 45/45 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2022112800 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Keine Kanban-Funktion im Kern.",
+   "entscheidung": "B",
+   "begruendung": "Erfüllt alle Bündelkriterien: 5.0 bis 5.3, Release 2026-11-03, GPL-3.0-Lizenzdatei, Privacy metadata, CI, keine CDN-Verweise; öffentlicher Träger als Maintainer. Gruppen- und persönliche Boards (README, FEATURE_GROUPS) passen zu US-E09-009. Optional ab R2, nur nach Barrierefreiheitstest.",
+   "story_ids": [
+    "US-E09-009"
+   ],
+   "aufwand_pt": 3,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL-3.0; keine Drittbibliotheken laut Evidenz-Skript.",
+   "upstream_option": "Barrierefreiheitsfunde (Tastatur-Verschieben) als Beitrag an bycs-lp statt Fork. Aufwand 3 PT ist Schätzung inkl. A11y-Test.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "mod_jitsi",
+   "name": "Jitsi",
+   "kategorie": "Live-Sitzung",
+   "installationen": {
+    "wert": 3407,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Sergio Comerón Sánchez-Paniagua",
+   "pflege": {
+    "letztes_release": "2026-11-08",
+    "letzter_commit": "2026-11-08",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei), GPL-Header 163/163",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "13 PHPUnit-Dateien, 4 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 163/163 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: Google api client (Google), CDN-Verweise: ajax.googleapis, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "mod_bigbluebuttonbn ist Kern (seit 4.0) und deckt US-E09-001 ab.",
+   "entscheidung": "D",
+   "begruendung": "CDN-Verweis ajax.googleapis und gebündelter Google API Client (YouTube-Streaming) laut Evidenz-Skript; Kernfunktion BBB vorhanden. Kein Mehrwert gegenüber Kern, zusätzlicher Datenschutzaufwand.",
+   "story_ids": [
+    "US-E09-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_zoom",
+   "name": "Zoom meeting",
+   "kategorie": "Live-Sitzung",
+   "installationen": {
+    "wert": 10648,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo jrchamp (Community-Pflege, ursprünglich UC Regents)",
+   "pflege": {
+    "letztes_release": "2026-11-06",
+    "letzter_commit": "2026-11-06",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei), GPL-Header 65/65",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "7 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 65/65 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2019052000 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "BBB im Kern.",
+   "entscheidung": "D",
+   "begruendung": "Plugin selbst GPL und gepflegt, setzt aber proprietären US-SaaS Zoom voraus; widerspricht Hosting DE/EU und Open-Source-Ausrichtung. Kern-BBB deckt US-E09-001.",
+   "story_ids": [
+    "US-E09-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine; Kunden können es selbst verantworten (nicht im SaaS).",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_msteams",
+   "name": "MS Teams Meeting",
+   "kategorie": "Live-Sitzung",
+   "installationen": {
+    "wert": 1724,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Center for Learning Management (lernmanagement.at)",
+   "pflege": {
+    "letztes_release": "2025-06-11",
+    "letzter_commit": "2025-10-07",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (23/23), keine Lizenzdatei erkannt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 23/23 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2014051200 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "BBB im Kern; Kern-Kommunikationsprovider customlink kann Teams-Links an Kurse hängen.",
+   "entscheidung": "D",
+   "begruendung": "Nur 5.0, keine Tests, proprietärer Dienst. Kern reicht für Verlinkung.",
+   "story_ids": [
+    "US-E09-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "atto_teamsmeeting",
+   "name": "Teams Meeting (atto editor)",
+   "kategorie": "Live-Sitzung",
+   "installationen": {
+    "wert": 3151,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Enovation Solutions",
+   "pflege": {
+    "letztes_release": "2026-11-05",
+    "letzter_commit": "2026-11-05",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei), GPL-Header 44/44",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: https://www.rapid7.com/db/vulnerabilities/moodle-cve-2024-25980/ , https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2024-1439/ (nur Kern-CVEs gefunden); moodle.org/security und NVD aus der Umgebung gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "2 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 44/44 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Atto ist nicht mehr Teil des Kerns 5.3.1 (kein Eintrag lib/editor/atto in kern-plugins-moodle-5.3.1.txt); TinyMCE ist Standard.",
+   "entscheidung": "D",
+   "begruendung": "Keine 5.x-Unterstützung laut API, Atto-Plugin ohne Editor im Kern 5.3, proprietärer Dienst.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_bigbluebuttonbn",
+   "name": "BigBlueButton (Kern)",
+   "kategorie": "Live-Sitzung",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernmodul seit Moodle 4.0; die Marketplace-Zahl 3327 (https://marketplace.moodle.com/?s=aggsites&p=4) betrifft das alte Drittplugin und ist für das Kernmodul nicht anwendbar (popularitaet-methodik.md)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "5.3.1 (Build 20261112)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kern, abgedeckt durch Moodle-Sicherheitsprozess und Minor-Releases; aktuelle MSA-Liste nicht abrufbar (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "BBB-Client und Moodle-Aktivität im Kern; WCAG-Konformität des BBB-Clients separat beim Betrieb prüfen (nicht verifiziert).",
+   "performance": "Last liegt auf dem BBB-Server (SaaS, US-E09-002), Moodle-seitig unkritisch (Annahme).",
+   "codequalitaet": "Kernmodul, Version 2026100500 in MOODLE_503_STABLE (public/mod/bigbluebuttonbn/version.php, raw.githubusercontent.com, Abruf 2026-11-14).",
+   "kern_ueberschneidung": "Ist Kern.",
+   "entscheidung": "A",
+   "begruendung": "Deckt US-E09-001 (Termin im Kalender, 1-Klick-Beitritt, Aufzeichnungen mit Kursrechten). Aufzeichnungshinweis (AK3) ist Funktion des BBB-Servers. Marketplace-Zahl 3327 betrifft das alte Drittplugin (popularitaet-methodik.md). Serverbetrieb DE als SaaS (US-E09-002).",
+   "story_ids": [
+    "US-E09-001",
+    "US-E09-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine, Kernbestandteil.",
+   "upstream_option": "Fehler im Kern upstream melden; keine Abweichung vom Kern.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "mod_forum",
+   "name": "Forum inkl. Ankündigungen (Kern)",
+   "kategorie": "Forum / Ankündigungen",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernbestandteil Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt), Installationszahl nicht anwendbar",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "5.3.1 (Build 20261112)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kern, abgedeckt durch Moodle-Sicherheitsprozess und Minor-Releases; aktuelle MSA-Liste nicht abrufbar (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kern-Forum mit Inline-Antwort; Darstellung von Autor, Datum und Ebene für Screenreader im Theme prüfen (US-E09-006 AK3, Annahme).",
+   "performance": "Kern; Digest-Versand über Cron.",
+   "codequalitaet": "Kernmodul (MOODLE_503_STABLE).",
+   "kern_ueberschneidung": "Ist Kern: Ankündigungsforum, Option Sofortversand ohne Bearbeitungsfrist (mailnow; Fakt: Feld in public/mod/forum/lib.php und public/mod/forum/classes/local/entities/post.php, MOODLE_503_STABLE, raw.githubusercontent.com, Abruf 2026-11-14), Inline-Antwort, Entwurfsspeicherung des Editors, Forum-Digest.",
+   "entscheidung": "A",
+   "begruendung": "Deckt US-E09-005 AK2 und AK5 sowie US-E09-006 funktional; Kurs-Header-Schaltfläche, schließbarer Hinweis und Forum-Optik sind Theme-Arbeit (siehe neu:theme_kommunikation_overrides).",
+   "story_ids": [
+    "US-E09-005",
+    "US-E09-006",
+    "US-E09-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine, Kernbestandteil.",
+   "upstream_option": "Keine Kernänderung.",
+   "mvp": true,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "core_calendar",
+   "name": "Kalender und iCal-Export (Kern)",
+   "kategorie": "Termine / Kalender",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernbestandteil Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt), Installationszahl nicht anwendbar",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "5.3.1 (Build 20261112)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kern, abgedeckt durch Moodle-Sicherheitsprozess und Minor-Releases; aktuelle MSA-Liste nicht abrufbar (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kern-Kalender; Abo-Dialog mit Kopier-Button ist Theme-Arbeit.",
+   "performance": "Kern.",
+   "codequalitaet": "Kern (public/calendar/lib.php, MOODLE_503_STABLE).",
+   "kern_ueberschneidung": "Ist Kern: iCal-Export und Abo-URL (calendar/export.php), iCal-Import über Kalenderabonnement. Abo-Token = sha1(userid . Passwort-Hash . calendar_exportsalt) (calendar_get_export_token, public/calendar/lib.php Zeile 3403 bis 3406). Ein Nutzer kann sein Token nur indirekt über Passwortwechsel ändern, Admins nur global über den Salt (MDL-74489, Sekundärquelle https://tracker-old.moodle.org/browse/MDL-74489 via WebSearch).",
+   "entscheidung": "A",
+   "begruendung": "Deckt US-E09-003 AK1 und AK2. AK3 (individuelles Zurücksetzen) nicht abgedeckt, besonders bei SSO-Konten ohne lokales Passwort (Annahme). Lücke über neu:local_kalenderabo, bevorzugt als Upstream-Beitrag. Bidirektionales CalDAV (US-E09-004) fehlt im Kern.",
+   "story_ids": [
+    "US-E09-003",
+    "US-E09-004"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine, Kernbestandteil.",
+   "upstream_option": "Per-Nutzer-Token-Reset als MDL-Vorschlag einreichen (Tracker gesperrt, Existenz eines Tickets nicht verifiziert).",
+   "mvp": true,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "core_message",
+   "name": "Messaging und Benachrichtigungen (Kern)",
+   "kategorie": "Nachrichten / Benachrichtigungen",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernbestandteil Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt), Installationszahl nicht anwendbar",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "5.3.1 (Build 20261112)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kern, abgedeckt durch Moodle-Sicherheitsprozess und Minor-Releases; aktuelle MSA-Liste nicht abrufbar (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kern-Drawer; aria-live für Zähler (US-E02-011 AK2) im Theme prüfen (Annahme).",
+   "performance": "Kern.",
+   "codequalitaet": "Kern (public/message/classes/api.php, MOODLE_503_STABLE).",
+   "kern_ueberschneidung": "Ist Kern: Direkt- und Gruppenkonversationen, Ausgabe popup, email, airnotifier (Push), sms (kern-plugins-moodle-5.3.1.txt), Benachrichtigungseinstellungen je Nutzer, Fälligkeitsbenachrichtigungen mod_assign. block_online_users im Kern zeigt Online-Status und widerspricht ADR-0007; im Preset deaktivieren.",
+   "entscheidung": "A",
+   "begruendung": "Basis für US-E09-008, US-E02-011, US-E04-007. Gruppierung nach Kurs (US-E02-011 AK1) ist Theme-Arbeit; Erreichbarkeitszeiten (US-E09-008) fehlen im Kern.",
+   "story_ids": [
+    "US-E09-008",
+    "US-E02-011",
+    "US-E04-007",
+    "US-E09-011"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine, Kernbestandteil.",
+   "upstream_option": "Keine Kernänderung; Push über airnotifier nur nach Datenschutzbewertung E19.",
+   "mvp": true,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "communication_matrix",
+   "name": "Kommunikationsprovider Matrix (Kern)",
+   "kategorie": "Chat / Kommunikation",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernbestandteil Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt), Installationszahl nicht anwendbar",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "5.3.1 (Build 20261112)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kern, abgedeckt durch Moodle-Sicherheitsprozess und Minor-Releases; aktuelle MSA-Liste nicht abrufbar (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Chat findet im externen Matrix-Client (z. B. Element) statt; Barrierefreiheit des Clients nicht verifiziert.",
+   "performance": "Kernseitig Synchronisation per Ad-hoc-Tasks; Last auf Matrix-Homeserver (Annahme).",
+   "codequalitaet": "Kern, Version 2026100500 (public/communication/provider/matrix/version.php, MOODLE_503_STABLE, Abruf 2026-11-14).",
+   "kern_ueberschneidung": "Ist Kern: Kurs- und Gruppenräume auf Matrix-Homeserver; Alternative communication_customlink für beliebige Raum-Links.",
+   "entscheidung": "A",
+   "begruendung": "Kein Story-Bedarf im MVP; mod_chat ist seit 5.0 nicht mehr im Kern (fehlt in kern-plugins-moodle-5.3.1.txt und im Plugin-Verzeichnis). Matrix wäre der Open-Source-konforme Chat-Weg, erfordert aber eigenen Homeserver in DE (SaaS-Aufwand nicht geschätzt). Standard aus, Freischaltung je Instanz ab R2 nach Bedarf.",
+   "story_ids": [
+    "US-E09-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, Kernbestandteil.",
+   "upstream_option": "Kern verwenden; Homeserver-Betrieb als SaaS-Option prüfen.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:theme_kommunikation_overrides",
+   "name": "Theme-Anteile Kommunikation und Termine",
+   "kategorie": "Theme",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neu; Security-Review und Abhängigkeitsprüfung in CI geplant.",
+    "quelle": "nicht anwendbar"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Ziel WCAG 2.2 AA: zugänglicher Name 'Ankündigung schließen', Fokus auf Kursüberschrift, aria-live polite für Zähler, Screenreader-Texte für Forumsebenen.",
+   "performance": "Nur Template- und CSS-Overrides, kein Mehraufwand erwartet (Annahme).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, moodle-plugin-ci, GPL-Header.",
+   "kern_ueberschneidung": "Baut auf mod_forum, core_calendar, core_message auf; keine Kernänderung.",
+   "entscheidung": "C",
+   "begruendung": "Must/MVP-Stories US-E09-003 (Abo-Dialog in 2 Klicks), US-E09-005 (Ankündigungs-Schaltfläche im Kurs-Header, schließbarer Hinweis mit gemerktem Zustand je Nutzer) und Should/MVP US-E09-006, US-E02-011 brauchen Mustache-/SCSS-Overrides im Boost-Child-Theme. Kein Plugin deckt das ab. Gemerkter Schließ-Zustand über Nutzerpräferenz (Core User Preferences API). Prüfernachtrag: Der gemerkte Schließ-Zustand je Nutzer ist personenbezogen gespeichert (User Preferences), daher braucht die Komponente einen eigenen Privacy Provider (metadata plus user_preference_provider), nicht nur \"Kern\". Aufwand von 12 auf 16 PT angehoben (Schätzung): Abo-Dialog 2 PT, Ankündigung im Kurs-Header mit zugänglichem Schließen und Präferenz 4 PT, Forum-Darstellung und Screenreader-Texte 3 PT, nach Kurs gruppierte Benachrichtigungen 4 PT (Boost-Child kann Kern-AMD-Module nicht überschreiben, daher eigenes AMD-Modul und Template für das Benachrichtigungs-Popover nötig; Kurszuordnung je Benachrichtigung nicht verifiziert), Behat-Tests über 5.0 bis 5.3 3 PT.",
+   "story_ids": [
+    "US-E09-003",
+    "US-E09-005",
+    "US-E09-006",
+    "US-E02-011"
+   ],
+   "aufwand_pt": 16,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigener Code unter GPL-3.0-or-later, keine Drittabhängigkeiten geplant.",
+   "upstream_option": "Keine Upstream-Option für Theme-Optik; Barrierefreiheitsfehler in Kern-Templates (Forum, Benachrichtigungen) zusätzlich upstream melden, statt dauerhaft zu überschreiben.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:local_kalenderabo",
+   "name": "Kalender-Abo mit rücksetzbarem Token",
+   "kategorie": "Termine / Kalender",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neu; Security-Review und Abhängigkeitsprüfung in CI geplant.",
+    "quelle": "nicht anwendbar"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Ein Formular mit Kopier-Button und Reset-Bestätigung; WCAG 2.2 AA (Ziel).",
+   "performance": "Eigener Export-Endpunkt nutzt Kern-Calendar-API und Kern-iCal-Erzeugung; Last wie Kern-Export (Annahme).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, moodle-plugin-ci, GPL-Header.",
+   "kern_ueberschneidung": "Kern liefert iCal, aber Token nur über Passwort oder globalen Salt änderbar (calendar_get_export_token).",
+   "entscheidung": "C",
+   "begruendung": "US-E09-003 ist Must/MVP; AK3 (Zurücksetzen, alte URL liefert nichts) ist im Kern nicht je Nutzer möglich, besonders nicht für SSO-Konten. Kleines Plugin mit eigenem zufälligem Token in einer Plugin-Tabelle und eigenem Export-Endpunkt, der die Kern-iCal-Funktionen aufruft (kein Core-Hack).",
+   "story_ids": [
+    "US-E09-003"
+   ],
+   "aufwand_pt": 6,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Eigener Code unter GPL-3.0-or-later, keine Drittabhängigkeiten geplant.",
+   "upstream_option": "Parallel als MDL-Verbesserung einreichen (per-user calendar token reset); wird es upstream übernommen, Plugin zurückbauen. Upstream ist langfristig sinnvoller als Dauerpflege.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:local_erreichbarkeit",
+   "name": "Erreichbarkeitszeiten im Messaging",
+   "kategorie": "Nachrichten",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neu; Security-Review und Abhängigkeitsprüfung in CI geplant.",
+    "quelle": "nicht anwendbar"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Hinweistext über Eingabefeld als Text, nicht nur Icon (Ziel WCAG 2.2 AA).",
+   "performance": "Ein Hook beim Nachrichtenversand plus verzögerter Versand per Ad-hoc-Task (Annahme).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, moodle-plugin-ci, GPL-Header.",
+   "kern_ueberschneidung": "Kern-Messaging ohne Erreichbarkeitszeiten oder Ruhezeiten für Benachrichtigungen.",
+   "entscheidung": "C",
+   "begruendung": "US-E09-008 (Should, R2) wird von keinem geprüften Plugin abgedeckt (local_mail, block_messageteacher, block_people bieten keine Ruhezeiten). Umsetzung als Profil-/Präferenzfeld plus Zurückhalten von E-Mail/Push außerhalb der Zeiten über Kern-Hooks; technische Machbarkeit der Zustellverzögerung ohne Core-Änderung offen.",
+   "story_ids": [
+    "US-E09-008"
+   ],
+   "aufwand_pt": 10,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Eigener Code unter GPL-3.0-or-later, keine Drittabhängigkeiten geplant.",
+   "upstream_option": "Ruhezeiten ('Do not disturb') wären als Kernfunktion für alle sinnvoll; Upstream-Vorschlag vor Eigenbau diskutieren.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:local_caldav",
+   "name": "CalDAV-Anbindung",
+   "kategorie": "Termine / Kalender",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neu; Security-Review und Abhängigkeitsprüfung in CI geplant.",
+    "quelle": "nicht anwendbar"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Kontoverbindung als einfaches Formular (Ziel WCAG 2.2 AA).",
+   "performance": "Geplanter Task alle 15 Minuten je verbundenem Konto; Skalierung bei vielen Lehrenden zu messen (Annahme).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, moodle-plugin-ci, GPL-Header.",
+   "kern_ueberschneidung": "Kern: nur iCal-Import/-Export, keine bidirektionale Synchronisation.",
+   "entscheidung": "C",
+   "begruendung": "US-E09-004 (Could, R3). Kein Plugin im Verzeichnis gefunden (Suche nach caldav in plugin-verzeichnis.tsv ohne Treffer). Benötigt GPL-kompatible CalDAV-Bibliothek (z. B. sabre/dav, BSD-3-Clause, Lizenz nicht im Projekt verifiziert) und sichere Ablage von Zugangsdaten. Prüfernachtrag: Aufwand von 15 auf 20 PT angehoben (Schätzung). Grund: bidirektionale Synchronisation mit Änderungserkennung (AK2), Benachrichtigung der Teilnehmenden, verschlüsselte Ablage der Zugangsdaten, Konfliktfälle und Tests gegen mindestens zwei CalDAV-Server. Zusätzliches Risiko (Annahme, nicht verifiziert): Verbreitete Dienstkalender wie Microsoft Exchange/365 bieten kein CalDAV; dann deckt das Plugin den Hauptanwendungsfall nicht ab. Vor Bau Zielsysteme der Kunden erheben.",
+   "story_ids": [
+    "US-E09-004"
+   ],
+   "aufwand_pt": 20,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Eigener Code GPL-3.0-or-later; Drittbibliothek muss GPL-kompatibel sein (BSD-3-Clause wäre kompatibel, nicht verifiziert).",
+   "upstream_option": "Vor Bau prüfen, ob Hochschulen (z. B. moodle-an-hochschulen e.V.) ähnliches planen; Kooperation statt Alleinentwicklung.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "mod_choicegroup",
+   "name": "Group choice",
+   "kategorie": "Gruppen und Kommunikation",
+   "installationen": {
+    "wert": 8047,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace (über popularitaet.json, Rang 23)"
+   },
+   "maintainer": "Repo-Owner ndunand (Maintainer laut Repo, Person nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-26 (1.53 for Moodle 4.3-5.2 (Build: 2026062400), API 2026-11-14)",
+    "letzter_commit": "2026-09-23 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (33/33 PHP-Dateien), Lizenzdatei: keine",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Sammelsuche nach Plugin-Namen; Treffer nur Kern-Advisories, u. a. https://www.tenable.com/plugins/was/114719 , https://feedly.com/cve/vendors/moodle)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "0 PHPUnit-Dateien, 6 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 33/33 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2023100900 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Gruppen und Gruppierungen, mod_choice (ohne Gruppenzuordnung), enrol_self mit Gruppen-Einschreibeschlüssel. Selbstwahl einer Gruppe mit Platzlimit fehlt im Kern.",
+   "entscheidung": "D",
+   "begruendung": "Formal B-fähig (kostenlos, 5.0 bis 5.3, aktiv, keine CDN-Verweise, CI). Privacy nur null_provider; vertretbar, weil Auswahl als Kern-Gruppenmitgliedschaft gespeichert wird (Annahme, nicht im Code verifiziert). Keine Story verlangt Gruppenselbstwahl, daher nach Regel der Kategorien D.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Bei Kundenbedarf zu R2 als B nachprüfen; PHPUnit-Tests fehlen (0), Beitrag beim Maintainer statt Fork.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs",
+   "nachtrag": "Vollständigkeitsprüfung 2026-11-14: fehlte trotz Popularitätsliste (Rang 23)"
+  },
+  {
+   "komponente": "local_welcome",
+   "name": "Moodle welcome",
+   "kategorie": "Begrüßungsnachricht",
+   "installationen": {
+    "wert": 1583,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace (über popularitaet.json, Rang 166)"
+   },
+   "maintainer": "Bas Brands (laut Repo-Owner bmbrands)",
+   "pflege": {
+    "letztes_release": "2026-02-17 (3.1, API 2026-11-14)",
+    "letzter_commit": "2026-02-17 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (9/9 PHP-Dateien), Lizenzdatei: keine",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Sammelsuche nach Plugin-Namen; Treffer nur Kern-Advisories, u. a. https://www.tenable.com/plugins/was/114719 , https://feedly.com/cve/vendors/moodle)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "1 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 9/9 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Willkommensnachricht der Einschreibemethoden enrol_self/enrol_manual (Annahme, nicht gegen Code geprüft), Kontobestätigungs-Mail auth_email, Messaging.",
+   "entscheidung": "D",
+   "begruendung": "Laut API nur 5.0 und 5.1, letztes Release 2026-02-17; Kriterium aktuelle Versionen nicht erfüllt. Privacy nur null_provider, obwohl E-Mails an Nutzende versendet werden (personenbezogene Verarbeitung; ob Daten gespeichert werden, ist nicht geprüft).",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Kein Bündeln; Begrüßung über Kern-Einschreibemethoden und Mail-Vorlagen.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz",
+   "nachtrag": "Vollständigkeitsprüfung 2026-11-14: fehlte trotz Popularitätsliste (Rang 166)"
+  }
+ ],
+ "eigenentwicklungen_begruendung": "Must/MVP-Lücken: US-E09-003 AK3 (Token-Reset) deckt weder Kern noch ein Plugin ab, daher neu:local_kalenderabo (6 PT, Schätzung) mit paralleler Upstream-Einreichung. US-E09-005 und US-E09-003 AK1 verlangen Theme-Arbeit (neu:theme_kommunikation_overrides, 16 PT, Schätzung, inkl. Should/MVP US-E09-006 und US-E02-011). Nicht-MVP-Lücken: US-E09-008 (neu:local_erreichbarkeit, 10 PT, R2) und US-E09-004 (neu:local_caldav, 20 PT, R3) ohne geeignetes Plugin. US-E09-007 (mod_attendance) und US-E09-010 (mod_scheduler, bedingt) werden durch bündelbare Drittplugins abgedeckt; US-E09-001/002 durch Kern-BBB plus SaaS. Alle Aufwände sind Schätzungen ohne Referenzprojekt; Summe C 52 PT, davon MVP 22 PT (nach Prüfung 2026-11-14; vorher 43 bzw. 18 PT).",
+ "offene_punkte": [
+  "mod_scheduler: 5.3-Unterstützung fehlt (API und $plugin->supported bis 5.2); vor R2 Kontakt mit Learnweb (Universität Münster) und eigener 5.3-Test.",
+  "mod_attendance: Einsatz in Unternehmen gegen ADR-0007 prüfen (Anwesenheitsberichte als Leistungs-/Verhaltenskontrolle, Mitbestimmung).",
+  "Installationszahlen für mod_kanban, mod_moodleoverflow, block_clampmail, local_icalsender nicht verifiziert (nicht in Marketplace-Top-192).",
+  "Sicherheitshistorie (MSA/CVE) aller Plugins nicht verifiziert: moodle.org/security und NVD gesperrt, WebSearch fand nur Kern-CVEs.",
+  "mod_booking: Lizenz der Pro-Funktionen und Repo-Inhalt nicht geprüft; API kennzeichnet kostenpflichtig.",
+  "Push über airnotifier (US-E04-007): Datenfluss zum Moodle-Push-Dienst in E19 bewerten.",
+  "Matrix-Homeserver als SaaS-Option: Betriebsaufwand nicht geschätzt.",
+  "Abgrenzung mit Theme-Kategorie (K01) klären: neu:theme_kommunikation_overrides nicht doppelt budgetieren.",
+  "mod_board: Preset muss allowyoutube=0 setzen (Standard 1); Upstream-Vorschlag offen.",
+  "neu:local_erreichbarkeit: technische Machbarkeit der verzögerten Zustellung ohne Core-Änderung per Spike prüfen.",
+  "Geprüft (Prüfung 2026-11-14): mailnow im Forum, public/admin/testoutgoingmailconf.php und public/user/contactsitesupport.php existieren in MOODLE_503_STABLE (raw.githubusercontent.com). Funktionales Verhalten von mailnow gegenüber maxeditingtime (US-E09-005 AK2) noch per Behat zu testen.",
+  "mod_attendance: Branch-Pinning je Moodle-Zielversion (5.0, 5.1/5.2, 5.3) im Build festlegen; Pflege des 5.0-Zweigs beim Maintainer erfragen.",
+  "neu:local_caldav: vor R3 erheben, welche Dienstkalender die Kunden nutzen (Exchange/365 ohne CalDAV, Annahme)."
+ ],
+ "pruefung": {
+  "geprueft_am": "2026-11-14",
+  "korrekturen": [
+   "mod_bigbluebuttonbn: Installationszahl 3327 entfernt (wert null, nicht verifiziert). Die Marketplace-Zahl betrifft das alte Drittplugin, nicht das Kernmodul, und war damit als Kennzahl für das bewertete Kernmodul irreführend.",
+   "mod_booking: privacy_api von 'fehlt' auf 'metadata' korrigiert (classes/privacy/provider.php im GitHub-Repo Wunderbyte-GmbH/moodle-mod_booking, Abruf 2026-11-14). 'fehlt' war ohne Code-Evidenz behauptet. Lizenz auf GPL-3.0-Lizenzdatei des Repos präzisiert, Maintainer, Codequalität und Begründung angepasst. Entscheidung D bleibt (kostenpflichtig laut API, Pro-Modell).",
+   "mod_attendance: Fakt ergänzt, dass die API-Versionen 5.0 bis 5.3 über getrennte Branches abgedeckt sind (aktuelles Release 2026111201 nur für 5.3, requires 2026081800). Die Distribution muss je Zielversion einen Branch pinnen. Aufwand von 4 auf 5 PT (Schätzung) erhöht. ADR-0007-Auflage ergänzt: automark (Markierung nach Kurszugriff) im Preset sperren, in Unternehmens-Presets das Flag ab Werk aus.",
+   "neu:theme_kommunikation_overrides: privacy_api von 'Kern' auf 'metadata' korrigiert, weil der Schließ-Zustand je Nutzer gespeichert wird (User Preference). Aufwand von 12 auf 16 PT (Schätzung) erhöht. Grund: Gruppierte Benachrichtigungen (US-E02-011 AK1) brauchen ein eigenes AMD-Modul, Kern-AMD lässt sich nicht per Theme überschreiben, dazu Testmatrix 5.0 bis 5.3. Aufschlüsselung in der Begründung.",
+   "neu:local_caldav: Aufwand von 15 auf 20 PT (Schätzung) erhöht, weil bidirektionale Synchronisation, Änderungserkennung, Benachrichtigungen, Credential-Ablage und Tests unterschätzt waren. Risiko ergänzt: Exchange/365 ohne CalDAV (Annahme, nicht verifiziert).",
+   "local_mail: Widerspruch zwischen Begründung ('GPL-3.0-or-later in LICENSES') und Evidenz (keine Lizenzdatei erkannt) aufgelöst. Die Angabe ist jetzt als nicht verifiziert markiert.",
+   "mod_forum, local_mailtest, offene_punkte: Die Annahmen zu mailnow, testoutgoingmailconf.php und contactsitesupport.php wurden gegen MOODLE_503_STABLE geprüft (vorhanden) und als Fakt mit Quelle umformuliert. Der offene Punkt wurde entsprechend ersetzt.",
+   "eigenentwicklungen_begruendung: Summe C von 43 auf 52 PT, MVP-Anteil von 18 auf 22 PT angepasst (alles Schätzungen)."
+  ],
+  "ohne_befund": "Versionen, Bezahlstatus, letztes Release, letzter Commit, Privacy-Status, Lizenzangaben, Code-Kennzahlen (PHPUnit, Behat, CI, requires) aller 24 Plugins mit Evidenz-Datei und plugin-verzeichnis.tsv abgeglichen: keine weiteren Abweichungen. Installationszahlen stimmen mit popularitaet.json überein. Alle Story-IDs existieren in stories.csv. Must/MVP-Stories US-E09-001, -002, -003, -005 abgedeckt; US-E11-004 (Must/MVP) in K06, US-E15-005 in K08 bewertet. Keine B-Entscheidung für kostenpflichtige, nicht GPL-kompatible Plugins oder Plugins ohne Privacy Provider; mod_jitsi (CDN ajax.googleapis) ist D. A-Entscheidungen für Drittplugins (local_mail, block_clampmail, block_messageteacher, local_mailtest) bedeuten 'Kern reicht' und sind gegen kern-plugins-moodle-5.3.1.txt plausibel. Keine KI-Funktion in K03. US-E09-011 (Won't) nur als Abgrenzung referenziert.",
+  "hinweise": [
+   "Feld installationen.art nutzt projektweit 'Primärquelle Moodle Marketplace' statt der Schemawerte; laut popularitaet-methodik.md bewusst so festgelegt, nicht geändert.",
+   "mod_scheduler bleibt B nur unter Bedingung (5.3-Release vor R2, aktive Pflege durch Learnweb); ohne 5.3-Release ist das Bündelkriterium nicht erfüllt, dann Fallback mod_organizer prüfen (ebenfalls nur bis 5.2)."
+  ],
+  "vollstaendigkeitspruefung": [
+   "Nachgetragen (Popularitätsliste): mod_choicegroup, Entscheidung D.",
+   "Nachgetragen (Popularitätsliste): local_welcome, Entscheidung D."
+  ]
+ }
+}

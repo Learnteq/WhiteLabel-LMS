@@ -1,0 +1,1358 @@
+{
+ "kategorie": "K11 Barrierefreiheit (Epic E18)",
+ "stand": "2026-11-14",
+ "kern_abdeckung": "Fakt (kern-plugins-moodle-5.3.1.txt, Abruf 2026-11-14): Moodle 5.3.1 enthält admin/tool/brickfield (Inhaltsprüfung, Brickfield Starter), blocks/accessreview (Ergebnisanzeige im Kurs), lib/editor/tiny/plugins/accessibilitychecker (Prüfung beim Schreiben), Behat-Schritte mit axe-core (lib/tests/behat/behat_accessibility.php) sowie theme_boost mit experimentellen Farbmodi (K01). Fakt: tool_brickfield benötigt eine Registrierung bei Brickfield und kontaktiert https://api.mybrickfield.ie/moodle/ (classes/brickfieldconnect.php). Lücken des Kerns: keine Barrierefreiheitserklärung, kein Barriere-Meldeweg, keine Darstellungswerkzeuge für Lernende (Schrift, Lesehilfen), keine Prüfregel für Video-Untertitel und nur eine Teilprüfung von Überschriftensprüngen (header_h3, nur nach h3) in den 31 Brickfield-Regeln (json/checks.json, verifiziert 2026-11-14), kein Sprachpaket Leichte Sprache, keine CI-Durchsetzung über die Prüfschritte hinaus. Theme-Stories US-E18-001 bis 004 und 007 werden im Theme (Boost-Child) umgesetzt, nicht per Plugin.",
+ "bewertungen": [
+  {
+   "komponente": "tool_brickfield",
+   "name": "Accessibility toolkit (Brickfield Starter, Kern)",
+   "kategorie": "Barrierefreiheit (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kern-Plugin, in jeder Moodle-Installation enthalten (kern-plugins-moodle-5.3.1.txt)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern), ursprünglich beigetragen von Brickfield Education Labs",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Build 20261112)",
+    "letzter_commit": "mit Kern-Releases",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "CVE-2025-3638: CSRF in der Analyse-Anforderung des Brickfield-Tools, behoben in 4.1.18, 4.3.12, 4.4.8, 4.5.4; Moodle 5.0 und neuer laut Sekundärquelle nicht betroffen (nicht in Primärquelle verifiziert, MSA-Seite gesperrt). CVSS-Bewertung je Quelle unterschiedlich (8.8 bis Medium).",
+    "quelle": "https://security-tracker.debian.org/tracker/CVE-2025-3638 ; https://avd.aquasec.com/nvd/2025/cve-2025-3638 ; https://cve.enginsight.com/2025/3638/index.html (WebSearch 2026-11-14)"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Prüft redaktionelle Inhalte mit 31 Prüfregeln. Fakt: Die vollständige Regelliste steht in public/admin/tool/brickfield/json/checks.json (raw.githubusercontent.com, MOODLE_503_STABLE, Abruf 2026-11-14, 31 Einträge), u. a. img_has_alt, img_alt_not_place_holder, no_headings, headers_have_text, header_h3, table_th_should_have_scope, css_text_has_contrast. Fakt: header_h3 prüft eine Überschriftenfolge, aber nur nach h3 (laut Klassenkommentar: nach h3 folgt h1, h2, h3 oder h4); allgemeine Überschriftensprünge (z. B. h2 auf h4) werden nicht geprüft. Keine Regel für Untertitel bei Videos (Datei video_provides_captions.php nicht vorhanden, HTTP 404).",
+   "performance": "Analyse läuft asynchron per geplanter Aufgabe (classes/scheduler.php, task/), daher keine Last im Seitenaufruf. Laufzeit bei großen Instanzen nicht gemessen.",
+   "codequalitaet": "Kern-Code mit Kern-Testabdeckung und Kern-CI; kein Evidenz-Skript-Lauf (Kern).",
+   "kern_ueberschneidung": "Ist Kern. Wird über block_accessreview im Kurs sichtbar gemacht.",
+   "entscheidung": "A",
+   "begruendung": "Deckt US-E18-009 AK1 (Bilder ohne Alternativtext im Kursbericht mit Fundstelle) und überwiegend AK2 (Prüfstatus mit Analysezeitpunkt, Annahme) ab und ist Basis für US-E05-006. Fakt: Das Toolkit verlangt eine Registrierung bei Brickfield; classes/brickfieldconnect.php ruft https://api.mybrickfield.ie/moodle/ auf und enthält eine Funktion send_summary (raw.githubusercontent.com, MOODLE_503_STABLE, Abruf 2026-11-14). Das ist eine externe Datenübermittlung und muss vor Aktivierung datenschutzrechtlich bewertet werden (Inhalt der Zusammenfassung, Empfänger in Irland, AVV). Empfehlung: Im Preset nur aktivieren, wenn die Prüfung positiv ist; sonst bleibt tiny_accessibilitychecker als Prüfung beim Schreiben.",
+   "story_ids": [
+    "US-E18-009",
+    "US-E05-006",
+    "US-E25-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine, Kern (GPL).",
+   "upstream_option": "Upstream first: fehlende Prüfregeln (Video ohne Untertitel/Track; Verallgemeinerung von header_h3 auf alle Überschriftenebenen) als Patch für tool_brickfield an Moodle HQ und Brickfield beitragen (Schätzung 5 PT) statt eigenem Prüf-Plugin. Zusätzlich bei Moodle HQ anregen, die Registrierungspflicht für den Starter-Umfang optional zu machen.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "block_accessreview",
+   "name": "Accessibility review (Block, Kern)",
+   "kategorie": "Barrierefreiheit (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kern-Plugin, in jeder Moodle-Installation enthalten (kern-plugins-moodle-5.3.1.txt)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Build 20261112)",
+    "letzter_commit": "mit Kern-Releases",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; MSA-Seiten gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Zeigt Brickfield-Ergebnisse im Kurs als Block und als Hervorhebung an Aktivitäten. Eigene Barrierefreiheit des Blocks im Theme mit axe-core zu prüfen (US-E18-010 gilt sinngemäß).",
+   "performance": "Liest vorberechnete Brickfield-Ergebnisse; keine eigene Analyse im Seitenaufruf (Annahme aus Architektur).",
+   "codequalitaet": "Kern-Code mit Kern-CI; kein Evidenz-Skript-Lauf (Kern).",
+   "kern_ueberschneidung": "Ist Kern; abhängig von tool_brickfield.",
+   "entscheidung": "A",
+   "begruendung": "Liefert die Autorinnen-Sicht für US-E18-009 ohne Eigenentwicklung. Nur sinnvoll, wenn tool_brickfield aktiviert ist (siehe Datenschutzvorbehalt dort).",
+   "story_ids": [
+    "US-E18-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, Kern (GPL).",
+   "upstream_option": "Keine eigene Erweiterung nötig; Rückmeldungen zu UX als Tracker-Issue (tracker.moodle.org aus Umgebung gesperrt, außerhalb einreichen).",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "tiny_accessibilitychecker",
+   "name": "TinyMCE Accessibility checker (Kern)",
+   "kategorie": "Barrierefreiheit (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kern-Plugin, in jeder Moodle-Installation enthalten (kern-plugins-moodle-5.3.1.txt)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Build 20261112)",
+    "letzter_commit": "mit Kern-Releases",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Prüft beim Schreiben im Editor u. a. Alternativtexte, Kontraste und Überschriften (Funktionsumfang laut Kern-Plugin; Detailregeln nicht geprüft). Läuft lokal im Browser.",
+   "performance": "Clientseitig, nur auf Anforderung im Editor; keine Serverlast.",
+   "codequalitaet": "Kern-Code mit Kern-CI; kein Evidenz-Skript-Lauf (Kern).",
+   "kern_ueberschneidung": "Ist Kern. Ergänzt durch tiny_media (Alternativtext oder dekorativ) und Eigenentwicklung neu:tiny_wl_a11yhint aus K09.",
+   "entscheidung": "A",
+   "begruendung": "Deckt die Prüfung beim Schreiben (US-E05-006) ohne externe Dienste. Im Editor-Preset aktiv halten. Nicht verwechseln mit dem Accessibility Checker aus tiny_premium (kommerziell, Cloud), der nicht aktiviert wird.",
+   "story_ids": [
+    "US-E05-006",
+    "US-E18-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine, Kern (GPL).",
+   "upstream_option": "Erweiterungen (z. B. dauerhafter Hinweis nach dem Speichern) als Upstream-Beitrag zu tiny_accessibilitychecker statt Fork, siehe K09 neu:tiny_wl_a11yhint.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "core (lib/tests/behat/behat_accessibility.php)",
+   "name": "Behat-Schritte mit axe-core (Kern-Testinfrastruktur)",
+   "kategorie": "Barrierefreiheit (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kern-Bibliothek (Behat-Kontext), kein eigenständiges Plugin und daher nicht in kern-plugins-moodle-5.3.1.txt gelistet; Bestandteil jeder Moodle-Codebasis",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Build 20261112)",
+    "letzter_commit": "mit Kern-Releases",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Testinfrastruktur, nicht im Produktivbetrieb aktiv; keine Sicherheitsrelevanz im Betrieb.",
+    "quelle": "n/a"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Fakt: Kern bietet die Behat-Schritte 'the page should meet accessibility standards', 'the page should meet accessibility standards with :extratags extra tests' 'the page should meet :standardtags accessibility standards' und 'the :element :selector should meet accessibility standards' auf Basis von axe-core (Verweis auf axe-core v4.13.0 im Code; raw.githubusercontent.com/moodle/moodle/MOODLE_503_STABLE/public/lib/tests/behat/behat_accessibility.php, Abruf 2026-11-14).",
+   "performance": "Nur in CI relevant; verlängert Behat-Läufe (nicht gemessen).",
+   "codequalitaet": "Kern-Code; von moodle-plugin-ci nutzbar.",
+   "kern_ueberschneidung": "Ist Kern.",
+   "entscheidung": "A",
+   "begruendung": "Grundlage für US-E18-010 AK1 bis AK3 und US-E18-001 AK1: Eigen-Plugins rufen die Kern-Schritte in ihren Behat-Features auf. Ergänzende Pipeline-Logik (Dark Mode, Pflichtprüfung je Seite, Lighthouse, Protokoll-Gate) ist Eigenentwicklung neu:wl_a11y_ci.",
+   "story_ids": [
+    "US-E18-010",
+    "US-E18-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine (Testcode, GPL, wird nicht ausgeliefert).",
+   "upstream_option": "Fehlende Schritte (z. B. Prüfung im Dark Mode, Tastaturbedienungs-Hilfsschritte) als Upstream-Beitrag an Moodle HQ statt eigener Schrittbibliothek.",
+   "mvp": true,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_accessibility",
+   "name": "Accessibility",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 1091,
+    "quelle": "https://marketplace.moodle.com/plugins/local_accessibility",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Adam Jenkins (Maintainer 3.0, adam@wisecat.net laut README), ursprünglich Ponlawat Weerapanpisit",
+   "pflege": {
+    "letztes_release": "2026-11-10",
+    "letzter_commit": "2026-11-10",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei GPL-3.0, Header in allen PHP-Dateien); mitgelieferte Schriften: Atkinson Hyperlegible, Lexend, Comic Neue (SIL OFL 1.1), OpenDyslexic Alta (Bitstream-Vera-Lizenz plus CC BY 3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Laut README: Panel per Tastatur (Alt+A, Pfeiltasten, Enter/Leertaste), Textgröße bis 1000 %, WCAG-1.4.12-Abstände, Farbschemata mit Kontrastanpassung auf 7:1, Lesehilfe (Lineal, Maske), Bewegung stoppen, Fokusring, Vorlesen über Browser-Stimmen. Bekannte Grenzen laut README: Abstände nicht in Überschriften, iframes (H5P) nicht erfasst, horizontales Scrollen bei 320 px mit 200 % plus Abständen möglich, App nicht unterstützt. Eigenes Audit mit unserem Theme fehlt.",
+   "performance": "Clientseitig per CSS/JS; Textgrößen-Anpassung fixer Größen per Skript nach dem Laden (README). Server: Speicherung als Nutzerpräferenz, Gäste per Cookie. Nicht gemessen.",
+   "codequalitaet": "19 PHPUnit-Dateien, 15 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 71/71 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: OpenDyslexic Alta (Bitstream Vera Fonts License; OpenDyslexic changes CC BY 3.0 (see fonts/LICENSE-opendyslexic.txt)); OpenDyslexic Alta Bold (Bitstream Vera Fonts License; OpenDyslexic changes CC BY 3.0 (see fonts/LICENSE-opendyslexic.txt)); OpenDyslexic Alta Italic (Bitstream Vera Fonts License; OpenDyslexic changes CC BY 3.0 (see fonts/LICENSE-opendyslexic.txt)); Atkinson Hyperlegible (SIL Open Font License); Atkinson Hyperlegible Bold (SIL Open Font License); Lexend (SIL Open Font License); Lexend Bold (SIL Open Font License); Comic Neue (SIL Open Font License); Comic Neue Bold (SIL Open Font License), CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3 hat experimentelle Farbmodi in theme_boost (siehe K01); keine Lese- oder Schriftwerkzeuge für Nutzende im Kern. Überschneidung mit eigenem Theme-Darstellungsmenü (US-E01-008, US-E18-008).",
+   "entscheidung": "B",
+   "begruendung": "Erfüllt alle B-Kriterien: kostenlos, GPL, 5.0 bis 5.3 (API 2026-11-14), aktive Pflege (Release 2026-11-10), Privacy Provider mit Metadaten, keine CDN-Verweise, Schriften lokal, 19 PHPUnit- und 15 Behat-Dateien mit CI. Bestes Darstellungswerkzeug der Kandidaten. Empfehlung: als optionales Zusatzmodul ab R2 bündeln, standardmäßig aus; das MVP-Darstellungsmenü (Schriftgröße, Hell/Dunkel, leseerleichternde Schrift, reduzierte Bewegung) bleibt theme-nativ über Design-Tokens, damit Kontrast- und Lighthouse-Ziele (US-E18-001) im Theme garantiert sind. Vor Bündelung: Audit im eigenen Theme (Light/Dark), Abgleich der Farbschemata mit Tokens, Vorlesefunktion abschaltbar machen (Browser-Stimmen können je nach Browser cloudbasiert sein, Annahme).",
+   "story_ids": [
+    "US-E18-008",
+    "US-E01-008",
+    "US-E12-004"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Code GPL-3.0-or-later, kompatibel. Schriften als separate Datenbestandteile: OFL 1.1 unproblematisch; OpenDyslexic Alta unter Bitstream-Vera-Lizenz plus CC BY 3.0 (Namensnennung erforderlich; CC BY 3.0 ist von der FSF nicht ausdrücklich als GPL-kompatibel gelistet, Annahme: als eigenständige Font-Datei im Aggregat zulässig). Lizenztexte im Paket belassen, Prüfung durch Rechtsabteilung; notfalls OpenDyslexic per Einstellung fonts_available ausblenden.",
+   "upstream_option": "Zusammenarbeit mit dem Maintainer statt Fork: Token-Integration (Theme-Farbschemata als 'site schemes'), deutsche Sprachstrings über AMOS, Behat-axe-Szenarien und Fixes für die bekannten Reflow-Grenzen als Pull Requests beitragen.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "block_accessibility",
+   "name": "Accessibility Page Options",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 2735,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5 (Rang 100 der Popularitätsliste)",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Brickfield Education Labs (Copyright laut README), Repo learningtechnologyservices",
+   "pflege": {
+    "letztes_release": "2026-07-13",
+    "letzter_commit": "2026-07-17",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Laut README: Textgröße, fünf Farbthemen (kontrastgeprüft nach WCAG 2.2 AA laut Maintainer), Vorlesen nur mit Gerätestimmen; kein eigenes Audit.",
+   "performance": "Laut README rein clientseitig, ein funktionales Cookie, keine Datenbanktabelle, keine Server-Roundtrips. Nicht gemessen.",
+   "codequalitaet": "3 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 11/11 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Keine Entsprechung im Kern; überschneidet sich mit Theme-Darstellungsmenü und local_accessibility.",
+   "entscheidung": "D",
+   "begruendung": "Funktional schmaler als local_accessibility und als Block an Seitenpositionen gebunden; laut API keine 5.3-Unterstützung (5.0 bis 5.2). Privacy: null_provider bei Speicherung in einem Cookie ist vertretbar, aber Cookie-Hinweis nötig. Neben local_boost_dark (Rang 61, Querverweis) das einzige Darstellungs-Plugin der Kategorie in der Popularitätsliste (Rang 100, 2735 Sites), daher dokumentiert, aber kein Mehrwert gegenüber Theme-Menü plus optionalem local_accessibility.",
+   "story_ids": [
+    "US-E18-008",
+    "US-E01-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine; bei Bedarf Erfahrungen zum Vorlesen mit Gerätestimmen (Datenschutz) mit Maintainer teilen.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "local_oksigeniaaccess",
+   "name": "Accessibility panel (Oksigenia Access)",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 90,
+    "quelle": "https://marketplace.moodle.com/plugins/local_oksigeniaaccess",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Oksigenia SL",
+   "pflege": {
+    "letztes_release": "2026-10-25",
+    "letzter_commit": "2026-11-08",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei GPL-3.0); Web-Komponente @oksigenia/access-panel MIT, gebündelt",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Laut README 17 Bedienelemente plus 4 Profile (u. a. große Klickziele 44x44, Lesemaske, Farbenblind-Filter), Einstellungen nur im Browser gespeichert; README-Badge 'status alpha'. Kein Audit.",
+   "performance": "Clientseitige Web-Komponente, lokal gebündelt, kein CDN. Nicht gemessen.",
+   "codequalitaet": "3 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 14/14 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: @oksigenia/access-panel (MIT), CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2022112800 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Wie local_accessibility.",
+   "entscheidung": "D",
+   "begruendung": "Formal bündelbar (GPL, 5.0 bis 5.3, metadata-Provider, CI, kein CDN), aber Selbstauskunft 'alpha', nur 90 Sites und funktional deckungsgleich mit local_accessibility. Zwei Darstellungs-Overlays parallel widersprechen dem Theme-Konzept.",
+   "story_ids": [
+    "US-E18-008",
+    "US-E01-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Beobachten; Ersatzkandidat, falls local_accessibility verwaist.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "local_a11y",
+   "name": "A11Y for Moodle",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 4,
+    "quelle": "https://marketplace.moodle.com/plugins/local_a11y",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Universidade Federal de Pelotas (UFPel), Autoren R. Padilha Silveira, J. Medina Madruga",
+   "pflege": {
+    "letztes_release": "2026-11-09",
+    "letzter_commit": "2026-11-06",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei GPL-3.0); Schriften OFL 1.1, MediaPipe Apache-2.0, Ionicons MIT, UN-Logo CC BY-SA 4.0",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "30 Optionen, 9 Profile laut README, inkl. Gesichts- und Sprachsteuerung. Kein Audit.",
+   "performance": "WASM-Laufzeit (MediaPipe) im Paket; Gesichtsmodell zur Laufzeit nachgeladen. Nicht gemessen.",
+   "codequalitaet": "10 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 36/36 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: Atkinson Hyperlegible (SIL Open Font License, Version 1.1); Atkinson Hyperlegible (SIL Open Font License, Version 1.1); Lexend (SIL Open Font License, Version 1.1); OpenDyslexic (SIL Open Font License, Version 1.1); OpenDyslexic (SIL Open Font License, Version 1.1); MediaPipe Tasks Vision (WASM loader, SIMD) (Apache License, Version 2.0); MediaPipe Tasks Vision (WASM binary, SIMD) (Apache License, Version 2.0); MediaPipe Tasks Vision (WASM loader, non-SIMD) (Apache License, Version 2.0); MediaPipe Tasks Vision (WASM binary, non-SIMD) (Apache License, Version 2.0); Ionicons - accessibility icon (MIT); Accessibility logo (UN) (CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International)), CDN-Verweise: cdn.jsdelivr, Inline-Skripte in Templates: 0, requires 2025041409 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Wie local_accessibility.",
+   "entscheidung": "D",
+   "begruendung": "Evidenz-Skript meldet CDN-Verweis cdn.jsdelivr; README bestätigt Laufzeit-Abruf des Gesichtsmodells von einem Google-CDN und Nutzung der Browser-Spracherkennung (bei Chrome serverseitig, Annahme). Widerspricht 'keine externen CDNs'. Zudem nur 4 Sites. Nicht bündeln.",
+   "story_ids": [
+    "US-E18-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "local_accessibilitywidget",
+   "name": "Accessibility Widget",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 9,
+    "quelle": "https://marketplace.moodle.com/plugins/local_accessibilitywidget",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "labtica (GitHub-Organisation)",
+   "pflege": {
+    "letztes_release": "2026-09-28",
+    "letzter_commit": "2026-09-22",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Widget mit Profilen, Vorlesen, Lesemaske laut README; Oberflächensprachen nur Spanisch und Englisch. Kein Audit.",
+   "performance": "Clientseitig, localStorage. Nicht gemessen.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 7/7 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700.00 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Wie local_accessibility.",
+   "entscheidung": "D",
+   "begruendung": "0 PHPUnit, 0 Behat trotz CI-Konfiguration, 9 Sites, keine deutsche Oberfläche; kein Vorteil gegenüber local_accessibility.",
+   "story_ids": [
+    "US-E18-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "local_fullaccessibility",
+   "name": "Full Accessibility",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 79,
+    "quelle": "https://marketplace.moodle.com/plugins/local_fullaccessibility",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "m-jr-dev (Einzelentwickler, GitHub)",
+   "pflege": {
+    "letztes_release": "2026-09-11",
+    "letzter_commit": "2026-02-21",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL laut PHP-Headern (13/13); keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Menü mit Kontrast, Invertierung, Abständen, Fokus, Vorlesen und Sprache-zu-Text laut README. Kein Audit.",
+   "performance": "Clientseitig; Speicherung als Nutzerpräferenz. Nicht gemessen.",
+   "codequalitaet": "2 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 13/13 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024042200 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Wie local_accessibility.",
+   "entscheidung": "D",
+   "begruendung": "Keine CI, keine Lizenzdatei, letzter Commit 2026-02-21, keine 5.3-Unterstützung; Sprache-zu-Text über Browser-API kann Audio an Browserhersteller senden (Annahme, Datenschutzrisiko).",
+   "story_ids": [
+    "US-E18-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "local_allinoneaccessibility",
+   "name": "All in One Accessibility®",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 77,
+    "quelle": "https://marketplace.moodle.com/plugins/local_allinoneaccessibility",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Skynet Technologies (kommerzieller Anbieter)",
+   "pflege": {
+    "letztes_release": "2026-07-13",
+    "letzter_commit": "2026-05-08",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei) für den Plugin-Code; Widget-Funktionen über Anbieter-Dienst mit kostenpflichtigem Upgrade (Marketplace-Text '100+ features' im Upgrade)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Overlay-Widget eines Drittanbieters; Overlays gelten in der Fachwelt als ungeeignet zur Herstellung von WCAG-Konformität (Einschätzung, nicht belegt).",
+   "performance": "Lädt externes Skript und Google Fonts (Evidenz: fonts.googleapis). Nicht gemessen.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 9/9 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: fonts.googleapis, Inline-Skripte in Templates: 0, requires 2022041900 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Wie local_accessibility.",
+   "entscheidung": "D",
+   "begruendung": "Externe Abhängigkeit (Anbieter-Skript, fonts.googleapis), Freemium-Modell; verletzt 'keine externen CDNs/Fonts/Tracker' und Hosting DE/EU.",
+   "story_ids": [
+    "US-E18-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_skynetaccessibilityscanner",
+   "name": "SkynetAccessibility Scanner",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 1,
+    "quelle": "https://marketplace.moodle.com/plugins/local_skynetaccessibilityscanner",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Skynet Technologies (kommerzieller Anbieter)",
+   "pflege": {
+    "letztes_release": "2026-04-24",
+    "letzter_commit": "2026-04-11",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei) für Plugin-Code; Scanner als externer Dienst",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Externer Scanner-Dienst; Ergebnisse nicht prüfbar.",
+   "performance": "Externe Aufrufe; nicht gemessen.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 7/7 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: ajax.googleapis, Inline-Skripte in Templates: 1, requires 2022041900 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "tool_brickfield (Kern) und CI-Prüfungen decken Prüfbedarf ab.",
+   "entscheidung": "D",
+   "begruendung": "Externer SaaS-Dienst, CDN-Verweis ajax.googleapis, Inline-Skript in Template, keine Tests, keine CI, 1 Site. Korrektur 2026-11-23: Der Privacy Provider ist vollständig (metadata); die frühere Angabe null_provider beruhte auf einem Erkennungsfehler im Evidenz-Skript (Wort nur im Kommentar). Entscheidung unverändert, die übrigen Gründe tragen.",
+   "story_ids": [
+    "US-E18-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_accessibilityai",
+   "name": "Accessibility AI",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 3,
+    "quelle": "https://marketplace.moodle.com/plugins/local_accessibilityai",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Eduardo Kraus (EduardoKrausME)",
+   "pflege": {
+    "letztes_release": "2026-10-15",
+    "letzter_commit": "2026-10-15",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Deterministische Prüfungen laut README inkl. Überschriftensprüngen, Video ohne Untertitel/Transkript, iframe ohne title, doppelte IDs; semantische Prüfung per KI.",
+   "performance": "Analyse auf Anforderung; KI-Aufrufe extern je nach Provider. Nicht gemessen.",
+   "codequalitaet": "3 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 27/27 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "tool_brickfield und tiny_accessibilitychecker (Kern) decken Basisprüfungen ab; Kern-KI-Subsystem für KI-Teil.",
+   "entscheidung": "D",
+   "begruendung": "Für die KI-freie Suite nicht bündeln (ADR-0003, ADR-0006). Nur 3 Sites. Fachlich interessant: deterministische Regeln schließen Lücken von tool_brickfield (Untertitel, Überschriftensprünge). In K12 (KI-Paket) bereits bewertet, dort ebenfalls D (Story US-E27-003); hier nur Querverweis.",
+   "story_ids": [
+    "US-E18-009",
+    "US-E27-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Deterministische Regeln (GPL) als Vorlage für Upstream-Beitrag zu tool_brickfield nutzen, mit Namensnennung und Abstimmung mit dem Maintainer.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_plainlanguage",
+   "name": "Plain Language",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 0,
+    "quelle": "https://marketplace.moodle.com/plugins/local_plainlanguage",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Eduardo Kraus (EduardoKrausME)",
+   "pflege": {
+    "letztes_release": "2026-10-15",
+    "letzter_commit": "2026-10-26",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Prüft Verständlichkeit von Lehrenden-Texten (Satzlänge, vage Linktexte) und schlägt KI-Umformulierungen vor; keine Leichte Sprache nach Regelwerk, keine Systemtexte.",
+   "performance": "Analyse auf Anforderung; KI extern. Nicht gemessen.",
+   "codequalitaet": "5 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 23/23 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern-KI-Placements (ai/placement/editor) für Textumformung.",
+   "entscheidung": "D",
+   "begruendung": "KI-Funktion, daher nicht in der Suite (ADR-0003, ADR-0006). Deckt US-E18-011 (Systemtexte in Leichter Sprache) nicht ab. 0 Sites laut Marketplace. Bezug zu US-E27-004 (KI-Paket, R3) dort zu bewerten.",
+   "story_ids": [
+    "US-E18-011",
+    "US-E27-004"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine für die Suite; im KI-Paket ggf. Kooperation mit Maintainer.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_ally",
+   "name": "Ally",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 351,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_ally",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Anthology (vormals Blackboard), Repo anthology-ally",
+   "pflege": {
+    "letztes_release": "2026-11-11",
+    "letzter_commit": "2026-11-11",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "Plugin-Code GPL (Header); Nutzung erfordert lizenzpflichtigen Anthology-Ally-Dienst (Einschätzung aus Produktbeschreibung, nicht in API als kostenpflichtig markiert). Bezahlstatus Plugin laut API 2026-11-14: kostenlos (Marketplace 2026-11-14: Price option Free); die Lizenzpflicht betrifft den externen Dienst, nicht den Plugin-Code.",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Ally prüft Dateien und erzeugt alternative Formate im externen Dienst; Qualität nicht prüfbar.",
+   "performance": "Externe Dienstaufrufe; nicht gemessen.",
+   "codequalitaet": "52 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 178/178 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: PSR Log (MIT); Vue js (MIT); Vue js (MIT); Vue js (MIT); Composer dependencies (), CDN-Verweise: unpkg.com, cdn.jsdelivr, Inline-Skripte in Templates: 0, requires 2025041400 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "tool_brickfield (Kern) für Inhaltsprüfung.",
+   "entscheidung": "D",
+   "begruendung": "Proprietärer SaaS-Dienst mit Lizenzpflicht, Datenübermittlung an Anthology, CDN-Verweise (Evidenz: unpkg.com, cdn.jsdelivr). Verletzt Bündelungsregeln (keine kostenpflichtigen Dienste, keine CDNs).",
+   "story_ids": [
+    "US-E18-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine; Kunden mit eigener Ally-Lizenz können das Plugin selbst installieren (nicht Teil der Suite, kein Support).",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "filter_ally",
+   "name": "Anthology Ally (previously Blackboard Ally)",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 350,
+    "quelle": "https://marketplace.moodle.com/plugins/filter_ally",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Anthology (vormals Blackboard), Repo anthology-ally",
+   "pflege": {
+    "letztes_release": "2026-11-11",
+    "letzter_commit": "2026-11-11",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "Plugin-Code GPL (Header); Nutzung erfordert lizenzpflichtigen Anthology-Ally-Dienst (Einschätzung aus Produktbeschreibung, nicht in API als kostenpflichtig markiert). Bezahlstatus Plugin laut API 2026-11-14: kostenlos (Marketplace 2026-11-14: Price option Free); die Lizenzpflicht betrifft den externen Dienst, nicht den Plugin-Code.",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Ally prüft Dateien und erzeugt alternative Formate im externen Dienst; Qualität nicht prüfbar.",
+   "performance": "Externe Dienstaufrufe; nicht gemessen.",
+   "codequalitaet": "5 PHPUnit-Dateien, 10 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 36/36 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: Composer dependencies (Apache/MIT/BSD-3-Clause); firebase/php-jwt (BSD-3-Clause), CDN-Verweise: cdnjs.cloudflare, Inline-Skripte in Templates: 0, requires 2025041400 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "tool_brickfield (Kern) für Inhaltsprüfung.",
+   "entscheidung": "D",
+   "begruendung": "Proprietärer SaaS-Dienst mit Lizenzpflicht, Datenübermittlung an Anthology, CDN-Verweise (Evidenz: cdnjs.cloudflare). Verletzt Bündelungsregeln (keine kostenpflichtigen Dienste, keine CDNs). Korrektur 2026-11-23: Der Privacy Provider ist vollständig (metadata); die frühere Angabe null_provider beruhte auf einem Erkennungsfehler im Evidenz-Skript (Wort nur im Kommentar). Entscheidung unverändert, die übrigen Gründe tragen.",
+   "story_ids": [
+    "US-E18-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine; Kunden mit eigener Ally-Lizenz können das Plugin selbst installieren (nicht Teil der Suite, kein Support).",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "report_allylti",
+   "name": "Accessibility Report",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 352,
+    "quelle": "https://marketplace.moodle.com/plugins/report_allylti",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Blackboard Ally laut Marketplace-Seite (2026-11-14); Repo bei open-lms-open-source",
+   "pflege": {
+    "letztes_release": "2026-08-07",
+    "letzter_commit": "2026-11-10",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header); setzt Ally-LTI-Dienst mit Lizenz voraus (Einschätzung). Bezahlstatus Plugin laut API 2026-11-14: kostenlos (Marketplace 2026-11-14: Price option Free); die Lizenzpflicht betrifft den externen Dienst, nicht den Plugin-Code.",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Bericht aus dem externen Ally-Dienst.",
+   "performance": "LTI-Aufruf extern; nicht gemessen.",
+   "codequalitaet": "2 PHPUnit-Dateien, 3 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 15/15 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2025041400 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "block_accessreview (Kern) als Berichtssicht.",
+   "entscheidung": "D",
+   "begruendung": "Nur mit kostenpflichtigem Ally nutzbar; gleiche Gründe wie tool_ally.",
+   "story_ids": [
+    "US-E18-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_readspeaker_embhl",
+   "name": "ReadSpeaker for Moodle",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 1021,
+    "quelle": "https://marketplace.moodle.com/plugins/block_readspeaker_embhl",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "ReadSpeaker (andstenberg-rs)",
+   "pflege": {
+    "letztes_release": "2026-05-27",
+    "letzter_commit": "2026-05-27",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "Plugin-Code GPL-3.0 (Lizenzdatei); Dienst ReadSpeaker webReader/docReader kostenpflichtig (README: 'This is a paid plugin that requires a license'). Bezahlstatus Plugin laut API 2026-11-14: kostenlos (Marketplace 2026-11-14: keine Preisangabe, Hinweis Contact seller und ReadSpeaker licence erforderlich); die Lizenzpflicht betrifft den externen Dienst, nicht den Plugin-Code.",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Vorlesen über externen Dienst; Qualität vermutlich gut (Annahme), aber nicht prüfbar.",
+   "performance": "Externes Skript und Audio-Streaming; nicht gemessen.",
+   "codequalitaet": "1 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 49/49 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2015111600 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kein Vorlesen im Kern; Browser-Vorlesen über local_accessibility möglich.",
+   "entscheidung": "D",
+   "begruendung": "Kostenpflichtige Lizenz und externer Dienst (Text wird an ReadSpeaker übertragen); API führt es als kostenlos, README widerspricht. Nicht bündeln; Kunden mit Lizenz können es selbst installieren.",
+   "story_ids": [
+    "US-E18-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_eqwpdfcheck",
+   "name": "Free PDF Checker - PDF Accessibility Scores & Reports",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 5,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_eqwpdfcheck",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "EqualWeb (nir-eng)",
+   "pflege": {
+    "letztes_release": "2026-10-11",
+    "letzter_commit": "2026-10-11",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "PHP-Header GPL (27/27); Lizenzdatei ohne Standardlizenztext ('EqualWeb PDF Checker - Moodle plugin')",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "PDF/UA-Score je Datei laut README; Prüfung im externen Dienst.",
+   "performance": "Dateien werden an externen Dienst gesendet, Tageskontingent; nicht gemessen.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 27/27 PHP-Dateien, Lizenzdatei: EqualWeb PDF Checker - Moodle plugin, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kein PDF-Prüfer im Kern.",
+   "entscheidung": "D",
+   "begruendung": "Sendet Kursdateien an eqw-pdf-plugins-free-check.wcag2worker.workers.dev (README), erfordert öffentlich erreichbare Seite und anonymen Endpunkt; nicht vereinbar mit Hosting DE/EU und Datensparsamkeit. Keine Tests, keine CI.",
+   "story_ids": [
+    "US-E18-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine; PDF-Prüfung als offener Punkt (lokales Werkzeug wie veraPDF, Lizenz prüfen).",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_accessibility_overview",
+   "name": "Accessibility Overview",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 121,
+    "quelle": "https://marketplace.moodle.com/plugins/block_accessibility_overview",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Brickfield Education Labs",
+   "pflege": {
+    "letztes_release": "2026-07-23",
+    "letzter_commit": "2026-07-23",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header 9/9); keine Lizenzdatei",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Übersichtsblock zu Brickfield Starter, Enterprise und Services.",
+   "performance": "Gering (Annahme).",
+   "codequalitaet": "3 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 9/9 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Ergänzt tool_brickfield; Inhalte bewerben Brickfield-Enterprise.",
+   "entscheidung": "D",
+   "begruendung": "Nur 5.0 und 5.1, Marketing-Anteil für kostenpflichtige Brickfield-Angebote, geringer Mehrwert gegenüber block_accessreview.",
+   "story_ids": [
+    "US-E18-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_boost_dark",
+   "name": "Boost Dark",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 3942,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3 (Rang 61 der Popularitätsliste, popularitaet.json; Detailseite https://marketplace.moodle.com/plugins/local_boost_dark zeigt ebenfalls 3942)",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Eduardo Kraus (EduardoKrausME)",
+   "pflege": {
+    "letztes_release": "2026-11-13",
+    "letzter_commit": "2026-11-11",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Dark Mode als Overlay-CSS; Kontrastgarantie im Zusammenspiel mit Tokens nicht gegeben (Einschätzung).",
+   "performance": "Zusätzliches CSS; nicht gemessen.",
+   "codequalitaet": "1 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 15/15 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024042200 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3: experimentelle Farbmodi in theme_boost (siehe K01).",
+   "entscheidung": "D",
+   "begruendung": "Bereits in K01 mit D bewertet; Dark Mode und Kontrast werden über Theme-Tokens umgesetzt (US-E12-003, US-E18-001 AK2). Hier nur Querverweis, weil Darstellungstool.",
+   "story_ids": [
+    "US-E18-001",
+    "US-E12-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Siehe K01.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz",
+   "doppelbewertung": {
+    "primaer": "kategorie-k01-kursformate-navigation.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "block_accessibility_filescan",
+   "name": "Accessibility Filescan",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 8,
+    "quelle": "https://marketplace.moodle.com/plugins/block_accessibility_filescan",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Swarthmore College",
+   "pflege": {
+    "letztes_release": "2024-03-26",
+    "letzter_commit": "2026-08-06",
+    "bewertung": "verwaist"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header), keine Lizenzdatei",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "fehlt",
+   "barrierefreiheit": "Prüft PDF-Dateien auf Barrierefreiheit (Funktion laut Name, nicht geprüft).",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 7/7 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2022041906.02 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kein PDF-Prüfer im Kern.",
+   "entscheidung": "D",
+   "begruendung": "Keine 5.x-Unterstützung (API: max. 4.3 bzw. 4.4), Reifegrad alpha, Privacy Provider fehlt.",
+   "story_ids": [
+    "US-E18-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Ansatz beobachten; ggf. Kontakt zum Maintainer, falls lokale PDF-Prüfung nötig wird.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_accessibility_filescan",
+   "name": "Accessibility Filescan",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 9,
+    "quelle": "https://marketplace.moodle.com/plugins/local_accessibility_filescan",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Swarthmore College",
+   "pflege": {
+    "letztes_release": "2024-05-15",
+    "letzter_commit": "2026-09-25",
+    "bewertung": "verwaist"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header), Lizenzdatei GPL-3.0",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "fehlt",
+   "barrierefreiheit": "Prüft PDF-Dateien auf Barrierefreiheit (Funktion laut Name, nicht geprüft).",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "1 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 14/14 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2022041909.08 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kein PDF-Prüfer im Kern.",
+   "entscheidung": "D",
+   "begruendung": "Keine 5.x-Unterstützung (API: max. 4.3 bzw. 4.4), Reifegrad alpha, Privacy Provider fehlt.",
+   "story_ids": [
+    "US-E18-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Ansatz beobachten; ggf. Kontakt zum Maintainer, falls lokale PDF-Prüfung nötig wird.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_dyslexia",
+   "name": "Dyslexia",
+   "kategorie": "Barrierefreiheit",
+   "installationen": {
+    "wert": 178,
+    "quelle": "https://marketplace.moodle.com/plugins/local_dyslexia",
+    "datum": "2026-11-14 (Abruf Marketplace-Seite)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Astor Bizard (laut Marketplace-Seite 2026-11-14), Université Grenoble Alpes (GRICAD-GitLab)",
+   "pflege": {
+    "letztes_release": "2025-12-15",
+    "letzter_commit": "nicht verfügbar",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "nicht geprüft (Evidenz-Skript 2026-11-14: kein öffentliches Git-Repository angegeben)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suche nach Plugin-Name plus CVE/MSA; Treffer nur zu Kern-CVEs, z. B. https://www.cybersecurity-help.cz/vdb/SB2026032563)"
+   },
+   "privacy_api": "fehlt",
+   "barrierefreiheit": "Legasthenie-Schrift laut Name; nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "Kein Code-Befund: kein öffentliches Git-Repository angegeben (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Leseerleichternde Schrift kommt aus dem Theme (US-E18-008).",
+   "entscheidung": "D",
+   "begruendung": "Nur 5.0 unterstützt (API), Code nicht prüfbar, Funktion im Theme und in local_accessibility enthalten. Privacy-Status \"fehlt\" ist nicht nachgewiesen, sondern nicht prüfbar (kein Code-Befund); für die Entscheidung D unerheblich.",
+   "story_ids": [
+    "US-E18-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "neu:local_wl_a11ystatement",
+   "name": "Barrierefreiheitserklärung und Barriere-Meldeformular",
+   "kategorie": "Eigenentwicklung",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Neuentwicklung)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": "n/a",
+    "letzter_commit": "n/a",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review (OWASP ASVS L2, US-E19-001) und Capability-Prüfung im Entwicklungsprozess.",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Erklärungsseite und Formular selbst WCAG 2.2 AA (US-E18-005 AK3), Prüfung über neu:wl_a11y_ci.",
+   "performance": "Erklärung wird bei Konfigurationsänderung erzeugt und gecacht; vernachlässigbare Last (Schätzung).",
+   "codequalitaet": "Ziel: PHPUnit und Behat mit Kern-axe-Schritten, moodle-plugin-ci, GPL-Header, kein CDN (Planung).",
+   "kern_ueberschneidung": "Kern: Fußbereich-Links, tool_policy (Richtlinien), core_message für Bestätigungen; keine Barrierefreiheitserklärung und kein Barriere-Meldeweg im Kern. local_contact (K03) wäre generisches Kontaktformular ohne Vorgangsnummer und ohne URL-Übernahme.",
+   "entscheidung": "C",
+   "begruendung": "Must/MVP US-E18-005 und Should/MVP US-E18-006 werden weder vom Kern noch von einem bündelbaren Plugin abgedeckt (kein Kandidat im Verzeichnis gefunden, grep 'accessib|statement|barriere' in plugin-verzeichnis.tsv). Funktionen: Erklärung nach BITV 2.0 und BFSG aus Textbausteinen (rechtliche Freigabe Auftraggeber), Konformitätsstatus aus Release-Prüfbericht, Registrierungspunkt für 'bekannte Einschränkungen' je Plugin (analog ADR-0004, damit Plugins Einschränkungen selbst melden), Mapping WCAG zu EN 301 549 Kap. 9 bis 11, Fußlink, Meldeformular mit URL-Übernahme, Vorgangsnummer und Eingangsbestätigung, Export für US-E25-005. Aufwand 18 PT ist eine Schätzung (Erklärungsgenerator mit Registrierungspunkt, Mapping-Daten, Meldeformular mit Vorgangsnummer, Export, Tests); rechtliche Textbausteine nicht enthalten.",
+   "story_ids": [
+    "US-E18-005",
+    "US-E18-006",
+    "US-E25-005"
+   ],
+   "aufwand_pt": 18,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigener GPL-3.0-Code; Textbausteine der Erklärung als Inhalt, Lizenz der Bausteine klären (z. B. Muster der Überwachungsstelle des Bundes, Nutzungsbedingungen prüfen).",
+   "upstream_option": "Generischen Teil (Erklärung plus Meldeformular ohne BITV-Spezifika) als eigenständiges GPL-Plugin im Marketplace veröffentlichen; im Moodle Accessibility-Umfeld (Moodle HQ, Brickfield) Interesse an Kern-Integration abfragen. Kein vorhandenes Plugin zum Forken.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:wl_a11y_ci",
+   "name": "A11y-Prüfpipeline (CI-Werkzeug, kein Moodle-Plugin)",
+   "kategorie": "Eigenentwicklung",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Neuentwicklung)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": "n/a",
+    "letzter_commit": "n/a",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review (OWASP ASVS L2, US-E19-001) und Capability-Prüfung im Entwicklungsprozess.",
+    "quelle": "n/a"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Setzt US-E18-001 AK1, AK2, AK5 und US-E18-010 AK1 bis AK4 durch: Behat mit Kern-axe-Schritten je Plugin-Seite in Light und Dark Mode, Pflicht-Tastaturszenario je Plugin, Lighthouse-Lauf über docs/qa/referenzseiten.md, Release-Gate auf BITV-Prüfprotokolle.",
+   "performance": "Verlängert CI-Laufzeit (Schätzung: mehrere Minuten je Plugin, nicht gemessen); kein Einfluss auf Produktion.",
+   "codequalitaet": "Ziel: Pipeline-Code versioniert, eigene Selbsttests (Planung).",
+   "kern_ueberschneidung": "Kern liefert axe-Schritte (lib/tests/behat/behat_accessibility.php); moodle-plugin-ci (GPL, Moodle HQ) liefert Behat-Ausführung. Lighthouse (Apache-2.0) und axe-core (MPL-2.0) nur in CI, nicht ausgeliefert.",
+   "entscheidung": "C",
+   "begruendung": "Must/MVP US-E18-010 und US-E18-001: Kern stellt nur die Prüfschritte; Durchsetzung (Pipeline schlägt fehl bei Seite ohne axe-Prüfung, Dark-Mode-Lauf, Protokoll-Gate, Lighthouse-Score) ist projektspezifische Integration. Aufwand 15 PT (Schätzung, Prüfer-Korrektur von 12 PT): AK3 von US-E18-010 verlangt, dass eine Plugin-Seite ohne axe-Prüfung den Merge Request scheitern lässt; dafür ist ein Seiteninventar je Plugin (Routen bzw. Seiten-URLs) mit Abgleich gegen die Behat-Abdeckung nötig, das es weder im Kern noch in moodle-plugin-ci gibt. Dazu Lighthouse in Light und Dark für 20 Referenzseiten und das Protokoll-Gate (AK4). Zusätzlich automatisierbarer Teil von US-E18-003 AK3 (eine h1, Landmarks, Überschriftenfolge über axe-Regeln page-has-heading-one, landmark-*, heading-order als Zusatz-Tags); die Screenreader-Tests (AK1, AK2) bleiben manuell im Theme.",
+   "story_ids": [
+    "US-E18-010",
+    "US-E18-001",
+    "US-E18-003",
+    "US-E18-002",
+    "US-E18-004",
+    "US-E25-005"
+   ],
+   "aufwand_pt": 15,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine Auslieferung an Kunden; axe-core MPL-2.0 und Lighthouse Apache-2.0 nur als Werkzeuge in CI, keine Lizenzfolgen für die GPL-Suite.",
+   "upstream_option": "Upstream first: Dark-Mode-Schritt und Hilfsschritte für Tastaturtests als Beitrag zu Moodle-Kern-Behat bzw. moodle-plugin-ci anbieten.",
+   "mvp": true,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "neu:theme_wl_darstellungsmenue",
+   "name": "Darstellungsmenü und leseerleichternde Schrift im Theme (A11y-Anteil)",
+   "kategorie": "Eigenentwicklung",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Neuentwicklung)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": "n/a",
+    "letzter_commit": "n/a",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review (OWASP ASVS L2, US-E19-001) und Capability-Prüfung im Entwicklungsprozess.",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Menü im Benutzermenü, 2 Klicks, Tastatur und Screenreader; Werte über Tokens, Speicherung als Kern-Nutzerpräferenz (US-E01-008).",
+   "performance": "Schriften lokal als WOFF2, nur bei Auswahl geladen (Planung); vernachlässigbare Last.",
+   "codequalitaet": "Ziel: Behat mit axe in Light/Dark, PHPUnit für Präferenzen (Planung).",
+   "kern_ueberschneidung": "Kern: Nutzerpräferenzen-API, experimentelle Farbmodi in theme_boost 5.3; keine Schriftwahl im Kern.",
+   "entscheidung": "C",
+   "begruendung": "Should/MVP US-E18-008 und US-E01-008 sind Theme-Stories; kein bündelbares Plugin integriert sich mit den eigenen Design-Tokens und garantiert die Kontrastziele. local_accessibility bleibt optionales Zusatzmodul ab R2. Aufwand ist Teilmenge des Theme-Aufwands; Doppelzählung mit der Theme-Bewertung vermeiden. Aufwand 8 PT ist eine Schätzung.",
+   "story_ids": [
+    "US-E18-008",
+    "US-E01-008",
+    "US-E12-004"
+   ],
+   "aufwand_pt": 8,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Eigener GPL-Code; Schriften Atkinson Hyperlegible und Lexend unter SIL OFL 1.1 (GPL-kompatibel als separate Fonts), Lizenztexte beilegen.",
+   "upstream_option": "Leseerleichternde Schriftwahl als Funktionsvorschlag für theme_boost bzw. Kern-Nutzereinstellungen an Moodle HQ melden; alternativ Kooperation mit local_accessibility (Token-Schnittstelle).",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:langpack_de_ls",
+   "name": "Sprachpaket Leichte Sprache (de_ls)",
+   "kategorie": "Eigenentwicklung",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Neuentwicklung)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": "n/a",
+    "letzter_commit": "n/a",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review (OWASP ASVS L2, US-E19-001) und Capability-Prüfung im Entwicklungsprozess.",
+    "quelle": "n/a"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "200 häufigste Systemstrings in Leichter Sprache, von Prüfgruppe freigegeben (US-E18-011).",
+   "performance": "Kein Einfluss (Sprachpaket).",
+   "codequalitaet": "Ziel: Stringabdeckung automatisch prüfen; Freigabestatus je String (Planung).",
+   "kern_ueberschneidung": "Kern-Sprachpaket-Mechanismus mit Elternsprache (de als Eltern von de_ls) und tool_customlang; kein Paket 'Leichte Sprache' im Verzeichnis gefunden (nicht verifiziert in AMOS, lang.moodle.org nicht geprüft).",
+   "entscheidung": "C",
+   "begruendung": "Could/R3, nicht MVP. Kein Plugin oder Kernpaket vorhanden; local_plainlanguage deckt nur Lehrenden-Texte per KI ab. Aufwand überwiegend Übersetzung und Prüfgruppe (Schätzung 15 PT intern plus externe Prüfkosten).",
+   "story_ids": [
+    "US-E18-011"
+   ],
+   "aufwand_pt": 15,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Sprachpakete in AMOS stehen unter GPL; eigene Übersetzungen ebenfalls GPL.",
+   "upstream_option": "Upstream first: de_ls als Kindsprache von de über AMOS (lang.moodle.org) beitragen, damit die Community mitpflegt; vorher mit deutschem AMOS-Maintainer abstimmen.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  }
+ ],
+ "eigenentwicklungen_begruendung": "Must/MVP-Lücken ohne Kern- oder Plugin-Abdeckung: US-E18-005 (Erklärung) mit US-E18-006 (Meldeweg) als neu:local_wl_a11ystatement (18 PT, Schätzung) und US-E18-010 als neu:wl_a11y_ci (12 PT, Schätzung) auf Basis der Kern-axe-Schritte. Should/MVP US-E18-008 theme-nativ als neu:theme_wl_darstellungsmenue (8 PT, Schätzung, Teil des Theme-Aufwands). Could/R3 US-E18-011 als neu:langpack_de_ls (15 PT, Schätzung) über AMOS. Alle Darstellungs-Overlays mit externen Diensten oder CDNs (Skynet, EqualWeb, Ally, ReadSpeaker, local_a11y) sind ausgeschlossen; local_accessibility ist der einzige bündelbare Kandidat und wird als optionales Zusatzmodul ab R2 empfohlen. Upstream first: Prüfregeln für tool_brickfield (Schätzung 5 PT), axe-Hilfsschritte für Kern-Behat, de_ls über AMOS.",
+ "offene_punkte": [
+  "Datenschutzbewertung tool_brickfield: Inhalt von send_summary und Registrierungsdaten an api.mybrickfield.ie prüfen, AVV-Bedarf klären; davon hängt die Aktivierung von tool_brickfield und block_accessreview im Preset ab.",
+  "Brickfield-Regelliste in 5.3 verifiziert (json/checks.json, 31 Regeln, Abruf 2026-11-14): Untertitel fehlen, Überschriftensprünge nur nach h3 (header_h3). Upstream-Beitrag (Schätzung 5 PT) mit Moodle HQ und Brickfield abstimmen; bis dahin deckt US-E18-009 diese AK-Aspekte nicht vollständig.",
+  "Lizenzprüfung OpenDyslexic Alta (Bitstream Vera plus CC BY 3.0) für die Bündelung von local_accessibility durch Rechtsabteilung.",
+  "Audit von local_accessibility mit dem eigenen Theme (axe Light/Dark, Reflow 320 px) und Gespräch mit Maintainer Adam Jenkins zu Token-Schnittstelle und deutscher Übersetzung vor Bündelung ab R2.",
+  "Sicherheitshistorie aller Drittplugins nicht verifiziert (Moodle Security Advisories und NVD gesperrt); vor Bündelung über offizielle Quelle prüfen.",
+  "Rechtliche Freigabe der Textbausteine für die Barrierefreiheitserklärung (BITV 2.0, BFSG) und Benennung der Schlichtungsstelle je Kunde.",
+  "PDF-Barrierefreiheitsprüfung: kein bündelbares Moodle-Plugin (EqualWeb extern, Filescan ohne 5.x); Bedarf und lokales Werkzeug (z. B. veraPDF, Lizenz prüfen) klären.",
+  "Prüfen, ob AMOS bereits eine Kindsprache für Leichte Sprache oder ein vergleichbares Paket führt (lang.moodle.org nicht abgerufen).",
+  "Verhalten der Browser-Vorlesefunktion (Web Speech API) hinsichtlich cloudbasierter Stimmen und Datenschutz klären, bevor Vorlesen aktiviert wird.",
+  "local_plainlanguage (KI-Umformulierung, Bezug US-E27-004) ist in K12 nicht bewertet; Bewertung im KI-Paket nachholen."
+ ],
+ "pruefung": {
+  "geprueft_am": "2026-11-14",
+  "pruefer": "adversariale Prüfung K11",
+  "korrekturen": [
+   "tool_ally, filter_ally, report_allylti, block_readspeaker_embhl: kostenpflichtig von true auf false korrigiert (plugin-verzeichnis.tsv und Evidenz-Datei: nein bzw. false, API 2026-11-14). Die Lizenzpflicht des jeweiligen externen Dienstes ist im Feld lizenz vermerkt; Entscheidung D bleibt (externer Dienst, CDN-Verweise bzw. Datenübermittlung).",
+   "local_boost_dark: Quellen-URL der Installationszahl von p=5 auf p=3 korrigiert (popularitaet.json, Rang 61); Wert 3942 per Detailseite bestätigt.",
+   "block_accessibility: Aussage \"einziges Plugin der Kategorie in der Popularitätsliste\" falsch, local_boost_dark steht dort auf Rang 61; Begründung angepasst.",
+   "report_allylti (352), block_accessibility_filescan (8), local_accessibility_filescan (9), local_dyslexia (178): Installationszahlen von den Marketplace-Detailseiten ergänzt (Abruf 2026-11-14); alle übrigen Marketplace-Zahlen der Datei per Detailseite nachgeprüft und bestätigt.",
+   "local_dyslexia: Maintainer laut Marketplace (Astor Bizard) ergänzt, Lizenzhinweis an Evidenz-Wortlaut angepasst, privacy_api \"fehlt\" als nicht prüfbar gekennzeichnet. report_allylti: Maintainer laut Marketplace ergänzt.",
+   "tool_brickfield: Regelliste über json/checks.json verifiziert (31 Regeln, vollständig). Korrigiert: Es gibt mit header_h3 eine Teilprüfung für Überschriftensprünge (nur nach h3), die Aussage \"keine Regel für Überschriftensprünge\" war zu pauschal. Feld barrierefreiheit, kern_abdeckung, upstream_option und offener Punkt 2 angepasst.",
+   "core behat_accessibility: Quellenangabe korrigiert (ist kein Plugin und steht nicht in kern-plugins-moodle-5.3.1.txt); vierter Behat-Schritt (:standardtags) ergänzt, per raw.githubusercontent.com MOODLE_503_STABLE geprüft.",
+   "neu:wl_a11y_ci: Aufwand von 12 auf 15 PT (Schätzung) und Risiko von niedrig auf mittel angehoben, weil die Erkennung nicht geprüfter Plugin-Seiten (US-E18-010 AK3) ein eigenes Seiteninventar braucht. US-E18-003 (Must/MVP) ergänzt, das bisher in keiner Bewertung referenziert war (automatisierbarer Teil AK3).",
+   "neu:local_wl_a11ystatement und neu:theme_wl_darstellungsmenue: Aufwand als Schätzung gekennzeichnet; 18 PT bzw. 8 PT plausibel, keine Doppelzählung mit K01 gefunden (K01 referenziert US-E01-008, US-E18-008, US-E12-004 nicht).",
+   "local_accessibilityai: KI-Plugin ist in K12 bereits mit D bewertet; Hinweis \"Kandidat im KI-Paket ab R2\" durch Querverweis auf K12 ersetzt, US-E27-003 ergänzt. Keine KI-Funktion wird in K11 gebündelt.",
+   "local_plainlanguage: fehlt in K12, obwohl KI-Funktion mit Bezug zu US-E27-004; als offener Punkt ergänzt.",
+   "Geprüft ohne Befund: Versionen 5.x, letztes Release, letzter Commit, Privacy-Status, CDN-Befunde und Codequalität aller 20 Drittplugins stimmen mit Evidenz-Datei und plugin-verzeichnis.tsv überein; alle Story-IDs existieren in stories.csv; einziges B (local_accessibility) erfüllt die B-Kriterien (kostenlos, GPL, 5.0 bis 5.3, metadata-Provider, keine CDN-Verweise); A-Bewertungen (tool_brickfield, block_accessreview, tiny_accessibilitychecker) in kern-plugins-moodle-5.3.1.txt bestätigt; kein Widerspruch zu ADR-0003, 0004, 0006, 0007, 0008. C-Summe neu 56 PT (Schätzung)."
+  ],
+  "vollstaendigkeitspruefung": [
+   "Als Doppelbewertung markiert (Feld doppelbewertung, Primärbewertung in früherer Kategorie): local_boost_dark."
+  ]
+ }
+}

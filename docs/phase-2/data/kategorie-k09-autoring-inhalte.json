@@ -1,0 +1,2049 @@
+{
+  "kategorie": "K09 Autoring und Inhalte (Editor, H5P, Filter, Medien, Kursvorlagen)",
+  "stand": "2026-11-14",
+  "kern_abdeckung": "Fakten (Kerninventar kern-plugins-moodle-5.3.1.txt): Editor TinyMCE mit tiny_accessibilitychecker, tiny_autosave, tiny_equation, tiny_h5p, tiny_html, tiny_link, tiny_media, tiny_noautolink, tiny_recordrtc, tiny_premium, tiny_aiplacement; Atto ist nicht im Kerninventar. H5P: mod_h5pactivity, contentbank/contenttype/h5p, filter_displayh5p, h5plib v128. Inhalte: mod_book (booktool exportimscp, importhtml, print), mod_page, mod_label, mod_resource, mod_folder, mod_url, mod_imscp, mod_scorm, mod_lesson, mod_lti, mod_subsection, mod_data mit Preset imagegallery. Filter: multilang, mathjaxloader, tex, mediaplugin, displayh5p, glossary, activitynames, codehighlighter. Medien: media_videojs, html5video, html5audio, youtube, vimeo. Werkzeuge: tool_recyclebin, tool_uploadcourse, tool_brickfield. Code-Befunde (github.com/moodle/moodle, MOODLE_503_STABLE, 2026-11-14): filter_mathjaxloader lädt ab Werk von https://cdn.jsdelivr.net/npm/mathjax@4.1.3 (public/filter/mathjaxloader/settings.php), muss per Preset auf lokal gehostetes MathJax umgestellt werden; Kern-Task core\\task\\h5p_get_content_types_task lädt monatlich H5P-Inhaltstypen von h5p.org (public/lib/db/tasks.php), im SaaS deaktivieren und Inhaltstypen als geprüfte Positivliste ausliefern (US-E03-005, US-E17-003 AK3); tiny_premium hat eine Cloud-Paketquelle (settings.php), muss aus bleiben; tiny_aiplacement unterliegt ADR-0006. Bewertung: Kern reicht für US-E05-003, -004, -005, -008, -009 (Konfiguration plus Theme), US-E05-010, US-E03-005, US-E17-003 (H5P mit Preset), US-E03-008 AK1/AK2 (videojs mit WebVTT, Transkript-Link im Theme; AK3 Editor-Hinweis auf fehlende Untertitel nicht im Kern, abgedeckt durch neu:tiny_wl_a11yhint), US-E05-006 AK1/AK2 (Annahme, zu bestätigen). Nicht im Kern: Kursvorlagen-Bibliothek (US-E05-001/002), didaktische Editor-Bausteine (US-E05-007), mehrsprachige Inhalte über alle Felder (US-E15-008), nicht blockierender A11y-Hinweis (US-E05-006 AK3). MoodleNet-Teilen (US-E05-012): kein MoodleNet-Plugin im Kerninventar 5.3.1 gelistet; ob die Funktion als Kern-Subsystem vorhanden ist, ist offen. Prüfung 2026-11-14: MathJax-CDN-Default (mathjax@4.1.3, Zeile 39) und Task-Eintrag core\\task\\h5p_get_content_types_task über raw.githubusercontent.com/moodle/moodle/MOODLE_503_STABLE bestätigt.",
+  "bewertungen": [
+    {
+      "komponente": "mod_hvp",
+      "name": "Interactive Content - H5P",
+      "kategorie": "H5P",
+      "installationen": {
+        "wert": 28174,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "H5P Group (Repo github.com/h5p, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-11-02 (API 2026-11-14)",
+        "letzter_commit": "2026-11-02 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 55/55 PHP-Dateien; Drittbibliotheken: H5P Core (MIT), H5P Editor (MIT), H5P Reporting (MIT) (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische CVE zu mod_hvp gefunden; Treffer betreffen Kern-H5P (CVE-2024-25980, CVE-2024-43439, CVE-2022-0332). Nicht verifiziert.",
+        "quelle": "https://github.security.telekom.com/2024/08/reflected-xss-moodle.html ; https://www.tenable.com/cve/CVE-2024-43439 (WebSearch 2026-11-14)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "H5P-Inhaltstypen identisch zum Kern (gleiche H5P-Bibliotheken); Barrierefreiheit hängt vom Inhaltstyp ab, nicht vom Plugin. Grundlage: thirdpartylibs H5P Core/Editor (MIT).",
+      "performance": "Zweite H5P-Bibliotheksverwaltung parallel zum Kern (doppelte Libraries, doppelte Caches). Annahme, nicht gemessen.",
+      "codequalitaet": "PHPUnit-Dateien 1, Behat-Features 0, GitHub-Actions-CI nein, GPL-Header 55/55, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2013051403 (Evidenz-Skript 2026-11-14). Einstellung send_usage_statistics ist ab Werk aktiv (Default 1 in settings.php, Code-Befund) und sendet Nutzungsstatistik an h5p.org: Tracker-Charakter; Hub-Anbindung h5p.org ebenfalls vorhanden.",
+      "kern_ueberschneidung": "Vollständig: Kern mod_h5pactivity + contentbank/contenttype/h5p + tiny_h5p + filter_displayh5p + h5plib v128 (Kerninventar 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Kern deckt H5P vollständig ab (US-E03-005, US-E05-010, US-E17-003 verweisen ausdrücklich auf mod_h5pactivity). mod_hvp unterstützt laut API kein 5.3, sendet ab Werk Nutzungsstatistik an h5p.org, hat praktisch keine Tests (1 PHPUnit, 0 Behat) und keine CI. Paralleler Betrieb würde zwei H5P-Welten erzeugen.",
+      "story_ids": [
+        "US-E03-005",
+        "US-E05-010",
+        "US-E17-003",
+        "US-E20-007"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine (nicht gebündelt). H5P-Bibliotheken MIT, GPL-kompatibel.",
+      "upstream_option": "Kein Fork. Für Migrationskunden (US-E20-007) Migration nach mod_h5pactivity über tool_migratehvp2h5p als Dienstleistung; ggf. Upstream-Beitrag zu diesem Tool.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "tool_migratehvp2h5p",
+      "name": "Migrate content from mod_hvp to mod_h5pactivity",
+      "kategorie": "H5P-Migration",
+      "installationen": {
+        "wert": 1851,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Moodle HQ (Repo github.com/moodlehq, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2025-09-30 (API 2026-11-14)",
+        "letzter_commit": "2025-09-30 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 11/11 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nur Admin-Werkzeug (CLI/Admin-Seite), keine Lernendenoberfläche.",
+      "performance": "Einmalige Batch-Migration; Laufzeit abhängig von Inhaltsmenge (nicht gemessen).",
+      "codequalitaet": "PHPUnit-Dateien 1, Behat-Features 0, GitHub-Actions-CI ja, GPL-Header 11/11, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2025041400 (Evidenz-Skript 2026-11-14). Letztes Release 2025-09-30, API-Freigabe nur 5.0 und 5.1.",
+      "kern_ueberschneidung": "Kein Kernbestandteil; ergänzt Kern-H5P für Migrationen.",
+      "entscheidung": "D",
+      "begruendung": "Nicht bündeln: erfüllt das Kriterium aktuelle Versionen nicht (keine 5.2/5.3-Freigabe). Fachlich nützlich nur einmalig bei Migration bestehender Instanzen (US-E20-007, Should R2), daher als Migrationswerkzeug außerhalb der Produkt-Suite im Migrationsprozess verwenden.",
+      "story_ids": [
+        "US-E20-007",
+        "US-E05-010"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine (nicht ausgeliefert, nur intern im Migrationsprojekt).",
+      "upstream_option": "Upstream-Beitrag bevorzugt: 5.2/5.3-Freigabe und Tests bei moodlehq als Pull Request einreichen statt eigenes Werkzeug.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a",
+      "doppelbewertung": {
+        "primaer": "kategorie-k08-admin-tools.json",
+        "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+      }
+    },
+    {
+      "komponente": "booktool_wordimport",
+      "name": "Microsoft Word File Import/Export (Book)",
+      "kategorie": "Import Buch",
+      "installationen": {
+        "wert": 8474,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Eoin Campbell (Repo github.com/ecampbell, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2025-04-23 (API 2026-11-14)",
+        "letzter_commit": "2025-04-30 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 11/11 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein axe-core-Lauf in Phase 2); Einschätzung nur aus Code-Struktur; importiertes Word-HTML übernimmt Überschriften und Alternativtexte nur so gut wie die Quelldatei.",
+      "performance": "Import serverseitig per XSLT (Annahme aus Plugin-Beschreibung, nicht gemessen).",
+      "codequalitaet": "PHPUnit-Dateien 0, Behat-Features 0, GitHub-Actions-CI nein, GPL-Header 11/11, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2020060900 (Evidenz-Skript 2026-11-14). Keine Tests, keine CI.",
+      "kern_ueberschneidung": "Kern hat booktool_importhtml (HTML/ZIP-Import) und booktool_exportimscp, aber keinen Word-Import.",
+      "entscheidung": "D",
+      "begruendung": "Kein Must/MVP-Bedarf, API-Freigabe nur 5.0, letztes Release 2025-04-23, keine Tests, keine Lizenzdatei. Word-Import wird als Wunsch für R2 in offene Punkte aufgenommen.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine (nicht gebündelt).",
+      "upstream_option": "Falls Bedarf in R2: Zusammenarbeit mit Maintainer (5.x-Freigaben, Tests) statt Nachbau.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "tiny_wordimport",
+      "name": "Microsoft Word File Import (TinyMCE)",
+      "kategorie": "Editor TinyMCE",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Repo codeberg.org/linos (laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-05-22 (API 2026-11-14)",
+        "letzter_commit": "nicht ermittelt (Klon fehlgeschlagen)",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "nicht geprüft (kein Code verfügbar: Klon fehlgeschlagen)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert",
+        "quelle": "n/a"
+      },
+      "privacy_api": "nicht geprüft",
+      "barrierefreiheit": "nicht geprüft (Klon von codeberg.org aus dieser Umgebung abgewiesen)",
+      "performance": "nicht geprüft",
+      "codequalitaet": "nicht prüfbar: Klon fehlgeschlagen (Evidenz-Skript 2026-11-14)",
+      "kern_ueberschneidung": "Kern-TinyMCE übernimmt formatierten Text per Einfügen, kein .docx-Import.",
+      "entscheidung": "D",
+      "begruendung": "Nicht prüfbar (Code nicht klonbar), API-Freigabe nur 5.0 und 5.1. Kein Must/MVP-Bedarf.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "unbekannt (Lizenz nicht geprüft)",
+      "upstream_option": "Bei Bedarf in R2 erneut prüfen (codeberg.org freischalten lassen).",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "filter_filtercodes",
+      "name": "FilterCodes",
+      "kategorie": "Filter",
+      "installationen": {
+        "wert": 8320,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Michael Milette (Repo github.com/michael-milette, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-10-12 (API 2026-11-14)",
+        "letzter_commit": "2026-10-12 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 30/30 PHP-Dateien; Drittbibliotheken: QR Code Generator (MIT) (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine CVE oder MSA zu filter_filtercodes in WebSearch gefunden (nicht verifiziert).",
+        "quelle": "WebSearch 2026-11-14"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Platzhalter erzeugen HTML ohne eigene Interaktion; Barrierefreiheit hängt von Einsatz ab (z. B. Tags für Buttons/Karten). Nicht geprüft.",
+      "performance": "Filter läuft auf allen gefilterten Texten; Tags mit Datenbankabfragen (z. B. Kurslisten) verursachen Last pro Seitenaufruf. Annahme aus Funktionsumfang, nicht gemessen; Moodle-Filter-Cache mildert.",
+      "codequalitaet": "PHPUnit-Dateien 16, Behat-Features 0, GitHub-Actions-CI ja, GPL-Header 30/30, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2021051700 (Evidenz-Skript 2026-11-14). Mit 16 PHPUnit-Dateien und CI überdurchschnittlich.",
+      "kern_ueberschneidung": "Kern hat keine Personalisierungsplatzhalter in Inhalten; Builder (E13) und Theme können Teile abdecken.",
+      "entscheidung": "B",
+      "begruendung": "Erfüllt B-Kriterien (kostenlos, GPL-3.0, 5.0 bis 5.3, aktiv, null_provider, keine CDN-Verweise, plausibler Maintainer, 8320 Sites). Hoher Wert für Migrationskunden, deren Inhalte {firstname} u. ä. enthalten, und für Personalisierung in Builder-Seiten. Bedingungen: ab Werk aus, Tag-Positivliste per Preset; Tags, die personenbezogene Daten Dritter ausgeben, sperren.",
+      "story_ids": [
+        "US-E20-007",
+        "US-E13-001"
+      ],
+      "aufwand_pt": 3,
+      "risiko": "niedrig",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "GPL-3.0 kompatibel; QR Code Generator MIT.",
+      "upstream_option": "Zusammenarbeit: Maintainer ist aktiv; Wunsch nach Konfiguration einer Tag-Positivliste upstream vorschlagen statt Fork. 3 PT (Schätzung) für Preset und Tests.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "filter_multilang2",
+      "name": "Multi-Language Content (v2)",
+      "kategorie": "Filter Mehrsprachigkeit",
+      "installationen": {
+        "wert": 5988,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Iñaki Arenaza (Repo github.com/iarenaza, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-04-19 (API 2026-11-14)",
+        "letzter_commit": "2026-08-09 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 8/8 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine CVE oder MSA zu filter_multilang2 in WebSearch gefunden (nicht verifiziert).",
+        "quelle": "WebSearch 2026-11-14"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Gibt nur die Sprachfassung aus; lang-Attribut am Inhalt setzt das Plugin nicht automatisch (Annahme, im Code zu prüfen; relevant für US-E15-008 AK2).",
+      "performance": "Leichtgewichtiger Textfilter (8 PHP-Dateien); Filter-Cache des Kerns. Einschätzung niedrig.",
+      "codequalitaet": "PHPUnit-Dateien 1, Behat-Features 0, GitHub-Actions-CI ja, GPL-Header 8/8, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2021051700 (Evidenz-Skript 2026-11-14). Nur 1 PHPUnit-Datei, keine Lizenzdatei (GPL nur über Dateiköpfe).",
+      "kern_ueberschneidung": "Kern filter_multilang kann nur span/lang-Syntax und versagt in Feldern ohne HTML (z. B. Kurstitel); multilang2 nutzt {mlang}-Syntax überall.",
+      "entscheidung": "B",
+      "begruendung": "Einziger etablierter Weg für mehrsprachige Inhalte ohne Kursduplikate (US-E15-008, Should MVP). Erfüllt B-Kriterien (5.0 bis 5.3, aktiv, null_provider, keine CDN). Zusammen mit tiny_multilang2 bündeln.",
+      "story_ids": [
+        "US-E15-008"
+      ],
+      "aufwand_pt": 2,
+      "risiko": "niedrig",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "GPL kompatibel; Lizenzdatei fehlt, Upstream um LICENSE bitten.",
+      "upstream_option": "Upstream-Beitrag: lang-Attribut für Fallback-Sprache (US-E15-008 AK2) und Tests als Pull Request statt Fork.",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "tiny_multilang2",
+      "name": "Multi-Language Content (v2)",
+      "kategorie": "Editor TinyMCE Mehrsprachigkeit",
+      "installationen": {
+        "wert": 1468,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Berner Fachhochschule (Repo github.com/bfh, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-10-08 (API 2026-11-14)",
+        "letzter_commit": "2026-10-08 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 7/7 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Editor-Erweiterung, hebt Sprachblöcke farblich hervor; Tastaturbedienung des Dialogs nicht geprüft.",
+      "performance": "Nur im Editor aktiv, keine Auswirkung auf Lernendenseiten.",
+      "codequalitaet": "PHPUnit-Dateien 0, Behat-Features 4, GitHub-Actions-CI ja, GPL-Header 7/7, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2022112800 (Evidenz-Skript 2026-11-14). 4 Behat-Features, CI.",
+      "kern_ueberschneidung": "Kern hat kein Editor-Werkzeug für Sprachblöcke.",
+      "entscheidung": "B",
+      "begruendung": "Ergänzt filter_multilang2 für Autorinnen (Sprachblöcke einfügen ohne Syntaxkenntnis). Erfüllt B-Kriterien (5.0 bis 5.3, aktiv, null_provider, keine CDN).",
+      "story_ids": [
+        "US-E15-008"
+      ],
+      "aufwand_pt": 1,
+      "risiko": "niedrig",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "GPL-3.0 kompatibel.",
+      "upstream_option": "Zusammenarbeit mit BFH (auch Maintainer von tiny_fontcolor).",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "filter_wiris",
+      "name": "MathType filter by WIRIS",
+      "kategorie": "Mathematik",
+      "installationen": {
+        "wert": 5148,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "WIRIS / Maths for More (Repo github.com/wiris, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-11-10 (API 2026-11-14)",
+        "letzter_commit": "2026-11-09 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 30/48 PHP-Dateien; Drittbibliotheken: MathType Web Integration JavaScript SDK (GPL), MathType Web Integration PHP library (GPL) (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "MathType erzeugt MathML; Barrierefreiheit gut möglich, aber Rendering über externen Dienst. Nicht geprüft.",
+      "performance": "Bildrendering über externen Dienst (Default imageservicehost www.wiris.net in settings.php, Code-Befund): Latenz und Drittland-Datenfluss.",
+      "codequalitaet": "PHPUnit-Dateien 4, Behat-Features 18, GitHub-Actions-CI ja, GPL-Header 30/48, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2011120511 (Evidenz-Skript 2026-11-14). Externer Dienst www.wiris.net als Default (vom CDN-Regex des Evidenz-Skripts nicht erfasst, manueller Code-Befund).",
+      "kern_ueberschneidung": "Kern: tiny_equation + filter_mathjaxloader + filter_tex. Achtung: filter_mathjaxloader lädt ab Werk von https://cdn.jsdelivr.net/npm/mathjax@4.1.3 (settings.php MOODLE_503_STABLE), muss lokal gehostet werden.",
+      "entscheidung": "D",
+      "begruendung": "Externer Rendering-Dienst als Default widerspricht Hosting DE/EU und keine externen Dienste; Betrieb ohne wiris.net erfordert kostenpflichtigen On-Premises-Dienst (Annahme, nicht verifiziert). Kern mit lokal gehostetem MathJax reicht für Formeln.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine (nicht gebündelt).",
+      "upstream_option": "Kein Upstream-Bedarf; Kern-MathJax lokal ausliefern (Konfiguration im Preset).",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "tiny_wiris",
+      "name": "MathType for TinyMCE 6 by WIRIS",
+      "kategorie": "Mathematik Editor",
+      "installationen": {
+        "wert": 2085,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "WIRIS / Maths for More (Repo github.com/wiris, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-11-10 (API 2026-11-14)",
+        "letzter_commit": "2026-11-10 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 5/5 PHP-Dateien; Drittbibliotheken: MathType for TinyMCE6 (GPL) (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "Editor nutzt WIRIS-Dienste (Annahme analog filter_wiris).",
+      "codequalitaet": "PHPUnit-Dateien 0, Behat-Features 19, GitHub-Actions-CI ja, GPL-Header 5/5, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2022112821.00 (Evidenz-Skript 2026-11-14). 19 Behat-Features, CI, keine Lizenzdatei.",
+      "kern_ueberschneidung": "Kern tiny_equation (TeX-Editor).",
+      "entscheidung": "D",
+      "begruendung": "Abhängig vom gleichen externen Dienst wie filter_wiris; Kern tiny_equation genügt.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine (nicht gebündelt).",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "atto_wiris",
+      "name": "MathType for Atto by WIRIS",
+      "kategorie": "Mathematik Editor (Atto)",
+      "installationen": {
+        "wert": 3359,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "WIRIS / Maths for More",
+      "pflege": {
+        "letztes_release": "2025-04-14 (API 2026-11-14)",
+        "letzter_commit": "2026-05-28 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 6/6 PHP-Dateien; Drittbibliotheken: MathType Web Integration JavaScript SDK (GPL) (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "nicht geprüft",
+      "codequalitaet": "PHPUnit-Dateien 0, Behat-Features 22, GitHub-Actions-CI ja, GPL-Header 6/6, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2014050800 (Evidenz-Skript 2026-11-14). Setzt Atto voraus (uses_atto ja); Atto ist nicht im Kerninventar 5.3.1.",
+      "kern_ueberschneidung": "Atto nicht mehr im Kern 5.3.1; Kern-Editor ist TinyMCE.",
+      "entscheidung": "D",
+      "begruendung": "Atto-Plugin, nur 5.0 freigegeben, Atto nicht im Kern 5.3.1; Produkt setzt ausschließlich TinyMCE ein.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "filter_shortcodes",
+      "name": "Shortcodes",
+      "kategorie": "Filter Framework",
+      "installationen": {
+        "wert": 2999,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Frédéric Massart / Branch Up (Repo github.com/branchup, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-10-20 (API 2026-11-14)",
+        "letzter_commit": "2026-10-20 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 20/20 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Framework ohne eigene Oberfläche; Ausgabe der registrierten Shortcodes liegt bei den nutzenden Plugins.",
+      "performance": "Leichtgewichtig, Filter-Cache des Kerns.",
+      "codequalitaet": "PHPUnit-Dateien 4, Behat-Features 0, GitHub-Actions-CI ja, GPL-Header 20/20, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2016052300 (Evidenz-Skript 2026-11-14). 4 PHPUnit-Dateien, CI, keine Lizenzdatei.",
+      "kern_ueberschneidung": "Kern hat kein Shortcode-Framework.",
+      "entscheidung": "B",
+      "begruendung": "Technische Grundlage für Shortcodes von block_xp (in K02 mit B bewertet für US-E08-006 und US-E08-007, nicht MVP). Erfüllt B-Kriterien (5.0 bis 5.3, aktiv, null_provider, keine CDN). Nur zusammen mit block_xp ausliefern. Bedingung (Prüfung 2026-11-14): Shortcodes, die Ranglisten oder Daten anderer Personen ausgeben, unterliegen ADR-0007 und bleiben ab Werk aus.",
+      "story_ids": [
+        "US-E08-006"
+      ],
+      "aufwand_pt": 0.5,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "GPL kompatibel; Lizenzdatei fehlt.",
+      "upstream_option": "Gleicher Maintainer wie block_xp; Abstimmung im Rahmen der K02-Zusammenarbeit.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "filter_mb2shortcodes",
+      "name": "Mb2 Shortcodes",
+      "kategorie": "Filter Shortcodes",
+      "installationen": {
+        "wert": 3927,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Mariusz Boloz / Mb2 (Repo github.com/marbol2, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-06-11 (API 2026-11-14)",
+        "letzter_commit": "2026-06-11 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 5/5 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Shortcodes für Gestaltungselemente des kostenpflichtigen Mb2-Themes; A11y nicht geprüft.",
+      "performance": "nicht geprüft",
+      "codequalitaet": "PHPUnit-Dateien 0, Behat-Features 0, GitHub-Actions-CI nein, GPL-Header 5/5, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2024100700 (Evidenz-Skript 2026-11-14). Keine Tests, keine CI.",
+      "kern_ueberschneidung": "Gestaltungselemente liefern Builder (E13) und Editor-Bausteine (tiny_c4l).",
+      "entscheidung": "D",
+      "begruendung": "Begleitplugin zu kostenpflichtigen Mb2-Produkten (theme_mb2nl, local_mb2builder), keine Tests/CI, Konkurrenz zum eigenen Builder.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "filter_fontawesome",
+      "name": "FontAwesome icons",
+      "kategorie": "Filter Icons",
+      "installationen": {
+        "wert": 2083,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "FFHS (Repo github.com/ffhs, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-06-20 (API 2026-11-14)",
+        "letzter_commit": "2026-06-17 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 7/7 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Risiko: Icons ohne Textalternative, wenn Autorinnen keine Beschriftung ergänzen (Annahme).",
+      "performance": "gering",
+      "codequalitaet": "PHPUnit-Dateien 1, Behat-Features 0, GitHub-Actions-CI ja, GPL-Header 7/7, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2021051700 (Evidenz-Skript 2026-11-14). 1 PHPUnit-Datei, CI, keine Lizenzdatei.",
+      "kern_ueberschneidung": "Font Awesome ist im Kern-Theme Boost enthalten; Icons in Inhalten über Editor-Bausteine.",
+      "entscheidung": "D",
+      "begruendung": "Geringer Mehrwert, A11y-Risiko, keine 5.3-Freigabe.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "filter_generico",
+      "name": "Poodll Generico Filter",
+      "kategorie": "Filter Vorlagen",
+      "installationen": {
+        "wert": 2643,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Justin Hunt / Poodll (Repo github.com/justinhunt, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2025-10-06 (API 2026-11-14)",
+        "letzter_commit": "2026-10-28 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 22/22 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "nicht geprüft",
+      "codequalitaet": "PHPUnit-Dateien 2, Behat-Features 0, GitHub-Actions-CI ja, GPL-Header 22/22, CDN-Verweise maxcdn, bootstrapcdn, Inline-Skripte in Templates 0, requires 2022112800 (Evidenz-Skript 2026-11-14). CDN-Verweis maxcdn.bootstrapcdn.com in poodllloader.html (Code-Befund); Nachfolger filter_genericotwo existiert.",
+      "kern_ueberschneidung": "Vorlagen-Snippets im Editor decken Editor-Bausteine (tiny_c4l) bzw. Builder ab.",
+      "entscheidung": "D",
+      "begruendung": "CDN-Verweis, keine 5.3-Freigabe, Nachfolger vorhanden, Funktion durch tiny_c4l abgedeckt.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "filter_poodll",
+      "name": "Poodll Filter",
+      "kategorie": "Filter Medien",
+      "installationen": {
+        "wert": 2296,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Justin Hunt / Poodll (Repo github.com/justinhunt, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-10-28 (API 2026-11-14)",
+        "letzter_commit": "2026-10-27 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 45/57 PHP-Dateien; Drittbibliotheken: Flowplayer media player (GPL) (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "CVE-2017-5945 (XSS über poodll_audio_url, Version bis 3.0.20, alt).",
+        "quelle": "https://www.incibe.es/en/incibe-cert/early-warning/vulnerabilities/cve-2017-5945 (WebSearch 2026-11-14)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "nicht geprüft",
+      "codequalitaet": "PHPUnit-Dateien 0, Behat-Features 0, GitHub-Actions-CI ja, GPL-Header 45/57, CDN-Verweise fonts.googleapis, maxcdn, bootstrapcdn, ajax.googleapis, code.jquery, unpkg.com, google-analytics, cdnjs.cloudflare, Inline-Skripte in Templates 0, requires 2023100900 (Evidenz-Skript 2026-11-14). Verweise auf fonts.googleapis, ajax.googleapis, code.jquery, unpkg, cdnjs, bootstrapcdn und google-analytics (Code-Befund, teils in 3rdparty-Dateien); keine PHPUnit-Tests.",
+      "kern_ueberschneidung": "Kern: tiny_recordrtc (Audio/Video-Aufnahme), media_videojs.",
+      "entscheidung": "D",
+      "begruendung": "Zahlreiche CDN- und Tracker-Verweise, Ausrichtung auf kostenpflichtigen Poodll-Clouddienst (Annahme aus Produktumfeld, nicht verifiziert), Kern deckt Aufnahme ab.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "tiny_c4l",
+      "name": "Components for Learning (C4L)",
+      "kategorie": "Editor-Bausteine",
+      "installationen": {
+        "wert": 3251,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Marc Català (Copyright-Kopf in version.php: '2022 Marc Català <reskit@gmail.com>', https://raw.githubusercontent.com/reskit/moodle-tiny_c4l/main/version.php, Abruf 2026-11-14; Repo github.com/reskit laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-10-04 (API 2026-11-14)",
+        "letzter_commit": "2026-10-04 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 7/7 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine CVE zu tiny_c4l in WebSearch gefunden (nicht verifiziert).",
+        "quelle": "WebSearch 2026-11-14"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Bausteine sind HTML-Komponenten mit eigenem CSS; ARIA-Verhalten interaktiver Elemente (z. B. aufklappbar) nicht geprüft, axe-core-Prüfung in R2 nötig (US-E05-007 AK2).",
+      "performance": "Nur Editor und CSS; vernachlässigbar.",
+      "codequalitaet": "PHPUnit-Dateien 0, Behat-Features 1, GitHub-Actions-CI ja, GPL-Header 7/7, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2023100900 (Evidenz-Skript 2026-11-14). 1 Behat-Feature, keine PHPUnit-Tests, CI vorhanden, Privacy metadata.",
+      "kern_ueberschneidung": "Kern hat keine didaktischen Bausteine im Editor.",
+      "entscheidung": "B",
+      "begruendung": "Deckt US-E05-007 (Should R2) weitgehend ab: fertige Bausteine wie Lernziel, Hinweis, Aufgabe. Erfüllt B-Kriterien (5.0 bis 5.3, aktiv, Privacy metadata, keine CDN, GPL-3.0). Bedingung: Farben über Theme-Tokens überschreiben, A11y-Prüfung der Bausteine; Inhalte bleiben ohne Plugin lesbar, nur Styling entfällt (AK3).",
+      "story_ids": [
+        "US-E05-007"
+      ],
+      "aufwand_pt": 5,
+      "risiko": "mittel",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "GPL-3.0 kompatibel.",
+      "upstream_option": "Zusammenarbeit: Theme-Token-Anbindung und A11y-Verbesserungen upstream beitragen statt Fork; tiny_elements (ByCS) als Alternative beobachten.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "tiny_elements",
+      "name": "Course elements",
+      "kategorie": "Editor-Bausteine",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "ByCS / Bayerisches Staatsministerium Lernplattform (Repo github.com/bycs-lp, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2025-10-04 (API 2026-11-14)",
+        "letzter_commit": "2026-11-03 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 47/47 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "nicht geprüft",
+      "codequalitaet": "PHPUnit-Dateien 6, Behat-Features 0, GitHub-Actions-CI ja, GPL-Header 47/47, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2024042200 (Evidenz-Skript 2026-11-14). Maturity beta (API), 6 PHPUnit-Dateien, CI, keine Lizenzdatei, Privacy metadata.",
+      "kern_ueberschneidung": "wie tiny_c4l",
+      "entscheidung": "D",
+      "begruendung": "Funktional C4L-ähnlich mit konfigurierbaren Komponenten, aber Beta-Status, keine 5.3-Freigabe, letztes Release 2025-10-04. Als Alternative zu tiny_c4l für R2 beobachten.",
+      "story_ids": [
+        "US-E05-007"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "Beobachten; ByCS ist öffentlicher Träger und möglicher Kooperationspartner.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "tiny_widgethub",
+      "name": "WidgetHub",
+      "kategorie": "Editor-Bausteine",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Josep Mulet (Repo github.com/jmulet, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-10-11 (API 2026-11-14)",
+        "letzter_commit": "2026-10-11 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 47/47 PHP-Dateien; Drittbibliotheken: cash-dom (MIT), codemirror (MIT), ejs browser (MIT), ejs_worker (includes ejs browser) (MIT), liquid_worker (includes liquidjs) (MIT), mustache_worker (includes mustache.js) (MIT), yaml (ISC) (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "nicht geprüft",
+      "codequalitaet": "PHPUnit-Dateien 7, Behat-Features 1, GitHub-Actions-CI ja, GPL-Header 47/47, CDN-Verweise cdn.jsdelivr, code.jquery, Inline-Skripte in Templates 0, requires 2023042400 (Evidenz-Skript 2026-11-14). Lädt Bootstrap und jQuery von cdn.jsdelivr.net und code.jquery.com (amd/src/commands.js, widgetsettings.js, Code-Befund).",
+      "kern_ueberschneidung": "wie tiny_c4l",
+      "entscheidung": "D",
+      "begruendung": "CDN-Nachladen von Bootstrap/jQuery verletzt Vorgabe keine externen CDNs; tiny_c4l deckt Bedarf ohne CDN.",
+      "story_ids": [
+        "US-E05-007"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "Upstream-Hinweis auf CDN-freie Option möglich.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "tiny_htmlblock",
+      "name": "Tiny HTML Blocks",
+      "kategorie": "Editor-Bausteine",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Stephan Robotta (Repo github.com/srobotta, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-10-09 (API 2026-11-14)",
+        "letzter_commit": "2026-10-09 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 8/8 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Admin-definierte HTML-Snippets; A11y hängt von Snippet-Pflege ab.",
+      "performance": "vernachlässigbar",
+      "codequalitaet": "PHPUnit-Dateien 0, Behat-Features 1, GitHub-Actions-CI ja, GPL-Header 8/8, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2025041400 (Evidenz-Skript 2026-11-14). 1 Behat-Feature, CI, GPL-3.0, null_provider.",
+      "kern_ueberschneidung": "wie tiny_c4l",
+      "entscheidung": "D",
+      "begruendung": "Erfüllt B-Kriterien formal, aber Funktion überschneidet sich mit tiny_c4l; zweites Baustein-Plugin erhöht Pflegeaufwand. Rückfalloption, falls tiny_c4l ausfällt.",
+      "story_ids": [
+        "US-E05-007"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "tiny_fontcolor",
+      "name": "Tiny Font Color",
+      "kategorie": "Editor TinyMCE",
+      "installationen": {
+        "wert": 7523,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Berner Fachhochschule (Repo github.com/bfh, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-10-30 (API 2026-11-14)",
+        "letzter_commit": "2026-10-30 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 13/13 PHP-Dateien; Drittbibliotheken: jscolor Color Picker (GNU GPL v3) (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Freie Schriftfarben erzeugen leicht Kontraste unter 4,5:1 (WCAG 1.4.3); Kontrastwarnung im Plugin nicht festgestellt (Annahme).",
+      "performance": "vernachlässigbar",
+      "codequalitaet": "PHPUnit-Dateien 3, Behat-Features 3, GitHub-Actions-CI ja, GPL-Header 13/13, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2024100700 (Evidenz-Skript 2026-11-14). 3 PHPUnit, 3 Behat, CI, GPL-3.0; jscolor GPL v3.",
+      "kern_ueberschneidung": "Kern TinyMCE ohne Schriftfarbe; Farben sollen aus Theme-Tokens kommen (US-E05-007 Hinweis).",
+      "entscheidung": "D",
+      "begruendung": "Bewusst nicht bündeln: freie Farbwahl untergräbt WCAG 2.2 AA und Corporate Design. Bestehende farbige Inhalte bleiben als HTML erhalten. Gestaltung über Bausteine und Theme-Tokens.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "Optional: Upstream-Vorschlag für Palette aus Theme-Tokens mit Kontrastprüfung; dann Neubewertung.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "tiny_fontsize",
+      "name": "Tiny Font Size",
+      "kategorie": "Editor TinyMCE",
+      "installationen": {
+        "wert": 2914,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "nicht verifiziert (kein öffentliches Repo laut API)",
+      "pflege": {
+        "letztes_release": "2026-08-13 (API 2026-11-14)",
+        "letzter_commit": "nicht ermittelt (kein öffentliches Git-Repository angegeben)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": true,
+      "lizenz": "nicht geprüft (kein Code verfügbar: kein öffentliches Git-Repository angegeben)",
+      "gpl_kompatibel": false,
+      "sicherheit": {
+        "befund": "nicht verifiziert",
+        "quelle": "n/a"
+      },
+      "privacy_api": "nicht geprüft",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "nicht geprüft",
+      "codequalitaet": "nicht prüfbar: kein öffentliches Git-Repository angegeben (Evidenz-Skript 2026-11-14)",
+      "kern_ueberschneidung": "Typografie kommt aus dem Theme.",
+      "entscheidung": "D",
+      "begruendung": "Laut API kostenpflichtig und ohne öffentliches Repository: darf nicht gebündelt werden.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine; proprietäre Bezahlkomponente.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "tiny_fontfamily",
+      "name": "Tiny Font Family",
+      "kategorie": "Editor TinyMCE",
+      "installationen": {
+        "wert": 2101,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "nicht verifiziert (kein öffentliches Repo laut API)",
+      "pflege": {
+        "letztes_release": "2026-08-13 (API 2026-11-14)",
+        "letzter_commit": "nicht ermittelt (kein öffentliches Git-Repository angegeben)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": true,
+      "lizenz": "nicht geprüft (kein Code verfügbar: kein öffentliches Git-Repository angegeben)",
+      "gpl_kompatibel": false,
+      "sicherheit": {
+        "befund": "nicht verifiziert",
+        "quelle": "n/a"
+      },
+      "privacy_api": "nicht geprüft",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "nicht geprüft",
+      "codequalitaet": "nicht prüfbar: kein öffentliches Git-Repository angegeben (Evidenz-Skript 2026-11-14)",
+      "kern_ueberschneidung": "Typografie kommt aus dem Theme.",
+      "entscheidung": "D",
+      "begruendung": "Laut API kostenpflichtig und ohne öffentliches Repository: darf nicht gebündelt werden.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine; proprietäre Bezahlkomponente.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "atto_fullscreen",
+      "name": "Full screen",
+      "kategorie": "Editor Atto",
+      "installationen": {
+        "wert": 3936,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "laut API-Quell-URL",
+      "pflege": {
+        "letztes_release": "2026-04-11 (API 2026-11-14)",
+        "letzter_commit": "2026-09-22 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 5/5 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "nicht relevant",
+      "performance": "nicht relevant",
+      "codequalitaet": "PHPUnit-Dateien 0, Behat-Features 1, GitHub-Actions-CI ja, GPL-Header 5/5, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2014051200 (Evidenz-Skript 2026-11-14). Atto nicht im Kern 5.3.1; Kern-TinyMCE hat Vollbild.",
+      "kern_ueberschneidung": "Atto ist nicht im Kerninventar 5.3.1; Produkt nutzt TinyMCE.",
+      "entscheidung": "D",
+      "begruendung": "Atto-Plugin; Produkt setzt nur TinyMCE ein. Atto nicht im Kern 5.3.1; Kern-TinyMCE hat Vollbild.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "atto_wordimport",
+      "name": "Microsoft Word File Import (Atto)",
+      "kategorie": "Editor Atto",
+      "installationen": {
+        "wert": 3164,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "laut API-Quell-URL",
+      "pflege": {
+        "letztes_release": "2025-04-28 (API 2026-11-14)",
+        "letzter_commit": "2025-04-28 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "verwaist"
+      },
+      "versionen_5x": [],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 8/8 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "nicht relevant",
+      "performance": "nicht relevant",
+      "codequalitaet": "PHPUnit-Dateien 0, Behat-Features 0, GitHub-Actions-CI nein, GPL-Header 8/8, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2016052300 (Evidenz-Skript 2026-11-14). Keine 5.x-Freigabe.",
+      "kern_ueberschneidung": "Atto ist nicht im Kerninventar 5.3.1; Produkt nutzt TinyMCE.",
+      "entscheidung": "D",
+      "begruendung": "Atto-Plugin; Produkt setzt nur TinyMCE ein. Keine 5.x-Freigabe.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "atto_styles",
+      "name": "Styles",
+      "kategorie": "Editor Atto",
+      "installationen": {
+        "wert": 2886,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "laut API-Quell-URL",
+      "pflege": {
+        "letztes_release": "2024-10-29 (API 2026-11-14)",
+        "letzter_commit": "2026-07-05 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "verwaist"
+      },
+      "versionen_5x": [],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 9/9 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "nicht relevant",
+      "performance": "nicht relevant",
+      "codequalitaet": "PHPUnit-Dateien 0, Behat-Features 1, GitHub-Actions-CI ja, GPL-Header 9/9, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2024100700 (Evidenz-Skript 2026-11-14). Keine 5.x-Freigabe; Nachfolger tiny_styles (AMC) existiert.",
+      "kern_ueberschneidung": "Atto ist nicht im Kerninventar 5.3.1; Produkt nutzt TinyMCE.",
+      "entscheidung": "D",
+      "begruendung": "Atto-Plugin; Produkt setzt nur TinyMCE ein. Keine 5.x-Freigabe; Nachfolger tiny_styles (AMC) existiert.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "mod_unilabel",
+      "name": "Unilabel",
+      "kategorie": "Gestaltung Kursseite",
+      "installationen": {
+        "wert": 2163,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Andreas Grabs (Repo github.com/grabs, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-11-09 (API 2026-11-14)",
+        "letzter_commit": "2026-11-09 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 132/132 PHP-Dateien; Drittbibliotheken: SortableJS (MIT License) (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine CVE zu mod_unilabel in WebSearch gefunden (nicht verifiziert).",
+        "quelle": "WebSearch 2026-11-14"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Typen carousel, accordion, grid, imageboard, courseteaser (Code-Befund type/). Karussells sind A11y-kritisch (WCAG 2.2.2 Pause/Stopp); axe-core-Prüfung je Typ nötig.",
+      "performance": "Courseteaser lädt Kursdaten pro Aufruf; Bildmengen bei Grid/Imageboard (Annahme, nicht gemessen).",
+      "codequalitaet": "PHPUnit-Dateien 20, Behat-Features 9, GitHub-Actions-CI ja, GPL-Header 132/132, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2025040800 (Evidenz-Skript 2026-11-14). 20 PHPUnit, 9 Behat, CI, SortableJS MIT; keine Lizenzdatei.",
+      "kern_ueberschneidung": "Kern mod_label/Textfeld; Builder (E13) deckt Startseiten; auf Kursseiten kein Kernäquivalent für Akkordeon/Raster.",
+      "entscheidung": "B",
+      "begruendung": "Erfüllt B-Kriterien (5.0 bis 5.3, aktiv, null_provider, keine CDN, sehr gute Testabdeckung). Mehrwert für ansprechende Kursseiten (US-E13-005). Bedingung: Typ carousel ab Werk aus bis A11y-Nachweis; A11y-Prüfung je Typ. Nicht MVP.",
+      "story_ids": [
+        "US-E13-005",
+        "US-E05-007"
+      ],
+      "aufwand_pt": 4,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "GPL kompatibel (Dateiköpfe); SortableJS MIT.",
+      "upstream_option": "Zusammenarbeit mit Maintainer (DE): A11y-Fixes upstream beitragen.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "mod_interactivevideo",
+      "name": "Interactive Video",
+      "kategorie": "Video interaktiv",
+      "installationen": {
+        "wert": 1672,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Sokunthearith Makara (Repo github.com/sokunthearithmakara, laut API-Quell-URL; Einzelperson)",
+      "pflege": {
+        "letztes_release": "2026-11-11 (API 2026-11-14)",
+        "letzter_commit": "2026-11-11 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 141/141 PHP-Dateien; Drittbibliotheken: Bootstrap Icons library (MIT), Dash.js player (Apache-2.0), DataTables library (MIT), Datatables Bootstrap4 Button Style (MIT), Datatables Buttons Extension (MIT), Datatables HTML5 Export Extension (MIT), Datatables Library (MIT), Hls.js player (Apache-2.0), JQuery UI Library (MIT), JSZip Library (MIT), PeerTube player (AGPL), Select2 Library (MIT), canvas-confetti (ISC License) (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine CVE zu mod_interactivevideo in WebSearch gefunden (nicht verifiziert).",
+        "quelle": "WebSearch 2026-11-14"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Viele Drittbibliotheken (DataTables, Select2, jQuery UI) mit eigener A11y-Qualität; nicht geprüft.",
+      "performance": "13 Einträge in thirdpartylibs.xml (Evidenz-Skript 2026-11-14) und mehrere Player (hls.js, dash.js, PeerTube) erhöhen die JS-Last (Annahme, nicht gemessen).",
+      "codequalitaet": "PHPUnit-Dateien 24, Behat-Features 0, GitHub-Actions-CI ja, GPL-Header 141/141, CDN-Verweise cdn.jsdelivr, Inline-Skripte in Templates 0, requires 2021112800 (Evidenz-Skript 2026-11-14). 24 PHPUnit, CI, GPL-3.0, Privacy metadata. CDN-Verweise cdn.jsdelivr.net in den Player-Adaptern amd/src/player/gumlet.js (SDK_SRC @gumlet/player.js@3.0) und amd/src/player/mux.js (SDK_SRC @mux/mux-player@3), bestätigt über raw.githubusercontent.com (Abruf 2026-11-14). Ob sich diese Adapter per Einstellung abschalten lassen, ist nicht verifiziert (sonst Patch upstream).",
+      "kern_ueberschneidung": "Kern H5P Interactive Video (mod_h5pactivity) deckt interaktive Videos ab.",
+      "entscheidung": "B",
+      "begruendung": "Erfüllt B-Kriterien mit behebbarem CDN-Befund. Deutlich mehr Autorenkomfort als H5P Interactive Video. Risiko: Einzelmaintainer, viele Bibliotheken, PeerTube-Player unter AGPL. Nur R2, nur mit lokal gehosteten Video-Quellen. Bedingung (Prüfung 2026-11-14): Adapter Gumlet, Mux sowie externe Plattformen (YouTube, Vimeo, PeerTube) per Preset abschalten; falls keine Einstellung existiert, vor Bündelung Upstream-Patch, sonst Entscheidung D.",
+      "story_ids": [
+        "US-E03-008"
+      ],
+      "aufwand_pt": 6,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "AGPL-3.0 (PeerTube-Player) ist mit GPLv3 kombinierbar (GPLv3 §13), Netzwerkklausel gilt für diesen Teil; übrige MIT/ISC/Apache-2.0 kompatibel.",
+      "upstream_option": "Zusammenarbeit: CDN-freie Konfiguration und Option zum Abschalten externer Player upstream beitragen; Sponsoring prüfen wegen Einzelmaintainer.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "mod_supervideo",
+      "name": "Mod Super Video",
+      "kategorie": "Video",
+      "installationen": {
+        "wert": 4719,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Eduardo Kraus (Repo github.com/EduardoKrausME, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-10-15 (API 2026-11-14)",
+        "letzter_commit": "2026-10-15 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 73/73 PHP-Dateien; Drittbibliotheken: PDF JS (Kraus License) (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": false,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "nicht geprüft",
+      "codequalitaet": "PHPUnit-Dateien 2, Behat-Features 0, GitHub-Actions-CI ja, GPL-Header 73/73, CDN-Verweise cdn.jsdelivr, Inline-Skripte in Templates 1, requires 2021041900 (Evidenz-Skript 2026-11-14). CDN-Verweise cdn.jsdelivr.net (hls.js im Template embed_div.mustache, ffmpeg) und unpkg.com; Inline-Skript im Template; Drittbibliothek PDF JS mit Lizenzangabe Kraus License (thirdpartylibs.xml).",
+      "kern_ueberschneidung": "Kern media_videojs, media_youtube, media_vimeo, mod_url/mod_page.",
+      "entscheidung": "D",
+      "begruendung": "CDN- und Inline-Skript-Befunde, Lizenz einer Drittbibliothek unklar (Kraus License, GPL-Kompatibilität nicht belegt). Kern deckt Videoeinbindung ab.",
+      "story_ids": [
+        "US-E03-008"
+      ],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Unklar wegen Kraus License.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "mod_videotime",
+      "name": "Video Time",
+      "kategorie": "Video",
+      "installationen": {
+        "wert": 3269,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "bdecent GmbH (Repo github.com/bdecentgmbh, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-06-26 (API 2026-11-14)",
+        "letzter_commit": "2026-11-13 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 193/193 PHP-Dateien; Drittbibliotheken: Vimeo Player API (MIT) (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "Vimeo-Player-API; Videos aus US-Dienst Vimeo (Annahme aus Bibliotheken).",
+      "codequalitaet": "PHPUnit-Dateien 5, Behat-Features 9, GitHub-Actions-CI ja, GPL-Header 193/193, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2024041600 (Evidenz-Skript 2026-11-14). 5 PHPUnit, 9 Behat, CI, GPL-3.0, null_provider; Vimeo Player API MIT.",
+      "kern_ueberschneidung": "Kern media_vimeo/media_videojs.",
+      "entscheidung": "D",
+      "begruendung": "Schwerpunkt Vimeo (externer US-Dienst), keine 5.3-Freigabe; Pro-Funktionen laut Herstellerumfeld kostenpflichtig (nicht verifiziert). Kern reicht.",
+      "story_ids": [
+        "US-E03-008"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "mod_lightboxgallery",
+      "name": "Lightbox Gallery",
+      "kategorie": "Medien Galerie",
+      "installationen": {
+        "wert": 4065,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Open LMS (Repo github.com/open-lms-open-source, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-10-01 (API 2026-11-14)",
+        "letzter_commit": "2026-10-13 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 70/70 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "nicht geprüft",
+      "codequalitaet": "PHPUnit-Dateien 22, Behat-Features 3, GitHub-Actions-CI ja, GPL-Header 70/70, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2025100600 (Evidenz-Skript 2026-11-14). 22 PHPUnit, 3 Behat, CI, GPL-3.0, Privacy metadata.",
+      "kern_ueberschneidung": "Kern: mod_folder, mod_page mit Bildern, mod_data Preset imagegallery (Kerninventar).",
+      "entscheidung": "D",
+      "begruendung": "Kern reicht für Bildergalerien (mod_data imagegallery, mod_page); Plugin nur bis 5.1 freigegeben.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "Bei Bedarf Open LMS um 5.2/5.3-Freigabe bitten.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "mod_mediagallery",
+      "name": "Media collection",
+      "kategorie": "Medien Galerie",
+      "installationen": {
+        "wert": 1379,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Netspot (Repo github.com/netspotau, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-10-28 (API 2026-11-14)",
+        "letzter_commit": "2026-10-28 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 73/73 PHP-Dateien; Drittbibliotheken: Font Awesome by Dave Gandy - http://fontawesome.io (SIL OFL), jCarousel by Jan Sorgalla - http://sorgalla.com/jcarousel (MIT) (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "nicht geprüft",
+      "codequalitaet": "PHPUnit-Dateien 14, Behat-Features 4, GitHub-Actions-CI ja, GPL-Header 73/73, CDN-Verweise maxcdn, Inline-Skripte in Templates 0, requires 2024100700 (Evidenz-Skript 2026-11-14). CDN-Verweis maxcdn (Font Awesome), keine Lizenzdatei; 14 PHPUnit, 4 Behat, CI.",
+      "kern_ueberschneidung": "wie mod_lightboxgallery",
+      "entscheidung": "D",
+      "begruendung": "CDN-Verweis, Kern reicht.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "mod_geogebra",
+      "name": "GeoGebra",
+      "kategorie": "Mathematik",
+      "installationen": {
+        "wert": 3038,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Projecte ESTAC / XTEC (Repo github.com/projectestac, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-09-22 (API 2026-11-14)",
+        "letzter_commit": "2026-09-22 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 28/29 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "Lädt GeoGebra-Apps von www.geogebra.org/apps/deployggb.js und fflate von unpkg.com (Defaults in settings.php, Code-Befund).",
+      "codequalitaet": "PHPUnit-Dateien 3, Behat-Features 1, GitHub-Actions-CI ja, GPL-Header 28/29, CDN-Verweise unpkg.com, Inline-Skripte in Templates 0, requires 2022041900 (Evidenz-Skript 2026-11-14). 3 PHPUnit, 1 Behat, CI, GPL-3.0.",
+      "kern_ueberschneidung": "Kein Kernäquivalent; GeoGebra lässt sich alternativ per iframe/LTI einbinden.",
+      "entscheidung": "D",
+      "begruendung": "Externe Skripte von geogebra.org und unpkg.com als Default; Nutzungsbedingungen der GeoGebra-Apps für kommerzielle Nutzung nicht geprüft (Annahme: Lizenzpflicht möglich). Keine 5.3-Freigabe.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Externe GeoGebra-Apps nicht GPL (nicht verifiziert).",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "mod_pdfannotator",
+      "name": "PDF Annotation",
+      "kategorie": "PDF",
+      "installationen": {
+        "wert": 2788,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "RWTH Aachen (Repo github.com/rwthmoodle, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2025-09-08 (API 2026-11-14)",
+        "letzter_commit": "2025-12-15 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 42/42 PHP-Dateien; Drittbibliotheken: index.js (MIT), jsPDF (MIT), pdf.js (Apache), pdf.worker.js (Apache), pdf_viewer.js (Apache), textclipper.js (MIT) (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "CVE-2025-60506: Stored XSS über öffentliche Kommentare in PDF Annotator v1.5 release 9, CVSS 5.4. Der geklonte Stand (letzter Commit 2025-12-15) trägt weiterhin den Release-String v1.5 release 9; Behebung nicht verifiziert.",
+        "quelle": "https://www.tenable.com/cve/CVE-2025-60506 ; https://onurcanarticles.netlify.app/posts/cve-2025-60506-stored-cross-site-scripting-xss-in-moodle-pdf-annotator-plugin-v1-5-release-9 (WebSearch 2026-11-14)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "PDF-Annotation per Maus auf Canvas; Tastatur- und Screenreader-Bedienung vermutlich eingeschränkt (Annahme, nicht geprüft).",
+      "performance": "pdf.js im Browser; bei großen PDFs hohe Client-Last (Annahme).",
+      "codequalitaet": "PHPUnit-Dateien 1, Behat-Features 0, GitHub-Actions-CI ja, GPL-Header 42/42, CDN-Verweise cdnjs.cloudflare, Inline-Skripte in Templates 0, requires 2021051700 (Evidenz-Skript 2026-11-14). 1 PHPUnit, CI, keine Lizenzdatei; CDN-Verweise cdnjs.cloudflare.com (auskommentiert in index.mustache, in jspdf.js, Code-Befund).",
+      "kern_ueberschneidung": "Kern: assignfeedback_editpdf (Annotation nur bei Aufgaben-Feedback); kein kollaboratives PDF-Annotieren.",
+      "entscheidung": "D",
+      "begruendung": "Offene Sicherheitsfrage (CVE-2025-60506), API-Freigabe nur 5.0, letztes Release 2025-09-08, keine Story im MVP. Fachlich wertvoll (2788 Sites).",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine (nicht gebündelt). pdf.js Apache-2.0 wäre GPLv3-kompatibel.",
+      "upstream_option": "Upstream bevorzugt: RWTH Aachen ist deutscher Hochschul-Maintainer; XSS-Fix, 5.x-Freigabe und A11y gemeinsam beitragen, danach Neubewertung für R2/R3.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "mod_pdfprotect",
+      "name": "PDF Protect",
+      "kategorie": "PDF",
+      "installationen": {
+        "wert": 1566,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Eduardo Kraus (Repo github.com/EduardoKrausME, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-11-01 (API 2026-11-14)",
+        "letzter_commit": "2026-11-02 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 26/26 PHP-Dateien; Drittbibliotheken: pdfjs (Apache License) (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Download-Sperre erschwert Nutzung mit eigenen Hilfsmitteln (Screenreader, Vergrößerung); widerspricht A11y-Zielen (Annahme).",
+      "performance": "nicht geprüft",
+      "codequalitaet": "PHPUnit-Dateien 2, Behat-Features 0, GitHub-Actions-CI ja, GPL-Header 26/26, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2021041900 (Evidenz-Skript 2026-11-14). 2 PHPUnit, CI, GPL-3.0; pdfjs Apache.",
+      "kern_ueberschneidung": "Kern mod_resource zeigt PDFs an.",
+      "entscheidung": "D",
+      "begruendung": "Kopierschutz-Ansatz mit A11y-Nachteilen und ohne Story-Bedarf.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "block_sharing_cart",
+      "name": "Sharing Cart",
+      "kategorie": "Wiederverwendung",
+      "installationen": {
+        "wert": 6222,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Praxis Digital (Repo github.com/praxisdigital, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-10-02 (API 2026-11-14)",
+        "letzter_commit": "2026-11-06 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 72/72 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine CVE zu block_sharing_cart in WebSearch gefunden (nicht verifiziert).",
+        "quelle": "WebSearch 2026-11-14"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Drag-and-drop-Oberfläche; Tastaturalternative nicht geprüft.",
+      "performance": "Kopiert über Kern-Backup/Restore; Last nur bei Aktion.",
+      "codequalitaet": "PHPUnit-Dateien 12, Behat-Features 2, GitHub-Actions-CI ja, GPL-Header 72/72, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2026042000 (Evidenz-Skript 2026-11-14). 12 PHPUnit, 2 Behat, CI, GPL-3.0, Privacy metadata. requires 2026042000 (Moodle 5.2): aktueller Zweig setzt 5.2 voraus, 5.0/5.1 nur über ältere Zweige.",
+      "kern_ueberschneidung": "Kern: Import aus anderem Kurs, Kurs kopieren, Inhaltsspeicher (nur H5P).",
+      "entscheidung": "D",
+      "begruendung": "Prüfung 2026-11-14: Von B auf D geändert. Die Zuordnung zu US-E05-002 (Vorlagenbibliothek mit Kategorie-Freigabe und Versionierung) und US-E05-012 (Teilen über MoodleNet mit CC-Lizenz) trägt nicht, das Plugin leistet keine dieser Akzeptanzkriterien. Es gibt keine Story für kursübergreifendes Sammeln von Aktivitäten. Zusätzlich fehlt die Freigabe für die Ziel-LTS 5.3 (API 2026-11-14), und der aktuelle Zweig verlangt Moodle 5.2 (requires 2026042000). Fachlich solide (12 PHPUnit, 2 Behat, CI, Privacy metadata): Wiedervorlage, wenn eine Wiederverwendungs-Story angelegt und 5.3 freigegeben ist.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "GPL-3.0 kompatibel.",
+      "upstream_option": "Bei Wiedervorlage: Zusammenarbeit mit Praxis Digital für 5.3-Freigabe und Tastaturbedienung statt Fork.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "block_massaction",
+      "name": "Mass Actions block",
+      "kategorie": "Kurs bearbeiten",
+      "installationen": {
+        "wert": 2367,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Repo github.com/Syxton (laut API-Quell-URL); Copyright-Kopf in version.php: '2011 University of Minnesota' (raw.githubusercontent.com, Abruf 2026-11-14); aktuelle Maintainer-Personen nicht verifiziert",
+      "pflege": {
+        "letztes_release": "2026-09-15 (API 2026-11-14)",
+        "letzter_commit": "2026-10-19 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 22/22 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "gering",
+      "codequalitaet": "PHPUnit-Dateien 2, Behat-Features 6, GitHub-Actions-CI ja, GPL-Header 22/22, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2026042000 (Evidenz-Skript 2026-11-14). 2 PHPUnit, 6 Behat, CI.",
+      "kern_ueberschneidung": "Kern-Massenbearbeitung seit Moodle 4.4 (laut Story-Hinweis US-E05-009) plus tool_recyclebin.",
+      "entscheidung": "A",
+      "begruendung": "Kern reicht für US-E05-009 (Massenbearbeitung, Papierkorb). Plugin nicht nötig.",
+      "story_ids": [
+        "US-E05-009"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a",
+      "doppelbewertung": {
+        "primaer": "kategorie-k08-admin-tools.json",
+        "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+      }
+    },
+    {
+      "komponente": "report_editdates",
+      "name": "Dates",
+      "kategorie": "Kurs bearbeiten",
+      "installationen": {
+        "wert": 1657,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "The Open University (Repo github.com/moodleou, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2025-10-03 (API 2026-11-14)",
+        "letzter_commit": "2025-07-28 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 31/31 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "gering",
+      "codequalitaet": "PHPUnit-Dateien 0, Behat-Features 3, GitHub-Actions-CI ja, GPL-Header 31/31, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2024042200 (Evidenz-Skript 2026-11-14). 3 Behat, CI, keine PHPUnit.",
+      "kern_ueberschneidung": "Kern: Kurs zurücksetzen mit Datumsverschiebung, Restore mit neuem Startdatum.",
+      "entscheidung": "D",
+      "begruendung": "Nur 5.0 freigegeben, letzter Commit 2025-07-28. Nützlich für Semesterwechsel, aber kein Must.",
+      "story_ids": [
+        "US-E05-009"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "Upstream-Bitte an OU um 5.x-Freigabe; dann Neubewertung R2.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "local_course_template",
+      "name": "Use template on course creation",
+      "kategorie": "Kursvorlagen",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Lafayette College ITS (Repo github.com/LafColITS, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2023-08-22 (API 2026-11-14)",
+        "letzter_commit": "2026-09-29 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 18/18 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Keine eigene Oberfläche für Autorinnen.",
+      "performance": "Restore bei Kurserstellung (Event), nur bei Aktion.",
+      "codequalitaet": "PHPUnit-Dateien 2, Behat-Features 0, GitHub-Actions-CI ja, GPL-Header 18/18, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2022112800 (Evidenz-Skript 2026-11-14). 2 PHPUnit, CI; letztes Release 2023-08-22, aber API-Freigabe 5.0 bis 5.3 und Commit 2026-09-29.",
+      "kern_ueberschneidung": "Kern: Kurs kopieren, Backup/Restore, tool_uploadcourse mit templatecourse.",
+      "entscheidung": "D",
+      "begruendung": "Wendet eine Vorlage automatisch nach Kurzname-Muster an; keine Vorlagenbibliothek, kein Auswahldialog, keine Kategorie-Freigabe, keine Versionierung (US-E05-001/002 AK). Daher nicht ausreichend.",
+      "story_ids": [
+        "US-E05-001",
+        "US-E05-002"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "Nicht als Basis geeignet.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "local_coursetemplatewizard",
+      "name": "Course Template Wizard",
+      "kategorie": "Kursvorlagen",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "oncampus / TH Lübeck (Repo github.com/oncampus, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2026-05-07 (API 2026-11-14)",
+        "letzter_commit": "2026-11-02 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Lizenzdatei GPL-3.0; GPL-Header in 14/14 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "fehlt",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "nicht geprüft",
+      "codequalitaet": "PHPUnit-Dateien 0, Behat-Features 0, GitHub-Actions-CI ja, GPL-Header 14/14, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2024100700 (Evidenz-Skript 2026-11-14). Kein Privacy Provider (fehlt), keine Tests, CI vorhanden, GPL-3.0; nur 5.2 freigegeben.",
+      "kern_ueberschneidung": "wie local_course_template",
+      "entscheidung": "D",
+      "begruendung": "Funktional am nächsten an US-E05-001 (Assistent), aber kein Privacy Provider, keine Tests und nur 5.2. Nicht bündelbar.",
+      "story_ids": [
+        "US-E05-001",
+        "US-E05-002"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "Kooperationsoption: mit oncampus klären, ob Privacy Provider, Tests und 5.0/5.1/5.3 gemeinsam ergänzt werden; Ergebnis entscheidet, ob neu:local_wl_coursetemplates darauf aufsetzt.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "local_course_templates",
+      "name": "Course templates",
+      "kategorie": "Kursvorlagen",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "emeneo (Repo github.com/emeneo, laut API-Quell-URL)",
+      "pflege": {
+        "letztes_release": "2023-05-17 (API 2026-11-14)",
+        "letzter_commit": "2024-04-02 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "verwaist"
+      },
+      "versionen_5x": [],
+      "kostenpflichtig": false,
+      "lizenz": "keine Lizenzdatei im Repo; GPL-Header in 12/12 PHP-Dateien (Evidenz-Skript 2026-11-14)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "nicht verifiziert (keine gezielte Suche durchgeführt; moodle.org-Advisories und NVD gesperrt)",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "nicht geprüft",
+      "performance": "nicht geprüft",
+      "codequalitaet": "PHPUnit-Dateien 0, Behat-Features 0, GitHub-Actions-CI nein, GPL-Header 12/12, CDN-Verweise keine, Inline-Skripte in Templates 0, requires 2018120300 (Evidenz-Skript 2026-11-14). Keine Tests, keine CI; keine 5.x-Freigabe (max 4.2).",
+      "kern_ueberschneidung": "wie local_course_template",
+      "entscheidung": "D",
+      "begruendung": "Keine 5.x-Freigabe, letzter Commit 2024-04-02.",
+      "story_ids": [
+        "US-E05-001"
+      ],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine.",
+      "upstream_option": "n/a",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "neu:local_wl_coursetemplates",
+      "name": "Kursvorlagen-Bibliothek",
+      "kategorie": "Eigenentwicklung",
+      "installationen": {
+        "wert": null,
+        "quelle": "n/a (Neuentwicklung)",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Learnteq",
+      "pflege": {
+        "letztes_release": "n/a",
+        "letzter_commit": "n/a",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Neuentwicklung; Security-Review und Capability-Prüfung im Entwicklungsprozess",
+        "quelle": "n/a"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Dialog als modaler Dialog mit Fokusführung; Startvorlagen axe-core-geprüft (US-E05-002 AK3).",
+      "performance": "Restore läuft asynchron über Kern-Adhoc-Task (Annahme: Kern-Async-Backup nutzbar).",
+      "codequalitaet": "Ziel: PHPUnit und Behat, CI mit moodle-plugin-ci, GPL-Header, keine CDN (Planung)",
+      "kern_ueberschneidung": "Kern: Kurs kopieren und Backup/Restore liefern die Kopiertechnik, aber keine Vorlagenbibliothek.",
+      "entscheidung": "C",
+      "begruendung": "Must/MVP (US-E05-001, US-E05-002). Kein bündelbares Plugin erfüllt Vorlagenbibliothek mit Auswahldialog, Kategorie-Freigabe, eigener Capability, Versionierung und 5 Startvorlagen. Umsetzung über Kern-Backup/Restore-API ohne Nutzerdaten (Hinweis US-E05-001); bei Flag aus Kern-Formular. Aufwand 25 PT ist eine Schätzung (Auswahldialog, Veröffentlichen mit Metadaten und Zielkategorien, Capability, Versionierung, asynchroner Restore, Privacy Provider, PHPUnit/Behat); plausibel, ohne Startvorlagen-Inhalte.",
+      "story_ids": [
+        "US-E05-001",
+        "US-E05-002"
+      ],
+      "aufwand_pt": 25,
+      "risiko": "mittel",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Eigener GPL-3.0-Code; Startvorlagen-Inhalte (Texte, Bilder) unter CC BY-SA 4.0 oder CC0 mit Lizenznachweis (E29).",
+      "upstream_option": "Vor Start mit oncampus (local_coursetemplatewizard) Kooperation prüfen; spätere Einreichung in das Plugin-Verzeichnis. Abstimmung mit E12 Starter-Sites.",
+      "mvp": true,
+      "feature_flag_ebene": "Kategorie"
+    },
+    {
+      "komponente": "neu:tiny_wl_a11yhint",
+      "name": "Barrierefreiheits-Hinweis beim Speichern (Preset Editor)",
+      "kategorie": "Eigenentwicklung",
+      "installationen": {
+        "wert": null,
+        "quelle": "n/a (Neuentwicklung)",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Learnteq",
+      "pflege": {
+        "letztes_release": "n/a",
+        "letzter_commit": "n/a",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Neuentwicklung; Security-Review und Capability-Prüfung im Entwicklungsprozess",
+        "quelle": "n/a"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Hinweis als Live-Region, tastaturbedienbar.",
+      "performance": "vernachlässigbar",
+      "codequalitaet": "Ziel: PHPUnit und Behat, CI mit moodle-plugin-ci, GPL-Header, keine CDN (Planung)",
+      "kern_ueberschneidung": "Kern tiny_accessibilitychecker, tiny_media.",
+      "entscheidung": "C",
+      "begruendung": "Must/MVP US-E05-006: AK1 (Alternativtext oder dekorativ) und AK2 (Prüfung mit Fundstelle) leistet Kern tiny_media und tiny_accessibilitychecker (Annahme für AK1, im Kern-Code zu bestätigen). AK3 (nicht blockierender, sichtbar bleibender Hinweis nach Speichern) leistet der Kern nicht; kleiner Zusatz plus Preset-Einträge. Prüfung 2026-11-14: Ergänzt um US-E03-008 AK3 (Hinweis im Editor auf eingebettetes Video ohne Untertitel, verweist auf US-E05-006); das leistet weder Kern noch ein geprüftes Plugin. Aufwand 7 PT (Schätzung: 6 PT für AK3 von US-E05-006 plus 1 PT für die Untertitel-Prüfung).",
+      "story_ids": [
+        "US-E05-006",
+        "US-E03-008",
+        "US-E18-009"
+      ],
+      "aufwand_pt": 7,
+      "risiko": "niedrig",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Eigener GPL-3.0-Code.",
+      "upstream_option": "Upstream first: dauerhaften Hinweis als Verbesserung für tiny_accessibilitychecker im Moodle-Tracker vorschlagen; Eigenentwicklung nur bis zur Übernahme.",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "mod_mindmap",
+      "name": "Mindmap",
+      "kategorie": "Inhalte (Mindmap)",
+      "installationen": {
+        "wert": 1981,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace (über popularitaet.json, Rang 138)"
+      },
+      "maintainer": "Repo-Owner t6nis (Person nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2024-11-18 (2024111800, API 2026-11-14)",
+        "letzter_commit": "2026-10-20 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "inaktiv"
+      },
+      "versionen_5x": [
+        "5.0"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL v3 or later laut Dateiheadern (20/20 PHP-Dateien), Lizenzdatei: keine",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Sammelsuche nach Plugin-Namen; Treffer nur Kern-Advisories, u. a. https://www.tenable.com/plugins/was/114719 , https://feedly.com/cve/vendors/moodle)"
+      },
+      "privacy_api": "fehlt",
+      "barrierefreiheit": "Nicht geprüft.",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 20/20 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2022112800 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: H5P-Inhaltstypen, mod_page, mod_data.",
+      "entscheidung": "D",
+      "begruendung": "Laut API nur 5.0, letztes Release 2024-11-18; Privacy Provider fehlt; keine Tests, keine CI. Mehrere B-Kriterien nicht erfüllt.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs",
+      "nachtrag": "Vollständigkeitsprüfung 2026-11-14: fehlte trotz Popularitätsliste (Rang 138)"
+    },
+    {
+      "komponente": "neu:theme_kurseditor",
+      "name": "Kurseditor-Optik: Aktivitätsauswahl, Inline-Bearbeitung, Verschieben (Theme)",
+      "kategorie": "Theme (Eigenentwicklung)",
+      "installationen": {
+        "wert": null,
+        "quelle": "n/a (Eigenentwicklung)",
+        "datum": null,
+        "art": "n/a"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "geplant"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL v3 or later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Eigenentwicklung, Security-Review nach Release-Prozess (E19/E23).",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Fokusfalle, Escape, Live-Region (WCAG 4.1.3, 2.5.7) sind Abnahmekriterien.",
+      "performance": "Keine Zusatzlast (Annahme).",
+      "codequalitaet": "Geplant: PHPUnit, Behat mit axe-core-Schritten, moodle-plugin-ci für 5.0 bis 5.3 (Annahme).",
+      "kern_ueberschneidung": "Kern: Aktivitätsauswahl mit Favoriten, Empfohlen (Admin-Markierung), Alle und Suche; inplace_editable für Titel; reaktiver Kurseditor mit Ziehen und Verschieben-Dialog (Annahmen nach Kernkenntnis, in dieser Sitzung nicht gegen Code geprüft). Damit sind die Funktionen im Kern, Lücken liegen bei Darstellung, Texten, Live-Region-Ansagen und Fehlertexten.",
+      "entscheidung": "C",
+      "begruendung": "Theme-Overrides (Mustache, SCSS, Sprachstrings) plus Preset der empfohlenen Aktivitäten mit didaktischen Kurzbeschreibungen; Fehlende Live-Region-Ansagen beim Verschieben werden zuerst upstream gemeldet. Kein Drittplugin nötig.",
+      "story_ids": [
+        "US-E05-003",
+        "US-E05-004",
+        "US-E05-005"
+      ],
+      "aufwand_pt": 8,
+      "risiko": "mittel",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Eigener Code unter GPL v3 or later; keine Drittabhängigkeiten geplant.",
+      "upstream_option": "Live-Region-Ansage und Rücksprung bei Fehlschlag im reaktiven Editor als Kernbeitrag einreichen; Theme-Override nur als Übergang.",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz",
+      "nachtrag": "Vollständigkeitsprüfung 2026-11-14: Must-MVP-Story war in keiner Kategorie durch A, B oder C abgedeckt; Aufwand ist Schätzung"
+    }
+  ],
+  "eigenentwicklungen_begruendung": "Zwei Eigenentwicklungen: (1) neu:local_wl_coursetemplates für die Must/MVP-Stories US-E05-001/002, weil kein Plugin im Verzeichnis Bibliothek, Kategorie-Freigabe, Capability und Versionierung für 5.0 bis 5.3 mit Privacy Provider bietet (local_course_template zu schmal, local_coursetemplatewizard ohne Privacy Provider und nur 5.2, local_course_templates ohne 5.x). Vor Start Kooperation mit oncampus prüfen. (2) neu:tiny_wl_a11yhint als kleiner Zusatz zu Kern-TinyMCE für US-E05-006 AK3 und US-E03-008 AK3, mit Ziel Upstream-Übernahme. Alle übrigen Funktionen deckt der Kern (A) oder ein bündelbares Plugin (B: filter_multilang2, tiny_multilang2 im MVP; filter_filtercodes, filter_shortcodes, tiny_c4l, mod_unilabel, mod_interactivevideo, block_sharing_cart ab R2). Aufwände sind Schätzungen.",
+  "offene_punkte": [
+    "Kern-Preset: filter_mathjaxloader auf lokal gehostetes MathJax umstellen (Default CDN jsdelivr, Code-Befund) und Lizenz/Paketierung MathJax (Apache-2.0) in E29 erfassen.",
+    "Kern-Preset: H5P-Inhaltstyp-Download von h5p.org (core\\task\\h5p_get_content_types_task) im SaaS abschalten; Positivliste geprüfter Inhaltstypen mit axe-core erstellen (US-E03-005, US-E17-003 AK3).",
+    "Annahme prüfen: Erzwingt Kern tiny_media in 5.0 bis 5.3 Alternativtext oder Markierung dekorativ (US-E05-006 AK1)?",
+    "Annahme prüfen: Kern-Massenbearbeitung und tool_recyclebin erfüllen US-E05-009 AK2 (Namen im Bestätigungsdialog).",
+    "MoodleNet-Integration (US-E05-012, R3): im Kerninventar 5.3.1 kein MoodleNet-Plugin gelistet; Kern-Subsystem prüfen.",
+    "mod_pdfannotator: Status der Behebung von CVE-2025-60506 klären (Repo-Stand trägt v1.5 release 9); Kooperation mit RWTH Aachen für 5.x anfragen.",
+    "tiny_wordimport (codeberg.org) und Word-Import generell nicht prüfbar; Bedarf für R2 mit Produktmanagement klären.",
+    "Installationszahlen für Plugins außerhalb der Marketplace-Top-192 und Sicherheitshistorie (MSA) nicht verifiziert, da moodle.org gesperrt.",
+    "mod_hotpot (K04, A), mod_subcourse (K06, D) und qformat_h5p (K04, B) wurden in anderen Kategorien bewertet und hier nicht doppelt aufgenommen.",
+    "Nicht zugeordnete Popularitätseinträge mit Inhaltsbezug (z. B. mod_mindmap, mod_journal, mod_publication, block_checklist) in einer anderen Kategorie bewerten lassen.",
+    "Startvorlagen-Inhalte (US-E05-002 AK3) brauchen didaktische Erstellung und Lizenzklärung (CC-Lizenz), Aufwand nicht in den 25 PT enthalten.",
+    "block_sharing_cart (jetzt D): Wiedervorlage, sobald eine Story zur kursübergreifenden Wiederverwendung von Aktivitäten existiert und die API eine 5.3-Freigabe zeigt.",
+    "mod_interactivevideo: Prüfen, ob die Player-Adapter Gumlet, Mux, YouTube, Vimeo und PeerTube per Einstellung abschaltbar sind; sonst Upstream-Patch vor Bündelung."
+  ],
+  "pruefung": {
+    "geprueft_am": "2026-11-14",
+    "korrekturen": [
+      "tiny_c4l: Maintainer korrigiert. Der Copyright-Kopf in version.php nennt Marc Català (reskit), nicht Roger Segú (raw.githubusercontent.com, Abruf 2026-11-14).",
+      "block_massaction: Maintainer-Angabe 'Chris Kenniburg' war nicht belegt; ersetzt durch Repo und Copyright-Kopf (2011 University of Minnesota), Personen nicht verifiziert.",
+      "mod_interactivevideo: unbelegte Zahl '18 Drittbibliotheken' auf 13 thirdpartylibs-Einträge (Evidenz-Skript) korrigiert; CDN-Fundstellen gumlet.js und mux.js per raw.githubusercontent.com bestätigt; Abschaltbarkeit als offene Bedingung ergänzt.",
+      "block_sharing_cart: B auf D geändert. Story-Zuordnung US-E05-002 und US-E05-012 fachlich falsch (keine Vorlagenbibliothek, kein MoodleNet), keine andere Story, keine 5.3-Freigabe laut API; Aufwand 3 PT entfällt.",
+      "filter_shortcodes: Story US-E08-005 (Persönlicher Fortschritt statt Vergleich, Must MVP, Theme) passt nicht; ersetzt durch US-E08-006 (Punkte und Level, wie block_xp in K02). Vorbehalt ADR-0007 für Ranglisten-Shortcodes ergänzt.",
+      "neu:tiny_wl_a11yhint: Lücke US-E03-008 AK3 (Should MVP, Editor-Hinweis bei Video ohne Untertitel) war nirgends abgedeckt; Story ergänzt, Aufwand 6 auf 7 PT (Schätzung).",
+      "neu:local_wl_coursetemplates: Kennzeichnung 25 PT als Schätzung mit Aufwandsbestandteilen ergänzt; Wert plausibel belassen.",
+      "kern_abdeckung: US-E03-008 auf AK1/AK2 eingeschränkt (AK3 nicht Kern); MathJax-CDN und H5P-Task gegen MOODLE_503_STABLE bestätigt.",
+      "Hinweis ohne Änderung: Feld installationen.art lautet 'Primärquelle Moodle Marketplace' statt 'Sekundärquelle|nicht verifiziert'; belassen wegen Methodik (popularitaet-methodik.md) und Einheitlichkeit mit K01 bis K08 und K10 bis K12. Alle 33 Zahlen stimmen mit popularitaet.json überein.",
+      "Abgleich ohne Abweichung: Versionen 5.x, Bezahlstatus, letztes Release, letzter Commit, Privacy-Status und Lizenzbefunde aller 40 Verzeichnis-Plugins stimmen mit evidenz-k09 und plugin-verzeichnis.tsv überein; alle Story-IDs existieren in stories.csv; Kernaussagen (Atto nicht im Kern, Filter, TinyMCE-Plugins) stimmen mit kern-plugins-moodle-5.3.1.txt; keine KI-Funktion als B/C außerhalb K12; kein Widerspruch zu ADR-0007/0008 nach Ergänzung bei filter_shortcodes."
+    ],
+    "verteilung_nach_pruefung": {
+      "A": 1,
+      "B": 7,
+      "C": 2,
+      "D": 32
+    },
+    "c_aufwand_pt_summe": 32,
+    "vollstaendigkeitspruefung": [
+      "Nachgetragen (Popularitätsliste): mod_mindmap, Entscheidung D.",
+      "Nachgetragen (Must-MVP-Lücke): neu:theme_kurseditor für US-E05-003, US-E05-004, US-E05-005, C, 8 PT (Schätzung).",
+      "Als Doppelbewertung markiert (Feld doppelbewertung, Primärbewertung in früherer Kategorie): tool_migratehvp2h5p, block_massaction."
+    ]
+  }
+}

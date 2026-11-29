@@ -1,0 +1,370 @@
+{
+  "produkt": "LearnWorlds",
+  "hersteller": "LearnWorlds (CY) Ltd",
+  "sitz": "Fakt: Registrierte Adresse laut Datenschutzerklärung Gladstonos 120, Foloune Building, Limassol 3032, Zypern (EU). Weitere Standorte laut Stellenanzeigen London (UK) und Chania (Griechenland). Gründung 2014; ältere Quellen nennen London als Hauptsitz (nicht verifiziert, vermutlich veraltet).",
+  "zielmarkt": "Fakt: Positionierung als Plattform für Kursverkauf (Kursersteller, Akademien, Bildungsanbieter) sowie als Enterprise-, Kunden- und Partnerschulungs-LMS. Annahme: Hochschulen, Schulen und öffentliche Hand im DACH-Raum sind kein Schwerpunkt.",
+  "stand": "2026-11-14",
+  "kurzprofil": "Fakt: LearnWorlds ist ein proprietäres Cloud-LMS mit EU-Vertragspartner (Zypern), interaktivem Video, KI-Kurserstellung, No-Code-App-Builder für eigene iOS- und Android-Apps, White-Label-Schulen, starker E-Commerce- und Verkaufsanalyse (Abos, Provisionen, Stripe, PayPal, lokale Zahlungsanbieter) und öffentlich gelisteten Tarifen. Barrierefreiheit laut Hersteller nur teilweise konform mit WCAG 2.2 AA, kein VPAT/ACR gefunden. Bewertung: stärkster Wettbewerber im Segment Bildungsanbieter mit Kursverkauf; schwach bei Hochschulstandards, Compliance-Automatisierung, Barrierefreiheit und Datensouveränität. Hinweis zur Quellenlage: www.learnworlds.com und support.learnworlds.com waren am Abrufdatum nicht direkt abrufbar (siehe nicht_erreichbar); Befunde beruhen auf Seitenauszügen der genannten Herstellerseiten, Preisangaben nur aus Drittquellen.",
+  "kriterien": {
+    "K01": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Keine belastbare Herstellerquelle oder unabhängige Bewertung zur Bedienbarkeit im Volltext geprüft. Annahme: No-Code-Seitenbaukasten und Kurs-Builder zielen auf einfache Bedienung.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K02": {
+      "bewertung": 4,
+      "befund": "Fakt: Course Creation Wizard mit KI-Unterstützung erzeugt aus einer Idee eine Kursstruktur mit Abschnitten und Aktivitäten; Fragen und Tests können generiert und überarbeitet werden; Upload von SCORM- und HTML5-Inhalten laut Integrationsseite. Interaktives Video wird beworben (nicht im Volltext verifiziert). Hinweis: Herstellerdomain am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten URLs und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "KI-gestützter Kursassistent von Idee bis Struktur",
+        "SCORM/HTML5-Upload",
+        "Quiz- und Testgenerierung"
+      ],
+      "schwaechen": [
+        "Kein Nachweis für kollaboratives Autoring oder Freigabe-Workflows"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.learnworlds.com/ai-course-creator",
+          "titel": "LearnWorlds AI",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.learnworlds.com/?p=25059",
+          "titel": "Course Creation & Design",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.learnworlds.com/?p=38927",
+          "titel": "LearnWorlds Integrations",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K03": {
+      "bewertung": 4,
+      "befund": "Fakt: No-Code Mobile App Builder für eigene, gebrandete iOS- und Android-Apps. Offline: Admin kann 'Enable Offline Video' aktivieren; nur heruntergeladene MP4-Videos offline abspielbar; Lernfortschritt wird offline nicht synchronisiert; Drip-Inhalte erst ab Freigabedatum ladbar. Nicht verifiziert: in welchem Tarif die App enthalten ist (Drittquellen widersprechen sich: Add-on vs. Learning Center). Hinweis: Herstellerdomain am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten URLs und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Eigene White-Label-Apps in den Stores",
+        "Offline-Video-Download"
+      ],
+      "schwaechen": [
+        "Offline nur Video, keine Fortschrittssynchronisation",
+        "App-Kosten bzw. Tarifzuordnung unklar"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.learnworlds.com/no-code-lms-app-builders",
+          "titel": "Elearning Mobile App Builder",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://support.learnworlds.com/support/solutions/articles/12000089188",
+          "titel": "Offline-Video im Mobile App (Supportartikel)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://apps.apple.com/us/app/learnworlds-mobile-app-builder/id6449358328",
+          "titel": "Learnworlds Mobile App Builder (App Store)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K04": {
+      "bewertung": null,
+      "befund": "Fakt: Ein Community-Bereich existiert (KI-Assistent kann Community-Beiträge verfassen und umschreiben). Nicht verifiziert: Funktionsumfang (Gruppen, Foren, Live-Sessions, Messaging). Bewertung erst nach Prüfung der Feature-Seite.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": [
+        {
+          "url": "https://www.learnworlds.com/?p=25219",
+          "titel": "LearnWorlds AI Assistant",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K05": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Nur Drittquelle (Testbericht) nennt Leaderboards und spielerische Elemente; keine Herstellerquelle geprüft.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": [
+        {
+          "url": "https://geekflare.com/reviews/learnworlds-review/",
+          "titel": "LearnWorlds Review (Drittquelle)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K06": {
+      "bewertung": 4,
+      "befund": "Fakt: Reports Center mit filterbaren und exportierbaren Lernendensegmenten (Herstellerseiten nennen über 70 bzw. über 95 Filter), geplante Berichte, Sales Analytics mit Umsatz, Erstattungen, Provisionen, Zahlungsarten, Regionen sowie Recurring Revenue und Churn; Export über eigene Berechtigung. Nicht verifiziert: xAPI-LRS-Anbindung. Hinweis: Herstellerdomain am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten URLs und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Kombination aus Lern- und Verkaufsanalyse",
+        "Segmentexport mit vielen Filtern"
+      ],
+      "schwaechen": [
+        "Keine belegte xAPI/LRS-Anbindung",
+        "Lernanalyse für Kompetenzen und Compliance nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.learnworlds.com/reports-center/",
+          "titel": "LMS Reporting, Analytics & Insights",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.learnworlds.com/analytics-and-reports/",
+          "titel": "LMS Reporting, Analytics & Insights",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K07": {
+      "bewertung": 4,
+      "befund": "Fakt: LearnWorlds AI erstellt Kurse aus einer Idee, generiert und verbessert Fragen, ändert Aktivitätseinstellungen, schreibt und kürzt E-Mails und Community-Beiträge. Nicht verifiziert: eingesetzte Modellanbieter, Datenverarbeitung, Abschaltbarkeit je Mandant, Kosten bzw. Credits. Hinweis: Herstellerdomain am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten URLs und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Breite KI-Unterstützung für Autoren und Marketing",
+        "In den Autorenprozess integriert"
+      ],
+      "schwaechen": [
+        "Transparenz zu Modellanbietern und Datenflüssen nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.learnworlds.com/ai-course-creator",
+          "titel": "LearnWorlds AI",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.learnworlds.com/?p=25219",
+          "titel": "LearnWorlds AI Assistant",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K08": {
+      "bewertung": 3,
+      "befund": "Fakt: Automations auf Kursebene für Nutzerverwaltung und Kommunikation, zusätzlich Zapier, Webhooks und API für ereignisgesteuerte Abläufe. Nicht verifiziert: Pflichtschulungen mit Fristen, Rezertifizierung, regelbasierte Zuweisung nach Organisationsmerkmalen. Hinweis: Herstellerdomain am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten URLs und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Kursbezogene Automations",
+        "Zapier, Webhooks, API"
+      ],
+      "schwaechen": [
+        "Keine belegte Compliance- und Rezertifizierungslogik"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.learnworlds.com/?p=41942",
+          "titel": "LearnWorlds Features, Events and Resources Updates",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.learnworlds.com/?p=38927",
+          "titel": "LearnWorlds Integrations",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K09": {
+      "bewertung": 3,
+      "befund": "Fakt: Integrationsseite listet SCORM/HTML5, einen LTI-Eintrag, SSO mit Okta, Azure AD und weiteren Anbietern, Zapier, Webhooks, API, Stripe und PayPal. Nicht verifiziert: LTI-Version (Drittquellen nennen LTI 1.3 mit AGS), SAML 2.0, xAPI, cmi5, QTI, Open Badges, OneRoster, OIDC. Hinweis: Herstellerdomain am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten URLs und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "SSO mit gängigen Identitätsanbietern",
+        "SCORM-Import"
+      ],
+      "schwaechen": [
+        "Hochschul- und Schulstandards (QTI, OneRoster, Open Badges) nicht belegt",
+        "xAPI/cmi5 nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.learnworlds.com/?p=38927",
+          "titel": "LearnWorlds Integrations",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://learnworlds.com/enterprise-lms",
+          "titel": "The leading cloud-based LMS",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K10": {
+      "bewertung": 3,
+      "befund": "Fakt: Herstellerseite bewirbt ein vollständig White-Label-fähiges LMS (eigene Marke, Domain, App). Nicht verifiziert: echte Mandantenfähigkeit mit Unterportalen in einer Instanz, Reseller- oder Partner-White-Label-Programm, Anzahl Schulen je Vertrag; Drittquellen ordnen White-Label dem Tarif Learning Center zu. Hinweis: Herstellerdomain am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten URLs und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "White-Label inklusive eigener App"
+      ],
+      "schwaechen": [
+        "Keine belegte Mandantenhierarchie oder Partner-Reselling"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.learnworlds.com/white-label-schools/",
+          "titel": "Fully white-label LMS",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K11": {
+      "bewertung": 5,
+      "befund": "Fakt: Integrierter Verkauf mit Stripe, PayPal und lokalen Zahlungsanbietern, Steuerbehandlung, Abonnements mit Recurring-Revenue- und Churn-Dashboards, Provisionsauswertungen für Affiliates und Dozenten. Bewertung: Kernkompetenz des Produkts, im Feld der betrachteten LMS marktführend. Hinweis: Herstellerdomain am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten URLs und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Abos, Einmalkäufe, Provisionen",
+        "Verkaufsanalyse integriert"
+      ],
+      "schwaechen": [
+        "Laut Drittquellen Transaktionsgebühr im Einstiegstarif (nicht verifiziert)"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.learnworlds.com/?p=38927",
+          "titel": "LearnWorlds Integrations",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.learnworlds.com/analytics-and-reports/",
+          "titel": "LMS Reporting, Analytics & Insights",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K12": {
+      "bewertung": 2,
+      "befund": "Fakt: Hersteller orientiert sich an WCAG 2.2 AA, bezeichnet die Plattform als derzeit teilweise konform; Verbesserungen bedeuten ausdrücklich nicht, dass Plattform oder jede Schule WCAG 2.2 AA erfüllt; nicht alle Bereiche wurden bewertet; optionale accessiBe-Integration. Kein VPAT/ACR und keine EN-301-549-Angabe gefunden. Hinweis: Herstellerdomain am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten URLs und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Offenes Bekenntnis zu WCAG 2.2 AA als Ziel"
+      ],
+      "schwaechen": [
+        "Kein VPAT/ACR, keine EN-301-549-Erklärung",
+        "Overlay-Ansatz (accessiBe) statt belegter Konformität"
+      ],
+      "quellen": [
+        {
+          "url": "https://support.learnworlds.com/support/solutions/articles/12000109548-creating-accessible-learning-experiences-in-learnworlds",
+          "titel": "Creating accessible learning experiences in LearnWorlds",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.learnworlds.com/?p=48410",
+          "titel": "Accessibility at LearnWorlds",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K13": {
+      "bewertung": 3,
+      "befund": "Fakt: Auftragsverarbeitungsvertrag (DPA) nach Art. 28 DSGVO als Teil der Nutzungsbedingungen mit LearnWorlds (CY) Ltd, Anforderung über Formular; Vertragspartner mit Sitz in der EU (Zypern); Datenschutzkontakt vorhanden. Nicht verifiziert: Hosting-Region, Subprozessorliste, Drittlandtransfers. Hinweis: Herstellerdomain am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten URLs und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "EU-Vertragspartner mit DPA"
+      ],
+      "schwaechen": [
+        "Hosting-Region und Subprozessoren öffentlich nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.learnworlds.com/dpa/",
+          "titel": "LearnWorlds Data Processing Agreement",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://support.learnworlds.com/support/solutions/articles/12000075670-how-to-get-a-data-processing-agreement-dpa-from-us",
+          "titel": "How to get a DPA from us",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.learnworlds.com/?p=178",
+          "titel": "LearnWorlds Privacy Policy",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K14": {
+      "bewertung": 2,
+      "befund": "Fakt: Proprietäres SaaS ohne Self-Hosting. Datenexport über Berichte, Exporte und API möglich. Bewertung: hoher Lock-in bei Seiten, Apps und Verkaufsprozessen; kein Quellcode, keine On-Premise-Option. Hinweis: Herstellerdomain am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten URLs und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Export und API vorhanden"
+      ],
+      "schwaechen": [
+        "Proprietär, kein Self-Hosting",
+        "Wechselaufwand bei App, Shop und Website"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.learnworlds.com/?p=38927",
+          "titel": "LearnWorlds Integrations",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.learnworlds.com/reports-center/",
+          "titel": "LMS Reporting, Analytics & Insights",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K15": {
+      "bewertung": 3,
+      "befund": "Nicht verifiziert (nur Drittquellen, Herstellerpreisseite nicht abrufbar): Starter etwa 29 USD/Monat bzw. 24 USD bei jährlicher Zahlung plus 5 USD je Kursverkauf; Pro Trainer 99 bzw. 79 USD; Learning Center 299 bzw. 249 USD mit White-Label; darüber Enterprise auf Anfrage (Annahme). Bewertung: transparente Staffel für Kursverkäufer, für große Organisationen nur Angebotspreis.",
+      "staerken": [
+        "Öffentliche Tarifstaffel",
+        "Niedriger Einstieg"
+      ],
+      "schwaechen": [
+        "Transaktionsgebühr im Einstieg",
+        "White-Label erst im höheren Tarif"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.learnworlds.com/pricing/",
+          "titel": "LearnWorlds Pricing (nicht abrufbar)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.capterra.com/p/143513/LearnWorlds/pricing/",
+          "titel": "LearnWorlds Pricing (Capterra, Drittquelle)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://schoolmaker.com/blog/learnworlds-pricing",
+          "titel": "LearnWorlds Pricing 2026 (Drittquelle)",
+          "datum": "2026-11-14"
+        }
+      ]
+    }
+  },
+  "besondere_features": [
+    {
+      "feature": "No-Code Mobile App Builder",
+      "beschreibung": "Eigene gebrandete iOS- und Android-Apps je Akademie, Offline-Video optional.",
+      "quelle": "https://www.learnworlds.com/no-code-lms-app-builders",
+      "relevant_fuer_zielgruppe": "Bildungsanbieter, Verbände, Unternehmen mit Kundenschulung"
+    },
+    {
+      "feature": "Sales Analytics mit Abo-Kennzahlen",
+      "beschreibung": "Umsatz, Erstattungen, Provisionen, Recurring Revenue und Churn in einem Dashboard.",
+      "quelle": "https://www.learnworlds.com/analytics-and-reports/",
+      "relevant_fuer_zielgruppe": "Bildungsanbieter, Verbände mit Kursverkauf"
+    },
+    {
+      "feature": "KI-Kursassistent",
+      "beschreibung": "Kursstruktur, Fragen, E-Mails und Community-Beiträge per KI erzeugen und überarbeiten.",
+      "quelle": "https://www.learnworlds.com/ai-course-creator",
+      "relevant_fuer_zielgruppe": "Bildungsanbieter, Unternehmen (Relevanz für das optionale KI-Paket)"
+    },
+    {
+      "feature": "White-Label-Schulen",
+      "beschreibung": "Vollständig gebrandete Lernplattform mit eigener Domain und Seitenbaukasten.",
+      "quelle": "https://www.learnworlds.com/white-label-schools/",
+      "relevant_fuer_zielgruppe": "Bildungsanbieter, Partner, Verbände"
+    }
+  ],
+  "nicht_erreichbar": [
+    "https://www.learnworlds.com/pricing/",
+    "https://www.learnworlds.com/features/",
+    "https://www.learnworlds.com/about-us/",
+    "https://www.learnworlds.com/accessibility/",
+    "https://support.learnworlds.com/"
+  ]
+}

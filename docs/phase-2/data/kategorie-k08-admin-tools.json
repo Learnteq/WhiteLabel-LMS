@@ -1,0 +1,1982 @@
+{
+ "kategorie": "K08 Admin-Tools und Betrieb",
+ "stand": "2026-11-14",
+ "kern_abdeckung": "Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt) enthält für Admin und Betrieb: tool_admin_presets (Presets XML mit Vorschau und Rollback), tool_dataprivacy und tool_policy, tool_uploaduser, tool_uploadcourse, Nutzer-Massenaktionen, tool_recyclebin, tool_task, tool_customlang, tool_langimport, tool_mfa (seit 4.3 Kern), tool_usertours, tool_brickfield, tool_log mit logstore_standard und logstore_database, report_status, report_security, report_performance, report_configlog, report_backups, report_log, report_usersessions, Check API mit admin/cli/checks.php, Cache-Stores apcu, file, redis, session, static, Kursbackup inkl. asynchronem und automatisiertem Backup und CLI, Wartungsmodus mit Vorwarnung per CLI, Test der Mailkonfiguration, Massenbearbeitung in der Kursseite. Damit sind Upload-Tools, Datenschutz-Grundfunktionen, Cache, Statuschecks und Backup-Format durch den Kern gedeckt (Entscheidung A). Nicht im Kern: Feature-Flags für eine Plugin-Suite, JSON-/CLI-Presets mit Sperren, Setup-Assistent, Massenexport ausgewählter Kurse, offener Datenexport mit Schema, Prometheus-Kennzahlen, Weiterleitung eines Sicherheitslogs, Zusammenführen von Konten, regelbasierte Kursarchivierung, Objektspeicher-Treiber. Fakt: Inventar laut Datei; Detailfunktionen (z. B. Massenbearbeitung seit 4.2, maintenance --enablelater) aus Kernkenntnis, in dieser Sitzung nicht gegen den Code geprüft (Annahme). Die meisten Stories aus E19, E20 und E23 sind Komponente SaaS bzw. Prozess (ASVS, Scans, PITR, GitOps, Statusseite) und werden nicht durch Moodle-Plugins gelöst. Ergänzung Prüfung: tool_installaddon (Plugin-Installation über die Oberfläche) ist Kern und muss im SaaS per $CFG->disableupdateautodeploy gesperrt werden (Won't-Story US-E14-014 AK2). report_aiusage (Kern) zeigt KI-Nutzung und muss ohne KI-Paket ausgeblendet bleiben (ADR 0004/0006). Das AWS SDK for PHP liegt seit Moodle 4.4 im Kern (laut README tool_objectfs).",
+ "bewertungen": [
+  {
+   "komponente": "tool_mergeusers",
+   "name": "Merge user accounts",
+   "kategorie": "Nutzerverwaltung (Drittplugin)",
+   "installationen": {
+    "wert": 3597,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_mergeusers",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Nicolas Dunand, Jordi Pujol Ahulló (Universitat Rovira i Virgili) laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-05-27",
+    "letzter_commit": "2026-08-13",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 115/115 PHP-Dateien; Lizenzdatei: keine)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht systematisch geprüft. Reine Admin-Oberfläche mit Moodle-Formularen und Tabellen (Annahme: erbt Kern-Barrierefreiheit); vor Bündelung axe-core-Lauf auf den Plugin-Seiten nötig.",
+   "performance": "Merge läuft transaktional über alle Tabellen mit Nutzerbezug; bei großen Mandanten lange Laufzeit pro Merge möglich (Annahme, nicht gemessen); seit 2026 Warteschlange über Tasks (Release-Titel 'Focus on stability and extensibility', Branch wip-ws-tasks).",
+   "codequalitaet": "39 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 115/115 PHP-Dateien, Lizenzdatei: keine, requires 2024100700, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kein Kern-Pendant: Moodle 5.3 kann Konten nicht zusammenführen.",
+   "entscheidung": "B",
+   "begruendung": "Erfüllt B-Kriterien bis auf 5.3: API 2026-11-14 und version.php ($plugin->supported = [405, 502]) decken 5.0 bis 5.2 ab, nicht 5.3. Aktive Pflege (Commit 2026-08-13), metadata-Provider, 39 PHPUnit-Dateien, CI. Bedarf bei Migration (US-E20-007) und SSO-Umstellung. Konsistent mit Kategorie k07 (B, nicht MVP). Hohe Eingriffstiefe: nur Capability für Instanz-Admins, Pflicht-Backup vor Merge.",
+   "story_ids": [
+    "US-E20-007",
+    "US-E16-001"
+   ],
+   "aufwand_pt": 2,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Bündelung unter GPL unproblematisch; Lizenzdatei fehlt im Repo, GPL-Header vollständig.",
+   "upstream_option": "Upstream-Beitrag: 5.3-Unterstützung (CI-Matrix, supported-Bereich) als Pull Request an jpahullo/moodle-tool_mergeusers statt Fork; Aufwand 2 PT enthält diesen Beitrag.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz",
+   "doppelbewertung": {
+    "primaer": "kategorie-k07-auth-einschreibung-commerce.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "tool_lifecycle",
+   "name": "Course Life Cycle",
+   "kategorie": "Kurs-Lebenszyklus und Archivierung (Drittplugin)",
+   "installationen": {
+    "wert": 370,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_lifecycle",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Learnweb, Universität Münster (Thomas Niedermaier) laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-10-14",
+    "letzter_commit": "2026-10-13",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 319/319 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht systematisch geprüft. Reine Admin-Oberfläche mit Moodle-Formularen und Tabellen (Annahme: erbt Kern-Barrierefreiheit); vor Bündelung axe-core-Lauf auf den Plugin-Seiten nötig.",
+   "performance": "Trigger und Schritte laufen als geplante Tasks; Backup-Schritt nutzt die Kern-Backup-API und erzeugt I/O-Last (Annahme, nicht gemessen).",
+   "codequalitaet": "32 PHPUnit-Dateien, 14 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 319/319 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2025041400, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern bietet nur manuelles Löschen, Papierkorb (tool_recyclebin) und Aufbewahrungsfristen über tool_dataprivacy; keine regelbasierte Archivierung von Kursen.",
+   "entscheidung": "B",
+   "begruendung": "Beste verfügbare Lösung für Kursarchivierung und Aufräumen nach Regeln (Enddatum, Kategorie, Admin-Freigabe, Backup vor Löschung). Deutscher Hochschul-Maintainer, metadata-Provider, 32 PHPUnit- und 14 Behat-Dateien, CI, Lizenzdatei GPL-3.0. Unterstützt 5.0 bis 5.2 (5.3 noch nicht deklariert, Release 2026-10-14). Keine Must-Story verlangt Archivierung, daher R2; passt zu Aufbewahrungsregeln aus US-E25-008 und zum Exportpfad E20.",
+   "story_ids": [
+    "US-E25-008",
+    "US-E20-002"
+   ],
+   "aufwand_pt": 3,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine Folgen über GPL hinaus; keine Drittbibliotheken.",
+   "upstream_option": "Zusammenarbeit mit Learnweb sinnvoll (deutsches Hochschulnetzwerk): 5.3-Unterstützung und ggf. Löschprotokoll-Schritt als Upstream-Beitrag statt eigenem Archivierungsmodul.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "tool_coursearchiver",
+   "name": "Course Archiver",
+   "kategorie": "Kurs-Lebenszyklus und Archivierung (Drittplugin)",
+   "installationen": {
+    "wert": 963,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_coursearchiver",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Matt Davidson laut Marketplace (Einzelentwickler)",
+   "pflege": {
+    "letztes_release": "2026-05-07",
+    "letzter_commit": "2026-05-07",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 29/29 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht systematisch geprüft. Reine Admin-Oberfläche mit Moodle-Formularen und Tabellen (Annahme: erbt Kern-Barrierefreiheit); vor Bündelung axe-core-Lauf auf den Plugin-Seiten nötig.",
+   "performance": "Suchen und Archivieren in Stapeln über die Oberfläche; Laufzeit bei vielen Kursen nicht gemessen.",
+   "codequalitaet": "0 PHPUnit-Dateien, 5 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 29/29 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2025040800, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Wie tool_lifecycle; funktional enger (manuelle Auswahl, Backup, Ausblenden, Löschen).",
+   "entscheidung": "D",
+   "begruendung": "Überschneidet sich mit tool_lifecycle, das regelbasiert, besser getestet (0 PHPUnit-Dateien hier) und mit metadata-Provider ausgestattet ist. Hier nur null_provider, obwohl Archivdateien mit Nutzerdaten erzeugt werden können (Annahme aus Funktionsbeschreibung). Nur 5.0 bis 5.2. Korrektur 2026-11-23: Der Privacy Provider ist vollständig (metadata); die frühere Angabe null_provider beruhte auf einem Erkennungsfehler im Evidenz-Skript (Wort nur im Kommentar). Entscheidung unverändert, die übrigen Gründe tragen.",
+   "story_ids": [
+    "US-E20-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Entfällt (nicht gebündelt).",
+   "upstream_option": "Keine; Bedarf über tool_lifecycle abdecken.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_objectfs",
+   "name": "Object storage file system",
+   "kategorie": "Infrastruktur: Dateiablage (Drittplugin)",
+   "installationen": {
+    "wert": 2021,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_objectfs",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Catalyst IT laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-11-06",
+    "letzter_commit": "2026-11-06",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 126/126 PHP-Dateien; Lizenzdatei: keine); S3-Treiber nutzt das AWS SDK for PHP des Moodle-Kerns (Apache-2.0, ab Moodle 4.4 im Kern laut README), keine Abhängigkeit von local_aws",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Fast keine Oberfläche für Endnutzer; Admin-Statusseiten (Annahme: unkritisch).",
+   "performance": "Verlagert moodledata-Dateien in S3-kompatiblen Objektspeicher, reduziert Shared-Volume-Bedarf für horizontale Skalierung (US-E23-010); Latenz beim ersten Abruf und Hintergrund-Tasks für Synchronisierung (Annahme, Lasttest nötig).",
+   "codequalitaet": "20 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 126/126 PHP-Dateien, Lizenzdatei: keine, requires 2024042200, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: Azure Blob Storage stream wrapper (); Swift storage stream wrapper () (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern bietet die Schnittstelle $CFG->alternative_file_system_class, aber keinen Objektspeicher-Treiber.",
+   "entscheidung": "B",
+   "begruendung": "Kostenlos, 5.0 bis 5.3 (supported [404, 503]), aktiv (Commit 2026-11-06), 20 PHPUnit-Dateien, CI. Nutzt nur die offizielle Kern-Schnittstelle (Clean Core). Einschränkungen: null_provider (vertretbar, da reine Speicherebene ohne eigene Personendaten, Inhalte bleiben in der File API); Korrektur Prüfung: Der S3-Treiber benötigt auf 5.x kein local_aws. Laut README (Installation, Schritt 4) ist das AWS SDK ab Moodle 4.4 in den Kern integriert; classes/local/store/s3/client.php lädt kein local_aws, version.php deklariert keine Abhängigkeit (https://github.com/catalyst/moodle-tool_objectfs (README.md Abschnitt Installation, version.php, classes/local/store/s3/client.php, thirdpartylibs.xml, Abruf 2026-11-14)). Azure- und Swift-Treiber brauchen dagegen local_azure_storage (laut API ohne 5.x, letztes Release 2018-04-05) bzw. local_openstack (nicht im API-Verzeichnis); nur der S3-Treiber kommt in Frage. Nur als Betriebskomponente der SaaS und für Selbsthosting, nicht als Mandantenfunktion. Alternative ohne Plugin: RWX-Volume (z. B. CephFS) für moodledata. Entscheidung im Infrastruktur-ADR.",
+   "story_ids": [
+    "US-E23-010",
+    "US-E23-002",
+    "US-E20-006"
+   ],
+   "aufwand_pt": 5,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "AWS SDK for PHP ist Teil des Moodle-Kerns (Apache-2.0, GPLv3-kompatibel), keine zusätzliche Bündelung nötig. Azure- und Swift-Stream-Wrapper tragen im Dateikopf GPL-v3-or-later-Header (geprüft https://github.com/catalyst/moodle-tool_objectfs (README.md Abschnitt Installation, version.php, classes/local/store/s3/client.php, thirdpartylibs.xml, Abruf 2026-11-14)); thirdpartylibs.xml führt sie ohne Lizenzangabe, das ist ein Metadatenmangel. Der Azure-Wrapper verweist als Implementierungsvorlage auf den StreamWrapper des AWS SDK (Apache-2.0, kompatibel). Empfehlung: nur S3-Treiber freigeben.",
+   "upstream_option": "Zusammenarbeit mit Catalyst: Lizenzangaben in thirdpartylibs.xml als Upstream-PR ergänzen; S3-kompatibler EU-Speicher (z. B. Ceph RGW, MinIO) per Konfiguration, kein Fork nötig. Ein PR für local_aws ist für 5.x nicht erforderlich.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "local_aws",
+   "name": "Amazon's SDK for PHP",
+   "kategorie": "Infrastruktur: Bibliothek (Drittplugin)",
+   "installationen": {
+    "wert": 2016,
+    "quelle": "https://marketplace.moodle.com/plugins/local_aws",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Catalyst IT laut Marketplace",
+   "pflege": {
+    "letztes_release": "2024-05-08",
+    "letzter_commit": "2026-07-14",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 10/2828 PHP-Dateien; Lizenzdatei: keine)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Keine Oberfläche.",
+   "performance": "Reine Bibliothek, keine Laufzeitwirkung ohne Aufrufer.",
+   "codequalitaet": "3 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 10/2828 PHP-Dateien, Lizenzdatei: keine, requires 2013111811, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: AWS SDK for PHP (Apache) (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kein Kern-Pendant (Kern bündelt kein AWS SDK).",
+   "entscheidung": "D",
+   "begruendung": "Kein eigenständiger Nutzen. Laut API und version.php ($plugin->supported = [26, 403], geprüft auf GitHub 2026-11-14) keine 5.x-Unterstützung deklariert, obwohl Commits bis 2026-07-14 erfolgen. Korrektur Prüfung: Auch für tool_objectfs nicht nötig, da das AWS SDK laut README von tool_objectfs ab Moodle 4.4 im Kern enthalten ist (Kern-Plugins sms/gateway/aws und ai/provider/awsbedrock in kern-plugins-moodle-5.3.1.txt stützen das). Nicht bündeln.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "AWS SDK for PHP unter Apache-2.0, mit GPLv3 kompatibel; nur 10 von 2828 PHP-Dateien mit GPL-Header (Rest SDK).",
+   "upstream_option": "Keine nötig (SDK im Kern ab 4.4).",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_redis",
+   "name": "Redis management",
+   "kategorie": "Infrastruktur: Cache-Verwaltung (Drittplugin)",
+   "installationen": {
+    "wert": 1191,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_redis",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Alexander Bias, Moodle an Hochschulen e.V. laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-11-11",
+    "letzter_commit": "2026-11-11",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 11/11 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht systematisch geprüft. Reine Admin-Oberfläche mit Moodle-Formularen und Tabellen (Annahme: erbt Kern-Barrierefreiheit); vor Bündelung axe-core-Lauf auf den Plugin-Seiten nötig.",
+   "performance": "Zeigt Redis-Statistiken und erlaubt Leeren; keine Laufzeitlast im Normalbetrieb (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 4 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 11/11 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2026100500, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "cachestore_redis und Redis-Sitzungshandler sind Kern; der Kern zeigt Cache-Nutzung unter Cache-Verwaltung, aber keine Redis-Serverstatistik.",
+   "entscheidung": "D",
+   "begruendung": "Gut gepflegt (5.0 bis 5.3, Release 2026-11-11), aber in der SaaS gehören Redis-Kennzahlen ins Plattform-Monitoring (Redis-Exporter, Grafana, US-E23-001), nicht in die Mandanten-Instanz; Mandanten-Admins sollen Redis nicht leeren können. Für Selbsthosting in der Doku als optionale Empfehlung nennen.",
+   "story_ids": [
+    "US-E23-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Entfällt (nicht gebündelt).",
+   "upstream_option": "Keine nötig; bei Selbsthosting-Paket (US-E20-006) erneut prüfen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_opcache",
+   "name": "Opcache management",
+   "kategorie": "Infrastruktur: PHP-Betrieb (Drittplugin)",
+   "installationen": {
+    "wert": 2578,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_opcache",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Alexander Bias, Moodle an Hochschulen e.V. laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-11-10",
+    "letzter_commit": "2026-11-10",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 12/12 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht systematisch geprüft. Reine Admin-Oberfläche mit Moodle-Formularen und Tabellen (Annahme: erbt Kern-Barrierefreiheit); vor Bündelung axe-core-Lauf auf den Plugin-Seiten nötig.",
+   "performance": "Liest OPcache-Status; Zurücksetzen per Oberfläche kann kurzzeitig Last erzeugen (Annahme).",
+   "codequalitaet": "1 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 12/12 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2026100500, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: Opcache GUI (MIT) (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern zeigt OPcache nur im Umgebungs- und Performance-Check (report_performance), keine Verwaltung.",
+   "entscheidung": "D",
+   "begruendung": "Aktiv und 5.0 bis 5.3, enthält Opcache GUI (MIT). In der SaaS wird OPcache über php-fpm-Exporter überwacht und per Rollout gesteuert; Mandanten-Admins sollen keinen PHP-Cache zurücksetzen. Kein Story-Bedarf.",
+   "story_ids": [
+    "US-E23-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Entfällt; MIT-Bibliothek wäre GPL-kompatibel.",
+   "upstream_option": "Keine; für Selbsthosting-Doku als Empfehlung.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "report_benchmark",
+   "name": "Moodle Benchmark",
+   "kategorie": "Betrieb: Leistungstest (Drittplugin)",
+   "installationen": {
+    "wert": 7426,
+    "quelle": "https://marketplace.moodle.com/plugins/report_benchmark",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Nicolas Martignoni, Mickaël Pannequin laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-02-26",
+    "letzter_commit": "2026-07-30",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 9/9 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht systematisch geprüft. Reine Admin-Oberfläche mit Moodle-Formularen und Tabellen (Annahme: erbt Kern-Barrierefreiheit); vor Bündelung axe-core-Lauf auf den Plugin-Seiten nötig.",
+   "performance": "Führt synthetische Lasttests auf der Produktionsinstanz aus (Annahme: kurzzeitige Last).",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 9/9 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2011120500, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "report_performance (Kern) prüft Konfiguration; Lasttests gehören in die Plattform (US-E23-010).",
+   "entscheidung": "D",
+   "begruendung": "Nur 5.0 und 5.1, keine Tests, Ergebnisse auf Mandantenebene ohne Aussage für die Plattform. Konsistent mit k05 (D).",
+   "story_ids": [
+    "US-E23-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Entfällt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k05-reporting.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "local_staticpage",
+   "name": "Static Pages",
+   "kategorie": "Inhalte: statische Seiten (Drittplugin)",
+   "installationen": {
+    "wert": 5020,
+    "quelle": "https://marketplace.moodle.com/plugins/local_staticpage",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Alexander Bias, Moodle an Hochschulen e.V. laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-11-10",
+    "letzter_commit": "2026-11-10",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 12/12 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Gibt hochgeladenes HTML unverändert aus; Barrierefreiheit hängt vollständig vom Inhalt ab und ist nicht prüfbar (Annahme).",
+   "performance": "Gering (statische Auslieferung).",
+   "codequalitaet": "0 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 12/12 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2026100500, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern hat keine statischen Seiten; Landingpages und Impressum/Datenschutz-Seiten kommen aus dem Builder (k01) und tool_policy (Kern).",
+   "entscheidung": "D",
+   "begruendung": "Funktion gut gepflegt (5.0 bis 5.3), aber gespeichertes Roh-HTML widerspricht US-E13-001 AK2 und den erzwungenen Barrierefreiheitsprüfungen; Inline-Skripte in Uploads wären mit CSP (US-E19-002) kollidierend. Konsistent mit k01 (D).",
+   "story_ids": [
+    "US-E13-003",
+    "US-E19-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Entfällt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k01-kursformate-navigation.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "tool_cohortdatabase",
+   "name": "Cohort external database",
+   "kategorie": "Nutzerverwaltung: Kohorten-Sync (Drittplugin)",
+   "installationen": {
+    "wert": 134,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_cohortdatabase",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Dan Marsden, Catalyst IT laut Marketplace",
+   "pflege": {
+    "letztes_release": "2024-09-30",
+    "letzter_commit": "2024-09-30",
+    "bewertung": "verwaist"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 9/9 PHP-Dateien; Lizenzdatei: keine)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht systematisch geprüft. Reine Admin-Oberfläche mit Moodle-Formularen und Tabellen (Annahme: erbt Kern-Barrierefreiheit); vor Bündelung axe-core-Lauf auf den Plugin-Seiten nötig.",
+   "performance": "Sync-Task gegen externe DB; nicht bewertet.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 9/9 PHP-Dateien, Lizenzdatei: keine, requires 2018051718, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Kohorten-Upload (CSV), auth_ldap-Kohortensync; k07 plant SCIM (neu:tool_scim).",
+   "entscheidung": "D",
+   "begruendung": "Keine 5.x-Unterstützung (API: max 4.3, supported [35, 403]), letztes Release 2024-09-30. Direkte DB-Kopplung in der SaaS unerwünscht; Kohorten-Provisionierung über SCIM (k07) und tool_dynamic_cohorts (k06).",
+   "story_ids": [
+    "US-E16-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Entfällt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_sitenotice",
+   "name": "Site Notice",
+   "kategorie": "Kommunikation: Admin-Hinweisbanner (Drittplugin)",
+   "installationen": {
+    "wert": 773,
+    "quelle": "https://marketplace.moodle.com/plugins/local_sitenotice",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Dmitrii Metelkin, Catalyst IT laut Marketplace",
+   "pflege": {
+    "letztes_release": "2024-11-01",
+    "letzter_commit": "2026-09-02",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 39/39 PHP-Dateien; Lizenzdatei: keine)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Modal-/Banner-Hinweise; Fokusführung und Tastaturbedienung nicht geprüft.",
+   "performance": "Prüft Hinweise bei jedem Seitenaufruf (Annahme, gering).",
+   "codequalitaet": "2 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 39/39 PHP-Dateien, Lizenzdatei: keine, requires 2023100900, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Website-Ankündigungen (Forum), Wartungsmodus mit Vorwarnung (admin/cli/maintenance.php --enablelater), Benutzer-Tour (tool_usertours).",
+   "entscheidung": "D",
+   "begruendung": "Laut API keine 5.x-Version (supported [403, 405]), letztes Release 2024-11-01, Commits bis 2026-09-02. Bedarf an Hinweisbannern deckt das Boost-Child-Theme (Einstellung für Hinweisbanner) bzw. die Kernmittel ab.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Entfällt.",
+   "upstream_option": "Falls Akzeptanzpflicht für Hinweise gebraucht wird: Upstream-PR für 5.x bei Catalyst statt Nachbau.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_heartbeat",
+   "name": "Heartbeat check (eg Nagios / Icinga)",
+   "kategorie": "Betrieb: Health-Check (Drittplugin)",
+   "installationen": {
+    "wert": 1139,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_heartbeat",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Brendan Heywood, Catalyst IT laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-07-06",
+    "letzter_commit": "2026-10-22",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 62/62 PHP-Dateien; Lizenzdatei: keine)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Keine Endnutzeroberfläche.",
+   "performance": "Leichtgewichtiger HTTP-Endpunkt für Load-Balancer und Check-API; geeignet für Kubernetes-Probes (Annahme).",
+   "codequalitaet": "5 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 62/62 PHP-Dateien, Lizenzdatei: keine, requires 2020061500, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Check API (report_status, report_security, report_performance) und admin/cli/checks.php mit Nagios-kompatibler Ausgabe; kein öffentlicher HTTP-Endpunkt für Probes.",
+   "entscheidung": "D",
+   "begruendung": "Fachlich passend für US-E23-001, aber laut API max. 4.5 und version.php ($plugin->supported = [39, 405], Branch MOODLE_39_STABLE); 5.x nicht deklariert, obwohl Commits bis 2026-10-22 erfolgen. Kriterium 'unterstützt mindestens 5.0' nicht erfüllt. Für MVP reicht Kern-Check-API per CLI plus Blackbox-Exporter; Kennzahlen-Endpunkt siehe neu:tool_metrics.",
+   "story_ids": [
+    "US-E23-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Entfällt vorerst; Bündelung wäre GPL-unproblematisch.",
+   "upstream_option": "Bevorzugt: Mitarbeit bei Catalyst (5.x-CI und supported-Bereich als PR). Gelingt das, wird neu:tool_metrics auf Prometheus-Ausgabe reduziert oder als Beitrag zu tool_heartbeat umgesetzt.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_adminer",
+   "name": "Moodle Adminer",
+   "kategorie": "Betrieb: Datenbank-Weboberfläche (Drittplugin)",
+   "installationen": {
+    "wert": 6028,
+    "quelle": "https://marketplace.moodle.com/plugins/local_adminer",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Andreas Grabs laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-10-17",
+    "letzter_commit": "2026-10-17",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 13/13 PHP-Dateien; Lizenzdatei: keine); AdminNeo 5.2.0: Apache-2.0 oder GPL-2",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine Meldung zum Moodle-Plugin selbst gefunden. Zur gebündelten Datenbankoberfläche Adminer/AdminNeo nennen Sekundärquellen u. a. CVE-2021-21311 (SSRF, vor 4.7.9), CVE-2026-25892 und CVE-2026-15686 (RCE nach Authentifizierung); Betroffenheit von AdminNeo 5.2.0 nicht verifiziert. NVD gesperrt.",
+    "quelle": "https://www.appsecure.security/vulnerability-database/cve-2021-21311/, https://www.appsecure.security/vulnerability-database/cve-2026-25892/, https://zerodayinitiative.com/advisories/ZDI-26-478, https://mend.io/vulnerability-database/CVE-2026-15686/ (WebSearch 2026-11-14), Evidenz-Skript 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Oberfläche von AdminNeo, nicht an Moodle-Barrierefreiheit angepasst (Annahme).",
+   "performance": "Direkte SQL-Ausführung gegen die Produktionsdatenbank; unkontrollierbare Last.",
+   "codequalitaet": "0 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 13/13 PHP-Dateien, Lizenzdatei: keine, requires 2022111800, Inline-Skripte in Templates: 1, CDN-Verweise: keine, Drittbibliotheken: AdminNeo (Apache License 2.0 or GPL 2) (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kein Kern-Pendant (bewusst).",
+   "entscheidung": "D",
+   "begruendung": "Datenbankzugriff über die Weboberfläche ist mit OWASP ASVS L2 (US-E19-001), Mandantentrennung (US-E19-008) und unveränderbarem Audit-Log (US-E19-010) unvereinbar. Gebündelte AdminNeo 5.2.0; für Adminer/AdminNeo gab es SSRF- und RCE-Meldungen (z. B. CVE-2021-21311, CVE-2026-25892, CVE-2026-15686 laut Sekundärquellen), Bezug zur gebündelten Version nicht geprüft. 1 Template mit Inline-Skript.",
+   "story_ids": [
+    "US-E19-001",
+    "US-E19-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "AdminNeo unter Apache-2.0 oder GPL-2 (Wahl Apache-2.0 wäre GPLv3-kompatibel); entfällt, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "report_coursesize",
+   "name": "Course size",
+   "kategorie": "Betrieb: Speicherauswertung (Drittplugin)",
+   "installationen": {
+    "wert": 7259,
+    "quelle": "https://marketplace.moodle.com/plugins/report_coursesize",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Dan Marsden, Catalyst IT, Peter Bulmer laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-11-09",
+    "letzter_commit": "2026-11-03",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 20/20 PHP-Dateien; Lizenzdatei: keine)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht systematisch geprüft. Reine Admin-Oberfläche mit Moodle-Formularen und Tabellen (Annahme: erbt Kern-Barrierefreiheit); vor Bündelung axe-core-Lauf auf den Plugin-Seiten nötig.",
+   "performance": "Berechnung per geplantem Task (Annahme aus Release-Historie, nicht gemessen); bei sehr vielen Dateien lange Laufzeit möglich.",
+   "codequalitaet": "4 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 20/20 PHP-Dateien, Lizenzdatei: keine, requires 2022112804, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern zeigt keinen Speicherverbrauch je Kurs/Kategorie.",
+   "entscheidung": "B",
+   "begruendung": "Erfüllt B-Kriterien (kostenlos, 5.0 bis 5.3, aktiv, metadata-Provider, Tests, CI, keine CDN). Nutzen für Speicherkontingente der SaaS-Pakete und für Kunden-Admins. Konsistent mit k05 (B, nicht MVP).",
+   "story_ids": [
+    "US-E23-006"
+   ],
+   "aufwand_pt": 1,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine; Lizenzdatei fehlt, Header vollständig.",
+   "upstream_option": "Bei Bedarf Kategorie-Summen als Upstream-PR an Catalyst.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz",
+   "doppelbewertung": {
+    "primaer": "kategorie-k05-reporting.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "report_allbackups",
+   "name": "All backups",
+   "kategorie": "Betrieb: Backup-Dateien verwalten (Drittplugin)",
+   "installationen": {
+    "wert": 3200,
+    "quelle": "https://marketplace.moodle.com/plugins/report_allbackups",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Dan Marsden, Catalyst IT laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-07-22",
+    "letzter_commit": "2026-07-23",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 16/16 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht systematisch geprüft. Reine Admin-Oberfläche mit Moodle-Formularen und Tabellen (Annahme: erbt Kern-Barrierefreiheit); vor Bündelung axe-core-Lauf auf den Plugin-Seiten nötig.",
+   "performance": "Liste über die File API; unkritisch (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 16/16 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024042200, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: report_backups zeigt Status automatischer Backups, keine Dateiliste; Kursbackup-Bereiche je Kurs.",
+   "entscheidung": "D",
+   "begruendung": "Nur 5.0 laut API (supported [404, 500]), keine Tests. Verwaltung von Backup-Dateien wird Teil von neu:tool_bulkbackup (Download-Liste der Exporte).",
+   "story_ids": [
+    "US-E20-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Entfällt.",
+   "upstream_option": "Branch allbackups-report-builder-api deutet auf Report-Builder-Umbau; ggf. Zusammenarbeit statt eigener Liste prüfen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_mailtest",
+   "name": "Moodle eMail Test",
+   "kategorie": "Betrieb: E-Mail-Diagnose (Drittplugin)",
+   "installationen": {
+    "wert": 11398,
+    "quelle": "https://marketplace.moodle.com/plugins/local_mailtest",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Michael Milette laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-04-21",
+    "letzter_commit": "2026-04-23",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 7/7 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht systematisch geprüft. Reine Admin-Oberfläche mit Moodle-Formularen und Tabellen (Annahme: erbt Kern-Barrierefreiheit); vor Bündelung axe-core-Lauf auf den Plugin-Seiten nötig.",
+   "performance": "Unkritisch.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 7/7 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2013040500, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: 'Test outgoing mail configuration' (admin/testoutgoingmailconf.php) seit Moodle 3.x (Annahme aus Kernkenntnis).",
+   "entscheidung": "A",
+   "begruendung": "Kern reicht für Grundtest; erweiterte SMTP-Diagnose liegt in der SaaS beim Plattformbetrieb (Mail-Relay). Konsistent mit k03 (A). Hinweis Prüfung: US-E15-005 (gebrandete E-Mail-Templates) wird durch diesen Mailtest nicht abgedeckt. Die Zuordnung betrifft nur den Versandtest; die Vorlagen selbst liegen in k03.",
+   "story_ids": [
+    "US-E15-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Entfällt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k03-kommunikation-termine.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "local_csp",
+   "name": "Content security policy",
+   "kategorie": "Sicherheit: CSP (Drittplugin)",
+   "installationen": {
+    "wert": 1309,
+    "quelle": "https://marketplace.moodle.com/plugins/local_csp",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Brendan Heywood, Catalyst IT laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-06-26",
+    "letzter_commit": "2026-10-20",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 21/21 PHP-Dateien; Lizenzdatei: keine)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Keine Endnutzeroberfläche.",
+   "performance": "Setzt Header je Anfrage; gering.",
+   "codequalitaet": "2 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 21/21 PHP-Dateien, Lizenzdatei: keine, requires 2015051100, Inline-Skripte in Templates: 0, CDN-Verweise: code.jquery, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern setzt keine vollständige CSP; US-E19-002 sieht CSP am Ingress vor.",
+   "entscheidung": "D",
+   "begruendung": "Nur 5.0 laut API (supported [500, 500]); CDN-Treffer code.jquery stammt aus einer Beispielseite (mixed_content_examples.php), kein Produktivverweis. CSP wird plattformseitig am Ingress gesetzt (US-E19-002); Violation-Reports an einen Plattform-Endpunkt.",
+   "story_ids": [
+    "US-E19-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Entfällt.",
+   "upstream_option": "Erfahrungen zu Kern-Ursachen von CSP-Verstößen (US-E19-002 AK3) als Tracker-Meldungen an Moodle HQ (Upstream first).",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_migratehvp2h5p",
+   "name": "Migrate content from mod_hvp to mod_h5pactivity",
+   "kategorie": "Migration (Drittplugin, Moodle HQ)",
+   "installationen": {
+    "wert": 1851,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_migratehvp2h5p",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Moodle HQ (Sara Arjona u. a.) laut Marketplace",
+   "pflege": {
+    "letztes_release": "2025-09-30",
+    "letzter_commit": "2025-09-30",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 11/11 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Admin-CLI und Tabelle; nicht geprüft.",
+   "performance": "Migration in Stapeln; einmalig.",
+   "codequalitaet": "1 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 11/11 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2025041400, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: mod_h5pactivity und Inhaltsspeicher; mod_hvp ist kein Kern.",
+   "entscheidung": "D",
+   "begruendung": "Nicht ins Produkt bündeln. Werkzeug für den Migrationsservice (US-E20-007, R2) auf der Quellinstanz oder einer Zwischenstufe 5.0/5.1 (API: 5.0, 5.1). Letztes Release 2025-09-30.",
+   "story_ids": [
+    "US-E20-007"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Entfällt im Produkt; im Migrationswerkzeug unter GPL nutzbar.",
+   "upstream_option": "Bei Bedarf 5.2/5.3-Unterstützung als PR an moodlehq.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_massaction",
+   "name": "Mass Actions block",
+   "kategorie": "Kursbearbeitung: Massenaktionen (Drittplugin)",
+   "installationen": {
+    "wert": 2367,
+    "quelle": "https://marketplace.moodle.com/plugins/block_massaction",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Matt Davidson u. a. laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-09-15",
+    "letzter_commit": "2026-10-19",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 22/22 PHP-Dateien; Lizenzdatei: keine)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Block mit Checkboxen in der Kursseite; nicht geprüft.",
+   "performance": "Unkritisch.",
+   "codequalitaet": "2 PHPUnit-Dateien, 6 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 22/22 PHP-Dateien, Lizenzdatei: keine, requires 2026042000, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Massenbearbeitung von Aktivitäten und Abschnitten in der Kursseite seit Moodle 4.2 (Annahme aus Kernkenntnis, nicht gegen Code geprüft).",
+   "entscheidung": "A",
+   "begruendung": "Kernfunktion deckt Verschieben, Ausblenden, Duplizieren, Löschen ab; Plugin unterstützt nur 5.0 bis 5.2 (supported [502, 502] im Hauptbranch). Restfunktionen (Kurs-übergreifendes Kopieren) ohne Story-Bedarf.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Entfällt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_excimer",
+   "name": "Excimer profiler",
+   "kategorie": "Betrieb: Profiling (Drittplugin)",
+   "installationen": {
+    "wert": 318,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_excimer",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Catalyst IT laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-11-06",
+    "letzter_commit": "2026-11-06",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 70/70 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Admin-Oberfläche mit D3-Flamegraphs ohne Textalternative (Annahme, WCAG 1.1.1 offen).",
+   "performance": "Sampling-Profiler mit geringem Overhead laut Herstellerangabe (nicht verifiziert); benötigt PHP-Erweiterung excimer.",
+   "codequalitaet": "12 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 70/70 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2023100900, Inline-Skripte in Templates: 2, CDN-Verweise: keine, Drittbibliotheken: D3 (BSD-3-Clause); d3-flame-graph (Apache) (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: tool_profiling (XHProf), stärkerer Overhead (Annahme).",
+   "entscheidung": "D",
+   "begruendung": "Gut gepflegt (5.0 bis 5.3, metadata-Provider, 12 PHPUnit-Dateien), aber Betriebswerkzeug, nicht Mandantenfunktion; 2 Templates mit Inline-Skripten (CSP-Konflikt), D3 und d3-flame-graph gebündelt. Empfehlung: nur in Staging-/Diagnoseumgebungen der Plattform einsetzen, nicht im Produktpaket.",
+   "story_ids": [
+    "US-E23-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "D3 (BSD-3-Clause) und d3-flame-graph (Apache-2.0) GPLv3-kompatibel.",
+   "upstream_option": "Inline-Skripte als Upstream-PR in AMD-Module auslagern, falls später gebündelt.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_maintenance_livecheck",
+   "name": "Maintenance mode (live check)",
+   "kategorie": "Betrieb: Wartungshinweis (Drittplugin)",
+   "installationen": {
+    "wert": 520,
+    "quelle": "https://marketplace.moodle.com/plugins/local_maintenance_livecheck",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Alexander Bias, Moodle an Hochschulen e.V. laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-11-10",
+    "letzter_commit": "2026-11-10",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 7/7 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Zeigt Wartungswarnung live per JavaScript; Ankündigung für Screenreader (aria-live) nicht geprüft.",
+   "performance": "Periodische Abfrage im Browser (Polling) erzeugt zusätzliche Anfragen (Annahme, Intervall konfigurierbar laut Beschreibung nicht verifiziert).",
+   "codequalitaet": "0 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 7/7 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2026100500, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: geplanter Wartungsmodus mit Vorwarnbanner (admin/cli/maintenance.php --enablelater); Banner erscheint nur bei Seitenwechsel (Annahme).",
+   "entscheidung": "B",
+   "begruendung": "Erfüllt B-Kriterien (5.0 bis 5.3, Release 2026-11-10, CI, Behat, null_provider vertretbar ohne Personendaten). Ergänzt Wartungsfenster je Kunde (US-E23-009, R2) und Update-Wellen (US-E23-004), damit Lernende in laufenden Tests vor der Wartung gewarnt werden. Für MVP reicht Kern-Vorwarnung.",
+   "story_ids": [
+    "US-E23-009",
+    "US-E23-004"
+   ],
+   "aufwand_pt": 1,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Moodle an Hochschulen e.V. ist deutschsprachig; Wünsche (aria-live, Polling-Intervall) als Issue/PR einbringen.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "tool_vault",
+   "name": "Vault - Site backup and migration",
+   "kategorie": "Betrieb: Komplettsicherung und Migration (Drittplugin)",
+   "installationen": {
+    "wert": 345,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_vault",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Marina Glancy, LMSCloud laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-09-29",
+    "letzter_commit": "2026-10-26",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 232/233 PHP-Dateien; Lizenzdatei: keine)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht systematisch geprüft. Reine Admin-Oberfläche mit Moodle-Formularen und Tabellen (Annahme: erbt Kern-Barrierefreiheit); vor Bündelung axe-core-Lauf auf den Plugin-Seiten nötig.",
+   "performance": "Vollsicherung der Site inkl. Datenbank und Dateien; hohe I/O-Last während des Laufs (Annahme).",
+   "codequalitaet": "19 PHPUnit-Dateien, 4 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 232/233 PHP-Dateien, Lizenzdatei: keine, requires 2024100700, Inline-Skripte in Templates: 0, CDN-Verweise: cdnjs.cloudflare, cdn.jsdelivr, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Kursbackups und CLI-Backups; keine Komplettsicherung der Site (Plattformaufgabe US-E23-002).",
+   "entscheidung": "D",
+   "begruendung": "Sicherungen werden laut README in die Cloud von lmsvault.io übertragen und benötigen dort ein Konto und einen API-Schlüssel; Speicherort und Konditionen nicht verifiziert. Widerspricht Hosting DE/EU-Vorgabe ohne Prüfung und dem Ziel eigener Exportpfade (US-E20-001). CDN-Treffer (cdnjs, jsdelivr) stammen aus einem MathJax-Upgrade-Schritt, kein Produktivverweis.",
+   "story_ids": [
+    "US-E20-001",
+    "US-E20-007",
+    "US-E23-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Entfällt; Plugin GPL, Dienst extern.",
+   "upstream_option": "Keine; Backups über PITR und restic/Velero (US-E23-002).",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_inactive_user_cleanup",
+   "name": "Inactive User Cleanup",
+   "kategorie": "Nutzerverwaltung: Löschung inaktiver Konten (Drittplugin)",
+   "installationen": {
+    "wert": 331,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_inactive_user_cleanup",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "DualCube laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-09-03",
+    "letzter_commit": "2026-09-03",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 10/10 PHP-Dateien; Lizenzdatei: keine)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht systematisch geprüft. Reine Admin-Oberfläche mit Moodle-Formularen und Tabellen (Annahme: erbt Kern-Barrierefreiheit); vor Bündelung axe-core-Lauf auf den Plugin-Seiten nötig.",
+   "performance": "Geplanter Task; unkritisch (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 10/10 PHP-Dateien, Lizenzdatei: keine, requires 2025041410, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: tool_dataprivacy mit Aufbewahrungsfristen und Löschung abgelaufener Kontexte; Löschung unbestätigter Konten (deleteunconfirmed).",
+   "entscheidung": "D",
+   "begruendung": "Keine Tests, Löschlogik mit E-Mail-Vorwarnung ohne Protokoll im Sinne von US-E25-008. Kern-Aufbewahrungsfristen (tool_dataprivacy) sind die datenschutzkonforme Basis; Regelwerk über Presets.",
+   "story_ids": [
+    "US-E25-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Entfällt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_forced_settings",
+   "name": "Forced settings",
+   "kategorie": "Konfiguration als Code (Drittplugin)",
+   "installationen": {
+    "wert": 0,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_forced_settings",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Jordi Pujol Ahulló (Universitat Rovira i Virgili) laut Marketplace",
+   "pflege": {
+    "letztes_release": "2026-02-02",
+    "letzter_commit": "2026-02-02",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 13/13 PHP-Dateien; Lizenzdatei: keine)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Keine Endnutzeroberfläche.",
+   "performance": "Lädt Einstellungen aus Dateien beim Bootstrap (Annahme).",
+   "codequalitaet": "2 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 13/13 PHP-Dateien, Lizenzdatei: keine, requires 2024100700, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: $CFG->forced_plugin_settings und Werte in config.php (Grundlage von ADR 0006).",
+   "entscheidung": "D",
+   "begruendung": "0 Installationen laut Marketplace, Erstrelease 2026-02-02, nur 5.0 und 5.1. Konzept passt zu ADR 0006 und US-E14-008, Reife reicht nicht. Eigene Preset-Engine (neu:local_presets) nutzt direkt die Kernmechanik.",
+   "story_ids": [
+    "US-E14-008",
+    "US-E19-014"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Entfällt.",
+   "upstream_option": "Austausch mit dem Maintainer (auch Maintainer von tool_mergeusers) zu Dateiformat und Idempotenz; gemeinsames Format statt Parallelentwicklung prüfen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_siteconfigdiff",
+   "name": "Site Configuration Diff",
+   "kategorie": "Konfiguration: Vergleich (Drittplugin)",
+   "installationen": {
+    "wert": 0,
+    "quelle": "https://marketplace.moodle.com/plugins/local_siteconfigdiff",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Eduardo Kraus laut Marketplace (Einzelentwickler)",
+   "pflege": {
+    "letztes_release": "2026-11-01",
+    "letzter_commit": "2026-11-02",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 20/20 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht systematisch geprüft. Reine Admin-Oberfläche mit Moodle-Formularen und Tabellen (Annahme: erbt Kern-Barrierefreiheit); vor Bündelung axe-core-Lauf auf den Plugin-Seiten nötig.",
+   "performance": "Snapshot-Vergleich, unkritisch.",
+   "codequalitaet": "1 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 20/20 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024100700, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: report_configlog (Änderungsprotokoll), tool_admin_presets zeigt Unterschiede beim Anwenden eines Presets.",
+   "entscheidung": "D",
+   "begruendung": "0 Installationen laut Marketplace, sehr jung (Release 1.0.4, 2026-11-01). Preset-Vergleich (US-E14-012, Could R2) wird Teil von neu:local_presets auf Basis von tool_admin_presets.",
+   "story_ids": [
+    "US-E14-012"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Entfällt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_category_backup",
+   "name": "Category Backup",
+   "kategorie": "Betrieb: Massen-Backup (Drittplugin)",
+   "installationen": {
+    "wert": 65,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_category_backup",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Jhon Rangel Ardila laut Marketplace (Einzelentwickler)",
+   "pflege": {
+    "letztes_release": "2025-06-03",
+    "letzter_commit": "2025-06-03",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 13/13 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Download per JavaScript-Schleife über viele Dateien; Barrierefreiheit nicht geprüft.",
+   "performance": "Backups aller Kurse einer Kategorie als Task (Annahme aus README).",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 13/13 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2023042400, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: automatisierte Backups (alle Kurse, zeitgesteuert), asynchrones Einzelbackup, admin/cli/backup.php; keine Auswahl mehrerer Kurse in der Oberfläche.",
+   "entscheidung": "D",
+   "begruendung": "Funktional nah an US-E20-002, aber 65 Installationen, 0 PHPUnit/Behat, letztes Release 2025-06-03, nur Kategorieauswahl. Eigenes Modul neu:tool_bulkbackup auf Kern-Backup-API.",
+   "story_ids": [
+    "US-E20-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Entfällt.",
+   "upstream_option": "Vor Eigenentwicklung Kontakt zum Maintainer aufnehmen; bei Interesse gemeinsames Plugin statt Parallelbau.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_prometheus",
+   "name": "Prometheus reporting endpoint",
+   "kategorie": "Betrieb: Metriken (Drittplugin)",
+   "installationen": {
+    "wert": 55,
+    "quelle": "https://marketplace.moodle.com/plugins/local_prometheus",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "John Maydew laut Marketplace",
+   "pflege": {
+    "letztes_release": "2023-11-27",
+    "letzter_commit": "2023-11-27",
+    "bewertung": "verwaist"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header in 10/10 PHP-Dateien; Lizenzdatei: keine)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische Moodle Security Advisory (MSA) oder CVE in WebSearch-Sekundärquellen gefunden (Suchen 2026-11-14); moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Ergebnisse u. a. https://cve.circl.lu/bundle/20100033-b137-47a0-b98c-568c18deda5a, https://www.cert.europa.eu/publications/security-advisories/2024-085/ ohne Bezug zur Komponente)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Keine Oberfläche.",
+   "performance": "Kennzahlen-Endpunkt; Abfragen pro Scrape (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 10/10 PHP-Dateien, Lizenzdatei: keine, requires 2019051100, Inline-Skripte in Templates: 0, CDN-Verweise: keine, Drittbibliotheken: keine (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Check API; keine Prometheus-Ausgabe.",
+   "entscheidung": "D",
+   "begruendung": "Keine 5.x-Version (API max. 4.2), letztes Release 2023-11-27, keine Tests. Bedarf über neu:tool_metrics.",
+   "story_ids": [
+    "US-E23-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Entfällt.",
+   "upstream_option": "Übernahme der Maintainerschaft möglich, aber Neuaufbau auf Check API mit Tests ist sauberer; vorher Maintainer anfragen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_admin_presets",
+   "name": "Admin presets (Kern)",
+   "kategorie": "Konfiguration: Presets (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Bestandteil von Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Build 20261112)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kernkomponente, Sicherheitsmeldungen laufen über Moodle Security Advisories und reguläre Minor-Releases; konkrete MSA-Historie nicht geprüft (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kernoberfläche (Moodle-Formulare).",
+   "performance": "Unkritisch.",
+   "codequalitaet": "Kerncode mit Moodle-Integrationsprozess (Peer-Review, PHPUnit/Behat in der Kern-CI); nicht einzeln mit dem Evidenz-Skript geprüft.",
+   "kern_ueberschneidung": "Exportiert und importiert Admin-Einstellungen und Plugin-Aktivierung als XML-Preset, Vorschau vor Anwendung, Rücknahme (Rollback) möglich; Starter-Presets 'Starter' und 'Full'.",
+   "entscheidung": "A",
+   "begruendung": "Kernbasis für US-E14-007/008/012/013: Preset-Engine wird darauf aufgebaut (Clean Core). Fehlend: JSON-Format, CLI mit --dry-run/--json, Idempotenzmeldung, Sperre von Einstellungen (ADR 0006), Vergleich mit Fehlerliste; das liefert neu:local_presets.",
+   "story_ids": [
+    "US-E14-007",
+    "US-E14-008",
+    "US-E14-012",
+    "US-E14-013",
+    "US-E19-014",
+    "US-E19-016"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine zusätzlichen; Bestandteil des unveränderten Kerns (Clean Core).",
+   "upstream_option": "Fehlende Funktionen (CLI-Import, JSON) bevorzugt als Tracker-Vorschlag an Moodle HQ einbringen; eigene Erweiterung nutzt nur öffentliche Klassen von tool_admin_presets.",
+   "mvp": true,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_dataprivacy",
+   "name": "Data privacy (Kern)",
+   "kategorie": "Datenschutz (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Bestandteil von Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Build 20261112)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kernkomponente, Sicherheitsmeldungen laufen über Moodle Security Advisories und reguläre Minor-Releases; konkrete MSA-Historie nicht geprüft (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kernoberfläche.",
+   "performance": "Exporte als Ad-hoc-Tasks.",
+   "codequalitaet": "Kerncode mit Moodle-Integrationsprozess (Peer-Review, PHPUnit/Behat in der Kern-CI); nicht einzeln mit dem Evidenz-Skript geprüft.",
+   "kern_ueberschneidung": "Datenauskunft und Löschanfragen (Art. 15/17 DSGVO), Datenregister mit Aufbewahrungsfristen, Löschung abgelaufener Kontexte, Plugin-Privacy-Register (Privacy API).",
+   "entscheidung": "A",
+   "begruendung": "Deckt die Nutzerseite von US-E19-006 ab, sobald jedes Plugin einen Provider hat; Grundlage für Aufbewahrung (US-E25-008) und Löschung nach Vertragsende auf Nutzerebene. Pflicht: CI-Prüfung 'Privacy Provider vorhanden' für alle Eigen- und Drittplugins.",
+   "story_ids": [
+    "US-E19-006",
+    "US-E25-008",
+    "US-E20-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine zusätzlichen; Bestandteil des unveränderten Kerns (Clean Core).",
+   "upstream_option": "Keine Änderung nötig; Fehler in Privacy-Providern von Drittplugins als Upstream-PR melden.",
+   "mvp": true,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "cachestore_redis",
+   "name": "Redis cache store (Kern)",
+   "kategorie": "Infrastruktur: Cache (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Bestandteil von Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Build 20261112)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kernkomponente, Sicherheitsmeldungen laufen über Moodle Security Advisories und reguläre Minor-Releases; konkrete MSA-Historie nicht geprüft (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Keine Oberfläche.",
+   "performance": "Kern-Standard für Mehrknoten-Betrieb.",
+   "codequalitaet": "Kerncode mit Moodle-Integrationsprozess (Peer-Review, PHPUnit/Behat in der Kern-CI); nicht einzeln mit dem Evidenz-Skript geprüft.",
+   "kern_ueberschneidung": "Kern-Cache-Store und Session-Handler für Redis; zusammen mit cachestore_apcu und Datei-Store ausreichend für Mehrknoten-Betrieb.",
+   "entscheidung": "A",
+   "begruendung": "Kein Drittplugin nötig (tool_redis D, tool_forcedcache nur 5.1). Cache-Konfiguration per config.php ($CFG->alternative_cache_factory_class nicht nötig); Überwachung über Redis-Exporter.",
+   "story_ids": [
+    "US-E23-001",
+    "US-E23-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine zusätzlichen; Bestandteil des unveränderten Kerns (Clean Core).",
+   "upstream_option": "Keine.",
+   "mvp": true,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_uploaduser",
+   "name": "Upload users / Upload courses / Massenaktionen Nutzer (Kern)",
+   "kategorie": "Nutzer- und Kursverwaltung: CSV-Upload (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Bestandteil von Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Build 20261112)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kernkomponente, Sicherheitsmeldungen laufen über Moodle Security Advisories und reguläre Minor-Releases; konkrete MSA-Historie nicht geprüft (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kernoberfläche; Fehlermeldungen im Upload-Vorschau-Schritt textbasiert.",
+   "performance": "Große Uploads über CLI (admin/tool/uploaduser/cli/uploaduser.php) bzw. Ad-hoc-Tasks.",
+   "codequalitaet": "Kerncode mit Moodle-Integrationsprozess (Peer-Review, PHPUnit/Behat in der Kern-CI); nicht einzeln mit dem Evidenz-Skript geprüft.",
+   "kern_ueberschneidung": "tool_uploaduser (Nutzer, Einschreibungen, Kohorten, Profilfelder per CSV), tool_uploadcourse (Kurse anlegen/aktualisieren, Vorlagenkurs), Nutzer-Massenaktionen (admin/user/user_bulk.php), Kohorten-Upload.",
+   "entscheidung": "A",
+   "begruendung": "Kern reicht für Upload-Tools; tool_uploadusersplus, tool_uploadenrolmentmethods und tool_bulkchangeprofilefields ohne Story-Bedarf bzw. nur 5.0/5.1. Gebrandete Hilfetexte und Vorlagen-CSV über Steuerkonsole (Hilfe).",
+   "story_ids": [
+    "US-E14-015"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine zusätzlichen; Bestandteil des unveränderten Kerns (Clean Core).",
+   "upstream_option": "Keine.",
+   "mvp": true,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "core_check",
+   "name": "Check API und Statusberichte (Kern)",
+   "kategorie": "Betrieb: Health und Sicherheitschecks (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Bestandteil von Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Build 20261112)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kernkomponente, Sicherheitsmeldungen laufen über Moodle Security Advisories und reguläre Minor-Releases; konkrete MSA-Historie nicht geprüft (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kernoberfläche.",
+   "performance": "Checks laufen auf Abruf.",
+   "codequalitaet": "Kerncode mit Moodle-Integrationsprozess (Peer-Review, PHPUnit/Behat in der Kern-CI); nicht einzeln mit dem Evidenz-Skript geprüft.",
+   "kern_ueberschneidung": "report_status (Cron, Ad-hoc-Tasks, Tasks), report_security, report_performance, admin/cli/checks.php mit Nagios-kompatiblem Exit-Code, tool_task (Task-Protokoll), report_configlog.",
+   "entscheidung": "A",
+   "begruendung": "Basis für US-E23-001 auf Instanzebene: CLI-Checks per Kubernetes-Probe/CronJob, Blackbox-Exporter für HTTP. Prometheus-Kennzahlen fehlen; siehe neu:tool_metrics.",
+   "story_ids": [
+    "US-E23-001",
+    "US-E23-006"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine zusätzlichen; Bestandteil des unveränderten Kerns (Clean Core).",
+   "upstream_option": "Eigene Checks als Check-API-Implementierung in den Suite-Plugins (Upstream-konform).",
+   "mvp": true,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "core_backup",
+   "name": "Backup und Restore (Kern)",
+   "kategorie": "Datenportabilität: Kursbackup (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Bestandteil von Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Build 20261112)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kernkomponente, Sicherheitsmeldungen laufen über Moodle Security Advisories und reguläre Minor-Releases; konkrete MSA-Historie nicht geprüft (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kernoberfläche.",
+   "performance": "Asynchrone Backups über Ad-hoc-Tasks.",
+   "codequalitaet": "Kerncode mit Moodle-Integrationsprozess (Peer-Review, PHPUnit/Behat in der Kern-CI); nicht einzeln mit dem Evidenz-Skript geprüft.",
+   "kern_ueberschneidung": "Kursbackup/-restore (.mbz), asynchrones Backup, automatisierte Backups, admin/cli/backup.php und restore.php, report_backups, Kurswiederverwendung.",
+   "entscheidung": "A",
+   "begruendung": "Kern liefert Format und API für US-E20-002 und US-E23-011; es fehlt eine Oberfläche für Auswahl vieler Kurse mit Fortschritt und Protokoll übersprungener Eigen-Plugin-Elemente, daher neu:tool_bulkbackup.",
+   "story_ids": [
+    "US-E20-002",
+    "US-E23-011"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine zusätzlichen; Bestandteil des unveränderten Kerns (Clean Core).",
+   "upstream_option": "Restore-Robustheit bei fehlenden Plugins (US-E20-002 AK3) zuerst im Kern testen und Fehler als Tracker-Meldung einbringen.",
+   "mvp": true,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "neu:local_steuerkonsole",
+   "name": "Steuerkonsole (Feature-Flags, Einstellungsansicht, Hilfe, Deinstallation)",
+   "kategorie": "Eigenentwicklung Admin-Tools und Betrieb",
+   "installationen": {
+    "wert": null,
+    "quelle": null,
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Abnahme nach OWASP ASVS L2 (US-E19-001), sesskey/Capability-Prüfung (US-E19-003), Security-Review vor Release (US-E19-013).",
+    "quelle": "Anforderung aus stories.csv (Phase 1)"
+   },
+   "privacy_api": "metadata (geplant)",
+   "barrierefreiheit": "Eigenentwicklung nach WCAG 2.2 AA (Tastatur, Fokus, Statusmeldungen per aria-live); axe-core in CI.",
+   "performance": "Flags gecacht (MUC), keine zusätzliche DB-Abfrage je Seitenaufruf (Ziel).",
+   "codequalitaet": "Geplant: PHPUnit und Behat in CI gegen 5.0 bis 5.3, moodle-plugin-ci, automatisierter Deinstallationstest (US-E14-009), Lint ohne Inline-Skripte (US-E19-002).",
+   "kern_ueberschneidung": "Kern: Plugin-Übersicht mit Aktivieren/Deaktivieren je Plugintyp, Admin-Suche; keine einheitliche Schaltung von Suite-Modulen inkl. Menüs, Webservices und Tasks, keine Kategorie-/Kurs-Ebene, keine Abhängigkeitsprüfung.",
+   "entscheidung": "C",
+   "begruendung": "Kein Drittplugin bietet Feature-Flags für eine Plugin-Suite (Suche im Verzeichnis ohne Treffer; tool_abconfig ist A/B-Konfiguration, nur 5.0/5.1). Kernstück des Produkts: Flags pro Instanz (Must), pro Kategorie und Kurs (Should), Deaktivieren ohne Datenverlust, progressive Disclosure, kontextuelle Hilfe, Deinstallations-Framework mit CI-Test, Sperre der Kern-KI (ADR 0006) und personenbezogener Auswertungen (ADR 0007) mit Freigabedokumentation. Schätzung: Flag-Framework 15, Kategorie/Kurs 8, Einstellungsansicht/Suche/Standardwerte 8, Hilfe 4, Deinstallation 5, Freigabe-Workflow 5. Ergänzung Prüfung: Die Must-Stories US-E22-001 (Paketdefinition über Feature-Flags, AK2 Kennzeichnung und Sperre nicht enthaltener Funktionen) und US-E22-004 (Downgrade ohne Datenverlust) sind SaaS-Stories, brauchen aber in der Steuerkonsole eine von außen gesetzte Paketsperre je Flag (z. B. Forced Setting oder CLI/Webservice des Provisionierungs-Operators) und die Anzeige \"im Paket X enthalten\". Dafür zusätzlich 3 PT (Schätzung), Summe 48 PT. Nicht enthalten ist die Implementierung der Flag-Schnittstelle in jedem Suite-Plugin (Hinweis US-E14-004); dieser Aufwand gehört zu den jeweiligen Plugins. Won't-Story US-E14-014 AK2: die Steuerkonsole bietet keine Plugin-Installation; im SaaS sperrt $CFG->disableupdateautodeploy den Kern-Installer (tool_installaddon).",
+   "story_ids": [
+    "US-E14-002",
+    "US-E14-003",
+    "US-E14-004",
+    "US-E14-005",
+    "US-E14-006",
+    "US-E14-009",
+    "US-E14-010",
+    "US-E14-013",
+    "US-E14-015",
+    "US-E19-014",
+    "US-E19-015",
+    "US-E22-001",
+    "US-E22-004"
+   ],
+   "aufwand_pt": 48,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigencode unter GPL-3.0-or-later; Veröffentlichung als Open Source verpflichtend, sobald ausgeliefert; keine Fremdabhängigkeiten geplant.",
+   "upstream_option": "Kein Upstream-Pendant; Erkenntnisse zu Plugin-Deaktivierung (z. B. Hooks ohne Wirkung bei deaktivierten Plugins) als Tracker-Meldung an Moodle HQ.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:local_presets",
+   "name": "Preset-Engine (JSON, CLI, Souverän, Jugendschutz)",
+   "kategorie": "Eigenentwicklung Admin-Tools und Betrieb",
+   "installationen": {
+    "wert": null,
+    "quelle": null,
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Abnahme nach OWASP ASVS L2 (US-E19-001), sesskey/Capability-Prüfung (US-E19-003), Security-Review vor Release (US-E19-013).",
+    "quelle": "Anforderung aus stories.csv (Phase 1)"
+   },
+   "privacy_api": "metadata (geplant)",
+   "barrierefreiheit": "CLI ohne Oberfläche; Vergleichsansicht als Tabelle mit Textstatus (nicht nur Farbe).",
+   "performance": "Import transaktional; einmalig pro Rollout.",
+   "codequalitaet": "Geplant: PHPUnit und Behat in CI gegen 5.0 bis 5.3, moodle-plugin-ci, automatisierter Deinstallationstest (US-E14-009), Lint ohne Inline-Skripte (US-E19-002).",
+   "kern_ueberschneidung": "Kern: tool_admin_presets (XML, Oberfläche, Rollback). Fehlend: JSON, CLI mit --dry-run/--json, transaktional und idempotent, Sperrlisten (forced settings), Vergleich, Protokoll.",
+   "entscheidung": "C",
+   "begruendung": "Baut auf öffentlichen Klassen von tool_admin_presets und config.php-Forced-Settings auf (Clean Core). Liefert Presets 'souverän' (keine externen Dienste, Kern-KI und Lernanalytics aus, ADR 0006/0008) und 'Jugendschutz'. Schätzung: Format/Import/Export 6, CLI 5, Vergleich/Protokoll 4, Presets inhaltlich 5. Ergänzung Prüfung: Das Protokoll von Import und CLI-Lauf (US-E14-011) speichert die ausführende Person. Deshalb ist ein metadata-Provider nötig, außer das Protokoll wird nur in config_log des Kerns geschrieben. Das Preset \"souverän\" muss außerdem setzen: $CFG->disableupdateautodeploy (Won't-Story US-E14-014 AK2, Kern-Plugin tool_installaddon), Kern-KI-Provider und -Placements einschließlich report_aiusage ausblenden bzw. sperren (ADR 0006, ADR 0004: ohne KI-Paket kein KI-Element) und tool_analytics/report_insights-Prognosemodelle sperren (ADR 0008). Alle drei sind laut kern-plugins-moodle-5.3.1.txt Kern.",
+   "story_ids": [
+    "US-E14-007",
+    "US-E14-008",
+    "US-E14-011",
+    "US-E14-012",
+    "US-E19-007",
+    "US-E19-014",
+    "US-E19-016"
+   ],
+   "aufwand_pt": 20,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigencode unter GPL-3.0-or-later; Veröffentlichung als Open Source verpflichtend, sobald ausgeliefert; keine Fremdabhängigkeiten geplant.",
+   "upstream_option": "JSON-Export/CLI für tool_admin_presets als Kern-Verbesserung vorschlagen (Upstream first); Austausch mit Maintainer von tool_forced_settings zum Dateiformat.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:local_setupassistent",
+   "name": "Setup-Assistent für die Ersteinrichtung",
+   "kategorie": "Eigenentwicklung Admin-Tools und Betrieb",
+   "installationen": {
+    "wert": null,
+    "quelle": null,
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Abnahme nach OWASP ASVS L2 (US-E19-001), sesskey/Capability-Prüfung (US-E19-003), Security-Review vor Release (US-E19-013).",
+    "quelle": "Anforderung aus stories.csv (Phase 1)"
+   },
+   "privacy_api": "metadata (geplant)",
+   "barrierefreiheit": "Mehrschrittformular nach WCAG 2.2 AA (Fortschrittsanzeige, Fehlermeldungen verknüpft, Tastatur).",
+   "performance": "Unkritisch.",
+   "codequalitaet": "Geplant: PHPUnit und Behat in CI gegen 5.0 bis 5.3, moodle-plugin-ci, automatisierter Deinstallationstest (US-E14-009), Lint ohne Inline-Skripte (US-E19-002).",
+   "kern_ueberschneidung": "Kern: Installationsassistent nur für technische Installation; keine geführte fachliche Ersteinrichtung.",
+   "entscheidung": "C",
+   "begruendung": "Must-MVP-Story ohne Drittplugin (local_welcome betrifft Begrüßungsmails, nur 5.0/5.1). Höchstens 7 Schritte, Fortsetzen nach Abbruch, nutzt Presets und Theme-Builder. Schätzung 15 PT inkl. Usability-Test mit 5 Personen. Ergänzung Prüfung: Die Must-MVP-Story US-E21-006 (AK2: Start mit den Angaben aus der Bestellung vorausgefüllt) ist nicht zugeordnet, braucht aber eine Übergabeschnittstelle, z. B. eine Vorbelegungsdatei oder CLI des Provisionierungs-Operators. Dafür zusätzlich 2 PT (Schätzung), Summe 17 PT; laut Story-Hinweis darf der Assistent im MVP leer starten. Privacy: Der Fortschritt wird je Admin gespeichert (AK3, Fortsetzen), z. B. als Nutzerpräferenz. Deshalb ist ein metadata-Provider mit user_preference_provider nötig, kein null_provider.",
+   "story_ids": [
+    "US-E14-001",
+    "US-E21-006"
+   ],
+   "aufwand_pt": 17,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigencode unter GPL-3.0-or-later; Veröffentlichung als Open Source verpflichtend, sobald ausgeliefert; keine Fremdabhängigkeiten geplant.",
+   "upstream_option": "Kein Upstream-Pendant.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:tool_bulkbackup",
+   "name": "Massenexport von Kursen (Bulk-Backup)",
+   "kategorie": "Eigenentwicklung Admin-Tools und Betrieb",
+   "installationen": {
+    "wert": null,
+    "quelle": null,
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Abnahme nach OWASP ASVS L2 (US-E19-001), sesskey/Capability-Prüfung (US-E19-003), Security-Review vor Release (US-E19-013).",
+    "quelle": "Anforderung aus stories.csv (Phase 1)"
+   },
+   "privacy_api": "metadata (geplant)",
+   "barrierefreiheit": "Kursauswahl als zugängliche Tabelle mit Checkboxen, Fortschritt per aria-live.",
+   "performance": "Begrenzung paralleler Backup-Tasks je Instanz nötig (I/O).",
+   "codequalitaet": "Geplant: PHPUnit und Behat in CI gegen 5.0 bis 5.3, moodle-plugin-ci, automatisierter Deinstallationstest (US-E14-009), Lint ohne Inline-Skripte (US-E19-002).",
+   "kern_ueberschneidung": "Kern-Backup-API und asynchrones Backup vorhanden; Oberfläche für Mehrfachauswahl, Fortschritt, Download-Liste und Protokoll fehlt.",
+   "entscheidung": "C",
+   "begruendung": "Must-MVP (US-E20-002). Drittplugins ungeeignet: tool_category_backup (keine Tests, nur Kategorie), report_allbackups (nur 5.0), tool_coursearchiver (andere Zielsetzung). Ad-hoc-Tasks je Kurs, Fortschrittsanzeige, Download-Bereich, Protokoll übersprungener Eigen-Plugin-Elemente beim Restore-Test. Schätzung 10 PT.",
+   "story_ids": [
+    "US-E20-002",
+    "US-E23-011"
+   ],
+   "aufwand_pt": 10,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigencode unter GPL-3.0-or-later; Veröffentlichung als Open Source verpflichtend, sobald ausgeliefert; keine Fremdabhängigkeiten geplant.",
+   "upstream_option": "Vor Start Maintainer von tool_category_backup kontaktieren; Kern-Fehler beim Restore ohne Plugins als Tracker-Meldung.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:local_datenexport",
+   "name": "Daten-Export in offenen Formaten",
+   "kategorie": "Eigenentwicklung Admin-Tools und Betrieb",
+   "installationen": {
+    "wert": null,
+    "quelle": null,
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Abnahme nach OWASP ASVS L2 (US-E19-001), sesskey/Capability-Prüfung (US-E19-003), Security-Review vor Release (US-E19-013).",
+    "quelle": "Anforderung aus stories.csv (Phase 1)"
+   },
+   "privacy_api": "metadata (geplant)",
+   "barrierefreiheit": "Startseite des Exports als Formular; Dateien maschinenlesbar.",
+   "performance": "Export als Ad-hoc-Task; Ziel 5.000 Nutzer in unter 30 Minuten (AK1), Lasttest nötig.",
+   "codequalitaet": "Geplant: PHPUnit und Behat in CI gegen 5.0 bis 5.3, moodle-plugin-ci, automatisierter Deinstallationstest (US-E14-009), Lint ohne Inline-Skripte (US-E19-002).",
+   "kern_ueberschneidung": "Kern: Report Builder mit Dataformats (CSV, JSON u. a.), Bewertungsexport, Badge-Backpack. Fehlend: ein Exportpaket mit dokumentiertem Schema über Nutzer, Einschreibungen, Bewertungen, Abschlüsse, Zertifikate.",
+   "entscheidung": "C",
+   "begruendung": "Should-MVP (US-E20-003). Nutzt Kern-Dataformats und Report-Builder-Datenquellen; OB3-Credentials hängen von k02 neu:core_badges_ob3 ab. Schätzung 10 PT.",
+   "story_ids": [
+    "US-E20-003",
+    "US-E20-001"
+   ],
+   "aufwand_pt": 10,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigencode unter GPL-3.0-or-later; Veröffentlichung als Open Source verpflichtend, sobald ausgeliefert; keine Fremdabhängigkeiten geplant.",
+   "upstream_option": "Fehlende Felder in Report-Builder-Datenquellen als Upstream-PR an den Kern.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:tool_metrics",
+   "name": "Kennzahlen-Endpunkt für Monitoring",
+   "kategorie": "Eigenentwicklung Admin-Tools und Betrieb",
+   "installationen": {
+    "wert": null,
+    "quelle": null,
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Abnahme nach OWASP ASVS L2 (US-E19-001), sesskey/Capability-Prüfung (US-E19-003), Security-Review vor Release (US-E19-013).",
+    "quelle": "Anforderung aus stories.csv (Phase 1)"
+   },
+   "privacy_api": "null_provider (geplant)",
+   "barrierefreiheit": "Keine Oberfläche.",
+   "performance": "Kennzahlen aus Cache bzw. leichten Abfragen; Scrape-Intervall >= 60 s (Annahme).",
+   "codequalitaet": "Geplant: PHPUnit und Behat in CI gegen 5.0 bis 5.3, moodle-plugin-ci, automatisierter Deinstallationstest (US-E14-009), Lint ohne Inline-Skripte (US-E19-002).",
+   "kern_ueberschneidung": "Kern: Check API, admin/cli/checks.php; kein Prometheus-Endpunkt mit Cron-Verzug, Task-Warteschlange, fehlgeschlagenen Tasks.",
+   "entscheidung": "C",
+   "begruendung": "Must-MVP (US-E23-001): Instanzkennzahlen für Prometheus und Versionsmatrix (US-E23-006). tool_heartbeat ohne 5.x-Deklaration, local_prometheus verwaist. Authentifizierter Endpunkt (Token, nur Plattformnetz). Schätzung 6 PT.",
+   "story_ids": [
+    "US-E23-001",
+    "US-E23-006"
+   ],
+   "aufwand_pt": 6,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigencode unter GPL-3.0-or-later; Veröffentlichung als Open Source verpflichtend, sobald ausgeliefert; keine Fremdabhängigkeiten geplant.",
+   "upstream_option": "Bevorzugt als Beitrag zu tool_heartbeat (Catalyst) umsetzen, falls Maintainer 5.x-Pflege zusagt; sonst eigenes Plugin unter GPL.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:local_securitylog",
+   "name": "Sicherheitsrelevantes Audit-Log (Weiterleitung)",
+   "kategorie": "Eigenentwicklung Admin-Tools und Betrieb",
+   "installationen": {
+    "wert": null,
+    "quelle": null,
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Abnahme nach OWASP ASVS L2 (US-E19-001), sesskey/Capability-Prüfung (US-E19-003), Security-Review vor Release (US-E19-013).",
+    "quelle": "Anforderung aus stories.csv (Phase 1)"
+   },
+   "privacy_api": "metadata (geplant)",
+   "barrierefreiheit": "Anzeige über Kern-Logbericht bzw. Auditzentrale (k05).",
+   "performance": "Asynchrone Weiterleitung (Ad-hoc-Task oder Logstore-Puffer).",
+   "codequalitaet": "Geplant: PHPUnit und Behat in CI gegen 5.0 bis 5.3, moodle-plugin-ci, automatisierter Deinstallationstest (US-E14-009), Lint ohne Inline-Skripte (US-E19-002).",
+   "kern_ueberschneidung": "Kern: logstore_standard, report_log, report_configlog; Admins können Logs per Aufbewahrungseinstellung entfernen, keine Weiterleitung an externes Log.",
+   "entscheidung": "C",
+   "begruendung": "Should-MVP (US-E19-010). Filtert sicherheitsrelevante Ereignisse (Anmeldung, Rollenänderung, Konfiguration, Datenexport) und leitet sie an das SaaS-Logging (US-E23-008) weiter, wo Admins nicht löschen können. Mit k05 neu:local_auditzentrale zusammenführen (gemeinsame Ereignisbasis). Schätzung 6 PT.",
+   "story_ids": [
+    "US-E19-010",
+    "US-E25-008"
+   ],
+   "aufwand_pt": 6,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Eigencode unter GPL-3.0-or-later; Veröffentlichung als Open Source verpflichtend, sobald ausgeliefert; keine Fremdabhängigkeiten geplant.",
+   "upstream_option": "logstore_xapi/Kern-Logstore-Schnittstelle nutzen; kein Fork.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "local_wunderbyte_table",
+   "name": "Wunderbyte Table",
+   "kategorie": "Bibliothek (Tabellen)",
+   "installationen": {
+    "wert": 1729,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace (über popularitaet.json, Rang 151)"
+   },
+   "maintainer": "Wunderbyte GmbH (laut Repo)",
+   "pflege": {
+    "letztes_release": "2026-11-05 (3.3.5, API 2026-11-14)",
+    "letzter_commit": "2026-11-02 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (103/103 PHP-Dateien), Lizenzdatei: GPL-3.0",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Sammelsuche nach Plugin-Namen; Treffer nur Kern-Advisories, u. a. https://www.tenable.com/plugins/was/114719 , https://feedly.com/cve/vendors/moodle)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "24 PHPUnit-Dateien, 9 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 103/103 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: PHPOffice (LGPL), CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: core_reportbuilder und core_table (system reports).",
+   "entscheidung": "D",
+   "begruendung": "Reine Abhängigkeitsbibliothek (u. a. für mod_booking, K07, kostenpflichtig laut popularitaet-methodik.md); ohne eigenes Nutzerfeature. Qualitativ gut (CI, 24 PHPUnit, PHPOffice LGPL), aber ohne bündelpflichtiges Plugin kein Bedarf.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz",
+   "nachtrag": "Vollständigkeitsprüfung 2026-11-14: fehlte trotz Popularitätsliste (Rang 151)"
+  }
+ ],
+ "eigenentwicklungen_begruendung": "Für E14 existiert kein bündelbares Drittplugin: Feature-Flags, Preset-Engine mit JSON/CLI und Setup-Assistent sind Produktkern (Must, MVP) und werden auf tool_admin_presets und config.php-Forced-Settings aufgebaut (Clean Core). Für E20-002, E20-003 und E23-001 sind die Drittplugins entweder ohne 5.x-Deklaration (tool_heartbeat, local_prometheus), ohne Tests (tool_category_backup) oder nur 5.0 (report_allbackups); deshalb schlanke Eigenmodule auf Kern-APIs, jeweils mit vorheriger Kontaktaufnahme zum Maintainer. Summe Schätzung Eigenentwicklung: 117 PT nach Prüfung (vorher 112; Steuerkonsole 48, Presets 20, Setup-Assistent 17, Bulk-Backup 10, Datenexport 10, Metrics 6, Security-Log 6) plus 12 PT für Integration und Upstream-Beiträge der B-Plugins (tool_mergeusers 2, tool_lifecycle 3, tool_objectfs 5, report_coursesize 1, local_maintenance_livecheck 1). Alle Aufwände sind Schätzungen.",
+ "offene_punkte": [
+  "tool_mergeusers und tool_lifecycle deklarieren 5.3 noch nicht (API 2026-11-14); vor Bündelung Upstream-PR bzw. Zusage der Maintainer einholen.",
+  "Infrastruktur-ADR: moodledata über tool_objectfs mit S3-Treiber (AWS SDK aus dem Kern, local_aws auf 5.x nicht nötig) oder über ein RWX-Volume (CephFS/NFS); Lasttest erforderlich.",
+  "tool_heartbeat: Catalyst anfragen, ob 5.x offiziell unterstützt wird; davon hängt ab, ob neu:tool_metrics als Upstream-Beitrag umgesetzt wird.",
+  "Sicherheitshistorie aller Drittplugins nur über WebSearch geprüft (keine Treffer); MSA-Liste auf moodle.org und NVD aus der Umgebung gesperrt, manuelle Prüfung vor Release nötig.",
+  "Kernfunktionen Massenbearbeitung (seit 4.2) und Wartungsvorwarnung (maintenance.php --enablelater) gegen 5.0 und 5.3 im Code bzw. Behat verifizieren.",
+  "Abgrenzung zu k05 neu:local_auditzentrale: neu:local_securitylog zusammenführen, um doppelte Ereignisverarbeitung zu vermeiden.",
+  "tool_vault: Speicherort und Konditionen von lmsvault.io nicht verifiziert; bleibt D, solange Hosting DE/EU nicht belegt ist.",
+  "Barrierefreiheit der B-Plugins (tool_mergeusers, tool_lifecycle, report_coursesize, local_maintenance_livecheck) per axe-core vor Bündelung prüfen.",
+  "tool_objectfs: thirdpartylibs.xml führt die Swift- und Azure-Wrapper ohne Lizenzangabe; die Dateiköpfe tragen GPL v3 or later (geprüft 2026-11-14). Metadaten per Upstream-PR korrigieren lassen und nur den S3-Treiber freigeben.",
+  "Paketkatalog (US-E22-001, US-E22-004) und Provisionierung (US-E21-006) brauchen definierte Schnittstellen zu Steuerkonsole und Setup-Assistent (Paketsperre der Flags, Vorbelegung); Format im Architektur-Schritt festlegen.",
+  "Feld installationen.art: Die Analyse nutzt \"Primärquelle Moodle Marketplace\" statt des Schema-Werts \"Sekundärquelle\" (Begründung in popularitaet-methodik.md). Alle 27 Werte wurden am 2026-11-14 erneut auf den Marketplace-Detailseiten geprüft und stimmen überein."
+ ],
+ "pruefung": {
+  "geprueft_am": "2026-11-14",
+  "korrekturen": [
+   "tool_objectfs: Falsche Annahme korrigiert, der S3-Treiber benötige local_aws (ohne 5.x). Laut README und Code nutzt objectfs ab Moodle 4.4 das AWS SDK des Kerns. Lizenz, Lizenzfolgen und Upstream-Option angepasst. Azure- und Swift-Wrapper tragen GPL-Header; Azure braucht local_azure_storage (ohne 5.x laut API). Quelle: GitHub, Abruf 2026-11-14.",
+   "local_aws: Begründung korrigiert. Das Plugin ist auch als Abhängigkeit von tool_objectfs nicht nötig, weil das AWS SDK seit 4.4 im Kern liegt. Upstream-PR entfällt. Story-Zuordnung US-E23-010 entfernt, da kein Bezug besteht.",
+   "neu:local_steuerkonsole: Fehlende Abdeckung der Must-MVP-Stories US-E22-001 und US-E22-004 ergänzt; diese brauchen eine Paketsperre der Flags von außen. Aufwand 45 auf 48 PT (Schätzung). Hinweise auf US-E14-014 AK2 und auf den Integrationsaufwand je Plugin ergänzt.",
+   "neu:local_setupassistent: Must-MVP-Story US-E21-006 (Übergabe aus der Provisionierung) ergänzt, Aufwand 15 auf 17 PT (Schätzung). privacy_api von null_provider auf metadata geändert, weil der Fortschritt je Admin gespeichert wird (Nutzerbezug).",
+   "neu:local_presets: privacy_api von null_provider auf metadata geändert, weil das Import-Protokoll Personenbezug hat. Ergänzt wurden Pflichtinhalte des Presets \"souverän\": disableupdateautodeploy für US-E14-014 AK2, report_aiusage nach ADR 0004/0006, Analytics-Prognosen nach ADR 0008.",
+   "local_mailtest: Klargestellt, dass US-E15-005 nur für den Versandtest berührt ist und nicht durch Kern oder Plugin abgedeckt wird (Abdeckung in k03).",
+   "kern_abdeckung: Ergänzt um tool_installaddon/disableupdateautodeploy (US-E14-014), report_aiusage (ADR 0004/0006) und das AWS SDK im Kern.",
+   "eigenentwicklungen_begruendung: C-Summe von 112 auf 117 PT angepasst (Steuerkonsole +3, Setup-Assistent +2).",
+   "offene_punkte: Punkte zu objectfs/local_aws und Wrapper-Lizenz korrigiert; Schnittstellen zu E21/E22 und Hinweis zum Feld installationen.art ergänzt.",
+   "Geprüft ohne Abweichung: Versionen 5.x, Bezahlstatus, letztes Release, letzter Commit, Privacy-Status und Lizenzangaben aller 27 Drittplugins gegen evidenz-k08-admin-tools.json und plugin-verzeichnis.tsv. Installationszahlen aller 27 Drittplugins am 2026-11-14 auf marketplace.moodle.com/plugins/<komponente> nachgeprüft, alle identisch. Alle Story-IDs existieren in stories.csv. Kein B für kostenpflichtige, nicht GPL-kompatible oder 5.x-lose Plugins; keine KI-Funktion; kein Widerspruch zu ADR 0007/0008."
+  ],
+  "vollstaendigkeitspruefung": [
+   "Nachgetragen (Popularitätsliste): local_wunderbyte_table, Entscheidung D.",
+   "Als Doppelbewertung markiert (Feld doppelbewertung, Primärbewertung in früherer Kategorie): tool_mergeusers, report_benchmark, local_staticpage, report_coursesize, local_mailtest."
+  ]
+ }
+}

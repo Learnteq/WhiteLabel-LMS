@@ -1,0 +1,395 @@
+{
+  "produkt": "Moodle Workplace",
+  "hersteller": "Moodle Pty Ltd (Moodle HQ); Vertrieb ausschließlich über Moodle Premium Certified Partner und Service Provider",
+  "sitz": "Nicht verifiziert: Perth, Australien (Annahme auf Basis allgemein bekannter Unternehmensangaben; Herstellerseite moodle.com am Abrufdatum nicht erreichbar).",
+  "zielmarkt": "Fakt: Unternehmen und Organisationen mit Mitarbeiterschulung, Compliance-Training und Mehrmandantenbetrieb (Divisionen, Abteilungen, Franchises). Annahme: Zugang im DACH-Raum über Premium Partner (z. B. eLeDia als Partnerseite mit Workplace-Angebot).",
+  "stand": "2026-11-14",
+  "kurzprofil": "Fakt: Moodle Workplace ist eine lizenzierte Erweiterung von Moodle LMS durch Moodle HQ mit Multi-Tenancy, Dynamic Rules, Programs (Lernpfade), Certifications (wiederkehrende Pflichtschulungen), Organisationsstrukturen mit Berichtslinien, Zertifikaten und erweitertem Report Builder. Release 5.0 erschien am 2025-05-13; 5.1 brachte zentrale Mandantenverwaltung, 5.2 Programme im Lernkatalog, 5.3 war als Rolling Release mit Ziel 2026-10-05 angekündigt. Bezug nur über Premium Partner, keine öffentliche Preisliste; Hosting beim Partner oder On-Premise über eine Dreiparteienvereinbarung. Bewertung: funktional der direkteste Vergleich zu [PRODUKTNAME], da gleiche Moodle-Basis; Unterschied liegt im proprietären, partnergebundenen Lizenzmodell. Hinweis zur Quellenlage: moodle.com und docs.moodle.org waren am Abrufdatum nicht abrufbar bzw. gesperrt; Befunde stützen sich auf Seitenauszüge der genannten Seiten und gelten als eingeschränkt verifiziert.",
+  "kriterien": {
+    "K01": {
+      "bewertung": 3,
+      "befund": "Fakt: Workplace enthält einen Learning Catalogue (Katalog), laut Release-Notizen 4.4 eine vollständige Überarbeitung der Kurssuche mit zwei eingebauten Suchmethoden und einer Such-API für weitere Methoden; ab 5.2 erscheinen Programme neben Kursen im Katalog. Annahme: Grundoberfläche entspricht Moodle LMS (Theme Boost). Bewertung: Katalog verbessert Selbstlernen gegenüber Moodle-Kern, übrige Oberfläche auf Moodle-Niveau.",
+      "staerken": [
+        "Lernkatalog mit erweiterbarer Suche",
+        "Programme und Kurse in einem Katalog ab 5.2"
+      ],
+      "schwaechen": [
+        "Kein eigenständiges UX-Konzept jenseits Moodle-Kern belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.moodle.org/404/en/Workplace_release_notes",
+          "titel": "Workplace release notes 4.4 (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.moodle.org/502/en/Moodle_Workplace_new_features",
+          "titel": "Moodle Workplace new features 5.2 (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K02": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Keine Workplace-spezifische Quelle zum Autoring abrufbar. Annahme: Autoring entspricht Moodle LMS (Kursformate, Aktivitäten, H5P), ohne eigenes Autorenwerkzeug.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K03": {
+      "bewertung": 3,
+      "befund": "Fakt: Die offizielle Moodle App ist Open Source (Apache 2.0). Offline-Modus mit Download einzelner Inhalte; Download ganzer Kurse je nach App-Plan begrenzt; Branded Moodle App mit eigenem Namen, Logo und Store-Eintrag gegen Aufpreis. Workplace 5.1 führt zentrale Mobile-Einstellungen mit mandantenspezifischen Überschreibungen ein. Nicht verifiziert: Workplace-spezifische App-Funktionen wie Programme und Zertifizierungen in der App. Bewertung: solide, aber Offline- und Branding-Umfang an kostenpflichtige App-Pläne gebunden.",
+      "staerken": [
+        "Offene App-Basis mit Offline-Modus",
+        "Mandantenspezifische Mobile-Einstellungen ab 5.1",
+        "Branded App verfügbar"
+      ],
+      "schwaechen": [
+        "Kursdownload je nach App-Plan begrenzt",
+        "Branding der App kostenpflichtig, Preise nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://github.com/moodlehq/moodleapp",
+          "titel": "moodlehq/moodleapp: The Moodle App (Repository)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.moodle.org/503/en/Moodle_app_offline_features",
+          "titel": "Moodle app offline features (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.moodle.org/503/en/Moodle_app_plans",
+          "titel": "Moodle app plans (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.moodle.org/501/en/Moodle_Workplace_new_features",
+          "titel": "Moodle Workplace new features 5.1 (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K04": {
+      "bewertung": null,
+      "befund": "Fakt: Workplace enthält das Modul Appointments für Präsenztermine zwischen Trainern und Lernenden; spätere Versionen erlauben Abschlusskriterien auf Basis der Terminbuchung. Nicht verifiziert: weitere Workplace-spezifische Kommunikationsfunktionen. Annahme: übrige Kommunikation entspricht Moodle LMS (Foren, Mitteilungen, BigBlueButton). Bewertung: wegen überwiegend angenommener Basis keine Note.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": [
+        {
+          "url": "https://www.catalyst-ca.net/solutions/moodle-workplace",
+          "titel": "Moodle Workplace (Partnerseite Catalyst, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.moodle.org/404/en/Workplace_release_notes",
+          "titel": "Workplace release notes 4.4 (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K05": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Keine Quelle zu Gamification in Workplace abrufbar. Annahme: nur Moodle-LMS-Kern (Badges, Abschlussverfolgung).",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K06": {
+      "bewertung": 4,
+      "befund": "Fakt: Erweiterter Report Builder; Workplace 5.0 führt den Block Report and Chart zur Visualisierung von Report-Builder-Daten ein; das alte tool_reportbuilder wurde in 5.0 entfernt, nicht migrierte Berichte werden beim Upgrade gelöscht. Organisationen erzeugen Berichtslinien für Führungskräfte. Laut Partnerangaben variiert die Anzahl eigener Berichte je Paket (nicht verifiziert). Bewertung: stark für Compliance- und Führungskräfteberichte.",
+      "staerken": [
+        "Report Builder mit Diagramm-Block",
+        "Berichtslinien über Organisationsstruktur"
+      ],
+      "schwaechen": [
+        "Migrationsbruch beim Upgrade auf 5.0",
+        "Berichtsumfang je Paket begrenzt (nicht verifiziert)"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.moodle.org/en/Moodle_Workplace",
+          "titel": "Moodle Workplace (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.moodle.org/500/en/Moodle_Workplace_new_features",
+          "titel": "Moodle Workplace new features 5.0 (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.moodle.org/500/en/Moodle_Workplace_release_notes",
+          "titel": "Moodle Workplace release notes 5.0 (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://subscription-non-live.prod.packtpub.com/book/web-development/9781800205345/1/ch01lvl1sec05/understanding-the-moodle-workplace-business-model",
+          "titel": "Understanding the Moodle Workplace business model (Fachbuchauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K07": {
+      "bewertung": 2,
+      "befund": "Fakt: Moodle LMS enthält seit 4.5 ein KI-Subsystem mit vier Kernfunktionen, standardmäßig deaktiviert und anbieterneutral; Workplace basiert auf Moodle LMS. Nicht verifiziert: Workplace-spezifische KI-Funktionen in 5.0 bis 5.3; in den Release-Notizen-Auszügen wurden keine gefunden. Bewertung: KI nur auf Kernniveau.",
+      "staerken": [
+        "Anbieterneutrales KI-Subsystem, standardmäßig aus"
+      ],
+      "schwaechen": [
+        "Keine belegten Workplace-spezifischen KI-Funktionen"
+      ],
+      "quellen": [
+        {
+          "url": "https://eledia.de/en/ki-moodle-was-das-lms-mitbringt/",
+          "titel": "AI in Moodle's Core: An Overview of Features, Architecture, and Full Control (Partnerseite, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.moodle.org/502/en/Moodle_Workplace_new_features",
+          "titel": "Moodle Workplace new features 5.2 (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K08": {
+      "bewertung": 5,
+      "befund": "Fakt: Dynamic Rules als Wenn-dann-Regeln für Einschreibungen, Zertifizierungszuweisungen und Mitteilungen, als Vorlagen speicherbar; ab 5.0 mit Start- und Enddatum. Certifications als wiederkehrende Pflichtschulungen mit Gültigkeitsdauer und Rezertifizierung; Programs als Lernpfade; Führungskräfte können ab 5.0 Teammitglieder in Kurse einschreiben; Upload von Nutzern mit Zuweisung zu Mandant, Programm, Zertifizierung und Job. Bewertung: marktführend für Compliance-Automatisierung auf Moodle-Basis und direkter Maßstab für die Eigenentwicklung Pflichtschulungen.",
+      "staerken": [
+        "Dynamic Rules mit Vorlagen und Zeitfenster",
+        "Zertifizierungen mit Rezertifizierung",
+        "Programme mit mehreren Zuweisungsquellen"
+      ],
+      "schwaechen": [
+        "Nur mit Workplace-Lizenz nutzbar, nicht im Moodle-LMS-Kern"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.moodle.org/en/Moodle_Workplace",
+          "titel": "Moodle Workplace (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.moodle.org/500/en/Moodle_Workplace_new_features",
+          "titel": "Moodle Workplace new features 5.0 (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K09": {
+      "bewertung": null,
+      "befund": "Fakt: Workplace 3.11 verbesserte die SAML2-Kompatibilität im Hinblick auf Mandanten; Anmeldung über OpenID und Office-365-Integration erfolgen über die Microsoft-Plugin-Suite für Moodle, nicht als Workplace-Funktion. Nicht verifiziert: aktueller Stand zu SAML je Mandant, LTI 1.3, SCORM, xAPI, cmi5, QTI, OneRoster in Workplace 5.x. Annahme: Standards entsprechen Moodle LMS (LTI 1.3, SCORM, H5P, Open Badges, OAuth2/OIDC); cmi5 und OneRoster nicht im Kern. Bewertung: keine Note mangels aktueller Quelle.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": [
+        {
+          "url": "https://docs.moodle.org/311/en/Moodle_Workplace_3.8.2_new_features_page",
+          "titel": "Moodle Workplace new features, Stand 3.11 (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://subscription.packtpub.com/book/web-development/9781800205345/1/ch01lvl1sec03/comparing-moodle-workplace-and-standard-moodle",
+          "titel": "Comparing Moodle Workplace and standard Moodle (Fachbuchauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K10": {
+      "bewertung": 5,
+      "befund": "Fakt: Multi-Tenancy gibt Divisionen, Abteilungen oder Franchises je eine eigene LMS-Umgebung mit eigenen Berechtigungen. Workplace 5.1: zentrale Mandantenverwaltung mit wählbarer Vererbung von Einstellungen (Site-Wert, Überschreibung nur durch Site-Admins oder durch Mandantenrollen), Mandantenliste als filterbarer Systembericht. Ab 5.0 werden Nutzer archivierter Mandanten gesperrt. Nicht verifiziert: eigene Domain je Mandant. Bewertung: technisch marktführend; White-Label erfolgt über Premium Partner, die Workplace unter eigener Marke anbieten.",
+      "staerken": [
+        "Native Mandantenfähigkeit mit Rollen je Mandant",
+        "Zentrale Mandantenverwaltung mit Vererbung ab 5.1"
+      ],
+      "schwaechen": [
+        "Eigene Domain je Mandant nicht belegt",
+        "White-Label nur über Partnerverträge"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.moodle.org/en/Moodle_Workplace",
+          "titel": "Moodle Workplace (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.moodle.org/501/en/Moodle_Workplace_new_features",
+          "titel": "Moodle Workplace new features 5.1 (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.moodle.org/500/en/Moodle_Workplace_release_notes",
+          "titel": "Moodle Workplace release notes 5.0 (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K11": {
+      "bewertung": 3,
+      "befund": "Fakt: Ab 5.0 Zuweisungsquellen für Programme, darunter direkte, Selbst- und zahlungsbasierte Zuweisung; 5.3 (Rolling) ermöglicht Preise aus beliebigen Benutzerfeldern; Programme ab 5.2 im Lernkatalog buchbar. Nicht verifiziert: Steuern, Rechnungen, Gutscheine, Warenkorb. Bewertung: einfacher Programmverkauf über Moodle-Zahlungsgateways, kein vollwertiger Shop.",
+      "staerken": [
+        "Kostenpflichtige Programmzuweisung",
+        "Programme im Lernkatalog buchbar"
+      ],
+      "schwaechen": [
+        "Kein belegter Shop mit Rechnungen und Gutscheinen"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.moodle.org/500/en/Moodle_Workplace_new_features",
+          "titel": "Moodle Workplace new features 5.0 (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.moodle.org/502/en/Moodle_Workplace_new_features",
+          "titel": "Moodle Workplace new features 5.2 (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.moodle.org/503/en/Moodle_Workplace_rolling_new_features",
+          "titel": "Moodle Workplace rolling new features 5.3 (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K12": {
+      "bewertung": 3,
+      "befund": "Fakt: Für Moodle LMS liegt laut MoodleDocs eine Konformitätserklärung nach WCAG 2.2 Level AA vom Oktober 2025 vor (Audit nach WCAG-EM durch einen externen Prüfer). Nicht verifiziert: eigener ACR/VPAT für die Workplace-Erweiterungen, EN 301 549. Bewertung: gute Basis durch Kern, Lücke bei Workplace-Komponenten.",
+      "staerken": [
+        "WCAG 2.2 AA Erklärung für Moodle-LMS-Kern"
+      ],
+      "schwaechen": [
+        "Kein belegter ACR für Workplace-spezifische Komponenten"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.moodle.org/503/en/VPAT",
+          "titel": "VPAT (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K13": {
+      "bewertung": 4,
+      "befund": "Fakt: Hosting im Rechenzentrum eines Moodle Partners oder On-Premise; On-Premise erfordert eine Dreiparteienvereinbarung zwischen Moodle HQ, Partner und Kunde; Datenschutzwerkzeuge (Policies, Data privacy) im Kern. Annahme: EU-Hosting über europäische Partner möglich. Nicht verifiziert: AVV, Subprozessoren und Drittlandtransfer, die je Partner variieren. Bewertung: hohe Souveränität möglich, aber vertraglich fragmentiert.",
+      "staerken": [
+        "On-Premise und Partner-Hosting möglich",
+        "Datenschutzwerkzeuge im Kern"
+      ],
+      "schwaechen": [
+        "AVV und Subprozessoren je Partner unterschiedlich",
+        "Dreiparteienvertrag bei On-Premise"
+      ],
+      "quellen": [
+        {
+          "url": "https://moodle.com/products/workplace/",
+          "titel": "Train and engage diverse teams of learners (Moodle Workplace Produktseite, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://synergy-learning.com/blog/moodlecloud-vs-moodle-workplace-what-are-the-differences/",
+          "titel": "MoodleCloud vs Moodle Workplace: what are the differences (Partnerseite, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.moodle.org/en/GDPR",
+          "titel": "GDPR (MoodleDocs, Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K14": {
+      "bewertung": 2,
+      "befund": "Fakt: Moodle Workplace ist lizenzierte Software, ausschließlich über Premium Certified Partner und Service Provider erhältlich; laut CEO-Beitrag ist der Partnerweg vertraglich festgelegt. Basis Moodle LMS ist Open Source. Annahme: Workplace-Funktionen (Programme, Zertifizierungen, Regeln, Mandanten) entfallen bei Lizenzende; Rückkehr zu Moodle LMS erfordert Datenmigration. Bewertung: deutlicher Lock-in gegenüber reinem Moodle LMS.",
+      "staerken": [
+        "Basis Open Source, Daten in Moodle-Struktur"
+      ],
+      "schwaechen": [
+        "Proprietäre Workplace-Erweiterungen",
+        "Bezug nur über Partner"
+      ],
+      "quellen": [
+        {
+          "url": "https://moodle.com/products/workplace/",
+          "titel": "Train and engage diverse teams of learners (Moodle Workplace Produktseite, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://moodle.com/news/how-will-moodle-workplace-help-improve-moodle-lms-a-message-from-our-ceo/",
+          "titel": "How will Moodle Workplace help improve the Moodle LMS? A message from our CEO (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K15": {
+      "bewertung": 2,
+      "befund": "Fakt: Keine öffentliche Preisliste; Angebot über Partner abhängig von Hosting, Integrationen und SLA; Pakete unterscheiden sich laut Partnerseiten u. a. nach Anzahl Mandanten und eigener Berichte (nicht verifiziert). Ein Angebot als SaaS über einen Premium Partner existiert im AWS Marketplace. Bewertung: intransparent, Vergleich nur über Partnerangebote.",
+      "staerken": [],
+      "schwaechen": [
+        "Keine öffentlichen Preise",
+        "Paketgrenzen nach Mandanten und Berichten (nicht verifiziert)"
+      ],
+      "quellen": [
+        {
+          "url": "https://moodle.com/products/workplace/",
+          "titel": "Train and engage diverse teams of learners (Moodle Workplace Produktseite, Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://subscription-non-live.prod.packtpub.com/book/web-development/9781800205345/1/ch01lvl1sec05/understanding-the-moodle-workplace-business-model",
+          "titel": "Understanding the Moodle Workplace business model (Fachbuchauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://aws.amazon.com/marketplace/pp/prodview-jn4ttp766gzne",
+          "titel": "AWS Marketplace: Moodle Workplace SaaS über Premium Partner (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    }
+  },
+  "besondere_features": [
+    {
+      "feature": "Dynamic Rules",
+      "beschreibung": "Wenn-dann-Regeln für Einschreibung, Zertifizierungszuweisung und Mitteilungen, als Vorlage speicherbar, mit Gültigkeitszeitraum.",
+      "quelle": "https://docs.moodle.org/en/Moodle_Workplace",
+      "relevant_fuer_zielgruppe": "Unternehmen, öffentliche Hand, Verbände mit Pflichtschulungen"
+    },
+    {
+      "feature": "Certifications mit Rezertifizierung",
+      "beschreibung": "Wiederkehrende Zertifizierungen auf Basis von Programmen mit Gültigkeitsdauer.",
+      "quelle": "https://docs.moodle.org/en/Moodle_Workplace",
+      "relevant_fuer_zielgruppe": "Unternehmen, öffentliche Hand"
+    },
+    {
+      "feature": "Multi-Tenancy mit zentraler Mandantenverwaltung",
+      "beschreibung": "Eigene Umgebung je Division oder Franchise; ab 5.1 Vererbung und Überschreibung von Einstellungen je Mandant.",
+      "quelle": "https://docs.moodle.org/501/en/Moodle_Workplace_new_features",
+      "relevant_fuer_zielgruppe": "Bildungsanbieter, Verbände, Partner im White-Label-Modell"
+    },
+    {
+      "feature": "Organisationsstruktur mit Berichtslinien",
+      "beschreibung": "Abbildung von Hierarchien und Positionen; Führungskräfte können Teammitglieder einschreiben und Berichte sehen.",
+      "quelle": "https://docs.moodle.org/500/en/Moodle_Workplace_new_features",
+      "relevant_fuer_zielgruppe": "Unternehmen"
+    },
+    {
+      "feature": "Programme im Lernkatalog",
+      "beschreibung": "Ab 5.2 sind Programme neben Kursen im Katalog sicht- und buchbar, mit hervorgehobenen Programmen.",
+      "quelle": "https://docs.moodle.org/502/en/Moodle_Workplace_new_features",
+      "relevant_fuer_zielgruppe": "Bildungsanbieter, Unternehmen"
+    },
+    {
+      "feature": "Appointments",
+      "beschreibung": "Buchbare Präsenztermine mit Abschlusskriterium auf Basis der Terminbuchung.",
+      "quelle": "https://www.catalyst-ca.net/solutions/moodle-workplace",
+      "relevant_fuer_zielgruppe": "Unternehmen, Bildungsanbieter mit Blended Learning"
+    }
+  ],
+  "nicht_erreichbar": [
+    "https://moodle.com/solutions/workplace/ (Volltext nicht abrufbar)",
+    "https://moodle.com/products/workplace/ (Volltext nicht abrufbar, nur Seitenauszug genutzt)",
+    "https://docs.moodle.org/ (Domain gesperrt; zitierte MoodleDocs-Seiten nur als Seitenauszug genutzt)",
+    "https://synergy-learning.com/blog/moodlecloud-vs-moodle-workplace-what-are-the-differences/ (Volltext nicht abrufbar, nur Seitenauszug genutzt)",
+    "https://www.catalyst-ca.net/solutions/moodle-workplace (Volltext nicht abrufbar, nur Seitenauszug genutzt)"
+  ]
+}

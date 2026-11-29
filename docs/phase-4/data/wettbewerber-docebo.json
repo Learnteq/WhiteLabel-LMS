@@ -1,0 +1,498 @@
+{
+  "produkt": "Docebo (Docebo Learn Platform)",
+  "hersteller": "Docebo Inc.",
+  "sitz": "Toronto, Ontario, Kanada (Fakt laut Unternehmensmitteilung vom 27.02.2026). Börsennotiert an Nasdaq und TSX, Kürzel DCBO.",
+  "zielmarkt": "Unternehmen (Mitarbeiterschulung, Compliance, Onboarding) und Extended Enterprise (Kunden-, Partner- und Händlerschulung, Kursverkauf); Plan Elevate für Mittelstand, Enterprise für Großunternehmen (laut Drittquellen). Hochschulen und Schulen sind kein Schwerpunkt (Annahme auf Basis der Herstellerpositionierung).",
+  "stand": "2026-11-14",
+  "kurzprofil": "Fakt: Proprietäres Cloud-LMS auf AWS mit wählbarer Datenregion für Enterprise-Kunden (u. a. Frankfurt). Umsatz Geschäftsjahr 2025 laut Drittquelle 242,7 Mio. USD, ARR 238,1 Mio. USD, durchschnittlicher Vertragswert 66,5 Tsd. USD (Unternehmensmitteilung 27.02.2026). Produktsuite mit Creator (KI-Kurserstellung), Docebo Knowledge und Docebo Agents (Oktober 2026), Discover Coach & Share (Social Learning), Advanced Analytics, Extended Enterprise (bis 10 Domains im Enterprise-Plan), E-Commerce-App und Docebo Connect (Integrationsplattform). Übernahme von 365Talents (Skills-Intelligence). Bewertung: technologisch starker, KI-orientierter Wettbewerber im Unternehmens- und Extended-Enterprise-Segment; proprietär, nur Angebotspreise, Lock-in-Risiko. Hinweis zur Quellenlage: Die Herstellerdomains waren am Abrufdatum nicht direkt abrufbar (siehe nicht_erreichbar); Fakten stammen aus den unter quellen genannten Seiten bzw. deren Seitenauszügen und gelten bis zur Prüfung des Volltexts als eingeschränkt verifiziert.",
+  "kriterien": {
+    "K01": {
+      "bewertung": 3,
+      "befund": "Fakt: Capterra und Software Advice weisen für Benutzerfreundlichkeit 4,3 von 5 aus (Software Advice: Gesamt 4,4 bei 242 Bewertungen). Bei G2 wird die Oberfläche für Lernende als intuitiv gelobt, zugleich nennen rund 36 Bewertungen eine zu komplexe Administration; einzelne Rezensionen erwähnen verbliebene Legacy-Seiten im Admin-Bereich. Bewertung: gute Lernendenoberfläche, aber Admin-Komplexität als wiederkehrender Kritikpunkt.",
+      "staerken": [
+        "Lernendenoberfläche als intuitiv bewertet",
+        "Seitenbaukasten für Startseiten je Domain"
+      ],
+      "schwaechen": [
+        "Admin-Bereich komplex, Funktionen schwer auffindbar",
+        "Legacy-Seiten im Admin-Bereich laut Rezensionen"
+      ],
+      "quellen": [
+        {
+          "url": "https://capterra.com/p/127213/Docebo/reviews/",
+          "titel": "Docebo Reviews (Capterra)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.softwareadvice.com/lms/docebo-lms-profile/reviews",
+          "titel": "Docebo LMS Reviews (Software Advice)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://g2.com/products/docebo/reviews?page=4",
+          "titel": "Docebo Reviews (G2)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K02": {
+      "bewertung": 4,
+      "befund": "Fakt: AI Creator wurde im April 2025 für alle Plattformkunden freigegeben und erzeugt Kurse, Tests und Lernpfade. Creator wandelt laut Produktseite eine Idee, ein Dokument oder einen Prompt in einen vollständigen Kurs mit Video, Sprachausgabe und Übersetzung um. Lektionen und Trainingsmaterialien (SCORM, xAPI, Video, Dateien, HTML) sind direkt im Kurs verwaltbar. Bewertung: starkes integriertes Autoring mit KI-Schwerpunkt; klassische Fragetypen und Kollaboration beim Autoring nicht verifiziert.",
+      "staerken": [
+        "KI-gestützte Kurserstellung aus Dokumenten",
+        "Video, Sprachausgabe und Übersetzung integriert"
+      ],
+      "schwaechen": [
+        "Creator-Funktionsumfang je Plan nicht verifiziert",
+        "Eigenes Autoring proprietär, Inhalte nicht als offener Standard exportierbar (nicht verifiziert)"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.businesswire.com/news/home/20250408521985/en",
+          "titel": "Docebo Unveils AI-First Learning Platform at Docebo Inspire 2025",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.docebo.com/shape/",
+          "titel": "AI Authoring Tool",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/11882173863826-Managing-lessons",
+          "titel": "Managing lessons",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K03": {
+      "bewertung": 4,
+      "befund": "Fakt: Kostenlose App Go.Learn für iOS und Android. SCORM, hochgeladene Videos, Folien, Dateien und HTML-Seiten können heruntergeladen, offline abgespielt und getrackt werden; Downloads werden komprimiert übertragen. Popup-Links in SCORM funktionieren in der App nicht korrekt. Laut Drittquelle enthält der Enterprise-Plan eine gebrandete App. Bewertung: solide Offline-Fähigkeit; Branded App nur im oberen Plan (nicht vom Hersteller verifiziert).",
+      "staerken": [
+        "Offline-Nutzung mit Tracking für SCORM, Video, Dateien",
+        "Native Apps iOS und Android"
+      ],
+      "schwaechen": [
+        "Externe Links und SCORM-Popups offline bzw. in App eingeschränkt",
+        "Gebrandete App laut Drittquelle nur Enterprise"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/360020080020",
+          "titel": "Go.Learn offline content (Docebo Help)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://apps.apple.com/app/id1362542319",
+          "titel": "Go.Learn (App Store)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://costbench.com/software/learning-management/docebo/",
+          "titel": "All Docebo Plans & Pricing (Drittquelle)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K04": {
+      "bewertung": 3,
+      "befund": "Fakt: Modul Discover, Coach & Share mit Kanälen, geteilten Assets, Fragen und Antworten (inklusive Best Answer); eigene Berichtstypen dafür. Das Modul ist separat erforderlich. Synchrone Kommunikation erfolgt über Integrationen (z. B. Microsoft Teams, laut Hilfe-Center). Bewertung: Social Learning vorhanden, aber als Zusatzmodul; Foren und Gruppenarbeit wie in Moodle nicht verifiziert.",
+      "staerken": [
+        "Social-Learning-Kanäle mit Experten-Q&A",
+        "Integration in Microsoft Teams"
+      ],
+      "schwaechen": [
+        "Discover, Coach & Share als separates Modul",
+        "Keine verifizierten Foren-, Wiki- oder Gruppenarbeitsfunktionen"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/360020081000-Discover-Coach-Share-Reports",
+          "titel": "Social learning Reports",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/14042192965266-Creating-dashboards-in-Docebo-for-Microsoft-Teams",
+          "titel": "Creating dashboards in Docebo for Microsoft Teams",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K05": {
+      "bewertung": 4,
+      "befund": "Fakt: Gamification-App mit Abzeichen und Punkten, zeitlich begrenzten Wettbewerben (Contests), Bestenlisten je Gruppe oder Branch und Rewards Shop; ein Punkt entspricht einer Münze, Prämien werden außerhalb der Plattform ausgeliefert. Bewertung: vollständige Gamification-Grundausstattung; Open-Badges-Export nicht verifiziert.",
+      "staerken": [
+        "Contests mit Ranking-Belohnungen",
+        "Rewards Shop mit Münzen"
+      ],
+      "schwaechen": [
+        "Prämienabwicklung außerhalb der Plattform",
+        "Open Badges nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/360020083520-Activating-and-managing-the-Gamification-app",
+          "titel": "Activating and managing the Gamification app",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/360020082920-Managing-the-Rewards-shop",
+          "titel": "Managing the Rewards shop",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/360020079660-Creating-and-managing-leaderboards",
+          "titel": "Creating and managing leaderboards",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K06": {
+      "bewertung": 4,
+      "befund": "Fakt: Benutzerdefinierte Berichtstypen, Admin-Dashboard, persönliche Nutzerberichte; Advanced Analytics laut Produktseite mit eigenen Metriken, Visualisierungen, Datenexport in BI-Werkzeuge und zeitgesteuertem CSV-Versand. Laut Drittquelle ist ein Advanced Analytics Pack ein Add-on. Rezensionen bei GetApp nennen Grenzen bei fortgeschrittener Auswertung. Bewertung: stark, aber erweiterte Analytik kostenpflichtig (nicht vom Hersteller verifiziert).",
+      "staerken": [
+        "BI-Export und geplante Berichte",
+        "Viele vordefinierte Berichtstypen"
+      ],
+      "schwaechen": [
+        "Erweiterte Analytik als Add-on",
+        "Rezensionen bemängeln Grenzen bei komplexen Auswertungen"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/360020125499-Available-custom-reports-types",
+          "titel": "Available custom reports types",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.docebo.com/products/learning-intelligence/",
+          "titel": "LMS Reporting, Tracking & Analytics Dashboards",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.getapp.com/hr-employee-management-software/a/docebo-e-learning/reviews/?page=3",
+          "titel": "Docebo Reviews (GetApp)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K07": {
+      "bewertung": 5,
+      "befund": "Fakt: Seit Oktober 2026 Docebo Knowledge und Docebo Agents für alle Learn-Kunden mit vier vorgefertigten Agenten (u. a. Authoring Agent, Tutor, Reinforcement) und No-Code-Erstellung eigener Agenten. Bereits 2025: AI Creator, Harmony (agentischer Co-Pilot, damals Vorschau) und AI Virtual Coaching. Eine KI-Informationsseite des Herstellers existiert. Bewertung: marktführend bei KI im LMS; Datenverarbeitung durch KI-Anbieter und Abschaltbarkeit nicht verifiziert.",
+      "staerken": [
+        "Vorgefertigte und selbst erstellbare KI-Agenten",
+        "Autoring-, Tutor- und Wiederholungsagenten"
+      ],
+      "schwaechen": [
+        "Abhängigkeit von nicht offengelegten KI-Subprozessoren (nicht verifiziert)",
+        "Harmony-Verfügbarkeit nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://trainingindustry.com/press-release/artificial-intelligence/docebo-expands-workforce-readiness-platform-with-launch-of-knowledge-and-agents/",
+          "titel": "Docebo expands workforce readiness platform with launch of Knowledge and Agents",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.businesswire.com/news/home/20250408521985/en",
+          "titel": "Docebo Unveils AI-First Learning Platform at Docebo Inspire 2025",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docebo.com/ai-info",
+          "titel": "AI Info Docebo",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K08": {
+      "bewertung": 4,
+      "befund": "Fakt: Automation-App mit Regeln; Enrollment-Rules-App schreibt Nutzer beim Hinzufügen zu Gruppen oder Branches automatisch in Kurse oder Lernpläne ein (bestehende Mitglieder nicht rückwirkend, Kapazitätsgrenzen werden umgangen). Docebo Connect bietet Rezepte u. a. für Ein- und Ausschreibungen. Bewertung: umfangreiche regelbasierte Automatisierung und iPaaS; wiederkehrende Pflichtschulungen mit Rezertifizierung nicht im Detail verifiziert.",
+      "staerken": [
+        "Regel-Engine und Enrollment Rules",
+        "Integrationsplattform Docebo Connect"
+      ],
+      "schwaechen": [
+        "Keine rückwirkende Einschreibung bestehender Gruppenmitglieder",
+        "Rezertifizierungslogik nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/360020082520-Creating-a-rule-for-the-Automation-app",
+          "titel": "Creating a rule for the Automation app",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/360020128579-Activating-and-managing-the-Enrollment-rules-app",
+          "titel": "Activating and managing the Enrollment rules app",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://developer.docebo.com/docs/docebo-connect-1",
+          "titel": "Docebo Connect",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K09": {
+      "bewertung": 4,
+      "befund": "Fakt: SCORM 1.2 und 2004 3rd Edition (ZIP bis 2 GB), xAPI (Tin Can 1.0) mit integriertem Docebo LRS, AICC (CMI001 v4.0, HACP, Level 1), LTI 1.0, 1.1 und 1.3, wobei LTI 1.3 nur Basis-Inhalte ohne Deep Linking unterstützt (Docebo als Tool-Consumer). SSO per SAML und OpenID Connect, je Protokoll ein IdP pro Domain. cmi5, H5P, QTI, OneRoster und Open Badges nicht verifiziert. Bewertung: gute Unternehmensstandards, Lücken bei Bildungsstandards (LTI-Advantage, OneRoster).",
+      "staerken": [
+        "Integriertes LRS für xAPI",
+        "SAML und OIDC mit Just-in-time-Provisionierung"
+      ],
+      "schwaechen": [
+        "LTI 1.3 ohne Deep Linking",
+        "cmi5, QTI, OneRoster, Open Badges nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/360021001819-Docebo-system-requirements",
+          "titel": "Docebo system requirements",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/360020082660-Managing-LTI-training-material",
+          "titel": "Managing LTI training material",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/360020125299-Docebo-for-OpenID-Connect",
+          "titel": "Docebo for OpenID Connect",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/360020125199-Docebo-for-SAML-Smart-and-Standard-configuration",
+          "titel": "Docebo for SAML",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K10": {
+      "bewertung": 4,
+      "befund": "Fakt: Extended Enterprise verwaltet mehrere Domains mit eigenen Admins, eigenem Branding und eigener Authentifizierung; laut Herstellerseite bis zu 10 Domains im Enterprise-Plan. Sekundärdomains können Subdomains oder vollständig eigene Domains sein. Community-Beiträge berichten, dass je Domain mindestens ein Branch nötig ist und Sub-Branches teils nur per CSS ausgeblendet werden können. Bewertung: starke Mandantenfähigkeit innerhalb einer Instanz; kein Reseller-White-Label-Programm verifiziert, Grenze von 10 Domains.",
+      "staerken": [
+        "Eigene Domains, Admins, Branding und SSO je Mandant",
+        "Seiten und Menüs je Domain"
+      ],
+      "schwaechen": [
+        "Bis 10 Domains und nur im Enterprise-Plan",
+        "Mandantentrennung über Branches mit Workarounds laut Community"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.docebo.com/lms/",
+          "titel": "One learning platform",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.docebo.com/products/extended-enterprise/",
+          "titel": "Extended Enterprise Learning Management System",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/14653808169234",
+          "titel": "Extended enterprise domains (Docebo Help)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://community.docebo.com/product-q-a-7/setting-up-separate-docebo-platforms-1588",
+          "titel": "Setting up separate Docebo platforms",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K11": {
+      "bewertung": 4,
+      "befund": "Fakt: E-Commerce-App mit Gateways PayPal, Authorize.net, Adyen, Stripe mit Stripe Tax, Cybersource und Überweisung; Shopify als Integration beworben. Je Domain nur eine Währung, Mehrwährung erfordert Extended Enterprise mit kopierten Inhalten. Laut Hersteller keine eigenen Transaktionsgebühren; PayPal erfordert das E-Commerce-Pack. Bewertung: vollwertiger Kursverkauf, aber Mehrwährung umständlich und Pack kostenpflichtig (Annahme).",
+      "staerken": [
+        "Mehrere Zahlungsanbieter inkl. Steuerberechnung über Stripe Tax",
+        "Keine Transaktionsgebühren des Herstellers"
+      ],
+      "schwaechen": [
+        "Eine Währung je Domain",
+        "E-Commerce-Pack über Vertrieb"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/360020124559-Selling-content-online-with-e-commerce",
+          "titel": "Selling content online with e-commerce",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/360020082580-Configuring-PayPal-for-the-E-Commerce-App",
+          "titel": "Configuring PayPal for e-commerce",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.docebo.com/products/ecommerce/",
+          "titel": "Ecommerce LMS",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K12": {
+      "bewertung": 3,
+      "befund": "Fakt: Laut Barrierefreiheitsseite ist die Plattform teilweise konform zu WCAG Stufe A und AA; AAA außerhalb des Umfangs. Seit Dezember 2024 Ausrichtung auf WCAG 2.2. Mehrere ACR auf Basis VPAT 2.4 bzw. 2.5 für einzelne Bereiche (öffentliche Bereiche und Login, Kursseiten, Lernendenbereich, E-Commerce). Accessibility Release Notes werden gepflegt. EN 301 549 nicht verifiziert. Bewertung: transparente Dokumentation, aber nur Teilkonformität.",
+      "staerken": [
+        "Mehrere bereichsbezogene ACR",
+        "Öffentliche Accessibility Release Notes"
+      ],
+      "schwaechen": [
+        "Nur teilweise konform zu WCAG A/AA",
+        "EN-301-549-Bezug nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.docebo.com/company/accessibility/",
+          "titel": "Accessibility (Docebo)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/11058973726994-Docebo-Learn-Accessibility-Conformance-Report-Core-Experience-with-the-New-Course-Page-Based-on-VPAT-Version-2-4",
+          "titel": "Docebo Learn Accessibility Conformance Report",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/5015523990034-Accessibility-release-notes",
+          "titel": "Accessibility release notes",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K13": {
+      "bewertung": 3,
+      "befund": "Fakt: Enterprise-Kunden können den Verarbeitungsort im AWS-Netz festlegen, u. a. Frankfurt (Whitepaper 2018, spanischsprachiges Dokument 2025). DPA mit Annex A veröffentlicht; Teilnahme am EU-U.S. Data Privacy Framework und Standardvertragsklauseln laut Drittquelle. Subprozessorliste von 365Talents nennt Konzerngesellschaften u. a. in USA und Kanada. Community-Mitteilung 2023 zu geänderten Subprozessoren. Bewertung: EU-Hosting möglich, aber US-/kanadischer Konzern mit Drittlandbezug; Regionswahl laut Quelle an Enterprise gebunden.",
+      "staerken": [
+        "Datenregion Frankfurt wählbar",
+        "Veröffentlichter AVV-Anhang"
+      ],
+      "schwaechen": [
+        "Konzernsitz Kanada, Gesellschaften in USA, Drittlandtransfer über DPF/SCC",
+        "Regionswahl laut Quelle nur Enterprise"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.docebo.com/wp-content/uploads/2025/02/WP-Docebo-Regional-Cloud-ESP.pdf",
+          "titel": "Docebo Regional Cloud (Whitepaper)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.docebo.com/tos/Docebo_DPA_Annex_A_EN.pdf",
+          "titel": "Docebo DPA Annex A",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://tos.docebo.com/365Talents-sub-processors-list.pdf",
+          "titel": "365Talents sub-processors list",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://community.docebo.com/news-announcements-40/heads-up-updated-sub-processors-for-your-docebo-platform-9181",
+          "titel": "Updated sub-processors for your Docebo Platform",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://europeanpurpose.com/alternative-to/docebo",
+          "titel": "European Alternatives to Docebo (Drittquelle)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K14": {
+      "bewertung": 2,
+      "befund": "Fakt: Proprietäre SaaS-Software. Laut Drittquellen Mindestlaufzeit ein Jahr, häufig drei bis fünf Jahre. Ein Migrationsleitfaden zu Docebo existiert; ein vollständiger Datenexport beim Ausstieg ist nicht verifiziert. Bewertung: hoher Lock-in durch proprietäres Autoring, KI-Agenten und lange Laufzeiten.",
+      "staerken": [
+        "Offene APIs und Integrationsplattform",
+        "Standardinhalte (SCORM, xAPI) portabel"
+      ],
+      "schwaechen": [
+        "Proprietär, kein Self-Hosting",
+        "Lange Vertragslaufzeiten laut Drittquellen, Exportumfang nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.docebo.com/hc/en-us/articles/22555918129810-Migrating-to-Docebo-General-guide",
+          "titel": "Migrating to Docebo General guide",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.educate-me.co/blog/docebo-pricing",
+          "titel": "Docebo pricing (Drittquelle)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K15": {
+      "bewertung": 2,
+      "befund": "Fakt: Keine öffentliche Preisliste; Angebote nach Plan (Elevate, Enterprise laut Drittquellen) und aktiven Nutzern (monatlich, jährlich oder registriert aktiv). Drittquellen nennen 7 bis 10 USD je aktivem Nutzer und Monat sowie Mindestwerte von 250 aktiven Lernenden; Angaben widersprüchlich und nicht verifiziert. Überschreitung zugesagter Nutzerzahlen kann laut Drittquelle höhere Kosten auslösen. Add-ons u. a. Extended Enterprise, Creator Pack, Advanced Analytics Pack (Drittquelle). Bewertung: intransparent, für KMU und öffentliche Hand schwer kalkulierbar.",
+      "staerken": [
+        "Nutzungsbasierte Abrechnung nach aktiven Nutzern"
+      ],
+      "schwaechen": [
+        "Keine öffentlichen Preise",
+        "Viele kostenpflichtige Add-ons laut Drittquellen"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.docebo.com/learning-network/blog/lms-pricing/",
+          "titel": "LMS pricing models (Docebo)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.educate-me.co/blog/docebo-pricing",
+          "titel": "Docebo pricing (Drittquelle)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://costbench.com/software/learning-management/docebo/",
+          "titel": "All Docebo Plans & Pricing (Drittquelle)",
+          "datum": "2026-11-14"
+        }
+      ]
+    }
+  },
+  "besondere_features": [
+    {
+      "feature": "Docebo Agents und Knowledge",
+      "beschreibung": "Vorgefertigte KI-Agenten für Autoring, Tutoring und Wiederholung sowie No-Code-Erstellung eigener Agenten, seit Oktober 2026 für alle Learn-Kunden.",
+      "quelle": "https://trainingindustry.com/press-release/artificial-intelligence/docebo-expands-workforce-readiness-platform-with-launch-of-knowledge-and-agents/",
+      "relevant_fuer_zielgruppe": "Unternehmen, Bildungsanbieter; Anregung für das optionale KI-Paket"
+    },
+    {
+      "feature": "Extended Enterprise mit bis zu 10 Domains",
+      "beschreibung": "Getrennte Domains mit eigenen Admins, Branding und Authentifizierung in einer Instanz.",
+      "quelle": "https://www.docebo.com/lms/",
+      "relevant_fuer_zielgruppe": "Unternehmen, Verbände, White-Label-Partner"
+    },
+    {
+      "feature": "Integriertes LRS",
+      "beschreibung": "xAPI-Statements werden in einem eingebauten LRS erfasst und mit dem Kursfortschritt verknüpft.",
+      "quelle": "https://help.docebo.com/hc/en-us/articles/360021001819-Docebo-system-requirements",
+      "relevant_fuer_zielgruppe": "Unternehmen, Bildungsanbieter"
+    },
+    {
+      "feature": "Gamification mit Rewards Shop und Contests",
+      "beschreibung": "Punkte werden in Münzen für einen Prämienshop umgewandelt; zeitlich begrenzte Wettbewerbe mit Ranking.",
+      "quelle": "https://help.docebo.com/hc/en-us/articles/360020081200-Gamification-and-the-Rewards-shop",
+      "relevant_fuer_zielgruppe": "Unternehmen, Verbände"
+    },
+    {
+      "feature": "E-Commerce mit Stripe Tax",
+      "beschreibung": "Kursverkauf mit mehreren Zahlungsanbietern und automatischer Steuerberechnung über Stripe Tax.",
+      "quelle": "https://help.docebo.com/hc/en-us/articles/360020124559-Selling-content-online-with-e-commerce",
+      "relevant_fuer_zielgruppe": "Bildungsanbieter, Verbände"
+    },
+    {
+      "feature": "Offline-App mit Tracking",
+      "beschreibung": "SCORM, Video, Folien, Dateien und HTML offline nutzbar mit späterer Synchronisation.",
+      "quelle": "https://help.docebo.com/hc/en-us/articles/360020080020",
+      "relevant_fuer_zielgruppe": "Unternehmen mit Außendienst, Schulen"
+    }
+  ],
+  "nicht_erreichbar": [
+    "https://www.docebo.com/pricing/",
+    "https://www.docebo.com/company/about-us/",
+    "https://www.docebo.com/trust/",
+    "https://help.docebo.com/hc/en-us"
+  ]
+}

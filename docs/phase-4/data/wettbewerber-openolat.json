@@ -1,0 +1,388 @@
+{
+  "produkt": "OpenOlat (aktuell Release 21.0)",
+  "hersteller": "frentix GmbH",
+  "sitz": "Zürich, Schweiz (Okenstrasse 6 laut Sekundärquelle, nicht aus Herstellerquelle verifiziert)",
+  "zielmarkt": "Fakt: Hochschulen, Berufs- und Mittelschulen, Institutionen bzw. Verwaltung und Unternehmen (Branchenseiten des Herstellers). Annahme: Schwerpunkt Schweiz und DACH.",
+  "stand": "2026-11-14",
+  "kurzprofil": "Fakt: OpenOlat ist ein Java-basiertes Open-Source-LMS unter Apache License 2.0, hervorgegangen aus OLAT der Universität Zürich und entwickelt von frentix GmbH, die Hosting auf eigenen Servern in der Schweiz, Support, Schulung und Anpassungen anbietet. Release 21.0 erschien am 16.07.2026 mit KI-Bewertung von Freitextfragen, formativem KI-Feedback und Word-/Markdown-Import; 20.x brachte LTI 1.3 mit Rollenmapping und signierte Open Badges. Organisationsmodul mit Mandantentrennung, Angebote mit Rechnungsoption. Bewertung: technisch moderner, aktiv weiterentwickelter Open-Source-Wettbewerber mit eingebauter KI und Buchungslogik, aber Hosting nur in der Schweiz, intransparente Preise und keine belegte mobile App. Hinweis zur Quellenlage: www.openolat.com und www.frentix.com waren am Abrufdatum nicht direkt abrufbar; Befunde stützen sich auf Seitenauszüge und gelten als eingeschränkt verifiziert.",
+  "kriterien": {
+    "K01": {
+      "bewertung": 3,
+      "befund": "Fakt: OpenOlat zielt laut Dokumentation auf WCAG 2.1 AA, ist per Tastatur und Screenreader bedienbar und dunkelt kontrastschwache Linkfarben automatisch ab. Nicht verifiziert: aktuelle Gestaltung der Oberfläche, unabhängige Usability-Bewertungen. Bewertung: funktional und barrierebewusst; zur visuellen Modernität liegen keine belastbaren Quellen vor.",
+      "staerken": [
+        "Automatische Kontrastanpassung",
+        "Tastatur- und Screenreader-Bedienung"
+      ],
+      "schwaechen": [
+        "Keine Belege zu UI-Modernisierung",
+        "Optik und Bedienkonzept nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.openolat.org/en/manual_user/basic_concepts/Accessibility_Principals/",
+          "titel": "Accessibility: Basic principals (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.openolat.org/manual_user/basic_concepts/Accessibility_Colors/",
+          "titel": "Accessibility: Colors (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K02": {
+      "bewertung": 4,
+      "befund": "Fakt: Kurseditor mit Kursbausteinen, Lernpfade und Curricula, E-Testing mit Fragenpool, Zertifikate, Evaluationen, ePortfolio (Verzeichnisangabe). OpenOlat 21.0 (16.07.2026): Content Editor importiert Word- und Markdown-Dateien; Freitextfragen mit KI-Bewertung über den Fragenpool generierbar. Bewertung: starkes Kurs- und Prüfungswerkzeug mit aktueller Weiterentwicklung im Autorenbereich.",
+      "staerken": [
+        "Lernpfade und Curricula im Kern",
+        "Word- und Markdown-Import im Content Editor (21.0)",
+        "E-Testing mit Fragenpool"
+      ],
+      "schwaechen": [
+        "Funktionsliste teils nur aus Sekundärquelle belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.openolat.org/release_notes/Release_notes_21.0/",
+          "titel": "Release Notes OpenOlat 21.0 (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://europeanstack.pages.dev/software/openolat",
+          "titel": "OpenOlat, Verzeichniseintrag (Sekundärquelle)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.openolat.org/manual_user/learningresources/Course_Elements/",
+          "titel": "Course Elements Overview (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K03": {
+      "bewertung": null,
+      "befund": "nicht verifiziert: In den geprüften Quellen fand sich weder eine native App noch ein Offline-Modus; einzige Mobilangabe ist ein Handbuch von 2013 zur Videowiedergabe im mobilen Browser. Annahme: Nutzung mobil über den Browser.",
+      "staerken": [],
+      "schwaechen": [
+        "Keine native App belegt",
+        "Kein Offline-Modus belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.openolat.com/fileadmin/documents/openolat/OpenOLAT_9.3_User_Manual_DE.pdf",
+          "titel": "OpenOLAT 9.3 Benutzerhandbuch, 2014 (veraltet)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K04": {
+      "bewertung": 3,
+      "befund": "Fakt laut Sekundärquelle: Webkonferenzen über BigBlueButton integriert, REST-API vorhanden. Fakt: Raumverwaltung mit Buchung von Räumen für Termine und Course Planner (21.0). Nicht verifiziert: aktueller Umfang von Forum, Wiki, Chat und Gruppenwerkzeugen in Primärquellen. Bewertung: solide Kommunikationsbasis, im Detail nicht belegt.",
+      "staerken": [
+        "BigBlueButton-Integration",
+        "Raum- und Terminplanung (21.0)"
+      ],
+      "schwaechen": [
+        "Kollaborationsfunktionen nur teilweise aus Primärquellen belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://europeanstack.pages.dev/software/openolat",
+          "titel": "OpenOlat, Verzeichniseintrag (Sekundärquelle)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.openolat.org/release_notes/Release_notes_21.0/",
+          "titel": "Release Notes OpenOlat 21.0 (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K05": {
+      "bewertung": 3,
+      "befund": "Fakt: Open Badges mit signaturbasierter Verifikation über öffentlichen Schlüssel; bereits verwendete Badge-Klassen können bearbeitet werden, dabei entsteht automatisch eine neue Version, ausgegebene Badges bleiben unverändert (20.1). Zertifikate vorhanden. Nicht verifiziert: Ranglisten, Punkte, Level. Bewertung: Badges auf aktuellem Stand, weitere Gamification nicht belegt.",
+      "staerken": [
+        "Signierte, verifizierbare Open Badges",
+        "Versionierung von Badge-Klassen"
+      ],
+      "schwaechen": [
+        "Keine Ranglisten oder Punktesysteme belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.openolat.org/en/release_notes/Release_notes_20.1/",
+          "titel": "Release Notes OpenOlat 20.1 (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K06": {
+      "bewertung": null,
+      "befund": "nicht verifiziert: Lernstands- und Berichtsfunktionen sind in den geprüften Quellen nicht beschrieben. Fakt: Protokoll der KI-Aufrufe mit Tokenkosten je Funktion (21.0), das ist jedoch Kostentransparenz, kein Lern-Reporting.",
+      "staerken": [
+        "Nutzungsprotokoll für KI-Kosten (21.0)"
+      ],
+      "schwaechen": [
+        "Reporting-Umfang nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.openolat.org/release_notes/Release_notes_21.0/",
+          "titel": "Release Notes OpenOlat 21.0 (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K07": {
+      "bewertung": 4,
+      "befund": "Fakt: OpenOlat 21.0 (16.07.2026) bringt Freitextfragen mit KI-Bewertung für Autorinnen und Autoren, formatives KI-Feedback für Lernende, Generierung über die im KI-Modul konfigurierten Funktionen 'Essay Question Generator' und 'Essay Grading' sowie ein Nutzungsprotokoll mit Tokenkosten je Funktion. Nicht verifiziert: verwendete Modellanbieter, Hosting-Ort der KI-Verarbeitung, Standardaktivierung. Bewertung: didaktisch fokussierte, konfigurierbare KI mit Kostenkontrolle; direkte Konkurrenz zum optionalen KI-Paket.",
+      "staerken": [
+        "KI-Bewertung von Freitextfragen",
+        "Formatives KI-Feedback",
+        "Kostenprotokoll pro KI-Funktion"
+      ],
+      "schwaechen": [
+        "Anbieter und Datenfluss der KI nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.openolat.org/release_notes/Release_notes_21.0/",
+          "titel": "Release Notes OpenOlat 21.0 (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K08": {
+      "bewertung": 3,
+      "befund": "Fakt: Automatische Zuordnung neuer Selbstregistrierter zu Organisationen über E-Mail-Domain; gezielte Steuerung des Kurszugangs und Buchbarkeit im Katalog (21.0); Einstellung, die bei kurzen, abgeschlossenen oder bezahlten Kursen den Zugang nach Kursende sperrt (21.0); Buchungsformulare im Course Planner für 21.1 angekündigt. Nicht verifiziert: Rezertifizierung und Pflichtschulungs-Workflows. Bewertung: gute Verwaltungsautomatik für Bildungsanbieter.",
+      "staerken": [
+        "Domain-basierte Organisationszuordnung",
+        "Zugangssteuerung nach Kursende"
+      ],
+      "schwaechen": [
+        "Keine belegten Rezertifizierungs-Workflows"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.openolat.org/manual_admin/administration/Modules_Organisations/",
+          "titel": "Module Organisations (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.openolat.org/release_notes/Release_notes_21.0/",
+          "titel": "Release Notes OpenOlat 21.0 (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K09": {
+      "bewertung": 4,
+      "befund": "Fakt: LTI 1.3 mit Rollenzuordnung und Kursbesitzerrechten (20.2), Freigabe von Kursen über LTI; SCORM 1.2 als Kursbaustein mit automatischer Bewertung; SAML und OpenID Connect (nur Authorization Code Flow); Open Badges mit Signatur (20.1); REST-API (Sekundärquelle). Nicht verifiziert: cmi5, xAPI, H5P, QTI-Version, OneRoster, SCORM 2004. Bewertung: zentrale Standards abgedeckt, Lücken bei xAPI/cmi5 und H5P nicht ausgeschlossen.",
+      "staerken": [
+        "LTI 1.3 mit Rollenmapping",
+        "SAML und OpenID Connect",
+        "Signierte Open Badges"
+      ],
+      "schwaechen": [
+        "xAPI, cmi5 und H5P nicht belegt",
+        "Nur SCORM 1.2 belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.openolat.org/release_notes/Release_notes_20.2/",
+          "titel": "Release Notes OpenOlat 20.2 (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.openolat.org/de/manual_user/learningresources/LTI_Share_courses/",
+          "titel": "Tab Freigabe: LTI (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.openolat.com/integrationen-und-schnittstellen/",
+          "titel": "Integrationen und Schnittstellen (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.openolat.org/en/manual_admin/administration/Login/",
+          "titel": "Admin: Login Overview (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.openolat.org/en/release_notes/Release_notes_20.1/",
+          "titel": "Release Notes OpenOlat 20.1 (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K10": {
+      "bewertung": 4,
+      "befund": "Fakt: Optionales Modul Organisationen macht Rollen, Rechte sowie Sichtbarkeit von Kursen und Inhalten von der Zugehörigkeit zu einer Organisation abhängig; laut Herstellerseite eine Art Mandantenfähigkeit mit vollständiger Trennung von Teilnehmenden und Kursen; Hierarchien möglich, Mehrfachzugehörigkeit zu mehreren übergeordneten Organisationen nicht abbildbar. Bei frentix-Kunden über den Support zu aktivieren. Nicht verifiziert: Branding je Organisation, Partner-White-Label-Programm. Bewertung: Mandantentrennung in einer Instanz vorhanden, White-Label nicht belegt.",
+      "staerken": [
+        "Organisationsbasierte Mandantentrennung",
+        "Hierarchische Organisationen"
+      ],
+      "schwaechen": [
+        "Keine Mehrfach-Elternorganisation",
+        "Branding je Mandant nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.openolat.org/manual_admin/administration/Modules_Organisations/",
+          "titel": "Module Organisations (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.openolat.com/branchen/institutionen/",
+          "titel": "Institutionen (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K11": {
+      "bewertung": 3,
+      "befund": "Fakt: Angebote für Kurse inkl. Angebotsart 'Rechnung' mit überarbeiteten Stornobedingungen (21.0), bezahlte Kurse, Buchbarkeit im Katalog. Nicht verifiziert: Zahlungsanbieter, Gutscheine, Steuerlogik. Bewertung: Buchungs- und Rechnungsprozesse für Bildungsanbieter vorhanden, Umfang im Detail nicht belegt.",
+      "staerken": [
+        "Rechnungsangebote mit Stornobedingungen",
+        "Katalogbuchung"
+      ],
+      "schwaechen": [
+        "Zahlungsintegrationen nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.openolat.org/release_notes/Release_notes_21.0/",
+          "titel": "Release Notes OpenOlat 21.0 (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K12": {
+      "bewertung": 3,
+      "befund": "Fakt: Ziel ist WCAG 2.1 Konformitätsstufe AA; ohne automatische Kontrastanpassung ist AA nach Herstellerangabe nicht erreichbar. Nicht verifiziert: VPAT/ACR, BITV-Prüfbericht, EN-301-549-Bericht, Barrierefreiheitserklärung. Bewertung: klares Ziel, aber kein Konformitätsnachweis gefunden.",
+      "staerken": [
+        "Erklärtes Ziel WCAG 2.1 AA"
+      ],
+      "schwaechen": [
+        "Kein ACR/VPAT oder BITV-Bericht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://docs.openolat.org/en/manual_user/basic_concepts/Accessibility_Principals/",
+          "titel": "Accessibility: Basic principals (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.openolat.org/reference_glossary/alphabetical/glossary_alphabetical/",
+          "titel": "Glossary (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K13": {
+      "bewertung": 4,
+      "befund": "Fakt: Gehostete Instanzen laufen ausschliesslich auf Servern in der Schweiz, die im Besitz von frentix sind; Datenschutz nach revidiertem Schweizer DSG (seit 01.09.2023), Herstellerseite zu DSG und DSGVO; Backups bis 90 Tage; Information der Kunden bei Datenpannen innert 72 Stunden. Annahme: Schweiz verfügt über einen Angemessenheitsbeschluss der EU-Kommission, Hosting ist damit kein unsicherer Drittlandtransfer (nicht aus Herstellerquelle verifiziert). Nicht verifiziert: AVV-Muster, Subprozessorliste, EU-Rechenzentrum. Bewertung: hohe Datenhoheit durch eigene Server, jedoch nicht in der EU.",
+      "staerken": [
+        "Eigene Server in der Schweiz",
+        "Selbsthosting möglich"
+      ],
+      "schwaechen": [
+        "Kein EU-Rechenzentrum belegt",
+        "Subprozessoren und AVV nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://openolat.com/datenschutzerklaerung",
+          "titel": "Datenschutzerklärung (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.openolat.com/unternehmen/rechtliches/dsg_dsgvo/",
+          "titel": "DSG und DSGVO (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K14": {
+      "bewertung": 5,
+      "befund": "Fakt: OpenOlat steht unter Apache License 2.0, Quellcode auf GitHub, entstanden als Fork von OLAT der Universität Zürich; frentix entwickelt und bietet Hosting, Support, Schulung und Anpassung. Bewertung: permissive Lizenz, kein Lizenz-Lock-in; faktische Abhängigkeit von frentix als Hauptentwickler (Annahme).",
+      "staerken": [
+        "Apache 2.0, Selbstbetrieb möglich"
+      ],
+      "schwaechen": [
+        "Entwicklung stark auf einen Hersteller konzentriert (Annahme)"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.openolat.com/services/support/open-source/",
+          "titel": "Open Source (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/OpenOLAT",
+          "titel": "OpenOLAT, Wikipedia (Sekundärquelle)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K15": {
+      "bewertung": 2,
+      "befund": "Fakt: Hosting-Pakete Basic, Individual und Enterprise mit Staffeln nach Nutzerzahl (250, 500, 1.000, über 1.000); Preise durchgehend 'Auf Anfrage'; laut AGB von 2021 alle Preise in Schweizer Franken zzgl. Mehrwertsteuer. Verzeichnisangaben von Dritten nennen Monatsbeträge, sind widersprüchlich und nicht verifiziert. Zusatzmodule (z. B. Anwesenheitsmanagement, LDAP, SSO) nicht im Paket enthalten. Bewertung: Paketlogik klar, Preise intransparent.",
+      "staerken": [
+        "Nutzerbasierte Paketstaffeln"
+      ],
+      "schwaechen": [
+        "Keine öffentlichen Preise",
+        "Abrechnung in CHF, Zusatzmodule extra"
+      ],
+      "quellen": [
+        {
+          "url": "https://openolat.com/hosting",
+          "titel": "Hosting Varianten (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.frentix.com/wp-content/uploads/2021/02/AGB_frentix_1.5.pdf",
+          "titel": "AGB frentix 1.5, 01.02.2021 (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    }
+  },
+  "besondere_features": [
+    {
+      "feature": "KI-Bewertung von Freitextfragen mit formativem Feedback",
+      "beschreibung": "Generierung und Bewertung von Essayfragen über konfigurierbares KI-Modul, mit Kostenprotokoll je Funktion (21.0).",
+      "quelle": "https://docs.openolat.org/release_notes/Release_notes_21.0/",
+      "relevant_fuer_zielgruppe": "Hochschulen, Schulen, Bildungsanbieter"
+    },
+    {
+      "feature": "Organisationsmodul mit Mandantentrennung",
+      "beschreibung": "Rollen, Rechte und Sichtbarkeit nach Organisationszugehörigkeit, automatische Zuordnung über E-Mail-Domain.",
+      "quelle": "https://docs.openolat.org/manual_admin/administration/Modules_Organisations/",
+      "relevant_fuer_zielgruppe": "Verbände, öffentliche Hand, Bildungsanbieter"
+    },
+    {
+      "feature": "Signierte Open Badges mit Versionierung",
+      "beschreibung": "Badges mit Signaturprüfung über öffentlichen Schlüssel; Änderungen an Badge-Klassen erzeugen neue Version (20.1).",
+      "quelle": "https://docs.openolat.org/en/release_notes/Release_notes_20.1/",
+      "relevant_fuer_zielgruppe": "Hochschulen, Unternehmen, Bildungsanbieter"
+    },
+    {
+      "feature": "Course Planner mit Raumbuchung",
+      "beschreibung": "Raumverwaltung für Termine und Course Planner, Buchbarkeit im Katalog (21.0), Buchungsformulare für 21.1 angekündigt.",
+      "quelle": "https://docs.openolat.org/release_notes/Release_notes_21.0/",
+      "relevant_fuer_zielgruppe": "Bildungsanbieter, Hochschulen"
+    },
+    {
+      "feature": "LTI 1.3 mit Rollenmapping",
+      "beschreibung": "Erweiterte LTI-1.3-Konfiguration mit Rollenzuordnung und Kursbesitzerrechten (20.2).",
+      "quelle": "https://docs.openolat.org/release_notes/Release_notes_20.2/",
+      "relevant_fuer_zielgruppe": "Hochschulen, Schulen"
+    }
+  ],
+  "nicht_erreichbar": [
+    "https://www.frentix.com/",
+    "https://www.openolat.com/"
+  ]
+}

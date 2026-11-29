@@ -1,0 +1,414 @@
+{
+  "produkt": "ILIAS (aktuell Release 11.x, Release 12 in Entwicklung)",
+  "hersteller": "ILIAS open source e-Learning e.V. (Trägerverein) mit Dienstleister-Ökosystem",
+  "sitz": "Köln, Deutschland",
+  "zielmarkt": "Fakt: Hochschulen, Schulen, öffentliche Verwaltung und Unternehmen; laut Broschüre über 90 institutionelle Vereinsmitglieder (Eigenangabe). Annahme: Schwerpunkt DACH, insbesondere deutsche Hochschulen und öffentliche Hand.",
+  "stand": "2026-11-14",
+  "kurzprofil": "Fakt: ILIAS ist ein GPL-lizenziertes Open-Source-LMS, getragen vom ILIAS open source e-Learning e.V. in Köln und weiterentwickelt durch Mitglieder und Dienstleister. ILIAS 10 erschien als erstes stabiles Release am 18.07.2025, ILIAS 11 im Jahr 2026 (Punktrelease 11.2 am 07.07.2026; laut Mailingliste 11.4 am 03.09.2026). Stärken im Kern: Test und Assessment, Lernmodule, SCORM, xAPI/cmi5, LTI, Shibboleth und OpenID Connect, BITV-Prüfprozess. KI nur über Plugins, kein Shop im Kern, mobile App nicht aktiv gepflegt. Bewertung: stärkster Open-Source-Wettbewerber im deutschen Hochschul- und Behördenumfeld, aber ohne SaaS-Produkt aus einer Hand und mit schwachem White-Label. Hinweis zur Quellenlage: www.ilias.de und docu.ilias.de waren am Abrufdatum nicht direkt abrufbar; Befunde stützen sich auf Seitenauszüge und gelten als eingeschränkt verifiziert.",
+  "kriterien": {
+    "K01": {
+      "bewertung": 3,
+      "befund": "Fakt: Responsive Design seit ILIAS 4.3; mit ILIAS 6 wurde die Hauptleiste für kleine Bildschirme daumenfreundlich angeordnet. ILIAS 9 brachte überarbeitete Kachelansicht (Bildformat 3:2, Dateivorschau in Kacheln) sowie optische Überarbeitung von Badges und Dashboard. ILIAS 10 ordnet den Footer in frei verwaltbare Linkgruppen. Nicht verifiziert: unabhängige Usability-Bewertungen. Bewertung: solide, funktionsreiche Oberfläche; aus den Quellen ist keine grundlegende Neugestaltung in ILIAS 11 belegt.",
+      "staerken": [
+        "Durchgängiges UI-Framework mit Hauptleiste und Kachelansicht",
+        "Responsive Darstellung seit Langem Teil des Kerns"
+      ],
+      "schwaechen": [
+        "Keine belegte UI-Modernisierung in ILIAS 11",
+        "Funktionsfülle erhöht Einarbeitungsaufwand (Annahme)"
+      ],
+      "quellen": [
+        {
+          "url": "https://docu.ilias.de/goto.php?lang=de&target=wiki_1357_Responsive_Design",
+          "titel": "Feature Wiki: Responsive Design (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docu.ilias.de/ilias.php?baseClass=ilrepositorygui&blpg=798&bmn=2024-09&cmd=previewFullscreen&cmdClass=ilblogpostinggui&cmdNode=xw%3Ale%3A5b&ref_id=3439",
+          "titel": "ILIAS-Blog: Neuerungen ILIAS 9 (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ilias.de/en/?p=3900",
+          "titel": "ILIAS 10 Ankündigung (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K02": {
+      "bewertung": 4,
+      "befund": "Fakt: Lernmodule, Tests und Fragenpools, Lernsequenzen, Glossare (ILIAS 10 mit zwei überarbeiteten Ansichten und Karteikartenfunktion), Bearbeitung von Dokumenten im Browser über WOPI-Editor (ILIAS 10). ILIAS 11: Punktbereiche als Vorbedingungen (verzweigte Lernwege, z. B. Folgetest bei 0 bis 30 Prozent), überarbeiteter Bewertungsreiter mit anonymer Bewertung, Vorbedingungen bleiben beim Container-Export erhalten. Bewertung: sehr breites Autoren- und Prüfungswerkzeug im Kern, stark für Hochschulen und Prüfungsszenarien.",
+      "staerken": [
+        "Umfangreiches Test- und Assessment-Modul im Kern",
+        "Verzweigte Lernwege über Punktbereichs-Vorbedingungen (ILIAS 11)",
+        "WOPI-Editor für Office-Dokumente im Browser"
+      ],
+      "schwaechen": [
+        "Kein integrierter KI-gestützter Autorenmodus im Kern belegt",
+        "Autorenwerkzeuge auf viele Objekttypen verteilt (Annahme: höhere Lernkurve)"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ilias.de/en/download-ilias/",
+          "titel": "Download ILIAS 11 (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ilias.de/en/?p=3900",
+          "titel": "ILIAS 10 Ankündigung (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ilias.de/en/about-ilias/",
+          "titel": "About ILIAS (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K03": {
+      "bewertung": 2,
+      "befund": "Fakt: Die Begleit-App ILIAS Pegasus (Android, iOS) dient vorrangig dem Offline-Lesen von Dateien, basiert auf Ionic 3, benötigt Zusatz-Plugins (u. a. PegasusHelper) und das Repository war am Abrufdatum laut Seitenauszug seit rund 990 Tagen nicht aktualisiert. Offline-Tests und Offline-E-Prüfungen sind nur als vorgeschlagene Features im Feature Wiki geführt. Bewertung: Mobilnutzung faktisch über den responsiven Browser; keine gepflegte offizielle App belegt.",
+      "staerken": [
+        "Responsive Weboberfläche (siehe K01)"
+      ],
+      "schwaechen": [
+        "Begleit-App Pegasus offenbar nicht mehr aktiv gepflegt",
+        "Kein belegter Offline-Modus für Tests und Kursinhalte"
+      ],
+      "quellen": [
+        {
+          "url": "https://github.com/fluxapps/ILIAS-Pegasus",
+          "titel": "GitHub: fluxapps/ILIAS-Pegasus (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docu.ilias.de/ilias.php?_Assessment=&baseClass=ilwikihandlergui&cmd=preview&cmdClass=ilWikiPageGUI&cmdNode=14j%3As3%3A14m&page=Test_&ref_id=1357&wpg_id=26",
+          "titel": "Feature Wiki: Test & Assessment (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K04": {
+      "bewertung": 3,
+      "befund": "Fakt: ILIAS 11 bringt in der Datensammlung neue Datums-/Zeitfelder und personalisierte Benachrichtigungen, im Mailsystem Markdown und zeitgesteuerte Mails. Chat-Funktion im Kern vorhanden (Chat-Server-Dokumentation). Nicht verifiziert in dieser Analyse: aktueller Funktionsumfang von Forum, Wiki, Blog und Webkonferenz-Integration. Bewertung: klassisches, breites Kommunikationsset; moderne Echtzeit-Kollaboration nicht belegt.",
+      "staerken": [
+        "Zeitgesteuerte Mails und Markdown in Mails (ILIAS 11)",
+        "Datensammlung mit Benachrichtigungen"
+      ],
+      "schwaechen": [
+        "Keine belegte native Videokonferenz",
+        "Chat erfordert separaten Chat-Server (Annahme aus Forenbeiträgen)"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ilias.de/en/download-ilias/",
+          "titel": "Download ILIAS 11 (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docu.ilias.de/ilias.php?baseClass=ilrepositorygui&cmd=viewThread&cmdClass=ilObjForumGUI&cmdNode=x7%3An8&pos_pk=0&ref_id=1875&thr_pk=3270",
+          "titel": "Thread: Ilias Chat Server, wie Installation? (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K05": {
+      "bewertung": 3,
+      "befund": "Fakt: Kurs-Badges werden automatisch vergeben, sobald ein definierter Lernfortschrittsstatus erreicht ist; alle Lernfortschrittsmodi werden unterstützt. ILIAS 9 überarbeitete Badges optisch. Feature-Wiki-Seite zu Open Badges vorhanden. Nicht verifiziert: Ranglisten, Punkte, Level. Bewertung: Badges solide, weitergehende Gamification nicht belegt.",
+      "staerken": [
+        "Automatische Badge-Vergabe nach Lernfortschritt",
+        "Open-Badges-Bezug im Kern"
+      ],
+      "schwaechen": [
+        "Keine Ranglisten oder Punktesysteme belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://docu.ilias.de/go/blog/3439/518",
+          "titel": "Badges in ILIAS, ILIAS-Blog (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docu.ilias.de/ilias.php?baseClass=ilwikihandlergui&cmd=preview&cmdClass=ilWikiPageGUI&cmdNode=14a%3Aru%3A14d&page=Open_Badges&ref_id=1357&wpg_id=3347",
+          "titel": "Feature Wiki: Open Badges (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K06": {
+      "bewertung": 3,
+      "befund": "Fakt: Lernfortschritt pro Objekt und Kurs, Lernzieltabellen mit Lernfortschrittsstatus je Kurselement, in ILIAS 11 optional Fortschrittsbalken mit prozentualer Kursabschlussquote; Testauswertung pro Teilnehmer oder Frage. Nicht verifiziert: organisationsweite Dashboards, Berichtsgenerator, xAPI-LRS-Auswertungen. Bewertung: gute Kurs- und Prüfungsauswertung, schwache Management-Berichte (Annahme).",
+      "staerken": [
+        "Lernfortschritt und Lernziele eng verzahnt",
+        "Fortschrittsbalken in Kursen (ILIAS 11)"
+      ],
+      "schwaechen": [
+        "Keine belegten organisationsweiten Berichte oder Dashboards"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ilias.de/en/download-ilias/",
+          "titel": "Download ILIAS 11 (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docu.ilias.de/goto_docu_blog_3439_163.html",
+          "titel": "Lernziele und Lernfortschritt in Kursen, ILIAS-Blog (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K07": {
+      "bewertung": 2,
+      "befund": "Fakt: Laut Kommentar im ILIAS-Blog (Januar 2025) waren KI-Funktionen für den Kern nicht geplant und im Feature Wiki nicht erfasst. KI-Funktionen kommen über Plugins: SURLABS AIChat (Repository-Objekt mit Chat zu Sprachmodellen wie GPT oder LLaMA, vorgestellt Dezember 2023), AlphaLearn AI Tutor (für ILIAS 11 gelistet), Asyntai AI Chatbot (ILIAS 8 bis 10). Ein Berliner Dienstleister bietet Integration von KI-Werkzeugen an. Nicht verifiziert: KI-Funktionen im Kern von ILIAS 11. Bewertung: KI nur als Ökosystem-Erweiterung.",
+      "staerken": [
+        "Plugin-Ökosystem mit mehreren KI-Erweiterungen",
+        "Kern ohne KI erleichtert Datenschutzbewertung (Bewertung)"
+      ],
+      "schwaechen": [
+        "Keine KI-Funktionen im Kern belegt",
+        "Versionskompatibilität der KI-Plugins uneinheitlich"
+      ],
+      "quellen": [
+        {
+          "url": "https://docu.ilias.de/ilias.php?baseClass=ilrepositorygui&blpg=823&cmd=previewFullscreen&cmdClass=ilBlogPostingGUI&cmdNode=xv%3Alf%3A5b&ref_id=3439",
+          "titel": "ILIAS-Blog: AIChat-Plugin und Kommentare (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docu.ilias.de/ilias.php?baseClass=ilrepositorygui&cmd=listRecords&cmdClass=ilDclRecordListGUI&cmdNode=x7%3Amf%3Aas&ref_id=3342",
+          "titel": "Extending ILIAS by Plug-ins (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K08": {
+      "bewertung": 3,
+      "befund": "Fakt: Vorbedingungen für Objekte, in ILIAS 11 erweitert um Punktbereiche (Mindest- und Höchstprozent schalten unterschiedliche Folgeinhalte frei); zeitgesteuerte Mails (ILIAS 11); Kurs-Badges automatisch nach Lernfortschritt. Nicht verifiziert: Regel-Engine für Pflichtschulungen mit Rezertifizierung und Eskalation. Bewertung: gute didaktische Steuerung, schwächere Compliance-Automatisierung.",
+      "staerken": [
+        "Bedingte Freischaltung nach Testergebnis",
+        "Zeitgesteuerte Kommunikation"
+      ],
+      "schwaechen": [
+        "Keine belegten Workflows für Pflichtschulungen und Rezertifizierung"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ilias.de/en/download-ilias/",
+          "titel": "Download ILIAS 11 (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docu.ilias.de/go/blog/3439/518",
+          "titel": "Badges in ILIAS, ILIAS-Blog (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K09": {
+      "bewertung": 4,
+      "befund": "Fakt: SCORM 1.2 und SCORM 2004, IMS QTI für Tests, IMS LTI zur Einbindung externer Anwendungen, xAPI/cmi5 als unterstützter Standard genannt. ILIAS als LTI-Tool-Provider (dokumentiert für LTI 1.1); LTI-Bereitstellung von xAPI/cmi5-Objekten für LTI 1.3 nur als Vorschlag ohne Testfälle. Shibboleth (SAML über Shibboleth, auch ADFS) und OpenID Connect (seit ILIAS 5.4). ILIAS 12: Test- und Fragenpool-Export auf normalisiertes XML umgestellt, QTI-Export als veraltet markiert. Nicht verifiziert: H5P im Kern, OneRoster, Open Badges 3.0. Bewertung: breite Standardabdeckung, aber QTI-Abkündigung und unklarer LTI-1.3-Stand sind Risiken.",
+      "staerken": [
+        "SCORM 1.2/2004, xAPI/cmi5, LTI im Kern",
+        "Shibboleth/SAML und OpenID Connect",
+        "LTI-Tool-Provider für Kurse, Tests, SCORM"
+      ],
+      "schwaechen": [
+        "QTI-Export ab ILIAS 12 als veraltet markiert",
+        "LTI-1.3-Umfang nicht klar belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ilias.de/en/about-ilias/",
+          "titel": "About ILIAS (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docu.ilias.de/go/wiki/wpage_7920_1357",
+          "titel": "Feature Wiki: LTI xAPI/cmi5 (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docu.ilias.de/goto_docu_wiki_wpage_3775_1357.html",
+          "titel": "Feature Wiki: ILIAS as LTI tool provider (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docu.ilias.de/goto_docu_wiki_wpage_4658_1357.html",
+          "titel": "Feature Wiki: SAML Authentication (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docu.ilias.de/ilias.php?baseClass=ilwikihandlergui&cmd=viewPage&cmdClass=ilobjwikigui&cmdNode=16g%3Arq&ref_id=1357&wpg_id=4827",
+          "titel": "Feature Wiki: OpenID Connect support (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K10": {
+      "bewertung": 2,
+      "befund": "Fakt: Mit ILIAS 10 wurde die Verwaltung von Systemstilen (Skins) in der Oberfläche aus Sicherheitsgründen eingestellt; ILIAS 10 hat zudem eine neue Komponenten- und Verzeichnisstruktur. Nicht verifiziert: Mandantenfähigkeit mehrerer Organisationen in einer Installation (Client-Konzept) im aktuellen Release. Bewertung: White-Label erfordert Eingriffe auf Dateiebene bzw. durch Dienstleister; mandantenfähiger SaaS-Betrieb nicht als Kernfunktion belegt.",
+      "staerken": [
+        "Footer-Linkgruppen frei konfigurierbar (ILIAS 10)"
+      ],
+      "schwaechen": [
+        "Systemstil-Verwaltung in der Oberfläche seit ILIAS 10 entfernt",
+        "Mandantenfähigkeit nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ilias.de/en/?p=3900",
+          "titel": "ILIAS 10 Ankündigung (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docu.ilias.de/go/wiki/wpage_7600_1357",
+          "titel": "Feature Wiki: ILIAS 10 (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K11": {
+      "bewertung": 1,
+      "befund": "Fakt: Die integrierte Shop- und Zahlungsfunktion wurde mit ILIAS 5.2 aufgegeben; angeregt wurde stattdessen eine Plugin-Schnittstelle für Zahlungen. Nicht verifiziert: aktuelle E-Commerce-Plugins. Bewertung: kein E-Commerce im Kern.",
+      "staerken": [],
+      "schwaechen": [
+        "Kein Shop, keine Zahlungsabwicklung im Kern"
+      ],
+      "quellen": [
+        {
+          "url": "https://docu.ilias.de/ilias.php?baseClass=ilwikihandlergui&cmd=preview&cmdClass=ilWikiPageGUI&cmdNode=14x%3Arn%3A150&page=Payment_and_Shop&ref_id=1357",
+          "titel": "Feature Wiki: Payment and Shop (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K12": {
+      "bewertung": 3,
+      "befund": "Fakt: ILIAS liefert eine Vorlage für eine Erklärung zur Barrierefreiheit nach den nationalen Umsetzungen der EU-Richtlinie 2016/2102 (vom Betreiber auszufüllen; nutzergenerierte Inhalte nicht einheitlich barrierefrei). Laut Projektdokumentation werden Hauptreleases jährlich einem BITV-Test unterzogen; ein Prüfbericht für ILIAS 6 (2020) ist verlinkt. Das Entwicklungsprojekt führt einen Accessibility-Prozess auf GitHub. Nicht verifiziert: formale WCAG-Konformitätsstufe, VPAT/ACR, EN-301-549-Bericht für ILIAS 10 oder 11. Bewertung: etablierter Prüfprozess im deutschen Rechtsrahmen, aber kein aktueller öffentlicher Konformitätsbericht gefunden.",
+      "staerken": [
+        "Regelmäßige BITV-Tests der Hauptreleases",
+        "Vorlage für Barrierefreiheitserklärung im Produkt"
+      ],
+      "schwaechen": [
+        "Kein aktueller ACR/VPAT oder EN-301-549-Bericht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.ilias.de/ilias.php?baseClass=ilstartupgui&cmdClass=ilaccessibilitycontrolconceptgui&cmdNode=106%3A20&lang=en",
+          "titel": "Erklärung zur Barrierefreiheit (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docu.ilias.de/goto_docu_wiki_wpage_6173_1357.html",
+          "titel": "Feature Wiki: BITV 2.0 test 2021 (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K13": {
+      "bewertung": 4,
+      "befund": "Fakt: Träger ist der gemeinnützige ILIAS open source e-Learning e.V. mit Sitz in Köln. ILIAS wird selbst betrieben oder über Dienstleister gehostet, darunter Leifos (Köln, Hosting, Updates, Serveradministration) und Premium-Partner Databay (Hosting einer Hochschul-Verbundplattform). Nicht verifiziert: AVV-Muster, Subprozessorlisten und Rechenzentrumsstandorte der einzelnen Dienstleister. Bewertung: Datenhoheit durch Selbsthosting und deutsche Dienstleister gut erreichbar; Qualität hängt vom gewählten Betreiber ab.",
+      "staerken": [
+        "Selbsthosting ohne Herstellerbindung",
+        "Deutsche Hosting-Dienstleister im Ökosystem"
+      ],
+      "schwaechen": [
+        "Kein einheitliches AVV- und Subprozessor-Angebot des Projekts (Annahme)"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ilias.de/en/",
+          "titel": "ILIAS, Startseite (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ilias.de/en/lms-ilias-professional-support/",
+          "titel": "Professional ILIAS Support (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docu.ilias.de/ilias.php?baseClass=ilrepositorygui&blpg=831&cmd=previewFullscreen&cmdClass=ilBlogPostingGUI&cmdNode=xv%3Alf%3A5b&ref_id=3439",
+          "titel": "ILIAS-Blog: Hochschulverbund bei Databay (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K14": {
+      "bewertung": 5,
+      "befund": "Fakt: ILIAS ist freie Software unter der GNU General Public License; Sekundärquellen nennen GPL-3.0, die genaue Version ist in dieser Analyse nicht aus Primärquelle verifiziert. Weiterentwicklung über den Verein, dessen Mitglieder Mitsprache haben. Bewertung: kein Hersteller-Lock-in; Daten und Code vollständig beim Betreiber.",
+      "staerken": [
+        "GPL-lizenziert, vereinsgetragen",
+        "Kein Hersteller-Lock-in"
+      ],
+      "schwaechen": [
+        "Plugins und Dienstleister-Anpassungen können faktische Abhängigkeiten erzeugen (Annahme)"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ilias.de/en/",
+          "titel": "ILIAS, Startseite (Seitenauszug)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/ILIAS",
+          "titel": "ILIAS, Wikipedia (Sekundärquelle)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K15": {
+      "bewertung": 3,
+      "befund": "Fakt: Software lizenzkostenfrei. Vereinsmitgliedschaft laut Seitenauszug von ilias.de mit Jahresbeiträgen für private Mitglieder, institutionelle Mitglieder und Dienstleister; konkrete Beträge (70, 4.000 bzw. 10.000 Euro) ohne Seitendatum, daher nicht verifiziert. Hosting- und Supportpreise der Dienstleister nicht öffentlich verifiziert. Bewertung: niedrige Einstiegskosten, aber Gesamtkosten hängen von Betrieb und Dienstleistern ab und sind nicht transparent.",
+      "staerken": [
+        "Keine Lizenzkosten"
+      ],
+      "schwaechen": [
+        "Keine öffentlichen Hosting-Preise der Dienstleister belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ilias.de/en/",
+          "titel": "ILIAS, Startseite (Seitenauszug)",
+          "datum": "2026-11-14"
+        }
+      ]
+    }
+  },
+  "besondere_features": [
+    {
+      "feature": "Test und Assessment mit verzweigten Lernwegen",
+      "beschreibung": "Umfangreiches Prüfungsmodul; ab ILIAS 11 schalten Punktbereiche unterschiedliche Folgeinhalte frei, anonyme Bewertung per Berechtigung.",
+      "quelle": "https://www.ilias.de/en/download-ilias/",
+      "relevant_fuer_zielgruppe": "Hochschulen, Schulen, Bildungsanbieter"
+    },
+    {
+      "feature": "BITV-Prüfprozess je Hauptrelease",
+      "beschreibung": "Jährliche BITV-Tests und Vorlage für Barrierefreiheitserklärung nach EU-Richtlinie 2016/2102.",
+      "quelle": "https://docu.ilias.de/goto_docu_wiki_wpage_6173_1357.html",
+      "relevant_fuer_zielgruppe": "Öffentliche Hand, Hochschulen"
+    },
+    {
+      "feature": "WOPI-Editor",
+      "beschreibung": "Bearbeitung von Office-Dokumenten direkt im Browser seit ILIAS 10.",
+      "quelle": "https://www.ilias.de/en/?p=3900",
+      "relevant_fuer_zielgruppe": "Hochschulen, Unternehmen, öffentliche Hand"
+    },
+    {
+      "feature": "Glossar mit Karteikarten",
+      "beschreibung": "Überarbeitete Glossaransichten und Karteikartenfunktion seit ILIAS 10.",
+      "quelle": "https://www.ilias.de/en/?p=3900",
+      "relevant_fuer_zielgruppe": "Schulen, Hochschulen"
+    },
+    {
+      "feature": "Vereinsgetragene Roadmap",
+      "beschreibung": "Mitglieder des Trägervereins haben Mitsprache bei der Weiterentwicklung; Feature Wiki als öffentlicher Planungsprozess.",
+      "quelle": "https://www.ilias.de/en/",
+      "relevant_fuer_zielgruppe": "Hochschulen, öffentliche Hand, Verbände"
+    }
+  ],
+  "nicht_erreichbar": [
+    "https://www.ilias.de/",
+    "https://docu.ilias.de/go/lm/35"
+  ]
+}

@@ -1,0 +1,1736 @@
+{
+ "kategorie": "K07 Authentifizierung, Einschreibung, E-Commerce (Epics E16, E22)",
+ "stand": "2026-11-14",
+ "kern_abdeckung": "Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt): Authentifizierung auth_manual, auth_email (Selbstregistrierung mit Bestätigung, Domain-Regeln, digitale Volljährigkeit), auth_ldap, auth_db, auth_oauth2 mit tool_oauth2 (OIDC-Dienste mit Discovery), auth_shibboleth (nur mit Shibboleth-SP im Webserver), auth_lti, auth_webservice, auth_nologin; MFA tool_mfa mit Faktoren admin, auth, capability, cohort, email, grace, iprange, nosetup, role, sms (Gateways aws und modica), token, totp, webauthn; Richtlinien tool_policy. Einschreibung: enrol_manual, enrol_self (Schlüssel, Platzlimit, ohne Warteliste), enrol_cohort, enrol_meta, enrol_guest, enrol_category, enrol_database, enrol_flatfile, enrol_imsenterprise, enrol_ldap, enrol_lti, enrol_fee, enrol_paypal (veraltet), tool_uploaduser, tool_cohortroles. E-Commerce: core_payment mit enrol_fee und einzigem Gateway payment/gateway/paypal; kein Warenkorb, keine Gutscheine, Steuersätze oder Rechnungen. Lücken: SAML2-SP ohne Webserver-Modul, MFA-Wiederherstellungscodes, Attribut-zu-Kohorte-Mapping, EU-Zahlungsanbieter, Warteliste, Shop-Funktionen, SCIM. Epic E22 (Pakete, Limits, Abrechnung, E-Rechnung, PSP für das SaaS-Abo) ist laut stories.csv vollständig Komponente 'SaaS' und wird außerhalb von Moodle umgesetzt (Billing-System, Kundenportal, Steuerkonsole E14); keine Moodle-Plugins dafür bewertet. Ergänzung Prüfung 2026-11-14: US-E16-013 (Should, R2, Lesender Zugang für Erziehungsberechtigte) wird über den Kern abgedeckt (Rollenzuweisung im Nutzerkontext, blocks/mentees laut kern-plugins-moodle-5.3.1.txt) und als Preset Elternrolle umgesetzt; AK4 (Ende bei Volljährigkeit) braucht einen kleinen Task, der in Phase 3 der Preset-Umsetzung zugeordnet wird (nicht als Plugin bewertet).",
+ "bewertungen": [
+  {
+   "komponente": "auth_oauth2",
+   "name": "OAuth 2 / OpenID Connect (Kern) mit tool_oauth2",
+   "kategorie": "Authentifizierung (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Kernbestandteil, in kern-plugins-moodle-5.3.1.txt)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Kern)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kernkomponente, Sicherheitsupdates über Moodle-Releases. WebSearch nennt Kern-CVEs im OAuth2-Umfeld, z. B. CVE-2024-45690 (IDOR beim Löschen OAuth2-verknüpfter Konten) und CVE-2025-67852 (Open Redirect im OAuth-Login-Flow, betroffene Komponente in den Snippets nicht genannt). Behebung über reguläre Kern-Updates, Details nicht verifiziert (MSA/NVD gesperrt).",
+    "quelle": "https://www.cybersecurity-help.cz/vdb/vulns/124629/ (Snippet), https://research.averlon.ai/vulnerability-intelligence/cve/CVE-2019-14880 (Snippet), WebSearch 2026-11-14"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Login-Buttons werden über die Core-Login-Seite ausgegeben, die das Theme (Boost-Child) rendert; Barrierefreiheit hängt am Theme (US-E01-001). Einschätzung: unkritisch.",
+   "performance": "Redirect-Flow ohne Zusatzlast; Discovery und Token-Abruf je Login (Annahme, nicht gemessen).",
+   "codequalitaet": "Kerncode mit Kern-Testabdeckung (nicht separat ausgewertet).",
+   "kern_ueberschneidung": "Ist Kern. Deckt generische OIDC-Provider mit Discovery-Endpunkt (Keycloak, Entra ID, Nextcloud) als benutzerdefinierten OAuth2-Dienst ab.",
+   "entscheidung": "A",
+   "begruendung": "Fakt: auth_oauth2 und tool_oauth2 sind in Moodle 5.3.1 enthalten. Annahme: Discovery-Konfiguration erfüllt US-E16-002/AK1. Nicht verifiziert: ob der Login-Flow PKCE nutzt und nonce prüft (AK2) sowie RP-initiated Logout (AK3); MoodleDocs zu PKCE nur für das neue 5.3-Feature 'OAuth 2 clients' (Moodle als Server) laut WebSearch-Snippet, nicht für auth_oauth2. Empfehlung: Kern nutzen, Lücken per Code-Review des Kerns in Phase 3 klären und als Upstream-Beitrag (MDL-Ticket) schließen, nicht per Fork. Prüferhinweis 2026-11-14: tool_oauth2 bietet Vorlagen für Google, Facebook und Microsoft. Gemäß US-E16-011 (Won't, AK1) dürfen die Standard-Presets keinen Social-Login vorkonfigurieren; generische OIDC-Dienste bleiben kundenseitig konfigurierbar.",
+   "story_ids": [
+    "US-E16-002",
+    "US-E01-002",
+    "US-E16-014",
+    "US-E16-011"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "keine (Kern, GPL)",
+   "upstream_option": "Falls PKCE/nonce/RP-Logout fehlen: Patch an Moodle HQ (tracker.moodle.org), Learnteq trägt Entwicklung; Übergangsweise kein Fork des Kerns (Clean Core).",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "tool_mfa",
+   "name": "Multi-Faktor-Authentifizierung (Kern) mit Faktoren totp, webauthn, email, auth, role, cohort, iprange, token, grace, sms u. a.",
+   "kategorie": "Authentifizierung (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Kernbestandteil, in kern-plugins-moodle-5.3.1.txt)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Kern)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch nennt CVE-2025-3634 (Selbsteinschreibung trotz aktivierter MFA ohne alle Prüfungen möglich, Kern, mittlerer Schweregrad), Behebung per Kern-Update; Details nicht verifiziert.",
+    "quelle": "https://www.rapid7.com/db/vulnerabilities/cve-2025-3634/ (Snippet, WebSearch 2026-11-14)"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Core-Formulare; WebAuthn und TOTP-Einrichtung mit QR-Code brauchen Textalternative (Secret im Klartext wird angezeigt, Annahme aus Kernverhalten, nicht geprüft).",
+   "performance": "vernachlässigbar (Annahme).",
+   "codequalitaet": "Kerncode (seit Moodle 4.3 im Kern, vorher Catalyst-Plugin tool_mfa lt. API max 4.2).",
+   "kern_ueberschneidung": "Ist Kern. factor_sms nutzt Kern-SMS-Gateways (sms/gateway/aws, sms/gateway/modica), beide Drittlandsanbieter (Annahme zum Sitz) und im Preset souverän zu deaktivieren.",
+   "entscheidung": "A",
+   "begruendung": "Fakt: tool_mfa mit totp, webauthn, role, auth und cohort in 5.3.1 enthalten. Damit sind US-E16-006/AK1 (Erzwingen für Admins/Manager über factor_role) und weitgehend AK3 (factor_auth wertet SSO-Anmeldung als Faktor) per Preset abbildbar. Lücke: Kein Faktor für einmalige Wiederherstellungscodes in der Kernliste (AK2), daher Eigenentwicklung neu:factor_recoverycodes. AK3 mit acr/AuthnContext-Prüfung statt pauschaler Anerkennung ist Teil von neu:local_ssoassistent.",
+   "story_ids": [
+    "US-E16-006",
+    "US-E19-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "keine",
+   "upstream_option": "Recovery-Code-Faktor als Kern-Faktor vorschlagen (Upstream first).",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "auth_email",
+   "name": "E-Mail-Selbstregistrierung (Kern) mit Bestätigungsmail, allowemailaddresses und agedigitalconsentverification, tool_policy",
+   "kategorie": "Authentifizierung (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Kernbestandteil, in kern-plugins-moodle-5.3.1.txt)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Kern)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine komponentenspezifische Meldung recherchiert; Kern-Updates.",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Registrierungsformular im Core-Formular-Framework, Gestaltung durch Theme (US-E01-001).",
+   "performance": "unkritisch (Annahme).",
+   "codequalitaet": "Kerncode.",
+   "kern_ueberschneidung": "Ist Kern: Double-Opt-in per Bestätigungslink, Domain-Allowlist/-Blocklist (allowemailaddresses/denyemailaddresses), Prüfung der digitalen Volljährigkeit, Richtlinien über tool_policy.",
+   "entscheidung": "A",
+   "begruendung": "Fakt: alle genannten Funktionen sind Kerneinstellungen in 5.3.1 (Komponentenliste). Empfehlung: Preset Selbstregistrierung in der Steuerkonsole statt Plugin.",
+   "story_ids": [
+    "US-E16-004",
+    "US-E16-012",
+    "US-E19-016"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "keine",
+   "upstream_option": "n/a",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "auth_ldap",
+   "name": "LDAP-Authentifizierung und Sync (Kern) mit enrol_ldap",
+   "kategorie": "Authentifizierung (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Kernbestandteil, in kern-plugins-moodle-5.3.1.txt)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Kern)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine komponentenspezifische Meldung recherchiert.",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "nur Admin-Konfiguration (Core-Formulare).",
+   "performance": "Sync per Scheduled Task; Ziel 10.000 Einträge unter 15 Minuten (US-E16-003/AK2) ist zu messen (nicht verifiziert).",
+   "codequalitaet": "Kerncode.",
+   "kern_ueberschneidung": "Ist Kern: Konto-Sync, Sperren statt Löschen (removeuser-Einstellung), LDAPS/StartTLS.",
+   "entscheidung": "A",
+   "begruendung": "Kern deckt AK1 bis AK3 weitgehend ab; die Sperre unverschlüsselter Verbindungen (AK1) und LDAP-Gruppe zu Kohorte sind nicht Kernumfang (Annahme), Gruppen-zu-Kohorten-Sync als offener Punkt. In der SaaS nur bei erreichbarem Verzeichnis sinnvoll (Story-Hinweis).",
+   "story_ids": [
+    "US-E16-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "keine",
+   "upstream_option": "Gruppen-Sync ggf. als Kernbeitrag statt Drittplugin.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "enrol_fee",
+   "name": "Zahlungs-Subsystem (core_payment) mit enrol_fee und paygw_paypal (Kern)",
+   "kategorie": "E-Commerce (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Kernbestandteil, in kern-plugins-moodle-5.3.1.txt)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Kern)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine komponentenspezifische Meldung recherchiert.",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Zahlungsauswahl-Modal aus dem Kern; PSP-Seiten liegen außerhalb der Verantwortung (Annahme).",
+   "performance": "unkritisch.",
+   "codequalitaet": "Kerncode.",
+   "kern_ueberschneidung": "Ist Kern: Preis je Kurs, Zahlungskonten, Gateway-Plugin-Typ paygw, Einschreibung nach Zahlung. Einziges Kern-Gateway ist PayPal (payment/gateway/paypal). Keine Gutscheine, Rechnungen, Steuersätze, Warenkorb.",
+   "entscheidung": "A",
+   "begruendung": "Fakt: core_payment und enrol_fee bilden die Basis für US-E16-007; alle Gateways in diesem Bericht setzen darauf auf (Clean Core). EU-PSP fehlen im Kern und kommen als paygw-Plugins hinzu. Rechnungen/Gutscheine/OSS (US-E16-008) fehlen im Kern.",
+   "story_ids": [
+    "US-E16-007",
+    "US-E16-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "keine",
+   "upstream_option": "n/a",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "enrol_self",
+   "name": "Kern-Einschreibemethoden enrol_self, enrol_cohort, enrol_meta, enrol_guest, enrol_manual, enrol_category sowie tool_uploaduser, tool_cohortroles",
+   "kategorie": "Einschreibung (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Kernbestandteil, in kern-plugins-moodle-5.3.1.txt)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Kern)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch nennt CVE-2025-3634 (Self-Enrolment-Bypass bei aktivierter MFA, Kern, behoben per Update) und CVE-2026-119554 (SQL-Injection in enrol_database bis 5.3.0, Kern). Details nicht verifiziert.",
+    "quelle": "https://www.rapid7.com/db/vulnerabilities/cve-2025-3634/ und https://stack.watch/vuln/CVE-2026-119554/ (Snippets, WebSearch 2026-11-14)"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Core-Formulare, je Methode eigene Seite (Bedienhürde laut US-E16-005, keine A11y-Lücke bekannt).",
+   "performance": "enrol_cohort-Sync per Event/Cron (AK2 5 Minuten plausibel, nicht gemessen).",
+   "codequalitaet": "Kerncode.",
+   "kern_ueberschneidung": "Ist Kern. Selbsteinschreibung mit Schlüssel und Platzlimit (ohne Warteliste), Kohorten-, Meta-, Gast- und manuelle Einschreibung, CSV-Upload mit Kurseinschreibung (tool_uploaduser), Rollen im Nutzerkontext über Kohorten (tool_cohortroles).",
+   "entscheidung": "A",
+   "begruendung": "Funktional ausreichend; nur die gemeinsame Oberfläche fehlt (US-E16-005), dafür Eigenentwicklung neu:local_enrolassistent, die ausschließlich Kernmethoden anlegt (AK3).",
+   "story_ids": [
+    "US-E16-005",
+    "US-E16-014",
+    "US-E11-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "keine",
+   "upstream_option": "n/a",
+   "mvp": true,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "auth_saml2",
+   "name": "SAML2 Single sign on",
+   "kategorie": "Authentifizierung (SAML2-SSO)",
+   "installationen": {
+    "wert": 4796,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+    "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Catalyst IT (Brendan Heywood, Rossco Hellmans) lt. https://marketplace.moodle.com/plugins/auth_saml2, Abruf 2026-11-14",
+   "pflege": {
+    "letztes_release": "2026-04-02",
+    "letzter_commit": "2026-10-29",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 84/84 PHP-Dateien; Lizenzdatei: keine; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "GitHub-Repo: keine veröffentlichten Security Advisories, keine SECURITY.md (abgerufen 2026-11-14). WebSearch findet CVE-2022-39183 (Open Redirect, 'Moodle Plugin - SAML Auth', CVSS 6.1 lt. Snippet); Zuordnung zu auth_saml2 oder zum veralteten auth_saml nicht verifiziert. Mitgeliefertes SimpleSAMLphp (LGPL) muss mit dessen eigenen Sicherheitsmeldungen aktuell gehalten werden (Annahme zum Prozess).",
+    "quelle": "https://github.com/catalyst/moodle-auth_saml2/security; https://www.cvelogic.com/cve/CVE-2022-39183 (Snippet); WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Login-Button über Core-Login-Seite (Theme); IdP-Auswahlseite bei mehreren IdPs ist Plugin-Template, nicht geprüft. Einschätzung: geringes Risiko.",
+   "performance": "Metadaten-Refresh per Scheduled Task; SimpleSAMLphp-Session-Store in DB-Tabelle auth_saml2_kvstore (Fakt aus install.xml), Wachstum bei vielen Logins zu beobachten (Annahme).",
+   "codequalitaet": "16 PHPUnit-Dateien, 7 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 84/84, requires 2025040400, Drittbibliotheken: SP metadata (); Composer (); Composer Patches (BSD); SimpleSamlPHP (LGPL), CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14). Standardzweig MOODLE_500_STABLE mit $plugin->supported = [500, 501]; kein Zweig für 5.2/5.3 auf GitHub (git ls-remote 2026-11-14). Tabellen auth_saml2_idps und auth_saml2_kvstore trotz null_provider (kvstore speichert SimpleSAMLphp-Sitzungsdaten, Personenbezug zu prüfen). Prüfer 2026-11-14: version.php auf GitHub bestätigt ($plugin->supported = [500, 501], requires 2025040400); auth_saml2_kvstore hat die Felder type, k, value, expire (keine userid-Spalte, value kann Sitzungs- und Assertion-Daten enthalten).",
+   "kern_ueberschneidung": "Kern hat nur auth_shibboleth (benötigt Shibboleth-SP im Webserver, für mandantenfähiges Kubernetes-Hosting ungeeignet, Annahme). Keine native SAML2-SP-Implementierung im Kern.",
+   "entscheidung": "B",
+   "begruendung": "Fakt: kostenlos, GPL-Header 84/84, SimpleSAMLphp LGPL (GPL-kompatibel), CI mit 16 PHPUnit- und 7 Behat-Dateien, letzter Commit 2026-10-29, 4796 Sites. Defizite: API-Support nur 5.0 und 5.1, null_provider trotz kvstore. Empfehlung: bündeln (De-facto-Standard, Must-MVP US-E16-001), Bedingung ist ein Upstream-Beitrag für 5.2/5.3 und eine Privacy-Prüfung vor Release. Prüferhinweis 2026-11-14: B ist nur über das Kriterium \"aktive Pflege\" (letzter Commit 2026-10-29) zulässig, da die API keine 5.2/5.3-Freigabe listet. Bedingungen vor Auslieferung auf 5.2/5.3: (1) Portierung upstream gemergt oder von Learnteq als Pull Request eingereicht und in eigener CI auf 5.2/5.3 grün, (2) Privacy-Bewertung des kvstore dokumentiert und ggf. Provider upstream ergänzt. Ohne Erfüllung bis zum MVP-Schnitt ist US-E16-001 (Must) gefährdet; es gibt im Verzeichnis keine Alternative mit 5.x-Support (auth_saml2sso, auth_onelogin_saml, auth_saml ohne 5.x laut API).",
+   "story_ids": [
+    "US-E16-001",
+    "US-E01-002",
+    "US-E16-014"
+   ],
+   "aufwand_pt": 6,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPL plus LGPL (SimpleSAMLphp) und BSD (Composer Patches): mit GPLv3-Distribution vereinbar; Drittlizenzen in NOTICE aufführen.",
+   "upstream_option": "Zusammenarbeit mit Catalyst: Portierung/Tests für 5.2 und 5.3 als Pull Request (Schätzung 4 PT), Privacy-Provider für kvstore klären (Schätzung 2 PT). Kein Fork.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "auth_oidc",
+   "name": "OpenID Connect Authentication",
+   "kategorie": "Authentifizierung (OIDC-SSO)",
+   "installationen": {
+    "wert": 10860,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Microsoft (Repo Microsoft/moodle-auth_oidc, Teil der o365-moodle-Suite; lt. API 2026-11-14)",
+   "pflege": {
+    "letztes_release": "2026-11-05",
+    "letzter_commit": "2026-11-05",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 74/74 PHP-Dateien; Lizenzdatei: GPL-3.0; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "GitHub-Repo: keine veröffentlichten Security Advisories, SECURITY.md vorhanden (abgerufen 2026-11-14). Schwesterplugin local_o365 derselben Suite: CVE-2026-54733 (Authentifizierungs-Bypass durch ungeprüfte JWT-Signatur am Teams-SSO-Endpunkt, CVSS 4.0 9.3, behoben in 4.5.6, 5.0.5, 5.1.1, veröffentlicht 2026-07-16 lt. Snippets); auth_oidc in den Quellen nicht als betroffen genannt.",
+    "quelle": "https://github.com/Microsoft/moodle-auth_oidc/security; https://stack.watch/vuln/CVE-2026-54733/ (Snippet); WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Login-Button über Core-Login-Seite; keine eigenen Frontend-Templates mit AMD (amd: nein). Einschätzung: geringes Risiko.",
+   "performance": "unkritisch (Annahme).",
+   "codequalitaet": "10 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 74/74, requires 2026100500, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Hoch: Kern-auth_oauth2 unterstützt benutzerdefinierte OIDC-Dienste mit Discovery. auth_oidc ist auf Entra ID optimiert und Teil der Microsoft-Suite.",
+   "entscheidung": "A",
+   "begruendung": "Fakt: technisch bündelbar (5.0 bis 5.3, metadata-Provider, CI, Header 74/74, 10860 Sites). Empfehlung: nicht bündeln, weil der Kern (auth_oauth2) generisches OIDC abdeckt und ein zweiter OIDC-Weg Support- und Sicherheitsfläche verdoppelt. Wiedervorlage, falls Phase 3 zeigt, dass der Kern PKCE/nonce/RP-Logout (US-E16-002/AK2, AK3) nicht leistet und auth_oidc diese erfüllt (nicht verifiziert).",
+   "story_ids": [
+    "US-E16-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "keine (GPL, keine Drittbibliotheken)",
+   "upstream_option": "Bevorzugt Kernbeitrag zu auth_oauth2; auth_oidc nur als Fallback.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "auth_userkey",
+   "name": "User key authentication",
+   "kategorie": "Authentifizierung (Schlüssel-Login für Fremdsysteme)",
+   "installationen": {
+    "wert": 2643,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+    "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Catalyst IT (Repo catalyst/moodle-auth_userkey, API 2026-11-14)",
+   "pflege": {
+    "letztes_release": "2025-08-24",
+    "letzter_commit": "2026-09-04",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 17/17 PHP-Dateien; Lizenzdatei: keine; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "CVE-2025-4513: Open Redirect über den Parameter return in /auth/userkey/logout.php, Version 20220819, Schweregrad mittel lt. Snippet; Fix-Stand nicht verifiziert.",
+    "quelle": "https://www.tenable.com/cve/CVE-2025-4513 (Snippet, WebSearch 2026-11-14)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "keine nutzerseitige Oberfläche (Annahme).",
+   "performance": "unkritisch.",
+   "codequalitaet": "3 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 17/17, requires 2017051500, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14). Letztes Release 2022081902 (Versionsnummer), Zweige nur bis MOODLE_405 (git ls-remote 2026-11-14).",
+   "kern_ueberschneidung": "Kein direkter Kernersatz; Webservice-Token und OAuth2-Server (5.3 'OAuth 2 clients') decken Integrationsfälle teilweise.",
+   "entscheidung": "D",
+   "begruendung": "Nur 5.0 laut API, Codestand von 2022, bekannte Open-Redirect-Meldung, kein Story-Bezug. Schlüssel-Logins aus Fremdsystemen widersprechen dem SSO-Ansatz (SAML2/OIDC).",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine",
+   "upstream_option": "keine",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "auth_edwiserbridge",
+   "name": "Edwiser Bridge - The #1 WordPress Moodle Integration plugin to sell Moodle courses via WooCommerce",
+   "kategorie": "Authentifizierung/E-Commerce (WordPress-WooCommerce-Brücke)",
+   "installationen": {
+    "wert": 2152,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "WisdmLabs (Repo WisdmLabs/moodle-auth_edwiserbridge, API 2026-11-14)",
+   "pflege": {
+    "letztes_release": "2026-05-14",
+    "letzter_commit": "2026-11-12",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 55/55 PHP-Dateien; Lizenzdatei: keine; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Die WordPress-Gegenstelle Edwiser Bridge hatte mehrere CVEs, u. a. CVE-2024-4186 (Authentifizierungs-Bypass, CVSS 9.8, bis 3.0.5) sowie SQL-Injection und SSRF lt. Wordfence. Für das Moodle-Plugin keine Meldung gefunden (nicht verifiziert).",
+    "quelle": "https://www.wordfence.com/threat-intel/vulnerabilities/wordpress-plugins/edwiser-bridge; https://cve.report/CVE-2024-4186 (Snippets, WebSearch 2026-11-14)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Setup-Wizard-Templates des Plugins nicht geprüft.",
+   "performance": "Synchronisation mit WordPress per Webservice (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 55/55, requires None, Drittbibliotheken: keine, CDN-Verweise: cdnjs.cloudflare, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14). Hinweis: Code liegt im Unterordner edwiserbridge/; das Skript meldet deshalb 'fehlt', tatsächlich existiert edwiserbridge/classes/privacy/provider.php (manuelle Prüfung, Typ nicht ausgewertet). templates/setup_wizard_header.mustache lädt Font Awesome von cdnjs.cloudflare.com. Keine Tests. Prüfer 2026-11-14: edwiserbridge/classes/privacy/provider.php implementiert sowohl null_provider als auch metadata\\provider (widersprüchlich; per raw.githubusercontent.com geprüft). Feld privacy_api \"metadata\" daher nur eingeschränkt belastbar.",
+   "kern_ueberschneidung": "Kern-Zahlungssubsystem deckt Kursverkauf ohne WordPress.",
+   "entscheidung": "D",
+   "begruendung": "Koppelt das Produkt an WordPress/WooCommerce, CDN-Verweis im Template, keine Tests, Sicherheitshistorie der Gegenstelle. Widerspricht Clean Core und souveränem Preset.",
+   "story_ids": [
+    "US-E16-007"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "GPL; WordPress-Gegenstelle separat lizenziert, nicht Teil des Pakets.",
+   "upstream_option": "keine",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "enrol_attributes",
+   "name": "Enrol by user profile fields",
+   "kategorie": "Einschreibung (regelbasiert nach Profilfeldern)",
+   "installationen": {
+    "wert": 1943,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Nicolas Dunand (Repo ndunand/moodle-enrol_attributes, API 2026-11-14)",
+   "pflege": {
+    "letztes_release": "2026-11-12",
+    "letzter_commit": "2026-11-12",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 24/25 PHP-Dateien; Lizenzdatei: keine; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Regel-Editor mit eigenem JS-Baum (nicht geprüft, Tastaturbedienung in Phase 3 testen).",
+   "performance": "Regelauswertung bei Login und per Cron über alle Nutzer; bei großen Mandanten zu messen (Annahme).",
+   "codequalitaet": "1 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 24/25, requires 2022112800, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14). Release-Bezeichnung nennt 'Moodle 4.1-5.2', API listet 5.0 bis 5.3. null_provider plausibel, da Einschreibungen in Kerntabellen liegen (Annahme).",
+   "kern_ueberschneidung": "Kern hat enrol_cohort; regelbasierte Einschreibung nach Profilfeldern fehlt im Kern (dynamische Kohorten nur über Drittplugin tool_dynamic_cohorts).",
+   "entscheidung": "D",
+   "begruendung": "Fakt: technisch bündelbar (kostenlos, GPL, 5.0 bis 5.3, aktiv, CI, 1943 Sites; null_provider plausibel, weil Einschreibungen in Kerntabellen liegen). Prüferkorrektur 2026-11-14: K06 (kategorie-k06) hat enrol_attributes mit D bewertet und tool_dynamic_cohorts plus Kern-enrol_cohort als einzige Regel-Engine für US-E11-001 gewählt (MVP, B). Zwei parallele Regelmechanismen (Kohortenregeln und kursbezogene Profilfeldregeln) widersprechen der Vorgabe des Analysten selbst (\"nur ein Regelmechanismus\") und erschweren die Nachvollziehbarkeit nach US-E11-001/AK1. US-E16-001/AK2 (Gruppe zu Kohorte) deckt neu:local_ssoassistent über Kohorten ab, nicht über dieses Plugin. Empfehlung: nicht bündeln, dokumentierter Fallback falls tool_dynamic_cohorts die 5.2/5.3-Freigabe nicht erhält.",
+   "story_ids": [
+    "US-E11-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "keine (GPL, keine Drittbibliotheken)",
+   "upstream_option": "Keine Bündelung; bei Wechsel der Regel-Engine Testabdeckung per Pull Request beim Maintainer erhöhen (Schätzung 3 PT).",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k06-kompetenzen-programme-compliance.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "enrol_coursecompleted",
+   "name": "Course completed enrolment",
+   "kategorie": "Einschreibung (nach Kursabschluss)",
+   "installationen": {
+    "wert": 4149,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+    "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Renaat Debleu (Repo ewallah/moodle-enrol_coursecompleted; Name nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-06-06",
+    "letzter_commit": "2026-11-10",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 31/31 PHP-Dateien; Lizenzdatei: GPL-3.0; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "nur Kern-Formulare (Annahme).",
+   "performance": "eventbasiert bei Kursabschluss (Annahme).",
+   "codequalitaet": "9 PHPUnit-Dateien, 4 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 31/31, requires 2025100600, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14). Standardzweig: requires 2025100600 und supported [501, 502], d. h. aktueller Code erst ab 5.1; 5.0 nur über ältere Releases (API).",
+   "kern_ueberschneidung": "Kern hat keine Einschreibung bei Abschluss eines anderen Kurses; Programme/Lernpfade über Kursgrenzen sind Thema von K06.",
+   "entscheidung": "D",
+   "begruendung": "Fakt: gute Evidenz (9 PHPUnit, 4 Behat, CI, GPL-3.0-Lizenzdatei, 4149 Sites), 5.0 bis 5.2 laut API. Prüferkorrektur 2026-11-14: Die bisher verknüpfte Story US-E07-007 (Lernplan-Vorlagen für Kohorten) hat keinen Bezug zu Einschreibung nach Kursabschluss; passend ist US-E07-005 (Programme über mehrere Kurse). K06 bewertet das Plugin für US-E07-005 mit D, weil die dort gewählte Programmlösung Kursketten abdeckt; eine abweichende B-Entscheidung in K07 wäre widersprüchlich. Dokumentierter Fallback, falls die Programmlösung entfällt.",
+   "story_ids": [
+    "US-E07-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "keine",
+   "upstream_option": "Bei Reaktivierung als Fallback: 5.3-Support beim Maintainer per Pull Request beitragen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k06-kompetenzen-programme-compliance.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "enrol_autoenrol",
+   "name": "AutoEnrol",
+   "kategorie": "Einschreibung (automatisch beim Kursaufruf)",
+   "installationen": {
+    "wert": 5923,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+    "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Roberto Pinna (Repo bobopinna/moodle-enrol_autoenrol; Name nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2025-03-14",
+    "letzter_commit": "2026-08-21",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 26/26 PHP-Dateien; Lizenzdatei: keine; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "nicht geprüft.",
+   "performance": "unkritisch (Annahme).",
+   "codequalitaet": "2 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 26/26, requires 2018051700.00, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14). API: keine 5.x-Version freigegeben (max 4.5, Release 2025-03-14), letzter Commit 2026-08-21.",
+   "kern_ueberschneidung": "Hoch: enrol_self, enrol_guest, enrol_cohort und Kategorie-/Kohortenregeln decken die meisten Fälle.",
+   "entscheidung": "D",
+   "begruendung": "Keine 5.x-Freigabe in der API, kein CI, Funktion weitgehend durch Kern plus enrol_attributes abgedeckt. Trotz 5923 Sites nicht bündeln.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine",
+   "upstream_option": "keine",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_bulkenrol",
+   "name": "User bulk enrolment",
+   "kategorie": "Einschreibung (Massen-Einschreibung per E-Mail-Liste)",
+   "installationen": {
+    "wert": 3105,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+    "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Moodle an Hochschulen e.V. (Repo moodle-an-hochschulen/moodle-local_bulkenrol, API 2026-11-14)",
+   "pflege": {
+    "letztes_release": "2026-11-10",
+    "letzter_commit": "2026-11-10",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 11/11 PHP-Dateien; Lizenzdatei: GPL-3.0; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Kursseiten-Formular aus Core-Bausteinen (Annahme); Behat-Tests vorhanden.",
+   "performance": "unkritisch.",
+   "codequalitaet": "1 PHPUnit-Dateien, 3 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 11/11, requires 2026100500, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Teilweise: tool_uploaduser erlaubt CSV-Einschreibung nur für Admins; Lehrende können im Kern nur einzeln manuell einschreiben.",
+   "entscheidung": "B",
+   "begruendung": "Kostenlos, GPL-3.0, 5.0 bis 5.3, sehr aktuell (Release 2026-11-10), CI und Behat, deutscher Verein als Maintainer, 3105 Sites. Erleichtert Lehrenden die Einschreibung ohne Admin.",
+   "story_ids": [
+    "US-E16-005"
+   ],
+   "aufwand_pt": 1,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "keine",
+   "upstream_option": "Mitgliedschaft/Zusammenarbeit mit Moodle an Hochschulen e.V. prüfen (gemeinsame Pflege mehrerer Plugins).",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "local_mass_enroll",
+   "name": "Mass enrolments",
+   "kategorie": "Einschreibung (CSV-Massen-Einschreibung)",
+   "installationen": {
+    "wert": 1722,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Sebsoft BV / Rogier van Dongen (Repo rogiervandongen/moodle-local_mass_enroll; lt. API)",
+   "pflege": {
+    "letztes_release": "2025-12-09",
+    "letzter_commit": "2026-07-09",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 21/21 PHP-Dateien; Lizenzdatei: GPL-3.0; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "nicht geprüft.",
+   "performance": "unkritisch.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 21/21, requires 2023100900, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Hoch: tool_uploaduser (Kern) und local_bulkenrol decken die Funktion.",
+   "entscheidung": "D",
+   "begruendung": "Nur 5.0 und 5.1, keine Tests, kein CI; Doppelung zu local_bulkenrol und Kern.",
+   "story_ids": [
+    "US-E16-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine",
+   "upstream_option": "keine",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_cohortrole",
+   "name": "Cohort role synchronization",
+   "kategorie": "Einschreibung/Rollen (Kohorte zu Systemrolle)",
+   "installationen": {
+    "wert": 1630,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Paul Holden (Repo paulholden/moodle-local_cohortrole)",
+   "pflege": {
+    "letztes_release": "2025-10-10",
+    "letzter_commit": "2025-10-16",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 21/21 PHP-Dateien; Lizenzdatei: keine; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "nur Admin-Oberfläche.",
+   "performance": "unkritisch.",
+   "codequalitaet": "2 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 21/21, requires 2022112800, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Teilweise: tool_cohortroles (Kern) vergibt Rollen im Nutzerkontext an Kohorten, enrol_cohort Kursrollen; Systemrollen per Kohorte fehlen im Kern.",
+   "entscheidung": "A",
+   "begruendung": "Für US-E16-014 (Rolle der Führungskraft im Nutzerkontext) reicht tool_cohortroles bzw. direkte Rollenzuweisung durch neu:local_ssoassistent. Nur 5.0/5.1 laut API, letzte Aktivität 2025-10.",
+   "story_ids": [
+    "US-E16-014"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine",
+   "upstream_option": "keine",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_mergeusers",
+   "name": "Merge user accounts",
+   "kategorie": "Kontenverwaltung (Zusammenführen von Dubletten)",
+   "installationen": {
+    "wert": 3597,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+    "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Jordi Pujol-Ahulló (Repo jpahullo/moodle-tool_mergeusers; Name nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-05-27",
+    "letzter_commit": "2026-08-13",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 115/115 PHP-Dateien; Lizenzdatei: keine; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "nur Admin-Oberfläche (nicht geprüft).",
+   "performance": "Zusammenführung schreibt in alle Tabellen mit userid, lange Transaktionen bei großen Konten (Annahme).",
+   "codequalitaet": "39 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 115/115, requires 2024100700, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Keine: Kern bietet kein Zusammenführen von Konten.",
+   "entscheidung": "B",
+   "begruendung": "Typischer Bedarf bei SSO-Einführung (lokale Konten plus SSO-Konten) und Migration (US-E20-007). Gute Evidenz (39 PHPUnit, CI, metadata-Provider, 3597 Sites). Hohe Eingriffstiefe, daher nur für Instanz-Admins und mit Backup-Hinweis.",
+   "story_ids": [
+    "US-E16-001",
+    "US-E20-007"
+   ],
+   "aufwand_pt": 2,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "keine",
+   "upstream_option": "5.3-Freigabe beim Maintainer unterstützen (API nur bis 5.2).",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "enrol_bycategory",
+   "name": "Enrol by Category (enrol_self + waiting list + x)",
+   "kategorie": "Einschreibung (Selbsteinschreibung mit Warteliste)",
+   "installationen": {
+    "wert": 100,
+    "quelle": "https://marketplace.moodle.com/plugins/enrol_bycategory/stats",
+    "datum": "2026-11-14 (Abruf; Datenstand lt. Statistikseite 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Matthias Tykowski lt. https://marketplace.moodle.com/plugins/enrol_bycategory (Repo btucs, Abruf 2026-11-14)",
+   "pflege": {
+    "letztes_release": "2026-07-27",
+    "letzter_commit": "2026-07-23",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 44/44 PHP-Dateien; Lizenzdatei: GPL-3.0; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "nicht geprüft.",
+   "performance": "Nachrücken per Scheduled Task (Annahme).",
+   "codequalitaet": "6 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 44/44, requires 2024042200, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14). Tabellen enrol_bycategory_waitlist (mit userid) und enrol_bycategory_token trotz null_provider (install.xml): Privacy-Provider fachlich unzureichend. Prüfer 2026-11-14: install.xml per raw.githubusercontent.com bestätigt (enrol_bycategory_waitlist mit Feld userid, enrol_bycategory_token).",
+   "kern_ueberschneidung": "enrol_self hat Platzlimit, aber keine Warteliste.",
+   "entscheidung": "D",
+   "begruendung": "Fakt: einziger aktiver Kandidat mit Warteliste und 5.x-Support (5.0 bis 5.2), GPL-3.0, CI, 6 PHPUnit. Prüferkorrektur 2026-11-14: Der null_provider erklärt fälschlich, dass keine personenbezogenen Daten gespeichert werden, obwohl enrol_bycategory_waitlist userid enthält. Damit fehlt faktisch ein korrekter Privacy Provider (B-Kriterium und Projektregel \"Privacy API in jedem Plugin\"). Entscheidung derzeit D; Neubewertung als B nach gemergtem Upstream-Privacy-Provider und 5.3-Freigabe. US-E16-009 (Could, R2) bleibt bis dahin offen. Korrektur 2026-11-23: Der Privacy Provider ist vollständig (metadata); die frühere Angabe null_provider beruhte auf einem Erkennungsfehler im Evidenz-Skript (Wort nur im Kommentar). Entscheidung unverändert, die übrigen Gründe tragen.",
+   "story_ids": [
+    "US-E16-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "keine",
+   "upstream_option": "Pull Request für Privacy-Provider (Schätzung 2 PT) und 5.3-Tests (Schätzung 2 PT) beim Maintainer; Nachbau nicht nötig.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "enrol_waitlist",
+   "name": "Waitlist enrolment",
+   "kategorie": "Einschreibung (Warteliste)",
+   "installationen": {
+    "wert": 579,
+    "quelle": "https://marketplace.moodle.com/plugins/enrol_waitlist/stats",
+    "datum": "2026-11-14 (Abruf; Datenstand lt. Statistikseite 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "emeneo (Flotter Totte, emeneo Plugins) lt. https://marketplace.moodle.com/plugins/enrol_waitlist, Abruf 2026-11-14",
+   "pflege": {
+    "letztes_release": "2026-07-09",
+    "letzter_commit": "2026-05-12",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 39/43 PHP-Dateien; Lizenzdatei: keine; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "nicht geprüft.",
+   "performance": "nicht bewertet.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 39/43, requires 2024083000, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14). API: keine 5.x-Freigabe (max 4.5).",
+   "kern_ueberschneidung": "enrol_self ohne Warteliste.",
+   "entscheidung": "D",
+   "begruendung": "Keine 5.x-Freigabe, keine Tests, kein CI, GPL-Header nur 39/43. enrol_bycategory ist der bessere Kandidat.",
+   "story_ids": [
+    "US-E16-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Header-Lücken klären",
+   "upstream_option": "keine",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "enrol_gapply",
+   "name": "Enrollment Application",
+   "kategorie": "Einschreibung (Antrag mit Genehmigung)",
+   "installationen": {
+    "wert": 485,
+    "quelle": "https://marketplace.moodle.com/plugins/enrol_gapply/stats",
+    "datum": "2026-11-14 (Abruf; Datenstand lt. Statistikseite 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Sokunthearith Makara lt. https://marketplace.moodle.com/plugins/enrol_gapply, Abruf 2026-11-14",
+   "pflege": {
+    "letztes_release": "2026-09-30",
+    "letzter_commit": "2026-09-30",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 24/24 PHP-Dateien; Lizenzdatei: GPL-3.0; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "DataTables/Select2-Oberflächen; Select2 hat bekannte Tastatur-/Screenreader-Schwächen (Annahme, nicht geprüft).",
+   "performance": "nicht bewertet.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 24/24, requires 2022112800, Drittbibliotheken: DataTables library (MIT); Select2 Library (MIT); Datatables Buttons Extension - Bootstrap 4 (MIT); Datatables Column Visibility Extension (MIT); Datatables HTML5 Export Extension (MIT); Datatables Bootstrap 4 Styling Framework (MIT); Datatables Buttons Extension (MIT); Datatables RowGroup Extension (MIT); Datatables Select Extension (MIT); Datatables Library (MIT); Datatables RowGroup Bootstrap 4 Styling (MIT); JSZip Library (MIT); Datatables Select Bootstrap 4 Styling (MIT); Select2 Library (MIT), CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern hat keine Einschreibung mit Genehmigung.",
+   "entscheidung": "D",
+   "begruendung": "Kein Story-Bezug in Phase 1; keine Tests; viele mitgelieferte JS-Bibliotheken erhöhen Pflege- und A11y-Aufwand. Bei späterem Bedarf neu bewerten.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "MIT-Bibliotheken GPL-kompatibel",
+   "upstream_option": "keine",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "paygw_stripe",
+   "name": "Stripe",
+   "kategorie": "E-Commerce (Zahlungsgateway Stripe)",
+   "installationen": {
+    "wert": 2226,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Alex Morris (Repo alexmorrisnz/moodle-paygw_stripe; Name nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-11-07",
+    "letzter_commit": "2026-11-07",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 76/77 PHP-Dateien; Lizenzdatei: keine; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Checkout auf Stripe-Seite (Annahme, Redirect); Moodle-Seite nur Kern-Modal.",
+   "performance": "Webhook-basiert (Annahme).",
+   "codequalitaet": "15 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 76/77, requires 2024100700, Drittbibliotheken: Stripe PHP bindings (MIT License), CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Ergänzt core_payment (Kern hat nur PayPal).",
+   "entscheidung": "B",
+   "begruendung": "Technisch sehr gut (5.0 bis 5.3, 15 PHPUnit, CI, metadata-Provider, Release 2026-11-07, 2226 Sites), MIT-Bibliothek. Einschränkung: US-E16-007/AK3 verlangt PSP mit Sitz und Verarbeitung in der EU; Stripe ist US-Konzern (Verarbeitung in Drittländern, Annahme). Daher nur optional, im Preset souverän deaktiviert, Aktivierung nach Kundenentscheidung.",
+   "story_ids": [
+    "US-E16-007"
+   ],
+   "aufwand_pt": 2,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Stripe PHP SDK (MIT): GPL-kompatibel, in NOTICE aufführen.",
+   "upstream_option": "Kein Fork nötig; ggf. Behat-Tests beitragen.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "enrol_stripepayment",
+   "name": "Stripe Enrollment",
+   "kategorie": "E-Commerce (Stripe-Einschreibung ohne core_payment)",
+   "installationen": {
+    "wert": 1333,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "DualCube (Repo dualcube/moodle-enrol_stripepayment)",
+   "pflege": {
+    "letztes_release": "2026-09-30",
+    "letzter_commit": "2026-10-15",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 20/20 PHP-Dateien; Lizenzdatei: keine; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "eigene Checkout-Templates (nicht geprüft).",
+   "performance": "nicht bewertet.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 20/20, requires 2025041400, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Hoch: enrol_fee plus paygw_stripe deckt dasselbe über das Kern-Zahlungssubsystem.",
+   "entscheidung": "D",
+   "begruendung": "Umgeht das Kern-Zahlungssubsystem (eigene Enrol-Methode), keine Tests; Doppelung zu paygw_stripe.",
+   "story_ids": [
+    "US-E16-007"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine",
+   "upstream_option": "keine",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "paygw_mollie",
+   "name": "Mollie",
+   "kategorie": "E-Commerce (Zahlungsgateway Mollie, EU)",
+   "installationen": {
+    "wert": 44,
+    "quelle": "https://marketplace.moodle.com/plugins/paygw_mollie/stats",
+    "datum": "2026-11-14 (Abruf; Datenstand lt. Statistikseite 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Sebsoft BV / Rogier van Dongen lt. https://marketplace.moodle.com/plugins/paygw_mollie, Abruf 2026-11-14",
+   "pflege": {
+    "letztes_release": "2025-12-16",
+    "letzter_commit": "2025-12-16",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 13/13 PHP-Dateien; Lizenzdatei: GPL-3.0; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Checkout auf Mollie-Seite (Redirect, Annahme).",
+   "performance": "unkritisch.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 13/13, requires 2024042200, Drittbibliotheken: Mollie (BSD 2-Clause \"Simplified\" License), CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14). version.php: supported [404, 502], API listet nur 5.0 und 5.1. Keine Tests, kein CI.",
+   "kern_ueberschneidung": "Ergänzt core_payment.",
+   "entscheidung": "D",
+   "begruendung": "Fakt: kostenlos, GPL-3.0, metadata-Provider, Mollie-SDK BSD-2; API 2026-11-14 nur 5.0 und 5.1, letztes Release und letzter Commit 2025-12-16 (seit 11 Monaten keine Aktivität), 0 PHPUnit, 0 Behat, kein CI, 44 Sites. Prüferkorrektur 2026-11-14: B-Kriterium \"unterstützt aktuelle Versionen bzw. aktive Pflege\" ist nicht erfüllt (weder 5.2/5.3 noch aktive Pflege). Daher derzeit nicht bündeln. Fachlich bleibt Mollie (Sitz Niederlande, Annahme zur Verarbeitung) für US-E16-007/AK3 interessant: Neubewertung als B, sobald eine 5.2/5.3-Freigabe mit Tests upstream veröffentlicht ist.",
+   "story_ids": [
+    "US-E16-007"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Mollie API Client (BSD-2-Clause): GPL-kompatibel.",
+   "upstream_option": "Zusammenarbeit mit Sebsoft (NL): 5.2/5.3-Freigabe und PHPUnit-Tests als Pull Request (Schätzung 4 PT), ggf. finanzierte Pflege; danach Neubewertung. Kein Fork.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "paygw_novalnet",
+   "name": "Novalnet",
+   "kategorie": "E-Commerce (Zahlungsgateway Novalnet, DE)",
+   "installationen": {
+    "wert": 1,
+    "quelle": "https://marketplace.moodle.com/plugins/paygw_novalnet/stats",
+    "datum": "2026-11-14 (Abruf; Datenstand lt. Statistikseite 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Novalnet AG lt. https://marketplace.moodle.com/plugins/paygw_novalnet, Abruf 2026-11-14",
+   "pflege": {
+    "letztes_release": "2026-08-19",
+    "letzter_commit": "2026-08-19",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 24/24 PHP-Dateien; Lizenzdatei: keine; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Checkout beim PSP (Annahme).",
+   "performance": "unkritisch.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 24/24, requires 2022112809, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14). Keine Tests, kein CI.",
+   "kern_ueberschneidung": "Ergänzt core_payment.",
+   "entscheidung": "B",
+   "begruendung": "Vom PSP selbst gepflegt (plausibler Maintainer), 5.0 bis 5.3, metadata-Provider, GPL-Header vollständig; Novalnet mit Sitz in Deutschland (Annahme, nicht verifiziert). Nur 1 Site, keine Tests: als zweites EU-Gateway für R2 mit eigenem Integrationstest, nicht MVP.",
+   "story_ids": [
+    "US-E16-007"
+   ],
+   "aufwand_pt": 3,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "keine",
+   "upstream_option": "Tests gemeinsam mit Novalnet aufbauen; PSP hat Eigeninteresse an Pflege.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "paygw_bank",
+   "name": "Bank Transference",
+   "kategorie": "E-Commerce (Überweisung/Vorkasse)",
+   "installationen": {
+    "wert": 234,
+    "quelle": "https://marketplace.moodle.com/plugins/paygw_bank/stats",
+    "datum": "2026-11-14 (Abruf; Datenstand lt. Statistikseite 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Carlos Vicente lt. https://marketplace.moodle.com/plugins/paygw_bank, Abruf 2026-11-14",
+   "pflege": {
+    "letztes_release": "2026-11-11",
+    "letzter_commit": "2026-11-12",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 13/17 PHP-Dateien; Lizenzdatei: keine; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "eigene Formulare und Upload für Zahlungsbelege (nicht geprüft).",
+   "performance": "unkritisch.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 13/17, requires 2024092700, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14). Tabelle paygw_bank mit userid trotz null_provider; GPL-Header nur 13/17. Prüfer 2026-11-14: install.xml per raw.githubusercontent.com bestätigt (Tabelle paygw_bank mit userid und usercheck).",
+   "kern_ueberschneidung": "Kern hat keine Zahlung per Überweisung.",
+   "entscheidung": "D",
+   "begruendung": "Fakt: 5.0 bis 5.3, aktiv (Release 2026-11-11), 234 Sites, aber 0 PHPUnit, 0 Behat, GPL-Header nur 13/17, keine Lizenzdatei. Prüferkorrektur 2026-11-14: null_provider trotz Tabelle paygw_bank mit userid, d. h. kein korrekter Privacy Provider; B-Kriterium nicht erfüllt. Entscheidung derzeit D; fachlich sinnvoll für Überweisung auf Rechnung im DACH-B2B-Umfeld (Annahme). Neubewertung als B nach gemergtem Privacy-Provider und geklärten Headern.",
+   "story_ids": [
+    "US-E16-007",
+    "US-E16-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "fehlende GPL-Header in 4 Dateien klären",
+   "upstream_option": "Pull Request Privacy-Provider und Header (Schätzung 3 PT) an UNESCO-IESALC-Repo.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_shopping_cart",
+   "name": "Shopping Cart",
+   "kategorie": "E-Commerce (Warenkorb, Gutscheine, Steuern, Rechnungen)",
+   "installationen": {
+    "wert": 111,
+    "quelle": "https://marketplace.moodle.com/plugins/local_shopping_cart/stats",
+    "datum": "2026-11-14 (Abruf; Datenstand lt. Statistikseite 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Wunderbyte GmbH, David Bogner lt. https://marketplace.moodle.com/plugins/local_shopping_cart, Abruf 2026-11-14",
+   "pflege": {
+    "letztes_release": "2026-11-05",
+    "letzter_commit": "2026-11-05",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 214/214 PHP-Dateien; Lizenzdatei: GPL-3.0; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "GitHub-Repo: keine veröffentlichten Security Advisories, keine SECURITY.md (abgerufen 2026-11-14). WebSearch ohne CVE-Treffer.",
+    "quelle": "https://github.com/Wunderbyte-GmbH/moodle-local_shopping_cart/security; WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "umfangreiche eigene Oberflächen (Warenkorb, Kasse, Historie) und Abhängigkeit local_wunderbyte_table; nicht geprüft, A11y-Audit nötig.",
+   "performance": "13 eigene Tabellen inkl. Ledger und Reservierungen; Last abhängig vom Verkaufsvolumen (Annahme).",
+   "codequalitaet": "53 PHPUnit-Dateien, 23 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 214/214, requires 2024100700, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 1 (Evidenz-Skript 2026-11-14). Pflichtabhängigkeit local_wunderbyte_table (API: 5.0 bis 5.3, 1729 Sites lt. https://marketplace.moodle.com/plugins/local_wunderbyte_table). supported [405, 502]. Treffer 'Inline-Skript' in history_items.mustache ist ein Kommentar (manuelle Prüfung). Nutzt core_payment (classes/shopping_cart/service_provider.php). Keine Kurseinschreibung als Artikel im Plugin selbst (keine enrol-Verweise in classes/, Fakt aus Code-Suche); Artikel liefern andere Plugins, z. B. das kostenpflichtige mod_booking (API).",
+   "kern_ueberschneidung": "Kern hat keinen Warenkorb, keine Gutscheine, Steuerkategorien oder Rechnungsnummern.",
+   "entscheidung": "B",
+   "begruendung": "Einziger gepflegter Kandidat mit Gutscheinen, Steuerkategorien, Rechnungsnummern und Rechnungserzeugung auf Basis des Kern-Zahlungssubsystems; sehr gute Testabdeckung (53 PHPUnit, 23 Behat, CI), GPL-3.0, Maintainer aus Österreich. Für US-E16-008 (Could, R2) bündeln, aber nur zusammen mit Adapter neu:local_shopping_cart_enrol, weil Kurseinschreibung als Artikel fehlt. OSS-Steuer und PDF/A-Rechnungen (AK2, AK3) nicht verifiziert.",
+   "story_ids": [
+    "US-E16-008",
+    "US-E16-007"
+   ],
+   "aufwand_pt": 5,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL-3.0; Abhängigkeit local_wunderbyte_table ebenfalls GPL (API-Eintrag, Lizenz nicht separat geprüft).",
+   "upstream_option": "Zusammenarbeit mit Wunderbyte: Kurs-Artikelanbieter, 5.3-Freigabe und ggf. PDF/A/OSS als Beiträge upstream statt eigener Shop.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "enrol_wallet",
+   "name": "Wallet Enrolment (coupons, payments and all needed restrictions)",
+   "kategorie": "E-Commerce (Guthaben, Gutscheine)",
+   "installationen": {
+    "wert": 183,
+    "quelle": "https://marketplace.moodle.com/plugins/enrol_wallet/stats",
+    "datum": "2026-11-14 (Abruf; Datenstand lt. Statistikseite 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Mohammad Farouk lt. https://marketplace.moodle.com/plugins/enrol_wallet, Abruf 2026-11-14",
+   "pflege": {
+    "letztes_release": "2026-05-14",
+    "letzter_commit": "2026-09-08",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 256/256 PHP-Dateien; Lizenzdatei: GPL-3.0; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "nicht geprüft.",
+   "performance": "nicht bewertet.",
+   "codequalitaet": "72 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 256/256, requires 2025041400, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14). 10 Tabellen, davon 7 mit Feld userid (u. a. enrol_wallet_transactions, enrol_wallet_balance, enrol_wallet_coupons_usage) trotz null_provider: Privacy-API fachlich verletzt.",
+   "kern_ueberschneidung": "Teilweise: enrol_fee/core_payment für Zahlung; Guthabenmodell fehlt im Kern.",
+   "entscheidung": "D",
+   "begruendung": "Privacy-Provider fachlich falsch (Personenbezogene Transaktions- und Guthabendaten nicht exportier-/löschbar), Guthaben-/Empfehlungsmodell wirft Zahlungsdienste-Regulierungsfragen auf (Annahme, juristisch nicht geprüft), Doppelung zu local_shopping_cart. Korrektur 2026-11-23: Der Privacy Provider ist vollständig (metadata); die frühere Angabe null_provider beruhte auf einem Erkennungsfehler im Evidenz-Skript (Wort nur im Kommentar). Entscheidung unverändert, die übrigen Gründe tragen.",
+   "story_ids": [
+    "US-E16-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine",
+   "upstream_option": "Privacy-Mangel an Maintainer melden (Issue), keine Bündelung.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "enrol_cart",
+   "name": "Shopping Cart",
+   "kategorie": "E-Commerce (Warenkorb als Enrol-Methode)",
+   "installationen": {
+    "wert": 87,
+    "quelle": "https://marketplace.moodle.com/plugins/enrol_cart/stats",
+    "datum": "2026-11-14 (Abruf; Datenstand lt. Statistikseite 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "onbirdev lt. https://marketplace.moodle.com/plugins/enrol_cart, Abruf 2026-11-14",
+   "pflege": {
+    "letztes_release": "2025-11-13",
+    "letzter_commit": "2025-12-02",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 54/54 PHP-Dateien; Lizenzdatei: keine; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "nicht geprüft.",
+   "performance": "nicht bewertet.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 54/54, requires 2021051700, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14). Tabelle enrol_cart mit user_id trotz null_provider; keine Tests.",
+   "kern_ueberschneidung": "Teilweise über enrol_fee.",
+   "entscheidung": "D",
+   "begruendung": "Privacy-Mangel, keine Tests, 87 Sites, letzter Commit 2025-12; local_shopping_cart ist ausgereifter.",
+   "story_ids": [
+    "US-E16-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine",
+   "upstream_option": "keine",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_coupon",
+   "name": "Coupon",
+   "kategorie": "E-Commerce/Einschreibung (Einschreibe-Gutscheincodes)",
+   "installationen": {
+    "wert": 621,
+    "quelle": "https://marketplace.moodle.com/plugins/block_coupon/stats",
+    "datum": "2026-11-14 (Abruf; Datenstand lt. Statistikseite 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Sebsoft BV / Rogier van Dongen lt. https://marketplace.moodle.com/plugins/block_coupon, Abruf 2026-11-14",
+   "pflege": {
+    "letztes_release": "2026-01-12",
+    "letzter_commit": "2026-01-12",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 210/210 PHP-Dateien; Lizenzdatei: GPL-3.0; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "nicht geprüft.",
+   "performance": "Massen-Generierung von Codes per Task (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 210/210, requires 2023042400, Drittbibliotheken: keine, CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14). 210 PHP-Dateien ohne Tests und ohne CI.",
+   "kern_ueberschneidung": "Keine Kernfunktion für Einschreibe-Codes; Preisrabatte deckt local_shopping_cart.",
+   "entscheidung": "D",
+   "begruendung": "Gutscheine als Zugangscode statt Preisrabatt, großer ungetesteter Code; für US-E16-008 deckt local_shopping_cart Rabattgutscheine ab. Neu bewerten, falls Partner Zugangscodes verlangen (E24).",
+   "story_ids": [
+    "US-E16-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine",
+   "upstream_option": "keine",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_invoice",
+   "name": "Invoice Generator for PayPal and Payfast Enrolments",
+   "kategorie": "E-Commerce (Rechnungen zu PayPal/Payfast)",
+   "installationen": {
+    "wert": 17,
+    "quelle": "https://marketplace.moodle.com/plugins/local_invoice/stats",
+    "datum": "2026-11-14 (Abruf; Datenstand lt. Statistikseite 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "eLearn Solutions lt. https://marketplace.moodle.com/plugins/local_invoice, Abruf 2026-11-14",
+   "pflege": {
+    "letztes_release": "2026-01-23",
+    "letzter_commit": "2026-01-23",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header GPL v3 or later in 22/28 PHP-Dateien; Lizenzdatei: keine; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "WebSearch 2026-11-14 ohne Treffer zu CVE oder Moodle Security Advisory für diese Komponente; MSA-Liste und NVD aus dieser Umgebung nicht prüfbar (gesperrt). Ergebnis daher: keine bekannte Meldung, nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Suchanfragen nach Komponentenname plus CVE/vulnerability)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "nicht geprüft.",
+   "performance": "PDF-Erzeugung mit TCPDF (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 22/28, requires 2023100900.00, Drittbibliotheken: TCPDF (LGPL), CDN-Verweise: keine, Templates mit Inline-Skript: 0 (Evidenz-Skript 2026-11-14). GPL-Header nur 22/28; keine Tests.",
+   "kern_ueberschneidung": "keine Kern-Rechnungen.",
+   "entscheidung": "D",
+   "begruendung": "Auf PayPal/Payfast zugeschnitten, 17 Sites, nur 5.0/5.1, keine Tests, Header-Lücken; erfüllt XRechnung/OSS nicht erkennbar.",
+   "story_ids": [
+    "US-E16-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "TCPDF LGPL",
+   "upstream_option": "keine",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "neu:local_ssoassistent",
+   "name": "SSO-Konfigurationsassistent (SAML2/OIDC) mit Attribut-Mapping",
+   "kategorie": "Authentifizierung (Eigenentwicklung)",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review nach US-E19-013 und ASVS L2 (US-E19-001) vor Release vorgesehen.",
+    "quelle": "stories.csv (Phase 1)"
+   },
+   "privacy_api": "metadata (speichert nur Konfiguration; Zuordnungen in Kerntabellen, Provider dokumentiert dies)",
+   "barrierefreiheit": "Zielvorgabe WCAG 2.2 AA mit Behat/axe-Prüfung in CI (US-E18-010); nur Core-Formulare und Mustache-Templates.",
+   "performance": "Mapping beim Login (Event user_loggedin) und per Task; geringe Last (Annahme).",
+   "codequalitaet": "Zielvorgabe: Moodle-Coding-Style, PHPUnit und Behat, CI-Pipeline nach US-E18-010 und US-E19-003 (Planung, keine Evidenz).",
+   "kern_ueberschneidung": "Nutzt auth_saml2 und Kern-auth_oauth2, Kern-Profilfelder, Kohorten (cohort_add_member), Rollen im Nutzerkontext; ersetzt keine Kernfunktion.",
+   "entscheidung": "C",
+   "begruendung": "Must-MVP-Anforderungen US-E16-001/AK1 (Einrichtung in 5 Minuten), AK2 (Gruppe zu Kohorte), US-E16-014/AK1 (Vorgesetzten-Claim zu Profilfeld und Rollenzuweisung) und US-E16-006/AK3 (MFA-Nachweis per acr/AuthnContext) deckt weder Kern noch ein Plugin vollständig. Dünne Schicht über bestehenden Plugins statt eigener Auth-Implementierung. Prüferkorrektur 2026-11-14 zum Aufwand (Schätzung): 15 PT sind für den Umfang zu knapp. Enthalten sind Einrichtungsassistent mit Metadaten-Import und Testlogin (US-E16-001/AK1, etwa 5 PT), Attribut- und Gruppen-zu-Kohorten-Mapping für SAML2, OIDC und LDAP (etwa 5 PT), Führungsbeziehung aus Claim, LDAP und CSV mit Fehlerbericht je Zeile und Entzug bei Sperrung (US-E16-014/AK1 bis AK3, etwa 6 PT), acr/AuthnContext-Auswertung für tool_mfa als eigener Faktor oder Hook (US-E16-006/AK3, etwa 4 PT, abhängig davon, ob auth_oauth2 und auth_saml2 die Claims bereitstellen) sowie Privacy Provider, Behat- und A11y-Tests (etwa 5 PT). Summe etwa 25 PT. ADR-0007: Die abgeleitete Rollenzuweisung der Führungskraft schaltet Team-Sichten frei; sie muss ab Werk aus sein und erst nach dokumentierter Freigabe (Rechtsgrundlage, Datum, Verantwortlicher) aktivierbar sein.",
+   "story_ids": [
+    "US-E16-001",
+    "US-E16-002",
+    "US-E16-014",
+    "US-E16-006",
+    "US-E01-002"
+   ],
+   "aufwand_pt": 25,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPLv3, keine Drittbibliotheken geplant.",
+   "upstream_option": "Gruppen-zu-Kohorten-Mapping zuerst als Pull Request an auth_saml2 (hat bereits Attribut-Mapping, Annahme) prüfen; nur der Assistent bleibt Eigencode.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:factor_recoverycodes",
+   "name": "MFA-Faktor Wiederherstellungscodes",
+   "kategorie": "Authentifizierung (Eigenentwicklung)",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review nach US-E19-013 und ASVS L2 (US-E19-001) vor Release vorgesehen.",
+    "quelle": "stories.csv (Phase 1)"
+   },
+   "privacy_api": "metadata (gehashte Codes je Nutzer, Export/Löschung)",
+   "barrierefreiheit": "Zielvorgabe WCAG 2.2 AA mit Behat/axe-Prüfung in CI (US-E18-010); nur Core-Formulare und Mustache-Templates.",
+   "performance": "vernachlässigbar.",
+   "codequalitaet": "Zielvorgabe: Moodle-Coding-Style, PHPUnit und Behat, CI-Pipeline nach US-E18-010 und US-E19-003 (Planung, keine Evidenz).",
+   "kern_ueberschneidung": "Ergänzt Kern-tool_mfa um einen Faktor über die Faktor-Plugin-API; keine Kernänderung.",
+   "entscheidung": "C",
+   "begruendung": "US-E16-006/AK2 (Must, MVP): einmalig gültige Wiederherstellungscodes mit Protokollierung; in kern-plugins-moodle-5.3.1.txt kein entsprechender Faktor, in plugin-verzeichnis.tsv kein factor_-Plugin.",
+   "story_ids": [
+    "US-E16-006"
+   ],
+   "aufwand_pt": 8,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPLv3.",
+   "upstream_option": "Von Beginn an als Kern-Faktor für Moodle HQ entwickeln und upstream einreichen (Upstream first); bis zur Aufnahme als Plugin ausliefern.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:local_enrolassistent",
+   "name": "Einschreibe-Assistent (gemeinsame Oberfläche für Kern-Einschreibemethoden)",
+   "kategorie": "Einschreibung (Eigenentwicklung)",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review nach US-E19-013 und ASVS L2 (US-E19-001) vor Release vorgesehen.",
+    "quelle": "stories.csv (Phase 1)"
+   },
+   "privacy_api": "null_provider (legt nur Kern-Enrol-Instanzen an, keine eigenen personenbezogenen Daten)",
+   "barrierefreiheit": "Zielvorgabe WCAG 2.2 AA mit Behat/axe-Prüfung in CI (US-E18-010); nur Core-Formulare und Mustache-Templates.",
+   "performance": "unkritisch.",
+   "codequalitaet": "Zielvorgabe: Moodle-Coding-Style, PHPUnit und Behat, CI-Pipeline nach US-E18-010 und US-E19-003 (Planung, keine Evidenz).",
+   "kern_ueberschneidung": "Nutzt ausschließlich enrol_self, enrol_cohort, enrol_meta, enrol_guest (US-E16-005/AK3).",
+   "entscheidung": "C",
+   "begruendung": "Should-MVP US-E16-005; kein Drittplugin bietet eine einheitliche Oberfläche über Kernmethoden. Deinstallation lässt Einschreibungen unverändert.",
+   "story_ids": [
+    "US-E16-005"
+   ],
+   "aufwand_pt": 10,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPLv3.",
+   "upstream_option": "UX-Verbesserung der Kern-Seite 'Einschreibemethoden' als MDL-Vorschlag einreichen; Assistent bleibt bis dahin Eigencode.",
+   "mvp": true,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "neu:local_shopping_cart_enrol",
+   "name": "Kurs-Artikelanbieter für local_shopping_cart (Kurseinschreibung, OSS-Steuer, PDF/A-Rechnung)",
+   "kategorie": "E-Commerce (Eigenentwicklung)",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review nach US-E19-013 und ASVS L2 (US-E19-001) vor Release vorgesehen.",
+    "quelle": "stories.csv (Phase 1)"
+   },
+   "privacy_api": "metadata (Kaufdaten liegen in local_shopping_cart; Adapter verweist darauf)",
+   "barrierefreiheit": "Zielvorgabe WCAG 2.2 AA mit Behat/axe-Prüfung in CI (US-E18-010); nur Core-Formulare und Mustache-Templates.",
+   "performance": "unkritisch.",
+   "codequalitaet": "Zielvorgabe: Moodle-Coding-Style, PHPUnit und Behat, CI-Pipeline nach US-E18-010 und US-E19-003 (Planung, keine Evidenz).",
+   "kern_ueberschneidung": "Verbindet core_payment/enrol_fee-Logik mit local_shopping_cart.",
+   "entscheidung": "C",
+   "begruendung": "US-E16-008 (Could, R2): local_shopping_cart liefert Gutscheine/Steuern/Rechnungen, aber keine Kurseinschreibung als Artikel (Fakt aus Code-Suche). Nicht MVP.",
+   "story_ids": [
+    "US-E16-008",
+    "US-E16-007"
+   ],
+   "aufwand_pt": 8,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPLv3.",
+   "upstream_option": "Bevorzugt direkt bei Wunderbyte als Teil von local_shopping_cart beitragen; nur bei Ablehnung eigenes Plugin.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:tool_scim",
+   "name": "SCIM-2.0-Endpunkt für Nutzer- und Gruppenbereitstellung",
+   "kategorie": "Authentifizierung (Eigenentwicklung)",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review nach US-E19-013 und ASVS L2 (US-E19-001) vor Release vorgesehen.",
+    "quelle": "stories.csv (Phase 1)"
+   },
+   "privacy_api": "metadata (Provisionierungsprotokoll)",
+   "barrierefreiheit": "Zielvorgabe WCAG 2.2 AA mit Behat/axe-Prüfung in CI (US-E18-010); nur Core-Formulare und Mustache-Templates.",
+   "performance": "REST-Endpunkt, Massenlast bei Erstprovisionierung (Annahme).",
+   "codequalitaet": "Zielvorgabe: Moodle-Coding-Style, PHPUnit und Behat, CI-Pipeline nach US-E18-010 und US-E19-003 (Planung, keine Evidenz).",
+   "kern_ueberschneidung": "Kern-Webservices (core_user_create_users) decken Teile, aber nicht RFC 7643/7644.",
+   "entscheidung": "C",
+   "begruendung": "US-E16-010 (Could, R3); in plugin-verzeichnis.tsv kein SCIM-Plugin gefunden.",
+   "story_ids": [
+    "US-E16-010"
+   ],
+   "aufwand_pt": 20,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPLv3; ggf. GPL-kompatible SCIM-Bibliothek prüfen.",
+   "upstream_option": "Als offenes Community-Plugin im Moodle-Verzeichnis veröffentlichen; Partner für Mitpflege suchen.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:auth_einmallink",
+   "name": "Anmeldung per Einmal-Link",
+   "kategorie": "Authentifizierung (Eigenentwicklung)",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review nach US-E19-013 und ASVS L2 (US-E19-001) vor Release vorgesehen.",
+    "quelle": "stories.csv (Phase 1)"
+   },
+   "privacy_api": "metadata (Token mit Ablauf, Nutzungsprotokoll)",
+   "barrierefreiheit": "Zielvorgabe WCAG 2.2 AA mit Behat/axe-Prüfung in CI (US-E18-010); nur Core-Formulare und Mustache-Templates.",
+   "performance": "unkritisch.",
+   "codequalitaet": "Zielvorgabe: Moodle-Coding-Style, PHPUnit und Behat, CI-Pipeline nach US-E18-010 und US-E19-003 (Planung, keine Evidenz).",
+   "kern_ueberschneidung": "Kern hat keinen passwortlosen E-Mail-Login. Drittplugin auth_magic lt. API nur bis 4.3 (keine 5.x-Freigabe).",
+   "entscheidung": "C",
+   "begruendung": "US-E01-009 (Could, R3); kein bündelbares Plugin mit 5.x-Support.",
+   "story_ids": [
+    "US-E01-009"
+   ],
+   "aufwand_pt": 8,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "GPLv3.",
+   "upstream_option": "Vor Nachbau Maintainer von auth_magic (bdecent GmbH, Repo lt. API) auf 5.x-Portierung ansprechen.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  }
+ ],
+ "eigenentwicklungen_begruendung": "Sechs Eigenentwicklungen (Schätzung gesamt 79 PT nach Prüfung, vorher 69 PT). MVP: neu:local_ssoassistent (25 PT, Must US-E16-001/002/014, US-E16-006/AK3), neu:factor_recoverycodes (8 PT, Must US-E16-006/AK2), neu:local_enrolassistent (10 PT, Should-MVP US-E16-005). Nach MVP: neu:local_shopping_cart_enrol (8 PT, R2), neu:tool_scim (20 PT, R3), neu:auth_einmallink (8 PT, R3). Alle als dünne Schichten über Kern bzw. gebündelten Plugins (Clean Core); wo möglich zuerst Upstream-Beitrag (Recovery-Codes in den Kern, Mapping in auth_saml2, Kurs-Artikel bei Wunderbyte). Upstream-Beiträge an Drittplugins: auth_saml2 (5.2/5.3 und Privacy, B, 6 PT); als Voraussetzung für eine spätere Neubewertung der jetzt mit D bewerteten Plugins: enrol_bycategory (Privacy, 5.3, Schätzung 4 PT), paygw_bank (Privacy, Header, Schätzung 3 PT), paygw_mollie (5.2/5.3 und Tests, Schätzung 4 PT).",
+ "offene_punkte": [
+  "auth_saml2: Freigabe für Moodle 5.2 und 5.3 fehlt (API 2026-11-14, version.php supported [500, 501]); Must-MVP hängt an Upstream-Portierung oder Zusammenarbeit mit Catalyst. Zeitplan mit Catalyst klären.",
+  "auth_saml2: null_provider trotz Tabelle auth_saml2_kvstore (SimpleSAMLphp-Sitzungsdaten); Personenbezug und Löschfristen prüfen (US-E19-006).",
+  "Kern-auth_oauth2: Unterstützung von PKCE, nonce-Prüfung und RP-initiated Logout (US-E16-002/AK2, AK3) nicht verifiziert (docs.moodle.org und tracker.moodle.org gesperrt); Code-Review in Phase 3, ggf. Neubewertung von auth_oidc.",
+  "Privacy-Provider fachlich unzureichend (null_provider trotz userid-Tabellen): enrol_bycategory, paygw_bank, enrol_wallet, enrol_cart; Bündelung von enrol_bycategory und paygw_bank nur nach Upstream-Fix.",
+  "Sicherheitshistorie aller Kandidaten nur über WebSearch-Snippets geprüft; Moodle Security Advisories (moodle.org/security) und NVD gesperrt. Zuordnung CVE-2022-39183 ('SAML Auth') zu auth_saml2 oder auth_saml offen.",
+  "EU-Sitz und Verarbeitungsort der PSP (Mollie, Novalnet, Stripe, PayPal) für US-E16-007/AK3 juristisch und vertraglich prüfen; Auswahl ist laut Story geschäftsstrategisch (E24). Für Unzer und PAYONE kein Moodle-Gateway im Verzeichnis gefunden.",
+  "local_shopping_cart: OSS-Steuersätze, fortlaufende Rechnungsnummern und PDF/A (US-E16-008/AK2, AK3) nicht verifiziert; A11y-Audit der Warenkorb-Oberflächen nötig; 5.3-Freigabe fehlt.",
+  "LDAP-Gruppen zu Kohorten (US-E16-003) und Sperre unverschlüsselter LDAP-Verbindungen im Kern nicht verifiziert.",
+  "Installationszahlen für Kernkomponenten nicht anwendbar; Marketplace-Seiten der Einzelplugins nennen kein Datenstanddatum.",
+  "E22 (SaaS-Billing, XRechnung/ZUGFeRD, PSP für Abos) liegt außerhalb der Moodle-Plugin-Suite; Bewertung des Billing-Systems (Lago, Kill Bill) gehört in die SaaS-Architektur, nicht in diese Kategorie.",
+  "Abgrenzung zu K06 (Prüfung 2026-11-14): enrol_attributes und enrol_coursecompleted wurden in K07 entgegen der früheren Annahme doch bewertet; beide jetzt wie in K06 mit D. Kohorten-Regel-Engine ist tool_dynamic_cohorts (K02/K06); local_profilecohort und availability_cohort bleiben in K06.",
+  "US-E16-007/AK3 (EU-PSP): Nach Herabstufung von paygw_mollie bleibt paygw_novalnet (1 Site, keine Tests) das einzige gebündelte EU-Gateway. Nicht bewertete Kandidaten im Verzeichnis mit 5.0 bis 5.3: paygw_ifthenpay (Portugal, Annahme). Prüfung in Phase 3 empfohlen.",
+  "US-E16-009 (Warteliste, Could, R2) ist nach Herabstufung von enrol_bycategory ohne gebündelte Lösung; Weg ist der Upstream-Privacy-Fix beim Maintainer, Alternative Eigenentwicklung nicht geschätzt.",
+  "US-E16-013/AK4 (Ende der Elternzuordnung bei Volljährigkeit) braucht einen Task; Zuordnung zu einem Preset- oder Plugin-Paket in Phase 3.",
+  "Nicht bewertet: auth_ldap_syncplus (API 5.0 bis 5.3, Release 2026-11-11) als möglicher Ersatz für Lücken in Kern-auth_ldap (US-E16-003); auth_emailadmin (Selbstregistrierung mit Admin-Freigabe, 5.0 bis 5.3).",
+  "Installationszahlen tragen art \"Primärquelle Moodle Marketplace\" gemäß popularitaet-methodik.md; das Bewertungsformat sieht nur \"Sekundärquelle|nicht verifiziert\" vor. Formatfrage projektweit klären."
+ ],
+ "pruefung": {
+  "geprueft_am": "2026-11-14",
+  "pruefer": "adversariale Prüfung K07",
+  "korrekturen": [
+   "Installationszahlen von 11 Plugins außerhalb der Top-192 (enrol_bycategory, enrol_waitlist, enrol_gapply, paygw_mollie, paygw_novalnet, paygw_bank, local_shopping_cart, enrol_wallet, enrol_cart, block_coupon, local_invoice) über die jeweilige Marketplace-Statistikseite /plugins/<komponente>/stats nachgeprüft: alle Werte bestätigt, Datenstand 2026-10. Quelle und Datum präzisiert.",
+   "enrol_attributes: B (MVP, 3 PT) auf D geändert. Widerspruch zu K06, wo enrol_attributes D ist und tool_dynamic_cohorts plus enrol_cohort die einzige Regel-Engine für US-E11-001 bildet. Story-IDs auf US-E11-001 reduziert (US-E16-001/AK2 und US-E16-005 laufen über neu:local_ssoassistent bzw. Kernmethoden).",
+   "enrol_coursecompleted: B auf D geändert (Konsistenz mit K06, dort D für US-E07-005). Falsche Story US-E07-007 (Lernplan-Vorlagen, kein Bezug) durch US-E07-005 ersetzt; aufwand_pt 1 entfernt.",
+   "paygw_mollie: B auf D geändert. Regelverstoß: API nur 5.0/5.1 und keine aktive Pflege (letztes Release und Commit 2025-12-16), keine Tests, kein CI. Upstream-Pfad mit Neubewertung bleibt dokumentiert; aufwand_pt 5 entfernt.",
+   "enrol_bycategory: B auf D (vorläufig) geändert. null_provider trotz Tabelle enrol_bycategory_waitlist mit userid (install.xml geprüft) erfüllt das Privacy-Kriterium nicht. Upstream-Pfad (Privacy-Provider 2 PT, 5.3-Tests 2 PT, Schätzung) bleibt als Weg zur Neubewertung.",
+   "paygw_bank: B auf D (vorläufig) geändert. null_provider trotz Tabelle paygw_bank mit userid (install.xml geprüft), zudem 4 PHP-Dateien ohne GPL-Header. Upstream-Pfad (Schätzung 3 PT) bleibt dokumentiert.",
+   "auth_saml2: B beibehalten, aber Begründung präzisiert (zulässig nur über aktive Pflege; Auslieferungsbedingungen und fehlende Alternativen ergänzt). version.php und install.xml auf GitHub nachgeprüft.",
+   "auth_edwiserbridge: Privacy-Befund präzisiert (Evidenz-Skript meldet \"fehlt\", Provider im Unterordner implementiert widersprüchlich null_provider und metadata). Entscheidung D unverändert.",
+   "auth_oauth2: Won't-Story US-E16-011 ergänzt (Presets ohne vorkonfigurierten Social-Login über tool_oauth2-Vorlagen).",
+   "neu:local_ssoassistent: Aufwand von 15 auf 25 PT angehoben (Schätzung mit Aufschlüsselung; Umfang umfasst vier Must-Stories mit LDAP/CSV-Import und acr-Auswertung). ADR-0007-Vorgabe (Führungs-Rollenzuweisung ab Werk aus, Freigabe dokumentiert) ergänzt.",
+   "Fehlende Abdeckung: US-E16-013 (Should, R2) war in keiner Kategorie verknüpft; Kernabdeckung (Rollenzuweisung im Nutzerkontext, blocks/mentees) in kern_abdeckung ergänzt, AK4 als offener Punkt."
+  ],
+  "verteilung_nach_pruefung": {
+   "A": 8,
+   "B": 6,
+   "C": 6,
+   "D": 16
+  },
+  "c_aufwand_pt_summe_nach_pruefung": 79,
+  "geprueft_ohne_befund": "Versionen, Bezahlstatus, letztes Release, letzter Commit, Lizenzdatei, GPL-Header-Quote, PHPUnit/Behat-Zahlen und Privacy-Status aller 24 Drittplugins stimmen mit evidenz-k07 und plugin-verzeichnis.tsv überein; alle Story-IDs existieren in stories.csv; Installationszahlen der Top-192 stimmen mit popularitaet.json überein; keine KI-Funktion in K07.",
+  "vollstaendigkeitspruefung": [
+   "Als Doppelbewertung markiert (Feld doppelbewertung, Primärbewertung in früherer Kategorie): enrol_attributes, enrol_coursecompleted."
+  ]
+ }
+}

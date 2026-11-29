@@ -1,0 +1,493 @@
+{
+  "produkt": "TalentLMS",
+  "hersteller": "Epignosis (Epignosis LLC, Epignosis UK Ltd, F&E-Zentrum Athen)",
+  "sitz": "Nicht verifiziert: Verzeichnisdienste nennen San Francisco, Kalifornien, USA als Sitz; Gründung 2012 in Athen, Griechenland. Laut Branchenverzeichnis Gesellschaften Epignosis LLC (USA), Epignosis UK Ltd und F&E-Zentrum in Athen.",
+  "zielmarkt": "Fakt: Positionierung als Cloud-LMS für Mitarbeiterschulung, Kunden- und Partnerschulung (Extended Enterprise) sowie Kursverkauf; Zielgruppe vor allem KMU und Mittelstand. Annahme: Hochschulen, Schulen und öffentliche Hand im DACH-Raum sind kein Schwerpunkt.",
+  "stand": "2026-11-14",
+  "kurzprofil": "Fakt: TalentLMS ist ein proprietäres SaaS-LMS der Epignosis-Gruppe, Markteinführung Oktober 2012, ausschließlich auf AWS gehostet (laut Subprozessorliste Rechenzentrum N. Virginia, USA). Öffentliche Preisliste mit Free-Plan sowie Core, Grow, Pro und Enterprise. Kernmerkmale: Branches (Unterportale mit eigenem Branding, SSO und E-Commerce), Gamification, Automations, Mobile App mit Offline-Modus, KI-Autorenwerkzeug TalentCraft mit KI-Credits (OpenAI als Subprozessor), VPAT mit Teilkonformität WCAG 2.2 AA. Bewertung: einfacher, preislich transparenter Wettbewerber für Unternehmen und Bildungsanbieter mit Kursverkauf; schwach bei EU-Datenhaltung, Hochschul-Standards und Datensouveränität. Hinweis zur Quellenlage: Die Herstellerdomains talentlms.com und help.talentlms.com waren am Abrufdatum nicht direkt abrufbar (siehe nicht_erreichbar); die Befunde stützen sich auf Seitenauszüge der unter quellen genannten Herstellerseiten und gelten bis zur Prüfung des Volltexts als eingeschränkt verifiziert.",
+  "kriterien": {
+    "K01": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Keine belastbare Quelle zur Bedienqualität abrufbar. Fakt: Hilfeartikel unterscheiden eine aktuelle Oberfläche und ein 'Legacy interface', es gab also eine Neugestaltung der Oberfläche. Annahme: Einfache Bedienung ist ein zentrales Verkaufsargument; ohne Test oder unabhängige Quelle keine Bewertung.",
+      "staerken": [],
+      "schwaechen": [
+        "Parallel dokumentierte Legacy-Oberfläche erschwert Dokumentation und Schulung (Annahme)"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/9652249770780-How-to-map-a-custom-domain-to-TalentLMS",
+          "titel": "How to map a custom domain to TalentLMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/360014659713-How-to-map-a-custom-domain-to-TalentLMS",
+          "titel": "How to map a custom domain to TalentLMS in the Legacy interface",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K02": {
+      "bewertung": 4,
+      "befund": "Fakt: Integriertes Autorenwerkzeug TalentCraft erzeugt Seiten, Texte, Bilder, Videos, Lernkarten, Prozesse, Tabs und Fragen; Import von PDF, DOCX und PPTX in strukturierte Inhalte; Schreibhilfen inkl. Übersetzung in 15 Sprachen. TalentCraft laut Seitenauszug in Pro und Enterprise verfügbar. Bewertung: für Unternehmensschulungen gutes integriertes Autoring, aber an höhere Pläne und KI-Credits gebunden.",
+      "staerken": [
+        "Integriertes Autoring ohne Zusatzwerkzeug",
+        "Dokumentenimport (PDF, DOCX, PPTX) in Kursseiten"
+      ],
+      "schwaechen": [
+        "TalentCraft nur in Pro und Enterprise",
+        "Viele Funktionen an verbrauchsabhängige KI-Credits gekoppelt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.talentlms.com/talentcraft",
+          "titel": "TalentCraft - AI Course Content Generator",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/10927713481884-Getting-to-know-TalentCraft",
+          "titel": "Getting to know TalentCraft",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/12618676903068-How-to-generate-AI-content-from-your-documents",
+          "titel": "How to generate AI content from your documents in TalentCraft",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K03": {
+      "bewertung": 4,
+      "befund": "Fakt: Mobile App für iOS und Android; Kurse können heruntergeladen und offline bearbeitet werden, Fortschritt wird nach Wiederverbindung synchronisiert, aber nur für offline-fähige Inhalte (verlinkte YouTube-Inhalte nicht). Gamification-Elemente in der App sichtbar. Ob Gamification offline funktioniert: nicht verifiziert.",
+      "staerken": [
+        "Offline-Modus mit Synchronisierung",
+        "Gamification in der App"
+      ],
+      "schwaechen": [
+        "Offline nur für herunterladbare Inhalte",
+        "Gebrandete eigene App nicht belegt (nicht verifiziert)"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.talentlms.com/mobile",
+          "titel": "#1 Mobile LMS App for Android & iOS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://talentlms.com/blog/talentlms-goes-mobile-and-offline-with-our-new-free-ios-app",
+          "titel": "Training on a small screen: How to use the TalentLMS mobile app",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K04": {
+      "bewertung": 3,
+      "befund": "Fakt: Integration von Zoom und Microsoft Teams für Konferenzen und Präsenz-/Live-Schulungen (ILT); Termine erzeugen automatisch Meeting-Links, Teilnahme wird erfasst. Diskussionen nur in einem Vergleichsdokument genannt; Umfang von Foren, Gruppenarbeit und Peer-Feedback nicht verifiziert. Bewertung: solide Grundausstattung, kein Schwerpunkt auf kollaborativem Lernen.",
+      "staerken": [
+        "Zoom- und Teams-Anbindung mit Anwesenheitserfassung"
+      ],
+      "schwaechen": [
+        "Kollaborative Lernaktivitäten (Wiki, Peer Review) nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.talentlms.com/integrations",
+          "titel": "TalentLMS Integrations",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/360014658653-How-to-integrate-TalentLMS-with-Zoom-in-the-Legacy-interface",
+          "titel": "How to integrate TalentLMS with Zoom in the Legacy interface",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.talentlms.com/blog/talentlms-vs-absorb-lms/",
+          "titel": "TalentLMS vs. Absorb LMS: A 2026 Guide",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K05": {
+      "bewertung": 4,
+      "befund": "Fakt: Punkte, Level, Abzeichen (u. a. Login-, Lern-, Test- und Aufgaben-Abzeichen mit festen Schwellen), Belohnungen und Ranglisten nach Level, Punkten, Abzeichen, Kursen und Zertifizierungen; Gamification-Berichte.",
+      "staerken": [
+        "Breites Gamification-Set ohne Plugin",
+        "Ranglisten nach mehreren Dimensionen"
+      ],
+      "schwaechen": [
+        "Open Badges nicht belegt (nicht verifiziert)"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/9651488201628-A-guide-to-the-TalentLMS-gamification-features",
+          "titel": "A guide to the TalentLMS gamification features",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.talentlms.com/mobile",
+          "titel": "#1 Mobile LMS App for Android & iOS",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K06": {
+      "bewertung": 3,
+      "befund": "Fakt: Benutzerdefinierte Berichte mit Regelwerk zur Benutzerauswahl (Typ Users oder Learning progress), Export nach Excel und zeitgesteuerter Versand; CSV-Exporte für Nutzer, ILT, Aufgaben; xAPI/cmi5-Zeitleisten als CSV; xAPI-Statements an externe LRS (Watershed, GrassBlade, SCORM Cloud). Bewertung: gutes Standardreporting, keine belegte BI-/Dashboard-Tiefe.",
+      "staerken": [
+        "Geplante Berichte",
+        "Weiterleitung an externe LRS"
+      ],
+      "schwaechen": [
+        "Custom Reports nur auf Hauptdomain",
+        "Kein belegter Berichts-Endpunkt in der API"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/9652241948828-How-to-work-with-custom-reports-in-TalentLMS",
+          "titel": "How to work with custom reports in TalentLMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/9652244276892-How-to-generate-reports-on-your-SCORM-xAPI-and-cmi5-content",
+          "titel": "How to generate reports on your SCORM, xAPI, and cmi5 content",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.talentlms.com/features/scorm-lms",
+          "titel": "SCORM Compliant LMS, xAPI & cmi5",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K07": {
+      "bewertung": 4,
+      "befund": "Fakt (Produktmerkmal): TalentCraft mit KI-Inhaltserzeugung, Dokumentenumwandlung, KI-Video mit Sprecherstimme (Release 7.1, Juli 2026) und KI-Avatar-Video (Release 7.2, September 2026, alle bezahlten Pläne); Abrechnung über KI-Credits (u. a. Free 1.000 einmalig, Core 5.000 einmalig, Grow 10.000 und Pro 15.000 pro Monat laut Preisseite; Enterprise 80.000 pro Monat laut Hilfeartikel; Quellen teils widersprüchlich). OpenAI ist als Subprozessor gelistet. Bewertung: funktional stark und schnell weiterentwickelt, datenschutzrechtlich für DACH-Kunden ein Prüfpunkt.",
+      "staerken": [
+        "Hohe Release-Frequenz bei KI-Funktionen",
+        "KI-Avatar-Video in allen bezahlten Plänen"
+      ],
+      "schwaechen": [
+        "Verarbeitung über OpenAI in den USA",
+        "Verbrauchsabhängige Credits erschweren Budgetplanung"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.talentlms.com/talentcraft",
+          "titel": "TalentCraft - AI Course Content Generator",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/14177334322588-Understanding-AI-credits-in-TalentLMS",
+          "titel": "Understanding AI credits in TalentLMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.talentlms.com/blog/talentlms-july-2026-release/",
+          "titel": "What's New in TalentLMS: July 2026 Product Updates",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.talentlms.com/blog/talentlms-september-2026-release/",
+          "titel": "What's New in TalentLMS: September 2026 Product Updates",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.talentlms.com/subprocessors",
+          "titel": "List of Data Subprocessors - TalentLMS",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K08": {
+      "bewertung": 4,
+      "befund": "Fakt: Automations-Regeln, u. a. bei Ablauf einer Zertifizierung Kurse zurücksetzen und neu zuweisen oder entfernen; Rezertifizierungszeiträume; Erinnerungen vor Ablauf. Automations laut Funktionsvergleich planabhängig. Bewertung: gute Abdeckung von Pflichtschulungen ohne Programmierung.",
+      "staerken": [
+        "Rezertifizierung als Regel konfigurierbar",
+        "Erinnerungen vor Zertifikatsablauf"
+      ],
+      "schwaechen": [
+        "Umfang je Plan unterschiedlich",
+        "Keine belegte Workflow-Engine mit Freigabeschritten"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.talentlms.com/blog/talentlms-automations/",
+          "titel": "TalentLMS Automations: A Step-By-Step Guide",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/9651339325340-How-to-re-assign-courses-to-users-before-a-certification-expires-in-TalentLMS",
+          "titel": "How to re-assign courses to users before a certification expires",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.talentlms.com/wp-content/uploads/documents/TalentLMS_Features_September-2025.pdf",
+          "titel": "TalentLMS Features September 2025 (PDF)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K09": {
+      "bewertung": 3,
+      "befund": "Fakt: SCORM 1.2, xAPI (Tin Can) und cmi5 in allen Plänen; LTI 1.3 laut Preisseite im Pro-Plan; SAML 2.0, LDAP und OpenID Connect (OIDC nur SP-initiiert) ab Core; REST-API (JSON) nur in bezahlten Plänen; SFTP und Salesforce-Konnektor. Nicht verifiziert: SCORM 2004, H5P, QTI, Open Badges, OneRoster. Bewertung: für Unternehmen ausreichend, für Hochschulen und Schulen fehlen belegte Bildungsstandards.",
+      "staerken": [
+        "SCORM, xAPI, cmi5 in allen Plänen",
+        "SAML, OIDC und LDAP ab Core"
+      ],
+      "schwaechen": [
+        "LTI 1.3 erst in höherem Plan",
+        "H5P, QTI, Open Badges, OneRoster nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.talentlms.com/features/scorm-lms",
+          "titel": "SCORM Compliant LMS, xAPI & cmi5",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.talentlms.com/prices",
+          "titel": "TalentLMS Pricing",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/9652261417628-How-to-configure-SSO-with-OpenID-Connect-in-TalentLMS",
+          "titel": "How to configure SSO with OpenID Connect in TalentLMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/13706151446428-What-are-the-available-TalentLMS-integrations",
+          "titel": "What are the available TalentLMS integrations",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://market.talentlms.com/pages/docs/TalentLMS-API-Documentation.pdf",
+          "titel": "TalentLMS API Documentation",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K10": {
+      "bewertung": 4,
+      "befund": "Fakt: Branches als Unterportale mit eigenem Branding, Sprache, Zeitzone, SSO und E-Commerce-Zahlungen; Custom Domain per CNAME, Branches als Subdomains der zugeordneten Domain (z. B. branch.lms.firma.de), Struktur nicht änderbar; White-Label-Funktionen beworben. Nicht verifiziert: separate Top-Level-Domains je Branch, Reseller-Programm für Partner. Bewertung: stark für Extended Enterprise, eingeschränkt für echte Partner-White-Label-Modelle.",
+      "staerken": [
+        "Branches mit eigenem SSO und Zahlungsanbieter",
+        "Custom Domain und Branding"
+      ],
+      "schwaechen": [
+        "Branches nur als Subdomains der Hauptdomain",
+        "Kein belegtes Reseller-/Partner-White-Label-Programm"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.talentlms.com/features/branches",
+          "titel": "Branches: Manage Multiple Training Portals in TalentLMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.talentlms.com/features/white-label-lms",
+          "titel": "Easy White Label LMS & Customizable LMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/9652249770780-How-to-map-a-custom-domain-to-TalentLMS",
+          "titel": "How to map a custom domain to TalentLMS",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K11": {
+      "bewertung": 4,
+      "befund": "Fakt: Kursverkauf über PayPal (mehrere Konten, je Branch möglich) und Stripe; Abonnements nur mit Stripe (Monats- oder Jahresgebühr, optional Testmonat), Abo und Einzelkauf schließen sich je Portal aus; Credits für Einzelkurse; Offline-Zahlungen. Legacy-Kursshop: 75 Prozent an Verkäufer, 25 Prozent Provision (aktueller Stand nicht verifiziert). Bewertung: vollständiger Basis-Shop ohne Zusatzprodukt.",
+      "staerken": [
+        "PayPal und Stripe integriert",
+        "Abonnements und Testzeitraum"
+      ],
+      "schwaechen": [
+        "Abo und Einzelkauf nicht kombinierbar",
+        "Rechnungsstellung nach deutschem Recht (USt, E-Rechnung) nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/9651815458844-How-to-work-with-subscriptions-in-TalentLMS",
+          "titel": "How to work with subscriptions in TalentLMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/20296373763100-How-can-a-user-purchase-a-course-or-a-subscription-in-TalentLMS",
+          "titel": "How can a user purchase a course or a subscription in TalentLMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/9651763633180-How-to-handle-off-site-payments-in-TalentLMS",
+          "titel": "How to handle off-site payments in TalentLMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/360013281839-How-to-submit-your-courses-to-our-course-store-in-the-Legacy-interface",
+          "titel": "How to submit your courses to our course store in the Legacy interface",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K12": {
+      "bewertung": 3,
+      "befund": "Fakt: Veröffentlichter VPAT; Teilkonformität mit WCAG 2.2 Stufe AA; Kursinhalte (Units) vom Audit ausgenommen und Verantwortung der Kunden; Audit mit 83 Befunden (55 kritisch, 14 schwerwiegend, 8 mittel, 6 gering), Mehrheit laut Hersteller behoben; Erklärung gültig ab 06/2025 für ein Jahr, nächstes Audit Mitte 2026 angekündigt (Durchführung nicht verifiziert). Widersprüchliche ältere Angaben (WCAG 2.0, 2.1). EN 301 549: nicht verifiziert. Bewertung: transparent, aber nur Teilkonformität.",
+      "staerken": [
+        "Öffentlicher VPAT und Accessibility Statement",
+        "Offene Angabe der Auditbefunde"
+      ],
+      "schwaechen": [
+        "Nur Teilkonformität WCAG 2.2 AA",
+        "Kursinhalte nicht auditiert; EN 301 549 nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.talentlms.com/accessibility",
+          "titel": "Accessibility & WCAG Compliance",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/21353958088348-TalentLMS-Accessibility-and-compliance-with-WCAG-2-2",
+          "titel": "TalentLMS Accessibility and compliance with WCAG 2.2",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.talentlms.com/wp-content/uploads/documents/Accessibility-Statement-TalentLMS.pdf",
+          "titel": "TalentLMS Accessibility Statement (EN)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K13": {
+      "bewertung": 2,
+      "befund": "Fakt: Hosting ausschließlich auf AWS; Subprozessorliste nennt AWS-Rechenzentrum N. Virginia (USA) inkl. S3 und CloudFront; weitere Subprozessoren OpenAI, ConvertAPI, Birdie, Workato und Google, Verarbeitung laut Liste in den USA. DPA mit Kunde als Verantwortlichem, Widerspruchsfrist zehn Werktage bei neuen Subprozessoren, Drittlandtransfer nach Kapitel V DSGVO (ältere DPA-Fassung). EU-Region: nicht belegt. Bewertung: für Hochschulen, Schulen und öffentliche Hand im DACH-Raum ein erhebliches Hindernis.",
+      "staerken": [
+        "DPA verfügbar",
+        "Öffentliche Subprozessorliste mit Widerspruchsrecht"
+      ],
+      "schwaechen": [
+        "Datenhaltung in den USA, keine EU-Region belegt",
+        "US-Subprozessoren inkl. KI-Anbieter"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.talentlms.com/subprocessors",
+          "titel": "List of Data Subprocessors - TalentLMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.talentlms.com/security",
+          "titel": "Data Security in LMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.talentlms.com/wp-content/uploads/documents/TalentLMS_DPA.pdf",
+          "titel": "Data Processing Addendum",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.talentlms.com/gdpr",
+          "titel": "GDPR Compliant LMS",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K14": {
+      "bewertung": 2,
+      "befund": "Fakt: Proprietäres SaaS; REST-API (JSON) für Nutzer, Kurse, Kategorien, Gruppen und Branches nur in bezahlten Plänen; Exporte von Nutzern und Berichten als CSV/Excel. Nicht verifiziert: vollständiger Export von Kursinhalten in Standardformaten, On-Premise-Option. Bewertung: typischer SaaS-Lock-in, Migration von Inhalten aufwendig.",
+      "staerken": [
+        "REST-API",
+        "CSV/Excel-Exporte"
+      ],
+      "schwaechen": [
+        "Kein Quellcode, kein Self-Hosting",
+        "Kein belegter Vollexport der Inhalte"
+      ],
+      "quellen": [
+        {
+          "url": "https://market.talentlms.com/pages/docs/TalentLMS-API-Documentation.pdf",
+          "titel": "TalentLMS API Documentation",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/13706151446428-What-are-the-available-TalentLMS-integrations",
+          "titel": "What are the available TalentLMS integrations",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/9652244802204-How-to-export-user-reports-in-TalentLMS",
+          "titel": "How to export user reports in TalentLMS",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K15": {
+      "bewertung": 4,
+      "befund": "Fakt: Öffentliche Preise bei jährlicher Zahlung: Core 119 USD/Monat (bis 40 Nutzer), Grow 229 USD/Monat, Pro 449 USD/Monat (Nutzerstaffeln 1 bis 100 bis 801 bis 1.000); Enterprise auf Anfrage; Free-Plan; flexible Nutzerlimits nur Pro und Enterprise. Hilfeartikel: Grow 1 bis 70 Nutzer 3.588 USD/Jahr bei Monatszahlung bzw. 2.748 USD bei Jahreszahlung. Ältere Angaben (Core 149 USD, Grow 299 USD) weichen ab. KI-Credits zusätzlich planabhängig. Bewertung: sehr transparent und niedrige Einstiegshürde; Preise in USD.",
+      "staerken": [
+        "Öffentliche Preisliste und Free-Plan",
+        "Niedriger Einstieg für kleine Organisationen"
+      ],
+      "schwaechen": [
+        "Kernfunktionen (TalentCraft, LTI 1.3) an teurere Pläne gebunden",
+        "Preise in USD, EUR-Preise nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.talentlms.com/prices",
+          "titel": "TalentLMS Pricing",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://images.www.talentlms.com/prices",
+          "titel": "TalentLMS Pricing (Spiegelseite)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.talentlms.com/hc/en-us/articles/9652387048732-How-to-calculate-your-monthly-fees-when-upgrading-or-downgrading",
+          "titel": "How to calculate your monthly fees when upgrading or downgrading",
+          "datum": "2026-11-14"
+        }
+      ]
+    }
+  },
+  "besondere_features": [
+    {
+      "feature": "Branches",
+      "beschreibung": "Unterportale mit eigenem Branding, Sprache, SSO und eigenem Zahlungsanbieter unter einer Hauptdomain.",
+      "quelle": "https://www.talentlms.com/features/branches",
+      "relevant_fuer_zielgruppe": "Bildungsanbieter, Verbände, Unternehmen mit Kunden- und Partnerschulung"
+    },
+    {
+      "feature": "TalentCraft mit KI-Avatar-Video",
+      "beschreibung": "Integriertes Autorenwerkzeug mit Dokumentenimport, KI-Inhalten, KI-Video mit Sprecher und Avatar (Release 7.2, September 2026), abgerechnet über KI-Credits.",
+      "quelle": "https://www.talentlms.com/blog/talentlms-september-2026-release/",
+      "relevant_fuer_zielgruppe": "Unternehmen, Bildungsanbieter; relevant als Vergleich für das optionale KI-Paket"
+    },
+    {
+      "feature": "Rezertifizierungs-Automations",
+      "beschreibung": "Regelbasierte Neuzuweisung von Kursen bei Zertifikatsablauf inkl. Erinnerungen.",
+      "quelle": "https://www.talentlms.com/blog/talentlms-automations/",
+      "relevant_fuer_zielgruppe": "Unternehmen, öffentliche Hand (Pflichtschulungen)"
+    },
+    {
+      "feature": "Öffentlicher VPAT mit Auditbefunden",
+      "beschreibung": "Accessibility Statement mit Anzahl und Schwere der Befunde, WCAG 2.2 AA Teilkonformität.",
+      "quelle": "https://www.talentlms.com/wp-content/uploads/documents/Accessibility-Statement-TalentLMS.pdf",
+      "relevant_fuer_zielgruppe": "Öffentliche Hand, Hochschulen (Beschaffung)"
+    },
+    {
+      "feature": "Free-Plan und öffentliche Preisliste",
+      "beschreibung": "Selbstbedienungs-Einstieg ohne Vertriebskontakt bis Pro-Plan.",
+      "quelle": "https://www.talentlms.com/prices",
+      "relevant_fuer_zielgruppe": "Kleine Bildungsanbieter, Verbände, KMU"
+    }
+  ],
+  "nicht_erreichbar": [
+    "https://www.talentlms.com/pricing",
+    "https://www.talentlms.com/features",
+    "https://www.talentlms.com/security",
+    "https://help.talentlms.com/hc/en-us",
+    "https://www.epignosishq.com/",
+    "https://www.teachfloor.com/blog/talentlms-pricing"
+  ]
+}

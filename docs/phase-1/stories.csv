@@ -1,0 +1,393 @@
+ID,Epic,Titel,Persona,Priorität,Release,Komponente,Modul,AK,Datei
+US-E01-001,E01,"Gebrandete, barrierefreie Login-Seite",P01,Must,MVP,Theme,theme_ltq,4,stories-E01-E09.md
+US-E01-002,E01,Single Sign-on als Hauptweg,P01,Must,MVP,Theme,"theme_ltq, local_ltqsso",4,stories-E01-E09.md
+US-E01-003,E01,Passwort zurücksetzen ohne Hürden,P01,Must,MVP,Theme,theme_ltq,3,stories-E01-E09.md
+US-E01-004,E01,Einwilligungen bei der Selbstregistrierung,P01,Must,MVP,Plugin,"tool_ltqpresets, Kern: auth_email (Konfiguration), Kern: tool_policy (Konfiguration)",2,stories-E01-E09.md
+US-E01-005,E01,Einführungstour beim ersten Login,P01,Must,MVP,Plugin,"tool_ltqpresets, Kern: tool_usertours (Konfiguration)",4,stories-E01-E09.md
+US-E01-006,E01,Minimale Profilvervollständigung,P01,Should,R2,Plugin,local_ltqonboarding,3,stories-E01-E09.md
+US-E01-007,E01,Startcheckliste für Lehrende,P02,Should,R2,Plugin,local_ltqonboarding,3,stories-E01-E09.md
+US-E01-008,E01,Darstellungsvorlieben beim Einstieg,P01,Should,MVP,Theme,theme_ltq,3,stories-E01-E09.md
+US-E01-009,E01,Anmeldung per Einmal-Link,P01,Could,R3,Plugin,auth_ltqmagiclink (nur falls auth_magic nicht portiert wird),3,stories-E01-E09.md
+US-E01-010,E01,Gastzugang für Schnupperkurse,P01,Could,R2,Plugin,"tool_ltqpresets, Kern: enrol_guest (Konfiguration)",2,stories-E01-E09.md
+US-E01-011,E01,Tracking-Dienste Dritter auf Login- und Registrierungsseiten,P06,Won't,n/a,Theme,theme_ltq,1,stories-E01-E09.md
+US-E02-001,E02,„Als Nächstes“ auf dem Dashboard,P01,Must,MVP,Plugin,block_ltqnext,4,stories-E01-E09.md
+US-E02-002,E02,Fristen der nächsten 7 Tage,P01,Must,MVP,Theme,"theme_ltq, Kern: block_timeline (Konfiguration)",3,stories-E01-E09.md
+US-E02-003,E02,Kursübersicht mit Fortschritt,P01,Must,MVP,Theme,"theme_ltq, Kern: block_myoverview (Konfiguration)",3,stories-E01-E09.md
+US-E02-004,E02,Flache Primärnavigation,P01,Must,MVP,Theme,theme_ltq,3,stories-E01-E09.md
+US-E02-005,E02,Globale Suche über Kurse und Inhalte,P01,Should,R2,SaaS,"Kern: search_solr (Konfiguration), Suchdienst (Zuordnung offen)",3,stories-E01-E09.md
+US-E02-006,E02,Lehrenden-Dashboard mit offenen Bewertungen,P02,Must,MVP,Plugin,block_ltqgrading,4,stories-E01-E09.md
+US-E02-007,E02,Teamstatus für Führungskräfte,P05,Won't,n/a,Plugin,n/a (verworfen; Team-Sicht in local_ltqteamview),3,stories-E01-E09.md
+US-E02-008,E02,Dashboard-Vorlagen je Rolle,P06,Should,R2,Plugin,local_ltqbuilder,3,stories-E01-E09.md
+US-E02-009,E02,Konsistente Orientierung und Sprunglinks,P01,Must,MVP,Theme,theme_ltq,3,stories-E01-E09.md
+US-E02-010,E02,Dashboard persönlich anordnen,P01,Could,R3,Theme,theme_ltq,2,stories-E01-E09.md
+US-E02-011,E02,Gebündelte Benachrichtigungen,P01,Should,R1.5,Theme,theme_ltq,3,stories-E01-E09.md
+US-E02-012,E02,Stabile Reihenfolge der Kurs-Sekundärnavigation je Rolle,P02,Should,R1.5,Theme,theme_ltq,4,stories-E01-E09.md
+US-E02-013,E02,Lernkatalog mit Filtern und Selbstbuchung,P01,Should,R2,Plugin,local_ltqcatalog,4,stories-E01-E09.md
+US-E03-001,E03,Kursstart mit „Weiter lernen“,P01,Must,MVP,Theme,"block_ltqnext, theme_ltq",3,stories-E01-E09.md
+US-E03-002,E03,Einklappbare Abschnitte mit gemerktem Zustand,P01,Must,MVP,Theme,theme_ltq,3,stories-E01-E09.md
+US-E03-003,E03,Aktivitätsabschluss verständlich anzeigen,P01,Must,MVP,Theme,theme_ltq,3,stories-E01-E09.md
+US-E03-004,E03,Fokusmodus für Aktivitäten,P01,Should,R2,Theme,theme_ltq,3,stories-E01-E09.md
+US-E03-005,E03,H5P-Inhalte responsiv und barrierefrei,P01,Must,MVP,Plugin,"tool_ltqpresets, Kern: mod_h5pactivity (Konfiguration)",3,stories-E01-E09.md
+US-E03-006,E03,SCORM-Pakete abspielen und fortsetzen,P01,Must,MVP,Plugin,"tool_ltqpresets, Kern: mod_scorm (Konfiguration)",2,stories-E01-E09.md
+US-E03-007,E03,Verständliche Zugangsvoraussetzungen,P01,Must,MVP,Theme,theme_ltq,3,stories-E01-E09.md
+US-E03-008,E03,Videos mit Untertiteln und Transkript,P01,Should,MVP,Theme,"theme_ltq, tiny_ltqa11yhint",3,stories-E01-E09.md
+US-E03-009,E03,Vor und zurück zwischen Aktivitäten,P01,Must,MVP,Theme,theme_ltq,3,stories-E01-E09.md
+US-E03-010,E03,Persönliche Notizen zu Aktivitäten,P01,Could,R3,Plugin,local_ltqnotes,3,stories-E01-E09.md
+US-E03-011,E03,Geschätzte Bearbeitungszeit,P01,Could,R2,Plugin,local_ltqworktime,2,stories-E01-E09.md
+US-E03-012,E03,Automatischer Countdown zur nächsten Aktivität,P01,Won't,n/a,Theme,theme_ltq,1,stories-E01-E09.md
+US-E04-001,E04,Vollständig responsive Oberfläche,P01,Must,MVP,Theme,theme_ltq,4,stories-E01-E09.md
+US-E04-002,E04,Ausreichend große Bedienelemente,P01,Must,MVP,Theme,theme_ltq,3,stories-E01-E09.md
+US-E04-003,E04,Branding der offiziellen Moodle-App,P01,Must,R1.5,Theme,theme_ltq,3,stories-E01-E09.md
+US-E04-004,E04,Eigene Plugins in der App nutzbar,P01,Should,R2,Plugin,Mobile-Unterstützung je Plugin der Suite (db/mobile.php),3,stories-E01-E09.md
+US-E04-005,E04,Kursinhalte für offline herunterladen,P01,Should,R1.5,Plugin,tool_ltqpresets,3,stories-E01-E09.md
+US-E04-006,E04,Offline bearbeiten ohne Datenverlust,P01,Should,R2,Plugin,tool_ltqpresets,3,stories-E01-E09.md
+US-E04-007,E04,Push-Benachrichtigungen mit dokumentiertem Datenfluss,P06,Should,R2,SaaS,Push-Konfiguration (Zuordnung offen),3,stories-E01-E09.md
+US-E04-008,E04,Installierbare Web-App,P01,Could,R2,Theme,theme_ltq,2,stories-E01-E09.md
+US-E04-009,E04,Datensparmodus,P01,Could,R3,Theme,theme_ltq,2,stories-E01-E09.md
+US-E04-010,E04,Eigene native App je Mandant,P07,Won't,n/a,SaaS,n/a,1,stories-E01-E09.md
+US-E04-011,E04,Kernfunktionen der Lernenden in der App,P01,Must,R1.5,Plugin,"block_ltqnext, local_ltqfeedback",3,stories-E01-E09.md
+US-E05-001,E05,Kurs aus Vorlage erstellen,P03,Must,MVP,Plugin,local_ltqtemplates,4,stories-E01-E09.md
+US-E05-002,E05,Vorlagenbibliothek pflegen,P03,Must,MVP,Plugin,local_ltqtemplates,4,stories-E01-E09.md
+US-E05-003,E05,Aktivitäten schnell hinzufügen,P03,Must,MVP,Theme,theme_ltq,3,stories-E01-E09.md
+US-E05-004,E05,Direkt auf der Kursseite bearbeiten,P02,Must,MVP,Theme,theme_ltq,3,stories-E01-E09.md
+US-E05-005,E05,Umsortieren per Maus und Tastatur,P03,Must,MVP,Theme,theme_ltq,3,stories-E01-E09.md
+US-E05-006,E05,Barrierefreiheitsprüfung beim Schreiben,P03,Must,MVP,Plugin,"tiny_ltqa11yhint, tool_ltqpresets",3,stories-E01-E09.md
+US-E05-007,E05,Didaktische Inhaltsbausteine,P03,Should,R2,Plugin,tiny_c4l,3,stories-E01-E09.md
+US-E05-008,E05,Kurs aus Sicht der Lernenden prüfen,P03,Should,R1.5,Theme,theme_ltq,2,stories-E01-E09.md
+US-E05-009,E05,Mehrere Aktivitäten auf einmal bearbeiten,P02,Should,R1.5,Theme,theme_ltq,2,stories-E01-E09.md
+US-E05-010,E05,H5P-Inhalte im Inhaltsspeicher erstellen und wiederverwenden,P03,Should,R1.5,Plugin,"tool_ltqpresets, Kern: core_contentbank (Konfiguration)",2,stories-E01-E09.md
+US-E05-011,E05,Kurz-Assistent für Kurseinstellungen,P02,Could,R2,Plugin,local_ltqcoursewizard,3,stories-E01-E09.md
+US-E05-012,E05,Vorlagen über MoodleNet teilen,P03,Could,R3,Plugin,"tool_ltqpresets, Kern: core_moodlenet (Konfiguration)",2,stories-E01-E09.md
+US-E05-013,E05,Qualitätscheckliste vor der Kursfreigabe,P03,Should,R2,Plugin,local_ltqquality,4,stories-E01-E09.md
+US-E05-014,E05,Editor-Profil für MINT-Inhalte,P03,Could,R2,Plugin,tool_ltqpresets,4,stories-E01-E09.md
+US-E06-001,E06,Abgabe in höchstens 3 Klicks bewerten,P02,Must,MVP,Theme,theme_ltq,4,stories-E01-E09.md
+US-E06-002,E06,Wiederverwendbare Feedback-Bausteine,P02,Should,R2,Plugin,tiny_ltqfeedback (nur falls tiny_snippet die Erweiterung ablehnt),3,stories-E01-E09.md
+US-E06-003,E06,Bewertungsraster mit Vorlagen,P02,Must,MVP,Plugin,local_ltqassessment,3,stories-E01-E09.md
+US-E06-004,E06,Feedback per Audio oder Video,P02,Should,MVP,Plugin,"tool_ltqpresets, Kern: tiny_recordrtc (Konfiguration)",3,stories-E01-E09.md
+US-E06-005,E06,Formative Selbsttests mit sofortigem Feedback,P03,Must,MVP,Plugin,"local_ltqassessment, tiny_cloze",3,stories-E01-E09.md
+US-E06-006,E06,Peer-Feedback einfach einrichten,P02,Could,R2,Plugin,local_ltqassessment,2,stories-E01-E09.md
+US-E06-007,E06,Mein Feedback an einem Ort,P01,Must,MVP,Plugin,local_ltqfeedback,4,stories-E01-E09.md
+US-E06-008,E06,Anonyme Bewertung,P02,Should,MVP,Plugin,local_ltqassessment,2,stories-E01-E09.md
+US-E06-009,E06,Bewertungsfortschritt sichtbar,P02,Must,MVP,Theme,theme_ltq,2,stories-E01-E09.md
+US-E06-010,E06,Vereinfachte Bewertungsbuch-Ansicht,P02,Should,R2,Theme,theme_ltq,3,stories-E01-E09.md
+US-E06-011,E06,Fragen im QTI-Format importieren,P03,Could,R2,Plugin,qformat_ltqqti,2,stories-E01-E09.md
+US-E06-012,E06,Automatische Plagiatsprüfung bei Anbietern außerhalb der EU,P02,Won't,n/a,Plugin,n/a,1,stories-E01-E09.md
+US-E06-013,E06,Anonyme Kursevaluation aus Vorlage,P04,Should,R2,Plugin,local_ltqassessment,5,stories-E01-E09.md
+US-E06-014,E06,Nachteilsausgleich für Tests und Abgaben,P02,Should,R2,Plugin,local_ltqcompensation,5,stories-E01-E09.md
+US-E06-015,E06,Assistent für Notenschema und Gewichtung,P02,Must,MVP,Plugin,local_ltqassessment,4,stories-E01-E09.md
+US-E06-016,E06,Prüfungsmodus mit Sitzungsschutz und sichtbarer Speicherung,P01,Must,MVP,Plugin,local_ltqexam,4,stories-E01-E09.md
+US-E06-017,E06,Eindeutiger Abgabestatus mit Eingangsbestätigung,P01,Must,MVP,Theme,theme_ltq,4,stories-E01-E09.md
+US-E07-001,E07,Kompetenzrahmen importieren und pflegen,P04,Should,R1.5,Plugin,"tool_ltqpresets, Kern: tool_lp (Konfiguration)",3,stories-E01-E09.md
+US-E07-002,E07,Kompetenzen mit Aktivitäten verknüpfen,P03,Should,R2,Plugin,"tool_ltqpresets, Kern: tool_lp (Konfiguration)",2,stories-E01-E09.md
+US-E07-003,E07,Lernpfad im Kurs sichtbar,P01,Must,R1.5,Theme,theme_ltq,3,stories-E01-E09.md
+US-E07-004,E07,Lernpfad per Assistent konfigurieren,P03,Must,R1.5,Plugin,local_ltqpaths,3,stories-E01-E09.md
+US-E07-005,E07,Programme über mehrere Kurse,P04,Must,R2,Plugin,tool_muprog,4,stories-E01-E09.md
+US-E07-006,E07,Mein Kompetenzprofil,P01,Should,R2,Plugin,Kern: tool_lp (Konfiguration),2,stories-E01-E09.md
+US-E07-007,E07,Lernplan-Vorlagen für Kohorten,P04,Should,R2,Plugin,"tool_ltqpresets, Kern: tool_lp (Konfiguration)",2,stories-E01-E09.md
+US-E07-008,E07,Adaptive Pfade nach Eingangstest,P03,Could,R2,Plugin,local_ltqpaths,3,stories-E01-E09.md
+US-E07-009,E07,Vorinstallierte Referenzrahmen,P04,Could,R3,Plugin,tool_ltqpresets,2,stories-E01-E09.md
+US-E07-010,E07,Zertifizierung mit Gültigkeit und Rezertifizierung,P04,Should,R2,Plugin,"tool_muprog, tool_mucertify",2,stories-E01-E09.md
+US-E07-011,E07,Automatische Leistungsrangfolge für Personalentscheidungen,P04,Won't,n/a,Plugin,n/a,1,stories-E01-E09.md
+US-E07-012,E07,Selbsteinschätzung und Reflexion zu Lernzielen,P01,Should,R2,Plugin,Selbsteinschätzung (Zuordnung offen),5,stories-E01-E09.md
+US-E08-001,E08,Badges automatisch bei Abschluss vergeben,P01,Must,R1.5,Plugin,"tool_ltqpresets, Kern: core_badges (Konfiguration)",3,stories-E01-E09.md
+US-E08-002,E08,Zertifikat als PDF mit Prüfcode,P04,Must,R1.5,Plugin,"mod_customcert, local_ltqpdfua",4,stories-E01-E09.md
+US-E08-003,E08,Zertifikatsvorlagen im Corporate Design,P04,Should,R1.5,Plugin,mod_customcert,3,stories-E01-E09.md
+US-E08-004,E08,Open Badges 3.0 als portable Nachweise,P01,Should,R2,Plugin,Kern: core_badges (Upstream-Beitrag Open Badges 3.0),3,stories-E01-E09.md
+US-E08-005,E08,Persönlicher Fortschritt statt Vergleich,P01,Must,R1.5,Theme,theme_ltq,6,stories-E01-E09.md
+US-E08-006,E08,Punkte und Level als freiwillige Option,P01,Could,R2,Plugin,"block_xp, availability_xp",5,stories-E01-E09.md
+US-E08-007,E08,"Freiwillige, pseudonyme Rangliste",P01,Could,R3,Plugin,block_xp (Upstream-Beitrag pseudonyme Rangliste),5,stories-E01-E09.md
+US-E08-008,E08,Lernrhythmus mit freundlicher Erinnerung,P01,Could,R3,Plugin,local_ltqrhythm,2,stories-E01-E09.md
+US-E08-009,E08,Badges und Zertifikate teilen,P01,Should,R2,Plugin,"tool_ltqpresets, Kern: core_badges (Konfiguration)",3,stories-E01-E09.md
+US-E08-010,E08,Kursabschluss würdigen,P01,Could,R2,Theme,theme_ltq,2,stories-E01-E09.md
+US-E08-011,E08,Manipulative Engagement-Mechaniken,P04,Won't,n/a,Plugin,n/a,1,stories-E01-E09.md
+US-E09-001,E09,Online-Sitzung mit BigBlueButton,P02,Must,R1.5,Plugin,"tool_ltqpresets, Kern: mod_bigbluebuttonbn (Konfiguration)",4,stories-E01-E09.md
+US-E09-002,E09,BigBlueButton-Server in der EU bereitstellen,P08,Must,R1.5,SaaS,"SaaS: ltq-operator, Kern: mod_bigbluebuttonbn (Konfiguration)",3,stories-E01-E09.md
+US-E09-003,E09,Termine im eigenen Kalender abonnieren,P01,Must,R1.5,Theme,"local_ltqcalendar, theme_ltq",3,stories-E01-E09.md
+US-E09-004,E09,Bidirektionale Kalendersynchronisation,P02,Could,R3,Plugin,local_ltqcalendar,3,stories-E01-E09.md
+US-E09-005,E09,Ankündigungen an alle Kursteilnehmenden,P02,Must,R1.5,Theme,theme_ltq,5,stories-E01-E09.md
+US-E09-006,E09,"Lesbare, moderne Foren",P01,Should,R1.5,Theme,theme_ltq,3,stories-E01-E09.md
+US-E09-007,E09,Anwesenheit erfassen,P02,Should,R1.5,Plugin,mod_attendance,3,stories-E01-E09.md
+US-E09-008,E09,Direktnachrichten mit Erreichbarkeitszeiten,P01,Should,R2,Plugin,local_ltqquiet,3,stories-E01-E09.md
+US-E09-009,E09,Gruppenbereich für Projektarbeit,P01,Could,R2,Plugin,"tool_ltqpresets, Kern: mod_forum (Konfiguration)",2,stories-E01-E09.md
+US-E09-010,E09,Sprechstunden buchen,P02,Could,R2,Plugin,mod_scheduler,3,stories-E01-E09.md
+US-E09-011,E09,Online-Status und Lesebestätigungen für alle sichtbar,P02,Won't,n/a,Plugin,n/a,1,stories-E01-E09.md
+US-E10-001,E10,Berichtsvorlagen im Report Builder,P04,Must,R1.5,Plugin,local_ltqreports,3,stories-E10-E28-steuern-ki.md
+US-E10-002,E10,Kursfortschritt für Lehrende,P02,Must,R1.5,Plugin,report_ltqprogress,4,stories-E10-E28-steuern-ki.md
+US-E10-003,E10,Team-Sicht für Führungskräfte,P05,Must,R1.5,Plugin,local_ltqteamview,5,stories-E10-E28-steuern-ki.md
+US-E10-004,E10,Datenschutzkonforme Aggregation mit Mindestgruppengröße,P04,Must,R1.5,Plugin,local_ltqreports,3,stories-E10-E28-steuern-ki.md
+US-E10-005,E10,Offener Export und Berichts-API,P04,Must,R1.5,Plugin,local_ltqreports,4,stories-E10-E28-steuern-ki.md
+US-E10-006,E10,Geplanter Berichtsversand,P04,Should,R1.5,Plugin,local_ltqreports,4,stories-E10-E28-steuern-ki.md
+US-E10-007,E10,Programmstatus ohne Export,P04,Should,R2,Plugin,local_ltqreports,3,stories-E10-E28-steuern-ki.md
+US-E10-008,E10,Barrierefreie Diagramme,P04,Should,R1.5,Theme,theme_ltq,3,stories-E10-E28-steuern-ki.md
+US-E10-009,E10,Kompetenzauswertung je Organisationseinheit,P04,Could,R2,Plugin,local_ltqreports,2,stories-E10-E28-steuern-ki.md
+US-E10-010,E10,Individuelles Verhaltensmonitoring durch Vorgesetzte,P05,Won't,n/a,Plugin,keines,2,stories-E10-E28-steuern-ki.md
+US-E10-011,E10,Lernanalytics des Moodle-Kerns im Standard abgeschaltet,P03,Must,MVP,SaaS,"tool_ltqpresets, SaaS: ltq-operator",3,stories-E10-E28-steuern-ki.md
+US-E10-012,E10,Automatische Abbruch- und Risikoprognosen für Lernende,P02,Won't,n/a,SaaS,keines,1,stories-E10-E28-steuern-ki.md
+US-E10-013,E10,Transparenz über sichtbare Lerndaten,P01,Should,R1.5,Plugin,local_ltqteamview,3,stories-E10-E28-steuern-ki.md
+US-E11-001,E11,Regelbasierte Zuweisung nach Rolle und Abteilung,P04,Must,R1.5,Plugin,local_ltqcompliance,3,stories-E10-E28-steuern-ki.md
+US-E11-002,E11,Fristen je Zuweisung,P04,Must,R1.5,Plugin,local_ltqcompliance,3,stories-E10-E28-steuern-ki.md
+US-E11-003,E11,Wiederholungszyklen und Rezertifizierung,P04,Must,R1.5,Plugin,local_ltqcompliance,3,stories-E10-E28-steuern-ki.md
+US-E11-004,E11,Erinnerungen an Lernende,P01,Must,R1.5,Plugin,local_ltqcompliance,3,stories-E10-E28-steuern-ki.md
+US-E11-005,E11,Eskalation an Führungskraft,P05,Must,R1.5,Plugin,local_ltqcompliance,3,stories-E10-E28-steuern-ki.md
+US-E11-006,E11,Team-Compliance-Status,P05,Must,R1.5,Plugin,local_ltqcompliance,7,stories-E10-E28-steuern-ki.md
+US-E11-007,E11,Gültigkeitsdatum auf Pflichtschulungszertifikaten,P01,Must,R1.5,Plugin,local_ltqpdfua,3,stories-E10-E28-steuern-ki.md
+US-E11-008,E11,Compliance-Matrix für das Bildungsmanagement,P04,Should,R1.5,Plugin,local_ltqcompliance,3,stories-E10-E28-steuern-ki.md
+US-E11-009,E11,Befreiungen und Ausnahmen,P04,Should,R2,Plugin,local_ltqcompliance,3,stories-E10-E28-steuern-ki.md
+US-E11-010,E11,Externe Nachweise erfassen,P04,Should,R2,Plugin,local_ltqcompliance,3,stories-E10-E28-steuern-ki.md
+US-E11-011,E11,Vorlagen für typische Pflichtschulungen,P04,Could,R2,Plugin,local_ltqcompliance,2,stories-E10-E28-steuern-ki.md
+US-E11-012,E11,Fortbildungspunkte mit Pflichtsoll je Zeitraum,P01,Could,R2,Plugin,local_ltqpdfua,4,stories-E10-E28-steuern-ki.md
+US-E11-013,E11,Pflichtschulungsereignisse als xAPI-Statements,P04,Could,R2,Plugin,"local_ltqcompliance, local_ltqxapi, logstore_xapi",4,stories-E10-E28-steuern-ki.md
+US-E25-001,E25,Prüferrolle mit befristetem Lesezugriff,P09,Must,R1.5,Plugin,local_ltqaudit,3,stories-E10-E28-steuern-ki.md
+US-E25-002,E25,Stichtagsbericht Schulungsnachweise,P09,Must,R1.5,Plugin,local_ltqaudit,5,stories-E10-E28-steuern-ki.md
+US-E25-003,E25,Änderungsprotokoll der Konfiguration,P09,Must,R1.5,Plugin,local_ltqaudit,3,stories-E10-E28-steuern-ki.md
+US-E25-004,E25,Datenschutznachweise,P09,Must,R1.5,Plugin,local_ltqaudit,3,stories-E10-E28-steuern-ki.md
+US-E25-005,E25,Barrierefreiheitsnachweis,P09,Should,R1.5,SaaS,Release-Nachweise (Zuordnung offen),3,stories-E10-E28-steuern-ki.md
+US-E25-006,E25,Prüffähiger Export mit Integritätsschutz,P09,Should,R1.5,Plugin,local_ltqaudit,3,stories-E10-E28-steuern-ki.md
+US-E25-007,E25,KI-Nutzungsbericht,P09,Should,R2,KI-Paket,"local_ltqaicore, local_ltqaudit",3,stories-E10-E28-steuern-ki.md
+US-E25-008,E25,Aufbewahrung und Löschprotokoll für Protokolldaten,P09,Should,R1.5,Plugin,local_ltqaudit,2,stories-E10-E28-steuern-ki.md
+US-E25-009,E25,Betriebsnachweise der SaaS-Plattform,P09,Should,R2,SaaS,Betriebsnachweise (Zuordnung offen),3,stories-E10-E28-steuern-ki.md
+US-E25-010,E25,Manipulationsgeschütztes Audit-Protokoll,P09,Could,R2,SaaS,Audit-Speicher (Zuordnung offen),2,stories-E10-E28-steuern-ki.md
+US-E26-001,E26,"Separates Paket, standardmäßig aus",P06,Must,R2,KI-Paket,local_ltqaicore,3,stories-E10-E28-steuern-ki.md
+US-E26-002,E26,Feingranulare Aktivierung,P06,Must,R2,KI-Paket,local_ltqaicore,3,stories-E10-E28-steuern-ki.md
+US-E26-003,E26,Provider-Wahl mit EU-Voreinstellung,P06,Must,R2,KI-Paket,"local_ltqaicore, aiprovider_ltqaigateway",3,stories-E10-E28-steuern-ki.md
+US-E26-004,E26,Datenminimierung und kein Training,P09,Must,R2,KI-Paket,"local_ltqaicore, aiprovider_ltqaigateway",3,stories-E10-E28-steuern-ki.md
+US-E26-005,E26,Audit-Log jeder KI-Nutzung,P09,Must,R2,KI-Paket,local_ltqaicore,5,stories-E10-E28-steuern-ki.md
+US-E26-006,E26,Kosten- und Nutzungslimits pro Mandant,P06,Must,R2,KI-Paket,"local_ltqaicore, aiprovider_ltqaigateway",3,stories-E10-E28-steuern-ki.md
+US-E26-007,E26,Kennzeichnung KI-generierter Inhalte,P01,Must,R2,KI-Paket,local_ltqaicore,3,stories-E10-E28-steuern-ki.md
+US-E26-008,E26,Menschliche Freigabe bei Personenauswirkung,P02,Must,R2,KI-Paket,local_ltqaicore,3,stories-E10-E28-steuern-ki.md
+US-E26-009,E26,Rückstandsfreie Abschaltung und Deinstallation,P06,Must,R2,KI-Paket,local_ltqaicore,4,stories-E10-E28-steuern-ki.md
+US-E26-010,E26,DSFA-Vorlage und Verarbeitungsverzeichnis,P09,Should,R2,KI-Paket,local_ltqaicore,3,stories-E10-E28-steuern-ki.md
+US-E26-011,E26,Nutzerbezogener Hinweis und Verzicht,P01,Should,R2,KI-Paket,local_ltqaicore,2,stories-E10-E28-steuern-ki.md
+US-E26-012,E26,Nachweis KI-Kompetenz der Nutzenden,P06,Could,R3,KI-Paket,local_ltqaicore,2,stories-E10-E28-steuern-ki.md
+US-E27-001,E27,Entwurf einer Kursgliederung,P03,Should,R2,KI-Paket,aiplacement_ltqaiauthor,3,stories-E10-E28-steuern-ki.md
+US-E27-002,E27,Entwurf von Quizfragen aus Kursmaterial,P03,Should,R2,KI-Paket,aiplacement_ltqaiauthor,3,stories-E10-E28-steuern-ki.md
+US-E27-003,E27,Vorschlag für Alternativtexte,P03,Should,R3,KI-Paket,tiny_ltqaiassist,3,stories-E10-E28-steuern-ki.md
+US-E27-004,E27,Text vereinfachen und in Leichte Sprache übertragen,P03,Could,R3,KI-Paket,"aiplacement_ltqaiauthor, tiny_ltqaiassist",2,stories-E10-E28-steuern-ki.md
+US-E27-005,E27,Zusammenfassung von Lernmaterial für Lernende,P01,Could,R2,KI-Paket,aiplacement_ltqailearn,3,stories-E10-E28-steuern-ki.md
+US-E27-006,E27,Kursbezogener Lernbegleiter,P01,Could,R3,KI-Paket,aiplacement_ltqailearn,4,stories-E10-E28-steuern-ki.md
+US-E27-007,E27,Zusammenfassung von Forendiskussionen für Lehrende,P02,Could,R3,KI-Paket,aiplacement_ltqaiteach,4,stories-E10-E28-steuern-ki.md
+US-E27-008,E27,Feedback-Entwurf für Lehrende,P02,Could,R3,KI-Paket,aiplacement_ltqaiteach,5,stories-E10-E28-steuern-ki.md
+US-E27-009,E27,Automatische Benotung,P02,Won't,n/a,KI-Paket,keines,2,stories-E10-E28-steuern-ki.md
+US-E27-010,E27,KI-gestützte Prüfungsaufsicht,P02,Won't,n/a,KI-Paket,keines,2,stories-E10-E28-steuern-ki.md
+US-E27-011,E27,Emotions- und Aufmerksamkeitserkennung,P02,Won't,n/a,KI-Paket,keines,2,stories-E10-E28-steuern-ki.md
+US-E27-012,E27,"Automatische Zulassung, Einstufung und Lernpfadsteuerung",P04,Won't,n/a,KI-Paket,keines,2,stories-E10-E28-steuern-ki.md
+US-E27-013,E27,Erkennung KI-generierter oder getäuschter Abgaben,P02,Won't,n/a,KI-Paket,keines,3,stories-E10-E28-steuern-ki.md
+US-E27-014,E27,Übersetzungsentwurf für Kursinhalte mit Prüfschritt,P03,Should,R3,KI-Paket,aiplacement_ltqaiauthor,4,stories-E10-E28-steuern-ki.md
+US-E27-015,E27,Nur lesender Hilfeassistent für Instanz-Admins auf Basis der Dokumentation,P06,Could,R3,KI-Paket,aiplacement_ltqaiadmin,4,stories-E10-E28-steuern-ki.md
+US-E28-001,E28,Neutrale Ausgabe-Hooks im Theme,P10,Must,MVP,Theme,theme_ltq,3,stories-E10-E28-steuern-ki.md
+US-E28-002,E28,Ereignisse für alle Eigenentwicklungen,P10,Must,MVP,Plugin,local_ltqconsole,3,stories-E10-E28-steuern-ki.md
+US-E28-003,E28,Lesende Web Services für Kursstruktur und Inhalte,P10,Must,MVP,Plugin,local_ltqcontent,3,stories-E10-E28-steuern-ki.md
+US-E28-004,E28,Feldfilter und Datenminimierung in Schnittstellen,P06,Must,MVP,Plugin,local_ltqcontent,2,stories-E10-E28-steuern-ki.md
+US-E28-005,E28,Strukturierte Metadaten für Lernressourcen,P03,Should,R1.5,Plugin,local_ltqcontent,3,stories-E10-E28-steuern-ki.md
+US-E28-006,E28,Kompetenzkennungen in Schnittstellen,P10,Should,R1.5,Plugin,local_ltqcontent,2,stories-E10-E28-steuern-ki.md
+US-E28-007,E28,xAPI-Statements an ein Learning Record Store senden,P10,Should,R1.5,Plugin,"local_ltqxapi, logstore_xapi",4,stories-E10-E28-steuern-ki.md
+US-E28-008,E28,Registrierbare Datenquellen für Berichte,P10,Must,R1.5,Plugin,local_ltqaudit,5,stories-E10-E28-steuern-ki.md
+US-E28-009,E28,Erweiterbare Builder- und Editor-Slots,P10,Should,R1.5,Theme,"local_ltqbuilder, theme_ltq",3,stories-E10-E28-steuern-ki.md
+US-E28-010,E28,Erweiterungsübersicht in der Steuerkonsole,P06,Could,R1.5,Plugin,local_ltqconsole,2,stories-E10-E28-steuern-ki.md
+US-E28-011,E28,Dokumentation und Vertragstests der Erweiterungspunkte,P10,Must,MVP,Plugin,"local_ltqconsole, ltq-devkit",3,stories-E10-E28-steuern-ki.md
+US-E12-001,E12,Design Tokens als Grundlage aller Komponenten,P06,Must,MVP,Theme,theme_ltq,3,stories-E12-E17.md
+US-E12-002,E12,Token-Sets im DTCG-Format mit Designwerkzeugen austauschen,P10,Should,R2,Theme,theme_ltq,2,stories-E12-E17.md
+US-E12-003,E12,Light- und Dark-Modus,P01,Must,MVP,Theme,theme_ltq,8,stories-E12-E17.md
+US-E12-004,E12,Reduzierte Bewegung respektieren,P01,Should,MVP,Theme,theme_ltq,3,stories-E12-E17.md
+US-E12-005,E12,RTL-fähiges Layout über logische CSS-Eigenschaften,P10,Should,MVP,Theme,theme_ltq,2,stories-E12-E17.md
+US-E12-006,E12,Seitenlayouts für Kernseiten,P03,Must,MVP,Theme,theme_ltq,4,stories-E12-E17.md
+US-E12-007,E12,Starter-Sites für fünf Kernzielgruppen,P06,Must,MVP,Theme,"local_ltqbuilder, theme_ltq",3,stories-E12-E17.md
+US-E12-008,E12,Weitere Starter-Sites,P07,Should,R2,Theme,"local_ltqbuilder, theme_ltq",3,stories-E12-E17.md
+US-E12-009,E12,Performance-Budgets für CSS und JavaScript,P08,Must,MVP,Theme,theme_ltq,4,stories-E12-E17.md
+US-E12-010,E12,Versionskompatibilität über Feature Detection,P10,Must,MVP,Theme,"theme_ltq, ltq-ci",8,stories-E12-E17.md
+US-E12-011,E12,Vorschau einer Starter-Site vor Installation,P06,Could,R1.5,Theme,"local_ltqbuilder, theme_ltq",2,stories-E12-E17.md
+US-E12-012,E12,Komponenten-Referenz für Entwickler,P10,Could,R2,Theme,theme_ltq,2,stories-E12-E17.md
+US-E12-013,E12,Modus mit erhöhtem Kontrast,P01,Could,R2,Theme,theme_ltq,2,stories-E12-E17.md
+US-E12-014,E12,Nutzerindividuelle Farbpaletten,P01,Won't,n/a,Theme,theme_ltq,2,stories-E12-E17.md
+US-E12-015,E12,SCSS- und Token-Validierung mit sicherem Fallback vor dem Kompilieren,P10,Must,MVP,Theme,theme_ltq,4,stories-E12-E17.md
+US-E13-001,E13,Startseite visuell gestalten,P03,Must,MVP,Theme,"local_ltqbuilder, theme_ltq",3,stories-E12-E17.md
+US-E13-002,E13,Blockbibliothek,P03,Must,MVP,Theme,"local_ltqbuilder, theme_ltq",4,stories-E12-E17.md
+US-E13-003,E13,Landingpages mit eigener URL,P04,Should,R1.5,Theme,"local_ltqbuilder, theme_ltq",3,stories-E12-E17.md
+US-E13-004,E13,Dashboard je Rolle gestalten,P06,Should,R2,Theme,"local_ltqbuilder, theme_ltq",2,stories-E12-E17.md
+US-E13-005,E13,Vorlagen für Kurs-Startseiten,P03,Should,R2,Theme,"local_ltqbuilder, theme_ltq",3,stories-E12-E17.md
+US-E13-006,E13,Login-Seite im Builder gestalten,P06,Should,R1.5,Theme,"local_ltqbuilder, theme_ltq",2,stories-E12-E17.md
+US-E13-007,E13,Revisionen und Wiederherstellung,P03,Must,MVP,Theme,"local_ltqbuilder, theme_ltq",4,stories-E12-E17.md
+US-E13-008,E13,Rollenrechte im Builder,P06,Must,MVP,Theme,"local_ltqbuilder, theme_ltq",3,stories-E12-E17.md
+US-E13-009,E13,Barrierefreiheit durch den Builder erzwingen,P03,Must,MVP,Theme,"local_ltqbuilder, theme_ltq",4,stories-E12-E17.md
+US-E13-010,E13,Live-Vorschau,P03,Should,MVP,Theme,"local_ltqbuilder, theme_ltq",3,stories-E12-E17.md
+US-E13-011,E13,Builder vollständig per Tastatur und Screenreader bedienbar,P03,Must,MVP,Theme,"local_ltqbuilder, theme_ltq",3,stories-E12-E17.md
+US-E13-012,E13,Eigene Blockvorlagen speichern und teilen,P03,Could,R2,Theme,"local_ltqbuilder, theme_ltq",2,stories-E12-E17.md
+US-E13-013,E13,Zeitgesteuerte Veröffentlichung,P04,Could,R2,Theme,"local_ltqbuilder, theme_ltq",2,stories-E12-E17.md
+US-E13-014,E13,Freier HTML- und JavaScript-Block,P06,Won't,n/a,Theme,"local_ltqbuilder, theme_ltq",2,stories-E12-E17.md
+US-E14-001,E14,Setup-Assistent für die Ersteinrichtung,P06,Must,MVP,Plugin,local_ltqconsole,4,stories-E12-E17.md
+US-E14-002,E14,Durchsuchbare Einstellungen,P06,Must,MVP,Plugin,local_ltqconsole,4,stories-E12-E17.md
+US-E14-003,E14,Einstellungen mit progressive Disclosure,P06,Must,MVP,Plugin,local_ltqconsole,4,stories-E12-E17.md
+US-E14-004,E14,Feature-Flags pro Instanz,P06,Must,MVP,Plugin,local_ltqconsole,4,stories-E12-E17.md
+US-E14-005,E14,Deaktivieren ohne Datenverlust,P06,Must,MVP,Plugin,local_ltqconsole,3,stories-E12-E17.md
+US-E14-006,E14,Feature-Flags pro Kategorie und Kurs,P06,Should,MVP,Plugin,local_ltqconsole,4,stories-E12-E17.md
+US-E14-007,E14,Presets als JSON exportieren und importieren,P06,Must,MVP,Plugin,tool_ltqpresets,3,stories-E12-E17.md
+US-E14-008,E14,Presets per CLI ausrollen,P08,Should,MVP,Plugin,tool_ltqpresets,3,stories-E12-E17.md
+US-E14-009,E14,Saubere Deinstallation,P06,Must,MVP,Plugin,local_ltqconsole,3,stories-E12-E17.md
+US-E14-010,E14,Abhängigkeiten zwischen Feature-Flags,P06,Could,R2,Plugin,local_ltqconsole,2,stories-E12-E17.md
+US-E14-011,E14,Änderungen aus Preset-Import und CLI im Konfigurationsprotokoll,P09,Should,R2,Plugin,tool_ltqpresets,2,stories-E12-E17.md
+US-E14-012,E14,Preset-Vergleich vor dem Import,P06,Could,R2,Plugin,tool_ltqpresets,2,stories-E12-E17.md
+US-E14-013,E14,Standardwerte anzeigen und zurücksetzen,P06,Should,R2,Plugin,local_ltqconsole,2,stories-E12-E17.md
+US-E14-014,E14,Drittplugins zur Laufzeit aus dem Plugin-Verzeichnis installieren,P06,Won't,n/a,Plugin,local_ltqconsole,2,stories-E12-E17.md
+US-E14-015,E14,"Kontextuelle Hilfe in Steuerkonsole, Builder und Editor",P06,Should,R1.5,Plugin,local_ltqconsole,4,stories-E12-E17.md
+US-E15-001,E15,"Logo, Favicon und Markenfarben",P06,Must,MVP,Theme,theme_ltq,4,stories-E12-E17.md
+US-E15-002,E15,Schriften lokal einbinden,P06,Must,MVP,Theme,theme_ltq,3,stories-E12-E17.md
+US-E15-003,E15,Eigene Domain mit TLS,P07,Won't,n/a,SaaS,"SaaS: Portal (intern), SaaS: ltq-operator",3,stories-E12-E17.md
+US-E15-004,E15,Login-Seite branden,P06,Must,MVP,Theme,theme_ltq,3,stories-E12-E17.md
+US-E15-005,E15,Gebrandete E-Mail-Templates,P06,Should,R1.5,Plugin,"local_ltqterms, theme_ltq",3,stories-E12-E17.md
+US-E15-006,E15,Terminologie und Texte anpassen,P06,Should,R1.5,Plugin,local_ltqterms,3,stories-E12-E17.md
+US-E15-007,E15,Partner-Branding ohne Anbieterkennung,P07,Should,R2,SaaS,"SaaS: Portal (intern), tool_ltqpresets, theme_ltq, local_ltqterms",2,stories-E12-E17.md
+US-E15-008,E15,Mehrsprachige Oberfläche und Inhalte,P01,Should,R1.5,Plugin,"filter_multilang2, tiny_multilang2",3,stories-E12-E17.md
+US-E15-009,E15,Rechts-nach-links-Sprachen,P01,Should,R3,Theme,theme_ltq,2,stories-E12-E17.md
+US-E15-010,E15,Sprache beim ersten Besuch aus dem Browser übernehmen,P01,Could,R2,Theme,Theme: Sprachen (Zuordnung offen),2,stories-E12-E17.md
+US-E15-011,E15,Unterbranding je Kategorie,P04,Could,R2,Theme,theme_ltq,2,stories-E12-E17.md
+US-E15-012,E15,Entfernen von Lizenz- und Urheberhinweisen,P07,Won't,n/a,Theme,theme_ltq,2,stories-E12-E17.md
+US-E15-013,E15,"Markenrechtskonforme Produkt-, Paket- und Instanznamen",P06,Must,MVP,SaaS,"ltq-ci, SaaS: Portal (intern)",4,stories-E12-E17.md
+US-E17-001,E17,LTI 1.3 als Tool und Plattform,P10,Must,MVP,Plugin,"tool_ltqpresets, Kern: mod_lti (Konfiguration), Kern: enrol_lti (Konfiguration)",4,stories-E12-E17.md
+US-E17-002,E17,SCORM-Pakete abspielen und auswerten,P03,Must,MVP,Plugin,"tool_ltqpresets, Kern: mod_scorm (Konfiguration)",3,stories-E12-E17.md
+US-E17-003,E17,H5P-Inhalte erstellen und nutzen,P03,Must,MVP,Plugin,"tool_ltqpresets, Kern: mod_h5pactivity (Konfiguration), Kern: core_contentbank (Konfiguration)",3,stories-E12-E17.md
+US-E17-004,E17,LRS-Anbindung im Admin konfigurieren und überwachen,P04,Should,R2,Plugin,"local_ltqxapi, logstore_xapi",3,stories-E12-E17.md
+US-E17-005,E17,cmi5-Inhalte,P03,Could,R3,Plugin,Integrationen: cmi5 (Zuordnung offen),2,stories-E12-E17.md
+US-E17-006,E17,QTI-Import und -Export für Fragen,P03,Should,R2,Plugin,qformat_ltqqti,3,stories-E12-E17.md
+US-E17-007,E17,OneRoster für Schulen,P06,Could,R2,Plugin,enrol_oneroster,2,stories-E12-E17.md
+US-E17-008,E17,BigBlueButton-Anbindung in der Integrationsübersicht nachweisen,P02,Must,R1.5,Plugin,"local_ltqconsole, Kern: mod_bigbluebuttonbn (Konfiguration)",2,stories-E12-E17.md
+US-E17-009,E17,Nextcloud und Collabora anbinden,P02,Should,R2,Plugin,Integrationen: Nextcloud/Collabora (Zuordnung offen),3,stories-E12-E17.md
+US-E17-010,E17,Microsoft Teams und Zoom optional anbinden,P06,Could,R2,Plugin,Integrationen: Videokonferenz extern (Zuordnung offen),3,stories-E12-E17.md
+US-E17-011,E17,Dokumentierte Web Services,P10,Must,MVP,Plugin,tool_ltqapidocs,4,stories-E12-E17.md
+US-E17-012,E17,Integrationsübersicht mit Statusprüfung,P06,Should,R1.5,Plugin,local_ltqconsole,3,stories-E12-E17.md
+US-E17-013,E17,Vorkonfigurierte Anbindung von US-Cloud-Speicherdiensten,P06,Won't,n/a,Plugin,"tool_ltqpresets, Kern: repository_googledocs (Konfiguration), Kern: repository_dropbox (Konfiguration), Kern: repository_onedrive (Konfiguration)",2,stories-E12-E17.md
+US-E17-014,E17,Optionale Konnektoren zu Learnteq-Vorhaben ohne Abhängigkeit,P10,Should,R2,Plugin,local_ltqconnect,4,stories-E12-E17.md
+US-E16-001,E16,Single Sign-on über SAML2,P06,Must,MVP,Plugin,"local_ltqsso, auth_saml2",3,stories-E16-E29-betrieb.md
+US-E16-002,E16,Single Sign-on über OpenID Connect,P06,Must,MVP,Plugin,"local_ltqsso, Kern: auth_oauth2 (Konfiguration)",3,stories-E16-E29-betrieb.md
+US-E16-003,E16,LDAP- und Active-Directory-Synchronisation,P06,Should,R1.5,Plugin,"Kern: auth_ldap (Konfiguration), Kohorten-Sync (Zuordnung offen)",3,stories-E16-E29-betrieb.md
+US-E16-004,E16,Selbstregistrierung mit Double-Opt-in und Domain-Regeln,P01,Must,MVP,Plugin,"tool_ltqpresets, theme_ltq, Kern: auth_email (Konfiguration)",5,stories-E16-E29-betrieb.md
+US-E16-005,E16,Vereinfachte Einschreibemethoden,P06,Should,R1.5,Plugin,local_ltqenrol,3,stories-E16-E29-betrieb.md
+US-E16-006,E16,Mehr-Faktor-Authentifizierung für privilegierte Rollen,P06,Must,MVP,Plugin,"factor_ltqrecovery, local_ltqsso, tool_ltqpresets, Kern: tool_mfa (Konfiguration)",3,stories-E16-E29-betrieb.md
+US-E16-007,E16,Kursverkauf mit EU-Zahlungsanbietern,P01,Should,R2,Plugin,"local_ltqshop (nur falls Upstream-Beitrag scheitert), local_shopping_cart, Kern: core_payment (Konfiguration), paygw-Plugins (Zuordnung offen)",3,stories-E16-E29-betrieb.md
+US-E16-008,E16,"Rechnungen, Gutscheine und Steuersätze im Kursverkauf",P06,Could,R2,Plugin,"local_ltqshop (nur falls Upstream-Beitrag scheitert), local_shopping_cart",3,stories-E16-E29-betrieb.md
+US-E16-009,E16,Warteliste bei begrenzten Plätzen,P01,Could,R2,Plugin,"enrol_ltqwaitlist (Eigenentwicklung, entschieden in OP-5.MA-05)",2,stories-E16-E29-betrieb.md
+US-E16-010,E16,Automatische Nutzerbereitstellung über SCIM 2.0,P10,Could,R3,Plugin,tool_ltqscim,2,stories-E16-E29-betrieb.md
+US-E16-011,E16,Login über Social-Media-Konten großer US-Plattformen,P01,Won't,n/a,Plugin,keines,1,stories-E16-E29-betrieb.md
+US-E16-012,E16,Altersgrenze für die digitale Einwilligung,P06,Must,MVP,Plugin,"tool_ltqpresets, Kern: auth_email (Konfiguration)",4,stories-E16-E29-betrieb.md
+US-E16-013,E16,Lesender Zugang für Erziehungsberechtigte,P06,Should,R2,Plugin,tool_ltqpresets,5,stories-E16-E29-betrieb.md
+US-E16-014,E16,Führungsbeziehung aus der Nutzerquelle übernehmen,P06,Must,R1.5,Plugin,"local_ltqsso, local_ltqteamview, auth_saml2",4,stories-E16-E29-betrieb.md
+US-E18-001,E18,WCAG 2.2 AA im Theme,P01,Must,MVP,Theme,theme_ltq,5,stories-E16-E29-betrieb.md
+US-E18-002,E18,Vollständige Tastaturbedienung,P01,Must,MVP,Theme,theme_ltq,4,stories-E16-E29-betrieb.md
+US-E18-003,E18,Screenreader-Kompatibilität,P01,Must,MVP,Theme,theme_ltq,3,stories-E16-E29-betrieb.md
+US-E18-004,E18,Zoom 400 % und Reflow,P01,Must,MVP,Theme,theme_ltq,3,stories-E16-E29-betrieb.md
+US-E18-005,E18,Generierbare Barrierefreiheitserklärung,P06,Must,MVP,Plugin,local_ltqa11y,3,stories-E16-E29-betrieb.md
+US-E18-006,E18,Feedbackkanal für Barrieren,P01,Should,MVP,Plugin,local_ltqa11y,2,stories-E16-E29-betrieb.md
+US-E18-007,E18,Kontrastschutz im Builder,P03,Should,MVP,Theme,"local_ltqbuilder, theme_ltq",2,stories-E16-E29-betrieb.md
+US-E18-008,E18,Leseerleichternde Schrift,P01,Should,MVP,Theme,theme_ltq,2,stories-E16-E29-betrieb.md
+US-E18-009,E18,Barrierefreiheitsprüfung für Kursinhalte,P03,Should,R2,Plugin,"Content-A11y-Check (Erweiterung des TinyMCE-Accessibility-Checkers, Kursbericht) (Zuordnung offen)",2,stories-E16-E29-betrieb.md
+US-E18-010,E18,Barrierefreiheitstests für jedes Plugin in CI,P10,Must,MVP,Plugin,ltq-ci,4,stories-E16-E29-betrieb.md
+US-E18-011,E18,Systemtexte in Leichter Sprache,P01,Could,R3,Plugin,Sprachpaket de_ls über AMOS (keine eigene Komponente),2,stories-E16-E29-betrieb.md
+US-E18-012,E18,Extern geprüfter Konformitätsbericht nach VPAT INT mit EN 301 549 je Hauptrelease,P09,Should,R2,SaaS,"Release-Nachweise, Konformitätsbericht (Zuordnung offen)",4,stories-E16-E29-betrieb.md
+US-E19-001,E19,OWASP ASVS Level 2 als Abnahmekriterium,P08,Must,MVP,SaaS,"ltq-ci (Security-Prüfkatalog, ASVS-Matrix), Prozess Security-Review (US-E19-013)",3,stories-E16-E29-betrieb.md
+US-E19-002,E19,Content Security Policy ohne Inline-Skripte im Eigencode,P08,Must,MVP,Theme,"theme_ltq, SaaS: Plattform-Grundlage",3,stories-E16-E29-betrieb.md
+US-E19-003,E19,sesskey und Capability-Prüfung in allen Plugins,P08,Must,MVP,Plugin,ltq-ci,3,stories-E16-E29-betrieb.md
+US-E19-004,E19,security.txt und Responsible Disclosure,P10,Must,MVP,SaaS,"ltq-advisories, SaaS: Plattform-Grundlage",3,stories-E16-E29-betrieb.md
+US-E19-005,E19,Kontinuierliche Schwachstellenscans,P08,Must,MVP,SaaS,"ltq-ci, SaaS: Sicherheitsbetrieb",3,stories-E16-E29-betrieb.md
+US-E19-006,E19,Privacy Provider in jedem Plugin,P09,Must,MVP,Plugin,"ltq-devkit, Kern: tool_dataprivacy (Konfiguration)",3,stories-E16-E29-betrieb.md
+US-E19-007,E19,"Keine externen CDNs, Fonts und Tracker",P09,Must,MVP,Theme,"theme_ltq, tool_ltqpresets",3,stories-E16-E29-betrieb.md
+US-E19-008,E19,Mandantentrennung und Verschlüsselung,P08,Must,MVP,SaaS,"SaaS: ltq-operator, SaaS: Plattform-Grundlage",3,stories-E16-E29-betrieb.md
+US-E19-009,E19,AVV und TOM im Kundenportal,P06,Must,MVP,SaaS,SaaS: Portal (intern),3,stories-E16-E29-betrieb.md
+US-E19-010,E19,Sicherheitsrelevantes Audit-Log,P06,Should,MVP,Plugin,local_ltqaudit,2,stories-E16-E29-betrieb.md
+US-E19-011,E19,Externer Penetrationstest,P09,Should,R2,SaaS,Security-Programm (Zuordnung offen),2,stories-E16-E29-betrieb.md
+US-E19-012,E19,Kundeneigene Schlüssel,P06,Could,R3,SaaS,SaaS: Plattform-Grundlage,2,stories-E16-E29-betrieb.md
+US-E19-013,E19,Security-Review vor jedem Release,P08,Must,MVP,SaaS,ltq-ci,4,stories-E16-E29-betrieb.md
+US-E19-014,E19,Kern-KI ohne KI-Paket deaktiviert und gesperrt,P06,Must,MVP,Plugin,"local_ltqconsole, tool_ltqpresets",5,stories-E16-E29-betrieb.md
+US-E19-015,E19,Personenbezogene Auswertungen erst nach dokumentierter Freigabe,P06,Must,MVP,Plugin,"local_ltqconsole, local_ltqteamview",4,stories-E16-E29-betrieb.md
+US-E19-016,E19,Jugendschutz-Preset für Instanzen mit Minderjährigen,P06,Should,MVP,Plugin,tool_ltqpresets,6,stories-E16-E29-betrieb.md
+US-E19-017,E19,Öffentliche Unterauftragsverarbeiterliste mit Änderungshistorie,P09,Should,MVP,SaaS,SaaS: Portal (intern),4,stories-E16-E29-betrieb.md
+US-E20-001,E20,Vollexport der Instanz per Self-Service,P06,Must,MVP,SaaS,"tool_ltqexport, SaaS: Portal (intern), SaaS: ltq-operator",3,stories-E16-E29-betrieb.md
+US-E20-002,E20,Massenexport von Kursen als Moodle-Backup,P03,Must,MVP,Plugin,tool_ltqexport,3,stories-E16-E29-betrieb.md
+US-E20-003,E20,"Export von Nutzern, Bewertungen und Nachweisen in offenen Formaten",P04,Should,R1.5,Plugin,tool_ltqexport,3,stories-E16-E29-betrieb.md
+US-E20-004,E20,Branding und Theme-Konfiguration als portables Paket,P06,Should,R1.5,Theme,"local_ltqbuilder, theme_ltq",2,stories-E16-E29-betrieb.md
+US-E20-005,E20,Betreiberwechsel mit getestetem Exit-Pfad,P10,Must,MVP,SaaS,"ltq-docs, ltq-ci, SaaS: ltq-operator",3,stories-E16-E29-betrieb.md
+US-E20-006,E20,Selbsthosting mit offiziellen Deployment-Artefakten,P10,Should,R2,SaaS,SaaS: Helm-Chart,3,stories-E16-E29-betrieb.md
+US-E20-007,E20,Migration einer bestehenden Moodle-Instanz in die SaaS,P06,Should,R2,SaaS,"Import-Assistent, Migrationsservice (Zuordnung offen)",2,stories-E16-E29-betrieb.md
+US-E20-008,E20,Löschung nach Vertragsende mit Löschprotokoll,P09,Must,MVP,SaaS,"SaaS: ltq-operator, local_ltqplatform",5,stories-E16-E29-betrieb.md
+US-E20-009,E20,Regelmäßiger Export in kundeneigenen Speicher,P06,Could,R3,SaaS,"SaaS: ltq-operator, SaaS: Portal (intern)",2,stories-E16-E29-betrieb.md
+US-E20-010,E20,Konvertierung in Formate anderer LMS,P06,Won't,n/a,Plugin,keines,1,stories-E16-E29-betrieb.md
+US-E20-011,E20,Plugin-Mapping bei Migration einer bestehenden Moodle-Instanz,P06,Must,MVP,SaaS,"SaaS: Portal (intern, Vorabanalyse und Bericht), ltq-operator (Migrationsjob); Mapping-Tabelle in ltq-distribution",5,stories-E16-E29-betrieb.md
+US-E21-001,E21,Self-Service-Bestellung,P06,Must,MVP,SaaS,"SaaS: Portal (intern), SaaS: Kontroll-API (intern)",4,stories-E16-E29-betrieb.md
+US-E21-002,E21,Testphase ohne Zahlungsdaten,P06,Must,MVP,SaaS,SaaS: Portal (intern),4,stories-E16-E29-betrieb.md
+US-E21-003,E21,Automatische Provisionierung in unter 10 Minuten,P08,Must,MVP,SaaS,SaaS: ltq-operator,4,stories-E16-E29-betrieb.md
+US-E21-004,E21,Subdomain mit automatischem TLS,P06,Must,MVP,SaaS,SaaS: Plattform-Grundlage,2,stories-E16-E29-betrieb.md
+US-E21-005,E21,Eigene Domain mit Validierung,P06,Must,MVP,SaaS,"SaaS: Portal (intern), SaaS: ltq-operator",4,stories-E16-E29-betrieb.md
+US-E21-006,E21,Übergabe an den Setup-Assistenten,P06,Must,MVP,SaaS,"local_ltqconsole, local_ltqplatform",2,stories-E16-E29-betrieb.md
+US-E21-007,E21,Kündigung im Self-Service,P06,Should,MVP,SaaS,SaaS: Portal (intern),2,stories-E16-E29-betrieb.md
+US-E21-008,E21,Wahl des Rechenzentrumsstandorts,P06,Could,R2,SaaS,"SaaS: Portal (intern), SaaS: ltq-operator",2,stories-E16-E29-betrieb.md
+US-E21-009,E21,Starter-Site bei der Bestellung wählen,P06,Could,R2,SaaS,"SaaS: Portal (intern), tool_ltqpresets",2,stories-E16-E29-betrieb.md
+US-E21-010,E21,Self-Service-Bestellung von On-Premise-Lizenzen,P06,Won't,n/a,SaaS,keines,1,stories-E16-E29-betrieb.md
+US-E22-001,E22,Paketdefinition über Feature-Flags,P08,Must,MVP,SaaS,"SaaS: Paketkatalog und Limit-Dienst, local_ltqconsole",3,stories-E16-E29-betrieb.md
+US-E22-002,E22,Limits mit Warnstufen durchsetzen,P06,Must,MVP,SaaS,"local_ltqplatform, SaaS: Paketkatalog und Limit-Dienst",3,stories-E16-E29-betrieb.md
+US-E22-003,E22,Upgrade sofort und ohne Unterbrechung,P06,Must,MVP,SaaS,"SaaS: Portal (intern), SaaS: Billing-Adapter (intern)",2,stories-E16-E29-betrieb.md
+US-E22-004,E22,Downgrade ohne Datenverlust,P06,Must,MVP,SaaS,"local_ltqconsole, local_ltqplatform, SaaS: Portal (intern)",3,stories-E16-E29-betrieb.md
+US-E22-005,E22,Abrechnung mit Rechnungen im Portal,P06,Must,MVP,SaaS,"SaaS: Billing-Adapter (intern), local_ltqplatform",3,stories-E16-E29-betrieb.md
+US-E22-006,E22,E-Rechnung im XRechnung- und ZUGFeRD-Format,P06,Should,MVP,SaaS,SaaS: E-Rechnungsdienst (intern),2,stories-E16-E29-betrieb.md
+US-E22-007,E22,Zahlung über EU-Zahlungsanbieter,P06,Must,MVP,SaaS,SaaS: Billing-Adapter (intern),4,stories-E16-E29-betrieb.md
+US-E22-008,E22,Nutzungsübersicht für Kunden,P06,Should,MVP,SaaS,SaaS: Portal (intern),2,stories-E16-E29-betrieb.md
+US-E22-009,E22,KI-Paket als separat buchbares Add-on,P06,Should,R2,SaaS,"SaaS: Portal (intern), SaaS: Billing-Adapter (intern), local_ltqaicore",3,stories-E16-E29-betrieb.md
+US-E22-010,E22,Zusatzkontingente als Add-ons,P06,Could,R2,SaaS,"SaaS: Portal (intern), SaaS: Billing-Adapter (intern)",2,stories-E16-E29-betrieb.md
+US-E22-011,E22,Nutzungsbasierte Abrechnung des KI-Add-ons,P08,Could,R3,SaaS,"SaaS: Billing-Adapter (intern), local_ltqaicore",2,stories-E16-E29-betrieb.md
+US-E22-012,E22,Hartes Aussperren bei Limitüberschreitung,P08,Won't,n/a,SaaS,keines,1,stories-E16-E29-betrieb.md
+US-E23-001,E23,Monitoring und Alarmierung,P08,Must,MVP,SaaS,"SaaS: Monitoring und Logs, tool_ltqmetrics",4,stories-E16-E29-betrieb.md
+US-E23-002,E23,Backups mit definiertem RPO und RTO,P06,Must,MVP,SaaS,SaaS: Backup und Restore-Test,3,stories-E16-E29-betrieb.md
+US-E23-003,E23,Automatisierter Restore-Test,P09,Must,MVP,SaaS,SaaS: Backup und Restore-Test,3,stories-E16-E29-betrieb.md
+US-E23-004,E23,Gestaffelte Update-Wellen,P08,Must,MVP,SaaS,SaaS: ltq-operator,4,stories-E16-E29-betrieb.md
+US-E23-005,E23,Automatischer Rollback,P08,Must,MVP,SaaS,SaaS: ltq-operator,3,stories-E16-E29-betrieb.md
+US-E23-006,E23,Versionsmatrix aller Instanzen,P08,Should,MVP,SaaS,"SaaS: Monitoring und Logs, tool_ltqmetrics",3,stories-E16-E29-betrieb.md
+US-E23-007,E23,Öffentliche Statusseite,P06,Should,MVP,SaaS,SaaS: Statusseite,2,stories-E16-E29-betrieb.md
+US-E23-008,E23,Zentrale Logs mit Aufbewahrungsfristen,P08,Should,MVP,SaaS,SaaS: Monitoring und Logs,2,stories-E16-E29-betrieb.md
+US-E23-009,E23,Wartungsfenster je Kunde,P06,Should,R2,SaaS,"SaaS: Portal (intern), SaaS: ltq-operator",2,stories-E16-E29-betrieb.md
+US-E23-010,E23,Automatische Skalierung bei Lastspitzen,P08,Must,MVP,SaaS,SaaS: ltq-operator,2,stories-E16-E29-betrieb.md
+US-E23-011,E23,Kursrestore durch Kunden-Admin,P06,Could,R2,SaaS,"SaaS: Portal (intern), SaaS: ltq-operator",2,stories-E16-E29-betrieb.md
+US-E23-012,E23,Gleiches Betriebstooling für Managed und On-Premise,P08,Could,R3,SaaS,"SaaS: ltq-operator, SaaS: Helm-Chart, Agent (Zuordnung offen)",2,stories-E16-E29-betrieb.md
+US-E23-013,E23,Dedizierte Managed-Instanz für Enterprise,P06,Should,R2,SaaS,"SaaS: ltq-operator, SaaS: Portal (intern), SaaS: Monitoring und Logs",4,stories-E16-E29-betrieb.md
+US-E23-014,E23,Prüfungstermine mit erwarteter Teilnehmerzahl anmelden,P02,Should,MVP,SaaS,"local_ltqplatform, SaaS: ltq-operator",4,stories-E16-E29-betrieb.md
+US-E23-015,E23,Supportanfragen im Kundenportal mit zugesagten Reaktionszeiten je Paket,P06,Must,MVP,SaaS,"SaaS: Portal (intern), SaaS: Support-Anbindung",4,stories-E16-E29-betrieb.md
+US-E23-016,E23,Neuerungshinweise nach Updates und Vorschau-Instanz vor der Update-Welle,P06,Should,R2,SaaS,"local_ltqplatform, SaaS: Portal (intern), SaaS: ltq-operator, Kern: tool_usertours (Konfiguration)",4,stories-E16-E29-betrieb.md
+US-E24-001,E24,Partnerzuordnung im Mandantenmodell,P08,Should,R1.5,SaaS,SaaS: Kontroll-API (intern),2,stories-E16-E29-betrieb.md
+US-E24-002,E24,Partner-Portal,P07,Must,R2,SaaS,SaaS: Portal (intern),3,stories-E16-E29-betrieb.md
+US-E24-003,E24,Kundeninstanz unter Partnermarke in unter 10 Minuten,P07,Must,R2,SaaS,"SaaS: Portal (intern), SaaS: ltq-operator, tool_ltqpresets",4,stories-E16-E29-betrieb.md
+US-E24-004,E24,Partnerabrechnung,P07,Must,R2,SaaS,SaaS: Billing-Adapter (intern),3,stories-E16-E29-betrieb.md
+US-E24-005,E24,Partner-E-Mails und Absenderdomain,P07,Must,R2,SaaS,"SaaS: Mail-Relay, SaaS: Portal (intern)",2,stories-E16-E29-betrieb.md
+US-E24-006,E24,Endkundenpreise und Pakete des Partners,P07,Should,R2,SaaS,"SaaS: Paketkatalog und Limit-Dienst, SaaS: Portal (intern)",3,stories-E16-E29-betrieb.md
+US-E24-007,E24,Delegierter Support-Zugang,P07,Should,R2,SaaS,"SaaS: Portal (intern), local_ltqplatform",2,stories-E16-E29-betrieb.md
+US-E24-008,E24,Partner-API für Provisionierung und Abrechnung,P10,Should,R2,SaaS,SaaS: Kontroll-API (intern),2,stories-E16-E29-betrieb.md
+US-E24-009,E24,Partner-Dashboard mit Kennzahlen,P07,Could,R3,SaaS,SaaS: Portal (intern),2,stories-E16-E29-betrieb.md
+US-E24-010,E24,Partner-Onboarding und Zertifizierung,P07,Could,R2,SaaS,Partner-Akademie (eigene Instanz der Plattform) (Zuordnung offen),2,stories-E16-E29-betrieb.md
+US-E24-011,E24,Mehrstufige Reseller-Hierarchie,P07,Won't,n/a,SaaS,keines,1,stories-E16-E29-betrieb.md
+US-E29-001,E29,REUSE-Konformität aller Repositories,P10,Must,MVP,Plugin,ltq-ci,2,stories-E16-E29-betrieb.md
+US-E29-002,E29,SBOM je Release,P08,Must,MVP,SaaS,ltq-distribution,3,stories-E16-E29-betrieb.md
+US-E29-003,E29,Lizenzprüfung von Abhängigkeiten in CI,P10,Must,MVP,Plugin,ltq-ci,4,stories-E16-E29-betrieb.md
+US-E29-004,E29,Öffentliche Repositories,P10,Must,MVP,Plugin,"Repository-Organisation ltq auf Forgejo mit Spiegel nach Codeberg (ADR-0021, keine eigene Komponente)",3,stories-E16-E29-betrieb.md
+US-E29-005,E29,Changelogs und semantische Versionierung,P06,Should,MVP,Plugin,"ltq-distribution, ltq-ci",2,stories-E16-E29-betrieb.md
+US-E29-006,E29,"CI-Matrix über Moodle, PHP und Datenbanken",P10,Must,MVP,Plugin,ltq-ci,4,stories-E16-E29-betrieb.md
+US-E29-007,E29,Upgrade-Tests,P08,Must,MVP,Plugin,"ltq-ci, ltq-testdata",4,stories-E16-E29-betrieb.md
+US-E29-008,E29,Doppelte Testsuite ohne und mit KI-Paket,P10,Must,R2,Plugin,ltq-ci,3,stories-E16-E29-betrieb.md
+US-E29-009,E29,Beiträge an Moodle und gebündelte Drittplugins upstream,P10,Must,MVP,Plugin,Upstream-Beiträge ohne eigene Komponente (ADR-0011),5,stories-E16-E29-betrieb.md
+US-E29-010,E29,Deinstallationstest ohne Datenreste,P06,Must,MVP,Plugin,ltq-ci,3,stories-E16-E29-betrieb.md
+US-E29-011,E29,Signierte und reproduzierbare Releases,P08,Should,R2,SaaS,"ltq-distribution, ltq-ci",2,stories-E16-E29-betrieb.md
+US-E29-012,E29,Vorab-Kompatibilität mit Moodle 6.0,P10,Could,R2,Plugin,ltq-ci,2,stories-E16-E29-betrieb.md
+US-E29-013,E29,Beitragsleitfaden und Community-Prozess,P10,Could,R2,Plugin,"CONTRIBUTING, Community-Prozess (Zuordnung offen)",2,stories-E16-E29-betrieb.md
+US-E29-014,E29,Usability-Messung mit SUS und Task-Success je Persona,P06,Must,MVP,SaaS,"Prozess Release-Management (keine Komponente), Behat-Szenarien in ltq-ci",4,stories-E16-E29-betrieb.md
+US-E29-015,E29,"Dokumentation für Admins, Lehrende und Entwickler je Komponente",P06,Must,MVP,Plugin,"ltq-docs, ltq-devkit",4,stories-E16-E29-betrieb.md
+US-E29-016,E29,Clean-Core-Prüfung in CI und Betrieb,P08,Must,MVP,SaaS,"ltq-ci, SaaS: Helm-Chart",3,stories-E16-E29-betrieb.md
+US-E29-017,E29,Sicherheitsmeldungen gebündelter Plugins überwachen und Mindestversionen erzwingen,P08,Must,MVP,SaaS,"ltq-distribution, ltq-advisories",4,stories-E16-E29-betrieb.md
+US-E30-001,E30,App-Registrierung je Instanz mit Freigabe der Datenflüsse,P06,Must,R2,Plugin,local_ltqapps,4,stories-E30-oekosystem.md
+US-E30-002,E30,Eine Anmeldung für LMS und alle Apps des Mandanten,P01,Must,R2,SaaS,"SaaS: ltq-operator (OIDC-Konfiguration je Zelle), Kern: auth_oauth2 (Konfiguration)",3,stories-E30-oekosystem.md
+US-E30-003,E30,Identitätsdienst in der Zelle für Mandanten ohne eigenen Anbieter,P08,Should,R2,SaaS,"SaaS: ltq-operator, ltq-identity (Keycloak je Zelle)",4,stories-E30-oekosystem.md
+US-E30-004,E30,Signierte Webhooks für dokumentierte Ereignisse,P10,Should,R2,Plugin,local_ltqapps (Feature-Schlüssel webhooks),4,stories-E30-oekosystem.md
+US-E30-005,E30,Nutzerbezogener API-Zugriff für Apps mit Feldprofil,P10,Must,R2,Plugin,local_ltqapps (Dienst ltq_apps),3,stories-E30-oekosystem.md
+US-E30-006,E30,Gemeinsames Design-System-Paket für Web und Mobile,P10,Should,R2,Theme,"ltq-design, theme_ltq",3,stories-E30-oekosystem.md
+US-E30-007,E30,Öffentliche Entwicklerdoku und API-Beschreibung des Fundaments,P10,Should,R2,Plugin,tool_ltqapidocs (Fundament-Schnittstellen),3,stories-E30-oekosystem.md
+US-E30-008,E30,Apps im Kundenportal buchen und je Instanz aktivieren,P06,Should,R3,SaaS,"SaaS: Portal (intern), SaaS: Kontroll-API (intern), SaaS: ltq-operator",3,stories-E30-oekosystem.md
+US-E30-009,E30,Export und Löschung über alle gebuchten Apps,P09,Must,R3,SaaS,"tool_ltqexport, local_ltqapps, SaaS: ltq-operator",4,stories-E30-oekosystem.md
+US-E30-010,E30,Datenschutz- und Barrierefreiheitsangaben je App,P09,Must,R3,SaaS,"SaaS: Portal (intern), local_ltqapps",3,stories-E30-oekosystem.md
+US-E30-011,E30,Apps in der Instanzzelle mit Update-Wellen betreiben,P08,Should,R3,SaaS,"SaaS: ltq-operator, SaaS: Helm-Chart",3,stories-E30-oekosystem.md
+US-E30-012,E30,Neutrale Erweiterungspunkte in Apps,P10,Could,R3,Plugin,"ltq-design (Registrierungspunkte), local_ltqapps",3,stories-E30-oekosystem.md
+US-E30-013,E30,Gemeinsame White-Label-Lern-App mit Mandantenwahl,P01,Could,R3,SaaS,"ltq-app-lernen (intern, native Hülle um die Web-App), ltq-design",5,stories-E30-oekosystem.md
+US-E30-014,E30,App-Verzeichnis mit Prüfkriterien für Partner-Apps,P07,Could,R3,SaaS,"ltq-app-verzeichnis (intern), SaaS: Portal (intern)",3,stories-E30-oekosystem.md
+US-E30-015,E30,Kennzahlen zur App-Nutzung ohne Personenbezug,P08,Could,R3,SaaS,"tool_ltqmetrics, SaaS: Monitoring und Logs",3,stories-E30-oekosystem.md

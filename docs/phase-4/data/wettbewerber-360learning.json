@@ -1,0 +1,479 @@
+{
+  "produkt": "360Learning",
+  "hersteller": "360Learning SA",
+  "sitz": "Paris, Frankreich (laut Unternehmensverzeichnissen; weitere Standorte u. a. New York, London, Deutschland). Gründung meist mit 2013 angegeben, Quellen widersprüchlich (nicht verifiziert). Rechtsform SA ist eine Annahme.",
+  "zielmarkt": "Unternehmen (Onboarding, Compliance, Upskilling, Vertrieb, Frontline) sowie externe Schulung von Kunden und Partnern über Extended Academies. Hochschulen und Schulen sind kein Schwerpunkt (Annahme auf Basis der Herstellerpositionierung).",
+  "stand": "2026-11-14",
+  "kurzprofil": "Fakt: Proprietäre Cloud-Plattform für kollaboratives Lernen aus der EU, gehostet auf Microsoft Azure (EU-Plattformen in Schweden und Frankreich laut KI-FAQ), ISO 27001 und SOC 2 Type II. Kernidee: Fachexperten erstellen Kurse gemeinsam, Lernende geben über Reaktionen und Kommentare Feedback zur Inhaltspflege. KI: AI Content Builder und AI Companion (seit 01.10.2025, Search Mode; weitere Modi Coach und Action). Laut Drittquellen rund 240 Mio. USD Finanzierung und über 2.300 Kunden (nicht verifiziert). Bewertung: direktester europäischer Wettbewerber im Unternehmenssegment mit starker UX und Kollaboration; schwächer bei Bildungsstandards, E-Commerce und Offenheit. Hinweis zur Quellenlage: Die Herstellerdomain war am Abrufdatum nicht direkt abrufbar (siehe nicht_erreichbar); Fakten stammen aus den unter quellen genannten Seiten bzw. deren Seitenauszügen und gelten bis zur Prüfung des Volltexts als eingeschränkt verifiziert.",
+  "kriterien": {
+    "K01": {
+      "bewertung": 4,
+      "befund": "Fakt: Benutzerfreundlichkeit bei Capterra und Software Advice 4,6 von 5 (Software Advice 517 Bewertungen; Capterra Gesamt 4,7). G2 nennt einfache Einrichtung und Inhaltserstellung als Hauptlob, aber auch steile Lernkurve im Admin-Bereich, unübersichtliche Ansichten und komplexe Gruppenstrukturen. Bewertung: eine der besten Bewertungen für Bedienbarkeit im Segment, mit Schwächen in der Administration.",
+      "staerken": [
+        "Sehr gute Bewertung der Bedienbarkeit",
+        "Einfache Kurserstellung für Fachexperten"
+      ],
+      "schwaechen": [
+        "Lernkurve bei Admin und Gruppenstruktur",
+        "Teils unübersichtliche Ansichten laut G2"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.softwareadvice.com/lms/360learning-profile/reviews/",
+          "titel": "360Learning Reviews (Software Advice)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.capterra.com/p/230567/360Learning/reviews/?page=5",
+          "titel": "360Learning Reviews (Capterra)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.g2.com/products/360learning/",
+          "titel": "360Learning Reviews (G2)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K02": {
+      "bewertung": 4,
+      "befund": "Fakt: Kollaboratives Autoring mit Haupt- und Co-Autoren; AI Content Builder erstellt interaktive Kurse aus mehreren Dokumenten und/oder Prompt mit iterativer Gliederung. Automatische Übersetzung (Herstellerangaben widersprüchlich: 67 bzw. über 30 Sprachen). Import von E-Learning-Dateien; Kursversionierung mit Erhalt des Relevanz-Scores. Bewertung: stark für Fachexperten-Autoring; tiefe Didaktik (komplexe Fragetypen, Bewertungsraster) nicht verifiziert.",
+      "staerken": [
+        "Co-Autoring durch Fachexperten",
+        "KI-Kurserstellung aus Dokumenten mit Übersetzung"
+      ],
+      "schwaechen": [
+        "Fragetypen und Prüfungsfunktionen nicht verifiziert",
+        "Proprietäres Kursformat"
+      ],
+      "quellen": [
+        {
+          "url": "https://360learning.com/product/authoring-tool/",
+          "titel": "AI Content Builder Authoring Tool for L&D",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/36368237265300-Create-a-new-version-of-a-course",
+          "titel": "Create a new version of a course",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/38322663301268-Create-a-course-by-importing-an-eLearning-file",
+          "titel": "Create a course by importing an eLearning file",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K03": {
+      "bewertung": 4,
+      "befund": "Fakt: Apps für iOS und Android; Kurse und Pfade offline nutzbar, Statistiken werden nach Abschluss und erneutem Online-Öffnen synchronisiert. Offline nur SCORM 1.2 und 2004, nicht xAPI, cmi5, AICC; externe Links, Meinungsfragen und Sub-Pfade nicht offline. Pfade mit Pflicht-E-Learning ergeben offline kein Zertifikat. Mobile Advanced bietet White-Label-App und Offline-Modus für geteilte Geräte. Bewertung: stark für Frontline-Szenarien, mit funktionalen Einschränkungen offline.",
+      "staerken": [
+        "Offline-Modus für geteilte Geräte",
+        "White-Label-App (Mobile Advanced)"
+      ],
+      "schwaechen": [
+        "Offline nur SCORM, keine Zertifikate bei Pflicht-E-Learning",
+        "Erweiterte Mobilfunktionen kostenpflichtig (Annahme)"
+      ],
+      "quellen": [
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/115004610006-Download-courses-and-paths-on-the-mobile-app-to-play-them-offline",
+          "titel": "Download courses and paths on the mobile app to play them offline",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/360060441032-Go-further-with-the-360Learning-Suite",
+          "titel": "Go further with the 360Learning Suite",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://360learning.com/solution/mobile-learning/",
+          "titel": "Mobile Learning",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K04": {
+      "bewertung": 5,
+      "befund": "Fakt: Jede Aktivität hat Reaktionen (gefällt mir, etwas gelernt, veraltet, ich habe eine Frage); veraltet und Frage erfordern einen Kommentar. Autoren erhalten Benachrichtigungen, Kommentare landen in einem Feedback-Postfach; das Erledigen entfernt die Veraltet-Markierung. Kurs-Dashboards zeigen einen Reaktions- und Relevanz-Score. Bewertung: marktführend beim Feedback-Kreislauf zwischen Lernenden und Autoren.",
+      "staerken": [
+        "Feedback-Schleife Lernende zu Autoren",
+        "Relevanz-Score für Inhaltspflege"
+      ],
+      "schwaechen": [
+        "Synchrone Kommunikation (Chat, Videokonferenz) nicht verifiziert",
+        "Foren und Gruppenarbeit im Hochschulsinn nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/115002193943--Gamification-Badges-and-Challenge-mode",
+          "titel": "Get an achievement",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://360learning.com/blog/relevance-score-common-training-problems/",
+          "titel": "What Relevance Scores Say About Common Training Problems",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/4408091435412-Track-course-statistics",
+          "titel": "Track course statistics",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K05": {
+      "bewertung": 3,
+      "befund": "Fakt: Achievements für Lernende und Champions (Autoren), Bestenliste je Gruppe mit nächtlicher Aktualisierung, Challenge-Modus; Zertifikate mit Zeitraum, Lernzeit, Fehlversuchen und Punktzahl. Der Hilfeartikel ist mehrere Jahre alt. Bewertung: solide Grundausstattung, auf Kollaboration ausgerichtet; Prämienshop und Open Badges nicht verifiziert.",
+      "staerken": [
+        "Achievements belohnen auch Autorenschaft",
+        "Challenge-Modus"
+      ],
+      "schwaechen": [
+        "Kein Prämienshop verifiziert",
+        "Open Badges nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/115002193943--Gamification-Badges-and-Challenge-mode",
+          "titel": "Get an achievement",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://360learning.com/blog/lxp-features/",
+          "titel": "9 Essential LXP Features You Should Know About",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K06": {
+      "bewertung": 3,
+      "befund": "Fakt: Benutzerdefinierte Berichte mit Spalten und Filtern (z. B. Pfadbericht mit Status, Daten, Fortschritt, Score), automatisierte Berichte, Kursstatistiken; Pfadstatistiken werden seit Oktober 2026 nach Abschluss eingefroren. Rezensionen bemängeln begrenzte Anpassbarkeit und dass erweiterte Dashboards fehlen oder kostenpflichtig sind. Bewertung: ausreichend für Compliance-Nachweise, schwächer bei Analytik.",
+      "staerken": [
+        "Revisionssichere Pfadstatistiken",
+        "Automatisierte Berichte"
+      ],
+      "schwaechen": [
+        "Begrenzte Berichtsanpassung laut Rezensionen",
+        "Erweiterte Dashboards teils kostenpflichtig"
+      ],
+      "quellen": [
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/15114920579348-Available-columns-and-filters-for-custom-reports",
+          "titel": "Columns and filters available on custom reports",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/360024018232-Web-Release-Notes-2026",
+          "titel": "Web Release Notes 2026",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.capterra.ca/reviews/211429/360learning",
+          "titel": "360Learning Reviews (Capterra Kanada)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K07": {
+      "bewertung": 4,
+      "befund": "Fakt: AI Companion seit 01.10.2025 mit Search Mode (Fragen an Kursinhalte); Coach Mode für Lernende; Action Mode zur Admin-Automatisierung wird beworben, laut Brandon Hall jedoch Roadmap (Status nicht verifiziert). AI Content Builder für Autoring. KI-FAQ: Prompts werden höchstens 30 Tage gespeichert, EU-Plattformen in Azure-Regionen Schweden und Frankreich. Bewertung: breites KI-Angebot mit transparenter Datenverarbeitung; agentische Funktionen weniger reif als bei Marktführern.",
+      "staerken": [
+        "Dokumentierte KI-Datenverarbeitung in EU-Regionen",
+        "KI-Suche über Kursinhalte"
+      ],
+      "schwaechen": [
+        "Action Mode Status unklar",
+        "Abschaltbarkeit je Mandant nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.businesswire.com/news/home/20251001382117/en",
+          "titel": "360Learning Launches AI Companion",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/17562881836564-AI-data-usage-protection-and-privacy",
+          "titel": "AI: data usage, protection and privacy",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://brandonhall.com/collaborative-learning-has-grown-up-and-360learning-is-proof/",
+          "titel": "Collaborative Learning Has Grown Up (Brandon Hall)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K08": {
+      "bewertung": 4,
+      "befund": "Fakt: Dynamische Zielgruppen schreiben nach Zertifikatsstatus, Standort, Rolle, Gruppe oder Zusatzfeldern ein; Wiedereinschreibung z. B. 30 Tage vor Zertifikatsablauf. Seit November 2025 getrennte Steuerung von Ein- und Ausschreibung. Bewertung: gut für wiederkehrende Pflichtschulungen; allgemeine Workflow-Engine nicht verifiziert.",
+      "staerken": [
+        "Rezertifizierung über Zertifikatsablauf",
+        "Dynamische Zielgruppen"
+      ],
+      "schwaechen": [
+        "Keine allgemeine Regel-Engine verifiziert",
+        "Agentische Admin-Automatisierung noch unklar"
+      ],
+      "quellen": [
+        {
+          "url": "https://360learning.com/blog/product-update-audience-builder/",
+          "titel": "Audience Builder",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://360learning.com/blog/product-update-q3-2023/",
+          "titel": "AI Enhancements for Upskilling",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/360024018232-Web-Release-Notes-2026",
+          "titel": "Web Release Notes 2026",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K09": {
+      "bewertung": 4,
+      "befund": "Fakt: Import von SCORM 1.1, 1.2, 2004 (2nd bis 4th Edition), cmi5, xAPI und AICC (HACP 2.2 und 3.5/4.0). Seit Juni 2026 können Gruppenadmins LTI-Tools anbinden und als Aktivität einbinden (LTI-Version nicht verifiziert). SSO über SAML 2.0, zusätzlich OIDC und JWT erwähnt; SCIM laut Drittquelle. Workday-Learning-Integration seit November 2025. H5P, QTI, OneRoster und Open Badges nicht verifiziert. Bewertung: breite Unternehmensstandards inkl. cmi5; Bildungsstandards schwach belegt.",
+      "staerken": [
+        "cmi5 und SCORM 2004 4th Edition",
+        "SAML-Single-Logout"
+      ],
+      "schwaechen": [
+        "LTI erst seit 2026, Version nicht verifiziert",
+        "QTI, OneRoster, Open Badges, H5P nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/38322663301268-Create-a-course-by-importing-an-eLearning-file",
+          "titel": "Create a course by importing an eLearning file",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/360024018232-Web-Release-Notes-2026",
+          "titel": "Web Release Notes 2026",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://360learning.com/blog/partners-platforms-integrations/",
+          "titel": "360Learning Integrations",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.businesswire.com/news/home/20251113372917/en",
+          "titel": "360Learning Integrates with Workday Learning",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K10": {
+      "bewertung": 4,
+      "befund": "Fakt: Hierarchische Gruppen und Untergruppen mit vererbten Farben, CSS und Layouts; Subdomain im Kernprodukt, eigene Domains über Extended Academies (seit April 2025, bis 10 eigene URLs je Gruppe, weitere in 5er-Paketen). Branding je Gruppe einschließlich E-Mails; primäre Gruppe steuert Startseiten-Branding. White-Label-App über Mobile Advanced. Bewertung: gute Mandantenfähigkeit für externe Akademien, kostenpflichtige Erweiterung.",
+      "staerken": [
+        "Vererbbares Branding über Gruppenhierarchie",
+        "Eigene Domains und E-Mail-Branding"
+      ],
+      "schwaechen": [
+        "Eigene Domains nur mit Extended Academies",
+        "Kein Reseller-Programm verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/21365250182036-Customize-the-URL-of-a-private-group",
+          "titel": "Customize the URL of a private group",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/8851680338452-Customize-the-colors-of-your-platform",
+          "titel": "Customize the colors of your platform",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://360learning.com/lp/announcing-extended-academies/",
+          "titel": "Announcing Extended Academies",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K11": {
+      "bewertung": 2,
+      "befund": "Fakt: E-Commerce-Lösung als privater B2B-Storefront auf Basis von BigCommerce zum Verkauf von Kursen und Pfaden an andere Gruppen; Partnerseite nennt B2B und B2C. Zahlungsanbieter, Steuern und Preise nicht verifiziert. Bewertung: Verkauf nur über Fremdsystem, für Bildungsanbieter mit B2C-Fokus eingeschränkt.",
+      "staerken": [
+        "B2B-Storefront über BigCommerce"
+      ],
+      "schwaechen": [
+        "Abhängigkeit von BigCommerce",
+        "Zahlungs- und Steuerfunktionen nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/25528673179668-Sell-your-360Learning-content-with-the-eCommerce-solution",
+          "titel": "Sell your 360Learning content with the eCommerce solution",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://360learning.com/partner-marketplace/bigcommerce/",
+          "titel": "BigCommerce Partner Marketplace",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K12": {
+      "bewertung": 3,
+      "befund": "Fakt: Laut Hilfe-Center teilweise konform zu WCAG 2.1 AA; Barrierefreiheitserklärung (Januar 2025) nennt Ziel WCAG 2.2 AA. Partnerschaft mit Level Access. Ein öffentliches VPAT bzw. ACR wurde nicht gefunden; Anfrage über Kundenbetreuung. EN 301 549 nicht verifiziert. Bewertung: Bemühungen erkennbar, aber geringe Transparenz.",
+      "staerken": [
+        "Partnerschaft mit Level Access",
+        "Erklärtes Ziel WCAG 2.2 AA"
+      ],
+      "schwaechen": [
+        "Nur teilweise konform",
+        "Kein öffentliches ACR gefunden"
+      ],
+      "quellen": [
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/32777063382292-Accessibility-conformance",
+          "titel": "Accessibility conformance",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://360learning.com/blog/wcag-2-1-level-aa-conformance/",
+          "titel": "WCAG 2.1 Level AA conformance",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://levelaccess.com/a/360learning",
+          "titel": "Partnering to Make the Web Accessible (Level Access)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K13": {
+      "bewertung": 4,
+      "befund": "Fakt: Hosting auf Microsoft Azure, EU-Plattformen in Schweden und Frankreich; ISO 27001 und SOC 2 Type II; DPA auf Basis des EU-Standardmodells; Pseudonymisierung über Zufalls-IDs. Eine Drittquelle nennt OVHcloud für Inhalte. Aktuelle Subprozessorliste und Regeln zum Drittlandtransfer nicht verifiziert; Azure ist ein US-Anbieter (Annahme zu Drittlandrisiko). Bewertung: guter EU-Datenschutzrahmen, Hyperscaler-Abhängigkeit.",
+      "staerken": [
+        "EU-Unternehmen mit EU-Regionen",
+        "ISO 27001 und SOC 2 Type II"
+      ],
+      "schwaechen": [
+        "Subprozessorliste nicht verifiziert",
+        "US-Hyperscaler als Hosting-Basis"
+      ],
+      "quellen": [
+        {
+          "url": "https://360learning.com/privacy-and-security/",
+          "titel": "Security and Compliance",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/360020875591-360Learning-Compliance-with-GDPR",
+          "titel": "360Learning Compliance with GDPR",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://support.360learning.com/hc/en-us/articles/17562881836564-AI-data-usage-protection-and-privacy",
+          "titel": "AI: data usage, protection and privacy",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.sympa.com/hubfs/2026%20Website/Trust%20Centre/Subprocessor_list_2026_v2.pdf",
+          "titel": "Subprocessor list 2026 (Sympa, Drittquelle)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K14": {
+      "bewertung": 2,
+      "befund": "Fakt: Proprietäre SaaS. Rahmenvertrag mit 36 Monaten Anfangslaufzeit und automatischer Verlängerung, Kündigung zwei Monate vorher. Team-Plan-Bedingungen: Export von Inhalten als JSON sowie Kontakten und Statistiken als CSV kostenlos während der Laufzeit; nach Vertragsende Datenverlust, sofern nicht binnen 30 Tagen eine kostenpflichtige Rückgabe beantragt wird. Bewertung: hoher Lock-in durch proprietäres Kursformat und lange Laufzeit.",
+      "staerken": [
+        "Kostenloser JSON- und CSV-Export während der Laufzeit"
+      ],
+      "schwaechen": [
+        "36 Monate Anfangslaufzeit",
+        "Datenrückgabe nach Vertragsende kostenpflichtig"
+      ],
+      "quellen": [
+        {
+          "url": "https://360learning.com/legal/092026usmsa/",
+          "titel": "Framework Services Agreement",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://360learning.com/fr/legal/terms-of-use-free-trial-and-team/",
+          "titel": "General Terms of Use Free Trial Team Plan",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K15": {
+      "bewertung": 3,
+      "befund": "Fakt: Team-Plan laut mehreren Drittquellen 8 USD je Nutzer und Monat, bis 100 Nutzer, monatlich ohne Jahresbindung; Business und Enterprise nur auf Anfrage, jährliche Abrechnung. Ein Einstieg ab 10.000 USD pro Jahr für Business wird von Drittquellen genannt (nicht verifiziert). Kostenlose Testphase, kein Gratisplan. Bewertung: transparenter Einstieg, Enterprise intransparent.",
+      "staerken": [
+        "Öffentlicher Einstiegspreis im Team-Plan",
+        "Monatlich kündbarer Einstieg"
+      ],
+      "schwaechen": [
+        "Business und Enterprise nur auf Anfrage",
+        "Preisangaben nicht vom Hersteller verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.capterra.com/p/230567/360Learning/pricing/",
+          "titel": "360Learning Pricing (Capterra)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.educate-me.co/blog/360learning-pricing",
+          "titel": "360Learning pricing (Drittquelle)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.trustradius.com/products/360learning/pricing",
+          "titel": "Pricing Overview for 360Learning (TrustRadius)",
+          "datum": "2026-11-14"
+        }
+      ]
+    }
+  },
+  "besondere_features": [
+    {
+      "feature": "Reaktions- und Feedback-Kreislauf",
+      "beschreibung": "Lernende markieren Inhalte als veraltet oder fragen nach; Autoren arbeiten Kommentare in einem Feedback-Postfach ab, Relevanz-Score steuert Inhaltspflege.",
+      "quelle": "https://360learning.com/blog/relevance-score-common-training-problems/",
+      "relevant_fuer_zielgruppe": "Unternehmen, Verbände, Hochschulen (Lehrqualität)"
+    },
+    {
+      "feature": "Offline-Modus für geteilte Geräte",
+      "beschreibung": "Inhalte einmal für ein Team herunterladen, Fortschritt je Person erfassen.",
+      "quelle": "https://support.360learning.com/hc/en-us/articles/360060441032-Go-further-with-the-360Learning-Suite",
+      "relevant_fuer_zielgruppe": "Unternehmen mit Frontline-Personal, Schulen"
+    },
+    {
+      "feature": "Rezertifizierung über dynamische Zielgruppen",
+      "beschreibung": "Automatische Wiedereinschreibung vor Zertifikatsablauf.",
+      "quelle": "https://360learning.com/blog/product-update-audience-builder/",
+      "relevant_fuer_zielgruppe": "Unternehmen, öffentliche Hand (Pflichtschulungen)"
+    },
+    {
+      "feature": "Vererbbares Branding in Gruppenhierarchie",
+      "beschreibung": "Farben, CSS und Layouts werden an Untergruppen vererbt; eigene Domains über Extended Academies.",
+      "quelle": "https://support.360learning.com/hc/en-us/articles/8851680338452-Customize-the-colors-of-your-platform",
+      "relevant_fuer_zielgruppe": "White-Label-Partner, Verbände"
+    },
+    {
+      "feature": "AI Companion mit dokumentierter Datenverarbeitung",
+      "beschreibung": "KI-Suche über Kursinhalte; Verarbeitung für EU-Plattformen in Azure-Regionen Schweden und Frankreich, Prompts höchstens 30 Tage gespeichert.",
+      "quelle": "https://support.360learning.com/hc/en-us/articles/17562881836564-AI-data-usage-protection-and-privacy",
+      "relevant_fuer_zielgruppe": "Unternehmen; Anregung für das optionale KI-Paket"
+    },
+    {
+      "feature": "Revisionssichere Pfadstatistiken",
+      "beschreibung": "Statistiken werden nach Abschluss eingefroren, spätere Änderungen am Pfad verändern Compliance-Ergebnisse nicht.",
+      "quelle": "https://support.360learning.com/hc/en-us/articles/360024018232-Web-Release-Notes-2026",
+      "relevant_fuer_zielgruppe": "Unternehmen, öffentliche Hand"
+    }
+  ],
+  "nicht_erreichbar": [
+    "https://360learning.com/pricing/"
+  ]
+}

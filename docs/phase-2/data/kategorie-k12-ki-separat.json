@@ -1,0 +1,1748 @@
+{
+ "kategorie": "K12 KI-Plugins (nur getrenntes KI-Paket, Epics E26 und E27, ADR-0004, ADR-0006)",
+ "stand": "2026-11-14",
+ "kern_abdeckung": "Fakt (MOODLE_503_STABLE über raw.githubusercontent.com, Abruf 2026-11-14; kern-plugins-moodle-5.3.1.txt): Moodle 5.3.1 enthält das AI Subsystem core_ai mit Providern aiprovider_anthropic, aiprovider_awsbedrock, aiprovider_azureai, aiprovider_deepseek, aiprovider_gemini, aiprovider_ollama, aiprovider_openai und Placements aiplacement_courseassist (Zusammenfassen, Erklären) und aiplacement_editor (Text- und Bildgenerierung im TinyMCE). Actions: generate_text, generate_image, summarise_text, explain_text. Nicht vorhanden: describe_image, Fragenerzeugung, Übersetzung als eigene Action. Governance im Kern: ai_action_register (Nutzer, Kontext, Kurs, Provider, Modell, Token, Erfolg, Fehler), Speicherung von Prompt und Antwort in ai_action_generate_text, ai_policy_register für Richtlinienbestätigung, stündliche Rate-Limits je Nutzer und global je Provider-Instanz, Capabilities je Placement-Action. Nicht gefunden: Löschfrist-Aufgabe für ai_action_*-Daten, Mandanten-Kontingente, Provider-Attribute Region/AVV, Kennzeichnung KI-generierter Inhalte, Freigabe-Workflow. Empfehlung: Kern-KI per ADR-0006 gesperrt lassen, KI-Paket schaltet gezielt frei; Ollama-Kern-Provider und aiprovider_openaicompatible als EU-/Open-Weight-Basis; Drittland-Provider (openai, anthropic, gemini, deepseek) im Preset deaktiviert, nur nach Drittlandbestätigung aktivierbar; azureai und awsbedrock nur mit EU-Region (Annahme, Regionswahl je Instanz nicht geprüft). Ergänzung Prüfung (public/ai/classes/manager.php (MOODLE_503_STABLE über raw.githubusercontent.com, Abruf 2026-11-14)): Der Kern kennt bereits Schalter je Kurs (course.enableaitools) und je Aktivität (course_modules.enabledaiactions), ausgewertet in manager::is_action_enabled_in_context. Diese decken die Kurs- und Aktivitätsebene von US-E26-002 teilweise ab; ab welcher 5.x-Version sie vorhanden sind, ist nicht verifiziert.",
+ "bewertungen": [
+  {
+   "komponente": "core_ai + aiprovider_ollama (Kern)",
+   "name": "Moodle AI Subsystem mit Ollama-Provider",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernbestandteil, keine Plugin-Statistik",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "5.3.1 (Build 20261112)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "MSA-25-0053 / CVE-2025-67849: XSS durch nicht bereinigte KI-Antworten, behoben u. a. in 5.0.4 und 5.1.1; MDL-88587 (Capability-Prüfung Bildgenerierung im Editor-Placement, Minor, in MSA-26-0045) und MDL-88533 (fehlende Capability-Prüfungen in AI-Placement-Webservices, MAPP-26-0001). Angaben aus Sekundärquellen, moodle.org/security nicht erreichbar.",
+    "quelle": "https://www.wiz.io/vulnerability-database/cve/cve-2025-67849 ; https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2025-67849/ (WebSearch 2026-11-14)"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kern-Oberflächen folgen Moodle-Accessibility-Richtlinien; KI-Drawer und Editor-Dialoge nicht separat gegen WCAG 2.2 AA auditiert (nicht verifiziert).",
+   "performance": "Anfragen laufen synchron über core_ai manager; Ollama-Provider lokal in Learnteq-Cloud, keine Drittlandübermittlung; Durchsatz von GPU-Kapazität abhängig (Annahme).",
+   "codequalitaet": "Kerncode mit Moodle-Integrations-CI (Annahme gemäß Moodle-Prozess, nicht im Detail geprüft).",
+   "kern_ueberschneidung": "Ist der Kern selbst. Geprüft per raw.githubusercontent.com (MOODLE_503_STABLE/public): Actions generate_text, generate_image, summarise_text, explain_text vorhanden; describe_image, Übersetzung, Fragenerzeugung nicht vorhanden. Tabelle ai_action_register mit userid, contextid, courseid, provider, model, prompttokens, completiontokens, success, errorcode, timecreated; ai_action_generate_text speichert prompt und generatedcontent; ai_policy_register für Richtlinienbestätigung; stündliche Rate-Limits je Nutzer und global je Provider-Instanz. Keine Kern-Aufgabe zur fristgesteuerten Löschung der ai_action_*-Daten in lib/db/tasks.php gefunden. Ergänzung Prüfung (public/ai/classes/manager.php (MOODLE_503_STABLE über raw.githubusercontent.com, Abruf 2026-11-14)): Der Kern kennt bereits Schalter je Kurs (course.enableaitools) und je Aktivität (course_modules.enabledaiactions), ausgewertet in manager::is_action_enabled_in_context. Diese decken die Kurs- und Aktivitätsebene von US-E26-002 teilweise ab; ab welcher 5.x-Version sie vorhanden sind, ist nicht verifiziert.",
+   "entscheidung": "A",
+   "begruendung": "Fakt: Das Subsystem liefert Provider-Abstraktion, Aktionsregister, Richtlinienbestätigung und Rate-Limits. Empfehlung: Alle Funktionen des KI-Pakets nutzen ausschließlich core_ai Actions (US-E26-003 AK3, ADR-0006). Ollama-Kern-Provider deckt selbst gehostete Open-Weight-Modelle ab. Lücken (Mandanten-Kontingente, Löschfristen, Pseudonymisierung, Kennzeichnung, Freigabe) schließen Eigenentwicklungen. EU AI Act (vorläufig): Infrastruktur, minimales Risiko; Betreiberpflichten Art. 26 über Audit-Log. Hinweis Prüfung: US-E19-014 (Must, MVP) ist die Sperre der Kern-KI ohne KI-Paket; sie wird im MVP in Kategorie K08 umgesetzt (tool_admin_presets A, neu:local_presets C, neu:local_steuerkonsole C, jeweils mvp=true). mvp=false für diesen Eintrag ist konsistent mit ADR-0003, weil die Freischaltung erst mit dem KI-Paket (R2) erfolgt.",
+   "story_ids": [
+    "US-E26-001",
+    "US-E26-002",
+    "US-E26-003",
+    "US-E26-005",
+    "US-E26-011",
+    "US-E19-014"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine (Kern).",
+   "upstream_option": "Upstream first: Löschfrist für ai_action_*-Daten, Hook vor Ausführung einer Action (für Kontingente) und Action describe_image als Kernbeiträge über tracker vorschlagen (tracker.moodle.org aus dieser Umgebung nicht erreichbar, Bestand an MDL-Issues nicht verifiziert).",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "aiplacement_courseassist (Kern)",
+   "name": "Course assistance placement",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernbestandteil",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "5.3.1",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "MDL-88533 fehlende Capability-Prüfungen in AI-Placement-Webservices (MAPP-26-0001), laut Sekundärquelle; Fix-Version nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Zusammenfassung Moodle Security-Seite über Suchmaschine)"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Drawer mit ARIA-Label 'AI-generated content drawer' laut Sprachdatei; kein eigenes WCAG-Audit (nicht verifiziert).",
+   "performance": "Eine Anfrage pro Klick auf Zusammenfassen/Erklären, keine Hintergrundlast (Fakt laut Funktionsumfang, Last nicht gemessen).",
+   "codequalitaet": "Kerncode.",
+   "kern_ueberschneidung": "Bietet 'Summarise' und 'Explain' für Seiteninhalte; Capabilities aiplacement/courseassist:summarise_text und explain_text (Sprachdatei MOODLE_503_STABLE).",
+   "entscheidung": "A",
+   "begruendung": "Deckt US-E27-005 (Zusammenfassung für Lernende) funktional ab. Kennzeichnung nach US-E26-007 und Hinweis 'kann Fehler enthalten' über Theme-Hook bzw. neu:ki_kennzeichnung ergänzen. Steuerung je Kurs und Rolle über Capabilities (US-E26-002). EU AI Act (vorläufig): Transparenzpflicht Art. 50, minimales Risiko.",
+   "story_ids": [
+    "US-E27-005",
+    "US-E26-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine (Kern).",
+   "upstream_option": "Ggf. Upstream-Vorschlag für konfigurierbaren Hinweistext im Drawer statt Theme-Override.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "aiplacement_editor (Kern)",
+   "name": "Text editor placement",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernbestandteil",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "5.3.1",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "MDL-88587 falsche Capability-Prüfung im Service 'generate image' (Minor, MSA-26-0045), laut Sekundärquelle.",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "TinyMCE-Dialoge des Kerns; nicht separat auditiert (nicht verifiziert).",
+   "performance": "Nur auf Nutzeraktion; keine Hintergrundlast.",
+   "codequalitaet": "Kerncode.",
+   "kern_ueberschneidung": "Bietet 'AI generate text' und 'AI generate image' im TinyMCE (Sprachdatei MOODLE_503_STABLE). Kein Alt-Text-Vorschlag, kein Vereinfachen/Übersetzen als eigene Aktion.",
+   "entscheidung": "A",
+   "begruendung": "Freie Textgenerierung im Editor deckt US-E27-004 (Vereinfachen) als Prompt-Nutzung teilweise ab; Bildgenerierung im Standard-Preset des KI-Pakets aus (Datenschutz, Urheberrecht, Annahme). Für US-E27-003 (Alt-Text) fehlt describe_image im Kern. EU AI Act (vorläufig): Art. 50 Abs. 2 Kennzeichnung synthetischer Inhalte.",
+   "story_ids": [
+    "US-E27-004",
+    "US-E27-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine (Kern).",
+   "upstream_option": "Action describe_image plus Editor-Schaltfläche 'Alt-Text vorschlagen' als Kernbeitrag anstreben (siehe neu:ki_alttext).",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "aiprovider_openaicompatible",
+   "name": "OpenAI Compatible API provider",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 159,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/aiprovider_openaicompatible), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "ADORSYS-GIS (GitHub-Organisation; Firmenzuordnung nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-15",
+    "letzter_commit": "2026-10-15",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Headern; keine Lizenzdatei im Repository",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nur Admin-Formulare über Moodle-Forms-API (Code-Stichprobe); geringe A11y-Fläche.",
+   "performance": "Synchrone HTTP-Aufrufe an den Modell-Endpunkt beim Seitenaufruf bzw. per AJAX; Latenz hängt vom Provider ab (Annahme, nicht gemessen). Im Zielbild Endpunkt in Learnteq-Cloud (DE), daher kurze Netzwege (Annahme).",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 4, Behat 0, GitHub-CI ja, GPL-Header 25/25 PHP-Dateien, Lizenzdatei keine, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Code-Scan: nutzt core_ai (15 Dateien), HTTP nur im Provider (zulässig); Payload enthält pseudonymisierte user-Kennung über generate_userid des Kerns.",
+   "kern_ueberschneidung": "Kern hat aiprovider_openai (fest auf OpenAI-Dienst) und aiprovider_ollama; ein frei konfigurierbarer OpenAI-kompatibler Endpunkt (vLLM, LocalAI, Mistral, OpenWebUI) fehlt im Kern.",
+   "entscheidung": "B",
+   "begruendung": "Fakt: kostenlos, GPL, unterstützt 5.0 bis 5.3, Privacy Provider mit external_location, Unit-Tests und CI, nutzt core_ai. Erfüllt alle B-Kriterien. Empfehlung: Standard-Provider des KI-Pakets für die Learnteq-Open-Weight-Instanz (US-E26-003 AK1) als vorkonfiguriertes, inaktives Preset. Deckt auch Mistral-API und OpenWebUI ab (Annahme: OpenAI-kompatible Schnittstelle, im Test zu bestätigen). EU AI Act (vorläufig): Infrastruktur, minimales Risiko. Datenminimierung: Übermittlung der Pseudonym-Kennung 'user' abschaltbar machen.",
+   "story_ids": [
+    "US-E26-003",
+    "US-E26-004"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPL-3.0-or-later, kompatibel mit Paketlizenz; Lizenzdatei fehlt im Repo, Maintainer um Ergänzung bitten.",
+   "upstream_option": "Zusammenarbeit statt Fork: PRs für (1) abschaltbare user-Kennung, (2) Lizenzdatei, (3) Behat-Test, (4) Felder für Region/AVV falls nicht im eigenen Governance-Plugin. Installationsbasis klein (159), daher Maintainer-Risiko durch Co-Maintainerschaft absichern.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "aiprovider_mistral",
+   "name": "Mistral API provider",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 19,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/aiprovider_mistral), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "fondation-unit (GitHub; Zuordnung zu Fondation UNIT nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-03-18",
+    "letzter_commit": "2026-03-18",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Headern; keine Lizenzdatei im Repository",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nur Admin-Formulare; geringe A11y-Fläche.",
+   "performance": "Synchrone HTTP-Aufrufe an den Modell-Endpunkt beim Seitenaufruf bzw. per AJAX; Latenz hängt vom Provider ab (Annahme, nicht gemessen).",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 5, Behat 0, GitHub-CI ja, GPL-Header 23/23 PHP-Dateien, Lizenzdatei keine, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Nutzt core_ai (13 Dateien), Endpunkt api.mistral.ai.",
+   "kern_ueberschneidung": "Kein Mistral-Provider im Kern; über aiprovider_openaicompatible abbildbar (Annahme).",
+   "entscheidung": "D",
+   "begruendung": "Fakt: unterstützt laut API nur 5.0 und 5.1, letztes Release 2026-03-18, 19 Installationen. B-Kriterium 'aktuelle Versionen' nicht erfüllt. Mistral (EU-Anbieter) bleibt über aiprovider_openaicompatible anbindbar. EU AI Act (vorläufig): Infrastruktur.",
+   "story_ids": [
+    "US-E26-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Falls nativer Mistral-Provider gewünscht: Maintainer 5.2/5.3-Tests per PR anbieten statt Fork.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "aiprovider_openwebui",
+   "name": "Provider API OpenWebUI",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 39,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/aiprovider_openwebui), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "rabser (GitHub, Einzelperson)",
+   "pflege": {
+    "letztes_release": "2025-10-30",
+    "letzter_commit": "2025-10-20",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Headern; keine Lizenzdatei im Repository",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nur Admin-Formulare.",
+   "performance": "Synchrone HTTP-Aufrufe an den Modell-Endpunkt beim Seitenaufruf bzw. per AJAX; Latenz hängt vom Provider ab (Annahme, nicht gemessen).",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 0, Behat 0, GitHub-CI nein, GPL-Header 9/9 PHP-Dateien, Lizenzdatei keine, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Nutzt core_ai.",
+   "kern_ueberschneidung": "Über Ollama-Kern-Provider bzw. aiprovider_openaicompatible abgedeckt (Annahme).",
+   "entscheidung": "D",
+   "begruendung": "Nur 5.0/5.1, letztes Release 2025-10-30, keine Tests, Einzelmaintainer. Funktion durch Kern-Ollama und openaicompatible redundant.",
+   "story_ids": [
+    "US-E26-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Keine; redundant.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "aiprovider_datacurso",
+   "name": "Datacurso AI Provider",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 481,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/aiprovider_datacurso), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Datacurso (Unternehmen, Sitz nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-11-11",
+    "letzter_commit": "2026-11-11",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei GPL-3.0, GPL-Header 103/103 PHP-Dateien; Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine Prüfung auf MSA/CVE durchgeführt; moodle.org/security und NVD gesperrt. Nicht verifiziert.",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Abhängig von externem Datacurso-Dienst (Annahme).",
+   "codequalitaet": "Evidenz-Skript 2026-11-14 (Nachlauf im Prüfschritt): PHPUnit 35, Behat 5, GitHub-CI nein, GPL-Header 103/103 PHP-Dateien, Lizenzdatei GPL-3.0, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable, letzte Version 2.2.2, requires 2024100700.",
+   "kern_ueberschneidung": "Ist ein core_ai-Provider (Plugintyp aiprovider) und damit architektonisch konform; die Provider-Funktion selbst deckt der Kern mit Ollama und den übrigen Kern-Providern ab. Dieser Provider bindet ausschließlich die Datacurso AI services an.",
+   "entscheidung": "D",
+   "begruendung": "Fakt (README im Repository datacurso/moodle-aiprovider_datacurso, Abruf 2026-11-14): Der Provider verbindet Moodle mit den 'Datacurso AI services'; Voraussetzung ist der Kauf eines KI-Guthabenpakets im Datacurso-Shop und ein Lizenzschlüssel. Das Plugin ist laut API kostenlos und GPL, Privacy Provider (metadata) und Tests sind vorhanden, die Nutzung setzt aber einen kostenpflichtigen proprietären Dienst mit nicht verifiziertem Verarbeitungsort voraus. Damit widerspricht es der EU-Voreinstellung mit Open-Weight-Modellen (US-E26-003) und der Regel, keine kostenpflichtigen Komponenten zu bündeln. Entscheidung D bleibt, Begründung jetzt auf Fakten statt auf Annahme gestützt.",
+   "story_ids": [
+    "US-E26-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "local_ai_manager",
+   "name": "AI Manager",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 952,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/local_ai_manager), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "bycs-lp (ByCS, Bayern; öffentliche Bildungsverwaltung, Zuordnung laut README-Verweisen auf mebis-lp, nicht weiter verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-09-24",
+    "letzter_commit": "2026-11-13",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Headern; keine Lizenzdatei im Repository",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft (kein Audit); Grundlage: Code nicht auf WCAG 2.2 AA getestet, keine Behat-Accessibility-Tests vorhanden (Evidenz-Skript). Annahme: Nacharbeit nötig.",
+   "performance": "Eigene Anfrage-Schicht mit Mandanten- und Limitprüfung; Last nicht gemessen.",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 38, Behat 0, GitHub-CI ja, GPL-Header 236/236 PHP-Dateien, Lizenzdatei keine, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Code-Scan: keine core_ai-Nutzung, eigene HTTP-Aufrufe an api.openai.com, googleapis.com (Gemini, Vertex), Ollama. README: 'plugins requiring the moodle AI subsystem are not compatible with the AI manager and vice versa'.",
+   "kern_ueberschneidung": "Parallele Alternative zum Kern-AI-Subsystem (Provider, Zwecke, Limits, Nutzungsstatistik).",
+   "entscheidung": "D",
+   "begruendung": "Fakt: fachlich nächster Treffer für Mandantenfähigkeit, Rollenlimits, Nutzungsmonitoring (US-E26-002, -005, -006), gute Testabdeckung (38 PHPUnit). Aber: eigene Parallel-Architektur ohne core_ai, laut README inkompatibel mit Kern-Placements. Verstößt gegen US-E26-003 AK3 und ADR-0006 (Kern-KI gezielt freischalten statt ersetzen). Zusätzlich README: Lehrende können Prompts von Lernenden einsehen (per Capability abschaltbar), Konflikt mit US-E27-006 AK3, im Preset zu sperren. EU AI Act (vorläufig): Governance-Infrastruktur.",
+   "story_ids": [
+    "US-E26-002",
+    "US-E26-005",
+    "US-E26-006"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Kein Fork. Austausch mit ByCS zu Mandanten-, Zweck- und Limitkonzept; gemeinsamer Vorschlag an Moodle HQ, diese Governance-Funktionen in core_ai zu verankern (Upstream first). Eigenes KI-Paket übernimmt nur Konzepte, keinen Code.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "block_ai_chat",
+   "name": "AI Chat",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 503,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/block_ai_chat), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "bycs-lp (ByCS, Bayern)",
+   "pflege": {
+    "letztes_release": "2026-07-23",
+    "letzter_commit": "2026-10-21",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Headern; keine Lizenzdatei im Repository",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft (kein Audit); Grundlage: Code nicht auf WCAG 2.2 AA getestet, keine Behat-Accessibility-Tests vorhanden (Evidenz-Skript). Annahme: Nacharbeit nötig.",
+   "performance": "Über local_ai_manager; nicht gemessen.",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 6, Behat 0, GitHub-CI ja, GPL-Header 45/45 PHP-Dateien, Lizenzdatei keine, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Chat-Block mit Personas; nutzt ausschließlich local_ai_manager (12 Verweise, kein core_ai). privacy null_provider, obwohl Chatverläufe gespeichert werden könnten (Ablage in local_ai_manager, nicht verifiziert).",
+   "kern_ueberschneidung": "Kern hat keinen Chat; courseassist nur Zusammenfassen/Erklären.",
+   "entscheidung": "D",
+   "begruendung": "Hart an local_ai_manager gebunden, kein core_ai-Backend; damit gegen US-E26-003 AK3 und ADR-0006. EU AI Act (vorläufig): Chat mit Lernenden: Transparenzpflicht Art. 50 Abs. 1.",
+   "story_ids": [
+    "US-E27-006"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Gemeinsam mit ByCS ein optionales core_ai-Backend (wie in qtype_aitext bereits umgesetzt) vorschlagen; dann Neubewertung als B statt Nachbau.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "block_ai_control",
+   "name": "AI control center",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 108,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/block_ai_control), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "bycs-lp (ByCS, Bayern)",
+   "pflege": {
+    "letztes_release": "2025-12-04",
+    "letzter_commit": "2026-10-26",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei und Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft (kein Audit); Grundlage: Code nicht auf WCAG 2.2 AA getestet, keine Behat-Accessibility-Tests vorhanden (Evidenz-Skript). Annahme: Nacharbeit nötig.",
+   "performance": "Über local_ai_manager; nicht gemessen.",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 4, Behat 0, GitHub-CI ja, GPL-Header 20/20 PHP-Dateien, Lizenzdatei GPL-3.0, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Steuerzentrale für Lehrende im Kurs; nutzt local_ai_manager.",
+   "kern_ueberschneidung": "Kern steuert über Capabilities und Placement-Einstellungen.",
+   "entscheidung": "D",
+   "begruendung": "Hart an local_ai_manager gebunden, kein core_ai-Backend; damit gegen US-E26-003 AK3 und ADR-0006. EU AI Act (vorläufig): minimales Risiko, Art. 50 Kennzeichnung.",
+   "story_ids": [
+    "US-E26-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Gemeinsam mit ByCS ein optionales core_ai-Backend (wie in qtype_aitext bereits umgesetzt) vorschlagen; dann Neubewertung als B statt Nachbau.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "tiny_ai",
+   "name": "AI editor tools",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 697,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/tiny_ai), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "bycs-lp (ByCS, Bayern)",
+   "pflege": {
+    "letztes_release": "2026-05-05",
+    "letzter_commit": "2026-10-28",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei und Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft (kein Audit); Grundlage: Code nicht auf WCAG 2.2 AA getestet, keine Behat-Accessibility-Tests vorhanden (Evidenz-Skript). Annahme: Nacharbeit nötig.",
+   "performance": "Über local_ai_manager; nicht gemessen.",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 0, Behat 0, GitHub-CI ja, GPL-Header 8/8 PHP-Dateien, Lizenzdatei GPL-3.0, Drittbibliotheken Styles (GPL), CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. TinyMCE-Werkzeuge (u. a. Bildbeschreibung, Vereinfachen, Übersetzen laut Funktionsumfang, nicht im Detail geprüft); nutzt local_ai_manager.",
+   "kern_ueberschneidung": "Kern-Editor-Placement: Text- und Bildgenerierung, kein Alt-Text.",
+   "entscheidung": "D",
+   "begruendung": "Hart an local_ai_manager gebunden, kein core_ai-Backend; damit gegen US-E26-003 AK3 und ADR-0006. EU AI Act (vorläufig): minimales Risiko, Art. 50 Kennzeichnung.",
+   "story_ids": [
+    "US-E27-003",
+    "US-E27-004"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Gemeinsam mit ByCS ein optionales core_ai-Backend (wie in qtype_aitext bereits umgesetzt) vorschlagen; dann Neubewertung als B statt Nachbau.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "qbank_questiongen",
+   "name": "AI questions generator",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 196,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/qbank_questiongen), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "bycs-lp (ByCS, Bayern)",
+   "pflege": {
+    "letztes_release": "2026-05-08",
+    "letzter_commit": "2026-10-26",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei und Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft (kein Audit); Grundlage: Code nicht auf WCAG 2.2 AA getestet, keine Behat-Accessibility-Tests vorhanden (Evidenz-Skript). Annahme: Nacharbeit nötig.",
+   "performance": "Über local_ai_manager; nicht gemessen.",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 4, Behat 0, GitHub-CI ja, GPL-Header 28/28 PHP-Dateien, Lizenzdatei GPL-3.0, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity alpha. Fragenentwurf; README: benötigt local_ai_manager und local_ai_content. Maturity alpha.",
+   "kern_ueberschneidung": "Kein Kern-Placement für Fragenerzeugung.",
+   "entscheidung": "D",
+   "begruendung": "Hart an local_ai_manager gebunden, kein core_ai-Backend; damit gegen US-E26-003 AK3 und ADR-0006. Maturity alpha. EU AI Act (vorläufig): minimales Risiko, Art. 50 Kennzeichnung.",
+   "story_ids": [
+    "US-E27-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Gemeinsam mit ByCS ein optionales core_ai-Backend (wie in qtype_aitext bereits umgesetzt) vorschlagen; dann Neubewertung als B statt Nachbau.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "mod_aichat",
+   "name": "AI chat",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 75,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/mod_aichat), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "bycs-lp (ByCS, Bayern)",
+   "pflege": {
+    "letztes_release": "2026-05-08",
+    "letzter_commit": "2026-10-22",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei und Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft (kein Audit); Grundlage: Code nicht auf WCAG 2.2 AA getestet, keine Behat-Accessibility-Tests vorhanden (Evidenz-Skript). Annahme: Nacharbeit nötig.",
+   "performance": "Über local_ai_manager; nicht gemessen.",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 2, Behat 0, GitHub-CI ja, GPL-Header 20/20 PHP-Dateien, Lizenzdatei GPL-3.0, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity beta. Chat als Aktivität; benötigt block_ai_chat, local_ai_manager, tiny_ai. Maturity beta, nur 5.1/5.2.",
+   "kern_ueberschneidung": "Kein Kern-Chat.",
+   "entscheidung": "D",
+   "begruendung": "Hart an local_ai_manager gebunden, kein core_ai-Backend; damit gegen US-E26-003 AK3 und ADR-0006. Unterstützt 5.0 nicht. EU AI Act (vorläufig): Chat mit Lernenden: Transparenzpflicht Art. 50 Abs. 1.",
+   "story_ids": [
+    "US-E27-006"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Gemeinsam mit ByCS ein optionales core_ai-Backend (wie in qtype_aitext bereits umgesetzt) vorschlagen; dann Neubewertung als B statt Nachbau.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "qbank_genai",
+   "name": "Generative AI Question Bank",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 347,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/qbank_genai), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "cgrevisse (GitHub, Einzelperson; Hochschulzuordnung nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-11-08",
+    "letzter_commit": "2026-11-08",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei und Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft (kein Audit); Grundlage: Code nicht auf WCAG 2.2 AA getestet, keine Behat-Accessibility-Tests vorhanden (Evidenz-Skript). Annahme: Nacharbeit nötig.",
+   "performance": "Synchrone HTTP-Aufrufe an den Modell-Endpunkt beim Seitenaufruf bzw. per AJAX; Latenz hängt vom Provider ab (Annahme, nicht gemessen).",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 0, Behat 0, GitHub-CI ja, GPL-Header 18/18 PHP-Dateien, Lizenzdatei GPL-3.0, Drittbibliotheken openai-php/client (MIT), nyholm/psr7 (MIT), php-http/discovery (MIT), symfony/http-client (MIT), CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Code-Scan: kein core_ai, Direktaufrufe über openai-php/client; README: OpenAI-API-Schlüssel erforderlich.",
+   "kern_ueberschneidung": "Keine Kern-Funktion zur Fragenerzeugung.",
+   "entscheidung": "D",
+   "begruendung": "Fachlich passend für US-E27-002 und für 5.0 bis 5.3 gepflegt, aber Direktaufrufe an OpenAI statt core_ai (US-E26-003 AK3), keine Tests. Nicht bündelbar im Ist-Zustand. EU AI Act (vorläufig): Fragenerstellung ist keine Bewertung, minimales Risiko, Art. 50.",
+   "story_ids": [
+    "US-E27-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Bevorzugt vor Nachbau: PR mit core_ai-Backend (generate_text) und Entwurfsstatus der Fragen anbieten (Schätzung 8 PT); bei Annahme Neubewertung als B, sonst neu:ki_fragenentwurf.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "qtype_aitext",
+   "name": "AI Text",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 435,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/qtype_aitext), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Marcus Green (Einzelperson, bekannter Moodle-Community-Entwickler; nicht weiter verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-25",
+    "letzter_commit": "2026-11-12",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Headern; keine Lizenzdatei im Repository",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Behat-Features vorhanden (6), kein A11y-Audit; nicht verifiziert.",
+   "performance": "Synchrone HTTP-Aufrufe an den Modell-Endpunkt beim Seitenaufruf bzw. per AJAX; Latenz hängt vom Provider ab (Annahme, nicht gemessen). Pro Versuch eine Anfrage bei Bewertung.",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 8, Behat 6, GitHub-CI ja, GPL-Header 36/36 PHP-Dateien, Lizenzdatei keine, Drittbibliotheken jsdiff (BSD-3-Clause), CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Backend wählbar: local_ai_manager oder core_ai_subsystem (settings.php).",
+   "kern_ueberschneidung": "Kern-Freitextfrage (qtype_essay) ohne KI-Bewertung.",
+   "entscheidung": "D",
+   "begruendung": "Fakt: KI bewertet Freitextantworten und vergibt Punkte. Entspricht US-E27-009 (Automatische Benotung, Won't). EU AI Act (vorläufig): Hochrisiko nach Anhang III Nr. 3 lit. b (Bewertung von Lernergebnissen). Ausschluss unabhängig von technischer Qualität.",
+   "story_ids": [
+    "US-E27-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_zsk_ai_generated",
+   "name": "ZSK AI course labelling",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 2,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/local_zsk_ai_generated), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "SilvioKahl (GitHub, Einzelperson)",
+   "pflege": {
+    "letztes_release": "2026-09-04",
+    "letzter_commit": "2026-09-04",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei und Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Badges und Hinweisboxen; Screenreader-Auslesbarkeit nicht geprüft.",
+   "performance": "Badges auf Kurslisten; zusätzliche DB-Abfragen je Liste (Annahme, nicht gemessen).",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 0, Behat 0, GitHub-CI nein, GPL-Header 72/77 PHP-Dateien, Lizenzdatei GPL-3.0, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Code (classes/util/license.php, raw.githubusercontent.com Abruf 2026-11-14): Ohne Lizenzschlüssel gilt ein festes Limit von 25 Markierungen und es findet kein externer Aufruf statt; nur bei gesetztem Schlüssel sendet das Plugin license_key und site_url an einen konfigurierbaren Lizenz-Endpunkt. README: 'The plugin works without any external service'.",
+   "kern_ueberschneidung": "Kern hat keine Kennzeichnung KI-generierter Inhalte.",
+   "entscheidung": "D",
+   "begruendung": "Fachlich nahe an US-E26-007 (Kennzeichnung), aber Freemium-Modell: Die freie Fassung ist auf 25 Markierungen begrenzt, die Aufhebung erfordert eine Premium-Lizenz. Ein Bündeln widerspricht damit der Regel 'keine kostenpflichtigen Plugins bündeln'. Korrektur: Ein Tracker oder Phone-Home liegt in der freien Fassung nicht vor, der Lizenzaufruf erfolgt nur mit gesetztem Schlüssel. Kennzeichnung nur auf Kurs-/Aktivitätsebene, nicht am einzelnen Inhalt mit Prüfvermerk. 2 Installationen, keine Tests. EU AI Act (vorläufig): Umsetzungshilfe Art. 50.",
+   "story_ids": [
+    "US-E26-007"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Kein Bündeln. Ein GPL-Fork ohne Limit wäre rechtlich zulässig, widerspricht aber Upstream first und Fairness gegenüber dem Maintainer.",
+   "upstream_option": "Kontakt zum Maintainer zu Metadatenschema für KI-Kennzeichnung (gemeinsamer Standard), Code nicht übernehmen.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "local_ai_bridge",
+   "name": "AI Bridge",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 63,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/local_ai_bridge), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Eduardo Kraus (Einzelperson, Brasilien laut Profil; nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-21",
+    "letzter_commit": "2026-10-31",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei und Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft (kein Audit); Grundlage: Code nicht auf WCAG 2.2 AA getestet, keine Behat-Accessibility-Tests vorhanden (Evidenz-Skript). Annahme: Nacharbeit nötig.",
+   "performance": "Eigene Routing-Schicht; nicht gemessen.",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 9, Behat 0, GitHub-CI ja, GPL-Header 79/79 PHP-Dateien, Lizenzdatei GPL-3.0, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Code-Scan: kein core_ai; eigene Subplugins je externem Modellanbieter und für Ollama mit Direktaufrufen.",
+   "kern_ueberschneidung": "Parallele Alternative zu core_ai.",
+   "entscheidung": "D",
+   "begruendung": "Parallel-Architektur zum Kern-Subsystem, gegen US-E26-003 AK3. Kleine Installationsbasis (63).",
+   "story_ids": [
+    "US-E26-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "local_accessibilityai",
+   "name": "Accessibility AI",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 3,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/local_accessibilityai), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Eduardo Kraus (Einzelperson)",
+   "pflege": {
+    "letztes_release": "2026-10-15",
+    "letzter_commit": "2026-10-15",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei und Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Zweck ist A11y-Prüfung von Lehrinhalten; eigene Oberfläche nicht auditiert.",
+   "performance": "Batch-Analyse von Kursinhalten; Last nicht gemessen.",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 3, Behat 0, GitHub-CI ja, GPL-Header 27/27 PHP-Dateien, Lizenzdatei GPL-3.0, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Abhängigkeit local_ai_bridge (version.php); kein core_ai.",
+   "kern_ueberschneidung": "Kern hat kein Barrierefreiheits-Audit für Inhalte (Kategorie Barrierefreiheit K11 bewertet Nicht-KI-Werkzeuge).",
+   "entscheidung": "D",
+   "begruendung": "Abhängig von local_ai_bridge (Direktaufrufe), 3 Installationen, Einzelmaintainer. Konzept 'deterministische Prüfung lokal, KI nur für semantische Fragen' ist vorbildlich für Datenminimierung und wird für neu:ki_alttext übernommen (nur Konzept).",
+   "story_ids": [
+    "US-E27-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Keine Übernahme; Konzeptreferenz.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs",
+   "doppelbewertung": {
+    "primaer": "kategorie-k11-barrierefreiheit.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "local_geniai",
+   "name": "GeniAI",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 1712,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/local_geniai), Abruf 2026-11-14; Rang 155 in popularitaet.json (1712 Sites)",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Eduardo Kraus (Einzelperson)",
+   "pflege": {
+    "letztes_release": "2026-10-15",
+    "letzter_commit": "2026-10-24",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei und Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "CVE-2025-60507: Stored XSS in local_geniai 2.3.6 (Lehrende laden PDF mit JavaScript hoch), CVSS 3.1 laut PT-Security 8.9; aktuelle Version 4.0.10 laut API, Fix-Stand nicht verifiziert.",
+    "quelle": "https://vuldb.com/vuln/329226 ; https://dbugs.ptsecurity.com/vulnerability/PT-2025-42919 (WebSearch 2026-11-14)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft (kein Audit); Grundlage: Code nicht auf WCAG 2.2 AA getestet, keine Behat-Accessibility-Tests vorhanden (Evidenz-Skript). Annahme: Nacharbeit nötig.",
+   "performance": "Synchrone HTTP-Aufrufe an den Modell-Endpunkt beim Seitenaufruf bzw. per AJAX; Latenz hängt vom Provider ab (Annahme, nicht gemessen).",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 0, Behat 0, GitHub-CI ja, GPL-Header 53/53 PHP-Dateien, Lizenzdatei GPL-3.0, Drittbibliotheken fastvolt/markdown (MIT license), CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Code-Scan: kein core_ai, Direktaufrufe an api.openai.com; null_provider trotz Chat-Assistent.",
+   "kern_ueberschneidung": "Teilweise courseassist (Zusammenfassen/Erklären).",
+   "entscheidung": "D",
+   "begruendung": "Beliebt (Popularitätsliste Rang 155), aber Direktaufrufe an OpenAI ohne core_ai, null_provider trotz Verarbeitung von Nutzereingaben, bekannte XSS-CVE, keine Tests. Erfüllt B-Kriterien nicht. EU AI Act (vorläufig): Chat, Art. 50 Abs. 1.",
+   "story_ids": [
+    "US-E27-006"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "block_openai_chat",
+   "name": "AI Chat Block",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 2759,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/block_openai_chat), Abruf 2026-11-14; Rang 98 in popularitaet.json (2759 Sites)",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Limekiller (GitHub-Konto, Einzelperson; Identität nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-05-19",
+    "letzter_commit": "2026-05-19",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei und Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "CVE-2025-60511: IDOR in /blocks/openai_chat/api/completion.php (blockId nicht gegen Nutzerrechte geprüft), Version 3.0.1, CVSS 3.1 4.3. Code-Stichprobe Version 4.0.2: require_login und Laden der Blockinstanz sichtbar, keine require_capability-Prüfung im Endpunkt erkennbar; Behebung nicht verifiziert.",
+    "quelle": "https://www.tenable.com/cve/CVE-2025-60511 ; https://vuldb.com/vuln/329191 (WebSearch 2026-11-14); Code-Stichprobe Klon 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft (kein Audit); Grundlage: Code nicht auf WCAG 2.2 AA getestet, keine Behat-Accessibility-Tests vorhanden (Evidenz-Skript). Annahme: Nacharbeit nötig.",
+   "performance": "Synchrone HTTP-Aufrufe an den Modell-Endpunkt beim Seitenaufruf bzw. per AJAX; Latenz hängt vom Provider ab (Annahme, nicht gemessen).",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 0, Behat 0, GitHub-CI nein, GPL-Header 12/13 PHP-Dateien, Lizenzdatei GPL-3.0, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Code-Scan: Version 4.x nutzt core_ai generate_text (classes/completion.php), keine Direktaufrufe gefunden; speichert Chatverläufe (log_message) mit Bericht für Admins.",
+   "kern_ueberschneidung": "Kern hat keinen Chat; nutzt Kern-Provider.",
+   "entscheidung": "D",
+   "begruendung": "Popularitätsliste Rang 98. Positiv: core_ai-Nutzung, GPL, Privacy Provider metadata. Dagegen: offene Frage zur IDOR-Behebung, keine Tests, kein 5.3-Support laut API, Protokollierung von Lernenden-Chats widerspricht US-E27-006 AK3 und US-E26-005 AK5 (Pseudonym), keine Quellenangabe (AK2). EU AI Act (vorläufig): Art. 50 Abs. 1.",
+   "story_ids": [
+    "US-E27-006"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Sicherheitsbefund dem Maintainer melden bzw. Fix-PR (Capability-Prüfung) beisteuern; für Lernbegleiter (Could, R3) zuerst prüfen, ob PRs für Pseudonymisierung, 5.3 und Tests angenommen werden, bevor neu:ki_lernbegleiter gebaut wird.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "block_exaaichat",
+   "name": "Exabis AI Chat Block",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 202,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/block_exaaichat), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "GTN Solutions (Exabis, Österreich laut Projektname; nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-11-03",
+    "letzter_commit": "2026-11-03",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei und Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert; als Fork von block_openai_chat (Annahme aus identischer Dateistruktur api/completion.php) ist CVE-2025-60511 zu prüfen",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft (kein Audit); Grundlage: Code nicht auf WCAG 2.2 AA getestet, keine Behat-Accessibility-Tests vorhanden (Evidenz-Skript). Annahme: Nacharbeit nötig.",
+   "performance": "Synchrone HTTP-Aufrufe an den Modell-Endpunkt beim Seitenaufruf bzw. per AJAX; Latenz hängt vom Provider ab (Annahme, nicht gemessen).",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 0, Behat 0, GitHub-CI ja, GPL-Header 31/33 PHP-Dateien, Lizenzdatei GPL-3.0, Drittbibliotheken openai-php/client (MIT), symfony/http-client (MIT), nyholm/psr7 (MIT), CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Code-Scan: überwiegend Direktaufrufe (14 Dateien mit HTTP, openai-php/client), core_ai nur optional (1 Datei).",
+   "kern_ueberschneidung": "Kein Kern-Chat.",
+   "entscheidung": "D",
+   "begruendung": "Direktaufrufe an Modell-Endpunkte (US-E26-003 AK3), 2 PHP-Dateien ohne GPL-Header, keine Tests.",
+   "story_ids": [
+    "US-E27-006"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "aiplacement_exaaichat",
+   "name": "Exabis AI Chat Course Assistance Placement",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 40,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/aiplacement_exaaichat), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "GTN Solutions (Exabis)",
+   "pflege": {
+    "letztes_release": "2026-02-05",
+    "letzter_commit": "2026-02-05",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Headern; keine Lizenzdatei im Repository",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft (kein Audit); Grundlage: Code nicht auf WCAG 2.2 AA getestet, keine Behat-Accessibility-Tests vorhanden (Evidenz-Skript). Annahme: Nacharbeit nötig.",
+   "performance": "Synchrone HTTP-Aufrufe an den Modell-Endpunkt beim Seitenaufruf bzw. per AJAX; Latenz hängt vom Provider ab (Annahme, nicht gemessen).",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 0, Behat 0, GitHub-CI nein, GPL-Header 8/8 PHP-Dateien, Lizenzdatei keine, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Abhängigkeit block_exaaichat laut README.",
+   "kern_ueberschneidung": "Erweitert courseassist um Chat.",
+   "entscheidung": "D",
+   "begruendung": "Nur 5.0/5.1, Abhängigkeit von block_exaaichat, keine Tests. Interessant als Muster für ein Placement-basiertes Chat-Konzept.",
+   "story_ids": [
+    "US-E27-006"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "local_forum_ai",
+   "name": "Forum AI",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 115,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/local_forum_ai), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Datacurso (Unternehmen)",
+   "pflege": {
+    "letztes_release": "2026-11-12",
+    "letzter_commit": "2026-11-12",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei und Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Behat vorhanden (6), A11y nicht auditiert.",
+   "performance": "Asynchron über Tasks (process_ai_queue); nicht gemessen.",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 56, Behat 6, GitHub-CI nein, GPL-Header 126/126 PHP-Dateien, Lizenzdatei GPL-3.0, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Abhängigkeit aiprovider_datacurso (version.php); Aufrufe an Datacurso-Endpunkte /forum/chat/v2 und /forum/grade; Payload-Allowlist und Pseudonym laut Kommentar FAI-PRIV-001.",
+   "kern_ueberschneidung": "Kein Kern-Placement für Foren.",
+   "entscheidung": "D",
+   "begruendung": "Bindung an proprietären Datacurso-Dienst; Funktion /forum/grade bewertet Beiträge (Nähe zu US-E27-009, Hochrisiko Anhang III Nr. 3). Für US-E27-007 nicht verwendbar, obwohl Datenminimierungsansatz (Allowlist, Pseudonym) vorbildlich ist.",
+   "story_ids": [
+    "US-E27-007",
+    "US-E27-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Keine; Allowlist-Konzept als Referenz.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "assignfeedback_airubric",
+   "name": "AI Rubric Feedback",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 5,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/assignfeedback_airubric), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "sami220214 (GitHub, Einzelperson)",
+   "pflege": {
+    "letztes_release": "2026-11-13",
+    "letzter_commit": "2026-11-13",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Headern; keine Lizenzdatei im Repository",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft (kein Audit); Grundlage: Code nicht auf WCAG 2.2 AA getestet, keine Behat-Accessibility-Tests vorhanden (Evidenz-Skript). Annahme: Nacharbeit nötig.",
+   "performance": "Synchrone HTTP-Aufrufe an den Modell-Endpunkt beim Seitenaufruf bzw. per AJAX; Latenz hängt vom Provider ab (Annahme, nicht gemessen).",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 2, Behat 0, GitHub-CI ja, GPL-Header 22/22 PHP-Dateien, Lizenzdatei keine, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Code-Scan: Direktaufruf Azure OpenAI über \\curl (classes/service/azure_feedback_service.php), kein core_ai; Dokumentation auf Finnisch.",
+   "kern_ueberschneidung": "Kein Kern-Feedbackentwurf.",
+   "entscheidung": "D",
+   "begruendung": "Fachlich nahe an US-E27-008, aber Direktaufruf, 5 Installationen, sehr junges Projekt. US-E27-008 ist Grenzfall Anhang III Nr. 3 lit. b und vor Umsetzung in Phase 5 zu prüfen.",
+   "story_ids": [
+    "US-E27-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "local_copilot",
+   "name": "Microsoft 365 Copilot",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 100,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/local_copilot), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Microsoft",
+   "pflege": {
+    "letztes_release": "2026-10-28",
+    "letzter_commit": "2026-10-28",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei und Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht relevant (Zugriff aus Microsoft 365 auf Moodle).",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 0, Behat 0, GitHub-CI ja, GPL-Header 58/58 PHP-Dateien, Lizenzdatei GPL-3.0, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Stellt Moodle-Daten für Microsoft 365 Copilot-Agenten bereit. Hinweis Prüfung: requires 2026100500 in der aktuellen Version (Evidenz-Skript); die neueste Fassung setzt damit vermutlich Moodle 5.3 voraus, 5.0 bis 5.2 nur mit älteren Releases (Annahme aus Versionsnummer, nicht verifiziert).",
+   "kern_ueberschneidung": "Keine.",
+   "entscheidung": "D",
+   "begruendung": "Setzt Microsoft-365-Copilot-Lizenz und US-Cloud-Dienst voraus; null_provider trotz Datenübermittlung an externen Dienst. Widerspricht EU-Voreinstellung und Datenminimierung.",
+   "story_ids": [
+    "US-E26-003",
+    "US-E26-004"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "plagiarism_copyleaks",
+   "name": "Copyleaks Plagiarism and AI Content Detector",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 462,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/plagiarism_copyleaks), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Copyleaks (Unternehmen)",
+   "pflege": {
+    "letztes_release": "2026-10-01",
+    "letzter_commit": "2026-10-01",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Lizenzdatei und Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine MSA/CVE in WebSearch gefunden (Suche 2026-11-14 nach Komponentenname plus CVE; moodle.org/security nicht erreichbar), daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Externer Dienst, asynchron.",
+   "codequalitaet": "Evidenz-Skript 2026-11-14: PHPUnit 0, Behat 0, GitHub-CI ja, GPL-Header 60/60 PHP-Dateien, Lizenzdatei GPL-3.0, Drittbibliotheken keine, CDN-Verweise 0, Inline-Skripte in Templates 0, Maturity stable. Endpunkte copyleaks.com; kostenpflichtiger Dienst erforderlich (Annahme).",
+   "kern_ueberschneidung": "Kern-Plagiatsschnittstelle ohne Erkennung.",
+   "entscheidung": "D",
+   "begruendung": "KI-Erkennung von Abgaben ist US-E27-013 (Won't); hohe Fehlerraten mit Folgen für Lernende, Verarbeitung von Abgaben bei Drittanbieter. EU AI Act (vorläufig): Nähe zu Anhang III Nr. 3 lit. d (Erkennung verbotenen Verhaltens in Prüfungen), Hochrisiko.",
+   "story_ids": [
+    "US-E27-013"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_openaiagent",
+   "name": "Smart Tutor & Support AI",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 6,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/block_openaiagent), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "nicht verifiziert",
+   "pflege": {
+    "letztes_release": "2026-10-09",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": true,
+   "lizenz": "Plugin-Code laut Moodle-Verzeichnisregeln GPL, Nutzung an Bezahllizenz gebunden (nicht verifiziert)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "nicht geprüft",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "fehlt",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "Kein öffentliches Repository in der API, kein Code-Befund (Evidenz-Skript nicht anwendbar).",
+   "kern_ueberschneidung": "Kein Kern-Chat.",
+   "entscheidung": "D",
+   "begruendung": "Kostenpflichtig (Marketplace: 399 USD/Jahr bzw. 35 USD/Monat, Abruf 2026-11-14), kein öffentliches Repository. Regel: keine kostenpflichtigen Plugins bündeln. privacy_api als 'fehlt' gewertet, da nicht prüfbar.",
+   "story_ids": [
+    "US-E27-006"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_corolair",
+   "name": "Raison AI Tutor",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": 124,
+    "quelle": "Marketplace-Kachel 'Installations' (https://marketplace.moodle.com/plugins/local_corolair), Abruf 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "nicht verifiziert",
+   "pflege": {
+    "letztes_release": "2026-11-11",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": true,
+   "lizenz": "Plugin-Code laut Verzeichnis GPL, Dienst kostenpflichtig (nicht verifiziert)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "nicht geprüft",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "fehlt",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Externer SaaS-Dienst (Annahme).",
+   "codequalitaet": "Kein öffentliches Repository in der API, kein Code-Befund (Evidenz-Skript nicht anwendbar).",
+   "kern_ueberschneidung": "Kein Kern-Tutor.",
+   "entscheidung": "D",
+   "begruendung": "Kostenpflichtig laut API; Marketplace zeigt Preisoption 5000 USD einmalig je Assistent und Testversion (Abruf 2026-11-14). Kein Repository in der API. Nicht bündelbar.",
+   "story_ids": [
+    "US-E27-006"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Kein Bündeln, daher keine Lizenzfolgen für das KI-Paket.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "neu:ki_basis",
+   "name": "KI-Basis (Paketkern mit Präfix, Aktivierung, Abschaltung, Nutzerverzicht)",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review und Moodle-Codeprüfung (moodle-plugin-ci) geplant",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Eigenentwicklung mit WCAG-2.2-AA-Behat-Prüfung (axe) in CI geplant.",
+   "performance": "Keine zusätzliche Last ohne Nutzung; Prüfungen vor jeder Action benötigen 1 bis 2 DB-Abfragen (Schätzung).",
+   "codequalitaet": "Ziel: PHPUnit, Behat, moodle-plugin-ci, Lauf ohne und mit KI-Paket (US-E29-008).",
+   "kern_ueberschneidung": "Nutzt core_ai Placements, Capabilities, ai_policy_register; ergänzt Mandanten- und Kategorieebene. Ergänzung Prüfung (public/ai/classes/manager.php (MOODLE_503_STABLE über raw.githubusercontent.com, Abruf 2026-11-14)): Der Kern kennt bereits Schalter je Kurs (course.enableaitools) und je Aktivität (course_modules.enabledaiactions), ausgewertet in manager::is_action_enabled_in_context. Diese decken die Kurs- und Aktivitätsebene von US-E26-002 teilweise ab; ab welcher 5.x-Version sie vorhanden sind, ist nicht verifiziert. Eigenentwicklung soll diese Kernschalter nutzen statt eigene Kurs-Schalter zu bauen; der Aufwand von 25 PT (Schätzung) kann dadurch sinken, nicht neu geschätzt.",
+   "entscheidung": "C",
+   "begruendung": "Kein Kern-Plugin und kein bündelbares Drittplugin liefert: separates Präfix-Paket, standardmäßig aus, Freischaltung je Mandant/Kategorie/Kurs/Rolle über Capabilities und Placement-Konfiguration, rückstandsfreie Deinstallation mit Audit-Export, persönlicher KI-Verzicht. Schaltet die per ADR-0006 gesperrten Kern-Placements gezielt frei. Aufwand Schätzung 25 PT. EU AI Act (vorläufig): Governance, minimales Risiko. Hinweis Prüfung: US-E19-014 wird hier nur als Gegenstück (Aufheben der Sperre) referenziert; die Sperre selbst liefert das MVP über K08 (tool_admin_presets, neu:local_presets, neu:local_steuerkonsole).",
+   "story_ids": [
+    "US-E26-001",
+    "US-E26-002",
+    "US-E26-009",
+    "US-E26-011",
+    "US-E19-014",
+    "US-E29-008"
+   ],
+   "aufwand_pt": 25,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigener Code unter GPL-3.0-or-later; keine Fremdabhängigkeiten außer Kern.",
+   "upstream_option": "Freischaltung auf Kategorieebene und persönlichen Verzicht als Upstream-Vorschlag für core_ai einbringen.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:ki_audit",
+   "name": "KI-Audit (erweitertes Aktionsregister, Pseudonym, Löschfristen, Berichtsquelle)",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review und Moodle-Codeprüfung (moodle-plugin-ci) geplant",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Eigenentwicklung mit WCAG-2.2-AA-Behat-Prüfung (axe) in CI geplant.",
+   "performance": "Keine zusätzliche Last ohne Nutzung; Prüfungen vor jeder Action benötigen 1 bis 2 DB-Abfragen (Schätzung).",
+   "codequalitaet": "Ziel: PHPUnit, Behat, moodle-plugin-ci, Lauf ohne und mit KI-Paket (US-E29-008).",
+   "kern_ueberschneidung": "Ergänzt ai_action_register und ai_action_generate_text des Kerns; liest Kern-Events.",
+   "entscheidung": "C",
+   "begruendung": "Kern-ai_action_register liefert Nutzer, Kontext, Provider, Modell, Token und Erfolg. Fehlend: Mandant, Funktion des KI-Pakets, Status 'Limit', Pseudonym für Lernhilfe (AK5), Löschfrist für Register und gespeicherte Prompts/Antworten (US-E26-004 AK3, keine Kern-Aufgabe gefunden), Registrierung als Berichtsquelle (ADR-0004). Aufwand Schätzung 20 PT. Hinweis Betriebsrat (§ 87 BetrVG) laut Story.",
+   "story_ids": [
+    "US-E26-005",
+    "US-E26-004",
+    "US-E25-007"
+   ],
+   "aufwand_pt": 20,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigener Code unter GPL-3.0-or-later; keine Fremdabhängigkeiten außer Kern.",
+   "upstream_option": "Löschfrist für ai_action_*-Tabellen bevorzugt als Kernbeitrag (Upstream first); Paket enthält nur Übergangslösung.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:ki_steuerung",
+   "name": "KI-Steuerung (Kontingente je Mandant, Funktion, Nutzer)",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review und Moodle-Codeprüfung (moodle-plugin-ci) geplant",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Eigenentwicklung mit WCAG-2.2-AA-Behat-Prüfung (axe) in CI geplant.",
+   "performance": "Keine zusätzliche Last ohne Nutzung; Prüfungen vor jeder Action benötigen 1 bis 2 DB-Abfragen (Schätzung).",
+   "codequalitaet": "Ziel: PHPUnit, Behat, moodle-plugin-ci, Lauf ohne und mit KI-Paket (US-E29-008).",
+   "kern_ueberschneidung": "Ergänzt Kern-Rate-Limits.",
+   "entscheidung": "C",
+   "begruendung": "Kern bietet nur stündliche Rate-Limits je Nutzer und global je Provider-Instanz. Monatliche Token-Kontingente mit 80-%-Warnung und Sperre ohne Upsell fehlen; local_ai_manager hätte Limits, ist aber nicht core_ai-kompatibel. Fakt (public/ai/classes/manager.php (MOODLE_503_STABLE über raw.githubusercontent.com, Abruf 2026-11-14)): manager::process_action ruft die Provider ohne vorgeschalteten Hook auf; Hooks im AI-Manager gibt es nur für das Löschen und Deaktivieren von Provider-Instanzen (before_provider_deleted, before_provider_disabled). Folge: Kontingente lassen sich in 5.3.1 nur in eigenen Placements des KI-Pakets vor dem Aufruf prüfen; die Kern-Placements courseassist und editor sind nur über die Kern-Rate-Limits begrenzbar. Für 5.0 bis 5.2 nicht einzeln geprüft (Annahme: ebenfalls kein Hook). US-E26-006 ist damit ohne Upstream-Hook nur teilweise erfüllbar. Risiko hoch. Aufwand Schätzung 15 PT.",
+   "story_ids": [
+    "US-E26-006",
+    "US-E22-011"
+   ],
+   "aufwand_pt": 15,
+   "risiko": "hoch",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigener Code unter GPL-3.0-or-later; keine Fremdabhängigkeiten außer Kern.",
+   "upstream_option": "Hook 'before action' in manager::process_action als Kernbeitrag vorschlagen (in 5.3.1 nachweislich nicht vorhanden); bis dahin Kontingente nur in eigenen Placements und Kern-Rate-Limits als Obergrenze.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:ki_governance",
+   "name": "KI-Governance (Provider-Register mit Region, AVV, Trainingsverzicht, Drittlandwarnung, DSFA-Vorlage)",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review und Moodle-Codeprüfung (moodle-plugin-ci) geplant",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Eigenentwicklung mit WCAG-2.2-AA-Behat-Prüfung (axe) in CI geplant.",
+   "performance": "Keine zusätzliche Last ohne Nutzung; Prüfungen vor jeder Action benötigen 1 bis 2 DB-Abfragen (Schätzung).",
+   "codequalitaet": "Ziel: PHPUnit, Behat, moodle-plugin-ci, Lauf ohne und mit KI-Paket (US-E29-008).",
+   "kern_ueberschneidung": "Nutzt Provider-Instanzen des Kerns; speichert Zusatzattribute.",
+   "entscheidung": "C",
+   "begruendung": "Weder Kern noch Drittplugins erfassen Region, AVV und 'kein Training' je Provider-Instanz oder erzwingen Bestätigung bei Drittland (US-E26-003 AK2, US-E26-004 AK2). DSFA-Vorlage (Should) und KI-Kompetenz-Bedingung (Could) ergänzend. Aufwand Schätzung 18 PT (davon ca. 8 PT DSFA-Export, Schätzung).",
+   "story_ids": [
+    "US-E26-003",
+    "US-E26-004",
+    "US-E26-010",
+    "US-E26-012"
+   ],
+   "aufwand_pt": 18,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigener Code unter GPL-3.0-or-later; keine Fremdabhängigkeiten außer Kern.",
+   "upstream_option": "Attribute 'Region' und 'Datenverarbeitung' für Provider-Instanzen als Kernvorschlag prüfen.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:ki_kennzeichnung",
+   "name": "KI-Kennzeichnung und menschliche Freigabe",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review und Moodle-Codeprüfung (moodle-plugin-ci) geplant",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Kennzeichnung als Text plus ARIA, nicht nur Icon; WCAG 2.2 AA (1.1.1, 1.3.1) per Behat-axe geprüft (Ziel).",
+   "performance": "Keine zusätzliche Last ohne Nutzung; Prüfungen vor jeder Action benötigen 1 bis 2 DB-Abfragen (Schätzung).",
+   "codequalitaet": "Ziel: PHPUnit, Behat, moodle-plugin-ci, Lauf ohne und mit KI-Paket (US-E29-008).",
+   "kern_ueberschneidung": "Ergänzt Ausgaben von courseassist und editor-Placement.",
+   "entscheidung": "C",
+   "begruendung": "Kein Kern-Mechanismus; local_zsk_ai_generated ist Freemium und kennzeichnet nur Kurs/Aktivität. Benötigt: Metadatum am Inhalt (über US-E28-005), sichtbarer und screenreaderlesbarer Hinweis, Freigabe-Workflow mit 30-Tage-Verfall und Protokoll. EU AI Act (vorläufig): Art. 50 Transparenz; Freigabe als Schutzmaßnahme für Art. 6 Abs. 3. Aufwand Schätzung 18 PT.",
+   "story_ids": [
+    "US-E26-007",
+    "US-E26-008"
+   ],
+   "aufwand_pt": 18,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigener Code unter GPL-3.0-or-later; keine Fremdabhängigkeiten außer Kern.",
+   "upstream_option": "Gemeinsames Metadatenschema mit Community (z. B. Maintainer von local_zsk_ai_generated) abstimmen; ggf. Upstream-Vorschlag 'AI generated'-Flag im Kern.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "neu:ki_fragenentwurf",
+   "name": "Quizfragen-Entwurf über core_ai (Fallback, falls Upstream in qbank_genai scheitert)",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review und Moodle-Codeprüfung (moodle-plugin-ci) geplant",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Eigenentwicklung mit WCAG-2.2-AA-Behat-Prüfung (axe) in CI geplant.",
+   "performance": "Keine zusätzliche Last ohne Nutzung; Prüfungen vor jeder Action benötigen 1 bis 2 DB-Abfragen (Schätzung).",
+   "codequalitaet": "Ziel: PHPUnit, Behat, moodle-plugin-ci, Lauf ohne und mit KI-Paket (US-E29-008).",
+   "kern_ueberschneidung": "Kein Kern-Placement für Fragen.",
+   "entscheidung": "C",
+   "begruendung": "Should, R2. Bündelbare Lösung fehlt (qbank_genai Direktaufrufe, qbank_questiongen an local_ai_manager gebunden). Vorrang hat Upstream-PR an qbank_genai (Schätzung 8 PT); Eigenbau nur als Fallback, Schätzung 15 PT. EU AI Act (vorläufig): minimales Risiko, Art. 50.",
+   "story_ids": [
+    "US-E27-002"
+   ],
+   "aufwand_pt": 15,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Eigener Code unter GPL-3.0-or-later; keine Fremdabhängigkeiten außer Kern.",
+   "upstream_option": "Erst Upstream-Beitrag zu qbank_genai, dann ggf. Nachbau.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "neu:ki_alttext",
+   "name": "Alt-Text-Vorschlag (describe_image) im Editor",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review und Moodle-Codeprüfung (moodle-plugin-ci) geplant",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Eigenentwicklung mit WCAG-2.2-AA-Behat-Prüfung (axe) in CI geplant.",
+   "performance": "Keine zusätzliche Last ohne Nutzung; Prüfungen vor jeder Action benötigen 1 bis 2 DB-Abfragen (Schätzung).",
+   "codequalitaet": "Ziel: PHPUnit, Behat, moodle-plugin-ci, Lauf ohne und mit KI-Paket (US-E29-008).",
+   "kern_ueberschneidung": "Ergänzt aiplacement_editor.",
+   "entscheidung": "C",
+   "begruendung": "Should, R2. Kern 5.3.1 hat keine Action describe_image (raw.githubusercontent.com: 404), tiny_ai ist an local_ai_manager gebunden. Fakt (public/ai/classes/manager.php (MOODLE_503_STABLE über raw.githubusercontent.com, Abruf 2026-11-14)): process_action und set_action_state bilden Action- und Response-Klassen fest im Namensraum core_ai\\aiactions; ein Plugin kann daher keine neue Action ergänzen, ohne den Kern zu ändern. Folge: neu:ki_alttext ist nur clean-core-konform umsetzbar, wenn describe_image upstream angenommen wird. Ein Umweg mit Direktaufruf am Kern vorbei verstößt gegen US-E26-003 AK3. Deshalb Risiko hoch statt mittel. Aufwand Schätzung 15 PT nur für Plugin-Teil (Editor-Schaltfläche, Prüfdialog, Provider-Unterstützung); der Kernbeitrag describe_image ist darin nicht enthalten und separat zu schätzen. EU AI Act (vorläufig): minimales Risiko.",
+   "story_ids": [
+    "US-E27-003"
+   ],
+   "aufwand_pt": 15,
+   "risiko": "hoch",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigener Code unter GPL-3.0-or-later; keine Fremdabhängigkeiten außer Kern.",
+   "upstream_option": "Action describe_image als Kernbeitrag einreichen (Upstream first); Provider-Erweiterung als PR an aiprovider_openaicompatible.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "neu:ki_gliederung",
+   "name": "Kursgliederungs-Entwurf",
+   "kategorie": "KI-Paket (separat)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security-Review und Moodle-Codeprüfung (moodle-plugin-ci) geplant",
+    "quelle": "n/a"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Eigenentwicklung mit WCAG-2.2-AA-Behat-Prüfung (axe) in CI geplant.",
+   "performance": "Keine zusätzliche Last ohne Nutzung; Prüfungen vor jeder Action benötigen 1 bis 2 DB-Abfragen (Schätzung).",
+   "codequalitaet": "Ziel: PHPUnit, Behat, moodle-plugin-ci, Lauf ohne und mit KI-Paket (US-E29-008).",
+   "kern_ueberschneidung": "Nutzt generate_text des Kerns.",
+   "entscheidung": "C",
+   "begruendung": "Should, R2. Kein Kern- oder Drittplugin mit core_ai; nutzt generate_text und Builder-Slot (US-E28-009). Aufwand Schätzung 10 PT. EU AI Act (vorläufig): Art. 50, minimales Risiko.",
+   "story_ids": [
+    "US-E27-001"
+   ],
+   "aufwand_pt": 10,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Eigener Code unter GPL-3.0-or-later; keine Fremdabhängigkeiten außer Kern.",
+   "upstream_option": "Keine sinnvolle Upstream-Alternative bekannt.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  }
+ ],
+ "eigenentwicklungen_begruendung": "Alle Must-Stories des KI-Pakets (US-E26-001 bis -009) betreffen Governance, die weder der Kern noch ein bündelbares Drittplugin abdeckt. Das funktional stärkste Governance-Plugin (local_ai_manager, ByCS) ist eine Parallel-Architektur ohne core_ai und damit mit US-E26-003 AK3 und ADR-0006 unvereinbar; Drittplugins mit Direktaufrufen (qbank_genai, local_geniai, block_exaaichat, assignfeedback_airubric, local_ai_bridge) scheiden aus demselben Grund aus. Daher fünf Governance-Bausteine als Eigenentwicklung (ki_basis, ki_audit, ki_steuerung, ki_governance, ki_kennzeichnung, zusammen 96 PT Schätzung) plus drei Should-Funktionen (Fragenentwurf als Fallback, Alt-Text, Gliederung, 40 PT Schätzung). Vorrang vor Nachbau: Upstream-Beiträge zu core_ai (Löschfrist, Pre-Action-Hook, describe_image), PR an qbank_genai (core_ai-Backend) und Co-Maintainerschaft bei aiprovider_openaicompatible. Release: KI-Paket ist R2 (stories.csv), daher kein Eintrag mvp=true.",
+ "offene_punkte": [
+  "Phase 5: EU-AI-Act-Einstufung je Funktion juristisch bestätigen, insbesondere US-E27-008 (Grenzfall Anhang III Nr. 3 lit. b) und Rolle Betreiber vs. Anbieter beim Learnteq-Provider.",
+  "Pre-Action-Hook für core_ai: In 5.3.1 nachweislich nicht vorhanden (manager::process_action, MOODLE_503_STABLE, Abruf 2026-11-14). Upstream-Vorschlag für Kontingente nach US-E26-006 vorbereiten; 5.0 bis 5.2 nicht einzeln geprüft.",
+  "Prüfen, ob Kern-Löschfristen für ai_action_*-Daten oder Tracker-Issues dazu existieren (tracker.moodle.org gesperrt).",
+  "aiprovider_openaicompatible: Test gegen vLLM/Ollama-OpenAI-Schnittstelle der Learnteq-Cloud und gegen Mistral-API; Abschaltbarkeit der Pseudonym-Kennung 'user'; Kontakt zum Maintainer (ADORSYS-GIS) zu Co-Maintainerschaft und Lizenzdatei.",
+  "block_openai_chat: Behebung von CVE-2025-60511 in Version 4.0.2 nicht verifiziert; Maintainer kontaktieren, bevor eine Neubewertung für den Lernbegleiter (R3) erfolgt.",
+  "Gespräch mit ByCS (bycs-lp) über core_ai-Backend für tiny_ai, qbank_questiongen und block_ai_chat; bei Umsetzung Neubewertung als B.",
+  "Upstream-PR core_ai-Backend für qbank_genai mit Maintainer abstimmen (Schätzung 8 PT) vor Start von neu:ki_fragenentwurf.",
+  "describe_image als Kern-Action: Upstream-Vorschlag vorbereiten; multimodales Open-Weight-Modell für Learnteq-Cloud auswählen.",
+  "Sicherheitshistorie aller Kandidaten nur über WebSearch-Sekundärquellen geprüft; moodle.org/security und NVD gesperrt. Vor Bündelung erneute Prüfung.",
+  "Installationszahlen stammen von der Marketplace-Kachel (registrierte Sites); nicht registrierte Installationen fehlen.",
+  "Barrierefreiheit der Kern-KI-Oberflächen (Drawer, Editor-Dialoge) gegen WCAG 2.2 AA auditieren.",
+  "US-E22-009 (Should, R2, KI-Paket als separat buchbares Add-on) ist in keiner Kategoriedatei einem Plugin zugeordnet. Klären, ob SaaS-Betrieb (Buchung, Freischaltung der forced settings) oder neu:ki_basis zuständig ist.",
+  "US-E27-011 und US-E27-012 (Won't) sind in keiner Kategoriedatei referenziert; für US-E27-012 greift ADR-0008 (Prognosemodelle aus). Kein Plugin nötig, nur Dokumentation des Ausschlusses.",
+  "Feld installationen.art nutzt 'Primärquelle Moodle Marketplace' statt der Schemawerte 'Sekundärquelle|nicht verifiziert' (Konvention laut popularitaet-methodik.md). Stichprobe im Prüfschritt bestätigt die Werte für aiprovider_openaicompatible (159), local_ai_manager (952), qtype_aitext (435), aiprovider_datacurso (481), local_zsk_ai_generated (2) sowie die Preise von block_openaiagent und local_corolair. Schema-Abweichung projektweit entscheiden.",
+  "neu:ki_alttext hängt an der Upstream-Annahme von describe_image; ohne Annahme bis R2 ist US-E27-003 nicht clean-core-konform umsetzbar."
+ ],
+ "pruefung": {
+  "geprueft_am": "2026-11-14",
+  "pruefer": "adversariale Prüfung K12",
+  "korrekturen": [
+   "aiprovider_datacurso: Evidenz-Skript nachträglich ausgeführt. privacy_api von 'fehlt' auf 'metadata' korrigiert, Lizenz auf GPL-3.0-or-later (Lizenzdatei und 103/103 Header), letzter Commit 2026-11-11 ergänzt, Codequalität aus Evidenz (PHPUnit 35, Behat 5) eingetragen. Begründung für D von Annahme auf Fakt umgestellt (README: Datacurso-Guthaben und Lizenzschlüssel erforderlich). Entscheidung D unverändert.",
+   "local_zsk_ai_generated: Aussage 'Lizenzserver-Abfrage, widerspricht keine Tracker' korrigiert. Laut classes/util/license.php und README erfolgt ein externer Aufruf nur bei gesetztem Premium-Schlüssel; D bleibt wegen Freemium-Limit (25 Markierungen).",
+   "neu:ki_alttext: Risiko von mittel auf hoch. Grund (Fakt aus manager.php 5.3): Actions liegen fest im Namensraum core_ai\\aiactions, describe_image ist ohne Kernänderung nicht ergänzbar. Umsetzung hängt an Upstream-Annahme; 15 PT gelten nur für den Plugin-Teil.",
+   "neu:ki_steuerung: Offene Annahme 'kein Pre-Action-Hook' für 5.3.1 per manager.php verifiziert und als Fakt eingetragen; Folge für US-E26-006 (nur teilweise erfüllbar ohne Upstream) ergänzt.",
+   "kern_abdeckung, core_ai und neu:ki_basis: Kernschalter course.enableaitools und course_modules.enabledaiactions (manager.php 5.3) ergänzt; sie waren nicht erfasst und betreffen US-E26-002 AK3.",
+   "US-E19-014 (Must, MVP): Abdeckung im MVP über K08 bestätigt und in core_ai und neu:ki_basis vermerkt; mvp=false in K12 bleibt korrekt (ADR-0003).",
+   "local_copilot: Abweichung requires 2026100500 (Evidenz) gegenüber API-Angabe 5.0 bis 5.3 vermerkt; Entscheidung D unverändert.",
+   "offene_punkte aktualisiert: Hook-Frage als Fakt für 5.3.1 beantwortet; neu: US-E22-009 ohne Zuordnung, US-E27-011/012 ohne Referenz, Schema-Abweichung installationen.art, Upstream-Abhängigkeit neu:ki_alttext."
+  ],
+  "ohne_befund": "Versionen, Bezahlstatus, letztes Release, Privacy-Status, Lizenzdatei, Tests, CI und CDN-Verweise aller 22 Plugins mit Evidenz stimmen mit evidenz-k12-ki-separat.json und plugin-verzeichnis.tsv überein. Alle Story-IDs existieren in stories.csv. Kein B-Verstoß (einziges B aiprovider_openaicompatible erfüllt alle Kriterien). Keine KI-Plugins mit B in anderen Kategorien. Won't-Stories US-E27-009 und US-E27-013 korrekt mit D belegt. C-Summe 136 PT unverändert.",
+  "vollstaendigkeitspruefung": [
+   "Als Doppelbewertung markiert (Feld doppelbewertung, Primärbewertung in früherer Kategorie): local_accessibilityai."
+  ]
+ }
+}

@@ -1,0 +1,457 @@
+{
+  "produkt": "iSpring LMS (vormals iSpring Learn)",
+  "hersteller": "iSpring Solutions, Inc.",
+  "sitz": "Nicht verifiziert (Verzeichnisdienste): Alexandria, Virginia, USA (1800 Diagonal Road, Suite 600); Gründung 2001. Nicht verifiziert: Eine Sekundärquelle nennt wesentliche Entwicklungsstandorte in Russland; für Beschaffungen der öffentlichen Hand vor Angebotsabgabe zu klären.",
+  "zielmarkt": "Fakt: Positionierung als Corporate LMS für Mitarbeiter-, Produkt-, Compliance- und Onboarding-Schulungen sowie Extended Enterprise (Kunden, Partner, Franchisenehmer). Annahme: Hochschulen und Schulen sind kein Schwerpunkt; keine Bildungs- oder Behördenrabatte laut Hersteller.",
+  "stand": "2026-11-14",
+  "kurzprofil": "Fakt: iSpring Learn wurde in iSpring LMS umbenannt. Proprietäres SaaS-LMS, abgerechnet pro aktivem Nutzer, eng gekoppelt mit dem separaten PowerPoint-basierten Autorenwerkzeug iSpring Suite. Funktionen u. a. Lernpfade (Tracks), regelbasierte Zuweisung, Entwicklungspläne, On-the-Job-Training-Sitzungen, Knowledge Base mit KI-Suche, KI-Kurserstellung, Gamification, Mobile App mit Offline-Modus, Zoom/Teams. EU-Daten laut Datenschutzerklärung in Irland und Deutschland, Backups in Deutschland, jedoch widersprüchliche Angaben zu Reserve- und Backup-Standorten. KI-Funktionen über Drittanbieter (OpenAI, AssemblyAI, Google, ElevenLabs). Bewertung: starker Wettbewerber im Unternehmenssegment mit hoher Release-Frequenz und EU-Hosting, schwach bei Bildungsstandards, E-Commerce, Barrierefreiheitsnachweisen und Offenheit. Hinweis zur Quellenlage: Die Herstellerdomain ispring.com war am Abrufdatum nicht direkt abrufbar (siehe nicht_erreichbar); die Befunde stützen sich auf Seitenauszüge der unter quellen genannten Herstellerseiten und gelten bis zur Prüfung des Volltexts als eingeschränkt verifiziert.",
+  "kriterien": {
+    "K01": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Keine belastbare Quelle zur Bedienqualität abrufbar. Fakt: Nutzerportal mit Quick Links, deren Reihenfolge Administratoren seit 06.10.2026 per Drag and Drop festlegen. Ohne Test oder unabhängige Quelle keine Bewertung.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": [
+        {
+          "url": "https://www.ispring.com/whats-new",
+          "titel": "Explore New Features and System Updates - iSpring LMS",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K02": {
+      "bewertung": 4,
+      "befund": "Fakt: KI-Kurserstellung im LMS aus Dateien oder Themenbeschreibung (Mai 2026), scrollbare Kurse mit KI-Sprachausgabe (ElevenLabs, Juni 2026; Eleven v4 seit 26.10.2026), KI-Illustrationsstile (Oktober 2026); separates Autorenwerkzeug iSpring Suite exportiert SCORM 1.2, SCORM 2004, AICC, xAPI und cmi5. Bewertung: sehr starkes Autoring im Ökosystem, volle Stärke aber erst mit zusätzlich lizenzierter iSpring Suite (Annahme).",
+      "staerken": [
+        "Integrierte KI-Kurserstellung und scrollbare Kurse",
+        "Anbindung an iSpring Suite (PowerPoint-Autoring)"
+      ],
+      "schwaechen": [
+        "Volle Autorenfunktion in separatem Produkt",
+        "Bindung an iSpring-Ökosystem"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ispring.com/whats-new",
+          "titel": "Explore New Features and System Updates - iSpring LMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispringsolutions.com/ai-course-creator",
+          "titel": "AI course creator: build online courses faster with iSpring",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispringsolutions.com/supported-lms",
+          "titel": "Top SCORM LMS Compatible with iSpring Authoring Tools",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K03": {
+      "bewertung": 4,
+      "befund": "Fakt: Kostenlose App für iOS und Android mit Offline-Lernen und automatischer Synchronisierung; laut Herstellerseite auch als gebrandete App im eigenen Namen in Google Play und Apple Store möglich (White-Label-Option). Gamification offline: nicht verifiziert.",
+      "staerken": [
+        "Offline-Modus mit Synchronisierung",
+        "Gebrandete App möglich"
+      ],
+      "schwaechen": [
+        "Gebrandete App vermutlich Teil des kostenpflichtigen White-Label-Pakets (Annahme)"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ispring.com/features",
+          "titel": "iSpring LMS for Corporate Learning: Essential Features",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispring.com/solutions/white-label-lms",
+          "titel": "White-label LMS for branded corporate training - iSpring LMS",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K04": {
+      "bewertung": 3,
+      "befund": "Fakt: Zoom-Meetings aus dem LMS planen (nur mit kostenpflichtigem Zoom-Plan, Webinare mit Add-on) oder Microsoft Teams (nur mit Microsoft 365/Office 365), nicht beide gleichzeitig; Anwesenheit wird erfasst. Social-Learning-Seite, News-Beiträge, Knowledge Base. Foren und Peer-Feedback: nicht verifiziert.",
+      "staerken": [
+        "Zoom/Teams mit Anwesenheitserfassung",
+        "Knowledge Base und News im Portal"
+      ],
+      "schwaechen": [
+        "Zoom und Teams schließen sich aus",
+        "Kollaborative Lernaktivitäten nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ispringsolutions.com/articles/zoom-integration",
+          "titel": "Zoom Meetings",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispringsolutions.com/docs/display/ispringlearn/Connecting+to+Microsoft+Teams",
+          "titel": "Connecting to Microsoft Teams",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispring.com/solutions/social-learning-lms",
+          "titel": "Social Learning Platform - iSpring LMS",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K05": {
+      "bewertung": 3,
+      "befund": "Fakt: Punkte mit festen Werten je Kurs oder Test, Abzeichen, Ranglisten und Gesamtwertungen im Nutzerportal. Level, Belohnungen, Open Badges: nicht verifiziert.",
+      "staerken": [
+        "Punkte, Abzeichen, Ranglisten integriert"
+      ],
+      "schwaechen": [
+        "Weniger Gamification-Dimensionen belegt als bei Spezialanbietern",
+        "Open Badges nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ispring.com/solutions/gamification-lms",
+          "titel": "iSpring LMS: Award-Winning Gamification LMS Platform",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispringsolutions.com/docs/display/ispringlearn/Gamification",
+          "titel": "Gamification",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K06": {
+      "bewertung": 3,
+      "befund": "Fakt: Hersteller beschreibt 16 Berichtstypen, u. a. Learning Track Progress (begonnen, abgeschlossen, überfällig); zeitgesteuerter E-Mail-Versand von Berichten; Audit-Protokolle für Compliance; detaillierter OJT-Sitzungsbericht (Oktober 2026). BI-Schnittstellen: nicht verifiziert.",
+      "staerken": [
+        "Geplanter Berichtsversand",
+        "Berichte zu Lernpfaden und OJT"
+      ],
+      "schwaechen": [
+        "Datenexport und BI-Anbindung nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ispring.com/knowledge-hub/lms-reports",
+          "titel": "The 16 best LMS reports to ensure your training success",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispring.com/knowledge-hub/automated-training",
+          "titel": "Automated Training: Best Practices",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispring.com/whats-new",
+          "titel": "Explore New Features and System Updates - iSpring LMS",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K07": {
+      "bewertung": 4,
+      "befund": "Fakt (Produktmerkmal): KI-Kurserstellung, KI-Quizgenerator, KI-Bilder, KI-Übersetzung (Angaben schwanken zwischen 50+, 70+ und 72 Sprachen; im August 2026 um 27 Kurssprachen erweitert), KI-Suche in der Knowledge Base mit Quellenverweisen (September 2026), Admin-Chatbot. Drittanbieter laut AI Usage Policy: OpenAI, AssemblyAI, Google Cloud Text-to-Speech; OpenAI bewahrt Daten bis 30 Tage zur Missbrauchsüberwachung; iSpring kann diese Daten nicht löschen; Hersteller rät, keine personenbezogenen Daten einzugeben. Bewertung: breites KI-Angebot, Datenschutzrisiko ähnlich TalentLMS.",
+      "staerken": [
+        "Breites KI-Spektrum inkl. Wissenssuche",
+        "Hohe Release-Frequenz"
+      ],
+      "schwaechen": [
+        "Abhängigkeit von US-KI-Anbietern",
+        "Hersteller schließt Haftung für Drittanbieter aus"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ispring.com/solutions/lms-with-ai",
+          "titel": "LMS with AI - iSpring LMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispring.com/whats-new",
+          "titel": "Explore New Features and System Updates - iSpring LMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispringsolutions.com/legal/ai_usage_policy",
+          "titel": "AI Usage Policy",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispringsolutions.com/legal/ai_features_disclaimer",
+          "titel": "iSpring AI Features Disclaimer",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K08": {
+      "bewertung": 4,
+      "befund": "Fakt: Regelbasierte Ein- und Wiedereinschreibung mit Erinnerungen, rollenbasierte Zuweisung (z. B. Onboarding), Überwachung von Zertifikatsabläufen mit Neuzuweisung, regelbasierte Zuweisung von Entwicklungsplänen (August 2026). Bewertung: Pflichtschulungen gut abgedeckt.",
+      "staerken": [
+        "Rezertifizierung automatisiert",
+        "Regelbasierte Entwicklungspläne"
+      ],
+      "schwaechen": [
+        "Komplexe Workflows mit Freigaben nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ispring.com/solutions/compliance-training-lms",
+          "titel": "Compliance Training LMS Software",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispring.com/knowledge-hub/automated-training",
+          "titel": "Automated Training: Best Practices",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispring.com/whats-new",
+          "titel": "Explore New Features and System Updates - iSpring LMS",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K09": {
+      "bewertung": 2,
+      "befund": "Fakt: SSO über SAML 2.0, OpenID und JWT (u. a. ADFS, Azure AD); REST- und SOAP-API; Shopify-Integration genannt. SCORM 1.2/2004, AICC, xAPI, cmi5 belegt für die Ausgabe von iSpring Suite; Import aller Formate in das LMS nicht vollständig verifiziert. LTI, H5P, QTI, Open Badges, OneRoster: keine Belege. Drittvergleich nennt SSO-Einschränkungen (Programmieraufwand). Bewertung: für Hochschulen und Schulen unzureichend.",
+      "staerken": [
+        "SAML 2.0, OpenID, JWT",
+        "REST- und SOAP-API"
+      ],
+      "schwaechen": [
+        "Kein LTI belegt",
+        "Keine Bildungsstandards (QTI, OneRoster, Open Badges) belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ispring.com/integrations",
+          "titel": "iSpring LMS Integrations",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispringsolutions.com/articles/integration-of-ispring-learn-with-your-system",
+          "titel": "Integrating iSpring Learn with your system",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispringsolutions.com/supported-lms",
+          "titel": "Top SCORM LMS Compatible with iSpring Authoring Tools",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispring.com/knowledge-hub/white-label-lms-platforms",
+          "titel": "White-Label LMS: The Top 5 Platforms Compared in 2026",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K10": {
+      "bewertung": 3,
+      "befund": "Fakt: Logo, Farbschema, eigene Domain (Domain-Alias per CNAME), Entfernen des Herstellerbrandings und gebrandete App als kostenpflichtige White-Label-Option; Extended-Enterprise-Umgebungen für Kunden, Partner, Franchisenehmer beworben. Widerspruch: Ein Drittvergleich nennt fehlende Multi-Portal-Fähigkeit. Mandantenmodell und Partnerprogramm: nicht verifiziert.",
+      "staerken": [
+        "White-Label inkl. gebrandeter App",
+        "Custom Domain"
+      ],
+      "schwaechen": [
+        "White-Label nur gegen Aufpreis",
+        "Multi-Portal-Fähigkeit widersprüchlich belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ispring.com/solutions/white-label-lms",
+          "titel": "White-label LMS for branded corporate training",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispringsolutions.com/articles/how-to-setup-domain-alias-for-ispring-learn",
+          "titel": "How to Set Up Domain Alias for iSpring Learn",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispring.com/solutions/extended-enterprise-lms",
+          "titel": "Extended Enterprise LMS for Customer and Partner Training",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispring.com/knowledge-hub/white-label-lms-platforms",
+          "titel": "White-Label LMS: The Top 5 Platforms Compared in 2026",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K11": {
+      "bewertung": 2,
+      "befund": "Fakt: Shopify-Integration auf der Integrationsseite genannt. Nativer Kursshop, Zahlungsanbieter, Abonnements, Gutscheine: nicht verifiziert. Bewertung: kein belegter integrierter E-Commerce, Kursverkauf nur über Drittsystem.",
+      "staerken": [
+        "Shopify-Anbindung genannt"
+      ],
+      "schwaechen": [
+        "Kein nativer Kursshop belegt",
+        "Keine Zahlungsabwicklung im LMS belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ispring.com/integrations",
+          "titel": "iSpring LMS Integrations",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K12": {
+      "bewertung": 2,
+      "befund": "Fakt: Funktionsseite nennt WCAG 2.1 AA und Section 508; Dokumentation widersprüchlich (WCAG 2.0 bzw. 2.2 je nach Seite). Einziger auffindbarer VPAT betrifft das Altprodukt iSpring Presenter 7. Barrierearmer Modus der Suite laut älterer Dokumentation nur Desktop, ohne Hotspot- und Drag-and-Drop-Fragen. Aktueller VPAT/ACR für das LMS und EN 301 549: nicht verifiziert.",
+      "staerken": [
+        "Herstelleraussage WCAG 2.1 AA und Section 508"
+      ],
+      "schwaechen": [
+        "Kein aktueller VPAT/ACR für das LMS",
+        "Einschränkungen im barrierearmen Modus"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ispring.com/features",
+          "titel": "iSpring LMS for Corporate Learning: Essential Features",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispringsolutions.com/articles/ispring-presenter-section-508-vpat",
+          "titel": "iSpring Presenter 7 Section 508 Compliance VPAT",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.ispringsolutions.com/isuite9/section-508-compliant-courses-22614421.html",
+          "titel": "Section 508 Compliant Courses",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K13": {
+      "bewertung": 3,
+      "befund": "Fakt: Laut Datenschutzerklärung Speicherung personenbezogener Daten aus EWR, EU, Schweiz und UK auf Servern in Irland und Deutschland, Backups in Deutschland; ältere Kursvereinbarungen nennen Backups in den USA; DTIA nennt Dublin und Frankfurt als Primärstandorte sowie Reserve-Rechenzentren in Australien, Frankreich und USA. DPA mit EU-Standardvertragsklauseln; Subprozessoren u. a. First Colo GmbH (Frankfurt), AWS EMEA SARL, Scaleway SAS (Paris, Reserve; in anderer Fassung Liquid Web), Telephonic Solutions OU (Tallinn), OpenAI für KI. ISO 27001 laut Hersteller, SOC 2 beworben, Bericht nicht verifiziert. Bewertung: EU-Hosting vorhanden, Widersprüche bei Backup-/Reservestandorten erfordern Prüfung.",
+      "staerken": [
+        "EU-Primärhosting in Deutschland und Irland",
+        "DPA mit SCC und Transfer-Folgenabschätzung"
+      ],
+      "schwaechen": [
+        "Widersprüchliche Backup-/Reservestandorte inkl. USA",
+        "US-KI-Subprozessoren"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ispringsolutions.com/company/policy/privacy",
+          "titel": "iSpring Privacy Policy",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispring.com/legal/data-transfer-impact-assessment",
+          "titel": "Data Transfer Impact Assessment - iSpring LMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispring.com/legal/data-processing-agreement",
+          "titel": "Data Processing Agreement",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispringsolutions.com/data-security-guarantee",
+          "titel": "iSpring LMS Data Security",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispringsolutions.com/download/docs/ispring-online-courses-agreement.pdf",
+          "titel": "iSpring Online Courses Agreement",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K14": {
+      "bewertung": 2,
+      "befund": "Fakt: Proprietäres SaaS; SOAP-API für die meisten LMS-Funktionen (Dokumentation älter), REST-API genannt; beim Löschen von Nutzern gehen Statistiken verloren (Deaktivieren empfohlen); Kontolöschung des Eigentümers nur auf schriftliche Anfrage. Vollständiger Datenexport: nicht verifiziert. Bewertung: hoher Lock-in, verstärkt durch Kopplung an iSpring Suite.",
+      "staerken": [
+        "SOAP- und REST-API"
+      ],
+      "schwaechen": [
+        "Kein dokumentierter Vollexport",
+        "Ökosystem-Bindung an iSpring Suite"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ispringsolutions.com/docs/display/ispringlearn/SOAP+API",
+          "titel": "SOAP API",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispringsolutions.com/docs/display/ispringlearn/Deleting+Users",
+          "titel": "Deleting Users",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispringsolutions.com/company/policy/privacy",
+          "titel": "iSpring Privacy Policy",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K15": {
+      "bewertung": 3,
+      "befund": "Fakt: Abrechnung pro aktivem Nutzer (mindestens ein Login im Monat), beliebig viele registrierte Nutzer; Business-Plan 6,91 USD je Nutzer und Monat bei 100 Nutzern (8.286 USD jährlich), 4,46 USD bei 300 (16.050 USD), 3,97 USD bei 500 (23.790 USD), 3,58 USD bei 1.000 laut Herstellerartikeln; Enterprise auf Anfrage; Abrechnung in gebuchten Paketen; 30 Tage Testphase; keine Rabatte für Behörden, gemeinnützige oder akademische Einrichtungen. White-Label gegen Aufpreis (Höhe nicht verifiziert). Bewertung: transparent, aber für Bildungseinrichtungen ohne Rabatt unattraktiv.",
+      "staerken": [
+        "Öffentliche Preise, Modell nach aktiven Nutzern",
+        "30 Tage Testphase"
+      ],
+      "schwaechen": [
+        "Keine Bildungs- oder Behördenrabatte",
+        "Paketbindung und Aufpreis für White-Label"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.ispring.com/pricing",
+          "titel": "iSpring LMS Pricing",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.ispring.com/knowledge-hub/lms-pricing-guide",
+          "titel": "LMS Pricing Breakdown 2026",
+          "datum": "2026-11-14"
+        }
+      ]
+    }
+  },
+  "besondere_features": [
+    {
+      "feature": "On-the-Job-Training-Sitzungen",
+      "beschreibung": "Beobachtungen am Arbeitsplatz mit mehreren Observationen pro Sitzung, Statistik und Detailbericht (September und Oktober 2026).",
+      "quelle": "https://www.ispring.com/whats-new",
+      "relevant_fuer_zielgruppe": "Unternehmen, öffentliche Hand (praktische Kompetenznachweise)"
+    },
+    {
+      "feature": "Knowledge Base mit KI-Suche",
+      "beschreibung": "Wissensdatenbank mit Fragen in natürlicher Sprache, Antworten mit Quellenverweis, Rechte je Datei, PDF-Export (Mai bis September 2026).",
+      "quelle": "https://www.ispring.com/whats-new",
+      "relevant_fuer_zielgruppe": "Unternehmen, Verbände; Vergleich für das optionale KI-Paket"
+    },
+    {
+      "feature": "Entwicklungspläne mit Regelzuweisung",
+      "beschreibung": "Individuelle Entwicklungspläne, automatisch per Regel zuweisbar (August 2026).",
+      "quelle": "https://www.ispring.com/knowledge-hub/fuel-employee-growth",
+      "relevant_fuer_zielgruppe": "Unternehmen (Personalentwicklung)"
+    },
+    {
+      "feature": "Abrechnung nach aktiven Nutzern",
+      "beschreibung": "Nur Nutzer mit Login im Monat zählen, unbegrenzt registrierte Nutzer.",
+      "quelle": "https://www.ispring.com/pricing",
+      "relevant_fuer_zielgruppe": "Unternehmen und Verbände mit unregelmäßiger Nutzung"
+    },
+    {
+      "feature": "Gebrandete Mobile App",
+      "beschreibung": "App im eigenen Namen in Google Play und Apple Store als Teil der White-Label-Option.",
+      "quelle": "https://www.ispring.com/solutions/white-label-lms",
+      "relevant_fuer_zielgruppe": "Partner, Bildungsanbieter (White-Label)"
+    }
+  ],
+  "nicht_erreichbar": [
+    "https://www.ispring.com/ispring-learn/pricing"
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "produkt": "Canvas LMS (inkl. Canvas Open Source, Canvas Catalog, Canvas Studio, Impact, IgniteAI)",
+  "hersteller": "Instructure, Inc. (Instructure Holdings)",
+  "sitz": "Salt Lake City, Utah, USA (nicht verifiziert)",
+  "zielmarkt": "Hochschulen und Schulen (K-12) weltweit, Schwerpunkt Nordamerika; Weiterbildung über Canvas Catalog und Canvas Career. Zielmarktbeschreibung teilweise Annahme.",
+  "stand": "2026-11-14",
+  "kurzprofil": "Fakten: Canvas LMS ist als Quellcode unter AGPLv3 veröffentlicht (GitHub instructure/canvas-lms); die mobilen Apps Student, Teacher und Parent stehen unter GPLv3 (Module Apache 2.0). Kommerziell wird Canvas als gehosteter Dienst vertrieben, seit April 2026 in drei Stufen: Canvas Core (Bestandskunden), Canvas Plus (zusätzlich Studio, Impact, Intelligent Insights) und Canvas Next (zusätzlich agentische KI wie IgniteAI Agent und Ask Your Data). Ergänzend gibt es Canvas Catalog als gebrandeten Kursmarktplatz und digitale Badges (früher Canvas Credentials, umbenannt in Parchment Digital Badges). Bewertung: Starker Hochschul- und Schulwettbewerber mit offenem Kern, aber die differenzierenden Funktionen (KI, Analytics, Kommunikation, Marktplatz) liegen in kostenpflichtigen, proprietären Zusatzprodukten außerhalb des Open-Source-Kerns (Annahme, im Quellcode nicht geprüft).",
+  "kriterien": {
+    "K01": {
+      "bewertung": null,
+      "befund": "nicht verifiziert. Für die Bedienoberfläche lagen keine abrufbaren Herstellerdokumente oder Bewertungsdaten vor. Annahme: Canvas gilt im Hochschulmarkt als vergleichsweise aufgeräumt; diese Einschätzung ist nicht belegt.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K02": {
+      "bewertung": 3,
+      "befund": "Fakt: Canvas Core enthält laut Hersteller KI-gestützte Fragenerstellung (Question Authoring Assistance) sowie Korrekturhilfen im Course Accessibility Checker; interaktives Video aus Canvas Studio ist Teil von Canvas Plus. Die Zuordnung von Studio zu den Stufen ist zwischen Blog, Pressemitteilung und Vergleichsseite widersprüchlich. Hinweis zur Prüftiefe: Herstellerseite war nicht direkt abrufbar; Aussage beruht auf dem veröffentlichten Auszug der Quelle und ist nicht vollständig geprüft. Bewertung: solide, aber für eigenständiges Autoring (z. B. Lernpfade, H5P-artige Interaktionen) wurden keine Belege gefunden.",
+      "staerken": [
+        "KI-Fragenerstellung im Basispaket (Core)",
+        "Interaktives Video über Studio"
+      ],
+      "schwaechen": [
+        "Interaktives Video nur in höheren Stufen (laut Blog)",
+        "Kein Beleg für natives interaktives Autoring vergleichbar mit H5P"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.instructure.com/resources/blog/what-we-shared-april-2026-new-next-showcase",
+          "titel": "What we shared: April 2026 New & Next Showcase",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://community.instructure.com/en/discussion/664514/feature-overview-igniteai-agent-for-canvas",
+          "titel": "Feature Overview: IgniteAI Agent for Canvas",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.nasdaq.com/press-release/instructure-introduces-simplified-canvas-tiers-and-ecosystem-updates-new-next",
+          "titel": "Instructure Introduces Simplified Canvas Tiers and Ecosystem Updates at New & Next Showcase",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K03": {
+      "bewertung": 4,
+      "befund": "Fakt: Native Apps für Lernende, Lehrende und Eltern (Repository canvas-android, GPLv3). Offline-Zugriff in der Student-App seit Juni 2024; per Feature-Flag von der Einrichtung freizuschalten, nur lesend (keine Tests, Abgaben oder Diskussionen offline), Nutzerdaten werden beim Abmelden vom Gerät gelöscht. Für die Apps existiert ein eigenes VPAT. Hinweis zur Prüftiefe: Herstellerseite war nicht direkt abrufbar; Aussage beruht auf dem veröffentlichten Auszug der Quelle und ist nicht vollständig geprüft.",
+      "staerken": [
+        "Drei rollenspezifische Apps inkl. Eltern-App",
+        "Offline-Lesemodus",
+        "Apps quelloffen (GPLv3)"
+      ],
+      "schwaechen": [
+        "Offline nur Konsum, keine Bearbeitung von Aufgaben",
+        "Offline muss von der Einrichtung aktiviert werden"
+      ],
+      "quellen": [
+        {
+          "url": "https://github.com/instructure/canvas-android",
+          "titel": "instructure/canvas-android (GitHub)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://community.canvaslms.com/t5/The-Product-Blog/Offline-Support-in-Canvas-Mobile-apps/ba-p/579634",
+          "titel": "Offline Support in Canvas Mobile apps",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://vendordirectory.shrm.org/company/937402/news/3460188/instructure-launches-offline-feature-for-canvas-student-app-furthering-equitable-access-to-learning",
+          "titel": "Instructure Launches Offline Feature for Canvas Student App, Furthering Equitable Access to Learning",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://instructure.com/accessibility/canvas/student-teacher-app-vpat",
+          "titel": "Canvas Student App and Canvas Teacher App VPAT",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K04": {
+      "bewertung": 3,
+      "befund": "Fakt: In-App-Kommunikation und Engagement-Werkzeuge aus Impact sind in Canvas Plus und Next gebündelt; IgniteAI Insights for Discussions liegt in höheren Stufen. Hinweis zur Prüftiefe: Herstellerseite war nicht direkt abrufbar; Aussage beruht auf dem veröffentlichten Auszug der Quelle und ist nicht vollständig geprüft. Bewertung: Kommunikationsfunktionen jenseits der Basis sind kostenpflichtige Stufen.",
+      "staerken": [
+        "In-App-Messaging (Impact)",
+        "KI-Auswertung von Diskussionen"
+      ],
+      "schwaechen": [
+        "Erweiterte Kommunikation nur in Plus/Next",
+        "Abgrenzung der Stufen widersprüchlich dokumentiert"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.instructure.com/resources/blog/what-we-shared-april-2026-new-next-showcase",
+          "titel": "What we shared: April 2026 New & Next Showcase",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.nasdaq.com/press-release/instructure-introduces-simplified-canvas-tiers-and-ecosystem-updates-new-next",
+          "titel": "Instructure Introduces Simplified Canvas Tiers and Ecosystem Updates at New & Next Showcase",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.nasdaq.com/press-release/instructure-delivers-safe-simple-ai-promise-igniteai-and-major-ecosystem-updates-2025",
+          "titel": "Instructure Delivers on Safe, Simple AI Promise with IgniteAI and Major Ecosystem Updates",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K05": {
+      "bewertung": 2,
+      "befund": "Fakt: Digitale Badges und Lernpfade werden über das separate Produkt Canvas Credentials (umbenannt in Parchment Digital Badges) angeboten und können mit Canvas Catalog verknüpft werden; die Integration ist standardmäßig aus. Für native Gamification (Punkte, Level, Ranglisten) im LMS wurde kein Beleg gefunden. Hinweis zur Prüftiefe: Herstellerseite war nicht direkt abrufbar; Aussage beruht auf dem veröffentlichten Auszug der Quelle und ist nicht vollständig geprüft.",
+      "staerken": [
+        "Badges und Pathways über Zusatzprodukt",
+        "Verknüpfung Badge zu Kursangebot im Katalog"
+      ],
+      "schwaechen": [
+        "Keine belegte native Gamification",
+        "Badges als separates Produkt"
+      ],
+      "quellen": [
+        {
+          "url": "https://community.canvaslms.com/t5/The-Product-Blog/Canvas-Catalog-x-Credentials-Linking-Badges-to-Real-Course/ba-p/651141",
+          "titel": "Canvas Catalog x Credentials: Linking Badges to Real Course Opportunities",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://community.canvaslms.com/t5/Canvas-Catalog-Releases/tkb-p/catalog-release",
+          "titel": "Canvas Catalog Releases: New Features",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K06": {
+      "bewertung": 3,
+      "befund": "Fakt: Erweiterte Analytics-Dashboards (Intelligent Insights) sind Teil von Canvas Plus; Ask Your Data (KI-gestützte Datenabfrage) ist Canvas Next zugeordnet. Hinweis zur Prüftiefe: Herstellerseite war nicht direkt abrufbar; Aussage beruht auf dem veröffentlichten Auszug der Quelle und ist nicht vollständig geprüft. Bewertung: Analytics ist differenzierend, aber an höhere Stufen gebunden.",
+      "staerken": [
+        "Intelligent Insights Dashboards",
+        "Natürliche Sprachabfrage von Daten (Ask Your Data)"
+      ],
+      "schwaechen": [
+        "Nur in höheren Stufen",
+        "Umfang im Detail nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.instructure.com/resources/blog/what-we-shared-april-2026-new-next-showcase",
+          "titel": "What we shared: April 2026 New & Next Showcase",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.listedtech.com/blog/canvas-reimagined-tiered-platforms-and-ai-strategy/",
+          "titel": "Canvas Reimagined: Tiered Platforms and AI Strategy",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K07": {
+      "bewertung": 4,
+      "befund": "Fakt: IgniteAI mit Basisfunktionen in Core (Zusammenfassungen, Suche, Übersetzungen, Fragenerstellung, Barrierefreiheitskorrektur) und erweiterten Funktionen in Plus/Next (Rubric Generator, Grading Assistance im SpeedGrader, Discussion Insights, IgniteAI Agent). Kostenfreier Zugang zu erweiterten KI-Funktionen bis 30.06.2026 (USA) bzw. 30.09.2026 (weltweit); Preise danach nicht veröffentlicht. Release Notes zum IgniteAI Agent existieren ab Januar 2026. Hinweis zur Prüftiefe: Herstellerseite war nicht direkt abrufbar; Aussage beruht auf dem veröffentlichten Auszug der Quelle und ist nicht vollständig geprüft.",
+      "staerken": [
+        "Breites KI-Portfolio inkl. Agent",
+        "KI-Basisfunktionen ohne Aufpreis in Core",
+        "Barrierefreiheits-Remediation per KI"
+      ],
+      "schwaechen": [
+        "Preise nach Testphase nicht öffentlich",
+        "Verfügbarkeit je Region und Einrichtung unterschiedlich"
+      ],
+      "quellen": [
+        {
+          "url": "https://community.instructure.com/en/discussion/664514/feature-overview-igniteai-agent-for-canvas",
+          "titel": "Feature Overview: IgniteAI Agent for Canvas",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.nasdaq.com/press-release/instructure-delivers-safe-simple-ai-promise-igniteai-and-major-ecosystem-updates-2025",
+          "titel": "Instructure Delivers on Safe, Simple AI Promise with IgniteAI and Major Ecosystem Updates",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.instructure.com/resources/blog/what-we-shared-april-2026-new-next-showcase",
+          "titel": "What we shared: April 2026 New & Next Showcase",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://community.instructure.com/en/discussion/664480/igniteai-agent-release-notes-2026-01-17",
+          "titel": "IgniteAI Agent Release Notes 2026-01-17",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K08": {
+      "bewertung": null,
+      "befund": "nicht verifiziert. Zu Regeln, Workflows oder Pflichtschulungen (z. B. Mastery Paths, Blueprint-Kurse) lagen keine abrufbaren Herstellerquellen vor. Annahme: bedingte Freigaben existieren, Compliance-Workflows für Unternehmen sind nicht Kern des Produkts.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K09": {
+      "bewertung": null,
+      "befund": "nicht verifiziert. Eine Sekundärquelle nennt LTI-Advantage-Zertifizierung und Import von Common Cartridge; ein Eintrag im 1EdTech-Zertifizierungsverzeichnis konnte nicht geprüft werden. SCORM, cmi5, xAPI, QTI, OneRoster und SAML/OIDC wurden nicht belegt. Annahme: Canvas ist stark LTI-zentriert.",
+      "staerken": [
+        "LTI Advantage laut Sekundärquelle",
+        "Common-Cartridge-Import laut Sekundärquelle"
+      ],
+      "schwaechen": [
+        "Keine verifizierte Zertifizierungsangabe"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.forasoft.com/learn/elearning-video/articles-elearning/integrating-with-canvas-and-blackboard",
+          "titel": "Integrating with Canvas and Blackboard (Sekundärquelle)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K10": {
+      "bewertung": 2,
+      "befund": "Fakt: Canvas Catalog wird als gebrandeter Marktplatz beschrieben. Für ein White-Label-Angebot an Partner (Weiterverkauf unter eigener Marke) wurde kein Beleg gefunden. Annahme: Mandantentrennung erfolgt über Unterkonten innerhalb einer Instanz; nicht verifiziert. Bewertung: Für Wiederverkäufer und Agenturen kaum geeignet.",
+      "staerken": [
+        "Branding des Katalogs",
+        "Selbst hostbarer Open-Source-Kern ermöglicht theoretisch Eigenbranding"
+      ],
+      "schwaechen": [
+        "Kein belegtes Partner-White-Label",
+        "Mandantenfähigkeit nicht dokumentiert geprüft"
+      ],
+      "quellen": [
+        {
+          "url": "https://community.canvaslms.com/t5/Canvas-Catalog-Releases/tkb-p/catalog-release",
+          "titel": "Canvas Catalog Releases: New Features",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://community.canvaslms.com/t5/The-Product-Blog/Canvas-Catalog-x-Credentials-Linking-Badges-to-Real-Course/ba-p/651141",
+          "titel": "Canvas Catalog x Credentials: Linking Badges to Real Course Opportunities",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K11": {
+      "bewertung": 3,
+      "befund": "Fakt: Canvas Catalog ist ein Kursmarktplatz für Weiterbildung; Teilnehmende erhalten Zugang nach Registrierung und Zahlung etwaiger Gebühren (Hochschul-FAQ). Seit 2025 verknüpft mit Badges. Hinweis zur Prüftiefe: Herstellerseite war nicht direkt abrufbar; Aussage beruht auf dem veröffentlichten Auszug der Quelle und ist nicht vollständig geprüft. Bewertung: Eigenes Zusatzprodukt, für Hochschul-Weiterbildung passend; Zahlungsanbieter und Abrechnungsmodelle nicht verifiziert.",
+      "staerken": [
+        "Eigenständiger Katalog mit Bezahlung",
+        "Verknüpfung mit Badges"
+      ],
+      "schwaechen": [
+        "Separates, kostenpflichtiges Produkt (Annahme)",
+        "Zahlungs- und Steuerfunktionen für DACH nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://community.canvaslms.com/t5/Canvas-Catalog-Releases/tkb-p/catalog-release",
+          "titel": "Canvas Catalog Releases: New Features",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://answers.uillinois.edu/124271",
+          "titel": "Canvas Catalog, Instructor/Staff Frequently Asked Questions (University of Illinois)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://community.canvaslms.com/t5/The-Product-Blog/Canvas-Catalog-x-Credentials-Linking-Badges-to-Real-Course/ba-p/651141",
+          "titel": "Canvas Catalog x Credentials: Linking Badges to Real Course Opportunities",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K12": {
+      "bewertung": 4,
+      "befund": "Fakt: Accessibility Conformance Report auf Basis VPAT 2.4 für WCAG 2.1 A/AA; einzelne AA-Kriterien als teilweise unterstützt (z. B. 1.4.13). WebAIM bescheinigt substanzielle Konformität mit WCAG A/AA; widersprüchliche Angabe zur WCAG-Version (2.1 bzw. 2.2) auf zwei WebAIM-Seiten. Separate VPATs für Apps und Studio. EN 301 549 nicht belegt. Hinweis zur Prüftiefe: Herstellerseite war nicht direkt abrufbar; Aussage beruht auf dem veröffentlichten Auszug der Quelle und ist nicht vollständig geprüft.",
+      "staerken": [
+        "Externe Zertifizierung durch WebAIM",
+        "ACR für Web, Apps und Studio"
+      ],
+      "schwaechen": [
+        "Einzelne Kriterien nur teilweise unterstützt",
+        "Keine belegte EN-301-549-Angabe"
+      ],
+      "quellen": [
+        {
+          "url": "https://canvaslms.com/accessibility",
+          "titel": "Canvas LMS Accessibility Conformance Report (VPAT 2.4)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://webaim.org/services/certification/canvas",
+          "titel": "WebAIM Certification: Canvas LMS",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://community.canvaslms.com/t5/RELEASED-Items-Roadmap/VPAT-updated-for-full-WCAG-2-1-AA-conformance/ta-p/617531",
+          "titel": "VPAT updated for full WCAG 2.1 AA conformance",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://instructure.com/accessibility/canvas/student-teacher-app-vpat",
+          "titel": "Canvas Student App and Canvas Teacher App VPAT",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K13": {
+      "bewertung": 3,
+      "befund": "Fakt: Architekturdokument (2022) nennt AWS EU West (Irland) und EU Central (Deutschland) für internationale Kunden; Community-Antwort: Wahl Dublin oder Frankfurt. Dienstleisterliste nennt u. a. Microsoft Azure (Backup, Dublin) und Clumio (Irland, USA). Datenschutzhinweis stützt sich laut Quellen auf das EU-US Data Privacy Framework. Eine einzelne Sekundärquelle berichtet über einen Sicherheitsvorfall mit Datenabfluss im Mai 2026; nicht verifiziert. Aktueller AVV und vollständige Subprozessorenliste nicht abrufbar. Bewertung: EU-Hosting möglich, aber US-Mutterkonzern und Drittlandbezug über Subprozessoren.",
+      "staerken": [
+        "EU-Regionen Irland und Frankfurt",
+        "Subprozessorenliste veröffentlicht"
+      ],
+      "schwaechen": [
+        "US-Anbieter, Drittlandtransfer über DPF",
+        "Gemeldeter Sicherheitsvorfall 2026 (nicht verifiziert)"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.instructure.com/sites/default/files/file/2022-03/Canvas%20Architecture%20%282022%29.pdf",
+          "titel": "Canvas Architecture (2022)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://community.canvaslms.com/t5/Archived-Questions/ARCHIVED-Where-is-the-Canvas-server-for-Germany/m-p/227309",
+          "titel": "ARCHIVED: Where is the Canvas server for Germany?",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://community.canvaslms.com/xjnht99997/attachments/xjnht99997/privacy_articles/9/7/Third-party%20Service%20Provider%20Guide%20(2).pdf",
+          "titel": "Third-party Service Provider Guide",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.uio.no/english/services/it/education/canvas/privacy/index.html",
+          "titel": "Canvas: Privacy (Universitetet i Oslo)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://luxgap.com/articles/instructure-canvas-275m-fuite-donnees-dlp-rgpd/?lang=en",
+          "titel": "Bericht zu Sicherheitsvorfall bei Instructure (Sekundärquelle)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K14": {
+      "bewertung": 3,
+      "befund": "Fakt: Canvas LMS ist unter AGPLv3 veröffentlicht; die Repository-Seite enthält keine Releases und keine Abgrenzung zwischen Open-Source-Kern und gehostetem Produkt. Mobile Apps GPLv3. Annahme: Studio, Impact, IgniteAI, Catalog und Intelligent Insights sind proprietär und nicht im Open-Source-Kern enthalten. Bewertung: Teil-Lock-in über proprietäre Zusatzprodukte; Datenexportmöglichkeiten nicht verifiziert.",
+      "staerken": [
+        "Offener Kern unter AGPLv3",
+        "Selbstbetrieb grundsätzlich möglich"
+      ],
+      "schwaechen": [
+        "Differenzierende Funktionen proprietär (Annahme)",
+        "Keine veröffentlichten Releases für Selbstbetreiber"
+      ],
+      "quellen": [
+        {
+          "url": "https://github.com/instructure/canvas-lms",
+          "titel": "instructure/canvas-lms (GitHub)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/instructure/canvas-lms/master/README.md",
+          "titel": "Canvas LMS README",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://github.com/instructure/canvas-android",
+          "titel": "instructure/canvas-android (GitHub)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K15": {
+      "bewertung": null,
+      "befund": "nicht verifiziert. Keine öffentlichen Preise. Fakt: Seit April 2026 Stufenmodell Core, Plus, Next; Plus und Next in Nordamerika verfügbar, global ab 15. August (mit Ausnahmen); Details über das Account-Team. Eine Sekundärquelle nennt Rollout der Stufen in Nordamerika Q4 2026 (nicht verifiziert).",
+      "staerken": [
+        "Klare Stufenlogik"
+      ],
+      "schwaechen": [
+        "Keine Preistransparenz",
+        "Funktionsumfang je Stufe widersprüchlich dokumentiert"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.instructure.com/resources/blog/what-we-shared-april-2026-new-next-showcase",
+          "titel": "What we shared: April 2026 New & Next Showcase",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.nasdaq.com/press-release/instructure-introduces-simplified-canvas-tiers-and-ecosystem-updates-new-next",
+          "titel": "Instructure Introduces Simplified Canvas Tiers and Ecosystem Updates at New & Next Showcase",
+          "datum": "2026-11-14"
+        }
+      ]
+    }
+  },
+  "besondere_features": [
+    {
+      "feature": "Offener Kern unter AGPLv3",
+      "beschreibung": "Quellcode des LMS öffentlich, mobile Apps GPLv3; ermöglicht Selbstbetrieb und Prüfbarkeit.",
+      "quelle": "https://github.com/instructure/canvas-lms",
+      "relevant_fuer_zielgruppe": "Hochschulen, öffentliche Hand"
+    },
+    {
+      "feature": "IgniteAI Agent und KI-Basisfunktionen in Core",
+      "beschreibung": "Agentische KI in Canvas Next, KI-Zusammenfassungen, Übersetzung und Barrierefreiheitskorrektur in allen Stufen.",
+      "quelle": "https://www.instructure.com/resources/blog/what-we-shared-april-2026-new-next-showcase",
+      "relevant_fuer_zielgruppe": "Hochschulen, Schulen"
+    },
+    {
+      "feature": "Offline-Modus der Student-App",
+      "beschreibung": "Kursinhalte herunterladen und offline lesen, per Feature-Flag freischaltbar.",
+      "quelle": "https://community.canvaslms.com/t5/The-Product-Blog/Offline-Support-in-Canvas-Mobile-apps/ba-p/579634",
+      "relevant_fuer_zielgruppe": "Schulen, Hochschulen"
+    },
+    {
+      "feature": "Eltern-App",
+      "beschreibung": "Native Parent-App neben Student- und Teacher-App.",
+      "quelle": "https://github.com/instructure/canvas-android",
+      "relevant_fuer_zielgruppe": "Schulen"
+    },
+    {
+      "feature": "Canvas Catalog mit Badge-Verknüpfung",
+      "beschreibung": "Gebrandeter Kursmarktplatz mit Bezahlung; Badges und Lernpfade werden automatisch auf Katalogseiten angezeigt.",
+      "quelle": "https://community.canvaslms.com/t5/The-Product-Blog/Canvas-Catalog-x-Credentials-Linking-Badges-to-Real-Course/ba-p/651141",
+      "relevant_fuer_zielgruppe": "Hochschul-Weiterbildung, Bildungsanbieter"
+    },
+    {
+      "feature": "Extern zertifizierte Barrierefreiheit",
+      "beschreibung": "WebAIM-Zertifizierung substanzieller WCAG-A/AA-Konformität, ACR nach VPAT 2.4.",
+      "quelle": "https://webaim.org/services/certification/canvas",
+      "relevant_fuer_zielgruppe": "öffentliche Hand, Hochschulen"
+    }
+  ],
+  "nicht_erreichbar": [
+    "https://www.instructure.com/canvas",
+    "https://www.instructure.com/accessibility",
+    "https://instructure.com/",
+    "https://community.canvaslms.com/",
+    "https://community.instructure.com/",
+    "https://canvas.instructure.com/",
+    "https://developerdocs.instructure.com/",
+    "https://status.instructure.com/",
+    "https://www.canvaslms.com/",
+    "https://api.github.com/repos/instructure/canvas-lms"
+  ]
+}

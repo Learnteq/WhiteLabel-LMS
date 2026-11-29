@@ -1,0 +1,459 @@
+{
+  "produkt": "Blackboard Learn Ultra (Blackboard Learn SaaS, Ultra Course View)",
+  "hersteller": "Blackboard (bis 2026 unter dem Dach von Anthology Inc.)",
+  "sitz": "Fakt: Anthology Inc. hat das Chapter-11-Verfahren im Southern District of Texas geführt; Blackboard ist nach Plan-Wirksamkeit am 27.02.2026 als eigenständiges, entschuldetes Unternehmen hervorgegangen. Konkreter Firmensitz nach Restrukturierung: nicht verifiziert (Annahme: USA).",
+  "zielmarkt": "Hochschulen und Institutionen im Bereich Teaching and Learning, weltweit; Schwerpunkt Higher Education (Fakt laut Pressemitteilung zur Restrukturierung: Fokus auf 'institutional teaching and learning solutions'). K-12 und Corporate: nicht verifiziert.",
+  "stand": "2026-11-14",
+  "kurzprofil": "Fakt: Blackboard Learn Ultra ist das SaaS-LMS von Blackboard mit monatlichen Releases (z. B. 4000.12 April 2026, 4000.19 Juli 2026). Anthology meldete am 29.09.2025 Chapter 11 an, verkaufte Enterprise Operations (an Ellucian), Lifecycle Engagement und Student Success und führte das Teaching-and-Learning-Geschäft als Blackboard schuldenfrei weiter (Plan wirksam 27.02.2026, rund 1,6 Mrd. USD Schulden eliminiert). Die Original Course View soll laut Drittquelle bis 31.12.2026 auslaufen. Bewertung: technisch ausgereiftes Hochschul-LMS mit starkem KI-Autoring, aber unsicherer Unternehmenshistorie, US-zentriertem Hosting laut Subprozessorliste und intransparenten Preisen. Hinweis zur Quellenlage: Die Herstellerdomains waren am Abrufdatum nicht direkt abrufbar (siehe nicht_erreichbar); Fakten stammen aus den unter quellen genannten Seiten bzw. deren Seitenauszügen und gelten bis zur Prüfung des Volltexts als eingeschränkt verifiziert.",
+  "kriterien": {
+    "K01": {
+      "bewertung": 3,
+      "befund": "Fakt: Ultra Course View ist die aktuelle Oberfläche; Original Course View läuft laut Drittquelle bis 31.12.2026 aus, was Migrations- und Testaufwand erzeugt. Monatliche Releases verbessern laufend Bedienung, z. B. Namensanzeige in Flexible Grading (April 2026) und Vorschau von Nachrichtenverläufen (Juli 2026). Bewertung: moderne, aber für Bestandskunden durch Zwangsmigration belastete UX; unabhängige UX-Messwerte nicht verifiziert.",
+      "staerken": [
+        "Einheitliche Ultra-Oberfläche mit kontinuierlichen monatlichen Verbesserungen",
+        "Flexible Grading mit anonymer Bewertung pro Frage"
+      ],
+      "schwaechen": [
+        "Pflichtmigration von Original auf Ultra bis Ende 2026 (laut Drittquelle)",
+        "Unabhängige Usability-Kennzahlen nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.anthology.com/blackboard/administrator/en/whats-new/april-2026-release-notes--4000-12-.html",
+          "titel": "April 2026 Release Notes (4000.12)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.anthology.com/blackboard/administrator/fr/whats-new/july-2026-release-notes--4000-19-.html",
+          "titel": "July 2026 Release Notes (4000.19)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://costbench.com/software/learning-management/blackboard-learn/hidden-costs/",
+          "titel": "Blackboard Learn Hidden Costs (Drittquelle)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K02": {
+      "bewertung": 4,
+      "befund": "Fakt: Der AI Design Assistant erzeugt Kursstruktur-Vorschläge, Module mit Titeln und Beschreibungen, Diskussionen, Journale, Rubriken und Testfragen; Testfragen-Erstellung gilt laut Hersteller als eine der meistgenutzten Funktionen. Authentische Prüfungsaufgaben können nach Bloom-Stufe generiert werden. QTI-Import wird unterstützt, erfordert laut Hochschulbewertung aber meist Nacharbeit. Bewertung: im Hochschulsegment überdurchschnittlich starkes Autoring durch integrierte Generierung.",
+      "staerken": [
+        "KI-gestützte Kursstruktur, Rubriken und Testfragen direkt im Kurs",
+        "Authentic-Assessment-Vorschläge nach Bloom-Taxonomie"
+      ],
+      "schwaechen": [
+        "QTI-Import erfordert Nacharbeit",
+        "Kein eigenständiges Autorenwerkzeug für Unternehmens-E-Learning verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://community.anthology.com/blogs/167/1297",
+          "titel": "Inspiration And Efficiency For Instructors: AI Design Assistant Is Now Live In Blackboard Learn Ultra",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.anthology.com/news/anthology-unveils-ai-authentic-assessment-feature-for-blackboard-learn-ultra",
+          "titel": "Anthology unveils AI authentic assessment feature for Blackboard Learn Ultra",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://nationalcentreforai.jiscinvolve.org/wp/2024/06/19/product-notes-blackboard-learn-ultra-ai-design-assistant/",
+          "titel": "Product notes Blackboard Learn Ultra AI Design Assistant (Jisc)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://uca.edu/lmsreview/test-page-blackboard/",
+          "titel": "Blackboard Ultra (LMS Review University of Central Arkansas)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K03": {
+      "bewertung": 3,
+      "befund": "Fakt: Die Blackboard App (iOS, Android, Windows) erlaubt Download von Dateien, Dokumenten, Bildern, Audio und Video zur Offline-Nutzung; Tests, Aufgaben und Weblinks sind offline nicht verfügbar. Offline-Funktion hängt von der Freigabe durch die Institution ab. Lehrende können Ultra-Aufgaben in der App ansehen und bewerten; Gruppenprüfungen werden nicht unterstützt. Bewertung: solide, aber eingeschränkte Offline-Tiefe.",
+      "staerken": [
+        "Native App mit Offline-Download von Kursmaterial",
+        "Bewertung von Ultra-Aufgaben in der App"
+      ],
+      "schwaechen": [
+        "Tests und Aufgaben offline nicht bearbeitbar",
+        "Gruppenprüfungen in der App nicht unterstützt"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.anthology.com/blackboard/student/en/blackboard-app.html",
+          "titel": "Blackboard App (Student Help)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.anthology.com/blackboard/administrator/en/tools-management/blackboard-app/blackboard-app-release-notes-2025.html",
+          "titel": "Blackboard App Release Notes 2025",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://apps.apple.com/app/blackboard/id950424861",
+          "titel": "Blackboard im App Store",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K04": {
+      "bewertung": 3,
+      "befund": "Fakt: Course Messages mit Thread-Vorschau (Juli 2026), Diskussionen und Journale, AI Conversation als Kommunikations- und Kollaborationswerkzeug (Socratic Questioning, Nachrichtenlimit ab April 2026, Zeitlimits ab Juli 2026). Webkonferenz Blackboard Collaborate existiert (Quelle von 2015, aktueller Stand nicht verifiziert). Bewertung: hochschultypischer Funktionsumfang.",
+      "staerken": [
+        "AI Conversation für sokratische Dialoge als Prüfungsform",
+        "Integrierte Kursnachrichten und Diskussionen"
+      ],
+      "schwaechen": [
+        "Aktueller Stand der Webkonferenzlösung nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.anthology.com/blackboard/administrator/en/whats-new/april-2026-release-notes--4000-12-.html",
+          "titel": "April 2026 Release Notes (4000.12)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.anthology.com/blackboard/administrator/fr/whats-new/july-2026-release-notes--4000-19-.html",
+          "titel": "July 2026 Release Notes (4000.19)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://thejournal.com/articles/2015/10/28/blackboard-collaborate-ultra-highlights-assistive-tech-adherence.aspx",
+          "titel": "Blackboard Collaborate (Ultra) Touts Assistive Tech Adherence",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K05": {
+      "bewertung": 2,
+      "befund": "Fakt: Achievements/Badges sind laut Hochschulanleitungen nur kursintern verfügbar, keine offiziellen Zertifikate; Kriterien werden wie leistungsbasierte Release Conditions definiert. Quellen widersprechen sich zur Exportierbarkeit: eine Seite nennt Badgr-Integration zum Teilen außerhalb, eine andere sagt, Kurs-Badges seien nicht in einen externen Backpack exportierbar. Leaderboards, Punkte, Level: nicht verifiziert. Bewertung: rudimentär.",
+      "staerken": [
+        "Badges an Leistungskriterien koppelbar"
+      ],
+      "schwaechen": [
+        "Badges nur kursintern, Open-Badges-Export widersprüchlich",
+        "Keine Punkte, Level oder Ranglisten verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://answers.atlassian.syr.edu/wiki/spaces/blackboard01/pages/597557492/Achievements+and+Badges",
+          "titel": "Achievements and Badges (Syracuse University)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.niu.edu/BlackBoard/ultra/feature-guide.shtml",
+          "titel": "Ultra Course View Feature Guide (NIU)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K06": {
+      "bewertung": 3,
+      "befund": "Fakt: Analytics in Ultra im Gradebook und im Analytics-Tab; Student Progress Report je Element (geöffnet, Zeitpunkt, als erledigt markiert); Student Feedback Review zeigt, ob Feedback gelesen wurde (Sommer 2026). Anthology Illuminate ist ein separates Analyseprodukt (Single Tenant, EMEA-Hosting Frankfurt). Bewertung: Kursebene ordentlich, institutionelle Analytik nur über Zusatzprodukt.",
+      "staerken": [
+        "Elementgenaue Fortschrittsberichte",
+        "Feedback-Lesebestätigung"
+      ],
+      "schwaechen": [
+        "Institutionsweite Analytik als separates Produkt (Illuminate)"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.bu.edu/tech/services/teaching/lms/blackboard/instructors/guides/progress-tracking-ultra/",
+          "titel": "Progress Tracking Ultra (Boston University)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://tech.rochester.edu/blackboard-ultra-features/",
+          "titel": "Blackboard Ultra New Features (University of Rochester)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://cdn.bcm.edu/education/academic-faculty-affairs/faculty-resources/faculty-ed-tech/ed-tech-news/transitioning-to-blackboard-learn-ultra-courses",
+          "titel": "Transitioning to Blackboard Learn Ultra Courses (BCM)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.anthology.com/illuminate/en/data-privacy-information-for-anthology-illuminate.html",
+          "titel": "Data privacy information for Anthology Illuminate",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K07": {
+      "bewertung": 4,
+      "befund": "Fakt: AI Design Assistant (mit Microsoft entwickelt, Azure OpenAI Service) ist laut Hersteller für alle Ultra-Institutionen Teil der Standardlizenz, opt-in und nur für Lehrende sichtbar. Zusätzlich AI Conversation (Socratic Questioning, Rollenspiel) als Lernaktivität. Native KI-Plagiatserkennung wird bewusst nicht angeboten. Institutionen schalten Funktionen selektiv frei (Beispiel einer Hochschule: Freischaltung ausgewählter Funktionen am 04.08.2025). Bewertung: im Hochschulmarkt führend bei integrierter, lehrendengesteuerter KI; Datenverarbeitung über US-Cloud-Dienst relevant für DSGVO-Bewertung.",
+      "staerken": [
+        "KI ohne Aufpreis in der Standardlizenz (laut Hersteller)",
+        "Human-in-the-loop: Lehrende prüfen alle Vorschläge",
+        "AI Conversation als neue Prüfungsform"
+      ],
+      "schwaechen": [
+        "Abhängigkeit von Azure OpenAI; Datenfluss in EU nicht verifiziert",
+        "Keine studierendenseitigen KI-Assistenten laut Hersteller"
+      ],
+      "quellen": [
+        {
+          "url": "https://community.anthology.com/blogs/167/1297",
+          "titel": "AI Design Assistant Is Now Live In Blackboard Learn Ultra",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://online.shsu.edu/publications/news/2023/fall/anthology-microsoft-partnership.html",
+          "titel": "Anthology Microsoft partnership (SHSU)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://community.anthology.com/blogs/167/1405",
+          "titel": "More context and collaboration: Further expansion of AI capabilities in Blackboard Learn Ultra",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://bama.atlassian.net/wiki/spaces/CIT/pages/3655696397/Blackboard+AI+Design+Assistant",
+          "titel": "Blackboard AI Design Assistant (University of Alabama)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K08": {
+      "bewertung": 3,
+      "befund": "Fakt: Release Conditions steuern Sichtbarkeit nach Mitgliedern/Gruppen, Datum und Leistung; seit 2025/2026 auch aktivitätsbasiert für nicht bewertete Inhalte; vererbte Bedingungen werden angezeigt (April 2026). Pflichtschulungs-Workflows, Rezertifizierung oder regelbasierte Einschreibung: nicht verifiziert. Bewertung: gute Kurslogik, aber kein Compliance-Automatisierungsfokus.",
+      "staerken": [
+        "Aktivitäts- und leistungsbasierte Freigaben"
+      ],
+      "schwaechen": [
+        "Keine Pflichtschulungs- und Rezertifizierungsautomatik verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://answers.atlassian.syr.edu/wiki/spaces/blackboard01/pages/154381077/Updates+and+System+Changes",
+          "titel": "Updates and System Changes (Syracuse University)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K09": {
+      "bewertung": 4,
+      "befund": "Fakt: Blackboard Learn meldete LTI-Advantage-Zertifizierung (Pressemitteilung); Doku nennt volle Unterstützung von LTI 1.1 und 1.3/Advantage. SCORM-Engine spielt laut Drittquelle SCORM 1.2, SCORM 2004, AICC und xAPI ab; SCORM über LTI-Pfad nur SCORM 1.2. QTI-Import vorhanden. cmi5, H5P nativ, OneRoster, SAML/OIDC, Open Badges: nicht verifiziert. Bewertung: starke Standardbasis im Hochschulumfeld.",
+      "staerken": [
+        "LTI Advantage zertifiziert (Herstellerangabe)",
+        "SCORM 1.2/2004 und xAPI"
+      ],
+      "schwaechen": [
+        "cmi5, OneRoster, SAML/OIDC nicht verifiziert",
+        "QTI-Import nur mit Nacharbeit"
+      ],
+      "quellen": [
+        {
+          "url": "https://prnewswire.com/news-releases/blackboard-learn-achieves-lti-advantage-certification-300789917.html",
+          "titel": "Blackboard Learn achieves LTI Advantage certification",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://docs.anthology.com/docs/blackboard/lti/welcome",
+          "titel": "Getting started with LTI",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.forasoft.com/learn/elearning-video/articles-elearning/integrating-with-canvas-and-blackboard",
+          "titel": "Integrating with Canvas and Blackboard (Drittquelle)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://uca.edu/lmsreview/test-page-blackboard/",
+          "titel": "Blackboard Ultra (UCA LMS Review)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K10": {
+      "bewertung": null,
+      "befund": "nicht verifiziert. Annahme: Institutionsbezogene SaaS-Instanz je Kunde mit Branding-Optionen; Reseller-White-Label oder Mandantenbetrieb für Partner sind in den geprüften Quellen nicht belegt.",
+      "staerken": [],
+      "schwaechen": [
+        "White-Label für Partner nicht belegt (Annahme)"
+      ],
+      "quellen": []
+    },
+    "K11": {
+      "bewertung": null,
+      "befund": "nicht verifiziert. In den geprüften Quellen keine native Shop- oder Zahlungsfunktion für Kursverkauf belegt.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K12": {
+      "bewertung": 4,
+      "befund": "Fakt: Anthology veröffentlichte im November 2025 einen Blackboard Accessibility Conformance Report auf Basis VPAT 2.5 (Auditzeitraum August 2025) gegen WCAG 2.2, Revised Section 508 und EN 301 549; Geltung speziell für Ultra im Auszug nicht bestätigt. Ultra-spezifischer ACR von August 2022 (externer Auditor, WCAG 2.1 A/AA). Hochschulen beschreiben Blackboard als 'partially compliant' mit WCAG 2.2. Anthology Ally (Prüfung und alternative Formate) als Zusatzprodukt, laut Drittquelle nur in USA (AWS West) gehostet. Bewertung: überdurchschnittliche Dokumentation, Ally-Hosting kritisch für EU.",
+      "staerken": [
+        "Aktueller ACR mit WCAG 2.2 und EN 301 549",
+        "Ally für barrierearme Inhalte"
+      ],
+      "schwaechen": [
+        "Teilkonformität laut Hochschulerklärungen",
+        "Ally laut Drittquelle nur US-gehostet"
+      ],
+      "quellen": [
+        {
+          "url": "https://help.anthology.com/blackboard/attachments/anthology blackboard acr 2025.docx",
+          "titel": "Anthology Blackboard ACR 2025",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.bathspa.ac.uk/media/bathspaacuk/about-us/policies/accessibility/Blackboard_Learn_Ultra_VPAT_2022-08.docx",
+          "titel": "Blackboard Learn Ultra VPAT 2022-08",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.southwales.ac.uk/accessibility/accessibility-statement-blackboard-ultra/",
+          "titel": "Accessibility Statement: Blackboard Ultra (University of South Wales)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/wp-content/uploads/2024/06/D2L-Sub-processor-List-V1.0-May-2025.pdf",
+          "titel": "D2L Sub-processor List (Ally-Hosting)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K13": {
+      "bewertung": 2,
+      "befund": "Fakt: Anthology/Blackboard-Subprozessorlisten nennen AWS und Microsoft Azure für mehrere Produkte mit Standort USA; Snowflake für Data Warehousing. Teilnahme am EU-U.S. Data Privacy Framework für Blackboard Learn SaaS, Reach und Engage. DSGVO als globaler Basisstandard laut Hersteller; Data Processing Addendum und Transfer Impact Assessment werden genannt. Frankfurt-Hosting ist nur für Illuminate (EMEA) belegt. EU-Region für Learn SaaS: nicht verifiziert. Bewertung: für DACH-Behörden und Schulen mit Drittlandrisiko verbunden.",
+      "staerken": [
+        "AVV/DPA und TIA vorhanden",
+        "DPF-Zertifizierung für Learn SaaS"
+      ],
+      "schwaechen": [
+        "Subprozessoren mit US-Standort",
+        "EU-Region für Learn SaaS nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.anthology.com/trust-center/sub-processors",
+          "titel": "Anthology Trust Center: Sub-processors",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.blackboard.com/trust-center/sub-processors",
+          "titel": "Blackboard Trust Center: Sub-processors",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.anthology.com/trust-center/compliance",
+          "titel": "Anthology Trust Center: Compliance",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.anthology.com/trust-center/data-privacy-framework-statement",
+          "titel": "Anthology Data Privacy Framework Statement",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://agreements.blackboard.com/media/3437/4.0_-_anthology_data_processing_addendum__122822_-_present_-new.pdf",
+          "titel": "Anthology Data Processing Addendum",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://help.anthology.com/illuminate/en/data-privacy-information-for-anthology-illuminate.html",
+          "titel": "Data privacy information for Anthology Illuminate",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K14": {
+      "bewertung": 2,
+      "befund": "Fakt: Proprietäre SaaS-Lizenz. Anthology meldete am 29.09.2025 Chapter 11 an; Teilbereiche wurden verkauft, Blackboard ging am 27.02.2026 schuldenfrei aus dem Verfahren hervor. Datenexport-Formate und Exit-Regelungen: nicht verifiziert. Bewertung: hoher Lock-in (proprietär, Pflichtmigration Ultra) und Anbieterrisiko durch Insolvenzhistorie.",
+      "staerken": [
+        "Entschuldung schafft laut Hersteller neue Stabilität"
+      ],
+      "schwaechen": [
+        "Insolvenzhistorie 2025/2026",
+        "Proprietär, kein Self-Hosting, Exit-Pfad nicht verifiziert"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.anthology.com/news/anthology-receives-approval-for-sale-transactions",
+          "titel": "Anthology Receives Approval for Sale Transactions",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.businesswire.com/news/home/20260302102185/en",
+          "titel": "Blackboard Emergence (Business Wire, 02.03.2026)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://onedtech.philhillaa.com/p/anthology-declares-bankruptcy-blackboard-to-remain-as-the-core",
+          "titel": "Anthology Declares Bankruptcy, Blackboard to Remain as the Core",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K15": {
+      "bewertung": 2,
+      "befund": "Fakt: Keine öffentliche Preisliste. G-Cloud-13-Preisdokument (UK, Mai 2022) nennt für Learn SaaS (Plus) typischerweise 13 bis 20 GBP pro Nutzer und Jahr in Nutzerbändern. Drittanbieter nennen Einstieg ab 9.500 USD pro Jahr (Schätzung, nicht offiziell) und 30 bis 60 Prozent Zusatzkosten für Implementierung (Schätzung). Bewertung: intransparent und für kleine Organisationen hoch.",
+      "staerken": [
+        "Volumenstaffel nach Nutzerbändern"
+      ],
+      "schwaechen": [
+        "Keine öffentlichen Preise",
+        "Hohe Einstiegskosten laut Drittquellen"
+      ],
+      "quellen": [
+        {
+          "url": "https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-13/documents/716745/179520970011548-pricing-document-2022-05-13-1214.pdf",
+          "titel": "G-Cloud 13 Pricing Document Blackboard (2022)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://costbench.com/software/learning-management/blackboard-learn/",
+          "titel": "All Blackboard Learn Plans & Pricing (Drittquelle)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.softwareadvice.com/lms/blackboard-learn-profile/",
+          "titel": "Blackboard Learn Profile (Software Advice)",
+          "datum": "2026-11-14"
+        }
+      ]
+    }
+  },
+  "besondere_features": [
+    {
+      "feature": "AI Design Assistant",
+      "beschreibung": "Generiert Kursstruktur, Module, Rubriken, Diskussionen und Testfragen; opt-in, nur für Lehrende, laut Hersteller in der Standardlizenz enthalten.",
+      "quelle": "https://community.anthology.com/blogs/167/1297",
+      "relevant_fuer_zielgruppe": "Hochschulen, Schulen; Vorlage für das optionale KI-Paket von [PRODUKTNAME]"
+    },
+    {
+      "feature": "AI Conversation (Socratic Questioning)",
+      "beschreibung": "KI-geführter Dialog als bewertbare Aktivität mit Nachrichten- und Zeitlimits sowie anschließender Reflexionsfrage.",
+      "quelle": "https://help.anthology.com/blackboard/administrator/fr/whats-new/july-2026-release-notes--4000-19-.html",
+      "relevant_fuer_zielgruppe": "Hochschulen, Bildungsanbieter"
+    },
+    {
+      "feature": "Flexible Grading",
+      "beschreibung": "Bewertung mit anonymer Bewertung pro Frage oder pro Studierendem und individuellen Noten in Gruppenabgaben.",
+      "quelle": "https://help.anthology.com/blackboard/administrator/en/whats-new/april-2026-release-notes--4000-12-.html",
+      "relevant_fuer_zielgruppe": "Hochschulen, Schulen"
+    },
+    {
+      "feature": "Student Feedback Review",
+      "beschreibung": "Lehrende sehen, ob Studierende Feedback gelesen haben.",
+      "quelle": "https://tech.rochester.edu/blackboard-ultra-features/",
+      "relevant_fuer_zielgruppe": "Hochschulen, Schulen"
+    },
+    {
+      "feature": "Accessibility Conformance Report 2025",
+      "beschreibung": "ACR auf VPAT 2.5 gegen WCAG 2.2, Section 508 und EN 301 549.",
+      "quelle": "https://help.anthology.com/blackboard/attachments/anthology blackboard acr 2025.docx",
+      "relevant_fuer_zielgruppe": "Öffentliche Hand, Hochschulen (Vergabeanforderung)"
+    }
+  ],
+  "nicht_erreichbar": [
+    "https://www.anthology.com/products/teaching-and-learning/learning-effectiveness/blackboard",
+    "https://www.blackboard.com/",
+    "https://help.blackboard.com/Learn/Administrator/SaaS"
+  ]
+}

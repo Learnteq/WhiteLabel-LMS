@@ -1,0 +1,1885 @@
+{
+ "kategorie": "K10 Integrationen und offene Standards",
+ "stand": "2026-11-14",
+ "kern_abdeckung": "Fakt (kern-plugins-moodle-5.3.1.txt): Moodle 5.3.1 enthält mod_lti mit LTI-Advantage-Diensten (gradebookservices, memberships, basicoutcomes, toolsettings), enrol_lti und auth_lti; mod_scorm mit vier Berichten; H5P vollständig (mod_h5pactivity, Inhaltsbank, h5plib v128, filter_displayh5p, tiny_h5p); mod_bigbluebuttonbn; repository_nextcloud (Prüfauftrag: ja, Kern) sowie repository_webdav, onedrive, googledocs, dropbox, s3; communication_matrix; webservice_rest und webservice_soap; tool_oauth2 und auth_oauth2 (OpenID Connect); question/format xml, gift, aiken u. a. (kein QTI). Nicht im Kern: cmi5, Versand von xAPI an externe LRS (Kern-xAPI nur eingehend für H5P), OneRoster, gemeinsame Dokumentbearbeitung (nur files/converter/unoconv), Zoom/Teams, Integrationsübersicht mit Standort und Alarm, OpenAPI für klassische external-Funktionen (Annahme), Objektspeicher als Dateisystem. Annahmen (nicht verifiziert, docs.moodle.org und moodledev.io gesperrt): LTI Dynamic Registration und Deep Linking im Kern verfügbar; SCORM 2004 ohne vollständiges Sequencing; Kern-Routing mit OpenAPI seit 4.5.",
+ "bewertungen": [
+  {
+   "komponente": "mod_lti",
+   "name": "LTI (Externes Tool, Plattform) und enrol_lti (Veröffentlichen als LTI-Tool), Kern",
+   "kategorie": "Integrationen und offene Standards (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernbestandteil Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt), Installationszahl nicht anwendbar",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Kern)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kernkomponente, Sicherheitsupdates über Moodle-Minor-Releases; aktuelle MSA-Liste nicht abrufbar (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kernoberfläche, Darstellung über das Boost-Child-Theme; Prüfung im WCAG-2.2-AA-Testlauf (E18). Einschätzung, nicht gemessen.",
+   "performance": "Launch über OIDC-Redirect und JWT-Prüfung, AGS-Rückmeldungen über Web-Service-Aufruf; keine Sonderlast bekannt (Annahme).",
+   "codequalitaet": "Kerncode mit Kern-Testabdeckung (nicht separat ausgewertet).",
+   "kern_ueberschneidung": "Ist Kern: mod_lti mit Diensten gradebookservices (AGS), memberships (NRPS), basicoutcomes, toolsettings sowie enrol_lti und auth_lti (kern-plugins-moodle-5.3.1.txt).",
+   "entscheidung": "A",
+   "begruendung": "Fakt: mod_lti, enrol_lti und auth_lti sind in Moodle 5.3.1 enthalten, ebenso die LTI-Advantage-Dienste AGS (gradebookservices) und NRPS (memberships). Annahme (nicht verifiziert, moodledev.io und docs.moodle.org gesperrt): Dynamic Registration und Deep Linking sind im Kern für Plattform- und Tool-Rolle verfügbar. Nicht verifiziert: Klickzahl nach AK1, Protokollierung abgelehnter Launches mit Grund nach AK4, IMS-Zertifizierung für 5.0 und 5.3 (AK3). Empfehlung: Kern nutzen, Konfigurationsführung im Setup-Assistenten (K08 neu:local_setupassistent), IMS-Referenztest in CI aufnehmen; fehlende Logereignisse als Upstream-Beitrag.",
+   "story_ids": [
+    "US-E17-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "keine (Kern, GPL)",
+   "upstream_option": "Fehlende Ablehnungs-Logereignisse (AK4) und ggf. Dynamic-Registration-Verbesserungen als MDL-Patch an Moodle HQ; zusätzlich Hinweis: in Moodle 5.x ist ein Umbau von LTI in ein Kern-Subsystem angekündigt (nicht verifiziert), daher keine Eigenerweiterung an mod_lti-Interna.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "mod_scorm",
+   "name": "SCORM-Paket (Kern)",
+   "kategorie": "Integrationen und offene Standards (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernbestandteil Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt), Installationszahl nicht anwendbar",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Kern)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kernkomponente, Sicherheitsupdates über Moodle-Minor-Releases; aktuelle MSA-Liste nicht abrufbar (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "SCORM-Player im Kern-Iframe; Barrierefreiheit hängt überwiegend vom Paketinhalt ab (Autorentool). Theme liefert Vollbild und Rücksprung. Einschätzung.",
+   "performance": "Tracking über AJAX-Aufrufe je Interaktion; bei großen Kohorten Datenbanklast in scorm_scoes_value (Annahme, nicht gemessen).",
+   "codequalitaet": "Kerncode mit Kern-Testabdeckung (nicht separat ausgewertet).",
+   "kern_ueberschneidung": "Ist Kern: mod_scorm mit Berichten basic, graphs, interactions, objectives.",
+   "entscheidung": "A",
+   "begruendung": "Fakt: mod_scorm ist in Moodle 5.3.1 enthalten. Annahme (bekannte Einschränkung, nicht verifiziert): SCORM 1.2 vollständig, SCORM 2004 ohne vollständiges Sequencing and Navigation; Referenzsatz von 10 Paketen (AK1) muss das in Phase 3 bestätigen. Fokusansicht (AK2) über Theme-Layout (US-E12-006). Fehlermeldung bei fehlendem imsmanifest.xml (AK3) liefert der Kern als Validierungsfehler; Wortlaut ggf. per Sprachpaket anpassen. Kein Drittplugin nötig.",
+   "story_ids": [
+    "US-E17-002",
+    "US-E03-006"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "keine (Kern, GPL)",
+   "upstream_option": "SCORM-2004-Lücken, die der Referenzsatz zeigt, als Upstream-Fehlerberichte; keine Eigenentwicklung eines SCORM-Players.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "mod_h5pactivity",
+   "name": "H5P (Kern: mod_h5pactivity, Inhaltsbank, filter_displayh5p, tiny_h5p)",
+   "kategorie": "Integrationen und offene Standards (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernbestandteil Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt), Installationszahl nicht anwendbar",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Kern)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kernkomponente, Sicherheitsupdates über Moodle-Minor-Releases; aktuelle MSA-Liste nicht abrufbar (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Barrierefreiheit hängt stark vom H5P-Inhaltstyp ab; deshalb Kuratierung per axe-core nach AK3. Einschätzung.",
+   "performance": "H5P-Bibliotheken werden lokal ausgeliefert (kein CDN, Annahme aus Kernarchitektur h5plib); nicht gemessen.",
+   "codequalitaet": "Kerncode mit Kern-Testabdeckung (nicht separat ausgewertet).",
+   "kern_ueberschneidung": "Ist Kern: mod_h5pactivity, contentbank/contenttype/h5p, h5p/h5plib/v128, filter_displayh5p, lib/editor/tiny/plugins/h5p; Bewertungen über das Kern-xAPI-Subsystem ins Bewertungsbuch.",
+   "entscheidung": "A",
+   "begruendung": "Fakt: H5P-Erstellung (Inhaltsbank) und Einbettung (Filter, TinyMCE-Plugin) sowie Bewertung über mod_h5pactivity sind Kern. AK3 (kuratierte Inhaltstypen ohne axe-Verstöße serious/critical) ist Konfiguration der freigeschalteten Inhaltstypen plus Prüfprozess, kein Plugin. Drittplugin mod_hvp daher nicht nötig. Ergänzung Prüfung (Annahme aus Kenntnis des Kerncodes, in Phase 3 verifizieren): Der Kern lädt über einen geplanten Task (h5p_get_content_types_task) Inhaltstypen vom H5P-Hub (h5p.org) nach. Das ist eine ausgehende Verbindung zu einem externen Dienst. Im SaaS-Preset den Task abschalten und kuratierte Inhaltstypen offline bereitstellen. Nachtrag Vollständigkeitsprüfung 2026-11-14: deckt auch US-E03-005 (H5P responsiv, Tastatur, xAPI-Bewertung) zusammen mit Preset-Positivliste (K09) ab.",
+   "story_ids": [
+    "US-E17-003",
+    "US-E03-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "keine (Kern, GPL)",
+   "upstream_option": "Axe-Befunde an H5P-Inhaltstypen an die H5P-Community (h5p.org, GitHub h5p) melden; keine Forks von Inhaltstypen.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "mod_bigbluebuttonbn",
+   "name": "BigBlueButton (Kern)",
+   "kategorie": "Integrationen und offene Standards (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernbestandteil Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt), Installationszahl nicht anwendbar",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Kern)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kernkomponente, Sicherheitsupdates über Moodle-Minor-Releases; aktuelle MSA-Liste nicht abrufbar (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kernoberfläche, Darstellung über das Boost-Child-Theme; Prüfung im WCAG-2.2-AA-Testlauf (E18). Einschätzung, nicht gemessen.",
+   "performance": "Last liegt beim BBB-Server, nicht bei Moodle; Moodle ruft die BBB-API beim Anlegen und Beitritt auf (Annahme).",
+   "codequalitaet": "Kerncode mit Kern-Testabdeckung (nicht separat ausgewertet).",
+   "kern_ueberschneidung": "Ist Kern seit 4.0 (kern-plugins-moodle-5.3.1.txt). Marketplace-Zahl 3327 betrifft das alte Drittplugin (popularitaet-methodik.md).",
+   "entscheidung": "A",
+   "begruendung": "Fakt: Kernmodul, Entscheidung identisch mit K03. Deckt Live-Sitzung (US-E09-001). Nachweis des DE/EU-Serverstandorts und Statusprüfung (US-E17-008 AK1, AK2) leistet der Kern nicht; das übernimmt die Integrationsübersicht (neu:local_integrationsstatus). Server selbst als SaaS-Dienst (US-E09-002). Ergänzung Prüfung (Annahme, nicht verifiziert): Es ist zu prüfen, ob der Kern Standard-Zugangsdaten für einen externen BBB-Testserver mitbringt. Falls ja, sind sie im Preset zu entfernen, damit keine Sitzung außerhalb DE/EU startet (US-E17-008 AK1).",
+   "story_ids": [
+    "US-E17-008",
+    "US-E09-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "keine (Kern, GPL)",
+   "upstream_option": "Optional: Upstream-Vorschlag für eine Health-Check-API im Kernmodul, damit die Statusprüfung keine Interna nutzt.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz",
+   "doppelbewertung": {
+    "primaer": "kategorie-k03-kommunikation-termine.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "repository_nextcloud",
+   "name": "Nextcloud-Repository (Kern)",
+   "kategorie": "Integrationen und offene Standards (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernbestandteil Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt), Installationszahl nicht anwendbar",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Kern)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kernkomponente, Sicherheitsupdates über Moodle-Minor-Releases; aktuelle MSA-Liste nicht abrufbar (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kernoberfläche, Darstellung über das Boost-Child-Theme; Prüfung im WCAG-2.2-AA-Testlauf (E18). Einschätzung, nicht gemessen.",
+   "performance": "Dateiauswahl ruft Nextcloud per WebDAV; Latenz abhängig vom Nextcloud-Server (Annahme).",
+   "codequalitaet": "Kerncode mit Kern-Testabdeckung (nicht separat ausgewertet).",
+   "kern_ueberschneidung": "Ist Kern: repository/nextcloud (kern-plugins-moodle-5.3.1.txt), Anbindung über OAuth-2-Dienst (tool_oauth2).",
+   "entscheidung": "A",
+   "begruendung": "Fakt: repository_nextcloud ist Kern (Prüfauftrag erfüllt). Annahme (nicht verifiziert, docs.moodle.org gesperrt): Einfügen als Kopie und als Verknüpfung bzw. kontrollierter Link nach AK1 wird unterstützt. AK3 (Flag aus, keine Fehler) ist Verhalten der Steuerkonsole (US-E14-004). Gemeinsames Bearbeiten (AK2) leistet der Kern nicht, dafür mod_collabora. Ergänzung Prüfung: US-E17-013 ist Won't und hier nur wegen AK2 zugeordnet. Die Kern-Repositories googledocs, dropbox und onedrive sind im Preset ab Werk deaktiviert, Nextcloud ist der Standard. Für repository_nextcloud entsteht daraus kein Bauauftrag.",
+   "story_ids": [
+    "US-E17-009",
+    "US-E17-013"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "keine (Kern, GPL)",
+   "upstream_option": "Lücken (z. B. Linkverhalten bei deaktiviertem Repository) als MDL-Patch.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "webservice_rest",
+   "name": "REST-Protokoll und externe Funktionen (Kern)",
+   "kategorie": "Integrationen und offene Standards (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernbestandteil Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt), Installationszahl nicht anwendbar",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Kern)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kernkomponente, Sicherheitsupdates über Moodle-Minor-Releases; aktuelle MSA-Liste nicht abrufbar (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kernoberfläche, Darstellung über das Boost-Child-Theme; Prüfung im WCAG-2.2-AA-Testlauf (E18). Einschätzung, nicht gemessen.",
+   "performance": "Kernkomponente ohne bekannte Sonderlast; nicht gemessen (Annahme).",
+   "codequalitaet": "Kerncode mit Kern-Testabdeckung (nicht separat ausgewertet).",
+   "kern_ueberschneidung": "Ist Kern: webservice/rest, webservice/soap, auth_webservice, Tokens mit eingeschränkten Diensten.",
+   "entscheidung": "A",
+   "begruendung": "Fakt: Externe Funktionen mit Parameter- und Rückgabebeschreibung sowie Dienst-Einschränkung (AK2) sind Kernmechanik. AK1 (automatisch erzeugte OpenAPI-Beschreibung, 0 undokumentierte Funktionen), AK3 (Versionierung über einen LTS-Zyklus) und AK4 (Fehler 'Modul deaktiviert') sind Regeln für die eigene Plugin-Suite und werden in neu:tool_wsdoku umgesetzt. Annahme (nicht verifiziert, moodledev.io gesperrt): Moodle bringt seit 4.5 eine neue Routing-Schicht mit OpenAPI-Beschreibung mit; Phase 3 prüft, ob diese genutzt werden kann.",
+   "story_ids": [
+    "US-E17-011"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "keine (Kern, GPL)",
+   "upstream_option": "Bevorzugt Kern-OpenAPI (falls verfügbar) nutzen und Generator für klassische externe Funktionen als Upstream-Beitrag anbieten.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "communication_matrix",
+   "name": "Matrix-Kommunikationsanbieter (Kern)",
+   "kategorie": "Integrationen und offene Standards (Kern)",
+   "installationen": {
+    "wert": null,
+    "quelle": "Kernbestandteil Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt), Installationszahl nicht anwendbar",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (Kern)",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kernkomponente, Sicherheitsupdates über Moodle-Minor-Releases; aktuelle MSA-Liste nicht abrufbar (moodle.org gesperrt).",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kernoberfläche, Darstellung über das Boost-Child-Theme; Prüfung im WCAG-2.2-AA-Testlauf (E18). Einschätzung, nicht gemessen.",
+   "performance": "Last beim Matrix-Homeserver; Moodle synchronisiert Räume und Mitglieder per Task (Annahme).",
+   "codequalitaet": "Kerncode mit Kern-Testabdeckung (nicht separat ausgewertet).",
+   "kern_ueberschneidung": "Ist Kern: communication/provider/matrix (kern-plugins-moodle-5.3.1.txt).",
+   "entscheidung": "A",
+   "begruendung": "Fakt: Entscheidung identisch mit K03 (A, nicht MVP). Matrix ist der Open-Source-konforme Chat-Weg, benötigt einen eigenen Homeserver in DE (SaaS-Aufwand nicht geschätzt). In E17 keine Story; ab Werk aus.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "keine (Kern, GPL)",
+   "upstream_option": "Lücken als Upstream-Beitrag an Moodle HQ (MDL-Ticket), kein Fork (Clean Core).",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz",
+   "doppelbewertung": {
+    "primaer": "kategorie-k03-kommunikation-termine.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "auth_oidc",
+   "name": "OpenID Connect Authentication (Microsoft)",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": 10860,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Microsoft / Enovation (GitHub Microsoft/moodle-auth_oidc)",
+   "pflege": {
+    "letztes_release": "2026-11-05 (5.3.0, API)",
+    "letzter_commit": "2026-11-05",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "GitHub-Repo ohne veröffentlichte Advisories laut K07 (abgerufen 2026-11-14). Schwesterplugin local_o365: CVE-2026-54733, auth_oidc dort nicht als betroffen genannt.",
+    "quelle": "https://github.com/Microsoft/moodle-auth_oidc/security; https://stack.watch/vuln/CVE-2026-54733/ (WebSearch 2026-11-14)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Login-Button über Kern-Loginseite, Theme-abhängig; Einschätzung.",
+   "performance": "Redirect-Flow, keine Sonderlast (Annahme).",
+   "codequalitaet": "74/74 PHP-Dateien mit GPL-Header, 10 PHPUnit-Dateien, GitHub-Actions-CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Überschneidung mit Kern auth_oauth2 (generisches OIDC).",
+   "entscheidung": "A",
+   "begruendung": "Entscheidung identisch mit K07: Kern auth_oauth2 deckt OpenID Connect ab, kein zweiter OIDC-Weg. Hier nur aufgeführt, weil 'OpenID' zur Integrationskategorie gehört.",
+   "story_ids": [
+    "US-E16-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Siehe K07: Lücken (PKCE, nonce, RP-Logout) als Kern-Upstream-Beitrag.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k07-auth-einschreibung-commerce.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "mod_hvp",
+   "name": "Interactive Content H5P (Joubel)",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": 28174,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Joubel / H5P Group",
+   "pflege": {
+    "letztes_release": "2026-11-02 (1.28.5, API)",
+    "letzter_commit": "2026-11-02",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei), gebündelte H5P-Bibliotheken MIT",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 ohne komponentenspezifischen Treffer; ein eigener Suchlauf je Komponente ist nicht protokolliert. moodle.org/security und NVD gesperrt, daher nicht verifiziert"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Wie Kern-H5P, abhängig vom Inhaltstyp; Einschätzung.",
+   "performance": "Eigene Bibliotheksverwaltung parallel zum Kern, doppelte Speicherung möglich (Annahme).",
+   "codequalitaet": "55/55 GPL-Header, 1 PHPUnit-Datei, keine GitHub-Actions-CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Vollständige Überschneidung mit Kern mod_h5pactivity und Inhaltsbank.",
+   "entscheidung": "D",
+   "begruendung": "Fakt: Kern deckt H5P ab (mod_h5pactivity), mod_hvp unterstützt laut API kein 5.3. Ein zweiter H5P-Stack erhöht Pflege- und Sicherheitsfläche ohne Mehrwert. Migration bestehender Inhalte über tool_migratehvp2h5p im Migrationsservice (K08).",
+   "story_ids": [
+    "US-E17-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Keine; Kern-H5P ist der Upstream-Weg.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k09-autoring-inhalte.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "tool_migratehvp2h5p",
+   "name": "Migrate content from mod_hvp to mod_h5pactivity",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": 1851,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Moodle HQ",
+   "pflege": {
+    "letztes_release": "2025-09-30 (API)",
+    "letzter_commit": "2025-09-30",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header 11/11 PHP-Dateien; Lizenzdatei GPL-3.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 laut K08; nicht verifiziert"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Admin-Werkzeug, nicht lernendenseitig; Einschätzung.",
+   "performance": "Einmalige Migration; nicht gemessen.",
+   "codequalitaet": "11/11 GPL-Header, 1 PHPUnit-Datei, 0 Behat-Features, GitHub-Actions-CI, keine CDN-Verweise, requires 2025041400 (Evidenz-Skript 2026-11-14, aus evidenz-k08-admin-tools.json).",
+   "kern_ueberschneidung": "Keine Kernfunktion, aber nur Migrationshilfe.",
+   "entscheidung": "D",
+   "begruendung": "Entscheidung identisch mit K08: nicht ins Produkt bündeln, Werkzeug für den Migrationsservice (US-E20-007).",
+   "story_ids": [
+    "US-E17-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k08-admin-tools.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "mod_collabora",
+   "name": "Collabora: Collaborative document editing",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "Keine Installationszahl in WebSearch-Treffern (moodle.org-Seiten nur als Suchtreffer, nicht abrufbar); nicht in popularitaet.json",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnweb, Universität Münster (laut WebSearch-Snippet der Plugin-Seite)",
+   "pflege": {
+    "letztes_release": "2026-08-10 (v5.0.3, API)",
+    "letzter_commit": "2026-08-10 (Branch main)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei im Branch main)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch gefunden (Suche nach logstore_xapi, mod_collabora, mod_jitsi lieferte für mod_collabora keine Treffer); nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferliste u. a. https://cxsecurity.com/cveshow/CVE-2021-26812 ohne Bezug zu mod_collabora)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Editor ist Collabora Online im Iframe; Barrierefreiheit hängt vom Collabora-Client ab (Collabora nennt eigene A11y-Arbeit, nicht verifiziert). Moodle-Rahmen über Theme. Einschätzung: mittleres Risiko, Prüfung mit Screenreader in Phase 3.",
+   "performance": "Bearbeitung läuft auf dem Collabora-Server (WOPI); Moodle liefert Datei und Token. Last beim Collabora-Dienst (Annahme).",
+   "codequalitaet": "Branch main: 48/48 GPL-Header, 2 PHPUnit-Dateien, GitHub-Actions-CI, keine CDN-Verweise, keine Inline-Skripte (Evidenz-Skript 2026-11-14, Nachtrag Branch main). Hinweis: Standard-Branch master enthält nur ein README 'This branch is not supported anymore'.",
+   "kern_ueberschneidung": "Kern hat keine gemeinsame Dokumentbearbeitung (nur files/converter/unoconv zur Konvertierung).",
+   "entscheidung": "B",
+   "begruendung": "Erfüllt B-Kriterien: kostenlos, GPL v3, 5.0 bis 5.3 laut API, aktiv (Release 2026-08-10), Privacy Provider metadata, keine CDN-Verweise, plausibler Maintainer (Universität Münster). Deckt US-E17-009/AK2 (gleichzeitiges Bearbeiten). Voraussetzung: selbst betriebener Collabora-Online-Server (CODE) in DE als SaaS-Dienst. Ab Werk aus, Freischaltung per Flag (R2).",
+   "story_ids": [
+    "US-E17-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Plugin GPL v3; Collabora Online/CODE ist MPL-2.0 (Annahme, nicht verifiziert) und läuft als separater Dienst, keine Bündelung im Plugin-Paket, daher keine Lizenzwirkung auf die Suite.",
+   "upstream_option": "Zusammenarbeit mit Learnweb Münster statt Fork: Standard-Branch-Problem (master veraltet) und fehlende Behat-Tests als Beitrag; ggf. Wartungsvereinbarung.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "assignsubmission_collabora",
+   "name": "Collaborative submissions (Collabora)",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Einzelseite in dieser Sitzung nicht abgerufen",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnweb, Universität Münster",
+   "pflege": {
+    "letztes_release": "2026-08-10 (v5.0.3, API)",
+    "letzter_commit": "2026-08-10 (Branch main)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 laut PHP-Headern (24/24); keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 ohne komponentenspezifischen Treffer; ein eigener Suchlauf je Komponente ist nicht protokolliert. moodle.org/security und NVD gesperrt, daher nicht verifiziert"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Wie mod_collabora (Collabora-Iframe); Einschätzung.",
+   "performance": "Wie mod_collabora; Last beim Collabora-Server (Annahme).",
+   "codequalitaet": "Branch main: 24/24 GPL-Header, 4 PHPUnit-Dateien, 1 Behat-Feature, GitHub-Actions-CI (Evidenz-Skript 2026-11-14, Nachtrag Branch main).",
+   "kern_ueberschneidung": "Keine Kernfunktion für gemeinsame Abgabedokumente.",
+   "entscheidung": "B",
+   "begruendung": "Erfüllt B-Kriterien wie mod_collabora. Ergänzt Aufgaben um gemeinsam bearbeitete Abgaben; nur zusammen mit mod_collabora und Collabora-Server sinnvoll. Optional, R2.",
+   "story_ids": [
+    "US-E17-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL v3, keine weiteren Folgen.",
+   "upstream_option": "Wie mod_collabora: Lizenzdatei und Standard-Branch als Beitrag an Learnweb.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "mod_collaborativefolders",
+   "name": "Collaborative Folders (Nextcloud)",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Einzelseite in dieser Sitzung nicht abgerufen",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnweb, Universität Münster",
+   "pflege": {
+    "letztes_release": "2026-02-27 (v5.1-r1, API)",
+    "letzter_commit": "2026-02-27",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 ohne komponentenspezifischen Treffer; ein eigener Suchlauf je Komponente ist nicht protokolliert. moodle.org/security und NVD gesperrt, daher nicht verifiziert"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Moodle-Formulare und Templates, Theme-abhängig; Einschätzung.",
+   "performance": "Ordneranlage in Nextcloud per API; nicht gemessen.",
+   "codequalitaet": "36/36 GPL-Header, 6 PHPUnit-Dateien, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Teilweise über Kern repository_nextcloud (Dateien), gemeinsame Gruppenordner nicht im Kern.",
+   "entscheidung": "D",
+   "begruendung": "Laut API keine Unterstützung für 5.2 und 5.3, letzter Commit 2026-02-27. Keine Story verlangt gemeinsame Nextcloud-Ordner. Wiedervorlage, falls 5.3 deklariert wird.",
+   "story_ids": [
+    "US-E17-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Bei Bedarf 5.3-Freigabe gemeinsam mit Learnweb statt Fork.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "assignsubmission_tipnc",
+   "name": "Nextcloud Submission",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Einzelseite in dieser Sitzung nicht abgerufen",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "laut API-Repo nicht eindeutig (nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-11-06 (2.1.0, API)",
+    "letzter_commit": "2026-11-06",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 ohne komponentenspezifischen Treffer; ein eigener Suchlauf je Komponente ist nicht protokolliert. moodle.org/security und NVD gesperrt, daher nicht verifiziert"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "73/73 GPL-Header, 10 PHPUnit-Dateien, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Abgabe aus Nextcloud teilweise über Kern-Dateiauswahl mit repository_nextcloud möglich.",
+   "entscheidung": "D",
+   "begruendung": "Laut API nur 5.0 und 5.1. Kern-Dateiauswahl mit Nextcloud deckt US-E17-009/AK1 ab. Kein Zusatznutzen für eine Story.",
+   "story_ids": [
+    "US-E17-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_onlyofficeeditor",
+   "name": "ONLYOFFICE Document",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Einzelseite in dieser Sitzung nicht abgerufen",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Ascensio System SIA (ONLYOFFICE)",
+   "pflege": {
+    "letztes_release": "2026-10-29 (v6.2.0, API)",
+    "letzter_commit": "2026-10-29",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 ohne komponentenspezifischen Treffer; ein eigener Suchlauf je Komponente ist nicht protokolliert. moodle.org/security und NVD gesperrt, daher nicht verifiziert"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Editor im Iframe des ONLYOFFICE-Servers; Einschätzung.",
+   "performance": "Last beim Document Server (Annahme).",
+   "codequalitaet": "53/53 GPL-Header, 0 PHPUnit-Dateien, CI vorhanden (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Alternative zu mod_collabora; keine Kernfunktion.",
+   "entscheidung": "D",
+   "begruendung": "Technisch bündelbar, aber keine Tests und zweiter Office-Stack neben Collabora. Empfehlung: eine Office-Integration (Collabora, Story nennt Collabora ausdrücklich). Wiedervorlage nur bei Kundennachfrage.",
+   "story_ids": [
+    "US-E17-009"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Plugin GPL v3; ONLYOFFICE Document Server AGPL-3.0 (Annahme, nicht verifiziert) als separater Dienst.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "logstore_xapi",
+   "name": "Logstore xAPI",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Einzelseite in dieser Sitzung nicht abgerufen",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "David Pesce u. a. (GitHub davidpesce/moodle-logstore_xapi)",
+   "pflege": {
+    "letztes_release": "2026-10-29 (5.4.0, API)",
+    "letzter_commit": "2026-10-29",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferliste u. a. https://advisories.gitlab.com/pkg/composer/moodle/moodle/CVE-2025-26529/ nur Kern)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Keine Lernendenoberfläche; Admin-Einstellungen und Fehlerbericht über Kernformulare. Einschätzung: unkritisch.",
+   "performance": "Hintergrundmodus und Batchgrößen konfigurierbar (Einstellungen backgroundmode, maxbatchsize), dadurch keine Verzögerung der Seitenaufrufe (Einschätzung aus settings.php, nicht gemessen).",
+   "codequalitaet": "559/559 GPL-Header, 280 PHPUnit-Dateien, CI, keine CDN-Verweise (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern hat ein xAPI-Subsystem nur für eingehende Statements (H5P); kein Versand an externe LRS.",
+   "entscheidung": "B",
+   "begruendung": "Entscheidung identisch mit K05 (B, MVP). Fakt aus settings.php: Schalter send_name, send_username, mbox, resendfailedbatches, failedloglifetime vorhanden; Actor standardmäßig als account mit Nutzer-ID. Lücken zu US-E28-007: mandantenspezifisches Pseudonym statt Nutzer-ID (AK2), 7-Tage-Pufferung als feste Regel (AK3, failedloglifetime prüfen), Standortbestätigung und Audit-Log (AK4). Diese über neu:xapi_lrs_datenschutz und Upstream-Beitrag schließen. Ergänzung Prüfung: Übertragung an ein externes LRS ermöglicht personenbezogene Auswertungen durch Dritte; nach ADR-0007 ab Werk aus, Aktivierung nur mit dokumentierter Freigabe (Rechtsgrundlage, Datum, Verantwortlicher). Das Flag auf Instanzebene muss deshalb ab Werk aus stehen und die Freigabe über neu:xapi_lrs_datenschutz erfassen.",
+   "story_ids": [
+    "US-E28-007",
+    "US-E17-004"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPL v3, keine weiteren Folgen.",
+   "upstream_option": "Upstream-Beitrag an davidpesce: Option 'gesalzenes Pseudonym als account.name'. Kein Fork.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz",
+   "doppelbewertung": {
+    "primaer": "kategorie-k05-reporting.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "mod_tincanlaunch",
+   "name": "xAPI Launch Link",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Einzelseite in dieser Sitzung nicht abgerufen",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "David Pesce / Andrew Downes",
+   "pflege": {
+    "letztes_release": "2023-04-14 (v1.63, API)",
+    "letzter_commit": "2026-08-07",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL laut PHP-Headern (85/85); gebündeltes TinCanPHP Apache-2.0",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 ohne komponentenspezifischen Treffer; ein eigener Suchlauf je Komponente ist nicht protokolliert. moodle.org/security und NVD gesperrt, daher nicht verifiziert"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "85/85 GPL-Header, 6 PHPUnit-Dateien, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Keine Kernfunktion für xAPI-Launch.",
+   "entscheidung": "D",
+   "begruendung": "Laut API keine 5.x-Unterstützung (letztes Release 2023). Keine Story verlangt xAPI-Launch; cmi5 (US-E17-005) ist der Standardweg. Ergänzung Prüfung: Der Code im Standard-Branch hat requires 2024100700 (4.5) und den letzten Commit vom 2026-08-07 (Evidenz-Skript 2026-11-14). Er wird also gepflegt, das Release im Verzeichnis ist aber veraltet (4.1). D bleibt, weil keine 5.x-Freigabe vorliegt.",
+   "story_ids": [
+    "US-E17-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_cmi5launch",
+   "name": "cmi5 Launch (ADL)",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "Nicht im API-Verzeichnis und nicht im Marketplace-Ausschnitt; keine Zahl",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "ADL Initiative (GitHub adlnet/Moodle-mod_cmi5launch)",
+   "pflege": {
+    "letztes_release": "1.1.0 (version.php 2025070116, nicht im API-Verzeichnis)",
+    "letzter_commit": "2026-03-18",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "Lizenzdatei Apache-2.0, PHP-Header GPL (73/73); gebündelt cmi5PHP (Apache-2.0)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine Treffer zu Sicherheitsmeldungen in WebSearch; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 ('moodle cmi5 plugin mod_cmi5launch github')"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Benötigt externen cmi5-Player (ADL-Prototyp) und LRS als zusätzliche Dienste (README laut WebSearch-Snippet).",
+   "codequalitaet": "73/73 GPL-Header, 0 PHPUnit-Dateien, 0 Behat, CI-Konfiguration vorhanden, requires 4.3 (Evidenz-Skript 2026-11-14, Nachtrag manueller Klon).",
+   "kern_ueberschneidung": "Kern unterstützt cmi5 nicht.",
+   "entscheidung": "D",
+   "begruendung": "Nicht im offiziellen Verzeichnis, keine deklarierte 5.x-Unterstützung, keine Tests, Prototyp-Player als Zusatzdienst. US-E17-005 ist Could/R3. Wiedervorlage R3.",
+   "story_ids": [
+    "US-E17-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Apache-2.0 ist mit GPLv3 kompatibel; Mischlizenz (Lizenzdatei Apache, Header GPL) vor Bündelung klären.",
+   "upstream_option": "Für R3: Zusammenarbeit mit ADL (Tests, 5.x-Freigabe, Player-Alternative) oder Beitrag zu einem Kern-cmi5-Vorschlag statt Eigenbau.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "logstore_caliper",
+   "name": "Caliper log store",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Einzelseite in dieser Sitzung nicht abgerufen",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "nicht verifiziert",
+   "pflege": {
+    "letztes_release": "2026-10-02 (5.1.4, API)",
+    "letzter_commit": "2026-01-13",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei); Composer-Abhängigkeiten LGPL/GPL",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 ohne komponentenspezifischen Treffer; ein eigener Suchlauf je Komponente ist nicht protokolliert. moodle.org/security und NVD gesperrt, daher nicht verifiziert"
+   },
+   "privacy_api": "fehlt",
+   "barrierefreiheit": "Keine Lernendenoberfläche.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "31/32 GPL-Header, 0 Tests, keine CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Keine Kernfunktion; IMS Caliper nicht in Stories gefordert.",
+   "entscheidung": "D",
+   "begruendung": "Kein Privacy Provider, nur 5.1, keine Tests. Keine Story verlangt Caliper.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "enrol_oneroster",
+   "name": "One Roster",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Einzelseite in dieser Sitzung nicht abgerufen",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (GitHub moodlehq/moodle-enrol_oneroster)",
+   "pflege": {
+    "letztes_release": "2021-01-20 (API, Reifegrad alpha)",
+    "letzter_commit": "2021-01-20",
+    "bewertung": "verwaist"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 ohne komponentenspezifischen Treffer; ein eigener Suchlauf je Komponente ist nicht protokolliert. moodle.org/security und NVD gesperrt, daher nicht verifiziert"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nur Admin-Einstellungen.",
+   "performance": "Synchronisation per geplantem Task; nicht gemessen.",
+   "codequalitaet": "125/125 GPL-Header, 15 PHPUnit-Dateien, CI; letzte Änderung 2021 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern hat keinen OneRoster-Import (nur CSV-Upload, LDAP, externe Datenbank).",
+   "entscheidung": "D",
+   "begruendung": "Alpha, keine 5.x-Unterstützung, seit 2021 unverändert, null_provider trotz Personendaten-Import. Nicht bündelbar. Funktion für US-E17-007 (Could/R2) über neu:enrol_oneroster12.",
+   "story_ids": [
+    "US-E17-007"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Vorzug vor Neubau: Übernahme der Pflege in Abstimmung mit Moodle HQ (Codebasis GPL v3, 15 Testdateien) und Aktualisierung auf OneRoster 1.2 und Moodle 5.x.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "webservice_restful",
+   "name": "RESTful protocol",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": 1311,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Catalyst IT",
+   "pflege": {
+    "letztes_release": "2025-05-27 (API)",
+    "letzter_commit": "2025-10-14",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 ohne komponentenspezifischen Treffer; ein eigener Suchlauf je Komponente ist nicht protokolliert. moodle.org/security und NVD gesperrt, daher nicht verifiziert"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Keine Oberfläche.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "8/8 GPL-Header, 1 PHPUnit-Datei, CI; version.php supported [402, 405] (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Überschneidung mit Kern webservice_rest.",
+   "entscheidung": "D",
+   "begruendung": "Laut API und version.php keine 5.x-Unterstützung. Kern-REST reicht; OpenAPI-Dokumentation über neu:tool_wsdoku.",
+   "story_ids": [
+    "US-E17-011"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_webhookengine",
+   "name": "Event Webhooks",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Einzelseite in dieser Sitzung nicht abgerufen",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "nicht verifiziert",
+   "pflege": {
+    "letztes_release": "2026-11-13 (1.1.0, API)",
+    "letzter_commit": "2026-11-13",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 ohne komponentenspezifischen Treffer; ein eigener Suchlauf je Komponente ist nicht protokolliert. moodle.org/security und NVD gesperrt, daher nicht verifiziert"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Admin-Oberfläche, nicht geprüft.",
+   "performance": "Versand vermutlich per Task oder Ereignisbeobachter; nicht gemessen.",
+   "codequalitaet": "62/62 GPL-Header, 17 PHPUnit-Dateien, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern hat keine ausgehenden Webhooks; Ereignis-API vorhanden.",
+   "entscheidung": "D",
+   "begruendung": "Technisch gut, aber keine Story verlangt ausgehende Webhooks; sehr jung (Version 1.1.0) und Maintainer nicht verifiziert. Wiedervorlage für Learnteq-Konnektoren (US-E17-014, R2) als Alternative zu Eigenbau.",
+   "story_ids": [
+    "US-E17-014"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Bei Bedarf Zusammenarbeit mit dem Maintainer statt eigener Webhook-Schicht.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_webhooks",
+   "name": "WebHooks",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Einzelseite in dieser Sitzung nicht abgerufen",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "valentineus (GitHub)",
+   "pflege": {
+    "letztes_release": "2026-10-02 (3.0.6, API)",
+    "letzter_commit": "2026-10-14",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 ohne komponentenspezifischen Treffer; ein eigener Suchlauf je Komponente ist nicht protokolliert. moodle.org/security und NVD gesperrt, daher nicht verifiziert"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "20/20 GPL-Header, 2 PHPUnit-Dateien, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Wie local_webhookengine.",
+   "entscheidung": "D",
+   "begruendung": "null_provider, obwohl Ereignisdaten mit Personenbezug an externe Endpunkte gehen können; keine Story.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_zoom",
+   "name": "Zoom meeting",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": 10648,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Community (GitHub jrchamp/moodle-mod_zoom, ursprünglich UCLA)",
+   "pflege": {
+    "letztes_release": "2026-11-06 (v5.5.2, API)",
+    "letzter_commit": "2026-11-06",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 ('mod_zoom moodle plugin security vulnerability CVE'): keine CVE mit Bezug zu mod_zoom; moodle.org/security und NVD gesperrt"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Moodle-Seite über Theme; Meeting selbst im Zoom-Client außerhalb des Einflussbereichs. Einschätzung.",
+   "performance": "API-Aufrufe zu Zoom beim Anlegen und Synchronisieren per Task; nicht gemessen.",
+   "codequalitaet": "65/65 GPL-Header, 7 PHPUnit-Dateien, 1 Behat-Feature, CI, keine CDN-Verweise (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern-BBB deckt synchrone Lehre ab.",
+   "entscheidung": "D",
+   "begruendung": "Entscheidung identisch mit K03: technisch bündelbar, setzt aber den proprietären US-Dienst Zoom voraus (Datenübermittlung außerhalb DE/EU). Für US-E17-010 (Could/R2) kein Teil des Basispakets; Kunden mit Zoom-Lizenz können es bewusst selbst installieren, wenn die Steuerkonsole Einwilligung und Protokoll (AK2) bereitstellt. Offener Punkt.",
+   "story_ids": [
+    "US-E17-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Keine; bei Nachfrage als separat installierbares, nicht gebündeltes Paket dokumentieren.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k03-kommunikation-termine.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "mod_jitsi",
+   "name": "Jitsi",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": 3407,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Sergio Comerón (GitHub sergiocomeron/moodle-mod_jitsi)",
+   "pflege": {
+    "letztes_release": "2026-11-08 (5.5.1, API)",
+    "letzter_commit": "2026-11-08",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei); gebündelter Google API Client",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "CVE-2021-26812: XSS in sessionpriv.php, Versionen 2.7 bis 2.8.3, CVSS 3.1 6.1 (Sekundärquelle). Aktuelle Version nicht betroffen (Annahme).",
+    "quelle": "https://cxsecurity.com/cveshow/CVE-2021-26812 ; https://dbugs.ptsecurity.com/vulnerability/PT-2021-17145 (WebSearch 2026-11-14)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Jitsi-Iframe; Einschätzung: mittel.",
+   "performance": "Last beim Jitsi-Server; nicht gemessen.",
+   "codequalitaet": "163/163 GPL-Header, 13 PHPUnit-Dateien, 4 Behat-Features, CI; CDN-Verweis ajax.googleapis.com in classes/local/session.php (Zeilen 449, 670) (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern-BBB deckt synchrone Lehre ab.",
+   "entscheidung": "D",
+   "begruendung": "Entscheidung identisch mit K03: CDN-Verweis (jQuery von ajax.googleapis.com) und Google-API-Client (YouTube-Streaming); kein Mehrwert gegenüber Kern-BBB.",
+   "story_ids": [
+    "US-E09-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "CDN-Verweis als Pull Request an den Maintainer melden (lokales jQuery des Kerns nutzen).",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k03-kommunikation-termine.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "mod_msteams",
+   "name": "MS Teams Meeting",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": 1724,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Center for Learning Management (GitHub)",
+   "pflege": {
+    "letztes_release": "2025-06-11 (1.6, API)",
+    "letzter_commit": "2025-10-07",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL laut PHP-Headern (23/23), keine Lizenzdatei",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 ohne komponentenspezifischen Treffer; ein eigener Suchlauf je Komponente ist nicht protokolliert. moodle.org/security und NVD gesperrt, daher nicht verifiziert"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "23/23 GPL-Header, 0 Tests, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Verlinkung über Kern mod_url möglich.",
+   "entscheidung": "D",
+   "begruendung": "Entscheidung identisch mit K03: nur 5.0, keine Tests, proprietärer US-Dienst.",
+   "story_ids": [
+    "US-E17-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k03-kommunikation-termine.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "local_o365",
+   "name": "Microsoft 365 Integration",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": 7490,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Microsoft / Enovation",
+   "pflege": {
+    "letztes_release": "2026-11-05 (5.3.0, API)",
+    "letzter_commit": "2026-11-05",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Lizenzdatei); gebündelt DataTables (MIT)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "CVE-2026-54733: Authentifizierungs-Bypass durch ungeprüfte JWT-Signatur am Teams-SSO-Endpunkt /local/o365/sso_login.php, CVSS 4.0 9.3 (kritisch), behoben in 4.5.6, 5.0.5, 5.1.1, veröffentlicht 2026-07-16 (Sekundärquellen). Advisory GHSA-hqjh-93qv-47v5. Aktuelle Version 5.3.0 vermutlich nicht betroffen (Annahme). Prüfung 2026-11-14: osv.dev-API und GitHub-Advisory-Seite aus dieser Umgebung gesperrt (403), CVE daher nur über die genannten Sekundärquellen belegt, nicht unabhängig verifiziert.",
+    "quelle": "https://stack.watch/vuln/CVE-2026-54733/ ; https://osv.dev/vulnerability/CVE-2026-54733 (WebSearch 2026-11-14)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Umfangreiche Admin- und Teams-Tab-Seiten; teams_tab.php lädt jQuery direkt von code.jquery.com. Einschätzung: nicht geprüft.",
+   "performance": "Synchronisations-Tasks (Nutzer, Kohorten, Kurse, Kalender) zu Microsoft Graph; Last abhängig vom Umfang, nicht gemessen.",
+   "codequalitaet": "158/158 GPL-Header, 17 PHPUnit-Dateien, CI; CDN-Verweis code.jquery.com in teams_tab.php und teams_tab_configuration.php (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Teilweise Kern: repository_onedrive, auth_oauth2 mit Microsoft-Dienst.",
+   "entscheidung": "D",
+   "begruendung": "Großer Funktionsumfang mit Datenübermittlung an Microsoft (US-Cloud), kritische CVE 2026 in der Teams-SSO-Funktion, CDN-Verweis. Widerspricht Hosting DE/EU und US-E17-013 (Won't). Für US-E17-010 nicht nötig.",
+   "story_ids": [
+    "US-E17-010",
+    "US-E17-013"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Keine; CDN-Verweis ggf. an Microsoft melden.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_microsoft",
+   "name": "Microsoft Block",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": 3147,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Microsoft / Enovation",
+   "pflege": {
+    "letztes_release": "2026-11-05 (5.3.0, API)",
+    "letzter_commit": "2026-11-05",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: CVE-2026-54733 betrifft local_o365, nicht diese Komponente; sonst keine Treffer, nicht verifiziert"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "16/16 GPL-Header, 0 Tests, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Nicht im Kern; Teil der Microsoft-365-Suite.",
+   "entscheidung": "D",
+   "begruendung": "Nur mit local_o365 nutzbar; null_provider, keine Tests.",
+   "story_ids": [
+    "US-E17-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "repository_office365",
+   "name": "Microsoft 365 Repository",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": 3093,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Microsoft / Enovation",
+   "pflege": {
+    "letztes_release": "2026-11-05 (5.3.0, API)",
+    "letzter_commit": "2026-11-05",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: CVE-2026-54733 betrifft local_o365, nicht diese Komponente; sonst keine Treffer, nicht verifiziert"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "19/19 GPL-Header, 0 Tests, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Nicht im Kern; Teil der Microsoft-365-Suite.",
+   "entscheidung": "D",
+   "begruendung": "US-Cloud-Speicher, durch US-E17-013 (Won't) ausgeschlossen; benötigt local_o365. Kern-repository_onedrive steht Kunden zur bewussten Aktivierung offen.",
+   "story_ids": [
+    "US-E17-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tiny_teamsmeeting",
+   "name": "Teams Meeting (TinyMCE)",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Einzelseite in dieser Sitzung nicht abgerufen",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Microsoft / Enovation",
+   "pflege": {
+    "letztes_release": "2026-11-05 (5.3.0, API)",
+    "letzter_commit": "2026-11-05",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: CVE-2026-54733 betrifft local_o365, nicht diese Komponente; sonst keine Treffer, nicht verifiziert"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "42/42 GPL-Header, 2 PHPUnit-Dateien, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Nicht im Kern; Teil der Microsoft-365-Suite.",
+   "entscheidung": "D",
+   "begruendung": "Fügt Teams-Meeting-Links in den Editor ein; proprietärer US-Dienst, Story US-E17-010 ist Could/R2 und verlangt Einwilligungsdialog, den das Plugin nicht bietet.",
+   "story_ids": [
+    "US-E17-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "atto_teamsmeeting",
+   "name": "Teams Meeting (Atto)",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": 3151,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Microsoft / Enovation",
+   "pflege": {
+    "letztes_release": "2026-11-05 (4.5.9, API)",
+    "letzter_commit": "2026-11-05",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: CVE-2026-54733 betrifft local_o365, nicht diese Komponente; sonst keine Treffer, nicht verifiziert"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "44/44 GPL-Header, 2 PHPUnit-Dateien, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Nicht im Kern; Teil der Microsoft-365-Suite.",
+   "entscheidung": "D",
+   "begruendung": "Entscheidung identisch mit K03: keine 5.x-Unterstützung laut API, Atto nicht im Kern 5.3.",
+   "story_ids": [
+    "US-E17-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k03-kommunikation-termine.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "theme_boost_o365teams",
+   "name": "Microsoft 365 Teams Theme",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": 2322,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Microsoft / Enovation",
+   "pflege": {
+    "letztes_release": "2026-11-05 (5.3.0, API)",
+    "letzter_commit": "2026-11-05",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14: CVE-2026-54733 betrifft local_o365, nicht diese Komponente; sonst keine Treffer, nicht verifiziert"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "12/12 GPL-Header, 0 Tests, keine Lizenzdatei, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Nicht im Kern; Teil der Microsoft-365-Suite.",
+   "entscheidung": "D",
+   "begruendung": "Entscheidung identisch mit K01: eigenes Theme gesetzt; Teams-Einbettung nicht Ziel.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "keine (nicht gebündelt)",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k01-kursformate-navigation.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "tool_objectfs",
+   "name": "Object storage file system",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": 2021,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Catalyst IT",
+   "pflege": {
+    "letztes_release": "2026-11-06 (2026041013, API)",
+    "letzter_commit": "2026-11-06",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL (Header 126/126 PHP-Dateien; Lizenzdatei: keine); S3-Treiber nutzt das AWS SDK for PHP des Moodle-Kerns (laut README ab Moodle 4.4), keine Abhängigkeit von local_aws",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 laut K08 (keine Komponentenbezüge gefunden); nicht verifiziert"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Keine Lernendenoberfläche.",
+   "performance": "Verlagert Dateien in S3-kompatiblen Objektspeicher; Last und Latenz abhängig vom Speicheranbieter (Annahme).",
+   "codequalitaet": "126/126 GPL-Header, 20 PHPUnit-Dateien, 0 Behat-Features, CI, keine CDN-Verweise; Drittbibliotheken Azure Blob Storage stream wrapper und Swift storage stream wrapper ohne Lizenzangabe in thirdpartylibs.xml (Evidenz-Skript 2026-11-14); version.php supported [404, 503] (GitHub, Abruf 2026-11-14).",
+   "kern_ueberschneidung": "Kern-File-API mit Erweiterungspunkt für alternative Dateisysteme; Kern repository_s3 ist nur Dateiquelle, kein Speicher-Backend.",
+   "entscheidung": "B",
+   "begruendung": "Entscheidung identisch mit K08 (B, nicht MVP, Betriebskomponente ohne Story). Kriterien erfüllt: kostenlos, 5.0 bis 5.3 laut API, aktiv (Release 2026-11-06), null_provider (vertretbar, reine Speicherebene, Inhalte bleiben in der File API), keine CDN-Verweise. Korrektur Prüfung: Der S3-Treiber braucht auf 5.x kein local_aws; laut README von tool_objectfs ist das AWS SDK ab Moodle 4.4 im Kern, version.php deklariert keine Abhängigkeit (GitHub, Abruf 2026-11-14, siehe K08). Azure- und Swift-Treiber benötigen local_azure_storage bzw. local_openstack und sind nicht freizugeben; nur der S3-Treiber mit S3-kompatiblem Speicher in DE/EU. Infrastruktur-ADR entscheidet.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL v3; AWS SDK for PHP ist Teil des Moodle-Kerns (Apache-2.0, GPLv3-kompatibel), keine zusätzliche Bündelung. Azure- und Swift-Wrapper ohne Lizenzangabe in thirdpartylibs.xml (Metadatenmangel, laut K08 GPL-Header im Dateikopf).",
+   "upstream_option": "Mit Catalyst IT zusammenarbeiten: Lizenzangaben in thirdpartylibs.xml als Upstream-PR ergänzen; kein Fork. Ein PR für local_aws ist für 5.x nicht nötig.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz",
+   "doppelbewertung": {
+    "primaer": "kategorie-k08-admin-tools.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "local_aws",
+   "name": "Amazon's SDK for PHP",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": 2016,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Catalyst IT",
+   "pflege": {
+    "letztes_release": "2024-05-08 (API)",
+    "letzter_commit": "2026-07-14",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "AWS SDK Apache-2.0, Moodle-Wrapper GPL",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 laut K08; nicht verifiziert"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Keine Oberfläche.",
+   "performance": "Bibliothek; nicht gemessen.",
+   "codequalitaet": "10/2828 PHP-Dateien mit GPL-Header (überwiegend SDK-Code), 3 PHPUnit-Dateien, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "AWS SDK for PHP ist ab Moodle 4.4 im Kern (laut README tool_objectfs; Kern-Plugins sms/gateway/aws und ai/provider/awsbedrock in kern-plugins-moodle-5.3.1.txt stützen das).",
+   "entscheidung": "D",
+   "begruendung": "Entscheidung identisch mit K08: keine 5.x-Deklaration laut API (letztes Release 2024-05-08). Auch als Abhängigkeit von tool_objectfs nicht nötig, weil das AWS SDK laut README von tool_objectfs ab Moodle 4.4 im Kern liegt. Nicht bündeln.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Apache-2.0 ist GPLv3-kompatibel.",
+   "upstream_option": "Keine nötig (SDK im Kern ab 4.4).",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k08-admin-tools.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "neu:local_integrationsstatus",
+   "name": "Integrationsübersicht mit Statusprüfung (Teil der Steuerkonsole)",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": "n/a",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security Review, Capability- und sesskey-Prüfung nach E19 vor Release.",
+    "quelle": "Empfehlung"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Ziel WCAG 2.2 AA, Status nicht nur farblich (US-E17-012/AK1); Prüfung mit axe-core und Screenreader. Planung.",
+   "performance": "Statusprüfungen per geplantem Task und Cache, keine Live-Prüfung im Seitenaufruf (Planung).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, moodle-plugin-ci über die Versionsmatrix 5.0 bis 5.3 (US-E29-006).",
+   "kern_ueberschneidung": "Kern core_check liefert Prüfrahmen, aber keine Integrationsübersicht mit Standort und Alarm.",
+   "entscheidung": "C",
+   "begruendung": "Should/MVP US-E17-012 und Must/MVP US-E17-008 (Standortnachweis BBB) deckt weder Kern noch ein Drittplugin. Inhalt: Registrierungspunkt je Integration (BBB, LTI-Tools, LRS, Nextcloud, Collabora, Konnektoren), Verbindungstest mit Ursache in höchstens 10 s, Serverstandort, Alarm nach 15 min Ausfall, Export an Monitoring (E23). Aufwand 14 PT (Schätzung). Baut auf neu:local_steuerkonsole (K08) auf, keine zweite Konsole. Ergänzung Prüfung (Empfehlung): Der Serverstandort ist als deklarierte und vom SaaS-Betrieb gepflegte Angabe zu führen, ggf. mit Abgleich gegen eine selbst gepflegte IP-Bereichsliste. Keine GeoIP-Datenbank eines Drittanbieters bündeln, weil deren Lizenz (z. B. GeoLite2) nicht GPL-kompatibel sein kann (Annahme, nicht verifiziert). Auch kein externer Geolokalisierungsdienst, wegen der Vorgabe \"keine externen Dienste\".",
+   "story_ids": [
+    "US-E17-012",
+    "US-E17-008",
+    "US-E17-004"
+   ],
+   "aufwand_pt": 14,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigenentwicklung unter GPL v3, Veröffentlichung als Open Source.",
+   "upstream_option": "Moodle-Kern hat mit core_check (Status- und Sicherheitsprüfungen) einen Erweiterungspunkt; Prüfungen als check-Klassen umsetzen und generische Teile (z. B. BBB-Erreichbarkeit) als Upstream-Beitrag anbieten.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:tool_wsdoku",
+   "name": "Web-Service-Dokumentation und OpenAPI-Generator für die Plugin-Suite",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": "n/a",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security Review, Capability- und sesskey-Prüfung nach E19 vor Release.",
+    "quelle": "Empfehlung"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Ziel WCAG 2.2 AA, Status nicht nur farblich (US-E17-012/AK1); Prüfung mit axe-core und Screenreader. Planung.",
+   "performance": "Statusprüfungen per geplantem Task und Cache, keine Live-Prüfung im Seitenaufruf (Planung).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, moodle-plugin-ci über die Versionsmatrix 5.0 bis 5.3 (US-E29-006).",
+   "kern_ueberschneidung": "Kern liefert external-Funktionen und Token-Dienste, aber keine OpenAPI für klassische Funktionen (Annahme, nicht verifiziert).",
+   "entscheidung": "C",
+   "begruendung": "Must/MVP US-E17-011: automatisch erzeugte OpenAPI-Beschreibung aus den external-Funktionsdefinitionen, CI-Prüfung auf 0 undokumentierte Funktionen, Deprecation-Kennzeichnung über einen LTS-Zyklus, einheitlicher Fehler 'Modul deaktiviert'. Kein Drittplugin vorhanden (webservice_restful ohne 5.x). Aufwand 15 PT (Schätzung), davon ca. 5 PT CI-Regel.",
+   "story_ids": [
+    "US-E17-011"
+   ],
+   "aufwand_pt": 15,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigenentwicklung unter GPL v3, Veröffentlichung als Open Source.",
+   "upstream_option": "Zuerst prüfen, ob die Kern-OpenAPI der Routing-Schicht (Annahme, seit 4.5) reicht; Generator für klassische external-Funktionen als Upstream-Beitrag an Moodle HQ statt Insellösung.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:xapi_lrs_datenschutz",
+   "name": "Datenschutz-Ergänzung für die xAPI-Brücke (Pseudonym, Standortbestätigung, Audit)",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": "n/a",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security Review, Capability- und sesskey-Prüfung nach E19 vor Release.",
+    "quelle": "Empfehlung"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Ziel WCAG 2.2 AA, Status nicht nur farblich (US-E17-012/AK1); Prüfung mit axe-core und Screenreader. Planung.",
+   "performance": "Statusprüfungen per geplantem Task und Cache, keine Live-Prüfung im Seitenaufruf (Planung).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, moodle-plugin-ci über die Versionsmatrix 5.0 bis 5.3 (US-E29-006).",
+   "kern_ueberschneidung": "logstore_xapi deckt Versand und Wiederholung ab, Datenschutzregeln fehlen.",
+   "entscheidung": "C",
+   "begruendung": "Should/MVP US-E28-007 AK2 und AK4 sowie US-E17-004 AK3 werden von logstore_xapi nicht erfüllt: mandantenspezifisches gesalzenes Pseudonym als Actor, Bestätigung von Standort und AV-Vertrag mit Drittland-Warnung, Audit-Log beim Aktivieren von Klarnamen, Anzeige offener Statements. Zusätzlich ADR-0007: Aktivierung des LRS-Versands nur mit dokumentierter Freigabe (Rechtsgrundlage, Datum, Verantwortlicher). Ob failedloglifetime die 7-Tage-Pufferung (AK3) abdeckt, ist in Phase 3 zu prüfen. Aufwand 10 PT (Schätzung; vorher 8 PT): Pseudonym-Option als Upstream-Patch ca. 3 PT, Bestätigungsdialog mit Drittland-Warnung und Audit ca. 3 PT, ADR-0007-Freigabe ca. 1 PT, Privacy Provider für Audit- und Freigabedaten sowie PHPUnit/Behat ca. 3 PT.",
+   "story_ids": [
+    "US-E28-007",
+    "US-E17-004"
+   ],
+   "aufwand_pt": 10,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigenentwicklung unter GPL v3, Veröffentlichung als Open Source.",
+   "upstream_option": "Pseudonym-Option als Pull Request an logstore_xapi (davidpesce); Bestätigung und Audit als kleines lokales Plugin, das logstore_xapi-Einstellungen verwaltet, ohne Fork.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:enrol_oneroster12",
+   "name": "OneRoster-1.2-Synchronisation",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": "n/a",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security Review, Capability- und sesskey-Prüfung nach E19 vor Release.",
+    "quelle": "Empfehlung"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Ziel WCAG 2.2 AA, Status nicht nur farblich (US-E17-012/AK1); Prüfung mit axe-core und Screenreader. Planung.",
+   "performance": "Statusprüfungen per geplantem Task und Cache, keine Live-Prüfung im Seitenaufruf (Planung).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, moodle-plugin-ci über die Versionsmatrix 5.0 bis 5.3 (US-E29-006).",
+   "kern_ueberschneidung": "Kern hat keinen OneRoster-Import.",
+   "entscheidung": "C",
+   "begruendung": "Could/R2 US-E17-007, kein bündelbares Plugin (enrol_oneroster alpha, 2021, ohne 5.x). Aufwand 20 PT (Schätzung) bei Weiterentwicklung von enrol_oneroster; Neubau geschätzt 30 PT. Nicht MVP. Ergänzung Prüfung: Die Basis ist ein Alpha-Stand von 2021 ohne 5.x und mit null_provider trotz Import von Personendaten. Ein vollständiger Privacy Provider, OneRoster 1.2 und 4 bis 5 übersprungene Moodle-Hauptversionen machen die Schätzung unsicher (Spanne 20 bis 30 PT, Schätzung). Deshalb ist das Risiko hoch.",
+   "story_ids": [
+    "US-E17-007"
+   ],
+   "aufwand_pt": 20,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Eigenentwicklung unter GPL v3, Veröffentlichung als Open Source.",
+   "upstream_option": "Bevorzugt: Pflegeübernahme bzw. Weiterentwicklung von moodlehq/moodle-enrol_oneroster in Abstimmung mit Moodle HQ statt Neubau.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "neu:local_learnteq_konnektoren",
+   "name": "Konnektor-Rahmen für Learnteq-Vorhaben (je Vorhaben ein Plugin)",
+   "kategorie": "Integrationen und offene Standards",
+   "installationen": {
+    "wert": null,
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq",
+   "pflege": {
+    "letztes_release": "n/a",
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security Review, Capability- und sesskey-Prüfung nach E19 vor Release.",
+    "quelle": "Empfehlung"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Ziel WCAG 2.2 AA, Status nicht nur farblich (US-E17-012/AK1); Prüfung mit axe-core und Screenreader. Planung.",
+   "performance": "Statusprüfungen per geplantem Task und Cache, keine Live-Prüfung im Seitenaufruf (Planung).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, moodle-plugin-ci über die Versionsmatrix 5.0 bis 5.3 (US-E29-006).",
+   "kern_ueberschneidung": "Kern hat Ereignis-API und Web Services als Basis, keine Konnektoren.",
+   "entscheidung": "C",
+   "begruendung": "Should/R2 US-E17-014: entkoppelte Konnektoren nur über E28-Erweiterungspunkte und Web Services, eigenes Flag, Ausfall ohne Verzögerung über 100 ms, rückstandsfreie Deinstallation. Aufwand 10 PT für Rahmen und ersten Konnektor, je weiterer Konnektor ca. 5 PT (Schätzung). Nicht MVP.",
+   "story_ids": [
+    "US-E17-014"
+   ],
+   "aufwand_pt": 10,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Eigenentwicklung unter GPL v3, Veröffentlichung als Open Source.",
+   "upstream_option": "Ausgehende Ereignisse ggf. über local_webhookengine (Zusammenarbeit mit Maintainer) statt eigener Webhook-Schicht; Entscheidung R2.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  }
+ ],
+ "eigenentwicklungen_begruendung": "Fünf Eigenentwicklungen: drei für Must/Should-Stories im MVP ohne Kern- oder Plugin-Abdeckung (Integrationsübersicht US-E17-012/US-E17-008, OpenAPI-Dokumentation US-E17-011, Datenschutzregeln der xAPI-Brücke US-E28-007), zwei für R2 (OneRoster US-E17-007, Learnteq-Konnektoren US-E17-014). Summe 69 PT (Schätzung, nach Prüfung 2026-11-14; vorher 67 PT), davon MVP 39 PT. QTI-Import/-Export (US-E17-006) ist bereits in K04 als neu:qformat_qti erfasst und wird hier nicht doppelt geführt. Bei allen Einträgen hat Upstream-Beitrag oder Pflegeübernahme Vorrang vor Fork oder Neubau.",
+ "offene_punkte": [
+  "US-E17-010 (Teams/Zoom, Could/R2): mod_zoom und Microsoft-Plugins sind D (konsistent mit K03). Entscheidung des Auftraggebers nötig, ob Kunden diese als nicht gebündelte Pakete selbst installieren dürfen; dann braucht die Steuerkonsole Einwilligungsdialog und Protokoll (AK2). Sonst Story auf Won't setzen.",
+  "LTI (US-E17-001): Dynamic Registration, Deep Linking, Protokollierung abgelehnter Launches (AK4) und IMS-Zertifizierung für 5.0 und 5.3 im Kern verifizieren (Quellen gesperrt); angekündigte Umstellung von LTI auf ein Kern-Subsystem in 5.x prüfen.",
+  "SCORM (US-E17-002): Referenzsatz von 10 Paketen in Phase 3 testen, insbesondere SCORM 2004 Sequencing.",
+  "Kern-OpenAPI (Routing-Schicht) auf Eignung für US-E17-011 prüfen, bevor neu:tool_wsdoku gebaut wird.",
+  "mod_collabora und assignsubmission_collabora: Standard-Branch master veraltet, Code nur in Branch main; vor Bündelung mit Learnweb klären und Installationszahl auf marketplace.moodle.com nachtragen (in dieser Sitzung nicht abgerufen).",
+  "Installationszahlen für Plugins außerhalb der Top 192 (logstore_xapi, mod_collabora, tiny_teamsmeeting, local_webhookengine u. a.) nicht verifiziert.",
+  "Collabora-Online- bzw. CODE-Server und Matrix-Homeserver als SaaS-Dienste in DE: Betriebsaufwand und Lizenz (MPL-2.0 Annahme) in Phase 3 bewerten.",
+  "mod_cmi5launch: Lizenzlage (Lizenzdatei Apache-2.0, Header GPL) und Bedarf eines externen cmi5-Players vor R3 klären.",
+  "Sicherheitshistorie aller Plugins nur über Sekundärquellen; Moodle Security Advisories und NVD nicht abrufbar.",
+  "US-E17-005 (cmi5, Could/R3) ist derzeit nicht abgedeckt, beide Kandidaten sind D. Vor R3 entscheiden: Zusammenarbeit mit ADL (mod_cmi5launch) oder C mit Aufwandsschätzung. Die Story setzt US-E28-007 voraus.",
+  "H5P-Hub-Abruf (Kern-Task) und mögliche voreingestellte BBB-Testserver-Zugangsdaten in Phase 3 verifizieren und im SaaS-Preset abschalten (Vorgabe keine externen Dienste).",
+  "CVE-2026-54733 (local_o365) nur über Sekundärquellen belegt; osv.dev und GitHub Advisories liefern aus dieser Umgebung 403."
+ ],
+ "pruefung": {
+  "geprueft_am": "2026-11-14",
+  "korrekturen": [
+   "tool_migratehvp2h5p: privacy_api 'fehlt' war ohne Evidenz und falsch; laut evidenz-k08-admin-tools.json (Evidenz-Skript 2026-11-14) null_provider. Lizenz (Lizenzdatei GPL-3.0, Header 11/11), letzter Commit 2025-09-30 und Codequalität aus dieser Evidenz nachgetragen; Entscheidung D bleibt.",
+   "tool_objectfs: Begründung, Lizenz, Lizenzfolgen und Upstream-Option enthielten die in K08 bereits widerlegte Annahme, der S3-Treiber brauche local_aws (ohne 5.x). Laut README und version.php (GitHub, Abruf 2026-11-14) nutzt objectfs ab 4.4 das AWS SDK des Kerns. Korrigiert und an K08 angeglichen; Drittbibliotheken ohne Lizenzangabe in codequalitaet ergänzt. B bleibt.",
+   "local_aws: Begründung 'nur als Abhängigkeit von tool_objectfs relevant' und Upstream-Option '5.x-Deklaration anfragen' korrigiert; das Plugin wird auch für tool_objectfs nicht gebraucht (konsistent mit K08). D bleibt.",
+   "installationen.art bei 14 Einträgen von 'Primärquelle Moodle Marketplace (aus popularitaet.json)' auf 'Primärquelle Moodle Marketplace' vereinheitlicht wie in K01 bis K09 (Methodik popularitaet-methodik.md). Alle 14 Zahlen stimmen mit popularitaet.json überein. Abweichung von der Schema-Aufzählung 'Sekundärquelle|nicht verifiziert' bleibt projektweit offener Punkt.",
+   "sicherheit.quelle bei 12 Einträgen (mod_hvp, assignsubmission_collabora, mod_collaborativefolders, assignsubmission_tipnc, mod_onlyofficeeditor, mod_tincanlaunch, logstore_caliper, enrol_oneroster, webservice_restful, local_webhookengine, local_webhooks, mod_msteams) nannte als Beleg den Suchbegriff für mod_zoom; durch ehrliche Angabe ersetzt (kein komponentenspezifischer Suchlauf protokolliert, nicht verifiziert).",
+   "local_o365: CVE-2026-54733 konnte nicht gegengeprüft werden (api.osv.dev und github.com/advisories liefern 403); Vermerk ergänzt. D bleibt, Begründung trägt auch ohne CVE (US-Cloud, CDN-Verweis code.jquery.com laut Evidenz).",
+   "logstore_xapi: Bezug zu ADR-0007 fehlte. Ergänzt, dass der LRS-Versand ab Werk aus ist und nur nach dokumentierter Freigabe aktiviert wird. B und MVP bleiben.",
+   "neu:xapi_lrs_datenschutz: Aufwand von 8 auf 10 PT (Schätzung) erhöht. Die ADR-0007-Freigabe, der Privacy Provider für die eigenen Audit-Daten und die Tests waren in 8 PT nicht enthalten. Aufschlüsselung in der Begründung. C-Summe 67 auf 69 PT, MVP-Anteil 37 auf 39 PT.",
+   "neu:enrol_oneroster12: Risiko von mittel auf hoch gesetzt (Alpha-Basis von 2021, null_provider trotz Personendaten, OneRoster 1.2). Aufwand 20 PT bleibt, Spanne 20 bis 30 PT als Schätzung vermerkt.",
+   "neu:local_integrationsstatus: Hinweis zur Umsetzung des Standortnachweises ergänzt (keine GeoIP-Datenbank oder Geolokalisierungsdienste Dritter). Aufwand 14 PT ist als Schätzung plausibel und bleibt.",
+   "mod_h5pactivity: Den ausgehenden Abruf von Inhaltstypen vom H5P-Hub als zu prüfende Annahme ergänzt (Vorgabe: keine externen Dienste/Tracker). A bleibt.",
+   "mod_bigbluebuttonbn: Prüfauftrag zu möglichen voreingestellten externen Testserver-Zugangsdaten ergänzt. A bleibt.",
+   "repository_nextcloud: Zuordnung zur Won't-Story US-E17-013 erläutert (nur AK2: US-Repositories ab Werk aus). Kein Widerspruch.",
+   "mod_tincanlaunch: Fakt ergänzt, dass der Code gepflegt wird (requires 4.5, Commit 2026-08-07), das Verzeichnis-Release aber veraltet ist. D bleibt.",
+   "Ohne Änderung geprüft: Versionen 5.x, Bezahlstatus, letztes Release, Privacy-Status und Lizenz aller 26 gescannten Drittplugins stimmen mit evidenz-k10-integrationen.json und plugin-verzeichnis.tsv überein. Keine B-Entscheidung verstößt gegen die Regeln (alle kostenlos, GPL-kompatibel, 5.0 bis 5.3, Provider vorhanden, keine CDN-Verweise). Alle A-Kernkomponenten stehen in kern-plugins-moodle-5.3.1.txt; auth_oidc ist A, weil der Kern-Weg auth_oauth2 die Funktion abdeckt (konsistent mit K07). Alle 23 Story-IDs existieren. Alle Must-MVP-Stories aus E17 sind abgedeckt (001, 002, 003, 008, 011). Keine KI-Funktion, kein Widerspruch zu ADR-0008. Verteilung unverändert: A 8, B 4, C 5, D 22."
+  ],
+  "vollstaendigkeitspruefung": [
+   "mod_h5pactivity: US-E03-005 ergänzt (A).",
+   "Als Doppelbewertung markiert (Feld doppelbewertung, Primärbewertung in früherer Kategorie): mod_bigbluebuttonbn, communication_matrix, auth_oidc, mod_hvp, tool_migratehvp2h5p, logstore_xapi, mod_zoom, mod_jitsi, mod_msteams, atto_teamsmeeting, theme_boost_o365teams, tool_objectfs, local_aws."
+  ]
+ }
+}

@@ -1,0 +1,445 @@
+{
+  "produkt": "D2L Brightspace (inkl. Creator+, Lumi, Brightspace Pulse, Course Merchant)",
+  "hersteller": "D2L Corporation (D2L Inc.)",
+  "sitz": "Kitchener, Ontario, Kanada (nicht verifiziert)",
+  "zielmarkt": "Hochschulen, Schulen (K-12) und Unternehmen (Corporate Learning) weltweit, mit eigener EU-Präsenz (D2L Europe Ltd, D2L EU B.V.). Zielmarktbeschreibung teilweise Annahme.",
+  "stand": "2026-11-14",
+  "kurzprofil": "Fakten: Brightspace ist eine proprietäre SaaS-Lernplattform mit individuell vereinbarten Preisen. Das KI-Portfolio heißt Lumi (Lumi Pro für Lehrende, Lumi Tutor, Lumi Chat, Lumi Feedback, angekündigt Learner Mode und Lumi Remix). Zur Konferenz Fusion 2026 (Juli 2026) wurden KI-gestützte Inhaltserstellung, CreateSpace als Content-Hub und eine überarbeitete H5P-Erfahrung angekündigt. Barrierefreiheit ist durch einen auditorgeprüften ACR (WCAG 2.2, Section 508, EN 301 549, Stand 31.03.2026) dokumentiert; Subprozessorenlisten werden monatlich versioniert veröffentlicht. Bewertung: Der funktional und regulatorisch am besten dokumentierte proprietäre Wettbewerber im Hochschul- und Unternehmensmarkt; Schwächen liegen bei Lizenz (kein Open Source), Preistransparenz und Partner-White-Label.",
+  "kriterien": {
+    "K01": {
+      "bewertung": null,
+      "befund": "nicht verifiziert. Für die Bedienoberfläche lagen keine abrufbaren Herstellerdokumente oder Bewertungsdaten vor.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K02": {
+      "bewertung": 4,
+      "befund": "Fakt: Fusion 2026: KI-gestützte Anpassung und Übersetzung bestehender Materialien, Anwendung von Creator+-Elementen, Lumi Remix (z. B. Foliensatz zu Modul), CreateSpace als Content-Management-Hub, schnellere interaktive Inhaltserstellung und überarbeitete H5P-Erfahrung. Creator+ hat einen eigenen ACR mit WCAG 2.2 AAA (Mai 2026). Ein Analyst bezeichnet die Herstellerangabe von 50 % kürzerer Kurserstellungszeit als unbelegt. Hinweis zur Prüftiefe: Herstellerseite war nicht direkt abrufbar; Aussage beruht auf dem veröffentlichten Auszug der Quelle und ist nicht vollständig geprüft.",
+      "staerken": [
+        "Creator+ mit interaktiven Elementen",
+        "H5P integriert",
+        "KI-Umwandlung bestehender Materialien"
+      ],
+      "schwaechen": [
+        "Teile erst als Beta ab September 2026",
+        "Effizienzversprechen nicht unabhängig belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.d2l.com/newsroom/d2l-announces-new-ai-enhanced-content-creation-and-personalized-learning-at-fusion-2026/",
+          "titel": "D2L Announces New AI-Enhanced Content Creation and Personalized Learning at Fusion 2026",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/blog/in-case-you-missed-it-product-highlights-from-fusion-2026/",
+          "titel": "In case you missed it: Product highlights from Fusion 2026",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://onedtech.philhillaa.com/p/d2l-fusion-conference-notes-2026",
+          "titel": "D2L Fusion conference notes 2026 (Analystenbericht)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/wp-content/uploads/2024/06/Brightspace-Creator-WCAG-2.2-AAA-May-2026-Accessibiilty-Conformance-Report.pdf",
+          "titel": "Brightspace Creator WCAG 2.2 AAA May 2026 Accessibility Conformance Report",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K03": {
+      "bewertung": 3,
+      "befund": "Fakt: App Brightspace Pulse (iOS/Android); Offline-Nutzung für PDF- und MP4-Dateien (laut Hersteller-KB auch Brightspace-Capture-Medien) über 'Make available offline'; Dateien können nicht in anderen Apps geöffnet werden. Andere Formate (DOCX, PPTX, HTML) laut Hochschulanleitung nicht offline. Hinweis zur Prüftiefe: Herstellerseite war nicht direkt abrufbar; Aussage beruht auf dem veröffentlichten Auszug der Quelle und ist nicht vollständig geprüft.",
+      "staerken": [
+        "Offline für Video und PDF",
+        "Benachrichtigungen und Termine in der App (Annahme)"
+      ],
+      "schwaechen": [
+        "Offline auf wenige Dateiformate beschränkt",
+        "Keine Belege für Offline-Bearbeitung von Aufgaben"
+      ],
+      "quellen": [
+        {
+          "url": "https://community.d2l.com/brightspace/kb/articles/1780-view-courses-and-course-content-in-brightspace-pulse",
+          "titel": "View courses and course content in Brightspace Pulse",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://apps.apple.com/app/brightspace-pulse/id1001688546",
+          "titel": "Brightspace Pulse (App Store)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://tcuonline.tcu.edu/kb/view-courses-and-course-content-in-brightspace-pulse/",
+          "titel": "View Courses and Course Content in Brightspace Pulse (TCU)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K04": {
+      "bewertung": null,
+      "befund": "nicht verifiziert. Zu Diskussionen, Gruppen, Nachrichten und Videokonferenz lagen keine abrufbaren Quellen vor. Fakt am Rande: Lumi Chat ist ein allgemeiner Hilfeassistent in Brightspace.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": [
+        {
+          "url": "https://cte.tcu.edu/d2l-lumi-ai-tools/",
+          "titel": "D2L Lumi AI Tools (TCU)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K05": {
+      "bewertung": 4,
+      "befund": "Fakt: Awards-Werkzeug für Badges und Zertifikate, automatische Vergabe über Release Conditions, Teilen im Profil oder in Badge-Backpacks, Awards-Leaderboard-Widget für Ranglisten. Separater ACR für Achievement (März 2026). Quellen sind überwiegend Hochschulanleitungen. Hinweis zur Prüftiefe: Herstellerseite war nicht direkt abrufbar; Aussage beruht auf dem veröffentlichten Auszug der Quelle und ist nicht vollständig geprüft.",
+      "staerken": [
+        "Native Badges und Zertifikate",
+        "Automatische Vergabe über Bedingungen",
+        "Leaderboard"
+      ],
+      "schwaechen": [
+        "Keine Punkte- oder Levelsysteme belegt",
+        "Teilweise ältere Anleitungen als Quelle"
+      ],
+      "quellen": [
+        {
+          "url": "https://mediatech.rwu.edu/support/solutions/articles/18000073698",
+          "titel": "Creating Awards, Badges and Certificates in Brightspace (Roger Williams University)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://blog.citl.mun.ca/technologyresources/assessment/awards-tool/",
+          "titel": "Awards Tool (Memorial University)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.msun.edu/otle/docs/TechSnacks_IntelligentAgentsAwards.pdf",
+          "titel": "TechSnacks: Intelligent Agents and Awards (Montana State University Northern)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/wp-content/uploads/2026/04/Achievement-ACR-March-31-2026.pdf",
+          "titel": "Achievement ACR March 31 2026",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K06": {
+      "bewertung": null,
+      "befund": "nicht verifiziert. Analytics-Produkte (z. B. Performance+) konnten nicht über Herstellerquellen geprüft werden. Fakt am Rande: Class Progress ist Ausgangspunkt für Intelligent Agents.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": [
+        {
+          "url": "https://www.msun.edu/otle/docs/TechSnacks_IntelligentAgentsAwards.pdf",
+          "titel": "TechSnacks: Intelligent Agents and Awards (Montana State University Northern)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K07": {
+      "bewertung": 4,
+      "befund": "Fakt: Lumi Pro (Lumi Question, Lumi Idea, Lumi Outcome) für Lehrende, Aktivierung über Organisationswerkzeuge und je Kursangebot; Lumi Tutor als kursbezogener Lernbegleiter, Lumi Feedback, Lumi Chat; Learner Mode angekündigt, Beta ab September 2026. Hersteller erklärt, Kundeninhalte nicht zum Training der Sprachmodelle zu nutzen. KI-Tutoring über Subprozessor LearnWise auf Microsoft Azure (u. a. Frankfurt, Schweden, Frankreich). Lumi Pro hat einen eigenen ACR. Lumi Pro kann laut Hochschulseite keine hochgeladenen PDF- oder Word-Dateien umwandeln. Hinweis zur Prüftiefe: Herstellerseite war nicht direkt abrufbar; Aussage beruht auf dem veröffentlichten Auszug der Quelle und ist nicht vollständig geprüft.",
+      "staerken": [
+        "Breites KI-Portfolio für Lehrende und Lernende",
+        "Zusage: kein Training mit Kundendaten",
+        "KI-Verarbeitung in EU-Rechenzentren möglich"
+      ],
+      "schwaechen": [
+        "Teils erst angekündigt oder Beta",
+        "Kosten nicht öffentlich"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.d2l.com/newsroom/new-d2l-lumi-features-enhance-personalized-learning-and-language-capabilities/",
+          "titel": "New D2L Lumi Features Enhance Personalized Learning and Language Capabilities",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://cte.tcu.edu/d2l-lumi-ai-tools/",
+          "titel": "D2L Lumi AI Tools (TCU)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/newsroom/d2l-announces-new-ai-enhanced-content-creation-and-personalized-learning-at-fusion-2026/",
+          "titel": "D2L Announces New AI-Enhanced Content Creation and Personalized Learning at Fusion 2026",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/product-roadmap/",
+          "titel": "D2L Product Roadmap",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/wp-content/uploads/2026/04/Customer-Sub-processor-List-FINAL-V1.4-April-2026.pdf",
+          "titel": "Customer Sub-processor List V1.4 April 2026",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/wp-content/uploads/2025/07/Lumi-Pro-for-Brightspace-ACR.pdf",
+          "titel": "Lumi Pro for Brightspace ACR",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K08": {
+      "bewertung": 4,
+      "befund": "Fakt: Intelligent Agents versenden automatisch E-Mails bei definierten Bedingungen (z. B. kein Login seit X Tagen, Rückstand in der ersten Woche); Release Conditions steuern Freigaben und automatische Award-Vergabe. Quellen sind Hochschulanleitungen. Für unternehmensweite Pflichtschulungs-Workflows (Rezertifizierung) kein Beleg.",
+      "staerken": [
+        "Regelbasierte Benachrichtigungen",
+        "Bedingte Freigaben"
+      ],
+      "schwaechen": [
+        "Compliance-Workflows nicht belegt",
+        "Konfiguration auf Kursebene (Annahme)"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.msun.edu/otle/docs/TechSnacks_IntelligentAgentsAwards.pdf",
+          "titel": "TechSnacks: Intelligent Agents and Awards (Montana State University Northern)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://mediatech.rwu.edu/support/solutions/articles/18000073698",
+          "titel": "Creating Awards, Badges and Certificates in Brightspace (Roger Williams University)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K09": {
+      "bewertung": 4,
+      "befund": "Fakt: Laut Hersteller LTI Advantage Complete (1.3) mit Deep Linking 2.0, AGS 2.0, NRPS 2.0; Unterstützung für LTI 1.1 wird zurückgezogen. 1EdTech-Seite listet Common Cartridge 1.2 und 1.3, aber als veraltet markiert. OneRoster (CSV/REST) in der Integrationsübersicht genannt. D2L bietet als erste Plattform gemeinsame Partnerzertifizierung mit 1EdTech an. SCORM und xAPI nur über Sekundärquelle, cmi5, QTI und SAML/OIDC nicht verifiziert. Hinweis zur Prüftiefe: Herstellerseite war nicht direkt abrufbar; Aussage beruht auf dem veröffentlichten Auszug der Quelle und ist nicht vollständig geprüft.",
+      "staerken": [
+        "LTI Advantage Complete",
+        "Partnerzertifizierung mit 1EdTech",
+        "OneRoster"
+      ],
+      "schwaechen": [
+        "Common-Cartridge-Zertifizierungen veraltet",
+        "cmi5 und QTI nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.d2l.com/blog/migrating-from-lti-1-1-to-lti-1-3-with-d2l-brightspace/",
+          "titel": "Migrating from LTI 1.1 to LTI 1.3 with D2L Brightspace",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/newsroom/d2l-announces-security-enhancements-with-retirement-of-lti-1-1-support/",
+          "titel": "D2L announces security enhancements with retirement of LTI 1.1 support",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://site.imsglobal.org/certifications/d2l-corporation/d2l-brightspace",
+          "titel": "1EdTech Certification: D2L Brightspace",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/newsroom/d2l-and-1edtech-partner-to-streamline-certification-access-and-expand-availability-of-trusted-solutions-for-institutions/",
+          "titel": "D2L and 1EdTech partner to streamline certification access",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/en-eu/resources/assets/lms-integration-map/",
+          "titel": "LMS Integration Map",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K10": {
+      "bewertung": null,
+      "befund": "nicht verifiziert. Zu Mandantenfähigkeit, Org-Struktur und Partner-White-Label lagen keine abrufbaren Quellen vor. Ein Hersteller-KB-Artikel 'Preferred Partner Hosting' existiert, Inhalt nicht geprüft.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": [
+        {
+          "url": "https://community.d2l.com/brightspace/kb/articles/1371-preferred-partner-hosting",
+          "titel": "Preferred Partner Hosting",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K11": {
+      "bewertung": null,
+      "befund": "nicht verifiziert. D2L veröffentlicht einen ACR für das Produkt Course Merchant (Juli 2026), was auf ein E-Commerce-Angebot im Portfolio hindeutet; Funktionsumfang, Zahlungsanbieter und Verfügbarkeit in DACH nicht geprüft.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": [
+        {
+          "url": "https://www.d2l.com/wp-content/uploads/2026/07/Course-Merchant-ACR-July-2026-1.pdf",
+          "titel": "Course Merchant ACR July 2026",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K12": {
+      "bewertung": 5,
+      "befund": "Fakt: Auditorgeprüfter Brightspace Core ACR vom 31.03.2026 auf Basis VPAT 2.5 INT, abgedeckt WCAG 2.2, Section 508 und EN 301 549, Angaben zu Stufen A, AA und AAA; jährliches Audit durch Dritte laut Hochschulzusammenfassung. Eigene ACRs für Creator+ (WCAG 2.2 AAA), Lumi Pro, Achievement und Course Merchant. Kriterienweise Ergebnisse nicht im Detail geprüft. Hinweis zur Prüftiefe: Herstellerseite war nicht direkt abrufbar; Aussage beruht auf dem veröffentlichten Auszug der Quelle und ist nicht vollständig geprüft.",
+      "staerken": [
+        "Auditorgeprüfter ACR inkl. EN 301 549",
+        "ACRs je Zusatzprodukt",
+        "Aktualität (2026)"
+      ],
+      "schwaechen": [
+        "Detailergebnisse je Kriterium nicht geprüft"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.d2l.com/wp-content/uploads/2026/04/Auditor-verified-Brightspace-Core-ACR-March-31-2026.pdf",
+          "titel": "Auditor verified Brightspace Core ACR March 31 2026",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/accessibility/standards",
+          "titel": "Accessibility Conformance (D2L)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/wp-content/uploads/2024/06/Brightspace-Creator-WCAG-2.2-AAA-May-2026-Accessibiilty-Conformance-Report.pdf",
+          "titel": "Brightspace Creator WCAG 2.2 AAA May 2026 Accessibility Conformance Report",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/wp-content/uploads/2026/07/Course-Merchant-ACR-July-2026-1.pdf",
+          "titel": "Course Merchant ACR July 2026",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K13": {
+      "bewertung": 4,
+      "befund": "Fakt: Monatlich versionierte Subprozessorenliste (V1.4 April bis V1.8 August 2026). Cloud-Hosting 'kundenstandortabhängig' in AWS-Regionen (u. a. Dublin, London, Virginia, Sydney, Kanada); einige KI-Inferenzen über globale AWS-Infrastruktur. Zugriff durch D2L-Konzerngesellschaften nur für Support und Wartung, abgesichert über EU-Standardvertragsklauseln; EU-Vertreter D2L Europe Ltd; Gesellschaften D2L Europe Ltd und D2L EU B.V. Hinweis zur Prüftiefe: Herstellerseite war nicht direkt abrufbar; Aussage beruht auf dem veröffentlichten Auszug der Quelle und ist nicht vollständig geprüft. Bewertung: hohe Transparenz, aber Drittlandbezug (Kanada, USA) und globale KI-Inferenz bleiben.",
+      "staerken": [
+        "Transparente, aktuelle Subprozessorenliste",
+        "EU-Hosting (Dublin)",
+        "SCC für Konzernzugriff"
+      ],
+      "schwaechen": [
+        "Kein Hosting in Deutschland für Kerndaten belegt",
+        "Teilweise globale KI-Inferenz"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.d2l.com/legal/d2ls-third-party-subprocessors/",
+          "titel": "D2L's Third Party Subprocessors",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/wp-content/uploads/2026/08/Customer-Sub-processor-List-FINAL-V1.8-August-2026.pdf",
+          "titel": "Customer Sub-processor List V1.8 August 2026",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/wp-content/uploads/2026/04/Customer-Sub-processor-List-FINAL-V1.4-April-2026.pdf",
+          "titel": "Customer Sub-processor List V1.4 April 2026",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/en-eu/legal/gdpr/",
+          "titel": "D2L GDPR",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/legal/privacy-notice/",
+          "titel": "D2L Privacy Notice",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K14": {
+      "bewertung": 2,
+      "befund": "Fakt: Brightspace wird ausschließlich als Herstellerprodukt mit individuell vereinbarten Preisen vertrieben; kein Open-Source-Kern belegt. Datenexport und Ausstiegsregeln nicht verifiziert. Bewertung: proprietär mit entsprechendem Lock-in; Standards (LTI, OneRoster) mildern ihn teilweise.",
+      "staerken": [
+        "Standardschnittstellen reduzieren Integrations-Lock-in"
+      ],
+      "schwaechen": [
+        "Proprietär, kein Selbstbetrieb",
+        "Exportmöglichkeiten nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.d2l.com/contact-sales/pricing/",
+          "titel": "D2L Pricing",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.d2l.com/blog/migrating-from-lti-1-1-to-lti-1-3-with-d2l-brightspace/",
+          "titel": "Migrating from LTI 1.1 to LTI 1.3 with D2L Brightspace",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K15": {
+      "bewertung": null,
+      "befund": "nicht verifiziert. Fakt: Herstellerangabe 'Preis individuell'. Sekundärquellen nennen eine Preisliste von 2018 mit 19 USD pro aktivem Nutzer für Corporate Brightspace Core unter 2.000 Nutzern sowie einen Fünfjahresvertrag der Purdue University über 4.084.550 USD; beide nicht vom Hersteller bestätigt. Öffentliche Preisliste eines US-Bundesstaats (South Carolina) vorhanden, Inhalt nicht geprüft.",
+      "staerken": [],
+      "schwaechen": [
+        "Keine Preistransparenz"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.d2l.com/contact-sales/pricing/",
+          "titel": "D2L Pricing",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.itqlick.com/d2l-brightspace",
+          "titel": "D2L Brightspace Pricing (ITQlick, Sekundärquelle)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.procurement.sc.gov/files/attach/D2L_Price_List_Lot_3.pdf",
+          "titel": "D2L Price List Lot 3 (South Carolina Procurement)",
+          "datum": "2026-11-14"
+        }
+      ]
+    }
+  },
+  "besondere_features": [
+    {
+      "feature": "Auditorgeprüfter ACR inkl. EN 301 549",
+      "beschreibung": "Brightspace Core ACR vom 31.03.2026 nach VPAT 2.5 INT mit WCAG 2.2, Section 508 und EN 301 549.",
+      "quelle": "https://www.d2l.com/wp-content/uploads/2026/04/Auditor-verified-Brightspace-Core-ACR-March-31-2026.pdf",
+      "relevant_fuer_zielgruppe": "öffentliche Hand, Hochschulen, Schulen"
+    },
+    {
+      "feature": "Intelligent Agents",
+      "beschreibung": "Regelbasierte automatische Nachrichten bei Inaktivität oder Rückstand.",
+      "quelle": "https://www.msun.edu/otle/docs/TechSnacks_IntelligentAgentsAwards.pdf",
+      "relevant_fuer_zielgruppe": "Hochschulen, Bildungsanbieter, Unternehmen"
+    },
+    {
+      "feature": "Awards mit Leaderboard",
+      "beschreibung": "Native Badges und Zertifikate mit automatischer Vergabe über Bedingungen und Ranglisten-Widget.",
+      "quelle": "https://blog.citl.mun.ca/technologyresources/assessment/awards-tool/",
+      "relevant_fuer_zielgruppe": "Schulen, Unternehmen, Verbände"
+    },
+    {
+      "feature": "Lumi (Pro, Tutor, Remix, Learner Mode)",
+      "beschreibung": "KI für Fragen- und Ideenerstellung, Outcome-Zuordnung, kursgebundenes Tutoring und Umwandlung bestehender Materialien.",
+      "quelle": "https://www.d2l.com/newsroom/d2l-announces-new-ai-enhanced-content-creation-and-personalized-learning-at-fusion-2026/",
+      "relevant_fuer_zielgruppe": "Hochschulen, Unternehmen"
+    },
+    {
+      "feature": "Creator+ und CreateSpace",
+      "beschreibung": "Interaktive Inhaltselemente, überarbeitete H5P-Erfahrung und zentraler Content-Hub.",
+      "quelle": "https://www.d2l.com/blog/in-case-you-missed-it-product-highlights-from-fusion-2026/",
+      "relevant_fuer_zielgruppe": "Bildungsanbieter, Unternehmen"
+    },
+    {
+      "feature": "Monatlich versionierte Subprozessorenliste",
+      "beschreibung": "Transparente Angabe von Dienstleistern und Verarbeitungsorten, inkl. EU-Rechenzentren für KI-Tutoring.",
+      "quelle": "https://www.d2l.com/legal/d2ls-third-party-subprocessors/",
+      "relevant_fuer_zielgruppe": "öffentliche Hand, Hochschulen"
+    }
+  ],
+  "nicht_erreichbar": [
+    "https://www.d2l.com/brightspace/",
+    "https://www.d2l.com/accessibility/",
+    "https://d2l.com/",
+    "https://community.d2l.com/",
+    "https://docs.valence.desire2learn.com/",
+    "https://www.g2.com/"
+  ]
+}

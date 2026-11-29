@@ -1,0 +1,1843 @@
+{
+ "kategorie": "K06 Kompetenzen, Lernpfade, Programme, Compliance-Training (Epics E07, E11)",
+ "stand": "2026-11-14",
+ "kern_abdeckung": "Fakt (kern-plugins-moodle-5.3.1.txt): Moodle 5.3.1 enthält admin/tool/lp, tool/lpimportcsv, tool/lpmigrate, tool/cohortroles, report/competency, blocks/lp, availability/condition/completion, date, grade, group, grouping, profile, enrol/cohort, report/completion, blocks/completionstatus und blocks/selfcompletion. Damit sind Kompetenzrahmen mit CSV-Import, Verknüpfung mit Aktivitäten, Lernplan-Vorlagen mit Kohortenzuordnung (US-E07-001, 002, 007), Datenbasis für Kompetenzprofil und Selbsteinschätzung (US-E07-006, 012) sowie alle Bedingungen für lineare und notenabhängige Lernpfade (US-E07-003, 004, 008) im Kern vorhanden. Fehlend im Kern: regelbasierte Kohorten, Programme über mehrere Kurse, Zertifizierungsperioden und Rezertifizierung, Fristen, Erinnerungen und Eskalation für Pflichtschulungen, Team-Compliance-Sicht, Punktekonten, ein Assistent zum Massensetzen von Voraussetzungen und eine barrierefreie Lernpfad-Darstellung.",
+ "bewertungen": [
+  {
+   "komponente": "core_competency",
+   "name": "Kern-Kompetenzen und Lernpläne (tool_lp, tool_lpimportcsv, tool_lpmigrate, report_competency, block_lp, tool_cohortroles)",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Kernbestandteil)",
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt)",
+    "letzter_commit": "n/a",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kern, Sicherheitspflege über Moodle-Releases; Einzel-Advisories nicht geprüft (moodle.org gesperrt)",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kernoberflächen; Einschätzung: Kompetenzrahmen-Verwaltung und Lernplanansicht sind tabellen- und baumlastig, WCAG-2.2-AA-Audit im Theme (Boost-Child) nötig. Grundlage: Erfahrungswert, nicht geprüft.",
+   "performance": "Einschätzung: Lernplan-Vorlagen mit Kohortensynchronisation laufen per Cron; bei vielen Tausend Nutzenden Laufzeit testen. Nicht gemessen.",
+   "codequalitaet": "Kerncode mit Kern-Testsuite; kein eigener Scan.",
+   "kern_ueberschneidung": "Ist Kern: Kompetenzrahmen mit Skalen, CSV-Import/Export (tool_lpimportcsv), Verknüpfung mit Kursen und Aktivitäten inkl. Regel bei Abschluss, Lernplan-Vorlagen mit Kohortenzuordnung, Bewertungsanfragen, Kompetenzbericht, Block Lernpläne.",
+   "entscheidung": "A",
+   "begruendung": "Fakt: tool_lp und tool_lpimportcsv sind Kern-Plugins in Moodle 5.3.1. Damit decken Konfiguration und Preset US-E07-001 (Import), US-E07-002 (Verknüpfung, Nachweis bei Abschluss), US-E07-007 (Lernplan-Vorlagen an Kohorten) und die Datenbasis für US-E07-006 und US-E07-012 ab. Annahme (in Phase 3 testen): Re-Import mit gleicher ID-Nummer aktualisiert Beschreibungen ohne Bewertungen zu verlieren (US-E07-001 AK2); Abschalten über die Kerneinstellung für Kompetenzen erfüllt AK3. Empfehlung: Preset 'Kompetenzen' als Konfigurationspaket, keine eigene Datenhaltung.",
+   "story_ids": [
+    "US-E07-001",
+    "US-E07-002",
+    "US-E07-006",
+    "US-E07-007",
+    "US-E07-012"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine (Kern).",
+   "upstream_option": "Fehler oder fehlende Update-Semantik beim CSV-Re-Import als Kern-Issue/Patch upstream einbringen statt Fork. CASE-Import (1EdTech) ab R2 als Upstream-Vorschlag prüfen.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "core_availability",
+   "name": "Kern-Voraussetzungen und Abschlussverfolgung (availability_completion, _date, _grade, _profile, _group, _grouping, report_completion, block_completionstatus)",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Kernbestandteil)",
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Moodle HQ (Kern)",
+   "pflege": {
+    "letztes_release": "Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt)",
+    "letzter_commit": "n/a",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (Kern)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Kern; Einzel-Advisories nicht geprüft (moodle.org gesperrt)",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "Kern",
+   "barrierefreiheit": "Kern-Darstellung der Voraussetzungen als Text an der Aktivität; für US-E07-003 ist eine eigene, geordnete Listendarstellung im Theme nötig. Einschätzung, nicht geprüft.",
+   "performance": "Kern; keine Auffälligkeit bekannt. Nicht gemessen.",
+   "codequalitaet": "Kerncode mit Kern-Testsuite.",
+   "kern_ueberschneidung": "Ist Kern: Voraussetzungen nach Aktivitätsabschluss, Datum, Bewertung, Profilfeld, Gruppe; Abschlussverfolgung auf Aktivitäts- und Kursebene.",
+   "entscheidung": "A",
+   "begruendung": "Lernpfade (US-E07-003, US-E07-004) und adaptive Pfade nach Eingangstest (US-E07-008, Bedingung nach Bewertung) beruhen laut Story-Hinweisen ausschließlich auf Kern-Availability. Fehlend ist nur der Assistent (Massensetzen) und die barrierefreie Darstellung, daher Eigenentwicklungen neu:local_lernpfadassistent und neu:theme_lernpfad.",
+   "story_ids": [
+    "US-E07-003",
+    "US-E07-004",
+    "US-E07-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Keine (Kern).",
+   "upstream_option": "Annahme: Kern bietet in 5.x Massenbearbeitung für Sichtbarkeit, aber nicht für Voraussetzungen (nicht verifiziert, Tracker gesperrt). Falls zutreffend, 'Voraussetzungen in Serie setzen' als Kern-Beitrag vorschlagen; der Assistent bleibt bis dahin ein schlankes Plugin.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "mod_learningmap",
+   "name": "Learning map",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 2541,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "ByCS-Lernplattform-Team (Organisation bycs-lp, GitHub); laut Doku-Link Projekt BayernCloud Schule",
+   "pflege": {
+    "letztes_release": "2026-02-19 (0.9.16, API 2026-11-14)",
+    "letzter_commit": "2026-10-28 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 44/44 PHP-Header, Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE/MSA in WebSearch-Treffern (Suchen 2026-11-14, Treffer nur Kern-Advisories wie MSA-26-0035, MSA-26-0045); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14 (u. a. https://moodle.org/security/advisory nur als Suchtreffer, nicht abrufbar)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Code-Befund: SVG-Karte mit role=\"application\" und aria-labelledby (templates/svgskeleton.mustache), Stationen per tabindex fokussierbar (amd/src/learningmap.js). Einschätzung: role=application und reine Kartenlogik erfüllen US-E07-003 AK2 (geordnete Liste 'Schritt n von m') nicht; WCAG-2.2-AA-Audit (Tastatur, Screenreader, Reflow 320 px) offen.",
+   "performance": "Einschätzung: SVG wird serverseitig je Nutzer aus Abschlussstatus erzeugt (classes/mapworker.php); bei sehr großen Karten Renderzeit prüfen. Nicht gemessen.",
+   "codequalitaet": "7 PHPUnit, 0 Behat, GitHub-Actions-CI, keine CDN-Verweise, keine Inline-Skripte, Icon-Font lokal im Plugin (fonts/), requires 2022112800 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern hat keine grafische Lernlandkarte; Freischaltlogik nutzt Kern-Abschluss und Voraussetzungen.",
+   "entscheidung": "C",
+   "begruendung": "Kostenlos, GPL-3.0, Privacy Provider (null_provider plausibel, Nutzerdaten im Kern-Abschluss), keine CDN-Verweise, aktive Pflege (Commit 2026-10-28), institutioneller Maintainer. B ist derzeit nicht zulässig: Freigabe nur 5.0/5.1 (API 2026-11-14), 5.3 LTS ungedeckt, und der Code-Befund (SVG mit role=application) verfehlt US-E07-003 AK2 und damit das WCAG-2.2-AA-Ziel. Daher C als Upstream-Beitrag (Textalternative als geordnete Stationenliste, 5.2/5.3-Freigabe) mit 4 PT (Schätzung), nicht MVP. Wechsel zu B ab R2 erst nach veröffentlichtem Release mit 5.3-Freigabe und bestandenem A11y-Audit, sonst D. Laut popularitaet.json liegt das Plugin bei 2541 Sites und damit hinter mod_checklist, enrol_coursecompleted, mod_subcourse, availability_coursecompleted, availability_role, local_profilecohort und availability_relativedate.",
+   "story_ids": [
+    "US-E07-003"
+   ],
+   "aufwand_pt": 4,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL-3.0; keine Folgen. Icon-Font-Lizenz in Phase 3 prüfen (keine thirdpartylibs.xml).",
+   "upstream_option": "Zusammenarbeit mit bycs-lp statt Fork: A11y-Beitrag (Textalternative als geordnete Stationenliste neben der Karte), Tests und 5.2/5.3-Freigabe upstream. Aufwand 4 PT (Schätzung).",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs",
+   "versionen_hinweis": "API 2026-11-14: 5.0, 5.1. Unveröffentlichter Stand im Default-Branch: version.php supported [405, 502], release 0.9.16 (raw.githubusercontent.com, Abruf 2026-11-14); 5.3 weder freigegeben noch im Code deklariert."
+  },
+  {
+   "komponente": "format_learningmap",
+   "name": "Learning map format",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 411,
+    "quelle": "https://marketplace.moodle.com/plugins/format_learningmap",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "nicht verifiziert",
+    "hinweis": "Wert von der Marketplace-Einzelseite laut Analyse; nicht in popularitaet.json enthalten und im Review nicht nachprüfbar. Nur als Größenordnung verwenden."
+   },
+   "maintainer": "ByCS-Lernplattform-Team (bycs-lp)",
+   "pflege": {
+    "letztes_release": "2025-04-17 (0.1.1, API 2026-11-14)",
+    "letzter_commit": "2026-10-16 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 14/14 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "nicht verifiziert (keine Suchtreffer; moodle.org-Advisories und NVD gesperrt)",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Kurs ist für Lernende nur über die Karte erreichbar (Sprachstring nolearningmapnotification); erbt die A11y-Risiken von mod_learningmap. Einschätzung.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "0 PHPUnit, 1 Behat, CI, keine CDN-Verweise (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kursformate sind Theme-/Layout-Thema (K01).",
+   "entscheidung": "D",
+   "begruendung": "Version 0.1.1, letztes Release April 2025, keine Unit-Tests, kein 5.3. Ein zusätzliches Kursformat widerspricht der schlanken Formatstrategie aus K01. mod_learningmap als Aktivität reicht.",
+   "story_ids": [
+    "US-E07-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine (nicht gebündelt).",
+   "upstream_option": "Keine; ggf. später über mod_learningmap-Kooperation mitbetrachten.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "availability_coursecompleted",
+   "name": "Restriction by course completion",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 3867,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Renaat Debleu (ewallah, Einzelentwickler)",
+   "pflege": {
+    "letztes_release": "2026-07-01 (v5.5.3, API 2026-11-14)",
+    "letzter_commit": "2026-11-03 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 12/12 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE/MSA in WebSearch-Treffern (Suchen 2026-11-14, Treffer nur Kern-Advisories wie MSA-26-0035, MSA-26-0045); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14 (u. a. https://moodle.org/security/advisory nur als Suchtreffer, nicht abrufbar)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nutzt Kern-Darstellung der Voraussetzungen. Einschätzung, nicht geprüft.",
+   "performance": "Einschätzung: einfache Abfrage des Kursabschlusses; unkritisch.",
+   "codequalitaet": "5 PHPUnit, 4 Behat, CI, keine CDN-Verweise (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern-availability_completion prüft nur Aktivitäten im selben Kurs; kursübergreifende Freischaltung fehlt im Kern.",
+   "entscheidung": "D",
+   "begruendung": "Formal B-fähig und gut getestet. Kursübergreifende Abfolgen (US-E07-005) sollen über Programme (tool_muprog) laufen; zwei parallele Mechanismen für Reihenfolgen erhöhen Pflege- und Supportaufwand. Fallback-Kandidat B, falls tool_muprog ausscheidet.",
+   "story_ids": [
+    "US-E07-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine (nicht gebündelt).",
+   "upstream_option": "Bei Fallback: 5.3-Freigabe beim Maintainer anfragen; kein Fork.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "availability_sectioncompleted",
+   "name": "Restriction by section completion",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 978,
+    "quelle": "https://marketplace.moodle.com/plugins/availability_sectioncompleted",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "nicht verifiziert",
+    "hinweis": "Wert von der Marketplace-Einzelseite laut Analyse; nicht in popularitaet.json enthalten und im Review nicht nachprüfbar. Nur als Größenordnung verwenden."
+   },
+   "maintainer": "bdecent GmbH",
+   "pflege": {
+    "letztes_release": "2026-10-14 (1.2, API 2026-11-14)",
+    "letzter_commit": "2026-10-14 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 7/7 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "nicht verifiziert (keine Suchtreffer; moodle.org-Advisories und NVD gesperrt)",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Kern-Darstellung. Nicht geprüft.",
+   "performance": "Einschätzung unkritisch.",
+   "codequalitaet": "2 PHPUnit, 1 Behat, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern kann Abschnitte über Abschluss einzelner Aktivitäten sperren; 'ganzer Abschnitt abgeschlossen' fehlt.",
+   "entscheidung": "D",
+   "begruendung": "Kein Must-Bedarf: Der Lernpfad-Assistent (US-E07-004) setzt Kernbedingungen je Aktivität, die nach Deinstallation erhalten bleiben (AK3). Eine Drittbedingung würde AK3 unterlaufen, weil ihre Bedingungen ohne Plugin nicht mehr ausgewertet werden. Wiedervorlage, falls Stationen = Abschnitte in R2 gefordert wird.",
+   "story_ids": [
+    "US-E07-004"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Bedingung 'Abschnitt abgeschlossen' als Kern-Vorschlag sinnvoller als Bündeln.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "availability_relativedate",
+   "name": "Restriction by relative date",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 2641,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Renaat Debleu (ewallah)",
+   "pflege": {
+    "letztes_release": "2026-10-06 (v5.8.1, API 2026-11-14)",
+    "letzter_commit": "2026-11-03 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 17/17 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE/MSA in WebSearch-Treffern (Suchen 2026-11-14, Treffer nur Kern-Advisories wie MSA-26-0035, MSA-26-0045); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14 (u. a. https://moodle.org/security/advisory nur als Suchtreffer, nicht abrufbar)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Kern-Darstellung. Nicht geprüft.",
+   "performance": "Einschätzung unkritisch.",
+   "codequalitaet": "6 PHPUnit, 8 Behat, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern-availability_date nur mit absolutem Datum.",
+   "entscheidung": "D",
+   "begruendung": "Qualitativ gut, aber keine Story in E07/E11 verlangt zeitversetzte Freischaltung relativ zur Einschreibung; Fristen der Pflichtschulungen (US-E11-002) liegen in neu:local_pflichtschulungen. Ohne Story kein Bündeln (Wartungslast). Kandidat B, sobald eine Story 'Drip-Content' entsteht.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Keine nötig.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "availability_role",
+   "name": "Restriction by course role",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 2853,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "moodle-an-hochschulen e.V. (Universität Ulm u. a.)",
+   "pflege": {
+    "letztes_release": "2026-11-10 (v5.3-r2, API 2026-11-14)",
+    "letzter_commit": "2026-11-10 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 9/9 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE/MSA in WebSearch-Treffern (Suchen 2026-11-14, Treffer nur Kern-Advisories wie MSA-26-0035, MSA-26-0045); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14 (u. a. https://moodle.org/security/advisory nur als Suchtreffer, nicht abrufbar)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Kern-Darstellung. Nicht geprüft.",
+   "performance": "Einschätzung unkritisch.",
+   "codequalitaet": "1 PHPUnit, 1 Behat, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Gruppen/Gruppierungen als Voraussetzung.",
+   "entscheidung": "D",
+   "begruendung": "Kein Story-Bedarf in E07/E11; rollenabhängige Inhalte lassen sich mit Kern-Gruppen abbilden. Qualität und Maintainer wären B-fähig.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "availability_cohort",
+   "name": "Restriction by cohort",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 1989,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "moodle-an-hochschulen e.V.",
+   "pflege": {
+    "letztes_release": "2026-11-10 (v5.3-r2, API 2026-11-14)",
+    "letzter_commit": "2026-11-10 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 12/12 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE/MSA in WebSearch-Treffern (Suchen 2026-11-14, Treffer nur Kern-Advisories wie MSA-26-0035, MSA-26-0045); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14 (u. a. https://moodle.org/security/advisory nur als Suchtreffer, nicht abrufbar)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Kern-Darstellung. Nicht geprüft.",
+   "performance": "Einschätzung unkritisch.",
+   "codequalitaet": "3 PHPUnit, 1 Behat, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: enrol_cohort kann Kohortenmitglieder einer Kursgruppe zuordnen; availability_group schränkt dann ein.",
+   "entscheidung": "A",
+   "begruendung": "Kern reicht: Kohortensynchronisation mit Gruppenzuordnung plus Gruppenvoraussetzung bildet 'nur für Kohorte X sichtbar' ab. Kein Must-Bedarf für eine eigene Bedingung.",
+   "story_ids": [
+    "US-E11-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_dynamic_cohorts",
+   "name": "Dynamic cohorts",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 2060,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Dmitrii Metelkin, Catalyst IT",
+   "pflege": {
+    "letztes_release": "2026-03-31 (API 2026-11-14)",
+    "letzter_commit": "2026-09-30 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut PHP-Dateiköpfen (70/70), keine LICENSE-Datei",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE/MSA in WebSearch-Treffern (Suchen 2026-11-14, Treffer nur Kern-Advisories wie MSA-26-0035, MSA-26-0045); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14 (u. a. https://moodle.org/security/advisory nur als Suchtreffer, nicht abrufbar)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Admin-Oberfläche (Regel-Editor), nicht geprüft.",
+   "performance": "Einschätzung: regelbasierte Synchronisation per Cron; bei großen Nutzerzahlen testen.",
+   "codequalitaet": "19 PHPUnit, 0 Behat, CI, keine CDN-Verweise (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: manuelle Kohorten, enrol_cohort; keine regelbasierte Kohortenpflege.",
+   "entscheidung": "C",
+   "begruendung": "Deckt US-E11-001 AK1/AK2 zusammen mit Kern-enrol_cohort fachlich ab und liefert dieselben Kohorten für Lernplan-Vorlagen (US-E07-007) und Programme (US-E07-005 AK2). B ist nach Regel derzeit nicht zulässig: Freigabe nur bis 5.1 (API 2026-11-14, version.php supported [404, 501]), Zielversionen 5.2 und 5.3 LTS ungedeckt. Daher wie in K02 C als Upstream-Beitrag (Portierung 5.2/5.3, Tests, Vorschau für US-E11-001 AK3). Wechsel zu B erst nach veröffentlichter Freigabe durch Catalyst IT. Aufwand wird nur in K02 gezählt (5 PT, Schätzung); hier aufwand_pt null, um Doppelzählung zu vermeiden. MVP-Risiko: ohne Freigabe Fallback local_profilecohort (5.0 bis 5.3 laut API) oder Regelzuweisung in neu:local_pflichtschulungen.",
+   "story_ids": [
+    "US-E11-001",
+    "US-E07-005",
+    "US-E07-007"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPL-3.0-or-later laut Dateiköpfen; Upstream-Beiträge unter derselben Lizenz. Fehlende LICENSE-Datei beim Maintainer anregen.",
+   "upstream_option": "Siehe K02: Upstream-Beitrag an Catalyst IT (Freigabe 5.2/5.3, Tests, Vorschau 'Anzahl betroffener Personen' für US-E11-001 AK3) statt Fork, 5 PT (Schätzung) dort gezählt. Fallback bei ausbleibender Freigabe: local_profilecohort.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz",
+   "versionen_hinweis": "API 2026-11-14: 5.0, 5.1. version.php im Default-Branch: supported [404, 501] (raw.githubusercontent.com, Abruf 2026-11-14); keine Branches für 5.2/5.3 (git ls-remote 2026-11-14).",
+   "doppelbewertung": {
+    "primaer": "kategorie-k02-gamification-zertifikate.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "local_profilecohort",
+   "name": "Profile field based cohort membership",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 2729,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "moodle-an-hochschulen e.V. (ursprünglich Davo Smith)",
+   "pflege": {
+    "letztes_release": "2026-11-10 (v5.3-r2, API 2026-11-14)",
+    "letzter_commit": "2026-11-10 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 21/21 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE/MSA in WebSearch-Treffern (Suchen 2026-11-14, Treffer nur Kern-Advisories wie MSA-26-0035, MSA-26-0045); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14 (u. a. https://moodle.org/security/advisory nur als Suchtreffer, nicht abrufbar)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Admin-Oberfläche, nicht geprüft.",
+   "performance": "Einschätzung: Zuordnung bei Login/Profiländerung und per Cron; unkritisch. Nicht gemessen.",
+   "codequalitaet": "1 PHPUnit, 1 Behat, CI, keine CDN-Verweise (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Wie tool_dynamic_cohorts; Kern ohne regelbasierte Kohorten.",
+   "entscheidung": "D",
+   "begruendung": "Funktional überlappend mit tool_dynamic_cohorts (in K02 als B gewählt). Vorteil: volle 5.0 bis 5.3-Freigabe laut API und Hochschulverbund als Maintainer; Nachteil: weniger Tests. Nur eine Regel-Engine bündeln; local_profilecohort ist der dokumentierte Fallback. Annahme (nicht geprüft): UND-Verknüpfung mehrerer Profilfelder (US-E11-001 AK1) wird unterstützt.",
+   "story_ids": [
+    "US-E11-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine (nicht gebündelt).",
+   "upstream_option": "Bei Wechsel: Vorschaufunktion (US-E11-001 AK3) als Beitrag an moodle-an-hochschulen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "enrol_attributes",
+   "name": "Enrol by user profile fields",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 1943,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Nicolas Dunand (Einzelentwickler, Universität Lausanne laut GitHub-Profil, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-11-12 (2.18, API 2026-11-14)",
+    "letzter_commit": "2026-11-12 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL laut PHP-Köpfen (24/25), keine LICENSE-Datei",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE/MSA in WebSearch-Treffern (Suchen 2026-11-14, Treffer nur Kern-Advisories wie MSA-26-0035, MSA-26-0045); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14 (u. a. https://moodle.org/security/advisory nur als Suchtreffer, nicht abrufbar)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Admin-Formular, nicht geprüft.",
+   "performance": "Einschätzung: Abgleich bei Login und per Cron; bei vielen Instanzen je Kurs testen.",
+   "codequalitaet": "1 PHPUnit, 0 Behat, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: enrol_cohort; mit regelbasierten Kohorten gleichwertig.",
+   "entscheidung": "D",
+   "begruendung": "Einschreibung direkt nach Profilfeldern erzeugt eine zweite, kursbezogene Regelwelt neben den Kohorten. Für Pflichtschulungen, Programme und Lernpläne ist eine zentrale Kohortenregel (tool_dynamic_cohorts plus Kern-enrol_cohort) besser nachvollziehbar (Protokoll nach US-E11-001 AK1).",
+   "story_ids": [
+    "US-E11-001"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tool_muprog",
+   "name": "Programs (MuTMS) inkl. Pflichtabhängigkeiten tool_mulib, enrol_muprog, block_muprog_my, block_muprogmyoverview (ab 5.3-Linie zusätzlich tool_mucatalog)",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": "nicht verifiziert",
+    "quelle": "Nicht im API-Verzeichnis 2026-11-14; https://marketplace.moodle.com/plugins/tool_muprog antwortet mit HTTP 302 (Abruf 2026-11-14). WebSearch-Treffer zeigen Einträge auf moodle.org/plugins/tool_muprog (Release mu-5.0.5-01 vom 2026-02-08), Seite selbst gesperrt",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Petr Škoda, Projekt MuTMS (unabhängig, nicht mit Moodle HQ oder Open LMS verbunden, laut README); Fork von enrol_programs (Open LMS)",
+   "pflege": {
+    "letztes_release": "Tag v5.0.12.01, Commit-Datum 2026-11-12 (git ls-remote und Klon --depth 1, 2026-11-14), version.php supported [500, 502]; Default-Branch MOODLE_503_DEV v5.3.1.00 MATURITY_ALPHA, supported [503, 503]",
+    "letzter_commit": "2026-11-13 (manueller Klon, Scan mit plugin_evidence.scan 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 342/342 Header); tool_mulib bündelt opis/json-schema, opis/string, opis/uri (Apache-2.0) und Composer (MIT)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern; README verweist auf MDL-Shield-Badge (mdlshield.com), Inhalt nicht geprüft. Nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14; https://github.com/mutms/moodle-tool_muprog"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Eigene Oberflächen (Meine Programme, Katalog, Verwaltung); README nennt keine A11y-Konformität. Audit nach WCAG 2.2 AA nötig. tool_mulib: 6 Mustache-Templates mit Inline-Skript (Evidenz-Scan), relevant für CSP.",
+   "performance": "Einschätzung: Zuteilung und Einschreibung per Cron, externe Datenbank als Zuteilungsquelle möglich; Lasttest mit Kohorten über 10000 Personen in Phase 3. Nicht gemessen.",
+   "codequalitaet": "tool_muprog: 95 PHPUnit, 32 Behat, CI (moodle-ci.yml), keine CDN-Verweise. tool_mulib: 79 PHPUnit, 35 Behat. README legt KI-Unterstützung beim Schreiben offen (menschliches Review laut README). Scan 2026-11-14.",
+   "kern_ueberschneidung": "Kern hat keine Programme über mehrere Kurse; nutzt Kern-Kohorten, Einschreibung (eigene Einschreibemethode enrol_muprog) und Kursabschluss.",
+   "entscheidung": "B",
+   "begruendung": "Einzige gepflegte Open-Source-Programmverwaltung für 5.x (enrol_programs ohne 5.x). Erfüllt B-Kriterien: kostenlos, GPL-3.0 (Abhängigkeiten Apache-2.0/MIT kompatibel), 5.0 bis 5.2 als Release-Linie, 5.3 in Entwicklung, Privacy Provider mit Metadaten, keine CDN-Verweise, sehr aktive Pflege, Maintainer mit langer Moodle-Historie (Annahme aus allgemeinem Wissen, nicht verifiziert). Deckt US-E07-005 AK1 bis AK3 nach README (Reihenfolge, Kohorten-Zuteilung, Einschreibung, Fristen). Bedingungen: stabile 5.3-Linie vor R2, A11y-Audit, Klärung des Verteilungswegs (nicht im API-Verzeichnis). Abhängigkeitskette ist der Hauptnachteil: 4 Pflichtabhängigkeiten in der stabilen Linie (version.php am Tag v5.0.12.01), 5 in der 5.3-Alpha (zusätzlich tool_mucatalog). tool_murelation, tool_mutrain und customfield_mutrain sind laut README nur empfohlen. Der Code-Scan im Evidenz-File betrifft den Alpha-Branch MOODLE_503_DEV, nicht die stabile Tag-Linie; Privacy-Provider am Tag v5.0.12.01 stichprobenhaft bestätigt (metadata plus request-Provider).",
+   "story_ids": [
+    "US-E07-005",
+    "US-E07-010"
+   ],
+   "aufwand_pt": 6,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPL-3.0; Apache-2.0-Bibliotheken in tool_mulib sind mit GPLv3 kompatibel, NOTICE-Pflichten in Lizenzübersicht (E29) aufnehmen.",
+   "upstream_option": "Zusammenarbeit mit MuTMS statt Eigenbau: Feature-Flag-Hook (US-E07-005 AK4), A11y-Korrekturen und deutsche Sprachpakete upstream beitragen; Aufwand 6 PT (Schätzung) für Integration, Flag-Anbindung und Beiträge. Eigenbau als Fallback geschätzt 30 bis 40 PT (Schätzung).",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz",
+   "versionen_hinweis": "Stabile Tag-Linie v5.0.x deckt 5.0 bis 5.2 (version.php am Tag v5.0.12.01, raw.githubusercontent.com, Abruf 2026-11-14). 5.3 nur als Alpha im Default-Branch MOODLE_503_DEV. Nicht im API-Verzeichnis 2026-11-14."
+  },
+  {
+   "komponente": "tool_mucertify",
+   "name": "Certifications (MuTMS)",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": "nicht verifiziert",
+    "quelle": "Nicht im API-Verzeichnis 2026-11-14; WebSearch-Treffer zu moodle.org/plugins/tool_mucertify (Versionen mu-5.0.1-01 bis mu-5.0.5-01, Maturity Alpha/Beta laut Suchsnippet), Seite gesperrt",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Petr Škoda, Projekt MuTMS; Fork von Certifications (Open LMS)",
+   "pflege": {
+    "letztes_release": "Tag v5.0.12.01, Commit-Datum 2026-11-12 (git ls-remote und Klon --depth 1, 2026-11-14), version.php supported [500, 502]; Default-Branch MOODLE_503_DEV v5.3.1.00 MATURITY_ALPHA, supported [503, 503]",
+    "letzter_commit": "2026-11-13 (manueller Klon)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 208/208 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE/MSA in WebSearch-Treffern; nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Eigene Oberflächen (Meine Zertifizierungen); nicht geprüft.",
+   "performance": "Einschätzung: Periodenberechnung und Rezertifizierung per Cron; Lasttest nötig.",
+   "codequalitaet": "48 PHPUnit, 16 Behat, CI, keine CDN-Verweise (Scan 2026-11-14).",
+   "kern_ueberschneidung": "Kern hat keine Zertifizierungsperioden oder Rezertifizierung.",
+   "entscheidung": "B",
+   "begruendung": "Deckt laut README Zertifizierungsperioden, Rezertifizierungsregeln und Benachrichtigungen mit Kopie an Vorgesetzte ab und passt damit zu US-E07-010 und fachlich zu US-E11-003/US-E11-005. B für R2 (US-E07-010) unter denselben Bedingungen wie tool_muprog. Nicht MVP, weil die 5.3-Linie Alpha ist; für den MVP-Kern der Pflichtschulungen siehe offene Punkte (Spike: auf MuTMS aufbauen statt 60 PT Eigenbau in K02). Pflichtabhängigkeiten laut version.php (Tag v5.0.12.01): tool_mulib, tool_muprog, enrol_muprog, block_muprog_my, block_muprogmyoverview, block_mucertify_my; tool_mucertify ist also nur zusammen mit tool_muprog bündelbar.",
+   "story_ids": [
+    "US-E07-010",
+    "US-E11-003"
+   ],
+   "aufwand_pt": 3,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPL-3.0; keine.",
+   "upstream_option": "Kooperation mit MuTMS: Gültig-bis-Datum für mod_customcert-Zertifikate (US-E11-007) und Archivierung früherer Abschlüsse (US-E11-003 AK2) als Beitrag prüfen; 3 PT Integration (Schätzung).",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz",
+   "versionen_hinweis": "Stabile Tag-Linie v5.0.x deckt 5.0 bis 5.2 (version.php am Tag v5.0.12.01, raw.githubusercontent.com, Abruf 2026-11-14). 5.3 nur als Alpha im Default-Branch MOODLE_503_DEV. Nicht im API-Verzeichnis 2026-11-14."
+  },
+  {
+   "komponente": "tool_mutrain",
+   "name": "Training credits (MuTMS)",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": "nicht verifiziert",
+    "quelle": "Nicht im API-Verzeichnis 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Petr Škoda, Projekt MuTMS",
+   "pflege": {
+    "letztes_release": "Tag v5.0.12.01, Commit-Datum 2026-11-12 (git ls-remote und Klon --depth 1, 2026-11-14), version.php supported [500, 502]; Default-Branch MOODLE_503_DEV v5.3.1.00 MATURITY_ALPHA, supported [503, 503]",
+    "letzter_commit": "2026-11-13 (manueller Klon)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 70/70 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "nicht verifiziert (keine Suchtreffer; moodle.org-Advisories und NVD gesperrt)",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "12 PHPUnit, 4 Behat, CI (Scan Alpha-Branch 2026-11-14). Privacy-Befund (classes/privacy/provider.php am Tag v5.0.12.01, Abruf 2026-11-14): Klasse implementiert null_provider und metadata\\provider und deklariert die personenbezogenen Tabellen tool_mutrain_completion und tool_mutrain_credit (userid, credits), implementiert aber keinen request-Provider; Export und Löschung personenbezogener Daten fehlen damit.",
+   "kern_ueberschneidung": "Kern: keine Punktekonten.",
+   "entscheidung": "D",
+   "begruendung": "Laut README von tool_muprog nur empfohlen, keine Pflichtabhängigkeit (version.php von tool_muprog nennt tool_mutrain nicht); die frühere Aussage 'wird mit tool_muprog mitgebündelt' war falsch. B ist nicht zulässig, weil personenbezogene Credits gespeichert werden, ohne dass Export und Löschung über die Privacy API umgesetzt sind. Zusätzliche ungeprüfte Pflichtabhängigkeit customfield_mutrain. Bedarf nur durch US-E11-012 (Could, R2), das zudem nur teilweise abgedeckt wird. Daher D; Wiedervorlage für R2, wenn upstream ein request-Provider vorliegt.",
+   "story_ids": [
+    "US-E11-012",
+    "US-E07-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL-3.0; keine.",
+   "upstream_option": "Upstream-Beitrag an MuTMS: request-Provider (Export, Löschung, userlist) für tool_mutrain_completion und tool_mutrain_credit sowie Pflichtsoll je Zeitraum (US-E11-012 AK2). Aufwand nicht in K06 gezählt; bei Wiedervorlage R2 schätzen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "versionen_hinweis": "Stabile Tag-Linie v5.0.x deckt 5.0 bis 5.2 (version.php am Tag v5.0.12.01, raw.githubusercontent.com, Abruf 2026-11-14). 5.3 nur als Alpha im Default-Branch MOODLE_503_DEV. Nicht im API-Verzeichnis 2026-11-14."
+  },
+  {
+   "komponente": "tool_murelation",
+   "name": "Supervisors and teams (MuTMS)",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": "nicht verifiziert",
+    "quelle": "Nicht im API-Verzeichnis 2026-11-14",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Petr Škoda, Projekt MuTMS",
+   "pflege": {
+    "letztes_release": "Tag v5.0.12.01, Commit-Datum 2026-11-12 (git ls-remote und Klon --depth 1, 2026-11-14), version.php supported [500, 502]; Default-Branch MOODLE_503_DEV v5.3.1.00 MATURITY_ALPHA, supported [503, 503]",
+    "letzter_commit": "2026-11-13 (manueller Klon)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 110/110 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "nicht verifiziert (keine Suchtreffer; moodle.org-Advisories und NVD gesperrt)",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "22 PHPUnit, 5 Behat, CI (Scan 2026-11-14). Ältere Versionslinien nicht geprüft.",
+   "kern_ueberschneidung": "Kern: Rollenzuweisung im Nutzerkontext (Elternrolle) und tool_cohortroles; keine Teamstruktur.",
+   "entscheidung": "B",
+   "begruendung": "Liefert Führungskraft-Zuordnung (Supervisor-Baum, Teams, Rollen im Nutzerkontext) für US-E11-005 und US-E11-006 ohne Kern-Patch. B nur als optionales Modul ab R2 und nur zusammen mit tool_muprog; ab Werk aus (ADR-0007). Für den MVP genügt die in den Stories genannte Zuordnung über Profilfeld oder Rollenzuweisung im Nutzerkontext. Hinweis Prüfung: Laut README von tool_muprog nur empfohlen, keine Pflichtabhängigkeit; Privacy am Tag v5.0.12.01 mit metadata und request-Provider bestätigt.",
+   "story_ids": [
+    "US-E11-005",
+    "US-E11-006"
+   ],
+   "aufwand_pt": 2,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL-3.0; keine.",
+   "upstream_option": "Kooperation: gemeinsame Zuordnungs-API für Team-Sicht (K05 neu:local_teamsicht) und Eskalation; 2 PT Integration (Schätzung).",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz",
+   "versionen_hinweis": "Stabile Tag-Linie v5.0.x deckt 5.0 bis 5.2 (version.php am Tag v5.0.12.01, raw.githubusercontent.com, Abruf 2026-11-14). 5.3 nur als Alpha im Default-Branch MOODLE_503_DEV. Nicht im API-Verzeichnis 2026-11-14."
+  },
+  {
+   "komponente": "enrol_programs",
+   "name": "Programs (Open LMS)",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 517,
+    "quelle": "https://marketplace.moodle.com/plugins/enrol_programs",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "nicht verifiziert",
+    "hinweis": "Wert von der Marketplace-Einzelseite laut Analyse; nicht in popularitaet.json enthalten und im Review nicht nachprüfbar. Nur als Größenordnung verwenden."
+   },
+   "maintainer": "Open LMS (open-lms-open-source)",
+   "pflege": {
+    "letztes_release": "2025-07-18 (v4.0.1, API 2026-11-14)",
+    "letzter_commit": "2024-10-31 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "verwaist"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later laut Köpfen (303/303), keine LICENSE-Datei",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "nicht verifiziert (keine Suchtreffer; moodle.org-Advisories und NVD gesperrt)",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "73 PHPUnit, 28 Behat, kein CI-Workflow im Repo (Evidenz-Skript 2026-11-14). Gilt auch für block_myprograms (0 Tests, Alpha, keine 5.x).",
+   "kern_ueberschneidung": "Keine.",
+   "entscheidung": "D",
+   "begruendung": "Keine 5.x-Unterstützung, letzter Commit Oktober 2024. Nachfolger ist der Fork tool_muprog (MuTMS).",
+   "story_ids": [
+    "US-E07-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Keine; MuTMS ist der aktive Fork.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "enrol_coursecompleted",
+   "name": "Course completed enrolment",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 4149,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Renaat Debleu (ewallah)",
+   "pflege": {
+    "letztes_release": "2026-06-06 (v5.3.3, API 2026-11-14)",
+    "letzter_commit": "2026-11-10 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 31/31 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE/MSA in WebSearch-Treffern (Suchen 2026-11-14, Treffer nur Kern-Advisories wie MSA-26-0035, MSA-26-0045); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14 (u. a. https://moodle.org/security/advisory nur als Suchtreffer, nicht abrufbar)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Kern-Einschreibung, nicht geprüft.",
+   "performance": "Einschätzung unkritisch.",
+   "codequalitaet": "9 PHPUnit, 4 Behat, CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: keine Einschreibung bei Abschluss eines anderen Kurses.",
+   "entscheidung": "D",
+   "begruendung": "Einfache Kurskette als Teillösung für US-E07-005 AK1, aber ohne Gesamtfrist, Übersicht und Kohortenzuteilung. Mit tool_muprog redundant; dokumentierter Fallback.",
+   "story_ids": [
+    "US-E07-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_subcourse",
+   "name": "Subcourse",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 4091,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Catalyst IT (ursprünglich David Mudrák)",
+   "pflege": {
+    "letztes_release": "2026-02-19 (API 2026-11-14)",
+    "letzter_commit": "2026-10-16 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 33/33 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE/MSA in WebSearch-Treffern (Suchen 2026-11-14, Treffer nur Kern-Advisories wie MSA-26-0035, MSA-26-0045); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14 (u. a. https://moodle.org/security/advisory nur als Suchtreffer, nicht abrufbar)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Einschätzung: Notenübernahme per Event/Cron; unkritisch.",
+   "codequalitaet": "2 PHPUnit, 7 Behat, CI (Evidenz-Skript 2026-11-14). Repo-Kopf requires 2026100500 (5.3), API-Freigabe nur 5.0.",
+   "kern_ueberschneidung": "Kern: keine Notenübernahme aus anderen Kursen.",
+   "entscheidung": "D",
+   "begruendung": "Meta-Kurs-Ansatz für Programme; mit tool_muprog redundant. API-Freigabe nur 5.0.",
+   "story_ids": [
+    "US-E07-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_exacomp",
+   "name": "Exabis Competencies - Competence grids",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 430,
+    "quelle": "https://marketplace.moodle.com/plugins/block_exacomp",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "nicht verifiziert",
+    "hinweis": "Wert von der Marketplace-Einzelseite laut Analyse; nicht in popularitaet.json enthalten und im Review nicht nachprüfbar. Nur als Größenordnung verwenden."
+   },
+   "maintainer": "GTN Solutions (Österreich), Exabis",
+   "pflege": {
+    "letztes_release": "2026-11-13 (5.2, API 2026-11-14)",
+    "letzter_commit": "2026-11-10 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL laut Köpfen (131/150), keine LICENSE-Datei",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE/MSA in WebSearch-Treffern (Suchen 2026-11-14, Treffer nur Kern-Advisories wie MSA-26-0035, MSA-26-0045); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14 (u. a. https://moodle.org/security/advisory nur als Suchtreffer, nicht abrufbar)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Rasterlastige eigene Oberflächen (competence_grid.php, 3dchart.php); Einschätzung: hoher A11y-Aufwand. Nicht geprüft.",
+   "performance": "Nicht geprüft; großer Codeumfang (150 eigene PHP-Dateien).",
+   "codequalitaet": "7 PHPUnit, 0 Behat, kein CI, 19 PHP-Dateien ohne GPL-Kopf, eigene App-Login-Endpunkte (applogin.php, applogin_diggr_plus.php) (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Hoch: eigene Kompetenzdatenhaltung parallel zu Kern-tool_lp.",
+   "entscheidung": "D",
+   "begruendung": "Privacy Provider ist null_provider, obwohl das Plugin personenbezogene Kompetenzbewertungen speichert (Evidenz-Skript; dass personenbezogene Bewertungen gespeichert werden, ist eine Annahme aus dem Funktionsumfang, in Phase 3 bei Bedarf bestätigen). Eigene Datenhaltung widerspricht dem Story-Hinweis 'keine eigene Kompetenz-Datenhaltung' (US-E07-001). Kein CI, Header-Lücken. Korrektur 2026-11-23: Der Privacy Provider ist vollständig (metadata); die frühere Angabe null_provider beruhte auf einem Erkennungsfehler im Evidenz-Skript (Wort nur im Kommentar). Entscheidung unverändert, die übrigen Gründe tragen.",
+   "story_ids": [
+    "US-E07-001",
+    "US-E07-006"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine (nicht gebündelt).",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "report_lpmonitoring",
+   "name": "Monitoring of learning plans",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 1268,
+    "quelle": "https://marketplace.moodle.com/plugins/report_lpmonitoring",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "nicht verifiziert",
+    "hinweis": "Wert von der Marketplace-Einzelseite laut Analyse; nicht in popularitaet.json enthalten und im Review nicht nachprüfbar. Nur als Größenordnung verwenden."
+   },
+   "maintainer": "Université de Montréal (StudiUM)",
+   "pflege": {
+    "letztes_release": "2026-10-07 (2.0.2, API 2026-11-14)",
+    "letzter_commit": "2026-10-06 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 70/70 Header); jQuery Datatables (MIT)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "nicht verifiziert (keine Suchtreffer; moodle.org-Advisories und NVD gesperrt)",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nutzt jQuery Datatables; A11y in Phase 3 prüfen. Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "7 PHPUnit, 16 Behat, CI, keine CDN-Verweise (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: report_competency und Lernplanansicht je Person; Report Builder.",
+   "entscheidung": "D",
+   "begruendung": "Nur 5.1 laut API, damit Mindestanforderung 5.0 und 5.2/5.3 nicht erfüllt. Personenbezogene Lernplan-Überwachung fällt unter ADR-0007; Bedarf über Kern-Berichte und E10 abdecken.",
+   "story_ids": [
+    "US-E07-007"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_recompletion",
+   "name": "Course recompletion",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 2141,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Dan Marsden (Catalyst IT)",
+   "pflege": {
+    "letztes_release": "2026-10-15 (2026101400, API 2026-11-14)",
+    "letzter_commit": "nicht gescannt (kein Repo in API)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": true,
+   "lizenz": "nicht verifiziert (API ohne Repo-Angabe; Marketplace-Preis US$25/year laut popularitaet.json); gpl_kompatibel=false bedeutet hier: nicht nachgewiesen (kein öffentliches Repo in der API)",
+   "gpl_kompatibel": false,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE/MSA in WebSearch-Treffern (Suchen 2026-11-14, Treffer nur Kern-Advisories wie MSA-26-0035, MSA-26-0045); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14 (u. a. https://moodle.org/security/advisory nur als Suchtreffer, nicht abrufbar)"
+   },
+   "privacy_api": "fehlt",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "Nicht gescannt (Evidenz-Skript: kein öffentliches Git-Repository angegeben); Privacy daher als 'fehlt' (nicht nachgewiesen) geführt.",
+   "kern_ueberschneidung": "Kern: Kurs-Zurücksetzen ohne Zyklus und ohne Nachweishistorie.",
+   "entscheidung": "D",
+   "begruendung": "Konsistent mit K02: laut API kostenpflichtig, Marketplace US$25/year. Regel: keine kostenpflichtigen Plugins bündeln.",
+   "story_ids": [
+    "US-E11-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Ungeklärt.",
+   "upstream_option": "Lizenz- und Bezahlstatus beim Maintainer klären (siehe K02); fachlich ersetzt durch tool_mucertify oder neu:local_pflichtschulungen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k02-gamification-zertifikate.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "local_kopere_recert",
+   "name": "Recertification",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 497,
+    "quelle": "https://marketplace.moodle.com/plugins/local_kopere_recert",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "nicht verifiziert",
+    "hinweis": "Wert von der Marketplace-Einzelseite laut Analyse; nicht in popularitaet.json enthalten und im Review nicht nachprüfbar. Nur als Größenordnung verwenden."
+   },
+   "maintainer": "Eduardo Kraus (Einzelentwickler)",
+   "pflege": {
+    "letztes_release": "2026-11-01 (1.9.18, API 2026-11-14)",
+    "letzter_commit": "2026-11-02 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 142/142 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE/MSA in WebSearch-Treffern (Suchen 2026-11-14, Treffer nur Kern-Advisories wie MSA-26-0035, MSA-26-0045); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14 (u. a. https://moodle.org/security/advisory nur als Suchtreffer, nicht abrufbar)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "12 PHPUnit, 0 Behat, CI, keine CDN-Verweise (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Kurs-Zurücksetzen ohne Zyklen.",
+   "entscheidung": "D",
+   "begruendung": "Konsistent mit K02 (vorerst nicht bündeln, Einzelentwickler ohne Behat für Must-Funktion). Zusätzlich: tool_mucertify bietet Rezertifizierung im Programmkontext mit deutlich höherer Testabdeckung (48 PHPUnit, 16 Behat).",
+   "story_ids": [
+    "US-E11-003",
+    "US-E07-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Siehe K02; Referenz für Archivlogik.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k02-gamification-zertifikate.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "local_compliance",
+   "name": "Compliance",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 0,
+    "quelle": "https://marketplace.moodle.com/plugins/local_compliance",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "nicht verifiziert",
+    "hinweis": "Wert von der Marketplace-Einzelseite laut Analyse; nicht in popularitaet.json enthalten und im Review nicht nachprüfbar. Nur als Größenordnung verwenden."
+   },
+   "maintainer": "Anorak Labs",
+   "pflege": {
+    "letztes_release": "2026-10-14 (0.1.0, alpha, API 2026-11-14)",
+    "letzter_commit": "nicht gescannt (kein Repo)",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": true,
+   "lizenz": "nicht verifiziert; gpl_kompatibel=false bedeutet hier: nicht nachgewiesen (kein öffentliches Repo in der API)",
+   "gpl_kompatibel": false,
+   "sicherheit": {
+    "befund": "nicht verifiziert (keine Suchtreffer; moodle.org-Advisories und NVD gesperrt)",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "fehlt",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "Nicht gescannt (kein öffentliches Repo).",
+   "kern_ueberschneidung": "Keine.",
+   "entscheidung": "D",
+   "begruendung": "Konsistent mit K02: kostenpflichtig, Alpha, nur 5.2/5.3.",
+   "story_ids": [
+    "US-E11-001",
+    "US-E11-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Nicht bündelbar.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k02-gamification-zertifikate.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "local_course_reminder",
+   "name": "Course Escalation Reminder",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 62,
+    "quelle": "https://marketplace.moodle.com/plugins/local_course_reminder",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "nicht verifiziert",
+    "hinweis": "Wert von der Marketplace-Einzelseite laut Analyse; nicht in popularitaet.json enthalten und im Review nicht nachprüfbar. Nur als Größenordnung verwenden."
+   },
+   "maintainer": "Krishna Gupta (Einzelentwickler)",
+   "pflege": {
+    "letztes_release": "2026-09-21 (1.6.0, API 2026-11-14)",
+    "letzter_commit": "2026-09-22 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 11/11 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "nicht verifiziert (keine Suchtreffer; moodle.org-Advisories und NVD gesperrt)",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "0 PHPUnit, 0 Behat, CI vorhanden (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Benachrichtigungen bei Abschluss, keine Fristerinnerung oder Eskalation.",
+   "entscheidung": "D",
+   "begruendung": "Fachlich nah an US-E11-004/005, aber keine Tests, sehr geringe Verbreitung, Einzelentwickler, kein 5.3. Für eine Must-MVP-Funktion mit Mitbestimmungsbezug (ADR-0007) nicht tragfähig; Funktion liegt in neu:local_pflichtschulungen (K02).",
+   "story_ids": [
+    "US-E11-004",
+    "US-E11-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_teamdashboard",
+   "name": "Team Dashboard",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 40,
+    "quelle": "https://marketplace.moodle.com/plugins/block_teamdashboard",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "nicht verifiziert",
+    "hinweis": "Wert von der Marketplace-Einzelseite laut Analyse; nicht in popularitaet.json enthalten und im Review nicht nachprüfbar. Nur als Größenordnung verwenden."
+   },
+   "maintainer": "lernsteine (Einzelentwickler, GitHub)",
+   "pflege": {
+    "letztes_release": "2026-10-11 (1.1.2, API 2026-11-14)",
+    "letzter_commit": "2026-10-11 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL laut Köpfen (6/6), keine LICENSE-Datei",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "nicht verifiziert (keine Suchtreffer; moodle.org-Advisories und NVD gesperrt)",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "0 PHPUnit, 0 Behat, CI vorhanden, 6 PHP-Dateien (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: keine Team-Sicht.",
+   "entscheidung": "D",
+   "begruendung": "Zu klein und ungetestet für US-E11-006 (7 AK inklusive Berechtigungs-Negativtests AK5/AK6). Team-Sicht wird als neu:local_teamsicht (K05) bzw. in neu:local_pflichtschulungen (K02) gebaut.",
+   "story_ids": [
+    "US-E11-006"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a",
+   "doppelbewertung": {
+    "primaer": "kategorie-k05-reporting.json",
+    "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+   }
+  },
+  {
+   "komponente": "tool_skills",
+   "name": "Skills",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 47,
+    "quelle": "https://marketplace.moodle.com/plugins/tool_skills",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "nicht verifiziert",
+    "hinweis": "Wert von der Marketplace-Einzelseite laut Analyse; nicht in popularitaet.json enthalten und im Review nicht nachprüfbar. Nur als Größenordnung verwenden."
+   },
+   "maintainer": "bdecent GmbH",
+   "pflege": {
+    "letztes_release": "2026-11-12 (1.3, API 2026-11-14)",
+    "letzter_commit": "2026-11-11 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 44/44 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "nicht verifiziert (keine Suchtreffer; moodle.org-Advisories und NVD gesperrt)",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "11 PHPUnit, 3 Behat, CI, keine CDN-Verweise (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Überschneidung mit Kern-Kompetenzen (Stufen) und Gamification (K02).",
+   "entscheidung": "D",
+   "begruendung": "Punkte- und Stufenmodell je Skill ohne Pflichtsoll je Zeitraum; deckt US-E11-012 nicht und schafft eine zweite Kompetenzwelt neben tool_lp. Hinweis Prüfung: tool_mutrain ist keine Pflichtabhängigkeit von tool_muprog und wird in K06 nicht gebündelt (D).",
+   "story_ids": [
+    "US-E11-012"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_checklist",
+   "name": "Checklist activity",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": 9027,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Abruf)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Davo Smith",
+   "pflege": {
+    "letztes_release": "2026-09-25 (4.1.0.9, API 2026-11-14)",
+    "letzter_commit": "2026-10-30 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 62/62 Header)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE/MSA in WebSearch-Treffern (Suchen 2026-11-14, Treffer nur Kern-Advisories wie MSA-26-0035, MSA-26-0045); moodle.org-Advisories und NVD gesperrt, daher nicht verifiziert",
+    "quelle": "WebSearch 2026-11-14 (u. a. https://moodle.org/security/advisory nur als Suchtreffer, nicht abrufbar)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Einschätzung unkritisch.",
+   "codequalitaet": "7 PHPUnit, 14 Behat, CI, keine CDN-Verweise (Evidenz-Skript 2026-11-14). Bugtracker im gesperrten tracker.moodle.org.",
+   "kern_ueberschneidung": "Kern: manuelle Abschlussmarkierung durch Lernende und Bewertung durch Lehrende; mod_assign für Nachweise.",
+   "entscheidung": "A",
+   "begruendung": "Für Lernpfade und Pflichtschulungen reichen Kern-Abschlussverfolgung und manuelle Markierung; externe Nachweise (US-E11-010) gehören in neu:local_pflichtschulungen. Qualitativ B-fähig; ohne Story-Bedarf nicht bündeln.",
+   "story_ids": [
+    "US-E11-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "neu:local_lernpfadassistent",
+   "name": "Lernpfad-Assistent (Voraussetzungen in Serie setzen)",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "n/a, Eigenentwicklung; Berechtigung moodle/course:manageactivities je Aktivität prüfen",
+    "quelle": "n/a"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Ziel WCAG 2.2 AA; Vorschau bestehender Voraussetzungen als Tabelle, Bestätigungsdialog mit Fokusführung.",
+   "performance": "Einmalige Schreiboperation je Kurs über Kern-API (\\core_availability\\tree, course_modinfo); unkritisch.",
+   "codequalitaet": "Geplant: PHPUnit für Baum-Erzeugung, Behat für 3-Klick-Ablauf und Deinstallationstest (AK3), CI-Matrix 5.0 bis 5.3.",
+   "kern_ueberschneidung": "Schreibt ausschließlich Kern-Bedingungen (availability_completion, availability_grade); keine eigene Laufzeitlogik.",
+   "entscheidung": "C",
+   "begruendung": "Must-MVP US-E07-004: Kein gebündeltes Plugin setzt Kern-Voraussetzungen in Serie (Recherche plugin-verzeichnis.tsv nach learning path/availability ohne Treffer). Drittbedingungen (z. B. availability_sectioncompleted) würden AK3 verletzen. US-E07-008 (Could, R2) als Erweiterung mit Notenschwellen. Prüfung: 8 PT (Schätzung) für 3 AK inklusive Deinstallationstest und CI-Matrix 5.0 bis 5.3 plausibel, eher Untergrenze (Spanne 8 bis 10 PT, Schätzung).",
+   "story_ids": [
+    "US-E07-004",
+    "US-E07-008"
+   ],
+   "aufwand_pt": 8,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPL-3.0, Veröffentlichung als Open Source.",
+   "upstream_option": "Parallel als Kern-Vorschlag ('Voraussetzungen per Massenbearbeitung') einbringen; bei Annahme Plugin auslaufen lassen. 8 PT MVP (Schätzung), plus 4 PT für US-E07-008 in R2 (Schätzung).",
+   "mvp": true,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "neu:theme_lernpfad",
+   "name": "Barrierefreie Lernpfad-Darstellung im Boost-Child-Theme",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": null,
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant, Teil des Themes)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "n/a, nur Ausgabe",
+    "quelle": "n/a"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Kern der Story: geordnete Liste mit 'Schritt n von m', Status als Text und Symbol, vertikal ohne horizontales Scrollen (US-E07-003 AK1 bis AK3).",
+   "performance": "Liest course_modinfo und Abschlussstatus, die der Kern ohnehin lädt; unkritisch.",
+   "codequalitaet": "Geplant: Behat mit Axe-Prüfung, Mustache-Templates ohne Inline-Skript.",
+   "kern_ueberschneidung": "Nur Darstellung von Kern-Abschluss und Kern-Availability; Abstimmung mit K01 (Kurslayouts, E12).",
+   "entscheidung": "C",
+   "begruendung": "Must-MVP US-E07-003 ist als Theme-Story definiert. mod_learningmap erfüllt AK2 nicht (SVG mit role=application). Prüfung K01: Kein K01-Eintrag referenziert US-E07-003, eine Doppelzählung liegt derzeit nicht vor. Aufwand von 5 auf 7 PT (Schätzung) angehoben: Template-Overrides für Kursindex und Abschnittsausgabe müssen gegen vier Kernversionen (5.0 bis 5.3) mit geänderten Kursformat-Templates getestet werden, dazu Behat mit Axe, Reflow-Test 320 px und Statuslogik für drei Zustände.",
+   "story_ids": [
+    "US-E07-003"
+   ],
+   "aufwand_pt": 7,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPL-3.0 (Theme).",
+   "upstream_option": "Kein Upstream-Ziel (Theme-spezifisch); Templates so bauen, dass sie Kern-Ausgaben überschreiben, keine Kern-Patches.",
+   "mvp": true,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "availability_competency",
+   "name": "Restriction by competency",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": "nicht verifiziert",
+    "quelle": "nicht in popularitaet.json",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "uaiblaine (GitHub, Einzelentwickler; nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-18 (v1.2.1, API 2026-11-14)",
+    "letzter_commit": "2026-10-27 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 23/23 Header, Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "nicht verifiziert (keine plugin-spezifischen Treffer; moodle.org-Advisories und NVD gesperrt)",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Kern-Darstellung der Voraussetzungen; nicht geprüft.",
+   "performance": "Nicht geprüft; Einschätzung unkritisch (Auswertung je Aktivität über Kern-Kompetenzdaten).",
+   "codequalitaet": "9 PHPUnit, 1 Behat, CI, keine CDN-Verweise, keine Inline-Skripte (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern hat keine Availability-Bedingung nach Kompetenzstatus (kern-plugins-moodle-5.3.1.txt: nur completion, date, grade, group, grouping, profile).",
+   "entscheidung": "D",
+   "begruendung": "Im Evidenz-File gescannt, aber von der Analyse nicht bewertet; im Review ergänzt. Formal B-fähig, aber keine Must-Story verlangt Freischaltung nach Kompetenz; adaptive Pfade (US-E07-008, Could, R2) laufen über Kern-availability_grade. Eine Drittbedingung würde zudem US-E07-004 AK3 (Bedingungen bleiben nach Deinstallation erhalten) unterlaufen. Wiedervorlage, falls eine Story kompetenzbasierte Freischaltung fordert.",
+   "story_ids": [
+    "US-E07-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine (nicht gebündelt).",
+   "upstream_option": "Bei Bedarf Bedingung 'Kompetenz erreicht' als Kern-Vorschlag prüfen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "availability_recompletion",
+   "name": "Restriction by recompletion",
+   "kategorie": "Kompetenzen, Lernpfade, Programme, Compliance-Training",
+   "installationen": {
+    "wert": "nicht verifiziert",
+    "quelle": "nicht in popularitaet.json",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "valentinatessarounitn (GitHub; nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2025-03-27 (1.0.3, API 2026-11-14)",
+    "letzter_commit": "2026-03-26 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0 (LICENSE, 8/8 Header, Evidenz-Skript 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "nicht verifiziert (keine plugin-spezifischen Treffer; moodle.org-Advisories und NVD gesperrt)",
+    "quelle": "nicht verifiziert"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht geprüft.",
+   "codequalitaet": "2 PHPUnit, 0 Behat, kein CI (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Setzt local_recompletion voraus (laut Name und Funktion, nicht verifiziert); Kern ohne Rezertifizierung.",
+   "entscheidung": "D",
+   "begruendung": "Im Evidenz-File gescannt, aber nicht bewertet; im Review ergänzt. Keine 5.x-Unterstützung laut API 2026-11-14 und fachlich an das kostenpflichtige local_recompletion gebunden.",
+   "story_ids": [
+    "US-E11-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine (nicht gebündelt).",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "block_checklist",
+   "name": "Checklist block",
+   "kategorie": "Lernpfade (Checkliste)",
+   "installationen": {
+    "wert": 2947,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace (über popularitaet.json, Rang 92)"
+   },
+   "maintainer": "Davo Smith (wie mod_checklist, K06)",
+   "pflege": {
+    "letztes_release": "2026-09-25 (4.1.0.2, API 2026-11-14)",
+    "letzter_commit": "2026-09-25 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (10/10 PHP-Dateien), Lizenzdatei: GPL-3.0",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Sammelsuche nach Plugin-Namen; Treffer nur Kern-Advisories, u. a. https://www.tenable.com/plugins/was/114719 , https://feedly.com/cve/vendors/moodle)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 10/10 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2022112800 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: block_completionstatus, Fortschritt in block_myoverview.",
+   "entscheidung": "D",
+   "begruendung": "Teilplugin von mod_checklist, das in K06 mit A bewertet und nicht gebündelt wird; ohne mod_checklist ohne Funktion. Kriterien sonst erfüllt (null_provider plausibel, da nur Anzeige).",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs",
+   "nachtrag": "Vollständigkeitsprüfung 2026-11-14: fehlte trotz Popularitätsliste (Rang 92)"
+  },
+  {
+   "komponente": "gradeexport_checklist",
+   "name": "Checklist - grade export",
+   "kategorie": "Lernpfade (Checkliste, Export)",
+   "installationen": {
+    "wert": 1502,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace (über popularitaet.json, Rang 170)"
+   },
+   "maintainer": "Davo Smith (wie mod_checklist, K06)",
+   "pflege": {
+    "letztes_release": "2026-09-25 (4.1.0.3, API 2026-11-14)",
+    "letzter_commit": "2026-09-25 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (11/11 PHP-Dateien), Lizenzdatei: GPL-3.0",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Sammelsuche nach Plugin-Namen; Treffer nur Kern-Advisories, u. a. https://www.tenable.com/plugins/was/114719 , https://feedly.com/cve/vendors/moodle)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "0 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 11/11 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2022112800 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Bewertungsexporte (ods, txt, xls, xml) und Report Builder.",
+   "entscheidung": "D",
+   "begruendung": "Exportiert nur Daten von mod_checklist, das in K06 mit A bewertet und nicht gebündelt wird.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs",
+   "nachtrag": "Vollständigkeitsprüfung 2026-11-14: fehlte trotz Popularitätsliste (Rang 170)"
+  },
+  {
+   "komponente": "availability_language",
+   "name": "Restriction by language",
+   "kategorie": "Voraussetzungen (Sprache)",
+   "installationen": {
+    "wert": 2650,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace (über popularitaet.json, Rang 102)"
+   },
+   "maintainer": "Renaat Debleu (ewallah) (laut Repo-Owner, Person nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-11-08 (v5.5.1, API 2026-11-14)",
+    "letzter_commit": "2026-11-08 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (8/8 PHP-Dateien), Lizenzdatei: GPL-3.0",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Sammelsuche nach Plugin-Namen; Treffer nur Kern-Advisories, u. a. https://www.tenable.com/plugins/was/114719 , https://feedly.com/cve/vendors/moodle)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "2 PHPUnit-Dateien, 3 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 8/8 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2026042000 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: availability_profile (Bedingung auf Profilfeld, Sprache nicht als Standardfeld wählbar, Annahme), filter_multilang.",
+   "entscheidung": "D",
+   "begruendung": "Formal B-fähig (kostenlos, 5.0 bis 5.3, aktiv, CI, Tests). Aktueller Code requires 2026042000 (laut Evidenz-Skript), 5.0/5.1 also nur über älteres Release (Annahme). Mehrsprachigkeit (US-E15-008) wird über filter_multilang2 (K09, B) gelöst; keine Story verlangt sprachabhängige Aktivitäten.",
+   "story_ids": [
+    "US-E15-008"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Bei Bedarf als B mit Versionspinning je Moodle-Version; kein Fork.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz",
+   "nachtrag": "Vollständigkeitsprüfung 2026-11-14: fehlte trotz Popularitätsliste (Rang 102)"
+  },
+  {
+   "komponente": "availability_password",
+   "name": "Restriction by password",
+   "kategorie": "Voraussetzungen (Kennwort)",
+   "installationen": {
+    "wert": 1432,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace (über popularitaet.json, Rang 177)"
+   },
+   "maintainer": "Moodle an Hochschulen e.V. (laut Repo)",
+   "pflege": {
+    "letztes_release": "2026-11-10 (v5.3-r2, API 2026-11-14)",
+    "letzter_commit": "2026-11-10 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (16/16 PHP-Dateien), Lizenzdatei: GPL-3.0",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Sammelsuche nach Plugin-Namen; Treffer nur Kern-Advisories, u. a. https://www.tenable.com/plugins/was/114719 , https://feedly.com/cve/vendors/moodle)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "2 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 16/16 PHP-Dateien, Lizenzdatei: GPL-3.0, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2026100500 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Quiz-Kennwort (quizaccess_password), enrol_self mit Schlüssel, Gruppen-/Kohortenbedingungen.",
+   "entscheidung": "D",
+   "begruendung": "Formal B-fähig (kostenlos, 5.0 bis 5.3, aktiv, Privacy metadata, CI). Keine Story; Kennwortschutz von Aktivitäten widerspricht SSO-zentriertem Zugangsmodell nicht, ist aber nicht gefordert.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Plausibler, aktiver Maintainer; bei Bedarf B ohne Fork.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz",
+   "nachtrag": "Vollständigkeitsprüfung 2026-11-14: fehlte trotz Popularitätsliste (Rang 177)"
+  },
+  {
+   "komponente": "block_exaport",
+   "name": "Exabis E-Portfolio",
+   "kategorie": "E-Portfolio",
+   "installationen": {
+    "wert": 1362,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace (über popularitaet.json, Rang 186)"
+   },
+   "maintainer": "GTN Gesellschaft für Technologie und Nachhaltigkeit (laut Repo gtn, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-11-13 (5.2, API 2026-11-14)",
+    "letzter_commit": "2026-11-13 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (161/184 PHP-Dateien), Lizenzdatei: keine",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Sammelsuche nach Plugin-Namen; Treffer nur Kern-Advisories, u. a. https://www.tenable.com/plugins/was/114719 , https://feedly.com/cve/vendors/moodle)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft; ältere Tooltips (wz_tooltip.js) sind ein Barrierefreiheitsrisiko (Annahme).",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "48 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 161/184 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: MiniXML (GNU), MiniXML (GNU), wz_tooltip.js (LGPL), cURL class (GNU), Colorbox Core Style (GNU), Colorbox (MIT), Video.js (Apache License), Video.js css (Apache License), CDN-Verweise: maxcdn, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Kompetenz-Lernpläne mit Nachweisen (Evidence), Badges-Backpack. Kein Portfolio-Werkzeug im Kern.",
+   "entscheidung": "D",
+   "begruendung": "Keine Story verlangt E-Portfolio. Zusätzlich: CDN-Verweis (maxcdn), GPL-Header nur 161/184 PHP-Dateien, keine CI, keine Behat-Tests, viele gebündelte JS-Bibliotheken (Colorbox MIT, Video.js Apache 2.0, wz_tooltip LGPL), die zwar GPLv3-kompatibel sind, aber Pflegeaufwand erzeugen.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Kein Bündeln; bei Kundenwunsch Gespräch mit GTN zu CDN-Entfernung und CI.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz",
+   "nachtrag": "Vollständigkeitsprüfung 2026-11-14: fehlte trotz Popularitätsliste (Rang 186)"
+  }
+ ],
+ "eigenentwicklungen_begruendung": "Neu in K06 nur zwei schlanke MVP-Bausteine: neu:local_lernpfadassistent (8 PT, Schätzung) für US-E07-004, weil kein Plugin Kern-Voraussetzungen in Serie setzt und Drittbedingungen AK3 verletzen würden, und neu:theme_lernpfad (7 PT, Schätzung, im Review von 5 PT angehoben) für US-E07-003, weil die einzige Lernpfad-Visualisierung (mod_learningmap) die geforderte Listenauszeichnung nicht liefert. Die Must-MVP-Stories US-E11-001 bis US-E11-008 sind bereits durch neu:local_pflichtschulungen (K02, 60 PT, Schätzung; US-E11-006 dort mit 8 PT enthalten), neu:local_teamsicht (K05, 15 PT, für E10-Stories) und mod_customcert/neu:customcert_upstream (K02) abgedeckt und werden hier nicht doppelt geführt. Empfehlung (nicht Fakt): vor Start von neu:local_pflichtschulungen einen Spike (3 PT, Schätzung) durchführen, ob Zyklen, Rezertifizierung und Benachrichtigungen auf tool_mucertify/tool_muprog aufsetzen können; geschätzte Einsparung 10 bis 25 PT (Schätzung, nicht belastbar; K02 nennt 10 bis 20 PT). Programme (US-E07-005, R2) werden nicht eigenentwickelt, sondern über tool_muprog gebündelt (Eigenbau-Fallback 30 bis 40 PT, Schätzung). Zusätzlich in K06 als C geführt: mod_learningmap (Upstream-Beitrag 4 PT, Schätzung, nicht MVP) und tool_dynamic_cohorts (Upstream-Beitrag, Aufwand 5 PT nur in K02 gezählt).",
+ "offene_punkte": [
+  "MuTMS-Verteilung: tool_muprog, tool_mucertify, tool_mutrain, tool_mulib und tool_murelation fehlen im API-Verzeichnis (Abruf 2026-11-14) und marketplace.moodle.com/plugins/tool_muprog antwortet mit HTTP 302, während WebSearch-Treffer moodle.org-Einträge (Stand bis Februar 2026) zeigen. Mit dem Maintainer klären, ob Releases künftig nur über GitHub/MuTMS-Distribution kommen; Update- und Signaturprozess für den Betrieb (E23) festlegen.",
+  "MuTMS-Reife: Default-Branch MOODLE_503_DEV ist MATURITY_ALPHA (v5.3.1.00); stabile Linie v5.0.x deckt 5.0 bis 5.2. Freigabe für R2 erst bei stabiler 5.3-Linie; CI-Matrix 5.0 bis 5.3 gegen beide Linien fahren.",
+  "MuTMS-Abhängigkeiten (version.php am Tag v5.0.12.01, Abruf 2026-11-14): tool_muprog benötigt tool_mulib, enrol_muprog, block_muprog_my und block_muprogmyoverview; tool_mucatalog kommt erst in der 5.3-Alpha hinzu (am Tag v5.0.12.01 nicht vorhanden). tool_mucertify benötigt zusätzlich tool_muprog und block_mucertify_my. Ungescannt sind enrol_muprog, block_muprog_my, block_muprogmyoverview, block_mucertify_my und (5.3) tool_mucatalog; in Phase 3 nachholen. tool_mulib enthält 6 Templates mit Inline-Skript (CSP prüfen). Die Code-Scans im Evidenz-File betreffen den Alpha-Branch, nicht die stabile Tag-Linie.",
+  "Spike Pflichtschulungen auf MuTMS (3 PT, Schätzung): Abgleich US-E11-001 bis 011 gegen tool_mucertify/tool_muprog/tool_murelation; Ergebnis kann den K02-Aufwand von neu:local_pflichtschulungen senken. Entscheidung gemeinsam mit K02 und K05 treffen, damit Team-Sicht nicht doppelt gebaut wird (K02 schließt US-E11-006 ein, K05 führt neu:local_teamsicht).",
+  "Regel-Engine: tool_dynamic_cohorts ist in K02 und (nach Review) K06 als C geführt, weil laut API und version.php nur bis 5.1 freigegeben; local_profilecohort (D, Fallback) ist bis 5.3 freigegeben. K07 führt enrol_attributes als B (MVP) für US-E11-001, K06 als D: Widerspruch vor Phase 3 auflösen und genau eine Regel-Engine festlegen. Vergleichstest UND-Regeln und Vorschau (US-E11-001 AK1/AK3) in Phase 3.",
+  "mod_learningmap (nach Review C): A11y-Beitrag (Textalternative, role=application ersetzen) und 5.2/5.3-Freigabe mit bycs-lp abstimmen; erst nach Release mit 5.3-Freigabe und bestandenem Audit Wechsel auf B, sonst D.",
+  "Annahme prüfen: tool_lpimportcsv aktualisiert bei erneutem Import mit gleicher ID-Nummer Beschreibungen ohne Bewertungsverlust (US-E07-001 AK2).",
+  "Annahme prüfen: Kern 5.x bietet keine Massenbearbeitung von Voraussetzungen (Tracker gesperrt); bei vorhandener Kernfunktion neu:local_lernpfadassistent reduzieren.",
+  "neu:theme_lernpfad: K01 enthält keinen Eintrag zu US-E07-003 (Prüfung 2026-11-14); bei späterer K01-Planung von Kurslayouts (E12) Aufwand nur einmal zählen.",
+  "tool_mutrain (nach Review D): speichert personenbezogene Credits (tool_mutrain_credit, tool_mutrain_completion) mit null_provider plus Metadaten, aber ohne request-Provider. Upstream-Beitrag (Export und Löschung) Voraussetzung für jede Wiedervorlage.",
+  "block_completion_progress ist in K01 als B und in K02 als A geführt (build_matrix meldet Widerspruch); nicht K06, aber vor Phase 3 auflösen.",
+  "Doppelte Einträge mit K02 (tool_dynamic_cohorts, local_recompletion, local_kopere_recert, local_compliance) sind nach Review entscheidungsgleich (tool_dynamic_cohorts jetzt in beiden C). Mit K07 abweichend: enrol_attributes (K07 B, K06 D) und enrol_coursecompleted (K07 B für US-E07-007, K06 D); die Zuordnung von enrol_coursecompleted zu US-E07-007 (Lernplan-Vorlagen) in K07 ist fachlich zu prüfen.",
+  "Kandidatenzahl nach Review 32 Einträge (30 Drittplugins bzw. Eigenentwicklungen plus 2 Kernbündel) liegt über dem Zielkorridor 10 bis 25, weil alle Popularitätslisten-Plugins der Kategorie, die MuTMS-Suite einzeln und zwei im Review ergänzte gescannte Kandidaten bewertet wurden.",
+  "Installationszahlen: Werte aus popularitaet.json (Marketplace-Kacheln, Abruf 2026-11-14) übernommen; Werte nur von Marketplace-Einzelseiten sind im Review als 'nicht verifiziert' markiert. Das Feld art 'Primärquelle Moodle Marketplace' weicht vom Schema (Sekundärquelle|nicht verifiziert) ab und folgt der Methodik in popularitaet-methodik.md; projektweit vereinheitlichen. Sicherheitshistorie aller Plugins nicht verifiziert.",
+  "Nicht Must/MVP und ohne Eigenentwicklungs-Eintrag: US-E07-006 (PDF-Export Kompetenzprofil, R2, abhängig von PDF/UA-Lösung aus K02), US-E07-009 (Referenzrahmen, R3, Lizenzprüfung DigComp/ESCO), US-E07-012 (Selbsteinschätzung, R2, auf tool_lp aufsetzen), US-E11-012 (Pflichtsoll je Zeitraum, R2, Upstream an tool_mutrain)."
+ ],
+ "pruefung": {
+  "geprueft_am": "2026-11-14",
+  "pruefer": "adversariale Prüfung K06",
+  "quellen_pruefung": [
+   "plugin-verzeichnis.tsv (API 2026-11-14)",
+   "evidenz-k06-kompetenzen-programme-compliance.json",
+   "popularitaet.json",
+   "kern-plugins-moodle-5.3.1.txt",
+   "phase-1/stories.csv",
+   "kategorie-k01/k02/k05/k07 (Konsistenz)",
+   "git ls-remote und raw.githubusercontent.com für mutms/*, catalyst/moodle-tool_dynamic_cohorts, bycs-lp/mod_learningmap (Abruf 2026-11-14)"
+  ],
+  "korrekturen": [
+   "tool_dynamic_cohorts: Entscheidung B auf C korrigiert. Laut API nur 5.0/5.1 und version.php supported [404, 501]; K02 führt das Plugin bereits als C (5 PT). Die Aussage 'konsistent mit K02 (dort B)' war falsch. Upstream-Aufwand 3 PT auf 5 PT (K02-Wert) korrigiert, aufwand_pt null wegen Zählung in K02.",
+   "mod_learningmap: Entscheidung B auf C (Upstream-Beitrag, 4 PT Schätzung, nicht MVP) korrigiert, weil 5.2/5.3 laut API nicht freigegeben sind und der A11y-Befund AK2 von US-E07-003 verfehlt. Falsche Aussage 'zweitbeliebtestes Plugin der Kategorie' entfernt (laut popularitaet.json Rang 8 in K06).",
+   "tool_muprog: versionen_5x von ['5.0', '5.1', '5.2', '5.3'] auf ['5.0','5.1','5.2'] korrigiert (5.3 nur Alpha, eigener Hinweis); letztes_release mit verifiziertem Tag-Datum ergänzt.",
+   "tool_mucertify: versionen_5x von ['5.0', '5.1', '5.2', '5.3'] auf ['5.0','5.1','5.2'] korrigiert (5.3 nur Alpha, eigener Hinweis); letztes_release mit verifiziertem Tag-Datum ergänzt.",
+   "tool_mutrain: versionen_5x von ['5.0', '5.1', '5.2', '5.3'] auf ['5.0','5.1','5.2'] korrigiert (5.3 nur Alpha, eigener Hinweis); letztes_release mit verifiziertem Tag-Datum ergänzt.",
+   "tool_murelation: versionen_5x von ['5.3'] auf ['5.0','5.1','5.2'] korrigiert (5.3 nur Alpha, eigener Hinweis); letztes_release mit verifiziertem Tag-Datum ergänzt. Bei tool_murelation war ['5.3'] falsch: Die Tag-Linie v5.0.12.01 existiert auch hier mit supported [500, 502].",
+   "tool_muprog: Pflichtabhängigkeiten laut version.php korrigiert (stabile Linie ohne tool_mucatalog; nicht 6 Plugins). Hinweis ergänzt, dass der Evidenz-Scan den Alpha-Branch betrifft.",
+   "tool_mucertify: K02-Aufwand 45 PT auf aktuellen K02-Wert 60 PT korrigiert; Pflichtabhängigkeiten (u. a. tool_muprog, block_mucertify_my) ergänzt.",
+   "tool_mutrain: Entscheidung B auf D korrigiert. Privacy-Provider deklariert personenbezogene Tabellen (userid, credits), implementiert aber keinen request-Provider (kein Export/keine Löschung), geprüft am Tag v5.0.12.01. Außerdem ist es keine Pflichtabhängigkeit von tool_muprog (nur empfohlen laut README).",
+   "tool_skills: falsche Begründung 'tool_mutrain ist als Abhängigkeit von tool_muprog ohnehin vorhanden' korrigiert.",
+   "Installationszahlen ohne Beleg in popularitaet.json auf art 'nicht verifiziert' gesetzt (Wert mit Hinweis behalten): format_learningmap (411), availability_sectioncompleted (978), enrol_programs (517), block_exacomp (430), report_lpmonitoring (1268), local_kopere_recert (497), local_compliance (0), local_course_reminder (62), block_teamdashboard (40), tool_skills (47). Die übrigen Werte stimmen mit popularitaet.json überein.",
+   "local_recompletion, local_compliance: gpl_kompatibel von null auf false (nicht nachgewiesen) gesetzt, damit das Feld dem Schema (bool) entspricht.",
+   "neu:theme_lernpfad: Aufwand 5 PT auf 7 PT (Schätzung) angehoben (Overrides gegen vier Kernversionen, A11y-Tests); K01 enthält keinen Eintrag zu US-E07-003, keine Doppelzählung.",
+   "Fehlende Bewertungen für zwei im Evidenz-File gescannte Kandidaten ergänzt: availability_competency (D) und availability_recompletion (D, keine 5.x). block_myprograms ist in enrol_programs mitbewertet.",
+   "eigenentwicklungen_begruendung und offene_punkte aktualisiert: K02-Aufwand neu:local_pflichtschulungen 60 PT statt 45 PT, Einsparungsspanne an K02 angeglichen, falsche Aussage zur Entscheidungsgleichheit mit K02 korrigiert, Widersprüche zu K07 (enrol_attributes, enrol_coursecompleted) aufgenommen, Kandidatenzahl 28 auf 32 korrigiert."
+  ],
+  "ohne_befund": [
+   "Bezahlstatus, letztes Release und 5.x-Versionen aller API-Plugins stimmen mit plugin-verzeichnis.tsv überein.",
+   "Privacy-Status und Lizenzangaben stimmen mit dem Evidenz-File überein (Ausnahme tool_mutrain, siehe Korrektur).",
+   "Alle Story-IDs existieren in stories.csv; Won't-Story US-E07-011 wird von keinem Plugin bedient.",
+   "Keine KI-Funktion in K06; kein Widerspruch zu ADR-0006/0008; Team- und Monitoring-Funktionen ab Werk aus gemäß ADR-0007.",
+   "Kern-Abdeckung (tool_lp, tool_lpimportcsv, availability-Bedingungen, enrol_cohort) gegen kern-plugins-moodle-5.3.1.txt bestätigt.",
+   "Must-MVP-Stories US-E07-003/004 in K06 abgedeckt (C), US-E11-001 bis 008 in K02 (neu:local_pflichtschulungen, mod_customcert, neu:customcert_upstream)."
+  ],
+  "zusammenfassung_neu": {
+   "anzahl": 32,
+   "verteilung": {
+    "A": 4,
+    "B": 3,
+    "C": 4,
+    "D": 21
+   },
+   "c_aufwand_pt_summe_k06": 19,
+   "mvp_plugins": [
+    "core_competency",
+    "core_availability",
+    "tool_dynamic_cohorts",
+    "neu:local_lernpfadassistent",
+    "neu:theme_lernpfad"
+   ]
+  },
+  "vollstaendigkeitspruefung": [
+   "Nachgetragen (Popularitätsliste): block_checklist, Entscheidung D.",
+   "Nachgetragen (Popularitätsliste): gradeexport_checklist, Entscheidung D.",
+   "Nachgetragen (Popularitätsliste): availability_language, Entscheidung D.",
+   "Nachgetragen (Popularitätsliste): availability_password, Entscheidung D.",
+   "Nachgetragen (Popularitätsliste): block_exaport, Entscheidung D.",
+   "Als Doppelbewertung markiert (Feld doppelbewertung, Primärbewertung in früherer Kategorie): tool_dynamic_cohorts, local_recompletion, local_kopere_recert, local_compliance, block_teamdashboard."
+  ]
+ }
+}

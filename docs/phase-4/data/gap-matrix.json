@@ -1,0 +1,4816 @@
+{
+  "stand": "2026-11-14",
+  "rolle": "Marktanalyse",
+  "skala": {
+    "1": "nicht vorhanden oder rudimentär",
+    "2": "Grundfunktion mit deutlichen Lücken",
+    "3": "solide, marktüblich",
+    "4": "stark",
+    "5": "Referenz",
+    "null": "nicht bewertet"
+  },
+  "werte": [
+    "ja",
+    "teilweise",
+    "nein",
+    "Add-on",
+    "n. v."
+  ],
+  "lueckendefinition": "mindestens 3 Wettbewerber mit ja oder Add-on, [PRODUKTNAME] im MVP oder R2 nicht ja",
+  "produkte": [
+    {
+      "key": "360learning",
+      "name": "360Learning",
+      "kuerzel": "360L",
+      "typ": "Wettbewerber"
+    },
+    {
+      "key": "absorb",
+      "name": "Absorb LMS",
+      "kuerzel": "ABS",
+      "typ": "Wettbewerber"
+    },
+    {
+      "key": "blackboard",
+      "name": "Blackboard Learn Ultra",
+      "kuerzel": "BB",
+      "typ": "Wettbewerber"
+    },
+    {
+      "key": "canvas",
+      "name": "Canvas LMS",
+      "kuerzel": "CAN",
+      "typ": "Wettbewerber"
+    },
+    {
+      "key": "d2l",
+      "name": "D2L Brightspace",
+      "kuerzel": "D2L",
+      "typ": "Wettbewerber"
+    },
+    {
+      "key": "docebo",
+      "name": "Docebo",
+      "kuerzel": "DOC",
+      "typ": "Wettbewerber"
+    },
+    {
+      "key": "ilias",
+      "name": "ILIAS",
+      "kuerzel": "ILI",
+      "typ": "Wettbewerber"
+    },
+    {
+      "key": "ispring",
+      "name": "iSpring LMS",
+      "kuerzel": "ISP",
+      "typ": "Wettbewerber"
+    },
+    {
+      "key": "learnworlds",
+      "name": "LearnWorlds",
+      "kuerzel": "LW",
+      "typ": "Wettbewerber"
+    },
+    {
+      "key": "moodle_workplace",
+      "name": "Moodle Workplace",
+      "kuerzel": "MWP",
+      "typ": "Wettbewerber"
+    },
+    {
+      "key": "moodlecloud",
+      "name": "MoodleCloud",
+      "kuerzel": "MC",
+      "typ": "Wettbewerber"
+    },
+    {
+      "key": "openlms",
+      "name": "Open LMS",
+      "kuerzel": "OLMS",
+      "typ": "Wettbewerber"
+    },
+    {
+      "key": "openolat",
+      "name": "OpenOlat",
+      "kuerzel": "OO",
+      "typ": "Wettbewerber"
+    },
+    {
+      "key": "talentlms",
+      "name": "TalentLMS",
+      "kuerzel": "TAL",
+      "typ": "Wettbewerber"
+    },
+    {
+      "key": "totara",
+      "name": "Totara",
+      "kuerzel": "TOT",
+      "typ": "Wettbewerber"
+    },
+    {
+      "key": "moodle_53",
+      "name": "Standard-Moodle 5.3",
+      "kuerzel": "MDL",
+      "typ": "Ausgangslage"
+    },
+    {
+      "key": "pn_mvp",
+      "name": "[PRODUKTNAME] MVP",
+      "kuerzel": "PN-MVP",
+      "typ": "Zielbild"
+    },
+    {
+      "key": "pn_r2",
+      "name": "[PRODUKTNAME] R2",
+      "kuerzel": "PN-R2",
+      "typ": "Zielbild"
+    }
+  ],
+  "bewertung": {
+    "K01": {
+      "360learning": 4,
+      "absorb": 4,
+      "blackboard": 3,
+      "canvas": null,
+      "d2l": null,
+      "docebo": 3,
+      "ilias": 3,
+      "ispring": null,
+      "learnworlds": null,
+      "moodle_workplace": 3,
+      "moodlecloud": null,
+      "openlms": null,
+      "openolat": 3,
+      "talentlms": null,
+      "totara": null,
+      "moodle_53": 2,
+      "pn_mvp": 4,
+      "pn_r2": 4,
+      "mittel_wettbewerber": 3.29
+    },
+    "K02": {
+      "360learning": 4,
+      "absorb": 4,
+      "blackboard": 4,
+      "canvas": 3,
+      "d2l": 4,
+      "docebo": 4,
+      "ilias": 4,
+      "ispring": 4,
+      "learnworlds": 4,
+      "moodle_workplace": null,
+      "moodlecloud": null,
+      "openlms": 3,
+      "openolat": 4,
+      "talentlms": 4,
+      "totara": 3,
+      "moodle_53": 3,
+      "pn_mvp": 4,
+      "pn_r2": 4,
+      "mittel_wettbewerber": 3.77
+    },
+    "K03": {
+      "360learning": 4,
+      "absorb": 4,
+      "blackboard": 3,
+      "canvas": 4,
+      "d2l": 3,
+      "docebo": 4,
+      "ilias": 2,
+      "ispring": 4,
+      "learnworlds": 4,
+      "moodle_workplace": 3,
+      "moodlecloud": null,
+      "openlms": 3,
+      "openolat": null,
+      "talentlms": 4,
+      "totara": 3,
+      "moodle_53": 3,
+      "pn_mvp": 3,
+      "pn_r2": 4,
+      "mittel_wettbewerber": 3.46
+    },
+    "K04": {
+      "360learning": 5,
+      "absorb": 3,
+      "blackboard": 3,
+      "canvas": 3,
+      "d2l": null,
+      "docebo": 3,
+      "ilias": 3,
+      "ispring": 3,
+      "learnworlds": null,
+      "moodle_workplace": null,
+      "moodlecloud": null,
+      "openlms": null,
+      "openolat": 3,
+      "talentlms": 3,
+      "totara": 4,
+      "moodle_53": 4,
+      "pn_mvp": 4,
+      "pn_r2": 4,
+      "mittel_wettbewerber": 3.3
+    },
+    "K05": {
+      "360learning": 3,
+      "absorb": 4,
+      "blackboard": 2,
+      "canvas": 2,
+      "d2l": 4,
+      "docebo": 4,
+      "ilias": 3,
+      "ispring": 3,
+      "learnworlds": null,
+      "moodle_workplace": null,
+      "moodlecloud": null,
+      "openlms": null,
+      "openolat": 3,
+      "talentlms": 4,
+      "totara": 3,
+      "moodle_53": 2,
+      "pn_mvp": 2,
+      "pn_r2": 3,
+      "mittel_wettbewerber": 3.18
+    },
+    "K06": {
+      "360learning": 3,
+      "absorb": 4,
+      "blackboard": 3,
+      "canvas": 3,
+      "d2l": null,
+      "docebo": 4,
+      "ilias": 3,
+      "ispring": 3,
+      "learnworlds": 4,
+      "moodle_workplace": 4,
+      "moodlecloud": null,
+      "openlms": null,
+      "openolat": null,
+      "talentlms": 3,
+      "totara": 4,
+      "moodle_53": 3,
+      "pn_mvp": 3,
+      "pn_r2": 4,
+      "mittel_wettbewerber": 3.45
+    },
+    "K07": {
+      "360learning": 4,
+      "absorb": 4,
+      "blackboard": 4,
+      "canvas": 4,
+      "d2l": 4,
+      "docebo": 5,
+      "ilias": 2,
+      "ispring": 4,
+      "learnworlds": 4,
+      "moodle_workplace": 2,
+      "moodlecloud": null,
+      "openlms": 3,
+      "openolat": 4,
+      "talentlms": 4,
+      "totara": 3,
+      "moodle_53": 2,
+      "pn_mvp": 1,
+      "pn_r2": 3,
+      "mittel_wettbewerber": 3.64
+    },
+    "K08": {
+      "360learning": 4,
+      "absorb": 4,
+      "blackboard": 3,
+      "canvas": null,
+      "d2l": 4,
+      "docebo": 4,
+      "ilias": 3,
+      "ispring": 4,
+      "learnworlds": 3,
+      "moodle_workplace": 5,
+      "moodlecloud": null,
+      "openlms": 4,
+      "openolat": 3,
+      "talentlms": 4,
+      "totara": 5,
+      "moodle_53": 2,
+      "pn_mvp": 4,
+      "pn_r2": 5,
+      "mittel_wettbewerber": 3.85
+    },
+    "K09": {
+      "360learning": 4,
+      "absorb": 3,
+      "blackboard": 4,
+      "canvas": null,
+      "d2l": 4,
+      "docebo": 4,
+      "ilias": 4,
+      "ispring": 2,
+      "learnworlds": 3,
+      "moodle_workplace": null,
+      "moodlecloud": 2,
+      "openlms": 3,
+      "openolat": 4,
+      "talentlms": 3,
+      "totara": 4,
+      "moodle_53": 4,
+      "pn_mvp": 4,
+      "pn_r2": 5,
+      "mittel_wettbewerber": 3.38
+    },
+    "K10": {
+      "360learning": 4,
+      "absorb": 4,
+      "blackboard": null,
+      "canvas": 2,
+      "d2l": null,
+      "docebo": 4,
+      "ilias": 2,
+      "ispring": 3,
+      "learnworlds": 3,
+      "moodle_workplace": 5,
+      "moodlecloud": null,
+      "openlms": 4,
+      "openolat": 4,
+      "talentlms": 4,
+      "totara": 4,
+      "moodle_53": 2,
+      "pn_mvp": 3,
+      "pn_r2": 4,
+      "mittel_wettbewerber": 3.58
+    },
+    "K11": {
+      "360learning": 2,
+      "absorb": 4,
+      "blackboard": null,
+      "canvas": 3,
+      "d2l": null,
+      "docebo": 4,
+      "ilias": 1,
+      "ispring": 2,
+      "learnworlds": 5,
+      "moodle_workplace": 3,
+      "moodlecloud": 2,
+      "openlms": 3,
+      "openolat": 3,
+      "talentlms": 4,
+      "totara": 2,
+      "moodle_53": 2,
+      "pn_mvp": 2,
+      "pn_r2": 3,
+      "mittel_wettbewerber": 2.92
+    },
+    "K12": {
+      "360learning": 3,
+      "absorb": 3,
+      "blackboard": 4,
+      "canvas": 4,
+      "d2l": 5,
+      "docebo": 3,
+      "ilias": 3,
+      "ispring": 2,
+      "learnworlds": 2,
+      "moodle_workplace": 3,
+      "moodlecloud": null,
+      "openlms": 3,
+      "openolat": 3,
+      "talentlms": 3,
+      "totara": 4,
+      "moodle_53": 4,
+      "pn_mvp": 5,
+      "pn_r2": 5,
+      "mittel_wettbewerber": 3.21
+    },
+    "K13": {
+      "360learning": 4,
+      "absorb": 3,
+      "blackboard": 2,
+      "canvas": 3,
+      "d2l": 4,
+      "docebo": 3,
+      "ilias": 4,
+      "ispring": 3,
+      "learnworlds": 3,
+      "moodle_workplace": 4,
+      "moodlecloud": null,
+      "openlms": 3,
+      "openolat": 4,
+      "talentlms": 2,
+      "totara": 3,
+      "moodle_53": 4,
+      "pn_mvp": 5,
+      "pn_r2": 5,
+      "mittel_wettbewerber": 3.21
+    },
+    "K14": {
+      "360learning": 2,
+      "absorb": 2,
+      "blackboard": 2,
+      "canvas": 3,
+      "d2l": 2,
+      "docebo": 2,
+      "ilias": 5,
+      "ispring": 2,
+      "learnworlds": 2,
+      "moodle_workplace": 2,
+      "moodlecloud": 3,
+      "openlms": 3,
+      "openolat": 5,
+      "talentlms": 2,
+      "totara": 3,
+      "moodle_53": 5,
+      "pn_mvp": 5,
+      "pn_r2": 5,
+      "mittel_wettbewerber": 2.67
+    },
+    "K15": {
+      "360learning": 3,
+      "absorb": 2,
+      "blackboard": 2,
+      "canvas": null,
+      "d2l": null,
+      "docebo": 2,
+      "ilias": 3,
+      "ispring": 3,
+      "learnworlds": null,
+      "moodle_workplace": 2,
+      "moodlecloud": 4,
+      "openlms": 2,
+      "openolat": 2,
+      "talentlms": 4,
+      "totara": 2,
+      "moodle_53": 3,
+      "pn_mvp": 4,
+      "pn_r2": 4,
+      "mittel_wettbewerber": 2.58
+    }
+  },
+  "bewertung_mittel_produkt": {
+    "360learning": 3.53,
+    "absorb": 3.47,
+    "blackboard": 3,
+    "canvas": 3.09,
+    "d2l": 3.78,
+    "docebo": 3.53,
+    "ilias": 3,
+    "ispring": 3,
+    "learnworlds": 3.36,
+    "moodle_workplace": 3.27,
+    "moodlecloud": 2.75,
+    "openlms": 3.09,
+    "openolat": 3.46,
+    "talentlms": 3.43,
+    "totara": 3.36,
+    "moodle_53": 3,
+    "pn_mvp": 3.53,
+    "pn_r2": 4.13
+  },
+  "bewertung_begruendung": {
+    "K01": {
+      "moodle_53": "Moodle: Oberfläche gilt als veraltet, Benutzerfreundlichkeit ist der schwächste Teilwert (Phase 3, PP-04, PP-16, PP-30). Farbmodi nur in 5.3 (Phase 2).",
+      "pn_mvp": "MVP: Dashboard und Navigation neu (US-E02-001, US-E02-003, US-E02-004, US-E02-012), Kursseite (US-E03-001, US-E03-009), Design-System und Farbmodi (US-E12-001, US-E12-003), Builder (US-E13-001), Einführung (US-E01-005). Messung per SUS (US-E29-014).",
+      "pn_r2": "R2: Rollen-Dashboards (US-E02-008, US-E13-004), globale Suche (US-E02-005), Fokusmodus (US-E03-004). Annahme: Zielwert erst nach SUS-Messung belegbar (OP-3.04)."
+    },
+    "K02": {
+      "moodle_53": "Moodle: H5P-Inhaltsspeicher, Book, Lesson, 16 Kern-Fragetypen (Kerninventar 5.3.1); Kurserstellung gilt als aufwendig (PP-07).",
+      "pn_mvp": "MVP: Kurs aus Vorlage (US-E05-001, US-E05-002), Inline-Bearbeitung (US-E05-003, US-E05-004, US-E05-005), A11y-Prüfung beim Schreiben (US-E05-006), H5P (US-E05-010), Rubrics und Notenschema (US-E06-003, US-E06-015).",
+      "pn_r2": "R2: didaktische Bausteine (US-E05-007), Qualitätscheckliste (US-E05-013), MINT-Profil (US-E05-014), QTI (US-E06-011). Integrierte Kursgenerierung nur im KI-Paket (US-E27-001)."
+    },
+    "K03": {
+      "moodle_53": "Moodle: offizielle Moodle App (Apache 2.0) mit Download einzelner Inhalte, ganze Kurse planabhängig (https://github.com/moodlehq/moodleapp, https://docs.moodle.org/503/en/Moodle_app_plans, Seitenauszug, 2026-11-14); App gilt als unzuverlässig (PP-06).",
+      "pn_mvp": "MVP: responsiv (US-E04-001, US-E04-002), App-Branding (US-E04-003), Offline-Download (US-E04-005), Kernfunktionen in der App (US-E04-011).",
+      "pn_r2": "R2: Offline bearbeiten (US-E04-006), Push mit Datenfluss (US-E04-007), PWA (US-E04-008), eigene Plugins in der App (US-E04-004). Eigene native App je Mandant bewusst nicht (US-E04-010)."
+    },
+    "K04": {
+      "moodle_53": "Moodle: Forum, Wiki, Glossar, Datenbank, Workshop, BigBlueButton, Mitteilungen, Matrix-Kommunikation im Kern (Kerninventar 5.3.1). Nutzung findet trotzdem oft außerhalb statt (PP-11).",
+      "pn_mvp": "MVP: BigBlueButton mit EU-Server (US-E09-001, US-E09-002), moderne Foren (US-E09-006), Ankündigungen (US-E09-005), Anwesenheit (US-E09-007), Kalender-Abo (US-E09-003).",
+      "pn_r2": "R2: Direktnachrichten mit Erreichbarkeitszeiten (US-E09-008), Gruppenbereich (US-E09-009), Sprechstunden (US-E09-010), Nextcloud/Collabora (US-E17-009). Online-Status bewusst nicht (US-E09-011)."
+    },
+    "K05": {
+      "moodle_53": "Moodle: Badges und Abschlussverfolgung im Kern, keine Punkte, Level oder Ranglisten (Kerninventar 5.3.1).",
+      "pn_mvp": "MVP: Badges automatisch (US-E08-001), Zertifikat mit Prüfcode (US-E08-002, US-E08-003), persönlicher Fortschritt statt Vergleich (US-E08-005). Bewusst zurückhaltend (ADR-0007, US-E08-011).",
+      "pn_r2": "R2: Open Badges 3.0 (US-E08-004), Punkte und Level freiwillig (US-E08-006), Teilen (US-E08-009), Abschluss würdigen (US-E08-010)."
+    },
+    "K06": {
+      "moodle_53": "Moodle: Report Builder im Kern, siteweites Reporting gilt als schwach (PP-14). Prognosemodelle im Kern (tool_analytics).",
+      "pn_mvp": "MVP: Berichtsvorlagen (US-E10-001), Kursfortschritt (US-E10-002), Aggregation mit Mindestgruppengröße (US-E10-004), offener Export und API (US-E10-005), geplanter Versand (US-E10-006), barrierefreie Diagramme (US-E10-008), xAPI an LRS (US-E28-007).",
+      "pn_r2": "R2: Programmstatus (US-E10-007), Kompetenzauswertung je Organisationseinheit (US-E10-009), LRS-Konfiguration (US-E17-004)."
+    },
+    "K07": {
+      "moodle_53": "Moodle: KI-Subsystem mit 7 Providern (u. a. Ollama) und Placements Course Assist und Editor, standardmäßig aus (Kerninventar 5.3.1; https://eledia.de/en/ki-moodle-was-das-lms-mitbringt/, 2026-11-14).",
+      "pn_mvp": "MVP: bewusst ohne KI (ADR-0003); Kern-KI gesperrt (US-E19-014, ADR-0006); neutrale Erweiterungspunkte (US-E28-001, US-E28-008, US-E28-009).",
+      "pn_r2": "R2 (nur KI-Paket): Aktivierung und Governance (US-E26-001 bis US-E26-011), Gliederungsentwurf (US-E27-001), Quizfragen (US-E27-002), Alternativtexte (US-E27-003), Zusammenfassung (US-E27-005)."
+    },
+    "K08": {
+      "moodle_53": "Moodle: Zugangsvoraussetzungen, Kohorten-Einschreibung, Lernpläne; keine Regel-Engine, keine Rezertifizierung im LMS-Kern (Workplace-Funktionen Dynamic Rules und Certifications sind lizenziert).",
+      "pn_mvp": "MVP: regelbasierte Zuweisung (US-E11-001), Fristen (US-E11-002), Rezertifizierung (US-E11-003), Erinnerungen und Eskalation (US-E11-004, US-E11-005), Compliance-Matrix (US-E11-008), Lernpfad-Assistent (US-E07-004).",
+      "pn_r2": "R2: Programme (US-E07-005), Zertifizierung mit Gültigkeit (US-E07-010), Ausnahmen (US-E11-009), externe Nachweise (US-E11-010), adaptive Pfade (US-E07-008)."
+    },
+    "K09": {
+      "moodle_53": "Moodle: LTI 1.3 mit Diensten, SCORM, H5P, OAuth2/OIDC, Shibboleth, LDAP, Web Services im Kern (Kerninventar 5.3.1); kein QTI, kein cmi5, kein OneRoster.",
+      "pn_mvp": "MVP: LTI 1.3 (US-E17-001), SCORM (US-E17-002), H5P (US-E17-003), SAML2 und OIDC (US-E16-001, US-E16-002), LDAP (US-E16-003), xAPI an LRS (US-E28-007), dokumentierte Web Services (US-E17-011).",
+      "pn_r2": "R2: QTI (US-E17-006), OneRoster (US-E17-007), Open Badges 3.0 (US-E08-004), LRS-Monitoring (US-E17-004), Nextcloud (US-E17-009). cmi5 und SCIM erst R3 (US-E17-005, US-E16-010)."
+    },
+    "K10": {
+      "moodle_53": "Moodle: Theme-Einstellungen für Logo und Farben, kein Mandantenmodell im LMS (PP-22, PP-29, beide in Phase 3 herabgestuft).",
+      "pn_mvp": "MVP: Logo, Farben, lokale Schriften (US-E15-001, US-E15-002), Login-Branding (US-E15-004), E-Mail-Vorlagen (US-E15-005), Terminologie (US-E15-006), eigene Domain (US-E21-005), Instanzisolation (US-E19-008), Partnerzuordnung (US-E24-001).",
+      "pn_r2": "R2: Partner-Branding ohne Anbieterkennung (US-E15-007), Unterbranding je Kategorie (US-E15-011), Partner-Portal und Instanz unter Partnermarke (US-E24-002, US-E24-003, US-E24-005)."
+    },
+    "K11": {
+      "moodle_53": "Moodle: Zahlungs-Subsystem mit enrol_fee und PayPal im Kern (Kerninventar 5.3.1), kein Shop.",
+      "pn_mvp": "MVP: Kern-Zahlungseinschreibung, keine eigene Shop-Story im MVP (Annahme: Kernfunktion konfiguriert).",
+      "pn_r2": "R2: EU-Zahlungsanbieter (US-E16-007), Rechnungen, Gutscheine, Steuersätze (US-E16-008), Warteliste (US-E16-009)."
+    },
+    "K12": {
+      "moodle_53": "Moodle: Konformitätserklärung nach WCAG 2.2 AA vom Oktober 2025 mit externem Audit (https://docs.moodle.org/503/en/VPAT, Seitenauszug, 2026-11-14); Barrieren in Autorenwerkzeugen bleiben (PP-25, PP-32).",
+      "pn_mvp": "MVP (Zielbild): WCAG 2.2 AA im Theme (US-E18-001 bis US-E18-004), generierbare Erklärung (US-E18-005), A11y-Tests je Plugin in CI (US-E18-010), Builder erzwingt Barrierefreiheit (US-E13-009, US-E13-011), Nachweis je Release (US-E25-005).",
+      "pn_r2": "R2: Prüfung von Kursinhalten (US-E18-009), erhöhter Kontrast (US-E12-013). Annahme: Bewertung 5 setzt externen Bericht voraus (siehe Lücke L-F94)."
+    },
+    "K13": {
+      "moodle_53": "Moodle: Selbstbetrieb gibt volle Datenhoheit; tool_dataprivacy und tool_policy im Kern (Kerninventar 5.3.1). AVV und Hosting hängen vom Betreiber ab.",
+      "pn_mvp": "MVP: Instanzisolation (US-E19-008), AVV, TOM und Subprozessorliste im Portal (US-E19-009), keine CDNs und Tracker (US-E19-007), BBB in der EU (US-E09-002), Freigabe personenbezogener Auswertungen (US-E19-015), Lernanalytics aus (US-E10-011).",
+      "pn_r2": "R2: Wahl des Rechenzentrumsstandorts DE/EU (US-E21-008), Betriebsnachweise (US-E25-009), Pentest (US-E19-011). Annahme: Hosting-Anbieter ohne US-Konzernbezug, Entscheidung Phase 5."
+    },
+    "K14": {
+      "moodle_53": "Moodle: GPLv3, vollständige Kontrolle über Code und Daten, Kurs-Backups im offenen Format.",
+      "pn_mvp": "MVP: Vollexport per Self-Service (US-E20-001), Massenexport (US-E20-002), offene Formate (US-E20-003), getesteter Exit (US-E20-005), Löschprotokoll (US-E20-008), öffentliche Repositories (US-E29-004), REUSE (US-E29-001).",
+      "pn_r2": "R2: Selbsthosting mit offiziellen Artefakten (US-E20-006), Migration in die SaaS (US-E20-007)."
+    },
+    "K15": {
+      "moodle_53": "Moodle: lizenzkostenfrei, aber hohe Gesamtkosten für Betrieb und Personal (PP-20).",
+      "pn_mvp": "MVP: Self-Service-Bestellung (US-E21-001), Testphase ohne Zahlungsdaten (US-E21-002), Pakete über Feature-Flags (US-E22-001), Limits mit Warnstufen (US-E22-002), E-Rechnung (US-E22-006). Annahme: öffentliche Paketpreise, Höhe offen (Entscheidung Auftraggeber).",
+      "pn_r2": "R2: Zusatzkontingente (US-E22-010), KI-Paket separat (US-E22-009), Endkundenpreise der Partner (US-E24-006)."
+    }
+  },
+  "features": [
+    {
+      "id": "F01",
+      "kriterium": "K01",
+      "feature": "Lernkatalog mit Filtern und Selbstbuchung",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "Add-on",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "ja",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "teilweise",
+        "pn_r2": "teilweise"
+      },
+      "story_ids": [
+        "US-E02-005",
+        "US-E16-005"
+      ],
+      "hinweis": "MDL: Kurssuche und Kategorien, kein Katalog (Annahme)."
+    },
+    {
+      "id": "F02",
+      "kriterium": "K01",
+      "feature": "Hell- und Dunkelmodus",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E12-003"
+      ],
+      "hinweis": "MDL: Farbmodi nur in 5.3 (Phase 2, R-VK-03)."
+    },
+    {
+      "id": "F03",
+      "kriterium": "K01",
+      "feature": "Responsive Oberfläche für Smartphones",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "ja",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E04-001",
+        "US-E04-002"
+      ],
+      "hinweis": "MDL: Theme Boost responsiv (Annahme)."
+    },
+    {
+      "id": "F04",
+      "kriterium": "K01",
+      "feature": "Rollenbasierte Dashboards",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "teilweise",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E02-001",
+        "US-E02-006",
+        "US-E02-008",
+        "US-E13-004"
+      ],
+      "hinweis": "MDL: ein Dashboard mit Blöcken."
+    },
+    {
+      "id": "F05",
+      "kriterium": "K01",
+      "feature": "Einführungstour und kontextuelle Hilfe",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E01-005",
+        "US-E14-015"
+      ],
+      "hinweis": "MDL: tool_usertours im Kerninventar."
+    },
+    {
+      "id": "F06",
+      "kriterium": "K01",
+      "feature": "Visueller Seitenbaukasten für Start- und Landingpages",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E13-001",
+        "US-E13-002",
+        "US-E13-003"
+      ],
+      "hinweis": "LW: Seitenbaukasten nur als Annahme im Datensatz."
+    },
+    {
+      "id": "F07",
+      "kriterium": "K02",
+      "feature": "Integriertes Werkzeug für interaktive Inhalte",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "n. v.",
+        "canvas": "teilweise",
+        "d2l": "ja",
+        "docebo": "ja",
+        "ilias": "ja",
+        "ispring": "Add-on",
+        "learnworlds": "ja",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "ja",
+        "totara": "teilweise",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E05-010",
+        "US-E17-003"
+      ],
+      "hinweis": "MDL: H5P-Inhaltsspeicher, Book, Lesson (Kerninventar)."
+    },
+    {
+      "id": "F08",
+      "kriterium": "K02",
+      "feature": "Kurs aus Vorlage und Vorlagenbibliothek",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E05-001",
+        "US-E05-002"
+      ],
+      "hinweis": "MDL: nur Import oder Wiederherstellung von Kursen."
+    },
+    {
+      "id": "F09",
+      "kriterium": "K02",
+      "feature": "Import von Office-Dokumenten in Kursinhalte (ohne KI)",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "teilweise",
+        "pn_r2": "teilweise"
+      },
+      "story_ids": [],
+      "hinweis": "MDL: Book-HTML-Import (Kerninventar). Kein eigener Story-Bezug."
+    },
+    {
+      "id": "F10",
+      "kriterium": "K02",
+      "feature": "Kollaboratives Co-Autoring mit Freigabeschritt",
+      "werte": {
+        "360learning": "teilweise",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "teilweise",
+        "pn_r2": "teilweise"
+      },
+      "story_ids": [
+        "US-E05-013"
+      ],
+      "hinweis": "MDL: mehrere Lehrende je Kurs, kein Freigabeschritt. 360L: Co-Autoring belegt, Freigabeschritt nicht belegt."
+    },
+    {
+      "id": "F11",
+      "kriterium": "K02",
+      "feature": "Fragenbank mit vielen Fragetypen",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "ja",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "teilweise",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E06-005"
+      ],
+      "hinweis": "MDL: 16 Kern-Fragetypen (ohne die Hilfstypen description und missingtype) inkl. berechneter, Drag-and-drop- und Lückentextfragen (Kerninventar). BB: nur KI-Erzeugung von Testfragen belegt, Fragenbank und Typenvielfalt nicht. OO: Fragenpool belegt, Typenvielfalt nicht."
+    },
+    {
+      "id": "F12",
+      "kriterium": "K02",
+      "feature": "Bewertungsraster (Rubrics)",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "ja",
+        "canvas": "ja",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E06-003"
+      ],
+      "hinweis": "MDL: Bewertungsraster in Aufgabe und Workshop (Kerninventar)."
+    },
+    {
+      "id": "F13",
+      "kriterium": "K02",
+      "feature": "Anonyme Bewertung",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "ja",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E06-008"
+      ],
+      "hinweis": "MDL: anonyme Bewertung in der Aufgabe (Annahme)."
+    },
+    {
+      "id": "F14",
+      "kriterium": "K02",
+      "feature": "Barrierefreiheitsprüfung beim Erstellen",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "Add-on",
+        "canvas": "ja",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E05-006",
+        "US-E18-009"
+      ],
+      "hinweis": "MDL: Brickfield und Tiny Accessibility Checker (Kerninventar)."
+    },
+    {
+      "id": "F15",
+      "kriterium": "K02",
+      "feature": "Kursversionierung",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [],
+      "hinweis": "Kein Story-Bezug; nur 1 Wettbewerber belegt."
+    },
+    {
+      "id": "F16",
+      "kriterium": "K03",
+      "feature": "Native App für iOS und Android",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "ja",
+        "canvas": "ja",
+        "d2l": "ja",
+        "docebo": "ja",
+        "ilias": "teilweise",
+        "ispring": "ja",
+        "learnworlds": "ja",
+        "moodle_workplace": "ja",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "ja",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E04-011",
+        "US-E04-003"
+      ],
+      "hinweis": "MDL: offizielle Moodle App."
+    },
+    {
+      "id": "F17",
+      "kriterium": "K03",
+      "feature": "Offline-Nutzung von Kursinhalten",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "teilweise",
+        "canvas": "teilweise",
+        "d2l": "teilweise",
+        "docebo": "ja",
+        "ilias": "teilweise",
+        "ispring": "ja",
+        "learnworlds": "teilweise",
+        "moodle_workplace": "teilweise",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "teilweise",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E04-005",
+        "US-E04-006"
+      ],
+      "hinweis": "MDL: Download einzelner Inhalte, ganze Kurse planabhängig."
+    },
+    {
+      "id": "F18",
+      "kriterium": "K03",
+      "feature": "Offline-Fortschritt mit Synchronisation",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "nein",
+        "canvas": "nein",
+        "d2l": "nein",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "nein",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "teilweise",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E04-006"
+      ],
+      "hinweis": "MDL: Zugangsregel offlineattempts im Kerninventar."
+    },
+    {
+      "id": "F19",
+      "kriterium": "K03",
+      "feature": "Gebrandete App mit eigenem Store-Eintrag",
+      "werte": {
+        "360learning": "Add-on",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "Add-on",
+        "learnworlds": "ja",
+        "moodle_workplace": "Add-on",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "Add-on",
+        "pn_mvp": "teilweise",
+        "pn_r2": "teilweise"
+      },
+      "story_ids": [
+        "US-E04-003"
+      ],
+      "hinweis": "MDL: Branded Moodle App gegen Aufpreis (Datensatz Workplace K03). DOC: gebrandete App nur laut Drittquelle, nicht vom Hersteller verifiziert."
+    },
+    {
+      "id": "F20",
+      "kriterium": "K03",
+      "feature": "Push-Benachrichtigungen mit dokumentiertem Datenfluss",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "nein",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E04-007"
+      ],
+      "hinweis": "MDL: Push über die Moodle App (Annahme)."
+    },
+    {
+      "id": "F21",
+      "kriterium": "K04",
+      "feature": "Foren und Diskussionen",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "ja",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "Add-on",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "ja",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E09-006"
+      ],
+      "hinweis": "MDL: mod_forum. LW: Community-Bereich belegt, Foren nicht verifiziert."
+    },
+    {
+      "id": "F22",
+      "kriterium": "K04",
+      "feature": "Integrierte, selbst hostbare Webkonferenz",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E09-001",
+        "US-E09-002"
+      ],
+      "hinweis": "MDL: mod_bigbluebuttonbn."
+    },
+    {
+      "id": "F23",
+      "kriterium": "K04",
+      "feature": "Anbindung Zoom oder Microsoft Teams",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "teilweise"
+      },
+      "story_ids": [
+        "US-E17-010"
+      ],
+      "hinweis": "MDL: nur über Drittplugins (Phase 2: D)."
+    },
+    {
+      "id": "F24",
+      "kriterium": "K04",
+      "feature": "Feedback-Kreislauf Lernende an Autoren",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "teilweise",
+        "pn_r2": "teilweise"
+      },
+      "story_ids": [
+        "US-E06-013"
+      ],
+      "hinweis": "MDL: Feedback-Aktivität, Kommentare."
+    },
+    {
+      "id": "F25",
+      "kriterium": "K04",
+      "feature": "Gruppenbereiche für Projektarbeit",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "ja",
+        "moodle_53": "teilweise",
+        "pn_mvp": "teilweise",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E09-009"
+      ],
+      "hinweis": "MDL: Gruppen, Wiki, Datenbank. DOC: Gruppenarbeit laut Datensatz nicht verifiziert."
+    },
+    {
+      "id": "F26",
+      "kriterium": "K04",
+      "feature": "Präsenzschulung, Terminbuchung und Anwesenheit",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "ja",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "teilweise",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E09-007",
+        "US-E09-010"
+      ],
+      "hinweis": "MDL: Anwesenheit nur per Plugin."
+    },
+    {
+      "id": "F27",
+      "kriterium": "K04",
+      "feature": "Mentoring zwischen Personen",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "ja",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [],
+      "hinweis": "Nur 1 Wettbewerber belegt."
+    },
+    {
+      "id": "F28",
+      "kriterium": "K04",
+      "feature": "Direktnachrichten",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "ja",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E09-008"
+      ],
+      "hinweis": "MDL: Mitteilungen im Kern."
+    },
+    {
+      "id": "F29",
+      "kriterium": "K05",
+      "feature": "Badges automatisch nach Kriterien",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "teilweise",
+        "canvas": "Add-on",
+        "d2l": "ja",
+        "docebo": "ja",
+        "ilias": "ja",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "ja",
+        "totara": "ja",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E08-001"
+      ],
+      "hinweis": "MDL: core_badges."
+    },
+    {
+      "id": "F30",
+      "kriterium": "K05",
+      "feature": "Open Badges portabel (Backpack, Verifikation)",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "teilweise",
+        "canvas": "Add-on",
+        "d2l": "ja",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "n. v.",
+        "totara": "ja",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E08-004",
+        "US-E08-009"
+      ],
+      "hinweis": "MDL: Badges teilen über Backpack (Phase 2, core_badges A)."
+    },
+    {
+      "id": "F31",
+      "kriterium": "K05",
+      "feature": "Punkte und Level",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "ja",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "teilweise",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "teilweise",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E08-006"
+      ],
+      "hinweis": "PN-R2: block_xp (Phase 2: B), freiwillig."
+    },
+    {
+      "id": "F32",
+      "kriterium": "K05",
+      "feature": "Ranglisten",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "ja",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "ja",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [
+        "US-E08-005",
+        "US-E08-007"
+      ],
+      "hinweis": "PN: pseudonyme Opt-in-Rangliste erst R3."
+    },
+    {
+      "id": "F33",
+      "kriterium": "K05",
+      "feature": "Prämien oder Belohnungsshop",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "ja",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [
+        "US-E08-011"
+      ],
+      "hinweis": "Won't-Story."
+    },
+    {
+      "id": "F34",
+      "kriterium": "K05",
+      "feature": "Zertifikate mit Prüfcode und Gültigkeit",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "n. v.",
+        "blackboard": "nein",
+        "canvas": "n. v.",
+        "d2l": "ja",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "ja",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "teilweise",
+        "talentlms": "ja",
+        "totara": "ja",
+        "moodle_53": "nein",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E08-002",
+        "US-E11-007",
+        "US-E07-010"
+      ],
+      "hinweis": "MDL: kein Zertifikatsmodul im Kern. OO: Zertifikate belegt, Prüfcode und Gültigkeit nicht."
+    },
+    {
+      "id": "F35",
+      "kriterium": "K05",
+      "feature": "Zeitlich begrenzte Wettbewerbe",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [],
+      "hinweis": "Nur 2 Wettbewerber belegt. 360L: Challenge-Modus ist kein belegter zeitlich begrenzter Wettbewerb."
+    },
+    {
+      "id": "F36",
+      "kriterium": "K06",
+      "feature": "Berichtsgenerator mit eigenen Berichten",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "teilweise",
+        "learnworlds": "ja",
+        "moodle_workplace": "ja",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "ja",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E10-001"
+      ],
+      "hinweis": "MDL: Report Builder."
+    },
+    {
+      "id": "F37",
+      "kriterium": "K06",
+      "feature": "Geplanter Berichtsversand",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "ja",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "ja",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E10-006"
+      ],
+      "hinweis": "MDL: Zeitpläne im Report Builder (Annahme)."
+    },
+    {
+      "id": "F38",
+      "kriterium": "K06",
+      "feature": "Dashboards und Visualisierung",
+      "werte": {
+        "360learning": "teilweise",
+        "absorb": "ja",
+        "blackboard": "Add-on",
+        "canvas": "Add-on",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "teilweise",
+        "ispring": "n. v.",
+        "learnworlds": "ja",
+        "moodle_workplace": "ja",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "teilweise",
+        "totara": "ja",
+        "moodle_53": "teilweise",
+        "pn_mvp": "teilweise",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E10-008",
+        "US-E10-007",
+        "US-E10-009"
+      ],
+      "hinweis": "MDL: Diagramme begrenzt."
+    },
+    {
+      "id": "F39",
+      "kriterium": "K06",
+      "feature": "Anbindung an BI-Werkzeuge",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "ja",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "Add-on",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E10-005"
+      ],
+      "hinweis": "MDL: CSV-Export, Web Services."
+    },
+    {
+      "id": "F40",
+      "kriterium": "K06",
+      "feature": "xAPI-Statements an externes LRS",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E28-007",
+        "US-E17-004"
+      ],
+      "hinweis": "PN: logstore_xapi mit Pseudonymisierung (Phase 2)."
+    },
+    {
+      "id": "F41",
+      "kriterium": "K06",
+      "feature": "Team-Sicht für Führungskräfte",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "ja",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E10-003",
+        "US-E11-006"
+      ],
+      "hinweis": "PN: ab Werk aus, Freigabe nach ADR-0007."
+    },
+    {
+      "id": "F42",
+      "kriterium": "K06",
+      "feature": "Prognosemodelle zu Lernenden",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "ja",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [
+        "US-E10-011",
+        "US-E10-012"
+      ],
+      "hinweis": "MDL: tool_analytics; PN bewusst aus (ADR-0008)."
+    },
+    {
+      "id": "F43",
+      "kriterium": "K06",
+      "feature": "Aggregation mit Mindestgruppengröße",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E10-004"
+      ],
+      "hinweis": "Kein Wettbewerber belegt."
+    },
+    {
+      "id": "F44",
+      "kriterium": "K06",
+      "feature": "Transparenz für Lernende über sichtbare Lerndaten",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E10-013"
+      ],
+      "hinweis": "MDL: Datenauskunft über tool_dataprivacy."
+    },
+    {
+      "id": "F45",
+      "kriterium": "K06",
+      "feature": "Revisionssichere Nachweise und Stichtagsberichte",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "ja",
+        "moodle_53": "teilweise",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E25-002",
+        "US-E25-006"
+      ],
+      "hinweis": "MDL: Logs, keine Stichtagsberichte."
+    },
+    {
+      "id": "F46",
+      "kriterium": "K07",
+      "feature": "KI-Kurserstellung aus Prompt oder Dokument",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "ja",
+        "canvas": "n. v.",
+        "d2l": "ja",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "ja",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "teilweise",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "teilweise",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "teilweise"
+      },
+      "story_ids": [
+        "US-E27-001"
+      ],
+      "hinweis": "Nur KI-Paket."
+    },
+    {
+      "id": "F47",
+      "kriterium": "K07",
+      "feature": "KI-Fragengenerierung",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "ja",
+        "blackboard": "ja",
+        "canvas": "ja",
+        "d2l": "ja",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "ja",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "ja",
+        "totara": "ja",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E27-002"
+      ],
+      "hinweis": "Nur KI-Paket."
+    },
+    {
+      "id": "F48",
+      "kriterium": "K07",
+      "feature": "KI-Lernbegleiter für Lernende",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "teilweise",
+        "canvas": "n. v.",
+        "d2l": "ja",
+        "docebo": "ja",
+        "ilias": "Add-on",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "teilweise",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "nein",
+        "pn_r2": "teilweise"
+      },
+      "story_ids": [
+        "US-E27-005",
+        "US-E27-006"
+      ],
+      "hinweis": "MDL: Course Assist (Zusammenfassen, Erklären). BB: AI Conversation als Lernaktivität; laut Hersteller keine studierendenseitigen KI-Assistenten."
+    },
+    {
+      "id": "F49",
+      "kriterium": "K07",
+      "feature": "KI-Übersetzung von Kursinhalten",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "ja",
+        "d2l": "ja",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [],
+      "hinweis": "Keine Story vorhanden."
+    },
+    {
+      "id": "F50",
+      "kriterium": "K07",
+      "feature": "KI-Sprachausgabe, KI-Video oder Avatar",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [],
+      "hinweis": "Keine Story vorhanden."
+    },
+    {
+      "id": "F51",
+      "kriterium": "K07",
+      "feature": "KI-Unterstützung beim Bewerten und Feedback",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "Add-on",
+        "d2l": "ja",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [
+        "US-E27-008",
+        "US-E27-009"
+      ],
+      "hinweis": "Automatische Benotung ist Won't."
+    },
+    {
+      "id": "F52",
+      "kriterium": "K07",
+      "feature": "KI-Assistent für die Administration",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "ja",
+        "blackboard": "n. v.",
+        "canvas": "Add-on",
+        "d2l": "teilweise",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [],
+      "hinweis": "Keine Story vorhanden. 360L: Action Mode laut Datensatz Roadmap, Status nicht verifiziert."
+    },
+    {
+      "id": "F53",
+      "kriterium": "K07",
+      "feature": "KI-Alternativtexte und Barrierefreiheitskorrektur",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "ja",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E27-003"
+      ],
+      "hinweis": "Nur KI-Paket."
+    },
+    {
+      "id": "F54",
+      "kriterium": "K07",
+      "feature": "Wahl des KI-Anbieters inkl. selbst gehosteter Modelle",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "teilweise",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "teilweise",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "teilweise",
+        "moodle_53": "ja",
+        "pn_mvp": "nein",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E26-003"
+      ],
+      "hinweis": "MDL: 7 Provider inkl. Ollama (Kerninventar). MWP: anbieterneutrales KI-Subsystem belegt, selbst gehostete Modelle im Datensatz nicht."
+    },
+    {
+      "id": "F55",
+      "kriterium": "K07",
+      "feature": "KI-Nutzungsprotokoll mit Kosten",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "n. v.",
+        "pn_mvp": "nein",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E26-005",
+        "US-E26-006"
+      ],
+      "hinweis": "Nur KI-Paket."
+    },
+    {
+      "id": "F56",
+      "kriterium": "K07",
+      "feature": "KI standardmäßig aus und getrennt buchbar",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "teilweise",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "teilweise",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E19-014",
+        "US-E26-001",
+        "US-E22-009"
+      ],
+      "hinweis": "MDL: KI-Subsystem standardmäßig deaktiviert (Datensatz Workplace K07). MWP: KI-Subsystem standardmäßig deaktiviert, nicht getrennt buchbar."
+    },
+    {
+      "id": "F57",
+      "kriterium": "K08",
+      "feature": "Regelbasierte Zuweisung nach Rolle und Abteilung",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "teilweise",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "teilweise",
+        "moodle_workplace": "ja",
+        "moodlecloud": "n. v.",
+        "openlms": "ja",
+        "openolat": "teilweise",
+        "talentlms": "ja",
+        "totara": "ja",
+        "moodle_53": "teilweise",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E11-001"
+      ],
+      "hinweis": "MDL: Kohorten- und Meta-Einschreibung."
+    },
+    {
+      "id": "F58",
+      "kriterium": "K08",
+      "feature": "Fristen, Wiederholungszyklen, Rezertifizierung",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "ja",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "ja",
+        "moodle_53": "nein",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E11-002",
+        "US-E11-003",
+        "US-E07-010"
+      ],
+      "hinweis": "MDL: nicht im LMS-Kern."
+    },
+    {
+      "id": "F59",
+      "kriterium": "K08",
+      "feature": "Erinnerungen und Eskalation an Führungskraft",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "teilweise",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "teilweise",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "teilweise",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "teilweise",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "teilweise",
+        "totara": "ja",
+        "moodle_53": "nein",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E11-004",
+        "US-E11-005"
+      ],
+      "hinweis": "MDL: nicht im LMS-Kern."
+    },
+    {
+      "id": "F60",
+      "kriterium": "K08",
+      "feature": "Programme und Lernpfade über mehrere Kurse",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "ja",
+        "moodlecloud": "n. v.",
+        "openlms": "ja",
+        "openolat": "ja",
+        "talentlms": "n. v.",
+        "totara": "ja",
+        "moodle_53": "teilweise",
+        "pn_mvp": "teilweise",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E07-003",
+        "US-E07-004",
+        "US-E07-005"
+      ],
+      "hinweis": "MDL: Lernpläne (tool_lp)."
+    },
+    {
+      "id": "F61",
+      "kriterium": "K08",
+      "feature": "Verzweigte Lernwege nach Leistung",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "ja",
+        "canvas": "n. v.",
+        "d2l": "ja",
+        "docebo": "n. v.",
+        "ilias": "ja",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "ja",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E03-007",
+        "US-E07-004",
+        "US-E07-008"
+      ],
+      "hinweis": "MDL: Voraussetzungen, Lektion."
+    },
+    {
+      "id": "F62",
+      "kriterium": "K08",
+      "feature": "Workflow-Anbindung über Webhooks oder iPaaS",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "ja",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "teilweise",
+        "pn_r2": "teilweise"
+      },
+      "story_ids": [
+        "US-E28-002",
+        "US-E17-011"
+      ],
+      "hinweis": "Nur 2 Wettbewerber belegt. ABS: automatisierte Workflows belegt, Webhooks oder iPaaS nicht."
+    },
+    {
+      "id": "F63",
+      "kriterium": "K08",
+      "feature": "HR-Import und Synchronisation der Nutzerquelle",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "teilweise",
+        "moodlecloud": "n. v.",
+        "openlms": "ja",
+        "openolat": "n. v.",
+        "talentlms": "teilweise",
+        "totara": "ja",
+        "moodle_53": "teilweise",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E16-003",
+        "US-E16-014"
+      ],
+      "hinweis": "MDL: LDAP, CSV, externe Datenbank."
+    },
+    {
+      "id": "F64",
+      "kriterium": "K08",
+      "feature": "Befreiungen und externe Nachweise",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E11-009",
+        "US-E11-010"
+      ],
+      "hinweis": "Kein Wettbewerber belegt."
+    },
+    {
+      "id": "F65",
+      "kriterium": "K09",
+      "feature": "LTI 1.3 (Advantage)",
+      "werte": {
+        "360learning": "teilweise",
+        "absorb": "teilweise",
+        "blackboard": "ja",
+        "canvas": "n. v.",
+        "d2l": "ja",
+        "docebo": "teilweise",
+        "ilias": "teilweise",
+        "ispring": "n. v.",
+        "learnworlds": "teilweise",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "teilweise",
+        "totara": "teilweise",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E17-001"
+      ],
+      "hinweis": "MDL: mod_lti mit Diensten (Kerninventar). CAN: LTI nur in nicht verifiziertem Befund (K09 n. b.)."
+    },
+    {
+      "id": "F66",
+      "kriterium": "K09",
+      "feature": "SCORM 1.2 und 2004 vollständig",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "ja",
+        "canvas": "n. v.",
+        "d2l": "teilweise",
+        "docebo": "ja",
+        "ilias": "ja",
+        "ispring": "teilweise",
+        "learnworlds": "teilweise",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "teilweise",
+        "talentlms": "teilweise",
+        "totara": "ja",
+        "moodle_53": "teilweise",
+        "pn_mvp": "teilweise",
+        "pn_r2": "teilweise"
+      },
+      "story_ids": [
+        "US-E17-002",
+        "US-E03-006"
+      ],
+      "hinweis": "MDL: SCORM 2004 nicht vollständig (Annahme, docs.moodle.org gesperrt)."
+    },
+    {
+      "id": "F67",
+      "kriterium": "K09",
+      "feature": "cmi5",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "teilweise",
+        "ispring": "teilweise",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [
+        "US-E17-005"
+      ],
+      "hinweis": "PN: erst R3. ABS: cmi5 nur laut Drittquelle, nicht vom Hersteller bestätigt."
+    },
+    {
+      "id": "F68",
+      "kriterium": "K09",
+      "feature": "xAPI",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "ja",
+        "canvas": "n. v.",
+        "d2l": "teilweise",
+        "docebo": "ja",
+        "ilias": "teilweise",
+        "ispring": "teilweise",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "ja",
+        "moodle_53": "teilweise",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E28-007",
+        "US-E17-004"
+      ],
+      "hinweis": "MDL: xAPI intern für H5P."
+    },
+    {
+      "id": "F69",
+      "kriterium": "K09",
+      "feature": "H5P nativ",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "ja",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "teilweise",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E17-003"
+      ],
+      "hinweis": "MDL: mod_h5pactivity."
+    },
+    {
+      "id": "F70",
+      "kriterium": "K09",
+      "feature": "QTI-Import und -Export",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "teilweise",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "ja",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E17-006",
+        "US-E06-011"
+      ],
+      "hinweis": "MDL: kein QTI im Kern."
+    },
+    {
+      "id": "F71",
+      "kriterium": "K09",
+      "feature": "OneRoster",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "ja",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E17-007"
+      ],
+      "hinweis": "Nur D2L belegt."
+    },
+    {
+      "id": "F72",
+      "kriterium": "K09",
+      "feature": "SAML 2.0",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "ja",
+        "ispring": "ja",
+        "learnworlds": "teilweise",
+        "moodle_workplace": "ja",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "ja",
+        "totara": "ja",
+        "moodle_53": "teilweise",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E16-001"
+      ],
+      "hinweis": "MDL: Shibboleth im Kern, auth_saml2 als Plugin."
+    },
+    {
+      "id": "F73",
+      "kriterium": "K09",
+      "feature": "OpenID Connect",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "ja",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "ja",
+        "totara": "teilweise",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E16-002"
+      ],
+      "hinweis": "MDL: auth_oauth2."
+    },
+    {
+      "id": "F74",
+      "kriterium": "K09",
+      "feature": "SCIM-Provisionierung",
+      "werte": {
+        "360learning": "teilweise",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [
+        "US-E16-010"
+      ],
+      "hinweis": "PN: erst R3."
+    },
+    {
+      "id": "F75",
+      "kriterium": "K09",
+      "feature": "Dokumentierte REST-API",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "ja",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "teilweise",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E17-011",
+        "US-E28-003"
+      ],
+      "hinweis": "MDL: Web Services."
+    },
+    {
+      "id": "F76",
+      "kriterium": "K09",
+      "feature": "Online-Bearbeitung von Office-Dateien (WOPI, Collabora)",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "ja",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E17-009"
+      ],
+      "hinweis": "Nur ILIAS belegt."
+    },
+    {
+      "id": "F77",
+      "kriterium": "K10",
+      "feature": "Mehrere Mandanten oder Portale in einer Instanz",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "teilweise",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "ja",
+        "moodlecloud": "n. v.",
+        "openlms": "ja",
+        "openolat": "ja",
+        "talentlms": "ja",
+        "totara": "ja",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "teilweise"
+      },
+      "story_ids": [
+        "US-E19-008",
+        "US-E15-011"
+      ],
+      "hinweis": "PN: Isolation je Instanz."
+    },
+    {
+      "id": "F78",
+      "kriterium": "K10",
+      "feature": "Eigene Domain",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "ja",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E21-005"
+      ],
+      "hinweis": "MDL: Selbstbetrieb."
+    },
+    {
+      "id": "F79",
+      "kriterium": "K10",
+      "feature": "Herstellerkennung entfernbar (White-Label)",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "nein",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "Add-on",
+        "learnworlds": "teilweise",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "teilweise",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E15-007",
+        "US-E24-003"
+      ],
+      "hinweis": "MDL: Selbstbetrieb (Annahme)."
+    },
+    {
+      "id": "F80",
+      "kriterium": "K10",
+      "feature": "Partnerprogramm mit Partnerportal und Abrechnung",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "teilweise",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "teilweise",
+        "moodle_53": "nein",
+        "pn_mvp": "teilweise",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E24-001",
+        "US-E24-002",
+        "US-E24-004"
+      ],
+      "hinweis": "MWP und TOT: Partnervertrieb ohne belegtes Partnerportal."
+    },
+    {
+      "id": "F81",
+      "kriterium": "K10",
+      "feature": "Branding je Untereinheit",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "teilweise",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E15-011"
+      ],
+      "hinweis": "MDL: Kategorie-Themes (Annahme)."
+    },
+    {
+      "id": "F82",
+      "kriterium": "K10",
+      "feature": "Gebrandete E-Mail-Vorlagen",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E15-005"
+      ],
+      "hinweis": "MDL: Sprachanpassung der Texte."
+    },
+    {
+      "id": "F83",
+      "kriterium": "K10",
+      "feature": "Mehrsprachige Oberfläche und Inhalte",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E15-008"
+      ],
+      "hinweis": "MDL: Sprachpakete; PN: filter_multilang2."
+    },
+    {
+      "id": "F84",
+      "kriterium": "K11",
+      "feature": "Kursverkauf mit Online-Zahlung",
+      "werte": {
+        "360learning": "teilweise",
+        "absorb": "ja",
+        "blackboard": "n. v.",
+        "canvas": "Add-on",
+        "d2l": "n. v.",
+        "docebo": "Add-on",
+        "ilias": "nein",
+        "ispring": "teilweise",
+        "learnworlds": "ja",
+        "moodle_workplace": "ja",
+        "moodlecloud": "teilweise",
+        "openlms": "Add-on",
+        "openolat": "teilweise",
+        "talentlms": "ja",
+        "totara": "Add-on",
+        "moodle_53": "teilweise",
+        "pn_mvp": "teilweise",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E16-007"
+      ],
+      "hinweis": "MDL: enrol_fee mit PayPal."
+    },
+    {
+      "id": "F85",
+      "kriterium": "K11",
+      "feature": "Rechnungen, Gutscheine, Steuersätze",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "teilweise",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "teilweise",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "teilweise",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "teilweise",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E16-008"
+      ],
+      "hinweis": "Nur 2 Wettbewerber vollständig belegt. DOC: Steuerberechnung über Stripe Tax belegt, Rechnungen und Gutscheine nicht. LW: Steuerbehandlung belegt, Rechnungen und Gutscheine nicht."
+    },
+    {
+      "id": "F86",
+      "kriterium": "K11",
+      "feature": "Abonnements",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "teilweise",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "ja",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [],
+      "hinweis": "Nur 2 Wettbewerber belegt."
+    },
+    {
+      "id": "F87",
+      "kriterium": "K11",
+      "feature": "EU-Zahlungsverfahren (SEPA, lokale Anbieter)",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "teilweise",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "teilweise",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "teilweise",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E16-007"
+      ],
+      "hinweis": "Kein Wettbewerber vollständig belegt."
+    },
+    {
+      "id": "F88",
+      "kriterium": "K11",
+      "feature": "Verkaufsanalytik mit Umsatz und Provisionen",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "ja",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [],
+      "hinweis": "Nur LearnWorlds belegt."
+    },
+    {
+      "id": "F89",
+      "kriterium": "K12",
+      "feature": "Aktueller Konformitätsbericht (ACR/VPAT) öffentlich",
+      "werte": {
+        "360learning": "nein",
+        "absorb": "teilweise",
+        "blackboard": "ja",
+        "canvas": "teilweise",
+        "d2l": "ja",
+        "docebo": "ja",
+        "ilias": "teilweise",
+        "ispring": "nein",
+        "learnworlds": "nein",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "ja",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "ja",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E25-005",
+        "US-E18-005"
+      ],
+      "hinweis": "MDL: Konformitätserklärung WCAG 2.2 AA, 10/2025."
+    },
+    {
+      "id": "F90",
+      "kriterium": "K12",
+      "feature": "WCAG 2.2 AA ohne Teilkonformität erklärt",
+      "werte": {
+        "360learning": "teilweise",
+        "absorb": "teilweise",
+        "blackboard": "teilweise",
+        "canvas": "teilweise",
+        "d2l": "n. v.",
+        "docebo": "teilweise",
+        "ilias": "n. v.",
+        "ispring": "teilweise",
+        "learnworlds": "teilweise",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "teilweise",
+        "openolat": "teilweise",
+        "talentlms": "teilweise",
+        "totara": "teilweise",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E18-001"
+      ],
+      "hinweis": "PN: Zielbild, Nachweis offen. ILI: formale WCAG-Konformitätsstufe nicht verifiziert. D2L: ACR deckt WCAG 2.2 ab, kriterienweise Ergebnisse nicht geprüft."
+    },
+    {
+      "id": "F91",
+      "kriterium": "K12",
+      "feature": "EN 301 549 im Konformitätsbericht",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "ja",
+        "blackboard": "ja",
+        "canvas": "n. v.",
+        "d2l": "ja",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "n. v.",
+        "pn_mvp": "teilweise",
+        "pn_r2": "teilweise"
+      },
+      "story_ids": [
+        "US-E25-005"
+      ],
+      "hinweis": "PN: BITV 2.0 und BFSG genannt, EN 301 549 nicht ausdrücklich."
+    },
+    {
+      "id": "F92",
+      "kriterium": "K12",
+      "feature": "Regelmäßige externe Prüfung je Release",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "teilweise",
+        "blackboard": "teilweise",
+        "canvas": "n. v.",
+        "d2l": "ja",
+        "docebo": "n. v.",
+        "ilias": "ja",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "teilweise",
+        "totara": "teilweise",
+        "moodle_53": "teilweise",
+        "pn_mvp": "teilweise",
+        "pn_r2": "teilweise"
+      },
+      "story_ids": [
+        "US-E25-005"
+      ],
+      "hinweis": "MDL: externes Audit 2025. BB: externe Audits 2022 und 2025 belegt, nicht je Release. TOT: ACR je Release belegt, externe Prüfung nicht (Hersteller empfiehlt unabhängiges Audit). Damit nur 2 Wettbewerber mit ja, keine Lücke nach Definition."
+    },
+    {
+      "id": "F93",
+      "kriterium": "K12",
+      "feature": "Barrierefreiheitserklärung generierbar",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "ja",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E18-005"
+      ],
+      "hinweis": "ILIAS: Vorlage."
+    },
+    {
+      "id": "F94",
+      "kriterium": "K12",
+      "feature": "Barrierefreiheitstests je Erweiterung in CI",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "n. v.",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E18-010"
+      ],
+      "hinweis": "Kein Wettbewerber belegt."
+    },
+    {
+      "id": "F95",
+      "kriterium": "K13",
+      "feature": "Hosting in EU/EWR oder angemessenem Drittstaat",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "n. v.",
+        "canvas": "ja",
+        "d2l": "ja",
+        "docebo": "teilweise",
+        "ilias": "teilweise",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "nein",
+        "totara": "teilweise",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E09-002",
+        "US-E19-008",
+        "US-E21-008"
+      ],
+      "hinweis": "MDL: Selbstbetrieb. MWP: EU-Hosting über Partner nur Annahme im Datensatz. MC: Regionswahl nur laut nicht verifizierter Drittquelle. OLMS: konkrete EU-Region nicht verifiziert."
+    },
+    {
+      "id": "F96",
+      "kriterium": "K13",
+      "feature": "Rechenzentrum in Deutschland wählbar",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "ja",
+        "d2l": "n. v.",
+        "docebo": "teilweise",
+        "ilias": "n. v.",
+        "ispring": "teilweise",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "teilweise",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E21-008"
+      ],
+      "hinweis": "PN-MVP: Annahme, Standort Phase 5. ISP: Speicherung in Irland und Deutschland belegt, Wahl des Standorts nicht."
+    },
+    {
+      "id": "F97",
+      "kriterium": "K13",
+      "feature": "Hosting ohne US-Hyperscaler",
+      "werte": {
+        "360learning": "nein",
+        "absorb": "nein",
+        "blackboard": "nein",
+        "canvas": "nein",
+        "d2l": "nein",
+        "docebo": "nein",
+        "ilias": "ja",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "teilweise",
+        "moodlecloud": "n. v.",
+        "openlms": "nein",
+        "openolat": "ja",
+        "talentlms": "nein",
+        "totara": "teilweise",
+        "moodle_53": "ja",
+        "pn_mvp": "n. v.",
+        "pn_r2": "n. v."
+      },
+      "story_ids": [
+        "US-E19-007",
+        "US-E09-002"
+      ],
+      "hinweis": "PN: Zielbild, Anbieterwahl Phase 5 (Annahme). PN: kein Story-Bezug; Hosting-Anbieter offen (OP-4.05), daher n. v. statt Zielbild ja."
+    },
+    {
+      "id": "F98",
+      "kriterium": "K13",
+      "feature": "AVV/DPA standardisiert verfügbar",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "ja",
+        "blackboard": "ja",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "ja",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "n. v.",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E19-009"
+      ],
+      "hinweis": "MDL: betreiberabhängig. D2L: Standardvertragsklauseln belegt, AVV/DPA nicht. OO: AVV-Muster laut Datensatz nicht verifiziert."
+    },
+    {
+      "id": "F99",
+      "kriterium": "K13",
+      "feature": "Öffentliche Subprozessorliste",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "ja",
+        "blackboard": "ja",
+        "canvas": "teilweise",
+        "d2l": "ja",
+        "docebo": "teilweise",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "n. v.",
+        "pn_mvp": "teilweise",
+        "pn_r2": "teilweise"
+      },
+      "story_ids": [
+        "US-E19-009"
+      ],
+      "hinweis": "MDL: betreiberabhängig. PN: Liste laut US-E19-009 im Kundenportal, nicht öffentlich."
+    },
+    {
+      "id": "F100",
+      "kriterium": "K13",
+      "feature": "Personenbezogene Auswertungen erst nach dokumentierter Freigabe",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "teilweise",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "nein",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E19-015"
+      ],
+      "hinweis": "ABS: Spielelemente abschaltbar (teilweise)."
+    },
+    {
+      "id": "F101",
+      "kriterium": "K13",
+      "feature": "Keine externen CDNs, Fonts und Tracker",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E19-007",
+        "US-E15-002"
+      ],
+      "hinweis": "MDL: abhängig von Theme und Plugins (Phase 2)."
+    },
+    {
+      "id": "F102",
+      "kriterium": "K13",
+      "feature": "ISO 27001 oder SOC 2 nachgewiesen",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "n. v.",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [],
+      "hinweis": "Belegt bei 360Learning und iSpring; offener Punkt. ISP: ISO 27001 laut Hersteller, SOC 2 nur beworben."
+    },
+    {
+      "id": "F103",
+      "kriterium": "K14",
+      "feature": "Quellcode unter OSI-Lizenz",
+      "werte": {
+        "360learning": "nein",
+        "absorb": "nein",
+        "blackboard": "nein",
+        "canvas": "teilweise",
+        "d2l": "nein",
+        "docebo": "nein",
+        "ilias": "ja",
+        "ispring": "nein",
+        "learnworlds": "nein",
+        "moodle_workplace": "nein",
+        "moodlecloud": "teilweise",
+        "openlms": "teilweise",
+        "openolat": "ja",
+        "talentlms": "nein",
+        "totara": "teilweise",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E29-004",
+        "US-E29-001"
+      ],
+      "hinweis": "MDL: GPLv3."
+    },
+    {
+      "id": "F104",
+      "kriterium": "K14",
+      "feature": "Selbsthosting oder On-Premise",
+      "werte": {
+        "360learning": "nein",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "teilweise",
+        "d2l": "nein",
+        "docebo": "nein",
+        "ilias": "ja",
+        "ispring": "nein",
+        "learnworlds": "nein",
+        "moodle_workplace": "ja",
+        "moodlecloud": "nein",
+        "openlms": "n. v.",
+        "openolat": "ja",
+        "talentlms": "n. v.",
+        "totara": "ja",
+        "moodle_53": "ja",
+        "pn_mvp": "teilweise",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E20-006"
+      ],
+      "hinweis": "PN-MVP: Code öffentlich, offizielle Artefakte erst R2. ABS: Self-Hosting nicht belegt, aber auch nicht ausdrücklich ausgeschlossen. TAL: On-Premise laut Datensatz nicht verifiziert."
+    },
+    {
+      "id": "F105",
+      "kriterium": "K14",
+      "feature": "Vollexport der Instanz im Self-Service",
+      "werte": {
+        "360learning": "teilweise",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "teilweise",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "teilweise",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "teilweise",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E20-001"
+      ],
+      "hinweis": "MDL: Selbstbetrieb."
+    },
+    {
+      "id": "F106",
+      "kriterium": "K14",
+      "feature": "Getesteter Betreiberwechsel",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "teilweise",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "teilweise",
+        "openlms": "n. v.",
+        "openolat": "teilweise",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "teilweise",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E20-005"
+      ],
+      "hinweis": "ILI, OO: offener Code, Exit nicht getestet belegt."
+    },
+    {
+      "id": "F107",
+      "kriterium": "K14",
+      "feature": "Kurse in offenem Austauschformat exportierbar",
+      "werte": {
+        "360learning": "teilweise",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "teilweise",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "n. v.",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E20-002",
+        "US-E20-003"
+      ],
+      "hinweis": "MDL: Moodle-Backup. CAN: Common Cartridge nur in nicht verifiziertem Befund."
+    },
+    {
+      "id": "F108",
+      "kriterium": "K15",
+      "feature": "Öffentliche Preisliste",
+      "werte": {
+        "360learning": "teilweise",
+        "absorb": "nein",
+        "blackboard": "nein",
+        "canvas": "nein",
+        "d2l": "nein",
+        "docebo": "nein",
+        "ilias": "teilweise",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "nein",
+        "moodlecloud": "ja",
+        "openlms": "nein",
+        "openolat": "nein",
+        "talentlms": "ja",
+        "totara": "nein",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E21-001"
+      ],
+      "hinweis": "PN: Annahme, Preise offen. LW: Preise nur aus nicht verifizierten Drittquellen."
+    },
+    {
+      "id": "F109",
+      "kriterium": "K15",
+      "feature": "Kostenlose Testphase",
+      "werte": {
+        "360learning": "ja",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "n. v.",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "ja",
+        "openlms": "n. v.",
+        "openolat": "n. v.",
+        "talentlms": "ja",
+        "totara": "n. v.",
+        "moodle_53": "n. v.",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E21-002"
+      ],
+      "hinweis": "MDL: nicht anwendbar."
+    },
+    {
+      "id": "F110",
+      "kriterium": "K15",
+      "feature": "Abrechnung nach aktiven Nutzern",
+      "werte": {
+        "360learning": "n. v.",
+        "absorb": "n. v.",
+        "blackboard": "n. v.",
+        "canvas": "n. v.",
+        "d2l": "n. v.",
+        "docebo": "ja",
+        "ilias": "n. v.",
+        "ispring": "ja",
+        "learnworlds": "n. v.",
+        "moodle_workplace": "n. v.",
+        "moodlecloud": "n. v.",
+        "openlms": "ja",
+        "openolat": "n. v.",
+        "talentlms": "n. v.",
+        "totara": "n. v.",
+        "moodle_53": "n. v.",
+        "pn_mvp": "nein",
+        "pn_r2": "nein"
+      },
+      "story_ids": [
+        "US-E22-001",
+        "US-E22-002"
+      ],
+      "hinweis": "PN: Paketmodell mit Limits."
+    },
+    {
+      "id": "F111",
+      "kriterium": "K15",
+      "feature": "Lizenzkostenfreie Software",
+      "werte": {
+        "360learning": "nein",
+        "absorb": "nein",
+        "blackboard": "nein",
+        "canvas": "teilweise",
+        "d2l": "nein",
+        "docebo": "nein",
+        "ilias": "ja",
+        "ispring": "nein",
+        "learnworlds": "nein",
+        "moodle_workplace": "nein",
+        "moodlecloud": "teilweise",
+        "openlms": "teilweise",
+        "openolat": "ja",
+        "talentlms": "nein",
+        "totara": "nein",
+        "moodle_53": "ja",
+        "pn_mvp": "ja",
+        "pn_r2": "ja"
+      },
+      "story_ids": [
+        "US-E29-004"
+      ],
+      "hinweis": "PN: Code GPL; SaaS kostenpflichtig."
+    }
+  ],
+  "luecken": [
+    {
+      "id": "L-F01",
+      "feature_id": "F01",
+      "feature": "Lernkatalog mit Filtern und Selbstbuchung",
+      "kriterium": "K01",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "CAN",
+        "MWP",
+        "OO"
+      ],
+      "pn_mvp": "teilweise",
+      "pn_r2": "teilweise",
+      "entscheidung": "schließen",
+      "begruendung": "Hochschulweiterbildung, Verbände und Bildungsanbieter brauchen einen buchbaren Katalog; Workplace, OpenOlat und Canvas Catalog belegen den Bedarf. Bestehende Stories decken nur Suche und Einschreibung ab.",
+      "umsetzung": "Plugin",
+      "story_ids": [
+        "US-E02-005",
+        "US-E16-005"
+      ],
+      "neue_story": {
+        "vorschlag_id": "US-E02-013",
+        "titel": "Lernkatalog mit Filtern und Selbstbuchung",
+        "persona": "P01",
+        "epic": "E02",
+        "moscow": "Should",
+        "release": "R2",
+        "komponente": "Plugin"
+      },
+      "prioritaet": "mittel"
+    },
+    {
+      "id": "L-F17",
+      "feature_id": "F17",
+      "feature": "Offline-Nutzung von Kursinhalten",
+      "kriterium": "K03",
+      "art": "nur MVP (in R2 geschlossen)",
+      "wettbewerber_mit_feature": [
+        "360L",
+        "ABS",
+        "DOC",
+        "ISP",
+        "TAL"
+      ],
+      "pn_mvp": "teilweise",
+      "pn_r2": "ja",
+      "entscheidung": "schließen",
+      "begruendung": "Im MVP nur Download; R2 schließt die Lücke mit Offline-Bearbeitung ohne Datenverlust. Relevanz für Frontline und Schulen mit schwacher Verbindung (PP-24).",
+      "umsetzung": "Plugin",
+      "story_ids": [
+        "US-E04-006"
+      ],
+      "neue_story": null,
+      "prioritaet": "mittel"
+    },
+    {
+      "id": "L-F18",
+      "feature_id": "F18",
+      "feature": "Offline-Fortschritt mit Synchronisation",
+      "kriterium": "K03",
+      "art": "nur MVP (in R2 geschlossen)",
+      "wettbewerber_mit_feature": [
+        "360L",
+        "ABS",
+        "DOC",
+        "ISP",
+        "TAL"
+      ],
+      "pn_mvp": "teilweise",
+      "pn_r2": "ja",
+      "entscheidung": "schließen",
+      "begruendung": "Synchronisation offline erfasster Ergebnisse ist Teil von US-E04-006; Grundlage ist die offizielle Moodle App, kein eigener App-Fork.",
+      "umsetzung": "Plugin",
+      "story_ids": [
+        "US-E04-006"
+      ],
+      "neue_story": null,
+      "prioritaet": "mittel"
+    },
+    {
+      "id": "L-F19",
+      "feature_id": "F19",
+      "feature": "Gebrandete App mit eigenem Store-Eintrag",
+      "kriterium": "K03",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "360L",
+        "ISP",
+        "LW",
+        "MWP"
+      ],
+      "pn_mvp": "teilweise",
+      "pn_r2": "teilweise",
+      "entscheidung": "bewusst nicht",
+      "begruendung": "Won't-Story US-E04-010: eigene Store-Apps je Mandant erzeugen Pflege- und Freigabeaufwand je Release und gefährden Wellen-Updates (ADR-0009). Stattdessen Branding der offiziellen App (US-E04-003). Eine gebrandete Moodle App von Moodle HQ bleibt als vermittelte Option (Annahme, Konditionen nicht verifiziert).",
+      "umsetzung": null,
+      "story_ids": [
+        "US-E04-010",
+        "US-E04-003"
+      ],
+      "neue_story": null,
+      "prioritaet": null
+    },
+    {
+      "id": "L-F23",
+      "feature_id": "F23",
+      "feature": "Anbindung Zoom oder Microsoft Teams",
+      "kriterium": "K04",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "DOC",
+        "ISP",
+        "TAL"
+      ],
+      "pn_mvp": "nein",
+      "pn_r2": "teilweise",
+      "entscheidung": "schließen",
+      "begruendung": "Für Unternehmen mit bestehender Lizenz relevant. mod_zoom und local_o365 sind aus Souveränitätsgründen ausgeschlossen (Phase 2: D); Umsetzung als schlanke, standardmäßig deaktivierte Eigenentwicklung, die nur Termine und Links erzeugt.",
+      "umsetzung": "Plugin",
+      "story_ids": [
+        "US-E17-010"
+      ],
+      "neue_story": null,
+      "prioritaet": "niedrig"
+    },
+    {
+      "id": "L-F26",
+      "feature_id": "F26",
+      "feature": "Präsenzschulung, Terminbuchung und Anwesenheit",
+      "kriterium": "K04",
+      "art": "nur MVP (in R2 geschlossen)",
+      "wettbewerber_mit_feature": [
+        "ISP",
+        "MWP",
+        "OO",
+        "TAL"
+      ],
+      "pn_mvp": "teilweise",
+      "pn_r2": "ja",
+      "entscheidung": "schließen",
+      "begruendung": "Anwesenheit ist im MVP über mod_attendance abgedeckt; Terminbuchung folgt mit Sprechstunden in R2. Präsenzschulungen sind für Unternehmen und Verbände Standard (Workplace Appointments, OpenOlat Course Planner).",
+      "umsetzung": "Plugin",
+      "story_ids": [
+        "US-E09-010",
+        "US-E09-007"
+      ],
+      "neue_story": null,
+      "prioritaet": "niedrig"
+    },
+    {
+      "id": "L-F31",
+      "feature_id": "F31",
+      "feature": "Punkte und Level",
+      "kriterium": "K05",
+      "art": "nur MVP (in R2 geschlossen)",
+      "wettbewerber_mit_feature": [
+        "ABS",
+        "DOC",
+        "TAL"
+      ],
+      "pn_mvp": "nein",
+      "pn_r2": "ja",
+      "entscheidung": "schließen",
+      "begruendung": "block_xp ist geprüft und bündelbar (Phase 2: B). Nur freiwillig und ohne Vergleich mit anderen (US-E08-005), daher Could in R2.",
+      "umsetzung": "Plugin",
+      "story_ids": [
+        "US-E08-006"
+      ],
+      "neue_story": null,
+      "prioritaet": "niedrig"
+    },
+    {
+      "id": "L-F32",
+      "feature_id": "F32",
+      "feature": "Ranglisten",
+      "kriterium": "K05",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "360L",
+        "ABS",
+        "D2L",
+        "DOC",
+        "ISP",
+        "TAL",
+        "TOT"
+      ],
+      "pn_mvp": "nein",
+      "pn_r2": "nein",
+      "entscheidung": "bewusst nicht",
+      "begruendung": "Ranglisten sind Leistungsvergleiche im Sinne von ADR-0007 und widersprechen dem didaktischen Leitbild Fortschritt statt Vergleich (US-E08-005). Einzige Ausnahme ist die freiwillige, pseudonyme Rangliste in R3 (US-E08-007).",
+      "umsetzung": null,
+      "story_ids": [
+        "US-E08-005",
+        "US-E08-007"
+      ],
+      "neue_story": null,
+      "prioritaet": null
+    },
+    {
+      "id": "L-F33",
+      "feature_id": "F33",
+      "feature": "Prämien oder Belohnungsshop",
+      "kriterium": "K05",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "ABS",
+        "DOC",
+        "TAL"
+      ],
+      "pn_mvp": "nein",
+      "pn_r2": "nein",
+      "entscheidung": "bewusst nicht",
+      "begruendung": "Won't-Story US-E08-011: extrinsische Belohnungen gelten als manipulative Engagement-Mechanik; geringe Lernwirksamkeit und Konflikt mit Mitbestimmung.",
+      "umsetzung": null,
+      "story_ids": [
+        "US-E08-011"
+      ],
+      "neue_story": null,
+      "prioritaet": null
+    },
+    {
+      "id": "L-F38",
+      "feature_id": "F38",
+      "feature": "Dashboards und Visualisierung",
+      "kriterium": "K06",
+      "art": "nur MVP (in R2 geschlossen)",
+      "wettbewerber_mit_feature": [
+        "ABS",
+        "BB",
+        "CAN",
+        "DOC",
+        "LW",
+        "MWP",
+        "TOT"
+      ],
+      "pn_mvp": "teilweise",
+      "pn_r2": "ja",
+      "entscheidung": "schließen",
+      "begruendung": "MVP liefert barrierefreie Diagramme; Programm- und Organisationssichten folgen in R2. Personenbezug nur nach ADR-0007.",
+      "umsetzung": "Plugin",
+      "story_ids": [
+        "US-E10-007",
+        "US-E10-009",
+        "US-E10-008"
+      ],
+      "neue_story": null,
+      "prioritaet": "mittel"
+    },
+    {
+      "id": "L-F46",
+      "feature_id": "F46",
+      "feature": "KI-Kurserstellung aus Prompt oder Dokument",
+      "kriterium": "K07",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "360L",
+        "ABS",
+        "BB",
+        "D2L",
+        "DOC",
+        "ISP",
+        "LW",
+        "TAL"
+      ],
+      "pn_mvp": "nein",
+      "pn_r2": "teilweise",
+      "entscheidung": "schließen",
+      "begruendung": "Nur als Gliederungsentwurf mit menschlicher Freigabe (US-E26-008) und Kennzeichnung (US-E26-007). Vollständig automatische Kursgenerierung ohne Prüfung wird nicht angeboten.",
+      "umsetzung": "KI-Paket",
+      "story_ids": [
+        "US-E27-001"
+      ],
+      "neue_story": null,
+      "prioritaet": "mittel"
+    },
+    {
+      "id": "L-F47",
+      "feature_id": "F47",
+      "feature": "KI-Fragengenerierung",
+      "kriterium": "K07",
+      "art": "nur MVP (in R2 geschlossen)",
+      "wettbewerber_mit_feature": [
+        "ABS",
+        "BB",
+        "CAN",
+        "D2L",
+        "DOC",
+        "ISP",
+        "LW",
+        "OO",
+        "TAL",
+        "TOT"
+      ],
+      "pn_mvp": "nein",
+      "pn_r2": "ja",
+      "entscheidung": "schließen",
+      "begruendung": "Häufigste KI-Funktion im Wettbewerb (u. a. Blackboard, D2L, Docebo, OpenOlat); als Entwurf aus Kursmaterial im KI-Paket R2.",
+      "umsetzung": "KI-Paket",
+      "story_ids": [
+        "US-E27-002"
+      ],
+      "neue_story": null,
+      "prioritaet": "hoch"
+    },
+    {
+      "id": "L-F48",
+      "feature_id": "F48",
+      "feature": "KI-Lernbegleiter für Lernende",
+      "kriterium": "K07",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "360L",
+        "ABS",
+        "D2L",
+        "DOC",
+        "ILI"
+      ],
+      "pn_mvp": "nein",
+      "pn_r2": "teilweise",
+      "entscheidung": "schließen",
+      "begruendung": "R2 liefert Zusammenfassungen, der kursbezogene Lernbegleiter folgt in R3 (Could). Keine automatische Einstufung oder Steuerung (US-E27-012 Won't).",
+      "umsetzung": "KI-Paket",
+      "story_ids": [
+        "US-E27-005",
+        "US-E27-006"
+      ],
+      "neue_story": null,
+      "prioritaet": "niedrig"
+    },
+    {
+      "id": "L-F49",
+      "feature_id": "F49",
+      "feature": "KI-Übersetzung von Kursinhalten",
+      "kriterium": "K07",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "360L",
+        "CAN",
+        "D2L",
+        "DOC",
+        "ISP",
+        "TAL"
+      ],
+      "pn_mvp": "nein",
+      "pn_r2": "nein",
+      "entscheidung": "schließen",
+      "begruendung": "Mehrsprachigkeit ist in der Schweiz und bei Verbänden Pflicht; 6 Wettbewerber bieten KI-Übersetzung. Als Entwurf mit Prüfung durch Autorin, Ausgabe über filter_multilang2, Kennzeichnung nach US-E26-007 und ADR-0005.",
+      "umsetzung": "KI-Paket",
+      "story_ids": [],
+      "neue_story": {
+        "vorschlag_id": "US-E27-014",
+        "titel": "Übersetzungsentwurf für Kursinhalte mit Prüfschritt",
+        "persona": "P03",
+        "epic": "E27",
+        "moscow": "Should",
+        "release": "R3",
+        "komponente": "KI-Paket"
+      },
+      "prioritaet": "mittel"
+    },
+    {
+      "id": "L-F50",
+      "feature_id": "F50",
+      "feature": "KI-Sprachausgabe, KI-Video oder Avatar",
+      "kriterium": "K07",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "DOC",
+        "ISP",
+        "TAL"
+      ],
+      "pn_mvp": "nein",
+      "pn_r2": "nein",
+      "entscheidung": "bewusst nicht",
+      "begruendung": "Synthetische Stimmen und Avatare lösen Kennzeichnungspflichten aus (Art. 50 EU AI Act, vorläufig), verursachen hohe Modellkosten und adressieren keinen der Top-30-Pain-Points (Phase 3). Videos mit Untertiteln und Transkript (US-E03-008) bleiben Kernfunktion.",
+      "umsetzung": null,
+      "story_ids": [],
+      "neue_story": null,
+      "prioritaet": null
+    },
+    {
+      "id": "L-F51",
+      "feature_id": "F51",
+      "feature": "KI-Unterstützung beim Bewerten und Feedback",
+      "kriterium": "K07",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "CAN",
+        "D2L",
+        "OO"
+      ],
+      "pn_mvp": "nein",
+      "pn_r2": "nein",
+      "entscheidung": "schließen",
+      "begruendung": "Nur als Feedback-Entwurf für Lehrende (R3); automatische Benotung bleibt Won't (US-E27-009), da Hochrisiko nach Anhang III EU AI Act (vorläufig).",
+      "umsetzung": "KI-Paket",
+      "story_ids": [
+        "US-E27-008"
+      ],
+      "neue_story": null,
+      "prioritaet": "niedrig"
+    },
+    {
+      "id": "L-F52",
+      "feature_id": "F52",
+      "feature": "KI-Assistent für die Administration",
+      "kriterium": "K07",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "ABS",
+        "CAN",
+        "DOC",
+        "ISP"
+      ],
+      "pn_mvp": "nein",
+      "pn_r2": "nein",
+      "entscheidung": "schließen",
+      "begruendung": "Admins kämpfen mit hunderten Einstellungen (PP-23). Ein nur lesender Hilfeassistent auf Basis der Dokumentation ist vertretbar; ausführende Agenten, die Konfiguration ändern, werden wegen Clean Core und Audit-Pflichten nicht gebaut. Einbindung in Kernoberflächen nur über neutrale Registrierungspunkte (ADR-0004).",
+      "umsetzung": "KI-Paket",
+      "story_ids": [],
+      "neue_story": {
+        "vorschlag_id": "US-E27-015",
+        "titel": "Nur lesender Hilfeassistent für Instanz-Admins auf Basis der Dokumentation",
+        "persona": "P06",
+        "epic": "E27",
+        "moscow": "Could",
+        "release": "R3",
+        "komponente": "KI-Paket"
+      },
+      "prioritaet": "niedrig"
+    },
+    {
+      "id": "L-F60",
+      "feature_id": "F60",
+      "feature": "Programme und Lernpfade über mehrere Kurse",
+      "kriterium": "K08",
+      "art": "nur MVP (in R2 geschlossen)",
+      "wettbewerber_mit_feature": [
+        "360L",
+        "DOC",
+        "ISP",
+        "MWP",
+        "OLMS",
+        "OO",
+        "TOT"
+      ],
+      "pn_mvp": "teilweise",
+      "pn_r2": "ja",
+      "entscheidung": "schließen",
+      "begruendung": "Programme sind Must in R2; 7 Wettbewerber belegen sie, darunter Workplace und Totara im Moodle-Umfeld.",
+      "umsetzung": "Plugin",
+      "story_ids": [
+        "US-E07-005"
+      ],
+      "neue_story": null,
+      "prioritaet": "hoch"
+    },
+    {
+      "id": "L-F66",
+      "feature_id": "F66",
+      "feature": "SCORM 1.2 und 2004 vollständig",
+      "kriterium": "K09",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "360L",
+        "ABS",
+        "BB",
+        "DOC",
+        "ILI",
+        "TOT"
+      ],
+      "pn_mvp": "teilweise",
+      "pn_r2": "teilweise",
+      "entscheidung": "bewusst nicht",
+      "begruendung": "Eine eigene SCORM-2004-Laufzeit neben mod_scorm widerspricht Clean Core. Fehler gehen als Beitrag an den Kern (US-E29-009); nicht unterstützte Pakete weist der Migrationsbericht aus (US-E20-011). Strategischer Pfad ist cmi5 (US-E17-005, R3). Umfang der Kernunterstützung ist nicht verifiziert (OP-4.04).",
+      "umsetzung": null,
+      "story_ids": [
+        "US-E17-002",
+        "US-E29-009",
+        "US-E20-011"
+      ],
+      "neue_story": null,
+      "prioritaet": null
+    },
+    {
+      "id": "L-F77",
+      "feature_id": "F77",
+      "feature": "Mehrere Mandanten oder Portale in einer Instanz",
+      "kriterium": "K10",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "360L",
+        "ABS",
+        "DOC",
+        "MWP",
+        "OLMS",
+        "OO",
+        "TAL",
+        "TOT"
+      ],
+      "pn_mvp": "nein",
+      "pn_r2": "teilweise",
+      "entscheidung": "bewusst nicht",
+      "begruendung": "Mandanten innerhalb einer Moodle-Instanz erfordern Kerneingriffe oder proprietäre Erweiterungen (Workplace, Totara). [PRODUKTNAME] trennt Mandanten je Instanz (US-E19-008) und bedient Untereinheiten über Unterbranding (US-E15-011) sowie Partner über das Partner-Portal (US-E24-002).",
+      "umsetzung": null,
+      "story_ids": [
+        "US-E19-008",
+        "US-E15-011",
+        "US-E24-002"
+      ],
+      "neue_story": null,
+      "prioritaet": null
+    },
+    {
+      "id": "L-F81",
+      "feature_id": "F81",
+      "feature": "Branding je Untereinheit",
+      "kriterium": "K10",
+      "art": "nur MVP (in R2 geschlossen)",
+      "wettbewerber_mit_feature": [
+        "360L",
+        "ABS",
+        "DOC",
+        "TAL"
+      ],
+      "pn_mvp": "nein",
+      "pn_r2": "ja",
+      "entscheidung": "schließen",
+      "begruendung": "Unterbranding je Kategorie in R2 deckt Fakultäten und Tochtergesellschaften ab, ohne Mandantenmodell.",
+      "umsetzung": "Theme-Einstellung",
+      "story_ids": [
+        "US-E15-011"
+      ],
+      "neue_story": null,
+      "prioritaet": "mittel"
+    },
+    {
+      "id": "L-F84",
+      "feature_id": "F84",
+      "feature": "Kursverkauf mit Online-Zahlung",
+      "kriterium": "K11",
+      "art": "nur MVP (in R2 geschlossen)",
+      "wettbewerber_mit_feature": [
+        "ABS",
+        "CAN",
+        "DOC",
+        "LW",
+        "MWP",
+        "OLMS",
+        "TAL",
+        "TOT"
+      ],
+      "pn_mvp": "teilweise",
+      "pn_r2": "ja",
+      "entscheidung": "schließen",
+      "begruendung": "Bildungsanbieter und Verbände sind Kernzielgruppe; 8 Wettbewerber bieten Kursverkauf. Umsetzung mit EU-Zahlungsanbietern (paygw_stripe und paygw_novalnet in Phase 2: B).",
+      "umsetzung": "Plugin",
+      "story_ids": [
+        "US-E16-007",
+        "US-E16-008"
+      ],
+      "neue_story": null,
+      "prioritaet": "hoch"
+    },
+    {
+      "id": "L-F91",
+      "feature_id": "F91",
+      "feature": "EN 301 549 im Konformitätsbericht",
+      "kriterium": "K12",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "ABS",
+        "BB",
+        "D2L"
+      ],
+      "pn_mvp": "teilweise",
+      "pn_r2": "teilweise",
+      "entscheidung": "schließen",
+      "begruendung": "Öffentliche Auftraggeber fordern Berichte nach EN 301 549; Blackboard, D2L und Absorb liefern sie. Ergänzung um einen extern geprüften Bericht je Hauptrelease. Die regelmäßige externe Prüfung je Release (F92) wird mit abgedeckt; sie ist nach der Prüfung keine eigene Lücke mehr.",
+      "umsetzung": "SaaS",
+      "story_ids": [
+        "US-E25-005",
+        "US-E18-005"
+      ],
+      "neue_story": {
+        "vorschlag_id": "US-E18-012",
+        "titel": "Extern geprüfter Konformitätsbericht nach VPAT INT mit EN 301 549 je Hauptrelease",
+        "persona": "P09",
+        "epic": "E18",
+        "moscow": "Should",
+        "release": "R2",
+        "komponente": "SaaS"
+      },
+      "prioritaet": "hoch"
+    },
+    {
+      "id": "L-F99",
+      "feature_id": "F99",
+      "feature": "Öffentliche Subprozessorliste",
+      "kriterium": "K13",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "ABS",
+        "BB",
+        "D2L",
+        "ISP",
+        "TAL"
+      ],
+      "pn_mvp": "teilweise",
+      "pn_r2": "teilweise",
+      "entscheidung": "schließen",
+      "begruendung": "US-E19-009 stellt die Unterauftragsverarbeiterliste nur angemeldeten Kunden im Kundenportal bereit. Öffentliche Auftraggeber und Hochschulen prüfen Subprozessoren vor Vertragsschluss; Absorb, Blackboard, D2L, iSpring und TalentLMS veröffentlichen ihre Listen. Inhalt und Strategie der Liste bleiben Auftraggeber-Entscheidung (US-E19-009, Hinweise).",
+      "umsetzung": "SaaS",
+      "story_ids": [
+        "US-E19-009"
+      ],
+      "neue_story": {
+        "vorschlag_id": "US-E19-017",
+        "titel": "Öffentliche Unterauftragsverarbeiterliste mit Änderungshistorie",
+        "persona": "P09",
+        "epic": "E19",
+        "moscow": "Should",
+        "release": "MVP",
+        "komponente": "SaaS"
+      },
+      "prioritaet": "mittel"
+    },
+    {
+      "id": "L-F104",
+      "feature_id": "F104",
+      "feature": "Selbsthosting oder On-Premise",
+      "kriterium": "K14",
+      "art": "nur MVP (in R2 geschlossen)",
+      "wettbewerber_mit_feature": [
+        "ILI",
+        "MWP",
+        "OO",
+        "TOT"
+      ],
+      "pn_mvp": "teilweise",
+      "pn_r2": "ja",
+      "entscheidung": "schließen",
+      "begruendung": "Offizielle Deployment-Artefakte in R2 für Managed und On-Premise (Geschäftsmodell).",
+      "umsetzung": "SaaS (Deployment-Artefakte, keine Produktkomponente)",
+      "story_ids": [
+        "US-E20-006"
+      ],
+      "neue_story": null,
+      "prioritaet": "mittel"
+    },
+    {
+      "id": "L-F110",
+      "feature_id": "F110",
+      "feature": "Abrechnung nach aktiven Nutzern",
+      "kriterium": "K15",
+      "art": "Zielbild R2",
+      "wettbewerber_mit_feature": [
+        "DOC",
+        "ISP",
+        "OLMS"
+      ],
+      "pn_mvp": "nein",
+      "pn_r2": "nein",
+      "entscheidung": "bewusst nicht",
+      "begruendung": "Pakete mit festen Limits und Warnstufen sind für öffentliche Haushalte planbarer (US-E22-002, kein hartes Aussperren nach US-E22-012). Abrechnung nach aktiven Nutzern bleibt als Option für Partner offen (OP-4.06).",
+      "umsetzung": null,
+      "story_ids": [
+        "US-E22-001",
+        "US-E22-002"
+      ],
+      "neue_story": null,
+      "prioritaet": null
+    }
+  ],
+  "neue_stories": [
+    {
+      "vorschlag_id": "US-E02-013",
+      "titel": "Lernkatalog mit Filtern und Selbstbuchung",
+      "persona": "P01",
+      "epic": "E02",
+      "moscow": "Should",
+      "release": "R2",
+      "komponente": "Plugin",
+      "luecken": [
+        "F01"
+      ]
+    },
+    {
+      "vorschlag_id": "US-E27-014",
+      "titel": "Übersetzungsentwurf für Kursinhalte mit Prüfschritt",
+      "persona": "P03",
+      "epic": "E27",
+      "moscow": "Should",
+      "release": "R3",
+      "komponente": "KI-Paket",
+      "luecken": [
+        "F49"
+      ]
+    },
+    {
+      "vorschlag_id": "US-E27-015",
+      "titel": "Nur lesender Hilfeassistent für Instanz-Admins auf Basis der Dokumentation",
+      "persona": "P06",
+      "epic": "E27",
+      "moscow": "Could",
+      "release": "R3",
+      "komponente": "KI-Paket",
+      "luecken": [
+        "F52"
+      ]
+    },
+    {
+      "vorschlag_id": "US-E18-012",
+      "titel": "Extern geprüfter Konformitätsbericht nach VPAT INT mit EN 301 549 je Hauptrelease",
+      "persona": "P09",
+      "epic": "E18",
+      "moscow": "Should",
+      "release": "R2",
+      "komponente": "SaaS",
+      "luecken": [
+        "F91"
+      ]
+    },
+    {
+      "vorschlag_id": "US-E19-017",
+      "titel": "Öffentliche Unterauftragsverarbeiterliste mit Änderungshistorie",
+      "persona": "P09",
+      "epic": "E19",
+      "moscow": "Should",
+      "release": "MVP",
+      "komponente": "SaaS",
+      "luecken": [
+        "F99"
+      ]
+    }
+  ],
+  "usps": [
+    {
+      "id": "U01",
+      "ebene": "Moodle/Open Source",
+      "titel": "Breite Abdeckung offener Bildungsstandards im Kern",
+      "beschreibung": "LTI 1.3 als Tool und Plattform, H5P nativ, SCORM, OIDC, Shibboleth, LDAP, Open Badges und Web Services sind Kernbestandteil. Native H5P-Unterstützung ist im Wettbewerb nur bei D2L vollständig belegt (Totara teilweise). Der Kern hat kein QTI, kein cmi5 und kein OneRoster; ILIAS belegt QTI, D2L OneRoster. QTI und OneRoster folgen in R2.",
+      "belege": [
+        "Kerninventar Moodle 5.3.1, github.com/moodle/moodle, Abruf 2026-11-14 (phase-2/data/kern-plugins-moodle-5.3.1.txt)",
+        "Feature-Gap-Matrix F65 bis F75",
+        "US-E17-001, US-E17-003, US-E17-006, US-E17-007"
+      ],
+      "top5": false
+    },
+    {
+      "id": "U02",
+      "ebene": "Moodle/Open Source",
+      "titel": "Datenportabilität ohne Lock-in",
+      "beschreibung": "GPLv3-Code und Kurs-Backups im offenen Format; Wettbewerber binden über proprietäre Formate und lange Laufzeiten, z. B. 36 Monate Anfangslaufzeit und Datenverlust nach Vertragsende ohne kostenpflichtige Rückgabe bei 360Learning.",
+      "belege": [
+        "https://360learning.com/legal/092026usmsa/ (2026-11-14)",
+        "https://360learning.com/fr/legal/terms-of-use-free-trial-and-team/ (2026-11-14)",
+        "US-E20-001, US-E20-002, US-E20-005"
+      ],
+      "top5": false
+    },
+    {
+      "id": "U03",
+      "ebene": "Moodle/Open Source",
+      "titel": "Selbsthosting und freie Betreiberwahl",
+      "beschreibung": "4 von 15 Wettbewerbern belegen Selbstbetrieb (ILIAS, OpenOlat, Totara, Workplace), Canvas teilweise über den offenen Kern. LearnWorlds schließt ihn laut Datensatz aus; 360Learning, D2L, Docebo und iSpring werden als proprietäre SaaS vertrieben; für Absorb und TalentLMS ist Selbstbetrieb nicht belegt.",
+      "belege": [
+        "Feature-Gap-Matrix F104",
+        "Datensätze K14 (wettbewerber-*.json, 2026-11-14)",
+        "US-E20-006"
+      ],
+      "top5": false
+    },
+    {
+      "id": "U04",
+      "ebene": "Moodle/Open Source",
+      "titel": "Keine Lizenzkosten für die Software",
+      "beschreibung": "Die Software ist lizenzkostenfrei; proprietäre Anbieter verlangen Lizenzen pro Nutzer, z. B. laut Drittquelle Median 19.998 USD pro Jahr bei Absorb (nicht vom Hersteller bestätigt). Gesamtkosten des Betriebs bleiben ein Pain Point (PP-20) und werden durch die SaaS adressiert.",
+      "belege": [
+        "https://www.vendr.com/marketplace/absorb-lms (Drittquelle, 2026-11-14)",
+        "phase-3/01-pain-points-top30.md (PP-20)"
+      ],
+      "top5": false
+    },
+    {
+      "id": "U05",
+      "ebene": "Moodle/Open Source",
+      "titel": "Prüfungs- und Fragetypentiefe",
+      "beschreibung": "16 Kern-Fragetypen, darunter berechnete, Drag-and-drop- und Lückentextfragen, Fragenbank, Zugangsregeln inkl. Safe Exam Browser. Bei Corporate-LMS ist die Fragetypentiefe nicht belegt (z. B. 360Learning: tiefe Didaktik nicht verifiziert).",
+      "belege": [
+        "Kerninventar Moodle 5.3.1 (question/type, mod/quiz/accessrule/seb), Abruf 2026-11-14",
+        "Datensatz 360Learning K02",
+        "US-E06-005, US-E06-016"
+      ],
+      "top5": false
+    },
+    {
+      "id": "U06",
+      "ebene": "Moodle/Open Source",
+      "titel": "Didaktische Aktivitätsbreite",
+      "beschreibung": "Workshop mit Peer-Bewertung, Wiki, Glossar, Datenbank, Lektion und Buch im Kern; Corporate-LMS fokussieren auf Kurs-Konsum und Autoring.",
+      "belege": [
+        "Kerninventar Moodle 5.3.1 (mod/workshop, mod/wiki, mod/glossary, mod/data, mod/lesson, mod/book)"
+      ],
+      "top5": false
+    },
+    {
+      "id": "U07",
+      "ebene": "Moodle/Open Source",
+      "titel": "Anbieterneutrale KI mit Selbsthosting-Option",
+      "beschreibung": "Der Kern bringt 7 KI-Provider mit, darunter Ollama für selbst gehostete Modelle, standardmäßig aus. In [PRODUKTNAME] bleibt die Kern-KI ohne gebuchtes KI-Paket gesperrt (ADR-0006); die Anbieterwahl ist Teil des KI-Pakets (US-E26-003). Totara ist auf ein OpenAI-Konto ausgelegt (andere Anbieter nur per Partneranpassung), Blackboard nutzt Azure OpenAI, Absorb Create Google Gemini mit Datenhaltung in den USA.",
+      "belege": [
+        "Kerninventar Moodle 5.3.1 (ai/provider/*)",
+        "Datensätze Totara, Blackboard, Absorb K07/K13 (2026-11-14)",
+        "US-E26-003"
+      ],
+      "top5": false
+    },
+    {
+      "id": "U08",
+      "ebene": "Moodle/Open Source",
+      "titel": "Community und Ökosystem",
+      "beschreibung": "3288 Plugins in der offiziellen Plugin-API und Installationszahlen für 193 meistinstallierte Plugins; keine andere Plattform im Vergleich hat ein Ökosystem dieser Größe belegt.",
+      "belege": [
+        "phase-2/data/plugin-verzeichnis.tsv und popularitaet.json (Abruf 2026-11-14)",
+        "US-E29-009, US-E29-013"
+      ],
+      "top5": false
+    },
+    {
+      "id": "U09",
+      "ebene": "[PRODUKTNAME]",
+      "titel": "Digitale Souveränität ab Werk",
+      "beschreibung": "Hosting in DE/EU (Hosting-Anbieter und Verzicht auf US-Hyperscaler noch offen, OP-4.05), keine CDNs und Tracker, BigBlueButton in der EU, AVV und Subprozessorliste im Kundenportal, Kern-KI gesperrt bis zur Buchung. TalentLMS hostet in N. Virginia, Blackboard nennt AWS und Azure mit Standort USA.",
+      "belege": [
+        "US-E19-007, US-E09-002, US-E19-009, US-E19-014, ADR-0006",
+        "Datensätze TalentLMS und Blackboard K13 (2026-11-14)"
+      ],
+      "top5": true
+    },
+    {
+      "id": "U10",
+      "ebene": "[PRODUKTNAME]",
+      "titel": "Mitbestimmungsfeste Auswertungen",
+      "beschreibung": "Personenbezogene Auswertungen für Dritte erst nach dokumentierter Freigabe, Aggregation mit Mindestgruppengröße, keine Prognosemodelle, Transparenz für Lernende. Kein Wettbewerber belegt eine vergleichbare Voreinstellung; Absorb lässt Lernende Spielelemente abschalten, 360Learning aktualisiert Bestenlisten je Gruppe nächtlich.",
+      "belege": [
+        "ADR-0007, ADR-0008, US-E19-015, US-E10-004, US-E10-013",
+        "Datensatz 360Learning K05 (2026-11-14)",
+        "Datensatz Absorb K05 (2026-11-14)"
+      ],
+      "top5": true
+    },
+    {
+      "id": "U11",
+      "ebene": "[PRODUKTNAME]",
+      "titel": "Clean Core mit kuratierter Suite",
+      "beschreibung": "Unverändertes Moodle 5.0 bis 5.3, Clean-Core-Prüfung in CI und Betrieb, nur gebündelte Plugins mit Freigabe 5.0 bis 5.3, Privacy Provider und A11y-Prüfung. Workplace, Totara und Open LMS setzen dagegen auf proprietäre oder exklusive Erweiterungen; Totara untersagt die Offenlegung des Codes der Enterprise Extensions.",
+      "belege": [
+        "ADR-0010, US-E29-016, US-E29-006",
+        "Datensätze Totara K14, Open LMS K14, Workplace K14 (2026-11-14)"
+      ],
+      "top5": true
+    },
+    {
+      "id": "U12",
+      "ebene": "[PRODUKTNAME]",
+      "titel": "Betrieb ohne Upgrade- und Ausfallrisiko",
+      "beschreibung": "Automatische Skalierung, reservierbare Prüfungskapazität, gestaffelte Update-Wellen mit Rollback und Support mit Reaktionszeiten beantworten die vier gewichtigsten Moodle-Pain-Points.",
+      "belege": [
+        "ADR-0009, US-E23-010, US-E23-014, US-E23-004, US-E23-005, US-E23-015",
+        "PP-01, PP-02, PP-03, PP-09, PP-21 (phase-3)"
+      ],
+      "top5": true
+    },
+    {
+      "id": "U13",
+      "ebene": "[PRODUKTNAME]",
+      "titel": "Barrierefreiheit mit Nachweis",
+      "beschreibung": "WCAG 2.2 AA als Abnahmekriterium, Builder erzwingt Barrierefreiheit, Tests je Plugin in CI, generierbare Barrierefreiheitserklärung und Nachweis je Release. LearnWorlds und 360Learning erklären nur Teilkonformität, iSpring hat keinen aktuellen ACR für das LMS.",
+      "belege": [
+        "US-E18-001, US-E13-009, US-E18-010, US-E18-005, US-E25-005",
+        "Datensätze LearnWorlds, 360Learning, iSpring K12 (2026-11-14)"
+      ],
+      "top5": false
+    },
+    {
+      "id": "U14",
+      "ebene": "[PRODUKTNAME]",
+      "titel": "Garantierter Exit",
+      "beschreibung": "Vollexport im Self-Service, getesteter Betreiberwechsel und Löschprotokoll sind Must im MVP; MoodleCloud ermöglicht den Umzug laut Drittquelle nur über den Support.",
+      "belege": [
+        "US-E20-001, US-E20-005, US-E20-008",
+        "https://www.e-learndesign.scot/moodle-quick-guides/moodlecloud-to-moodle/ (2026-11-14)"
+      ],
+      "top5": true
+    },
+    {
+      "id": "U15",
+      "ebene": "[PRODUKTNAME]",
+      "titel": "White-Label für Partner auf offenem Kern",
+      "beschreibung": "Partner-Portal, Instanz unter Partnermarke in unter 10 Minuten und Partnerabrechnung. Absorb bietet laut eigener FAQ kein vollständiges White-Labeling, Workplace wird nur über zertifizierte Partner vertrieben.",
+      "belege": [
+        "US-E24-002, US-E24-003, US-E24-004, US-E15-007",
+        "Datensätze Absorb K10, Workplace K14 (2026-11-14)"
+      ],
+      "top5": false
+    },
+    {
+      "id": "U16",
+      "ebene": "[PRODUKTNAME]",
+      "titel": "Transparente Pakete mit Self-Service und E-Rechnung",
+      "beschreibung": "Self-Service-Bestellung, Testphase ohne Zahlungsdaten, E-Rechnung in XRechnung und ZUGFeRD. 9 von 15 Wettbewerbern veröffentlichen keine Preisliste. Die Höhe der eigenen Paketpreise ist noch offen (OP-4.06).",
+      "belege": [
+        "US-E21-001, US-E21-002, US-E22-006",
+        "Feature-Gap-Matrix F108"
+      ],
+      "top5": false
+    }
+  ],
+  "positionierung": [
+    {
+      "gegenueber": "MoodleCloud",
+      "text": "MoodleCloud ist das Einstiegsangebot von Moodle HQ mit festen Paketen bis 750 Nutzer und erlaubt laut älterer Quelle nur Kern-Plugins und Kern-Themes. [PRODUKTNAME] richtet sich an Organisationen, die über diese Grenzen hinauswachsen oder kuratierte Plugins, Pflichtschulungen, SSO über SAML und Barrierefreiheitsnachweise brauchen. Beide teilen die offene Moodle-Basis, sodass ein Wechsel von MoodleCloud über die Migration (US-E20-007, US-E20-011) ohne Formatbruch möglich ist. Gegenüber MoodleCloud bietet [PRODUKTNAME] zusätzlich Support mit Reaktionszeiten (US-E23-015), Update-Wellen (US-E23-004) und vertraglich festgelegtes Hosting in DE/EU; eine EU-Region von MoodleCloud ist nur über eine nicht verifizierte Drittquelle belegt. Preislich ist MoodleCloud der Anker im Kleinstsegment; dort konkurriert [PRODUKTNAME] nicht über den Preis."
+    },
+    {
+      "gegenueber": "Moodle Workplace",
+      "text": "Workplace ist die lizenzierte Unternehmensvariante mit Dynamic Rules, Certifications, Programmen und Multi-Tenancy, vertrieben ausschließlich über Partner und ohne öffentliche Preise. [PRODUKTNAME] deckt Regeln, Rezertifizierung und Programme mit offenen Eigenentwicklungen auf unverändertem Moodle ab (US-E11-001, US-E11-003, US-E07-005) und bleibt damit vollständig GPL. Mandanten innerhalb einer Instanz bietet [PRODUKTNAME] bewusst nicht; Isolation erfolgt je Instanz, Untereinheiten über Unterbranding. Für Kunden bedeutet das: kein Partnerzwang beim Bezug und kein Lizenzende für Regeln, Rezertifizierung und Programme; dass Workplace-Funktionen bei Lizenzende entfallen, ist im Datensatz nur als Annahme geführt."
+    },
+    {
+      "gegenueber": "Open LMS",
+      "text": "Open LMS bietet Moodle-basiertes Hosting für Unternehmen (WORK) und Bildung (EDU) mit exklusiven Plugins wie Personalized Learning Designer und Conduit auf AWS. [PRODUKTNAME] verzichtet auf exklusive Erweiterungen und veröffentlicht alle Eigenentwicklungen (US-E29-004), was den Wechsel zwischen Betreibern sichert. Der wichtigste Unterschied für DACH ist die Souveränität: Hosting in DE/EU (Verzicht auf US-Hyperscaler offen, OP-4.05) und AVV mit Subprozessorliste im Portal, während EU-Rechenzentren bei Open LMS nicht belegt sind. Bei Barrierefreiheit legt Open LMS einen aktuellen ACR vor; [PRODUKTNAME] muss hier mit einem extern geprüften Bericht nachziehen (US-E18-012, Vorschlag)."
+    },
+    {
+      "gegenueber": "ILIAS",
+      "text": "ILIAS ist im deutschen Hochschul- und Verwaltungsumfeld etabliert, vereinsgetragen, GPL-lizenziert und laut Projektdokumentation mit jährlichem BITV-Test der Hauptreleases. Schwächen liegen bei Mobile (Pegasus-App seit rund 990 Tagen ohne Aktualisierung), E-Commerce (im Kern aufgegeben) und White-Label (Skin-Verwaltung in ILIAS 10 entfernt). [PRODUKTNAME] adressiert genau diese Lücken mit offizieller App, Kursverkauf, Builder und Partner-White-Label, bei gleicher Open-Source-Haltung. Für Ausschreibungen muss [PRODUKTNAME] den externen Prüfprozess je Release ebenso belegen können wie ILIAS."
+    },
+    {
+      "gegenueber": "OpenOlat",
+      "text": "OpenOlat ist unter Apache 2.0 lizenziert, wird von frentix auf eigenen Servern in der Schweiz betrieben und hat ein Organisationsmodul mit Mandantentrennung sowie KI-Bewertung von Freitextfragen in Release 21.0. Eine native App und ein öffentlicher Konformitätsbericht sind nicht belegt, Preise nur auf Anfrage. [PRODUKTNAME] positioniert sich mit Moodle-Ökosystem, offizieller App, Self-Service-Bestellung mit öffentlichen Paketpreisen (Annahme, Preishöhe offen, OP-4.06) und Barrierefreiheitsnachweis je Release. Im Schweizer Markt ist OpenOlat mit Hosting in der Schweiz stark; [PRODUKTNAME] braucht dafür einen Standort CH oder eine klare Angemessenheitsargumentation (OP-4.05)."
+    }
+  ],
+  "offene_punkte": [
+    {
+      "id": "OP-4.01",
+      "punkt": "Belege für Wettbewerber mit vielen Lücken nachziehen (Canvas, D2L, LearnWorlds, MoodleCloud, Open LMS: zusammen 29 nicht bewertete Kriterien). Herstellerseiten waren teils nur als Seitenauszug abrufbar.",
+      "verantwortlich": "Marktanalyse"
+    },
+    {
+      "id": "OP-4.02",
+      "punkt": "Zielbild-Bewertungen von [PRODUKTNAME] sind Annahmen bis zur Umsetzung; K01 erst nach SUS-Messung (US-E29-014, OP-3.04) belastbar.",
+      "verantwortlich": "UX-Research"
+    },
+    {
+      "id": "OP-4.03",
+      "punkt": "Fünf neue Story-Vorschläge (US-E02-013, US-E27-014, US-E27-015, US-E18-012, US-E19-017) in den Backlog übernehmen und Validator laufen lassen.",
+      "verantwortlich": "Produktleitung"
+    },
+    {
+      "id": "OP-4.04",
+      "punkt": "Umfang der SCORM-2004-Unterstützung im Kern 5.3 verifizieren; docs.moodle.org und tracker.moodle.org sind gesperrt.",
+      "verantwortlich": "Moodle-Architekt"
+    },
+    {
+      "id": "OP-4.05",
+      "punkt": "Hosting-Anbieter, Standort DE und ggf. CH sowie Nachweise (ISO 27001 oder BSI C5) entscheiden; 360Learning belegt ISO 27001 und SOC 2, iSpring ISO 27001 laut Hersteller.",
+      "verantwortlich": "Auftraggeber, Phase 5"
+    },
+    {
+      "id": "OP-4.06",
+      "punkt": "Preismodell: Höhe der Paketpreise und ob Partner nach aktiven Nutzern abrechnen dürfen.",
+      "verantwortlich": "Auftraggeber"
+    },
+    {
+      "id": "OP-4.07",
+      "punkt": "Zuordnung Open LMS zu Learning Pool laut Auftrag ist nicht belegt (Datensatz nennt Learning Technologies Group).",
+      "verantwortlich": "Marktanalyse"
+    },
+    {
+      "id": "OP-4.08",
+      "punkt": "Positionierung gegenüber Wettbewerbern mit KI-Schwerpunkt (Docebo, Canvas Next) für R2-Vertrieb schärfen, ohne KI im Basispaket.",
+      "verantwortlich": "Produktmarketing, Phase 8"
+    },
+    {
+      "id": "OP-4.09",
+      "punkt": "Stichprobe von mindestens 10 Quellen erneut abrufen (u. a. die im Prüfprotokoll unter P13 genannten); bis dahin gelten Befunde mit Seitenauszug als eingeschränkt verifiziert.",
+      "verantwortlich": "Marktanalyse"
+    }
+  ],
+  "pruefprotokoll": {
+    "datum": "2026-11-14",
+    "rolle": "Marktanalyse",
+    "gepruefte_punkte": [
+      "Bewertungen K01 bis K15 gleich den Datensätzen (225 von 225), Mittelwerte nachgerechnet",
+      "Bewertung durch Befund mit Quelle gedeckt: LearnWorlds K15 auf n. b. (nur nicht verifizierte Drittquellen)",
+      "516 Wettbewerberzellen gegen Befundtexte geprüft: 31 korrigiert (19 auf n. v., 9 auf teilweise, 3 ergänzt)",
+      "Werte [PRODUKTNAME] durch Story gedeckt: F97 auf n. v., F99 auf teilweise",
+      "Lückenliste neu berechnet: L-F92 entfällt, L-F99 neu, Listen L-F19 und L-F48 angepasst",
+      "KI-Lücken nur im KI-Paket; kein Widerspruch zu Clean Core, ADR-0003, 0004, 0006 bis 0010, Won't-Stories, Barrierefreiheit",
+      "201 Story-IDs in phase-1/stories.csv vorhanden; US-E18-012 Komponente SaaS",
+      "Zahlen: 16 statt 18 Kern-Fragetypen; n. b. 40 statt 39",
+      "USPs U01, U03, U07, U09, U10, U16 und Positionierung entschärft bzw. präzisiert",
+      "Stichprobe: 6 Quellen am 2026-11-14 nicht abrufbar (Host nicht auflösbar), nachzuholen (OP-4.09)",
+      "Keine Gedankenstriche, gültiges JSON"
+    ],
+    "nicht_abrufbar": [
+      "https://360learning.com/legal/092026usmsa/",
+      "https://totara.com/license/",
+      "https://www.talentlms.com/subprocessors",
+      "https://docs.openolat.org/release_notes/Release_notes_21.0/",
+      "https://www.d2l.com/wp-content/uploads/2026/04/Auditor-verified-Brightspace-Core-ACR-March-31-2026.pdf",
+      "https://www.vendr.com/marketplace/absorb-lms"
+    ],
+    "korrekturen_siehe": "01-wettbewerbsvergleich.md, Abschnitt 10"
+  }
+}

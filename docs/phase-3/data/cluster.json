@@ -1,0 +1,3487 @@
+{
+  "methodik": {
+    "datenbasis": "469 Einträge aus 6 Dateien (quellen-betrieb, -community, -peer, -reviews, -studien, -tracker), 301 distinkte URLs, Abruf 2026-11-14.",
+    "schritte": [
+      "Alle Einträge gelesen und manuell genau einem Thema zugeordnet (45 Themen), dazu zwei Sondergruppen: KZ (reine Kennzahlen, z. B. Sternebewertungen) und GEGEN (Gegenbefunde).",
+      "KZ und GEGEN fließen nicht in die Gewichtung ein, werden aber in der Kennzahlen-Tabelle bzw. als Gegenbefunde dokumentiert.",
+      "Dubletten: Einträge mit identischer URL (auch über Dateien hinweg) zählen als eine Quelle; inhaltliche Dubletten (gleiche Studie unter verschiedenen URLs) wurden im selben Thema zusammengeführt, zählen aber je URL.",
+      "Aktualität aus Feld noch_aktuell; in Moodle 5.x gelöste Punkte erhalten Faktor 0,2 und bleiben dokumentiert.",
+      "Cluster = Kombination aus Rolle und Kategorie der Quellen-Einträge; Pain Points = Themen, gerankt nach Gewicht.",
+      "Story-IDs gegen docs/phase-1/stories.csv geprüft (nur existierende IDs)."
+    ],
+    "einschraenkung": "moodle.org (Foren, Plugin-Seiten), tracker.moodle.org, moodledev.io und docs.moodle.org waren aus der Rechercheumgebung gesperrt. Inhalte dieser Domains stammen ausschließlich aus Suchmaschinen-Snippets (zitat_art Snippet) und wurden nicht im Volltext geprüft; teils wurde auf tracker-old.moodle.org ausgewichen, soweit über Suche referenziert.",
+    "anzahl_eintraege": 469,
+    "anzahl_pain_eintraege": 411,
+    "anzahl_kennzahlen": 45,
+    "anzahl_gegenbefunde": 13,
+    "dubletten_gleiche_url": [
+      {
+        "url": "https://support.openlms.net/hc/en-us/articles/25767173553180-Moodle-5-0-And-5-1-Essential-Release-Highlights",
+        "eintraege": [
+          "betrieb-13",
+          "community-71",
+          "tracker-43"
+        ]
+      },
+      {
+        "url": "https://docs.moodle.org/500/en/Upgrading_Moodle",
+        "eintraege": [
+          "betrieb-14",
+          "betrieb-17"
+        ]
+      },
+      {
+        "url": "https://docs.moodle.org/en/Upgrade_overview",
+        "eintraege": [
+          "betrieb-15",
+          "betrieb-16"
+        ]
+      },
+      {
+        "url": "https://blog.rwth-aachen.de/itc/2023/01/30/moodle-4-1/",
+        "eintraege": [
+          "betrieb-27",
+          "betrieb-28",
+          "betrieb-29",
+          "betrieb-65"
+        ]
+      },
+      {
+        "url": "https://sebsoft.nl/en/moodle-plugin-rescue/",
+        "eintraege": [
+          "betrieb-30",
+          "betrieb-31",
+          "community-72",
+          "peer-81",
+          "studien-71",
+          "tracker-46"
+        ]
+      },
+      {
+        "url": "https://www.catalyst-au.net/blog/lessons-learned-upgrading-the-largest-moodle-in-the-southern-hemisphere-catalyst-it-australia",
+        "eintraege": [
+          "betrieb-35",
+          "betrieb-66"
+        ]
+      },
+      {
+        "url": "https://docs.moodle.org/en/Performance_recommendations",
+        "eintraege": [
+          "betrieb-42",
+          "betrieb-43",
+          "betrieb-44",
+          "betrieb-45",
+          "betrieb-46"
+        ]
+      },
+      {
+        "url": "https://uni-due.de/zim/services/moodle-pruefung",
+        "eintraege": [
+          "betrieb-48",
+          "betrieb-67"
+        ]
+      },
+      {
+        "url": "https://www.g2.com/products/moodle/reviews",
+        "eintraege": [
+          "betrieb-56",
+          "betrieb-57",
+          "betrieb-58",
+          "betrieb-59",
+          "community-26",
+          "community-28",
+          "community-29",
+          "peer-66",
+          "peer-67",
+          "peer-68",
+          "reviews-01",
+          "reviews-25",
+          "reviews-26",
+          "reviews-27",
+          "reviews-34",
+          "reviews-35",
+          "reviews-45",
+          "reviews-50",
+          "reviews-55",
+          "reviews-58",
+          "reviews-60",
+          "reviews-61",
+          "reviews-65",
+          "reviews-66",
+          "tracker-69"
+        ]
+      },
+      {
+        "url": "https://tracker-old.moodle.org/browse/MDL-38881",
+        "eintraege": [
+          "betrieb-60",
+          "tracker-05"
+        ]
+      },
+      {
+        "url": "https://tracker-old.moodle.org/browse/IDEA-190",
+        "eintraege": [
+          "betrieb-61",
+          "tracker-06"
+        ]
+      },
+      {
+        "url": "https://trustradius.com/products/moodle/reviews",
+        "eintraege": [
+          "betrieb-62",
+          "peer-28",
+          "peer-29",
+          "peer-31"
+        ]
+      },
+      {
+        "url": "https://softwarefinder.com/lms/moodle-software/reviews?page=16",
+        "eintraege": [
+          "betrieb-64",
+          "peer-74"
+        ]
+      },
+      {
+        "url": "https://lr.eu.psf.lt/r/Monash/comments/1b2xn4x/where_to_complain_about_the_new_moodle",
+        "eintraege": [
+          "community-01",
+          "community-02",
+          "tracker-80"
+        ]
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=29275470",
+        "eintraege": [
+          "community-05",
+          "community-06"
+        ]
+      },
+      {
+        "url": "https://news.ycombinator.com/item?id=37939576",
+        "eintraege": [
+          "community-07",
+          "community-08"
+        ]
+      },
+      {
+        "url": "https://se.trustpilot.com/review/moodle.com",
+        "eintraege": [
+          "community-10",
+          "community-14",
+          "community-15",
+          "community-16"
+        ]
+      },
+      {
+        "url": "https://www.trustpilot.com/review/moodle.org",
+        "eintraege": [
+          "community-12",
+          "peer-13",
+          "reviews-13"
+        ]
+      },
+      {
+        "url": "https://www.trustpilot.com/review/moodle.net",
+        "eintraege": [
+          "community-13",
+          "peer-12",
+          "reviews-77"
+        ]
+      },
+      {
+        "url": "https://www.softwareadvice.com/lms/moodle-profile/reviews",
+        "eintraege": [
+          "community-17",
+          "community-18",
+          "peer-08",
+          "peer-61",
+          "peer-62",
+          "peer-63",
+          "peer-64",
+          "reviews-09",
+          "reviews-53"
+        ]
+      },
+      {
+        "url": "https://www.getapp.com/education-childcare-software/a/moodle/features/",
+        "eintraege": [
+          "community-19",
+          "community-20"
+        ]
+      },
+      {
+        "url": "https://capterra.com/p/80691/Moodle/reviews/",
+        "eintraege": [
+          "community-21",
+          "community-24",
+          "peer-49",
+          "peer-50",
+          "peer-51",
+          "reviews-05",
+          "reviews-15",
+          "reviews-20",
+          "reviews-21",
+          "reviews-22",
+          "reviews-23",
+          "reviews-31",
+          "reviews-32",
+          "reviews-39",
+          "reviews-40",
+          "reviews-42",
+          "reviews-43",
+          "reviews-47",
+          "reviews-70",
+          "reviews-74",
+          "tracker-70"
+        ]
+      },
+      {
+        "url": "https://marlvel.ai/apps/moodle-1",
+        "eintraege": [
+          "community-34",
+          "studien-64"
+        ]
+      },
+      {
+        "url": "https://www.brookes.ac.uk/students/news/2024/03/your-feedback-on-the-new-moodle",
+        "eintraege": [
+          "community-35",
+          "community-36"
+        ]
+      },
+      {
+        "url": "https://ojs.library.lancs.ac.uk/lue/article/view/18",
+        "eintraege": [
+          "community-37",
+          "studien-26"
+        ]
+      },
+      {
+        "url": "https://wp.lancs.ac.uk/lu-digitaldigest/2023/06/26/user-experience-what-do-students-like-to-see-in-a-moodle-space/",
+        "eintraege": [
+          "community-38",
+          "studien-29"
+        ]
+      },
+      {
+        "url": "https://www.ucl.ac.uk/changemakers/student-perceptions-consistency-across-moodle-module-design-key-content-view-across-cpa",
+        "eintraege": [
+          "community-39",
+          "studien-31",
+          "studien-32"
+        ]
+      },
+      {
+        "url": "https://uow.edu.au/student/learning-platform-review-survey/2023-report",
+        "eintraege": [
+          "community-41",
+          "tracker-59"
+        ]
+      },
+      {
+        "url": "https://qumedia.net/2024/11/20/frustration-at-quincy-university-as-moodle-issues-disrupt-student-learning/",
+        "eintraege": [
+          "community-48",
+          "community-49"
+        ]
+      },
+      {
+        "url": "https://hilltopmonitor.jewell.edu/opinion-it-was-time-for-moodle-to-go/",
+        "eintraege": [
+          "community-50",
+          "community-51"
+        ]
+      },
+      {
+        "url": "https://moodle.org/theme/moodleorg/pix/ux/Messaging Research Report - External Summary.pdf",
+        "eintraege": [
+          "community-56",
+          "tracker-23"
+        ]
+      },
+      {
+        "url": "https://doaj.org/article/b8e1613ad77a443fb8c804bbb7844a2c",
+        "eintraege": [
+          "community-59",
+          "studien-01",
+          "tracker-65"
+        ]
+      },
+      {
+        "url": "https://erudit.org/en/journals/irrodl/2015-v16-n2-irrodl04979/1065952ar",
+        "eintraege": [
+          "community-60",
+          "studien-02"
+        ]
+      },
+      {
+        "url": "https://real.mtak.hu/218940",
+        "eintraege": [
+          "community-61",
+          "studien-03"
+        ]
+      },
+      {
+        "url": "https://researchportal.uc3m.es/display/act386503",
+        "eintraege": [
+          "community-62",
+          "studien-56"
+        ]
+      },
+      {
+        "url": "https://opus4.kobv.de/opus4-haw/files/4432/MINTSymposium_2023_Romero.pdf",
+        "eintraege": [
+          "community-76",
+          "studien-48"
+        ]
+      },
+      {
+        "url": "https://jerz.setonhill.edu/blog/2013/07/23/overheard-at-quora-why-after-all-these-years-is/amp",
+        "eintraege": [
+          "community-79",
+          "tracker-79"
+        ]
+      },
+      {
+        "url": "https://www.gartner.com/reviews/market/corporate-learning-technologies/vendor/moodle",
+        "eintraege": [
+          "peer-01",
+          "peer-20"
+        ]
+      },
+      {
+        "url": "https://www.gartner.com/reviews/market/corporate-learning-technologies/compare/intellek-vs-moodle",
+        "eintraege": [
+          "peer-04",
+          "peer-25"
+        ]
+      },
+      {
+        "url": "https://www.trustradius.com/products/moodle",
+        "eintraege": [
+          "peer-05",
+          "reviews-11",
+          "reviews-28",
+          "tracker-71"
+        ]
+      },
+      {
+        "url": "https://www.peerspot.com/products/comparisons/moodle_vs_talentlms",
+        "eintraege": [
+          "peer-06",
+          "reviews-14"
+        ]
+      },
+      {
+        "url": "https://www.softwareadvice.de/software/4321/moodle",
+        "eintraege": [
+          "peer-09",
+          "reviews-19"
+        ]
+      },
+      {
+        "url": "https://freshlearn.com/blog/moodle-alternatives/",
+        "eintraege": [
+          "peer-10",
+          "peer-18"
+        ]
+      },
+      {
+        "url": "https://marlvel.ai/apps/moodle",
+        "eintraege": [
+          "peer-17",
+          "tracker-74"
+        ]
+      },
+      {
+        "url": "https://www.gartner.com/reviews/market/k-12-education-learning-management-systems/vendor/moodle",
+        "eintraege": [
+          "peer-21",
+          "peer-22",
+          "peer-23",
+          "peer-24"
+        ]
+      },
+      {
+        "url": "https://www.gartner.com/reviews/market/higher-education-learning-management-systems/vendor/moodle",
+        "eintraege": [
+          "peer-26",
+          "peer-27"
+        ]
+      },
+      {
+        "url": "https://www.trustradius.com/products/moodle/reviews/all",
+        "eintraege": [
+          "peer-30",
+          "peer-33",
+          "peer-34",
+          "reviews-12",
+          "reviews-29",
+          "reviews-37",
+          "reviews-69"
+        ]
+      },
+      {
+        "url": "https://www.trustradius.com/reviews/moodle-2022-05-26-12-16-10",
+        "eintraege": [
+          "peer-35",
+          "reviews-73",
+          "tracker-72"
+        ]
+      },
+      {
+        "url": "https://www.trustradius.com/reviews/moodle-2014-06-03-08-49-45",
+        "eintraege": [
+          "peer-36",
+          "reviews-75"
+        ]
+      },
+      {
+        "url": "https://www.peerspot.com/products/moodle-pros-and-cons",
+        "eintraege": [
+          "peer-38",
+          "peer-39",
+          "peer-41",
+          "peer-42",
+          "peer-43",
+          "peer-44",
+          "peer-45"
+        ]
+      },
+      {
+        "url": "https://www.peerspot.com/products/moodle-reviews",
+        "eintraege": [
+          "peer-46",
+          "peer-47"
+        ]
+      },
+      {
+        "url": "https://www.capterra.com/p/80691/Moodle/reviews/?page=8",
+        "eintraege": [
+          "peer-53",
+          "reviews-48",
+          "reviews-49"
+        ]
+      },
+      {
+        "url": "https://www.capterra.com/p/80691/Moodle/reviews/?page=9",
+        "eintraege": [
+          "peer-54",
+          "reviews-59"
+        ]
+      },
+      {
+        "url": "https://www.capterra.com/p/80691/Moodle/reviews/?page=2",
+        "eintraege": [
+          "peer-56",
+          "reviews-16",
+          "reviews-46"
+        ]
+      },
+      {
+        "url": "https://www.capterra.com.de/software/80691/moodle",
+        "eintraege": [
+          "peer-57",
+          "peer-58",
+          "peer-59",
+          "reviews-07",
+          "reviews-52"
+        ]
+      },
+      {
+        "url": "https://www.getapp.de/software/10246/moodle",
+        "eintraege": [
+          "peer-60",
+          "reviews-18"
+        ]
+      },
+      {
+        "url": "https://www.g2.com/products/moodle/reviews?page=2",
+        "eintraege": [
+          "peer-69",
+          "reviews-56"
+        ]
+      },
+      {
+        "url": "https://nl-be.trustpilot.com/review/moodle.com",
+        "eintraege": [
+          "peer-72",
+          "peer-73"
+        ]
+      },
+      {
+        "url": "https://openedx.atlassian.net/wiki/spaces/OEPM/pages/3904208917/Moodle+-+Platform-Level+Analytics+and+Reporting",
+        "eintraege": [
+          "peer-82",
+          "tracker-18"
+        ]
+      },
+      {
+        "url": "https://www.g2.com/compare/learnupon-lms-vs-moodle",
+        "eintraege": [
+          "reviews-04",
+          "reviews-68"
+        ]
+      },
+      {
+        "url": "https://www.capterra.com/p/80691/Moodle/",
+        "eintraege": [
+          "reviews-06",
+          "reviews-57",
+          "reviews-71"
+        ]
+      },
+      {
+        "url": "https://www.getapp.com/education-childcare-software/a/moodle/reviews/",
+        "eintraege": [
+          "reviews-08",
+          "reviews-17",
+          "reviews-67"
+        ]
+      },
+      {
+        "url": "https://www.g2.com/products/moodle-lms/reviews",
+        "eintraege": [
+          "reviews-24",
+          "reviews-38"
+        ]
+      },
+      {
+        "url": "https://www.peerspot.com/questions/what-needs-improvement-with-moodle",
+        "eintraege": [
+          "reviews-30",
+          "reviews-62"
+        ]
+      },
+      {
+        "url": "https://www.peerspot.com/products/moodle-reviews/page-3",
+        "eintraege": [
+          "reviews-63",
+          "reviews-64",
+          "reviews-72"
+        ]
+      },
+      {
+        "url": "https://www.ualberta.ca/the-quad/2024/02/canvas-selected-as-the-university-of-albertas-next-learning-management-system.html",
+        "eintraege": [
+          "studien-07",
+          "tracker-78"
+        ]
+      },
+      {
+        "url": "https://www.elonnewsnetwork.com/article/2026/02/elon-to-adopt-new-learning-management-system-following-fall-review-of-moodle-platform",
+        "eintraege": [
+          "studien-10",
+          "tracker-77"
+        ]
+      },
+      {
+        "url": "https://ojs.library.lancs.ac.uk/lue/article/download/18/22/65",
+        "eintraege": [
+          "studien-27",
+          "studien-28",
+          "studien-30",
+          "tracker-54"
+        ]
+      },
+      {
+        "url": "https://blogs.kcl.ac.uk/digitaleducation/redesigning-keats/",
+        "eintraege": [
+          "studien-33",
+          "studien-34",
+          "tracker-60"
+        ]
+      },
+      {
+        "url": "https://files.eric.ed.gov/fulltext/EJ1478923.pdf",
+        "eintraege": [
+          "studien-37",
+          "tracker-55"
+        ]
+      },
+      {
+        "url": "https://sites.google.com/u.boisestate.edu/kimberly-woodruff/projects/moodle-gradebook-uxr-design",
+        "eintraege": [
+          "studien-42",
+          "tracker-57"
+        ]
+      },
+      {
+        "url": "https://docs.moodle.org/20/en/Student_projects/Usability_issues/T4",
+        "eintraege": [
+          "studien-44",
+          "tracker-58"
+        ]
+      },
+      {
+        "url": "https://link.springer.com/chapter/10.1007/978-3-031-52667-1_9",
+        "eintraege": [
+          "studien-46",
+          "tracker-56"
+        ]
+      },
+      {
+        "url": "https://moodle.org/theme/moodleorg/pix/ux/activity_categories.pdf",
+        "eintraege": [
+          "studien-77",
+          "tracker-25"
+        ]
+      }
+    ],
+    "geloest_in_5x": [
+      "betrieb-01",
+      "betrieb-26",
+      "peer-25",
+      "tracker-08",
+      "tracker-11",
+      "tracker-17",
+      "tracker-25",
+      "tracker-33",
+      "tracker-34",
+      "tracker-35",
+      "tracker-36",
+      "tracker-61"
+    ],
+    "gegenbefunde": [
+      "betrieb-62",
+      "community-09",
+      "community-60",
+      "peer-14",
+      "peer-16",
+      "reviews-76",
+      "studien-02",
+      "studien-09",
+      "studien-14",
+      "studien-27",
+      "studien-78",
+      "tracker-64",
+      "tracker-79"
+    ],
+    "themen_ausserhalb_top30": [
+      {
+        "titel": "Updates ändern die Oberfläche unangekündigt",
+        "gewicht": 5.4,
+        "belege": [
+          "community-16",
+          "community-53",
+          "tracker-12",
+          "tracker-38",
+          "tracker-61"
+        ]
+      },
+      {
+        "titel": "Integrationen schwer einzurichten und nach Upgrade erneut nötig",
+        "gewicht": 4.9,
+        "belege": [
+          "community-70",
+          "peer-23",
+          "reviews-64",
+          "studien-15"
+        ]
+      },
+      {
+        "titel": "Stark gewünschte Verbesserungen bleiben lange liegen",
+        "gewicht": 4.8,
+        "belege": [
+          "reviews-66",
+          "tracker-01",
+          "tracker-02",
+          "tracker-32"
+        ],
+        "pruefhinweis": "tracker-30 (HQ-Roadmap) entfernt, deckt die Aussage nicht; Gewicht neu 4,80 (H 4, S 1,50, A 0,80)."
+      },
+      {
+        "titel": "Theme-Entwicklung fragil: SCSS-Fehler legen Theme lahm",
+        "gewicht": 4.8,
+        "belege": [
+          "tracker-13",
+          "tracker-14",
+          "tracker-15",
+          "tracker-16"
+        ]
+      },
+      {
+        "titel": "Corporate- und Kompetenzfunktionen fehlen",
+        "gewicht": 4.8,
+        "belege": [
+          "peer-24",
+          "peer-47",
+          "peer-71",
+          "reviews-65"
+        ]
+      },
+      {
+        "titel": "Editor klobig, Probleme mit MINT-Inhalten",
+        "gewicht": 4.68,
+        "belege": [
+          "community-31",
+          "peer-58",
+          "tracker-11",
+          "tracker-62",
+          "tracker-63"
+        ]
+      },
+      {
+        "titel": "Gehostete Angebote erlauben keine eigenen Plugins",
+        "gewicht": 4.0,
+        "belege": [
+          "community-29",
+          "peer-68",
+          "reviews-61",
+          "tracker-53"
+        ]
+      },
+      {
+        "titel": "Inhalte schwer wiederverwendbar, wenige Vorlagen",
+        "gewicht": 4.0,
+        "belege": [
+          "reviews-35",
+          "tracker-22"
+        ]
+      },
+      {
+        "titel": "Bewertungsablauf für Abgaben umständlich",
+        "gewicht": 3.5,
+        "belege": [
+          "peer-33",
+          "tracker-10",
+          "tracker-24",
+          "tracker-36"
+        ]
+      },
+      {
+        "titel": "Web-Oberfläche nicht mobilfreundlich",
+        "gewicht": 3.0,
+        "belege": [
+          "peer-28",
+          "reviews-45",
+          "reviews-46"
+        ]
+      },
+      {
+        "titel": "Dokumentation lückenhaft und schwer auffindbar",
+        "gewicht": 2.93,
+        "belege": [
+          "community-73",
+          "peer-45",
+          "reviews-74"
+        ]
+      },
+      {
+        "titel": "Massenaktionen fehlen",
+        "gewicht": 1.6,
+        "belege": [
+          "tracker-07",
+          "tracker-08"
+        ]
+      },
+      {
+        "titel": "Aktivitätsauswahl schwer verständlich",
+        "gewicht": 1.24,
+        "belege": [
+          "studien-77",
+          "tracker-20",
+          "tracker-25"
+        ]
+      }
+    ]
+  },
+  "gewichtungsformel": "Gewicht = H x S x A. H = Anzahl unabhängiger Quellen (distinkte normalisierte URLs; mehrere Einträge mit derselben URL zählen einmal), S = mittlere Schwere der Einträge (1 bis 3), A = mittlerer Aktualitätsfaktor der Einträge (aktuell 1,0; teilweise 0,6; unklar 0,6; gelöst 0,2). Grundlage ist das Feld noch_aktuell der Quellen-Dateien. Gilt identisch für Cluster (Rolle x Kategorie) und Pain Points (Themen).",
+  "cluster": [
+    {
+      "rolle": "Betreiber",
+      "kategorie": "Updates",
+      "belege": [
+        "betrieb-11",
+        "betrieb-12",
+        "betrieb-13",
+        "betrieb-14",
+        "betrieb-15",
+        "betrieb-16",
+        "betrieb-17",
+        "betrieb-18",
+        "betrieb-19",
+        "betrieb-20",
+        "betrieb-21",
+        "betrieb-25",
+        "betrieb-29",
+        "betrieb-35",
+        "betrieb-36",
+        "betrieb-40",
+        "betrieb-66",
+        "community-71",
+        "reviews-59",
+        "studien-70",
+        "tracker-39",
+        "tracker-40",
+        "tracker-41",
+        "tracker-42"
+      ],
+      "anzahl_eintraege": 24,
+      "anzahl_quellen": 20,
+      "schwere_mittel": 2.17,
+      "aktualitaet_mittel": 0.92,
+      "gewicht": 39.72
+    },
+    {
+      "rolle": "Admin",
+      "kategorie": "Updates",
+      "belege": [
+        "betrieb-04",
+        "betrieb-06",
+        "betrieb-07",
+        "betrieb-09",
+        "betrieb-23",
+        "betrieb-26",
+        "betrieb-38",
+        "betrieb-39",
+        "community-04",
+        "community-29",
+        "peer-46",
+        "peer-54",
+        "peer-69",
+        "reviews-58",
+        "studien-72",
+        "tracker-01"
+      ],
+      "anzahl_eintraege": 16,
+      "anzahl_quellen": 15,
+      "schwere_mittel": 2.31,
+      "aktualitaet_mittel": 0.85,
+      "gewicht": 29.48
+    },
+    {
+      "rolle": "Kursautoren",
+      "kategorie": "Kurserstellung",
+      "belege": [
+        "community-25",
+        "community-30",
+        "community-31",
+        "community-76",
+        "peer-32",
+        "peer-76",
+        "reviews-19",
+        "reviews-32",
+        "reviews-33",
+        "reviews-34",
+        "reviews-35",
+        "studien-46",
+        "studien-47",
+        "studien-48",
+        "studien-49",
+        "studien-77",
+        "tracker-20",
+        "tracker-22",
+        "tracker-25",
+        "tracker-37",
+        "tracker-62",
+        "tracker-63"
+      ],
+      "anzahl_eintraege": 22,
+      "anzahl_quellen": 19,
+      "schwere_mittel": 1.86,
+      "aktualitaet_mittel": 0.76,
+      "gewicht": 27.04
+    },
+    {
+      "rolle": "Betreiber",
+      "kategorie": "Performance",
+      "belege": [
+        "betrieb-41",
+        "betrieb-42",
+        "betrieb-43",
+        "betrieb-44",
+        "betrieb-45",
+        "betrieb-46",
+        "betrieb-47",
+        "betrieb-48",
+        "betrieb-51",
+        "betrieb-53",
+        "betrieb-67",
+        "community-08",
+        "community-42",
+        "reviews-48",
+        "studien-08",
+        "studien-65",
+        "studien-68",
+        "studien-69",
+        "tracker-48"
+      ],
+      "anzahl_eintraege": 19,
+      "anzahl_quellen": 14,
+      "schwere_mittel": 2.11,
+      "aktualitaet_mittel": 0.92,
+      "gewicht": 26.99
+    },
+    {
+      "rolle": "Management",
+      "kategorie": "Sonstiges",
+      "belege": [
+        "peer-18",
+        "peer-71",
+        "peer-77",
+        "peer-78",
+        "reviews-65",
+        "studien-06",
+        "studien-07",
+        "studien-11",
+        "studien-12",
+        "studien-13",
+        "tracker-29",
+        "tracker-77",
+        "tracker-78"
+      ],
+      "anzahl_eintraege": 13,
+      "anzahl_quellen": 12,
+      "schwere_mittel": 2.54,
+      "aktualitaet_mittel": 0.88,
+      "gewicht": 26.71
+    },
+    {
+      "rolle": "Admin",
+      "kategorie": "Plugin-Wildwuchs",
+      "belege": [
+        "betrieb-02",
+        "betrieb-03",
+        "betrieb-05",
+        "betrieb-08",
+        "betrieb-10",
+        "betrieb-32",
+        "betrieb-33",
+        "peer-70",
+        "reviews-60",
+        "reviews-61",
+        "reviews-62",
+        "studien-71",
+        "tracker-47"
+      ],
+      "anzahl_eintraege": 13,
+      "anzahl_quellen": 12,
+      "schwere_mittel": 2.38,
+      "aktualitaet_mittel": 0.88,
+      "gewicht": 25.09
+    },
+    {
+      "rolle": "Lernende",
+      "kategorie": "Mobile",
+      "belege": [
+        "community-33",
+        "community-34",
+        "community-48",
+        "peer-17",
+        "peer-27",
+        "reviews-39",
+        "reviews-43",
+        "reviews-44",
+        "studien-29",
+        "studien-30",
+        "studien-35",
+        "studien-62",
+        "tracker-50",
+        "tracker-51",
+        "tracker-59",
+        "tracker-74",
+        "tracker-75"
+      ],
+      "anzahl_eintraege": 17,
+      "anzahl_quellen": 15,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.81,
+      "gewicht": 24.35
+    },
+    {
+      "rolle": "Lernende",
+      "kategorie": "Kommunikation",
+      "belege": [
+        "community-19",
+        "community-41",
+        "community-55",
+        "community-56",
+        "community-57",
+        "community-58",
+        "community-61",
+        "peer-60",
+        "peer-72",
+        "reviews-41",
+        "reviews-42",
+        "studien-03",
+        "studien-04",
+        "studien-19",
+        "studien-63",
+        "tracker-23",
+        "tracker-67"
+      ],
+      "anzahl_eintraege": 17,
+      "anzahl_quellen": 15,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.76,
+      "gewicht": 22.94
+    },
+    {
+      "rolle": "Lehrende",
+      "kategorie": "Bewertung",
+      "belege": [
+        "community-64",
+        "community-65",
+        "community-66",
+        "community-67",
+        "community-68",
+        "reviews-36",
+        "reviews-37",
+        "reviews-38",
+        "studien-41",
+        "studien-42",
+        "studien-43",
+        "studien-44",
+        "tracker-09",
+        "tracker-10",
+        "tracker-24",
+        "tracker-33",
+        "tracker-36",
+        "tracker-57",
+        "tracker-58"
+      ],
+      "anzahl_eintraege": 19,
+      "anzahl_quellen": 17,
+      "schwere_mittel": 1.89,
+      "aktualitaet_mittel": 0.68,
+      "gewicht": 22.04
+    },
+    {
+      "rolle": "Lernende",
+      "kategorie": "Navigation",
+      "belege": [
+        "community-01",
+        "community-10",
+        "community-35",
+        "community-38",
+        "community-39",
+        "community-40",
+        "peer-50",
+        "peer-73",
+        "reviews-22",
+        "reviews-31",
+        "studien-22",
+        "studien-24",
+        "studien-26",
+        "studien-31",
+        "studien-33",
+        "tracker-28",
+        "tracker-60",
+        "tracker-61",
+        "tracker-80"
+      ],
+      "anzahl_eintraege": 19,
+      "anzahl_quellen": 14,
+      "schwere_mittel": 1.95,
+      "aktualitaet_mittel": 0.73,
+      "gewicht": 19.8
+    },
+    {
+      "rolle": "unbekannt",
+      "kategorie": "Design",
+      "belege": [
+        "community-12",
+        "peer-20",
+        "peer-28",
+        "peer-29",
+        "peer-39",
+        "peer-49",
+        "peer-59",
+        "peer-62",
+        "peer-66",
+        "reviews-06",
+        "reviews-16",
+        "reviews-18",
+        "reviews-20",
+        "reviews-21",
+        "reviews-23",
+        "tracker-69",
+        "tracker-70",
+        "tracker-71"
+      ],
+      "anzahl_eintraege": 18,
+      "anzahl_quellen": 12,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.78,
+      "gewicht": 18.67
+    },
+    {
+      "rolle": "Lernende",
+      "kategorie": "Bewertung",
+      "belege": [
+        "community-15",
+        "community-20",
+        "community-45",
+        "community-46",
+        "community-47",
+        "community-51",
+        "community-69",
+        "studien-34",
+        "studien-79"
+      ],
+      "anzahl_eintraege": 9,
+      "anzahl_quellen": 9,
+      "schwere_mittel": 2.33,
+      "aktualitaet_mittel": 0.87,
+      "gewicht": 18.2
+    },
+    {
+      "rolle": "Admin",
+      "kategorie": "Administration",
+      "belege": [
+        "betrieb-24",
+        "betrieb-56",
+        "betrieb-58",
+        "peer-22",
+        "peer-44",
+        "peer-63",
+        "peer-64",
+        "peer-67",
+        "peer-75",
+        "reviews-53",
+        "reviews-54",
+        "reviews-55",
+        "tracker-05",
+        "tracker-06",
+        "tracker-07"
+      ],
+      "anzahl_eintraege": 15,
+      "anzahl_quellen": 10,
+      "schwere_mittel": 2.13,
+      "aktualitaet_mittel": 0.84,
+      "gewicht": 17.92
+    },
+    {
+      "rolle": "Lernende",
+      "kategorie": "Performance",
+      "belege": [
+        "community-03",
+        "community-11",
+        "community-50",
+        "peer-52",
+        "peer-53",
+        "reviews-40",
+        "reviews-47",
+        "studien-66",
+        "studien-67"
+      ],
+      "anzahl_eintraege": 9,
+      "anzahl_quellen": 8,
+      "schwere_mittel": 2.44,
+      "aktualitaet_mittel": 0.82,
+      "gewicht": 16.08
+    },
+    {
+      "rolle": "Lernende",
+      "kategorie": "Design",
+      "belege": [
+        "community-37",
+        "reviews-29",
+        "studien-16",
+        "studien-17",
+        "studien-25",
+        "studien-28",
+        "studien-32",
+        "studien-80",
+        "tracker-54",
+        "tracker-66"
+      ],
+      "anzahl_eintraege": 10,
+      "anzahl_quellen": 9,
+      "schwere_mittel": 2.1,
+      "aktualitaet_mittel": 0.76,
+      "gewicht": 14.36
+    },
+    {
+      "rolle": "Betreiber",
+      "kategorie": "Plugin-Wildwuchs",
+      "belege": [
+        "betrieb-27",
+        "betrieb-30",
+        "betrieb-65",
+        "community-72",
+        "peer-68",
+        "peer-80",
+        "studien-53",
+        "tracker-43",
+        "tracker-45",
+        "tracker-46"
+      ],
+      "anzahl_eintraege": 10,
+      "anzahl_quellen": 7,
+      "schwere_mittel": 2.2,
+      "aktualitaet_mittel": 0.92,
+      "gewicht": 14.17
+    },
+    {
+      "rolle": "Lehrende",
+      "kategorie": "Design",
+      "belege": [
+        "community-28",
+        "community-79",
+        "community-80",
+        "peer-21",
+        "reviews-15",
+        "reviews-24",
+        "studien-36",
+        "studien-38",
+        "studien-51"
+      ],
+      "anzahl_eintraege": 9,
+      "anzahl_quellen": 9,
+      "schwere_mittel": 1.78,
+      "aktualitaet_mittel": 0.69,
+      "gewicht": 11.02
+    },
+    {
+      "rolle": "unbekannt",
+      "kategorie": "Navigation",
+      "belege": [
+        "peer-30",
+        "peer-38",
+        "reviews-03",
+        "reviews-17",
+        "reviews-25",
+        "reviews-26",
+        "reviews-28",
+        "tracker-27"
+      ],
+      "anzahl_eintraege": 8,
+      "anzahl_quellen": 7,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.75,
+      "gewicht": 10.5
+    },
+    {
+      "rolle": "Lernende",
+      "kategorie": "Barrierefreiheit",
+      "belege": [
+        "community-63",
+        "peer-84",
+        "peer-85",
+        "reviews-77",
+        "studien-40",
+        "studien-57",
+        "studien-58",
+        "tracker-49"
+      ],
+      "anzahl_eintraege": 8,
+      "anzahl_quellen": 8,
+      "schwere_mittel": 2.12,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 10.2
+    },
+    {
+      "rolle": "unbekannt",
+      "kategorie": "Performance",
+      "belege": [
+        "community-17",
+        "community-23",
+        "peer-74",
+        "reviews-27",
+        "reviews-49",
+        "reviews-50",
+        "reviews-51"
+      ],
+      "anzahl_eintraege": 7,
+      "anzahl_quellen": 6,
+      "schwere_mittel": 2.71,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 9.77
+    },
+    {
+      "rolle": "Betreiber",
+      "kategorie": "Administration",
+      "belege": [
+        "betrieb-28",
+        "betrieb-37",
+        "reviews-57",
+        "reviews-75",
+        "studien-73"
+      ],
+      "anzahl_eintraege": 5,
+      "anzahl_quellen": 5,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.92,
+      "gewicht": 9.2
+    },
+    {
+      "rolle": "Lehrende",
+      "kategorie": "Performance",
+      "belege": [
+        "betrieb-49",
+        "betrieb-50",
+        "community-43",
+        "community-44",
+        "studien-50"
+      ],
+      "anzahl_eintraege": 5,
+      "anzahl_quellen": 5,
+      "schwere_mittel": 2.4,
+      "aktualitaet_mittel": 0.76,
+      "gewicht": 9.12
+    },
+    {
+      "rolle": "Entwickler",
+      "kategorie": "Plugin-Wildwuchs",
+      "belege": [
+        "betrieb-31",
+        "betrieb-34",
+        "community-05",
+        "community-07",
+        "peer-81"
+      ],
+      "anzahl_eintraege": 5,
+      "anzahl_quellen": 4,
+      "schwere_mittel": 1.8,
+      "aktualitaet_mittel": 0.92,
+      "gewicht": 6.62
+    },
+    {
+      "rolle": "Lehrende",
+      "kategorie": "Kurserstellung",
+      "belege": [
+        "peer-57",
+        "studien-37",
+        "tracker-08",
+        "tracker-11",
+        "tracker-34",
+        "tracker-55",
+        "tracker-56"
+      ],
+      "anzahl_eintraege": 7,
+      "anzahl_quellen": 6,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.54,
+      "gewicht": 6.51
+    },
+    {
+      "rolle": "Management",
+      "kategorie": "Reporting",
+      "belege": [
+        "community-74",
+        "community-75",
+        "peer-82",
+        "reviews-04",
+        "reviews-12",
+        "reviews-68",
+        "reviews-69"
+      ],
+      "anzahl_eintraege": 7,
+      "anzahl_quellen": 5,
+      "schwere_mittel": 2.14,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 6.43
+    },
+    {
+      "rolle": "Entwickler",
+      "kategorie": "Design",
+      "belege": [
+        "community-06",
+        "tracker-13",
+        "tracker-14",
+        "tracker-15",
+        "tracker-16"
+      ],
+      "anzahl_eintraege": 5,
+      "anzahl_quellen": 5,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 6.0
+    },
+    {
+      "rolle": "unbekannt",
+      "kategorie": "Support/Doku",
+      "belege": [
+        "peer-51",
+        "peer-61",
+        "reviews-73"
+      ],
+      "anzahl_eintraege": 3,
+      "anzahl_quellen": 3,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 6.0
+    },
+    {
+      "rolle": "Lehrende",
+      "kategorie": "Kommunikation",
+      "belege": [
+        "community-77",
+        "peer-33",
+        "tracker-52",
+        "tracker-68"
+      ],
+      "anzahl_eintraege": 4,
+      "anzahl_quellen": 4,
+      "schwere_mittel": 1.75,
+      "aktualitaet_mittel": 0.8,
+      "gewicht": 5.6
+    },
+    {
+      "rolle": "Lernende",
+      "kategorie": "Kurserstellung",
+      "belege": [
+        "community-02",
+        "community-49",
+        "community-54",
+        "peer-58"
+      ],
+      "anzahl_eintraege": 4,
+      "anzahl_quellen": 4,
+      "schwere_mittel": 1.5,
+      "aktualitaet_mittel": 0.9,
+      "gewicht": 5.4
+    },
+    {
+      "rolle": "Admin",
+      "kategorie": "Support/Doku",
+      "belege": [
+        "peer-35",
+        "reviews-70",
+        "reviews-71",
+        "reviews-74",
+        "tracker-72"
+      ],
+      "anzahl_eintraege": 5,
+      "anzahl_quellen": 3,
+      "schwere_mittel": 1.8,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 5.4
+    },
+    {
+      "rolle": "Admin",
+      "kategorie": "Reporting",
+      "belege": [
+        "peer-36",
+        "peer-37",
+        "peer-83",
+        "tracker-17",
+        "tracker-18",
+        "tracker-19"
+      ],
+      "anzahl_eintraege": 6,
+      "anzahl_quellen": 6,
+      "schwere_mittel": 1.67,
+      "aktualitaet_mittel": 0.53,
+      "gewicht": 5.33
+    },
+    {
+      "rolle": "Management",
+      "kategorie": "Administration",
+      "belege": [
+        "betrieb-57",
+        "betrieb-61",
+        "reviews-56"
+      ],
+      "anzahl_eintraege": 3,
+      "anzahl_quellen": 3,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.87,
+      "gewicht": 5.2
+    },
+    {
+      "rolle": "Lehrende",
+      "kategorie": "Navigation",
+      "belege": [
+        "community-14",
+        "studien-45",
+        "tracker-03"
+      ],
+      "anzahl_eintraege": 3,
+      "anzahl_quellen": 3,
+      "schwere_mittel": 2.33,
+      "aktualitaet_mittel": 0.73,
+      "gewicht": 5.13
+    },
+    {
+      "rolle": "Entwickler",
+      "kategorie": "Updates",
+      "belege": [
+        "betrieb-01",
+        "tracker-21",
+        "tracker-32",
+        "tracker-44"
+      ],
+      "anzahl_eintraege": 4,
+      "anzahl_quellen": 4,
+      "schwere_mittel": 1.75,
+      "aktualitaet_mittel": 0.7,
+      "gewicht": 4.9
+    },
+    {
+      "rolle": "Lernende",
+      "kategorie": "Updates",
+      "belege": [
+        "community-16",
+        "community-53",
+        "peer-55"
+      ],
+      "anzahl_eintraege": 3,
+      "anzahl_quellen": 3,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.73,
+      "gewicht": 4.4
+    },
+    {
+      "rolle": "Lehrende",
+      "kategorie": "Integration",
+      "belege": [
+        "community-70",
+        "peer-23",
+        "studien-15"
+      ],
+      "anzahl_eintraege": 3,
+      "anzahl_quellen": 3,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.73,
+      "gewicht": 4.4
+    },
+    {
+      "rolle": "unbekannt",
+      "kategorie": "Administration",
+      "belege": [
+        "betrieb-59",
+        "peer-65"
+      ],
+      "anzahl_eintraege": 2,
+      "anzahl_quellen": 2,
+      "schwere_mittel": 2.5,
+      "aktualitaet_mittel": 0.8,
+      "gewicht": 4.0
+    },
+    {
+      "rolle": "Lernende",
+      "kategorie": "Support/Doku",
+      "belege": [
+        "community-52",
+        "community-78"
+      ],
+      "anzahl_eintraege": 2,
+      "anzahl_quellen": 2,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 4.0
+    },
+    {
+      "rolle": "Management",
+      "kategorie": "Kurserstellung",
+      "belege": [
+        "peer-31",
+        "reviews-67"
+      ],
+      "anzahl_eintraege": 2,
+      "anzahl_quellen": 2,
+      "schwere_mittel": 2.5,
+      "aktualitaet_mittel": 0.8,
+      "gewicht": 4.0
+    },
+    {
+      "rolle": "Kursautoren",
+      "kategorie": "Barrierefreiheit",
+      "belege": [
+        "community-62",
+        "studien-56",
+        "studien-59"
+      ],
+      "anzahl_eintraege": 3,
+      "anzahl_quellen": 2,
+      "schwere_mittel": 2.67,
+      "aktualitaet_mittel": 0.73,
+      "gewicht": 3.91
+    },
+    {
+      "rolle": "Management",
+      "kategorie": "Design",
+      "belege": [
+        "peer-19",
+        "peer-79"
+      ],
+      "anzahl_eintraege": 2,
+      "anzahl_quellen": 2,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.8,
+      "gewicht": 3.2
+    },
+    {
+      "rolle": "Admin",
+      "kategorie": "Design",
+      "belege": [
+        "peer-40",
+        "reviews-30"
+      ],
+      "anzahl_eintraege": 2,
+      "anzahl_quellen": 2,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.8,
+      "gewicht": 3.2
+    },
+    {
+      "rolle": "Admin",
+      "kategorie": "Integration",
+      "belege": [
+        "peer-42",
+        "reviews-64"
+      ],
+      "anzahl_eintraege": 2,
+      "anzahl_quellen": 2,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.8,
+      "gewicht": 3.2
+    },
+    {
+      "rolle": "Admin",
+      "kategorie": "Performance",
+      "belege": [
+        "betrieb-52",
+        "betrieb-54",
+        "peer-41"
+      ],
+      "anzahl_eintraege": 3,
+      "anzahl_quellen": 3,
+      "schwere_mittel": 1.67,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 3.0
+    },
+    {
+      "rolle": "unbekannt",
+      "kategorie": "Mobile",
+      "belege": [
+        "peer-43",
+        "reviews-45",
+        "reviews-46"
+      ],
+      "anzahl_eintraege": 3,
+      "anzahl_quellen": 3,
+      "schwere_mittel": 1.67,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 3.0
+    },
+    {
+      "rolle": "Management",
+      "kategorie": "Bewertung",
+      "belege": [
+        "studien-10"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 3.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 3.0
+    },
+    {
+      "rolle": "Lehrende",
+      "kategorie": "Reporting",
+      "belege": [
+        "studien-74",
+        "studien-75",
+        "tracker-35"
+      ],
+      "anzahl_eintraege": 3,
+      "anzahl_quellen": 3,
+      "schwere_mittel": 1.67,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 3.0
+    },
+    {
+      "rolle": "Betreiber",
+      "kategorie": "Mobile",
+      "belege": [
+        "community-36",
+        "studien-61"
+      ],
+      "anzahl_eintraege": 2,
+      "anzahl_quellen": 2,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 2.4
+    },
+    {
+      "rolle": "Entwickler",
+      "kategorie": "Support/Doku",
+      "belege": [
+        "community-73",
+        "peer-45",
+        "tracker-02"
+      ],
+      "anzahl_eintraege": 3,
+      "anzahl_quellen": 3,
+      "schwere_mittel": 1.33,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 2.4
+    },
+    {
+      "rolle": "unbekannt",
+      "kategorie": "Sonstiges",
+      "belege": [
+        "peer-06",
+        "peer-25"
+      ],
+      "anzahl_eintraege": 2,
+      "anzahl_quellen": 2,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 2.4
+    },
+    {
+      "rolle": "unbekannt",
+      "kategorie": "Plugin-Wildwuchs",
+      "belege": [
+        "peer-26"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 2.0
+    },
+    {
+      "rolle": "Management",
+      "kategorie": "Integration",
+      "belege": [
+        "reviews-63"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 2.0
+    },
+    {
+      "rolle": "Entwickler",
+      "kategorie": "Sonstiges",
+      "belege": [
+        "reviews-66"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 2.0
+    },
+    {
+      "rolle": "Management",
+      "kategorie": "Support/Doku",
+      "belege": [
+        "reviews-72"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 2.0
+    },
+    {
+      "rolle": "Betreiber",
+      "kategorie": "Barrierefreiheit",
+      "belege": [
+        "studien-60"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 2.0
+    },
+    {
+      "rolle": "Admin",
+      "kategorie": "Navigation",
+      "belege": [
+        "tracker-04"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 2.0
+    },
+    {
+      "rolle": "Lehrende",
+      "kategorie": "Mobile",
+      "belege": [
+        "tracker-26"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 2.0
+    },
+    {
+      "rolle": "Betreiber",
+      "kategorie": "Integration",
+      "belege": [
+        "tracker-53"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 2.0
+    },
+    {
+      "rolle": "Management",
+      "kategorie": "Mobile",
+      "belege": [
+        "studien-18"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 3.0,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 1.8
+    },
+    {
+      "rolle": "Lehrende",
+      "kategorie": "Updates",
+      "belege": [
+        "tracker-38"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 3.0,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 1.8
+    },
+    {
+      "rolle": "Management",
+      "kategorie": "Performance",
+      "belege": [
+        "tracker-76"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 3.0,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 1.8
+    },
+    {
+      "rolle": "Entwickler",
+      "kategorie": "Administration",
+      "belege": [
+        "betrieb-60"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 1.2
+    },
+    {
+      "rolle": "Betreiber",
+      "kategorie": "Navigation",
+      "belege": [
+        "community-24"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 1.2
+    },
+    {
+      "rolle": "Lehrende",
+      "kategorie": "Sonstiges",
+      "belege": [
+        "peer-24"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 1.2
+    },
+    {
+      "rolle": "Admin",
+      "kategorie": "Sonstiges",
+      "belege": [
+        "peer-47"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 1.2
+    },
+    {
+      "rolle": "unbekannt",
+      "kategorie": "Bewertung",
+      "belege": [
+        "peer-48"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 1.2
+    },
+    {
+      "rolle": "Entwickler",
+      "kategorie": "Navigation",
+      "belege": [
+        "studien-76"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 2.0,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 1.2
+    },
+    {
+      "rolle": "Betreiber",
+      "kategorie": "Support/Doku",
+      "belege": [
+        "betrieb-22"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 1.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 1.0
+    },
+    {
+      "rolle": "Lehrende",
+      "kategorie": "Administration",
+      "belege": [
+        "betrieb-55"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 1.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 1.0
+    },
+    {
+      "rolle": "unbekannt",
+      "kategorie": "Updates",
+      "belege": [
+        "reviews-52"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 1.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 1.0
+    },
+    {
+      "rolle": "Lernende",
+      "kategorie": "Sonstiges",
+      "belege": [
+        "studien-39"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 1.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 1.0
+    },
+    {
+      "rolle": "Management",
+      "kategorie": "Plugin-Wildwuchs",
+      "belege": [
+        "tracker-30"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 1.0,
+      "aktualitaet_mittel": 1.0,
+      "gewicht": 1.0
+    },
+    {
+      "rolle": "unbekannt",
+      "kategorie": "Reporting",
+      "belege": [
+        "peer-34"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 1.0,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 0.6
+    },
+    {
+      "rolle": "unbekannt",
+      "kategorie": "Kommunikation",
+      "belege": [
+        "peer-56"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 1.0,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 0.6
+    },
+    {
+      "rolle": "Kursautoren",
+      "kategorie": "Design",
+      "belege": [
+        "tracker-12"
+      ],
+      "anzahl_eintraege": 1,
+      "anzahl_quellen": 1,
+      "schwere_mittel": 1.0,
+      "aktualitaet_mittel": 0.6,
+      "gewicht": 0.6
+    }
+  ],
+  "top30": [
+    {
+      "rang": 1,
+      "id": "PP-01",
+      "titel": "Ausfälle und Abstürze bei Lastspitzen, besonders in Prüfungen",
+      "rollen": [
+        "Lernende",
+        "Lehrende",
+        "Admin",
+        "Betreiber"
+      ],
+      "kategorie": "Performance",
+      "beschreibung": "Zum Semesterstart, vor Abgabefristen und in Online-Prüfungen brechen Instanzen ein (z. B. Drosselung auf ca. 200 aktive Nutzende pro Minute, mehrtägige Störungen 2025, Prüfungen mussten neu terminiert werden); Hochschulen raten zu versetzten Startzeiten oder eigenen Prüfungsinstanzen; Nutzer berichten verlorene Eingaben.",
+      "belege": [
+        "betrieb-48",
+        "betrieb-49",
+        "betrieb-50",
+        "betrieb-51",
+        "betrieb-52",
+        "betrieb-53",
+        "betrieb-55",
+        "betrieb-67",
+        "community-17",
+        "community-23",
+        "community-42",
+        "community-43",
+        "community-44",
+        "community-50",
+        "peer-41",
+        "peer-52",
+        "peer-74",
+        "reviews-47",
+        "reviews-48",
+        "reviews-49",
+        "reviews-50",
+        "studien-65",
+        "studien-66",
+        "studien-67",
+        "studien-68",
+        "studien-69"
+      ],
+      "anzahl_quellen": 24,
+      "schwere": 2.54,
+      "gewicht": 47.8,
+      "ursache": "Fakt (betrieb-48, betrieb-51): Lastspitzen ab deutlich über 300 Prüfungsteilnehmenden, eigene Prüfungsinstanzen je Fakultät. Annahme: Ursache ist meist unterdimensionierte oder nicht elastische Infrastruktur beim Betreiber, nicht der Moodle-Code allein; die Wahrnehmung trifft aber das Produkt.",
+      "loesung": "Automatische Skalierung bei Lastspitzen, Monitoring mit Alarmierung, öffentliche Statusseite; Hinweis an Lehrende im Testformular bei großen zeitgleichen Prüfungen (über offiziellen Formular-Callback eines Plugins, ohne Kernänderung); Lasttests als Teil der Release-Abnahme.",
+      "loesungstyp": [
+        "SaaS-Betrieb",
+        "Default-Konfiguration",
+        "Doku"
+      ],
+      "story_ids": [
+        "US-E23-010",
+        "US-E23-001",
+        "US-E23-007"
+      ],
+      "luecke": "Neue Story: Prüfungstermine mit erwarteter Teilnehmerzahl anmelden, damit Kapazität vorab reserviert wird (Persona P02, Epic E23).",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 2,
+      "id": "PP-02",
+      "titel": "Upgrades sind manuell, riskant und personalintensiv",
+      "rollen": [
+        "Lernende",
+        "Admin",
+        "Betreiber"
+      ],
+      "kategorie": "Updates",
+      "beschreibung": "Upgrades erfordern viele manuelle Schritte (Backup, Testkopie, Plugin-Abgleich, Zwischenversionen), scheitern bei Panel-Installern, müssen teils zurückgerollt werden und binden mehrere Abteilungen; der Halbjahreszyklus mit kurzen Supportfenstern erzwingt sie dennoch regelmäßig.",
+      "belege": [
+        "betrieb-04",
+        "betrieb-09",
+        "betrieb-11",
+        "betrieb-12",
+        "betrieb-15",
+        "betrieb-16",
+        "betrieb-21",
+        "betrieb-23",
+        "betrieb-24",
+        "betrieb-25",
+        "betrieb-26",
+        "betrieb-28",
+        "betrieb-29",
+        "betrieb-35",
+        "betrieb-36",
+        "betrieb-38",
+        "betrieb-40",
+        "betrieb-66",
+        "community-04",
+        "community-71",
+        "peer-46",
+        "peer-54",
+        "peer-55",
+        "peer-69",
+        "reviews-52",
+        "reviews-58",
+        "reviews-59",
+        "studien-70",
+        "tracker-41",
+        "tracker-42"
+      ],
+      "anzahl_quellen": 26,
+      "schwere": 2.03,
+      "gewicht": 45.11,
+      "ursache": "Fakt (betrieb-16, betrieb-15, tracker-41, tracker-42): Empfehlung zur Testkopie, Mindestversionen als Zwischenschritte (5.1 ab 4.2.3, 5.3 ab 4.4), 12/18 Monate Support je Standard-Release. Annahme: Moodle liefert Software, keinen Betriebsprozess; Automatisierung bleibt Aufgabe jedes Betreibers.",
+      "loesung": "In der SaaS übernimmt Learnteq Ops Upgrades als gestaffelte Wellen mit automatischem Rollback, Versionsmatrix aller Instanzen und kundenspezifischen Wartungsfenstern; Kunden-Admins müssen kein Upgrade selbst durchführen. Für Selbsthoster offizielle Deployment-Artefakte und dokumentierte Upgrade-Pfade.",
+      "loesungstyp": [
+        "SaaS-Betrieb",
+        "Doku"
+      ],
+      "story_ids": [
+        "US-E23-004",
+        "US-E23-005",
+        "US-E23-006",
+        "US-E23-009",
+        "US-E23-002",
+        "US-E29-007",
+        "US-E20-006"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 3,
+      "id": "PP-03",
+      "titel": "Drittanbieter-Plugins brechen oder blockieren Upgrades",
+      "rollen": [
+        "Admin",
+        "Betreiber",
+        "Entwickler"
+      ],
+      "kategorie": "Plugin-Wildwuchs",
+      "beschreibung": "Bei Major-Upgrades (zuletzt 4.5, 5.0 mit Bootstrap 5, 5.1 mit /public) fallen Drittanbieter-Plugins aus, verschwinden scheinbar oder blockieren den Versionssprung; ein einzelnes verwaistes Plugin kann ganze Sites aufhalten (berichtet: rund 300 blockierte Kundensites durch mod_hvp).",
+      "belege": [
+        "betrieb-01",
+        "betrieb-02",
+        "betrieb-03",
+        "betrieb-05",
+        "betrieb-06",
+        "betrieb-07",
+        "betrieb-08",
+        "betrieb-10",
+        "betrieb-30",
+        "betrieb-31",
+        "betrieb-33",
+        "betrieb-39",
+        "community-72",
+        "peer-70",
+        "peer-81",
+        "studien-71",
+        "studien-72",
+        "tracker-21",
+        "tracker-43",
+        "tracker-44",
+        "tracker-45",
+        "tracker-46"
+      ],
+      "anzahl_quellen": 17,
+      "schwere": 2.41,
+      "gewicht": 34.25,
+      "ursache": "Fakt (betrieb-33, betrieb-31, tracker-46): Plugins sind nur für den Build garantiert, für den sie gebaut wurden; mit jeder Major-Version ändern sich Kern-APIs, Hooks, PHP- und DB-Anforderungen. Fakt (tracker-44): Bootstrap-5-Umstieg in 5.0 mit Kompatibilitätsschicht. Annahme: Das dezentrale Plugin-Modell ohne verbindliche Kompatibilitätsfreigabe verlagert das Risiko vollständig auf Betreiber.",
+      "loesung": "Kuratierte, von Learnteq gepflegte Plugin-Suite statt freiem Wildwuchs; jede Komponente in einer CI-Matrix über alle unterstützten Moodle-, PHP- und DB-Versionen getestet; Upgrade-Tests vor jeder Welle; Feature-Flags erlauben das Abschalten einer Komponente ohne Deinstallation; Clean-Core-Prüfung verhindert Kernänderungen. Wo der Kern eine Funktion selbst mitbringt, wird sie statt eines Drittplugins genutzt (z. B. H5P über contentbank/contenttype/h5p und filter/displayh5p statt mod_hvp; beide Kern-Komponenten in 5.3.1 enthalten).",
+      "loesungstyp": [
+        "Plugin",
+        "SaaS-Betrieb",
+        "Doku"
+      ],
+      "story_ids": [
+        "US-E29-006",
+        "US-E29-007",
+        "US-E29-012",
+        "US-E29-016",
+        "US-E23-004",
+        "US-E23-005",
+        "US-E23-006",
+        "US-E14-005"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 4,
+      "id": "PP-04",
+      "titel": "Veraltete, unattraktive Oberfläche",
+      "rollen": [
+        "Lernende",
+        "Lehrende",
+        "Admin",
+        "Management",
+        "Entwickler"
+      ],
+      "kategorie": "Design",
+      "beschreibung": "Die Oberfläche wirkt veraltet, klobig und verwirrend (sinngemäß: wie eine Webseite von 2010); Capterra-Themenanalyse: 52 % negative Nennungen zum Thema Outdated and confusing interface; SUS-Werte teils nur 57,57 (Note E) bis 71,52 (C+).",
+      "belege": [
+        "community-06",
+        "community-12",
+        "community-79",
+        "peer-19",
+        "peer-20",
+        "peer-21",
+        "peer-29",
+        "peer-40",
+        "peer-49",
+        "peer-59",
+        "peer-62",
+        "peer-66",
+        "reviews-06",
+        "reviews-15",
+        "reviews-16",
+        "reviews-18",
+        "reviews-20",
+        "reviews-21",
+        "reviews-23",
+        "reviews-24",
+        "reviews-29",
+        "studien-16",
+        "studien-25",
+        "studien-38",
+        "studien-80",
+        "tracker-66",
+        "tracker-69",
+        "tracker-70"
+      ],
+      "anzahl_quellen": 21,
+      "schwere": 1.96,
+      "gewicht": 29.47,
+      "ursache": "Fakt (reviews-06, tracker-66): Themenanalyse und SUS-Studien. Annahme: Boost-Standardoptik und Bootstrap-Komponenten ohne eigenes Design-System; Open Source ohne Lizenzeinnahmen finanziert wenig UX-Design (community-79, Meinung).",
+      "loesung": "Boost-Child-Theme mit Design Tokens, modernen Seitenlayouts für Kernseiten, Light- und Dark-Modus und Starter-Sites; Usability-Messung mit SUS je Persona als Abnahmekriterium.",
+      "loesungstyp": [
+        "Theme-Einstellung",
+        "Default-Konfiguration"
+      ],
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006",
+        "US-E12-007",
+        "US-E12-003",
+        "US-E29-014"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 5,
+      "id": "PP-05",
+      "titel": "Institutionen wechseln, weil Moodle als nicht mehr zeitgemäß gilt",
+      "rollen": [
+        "Betreiber",
+        "Management"
+      ],
+      "kategorie": "Sonstiges",
+      "beschreibung": "Mehrere Hochschulen (u. a. University of Alberta, Elon University) wechselten 2024 bis 2026 nach Reviews zu Canvas; Gründe: Gradebook, Analytics, Mobile, Ausfälle, Kosten; ein Bewertungsraster sah Moodle bei 53 % gegenüber Canvas 88 %; PeerSpot-Mindshare fiel von 15,8 % auf 9,3 %.",
+      "belege": [
+        "peer-06",
+        "peer-77",
+        "studien-06",
+        "studien-07",
+        "studien-08",
+        "studien-10",
+        "studien-11",
+        "studien-12",
+        "studien-13",
+        "studien-18",
+        "tracker-76",
+        "tracker-77",
+        "tracker-78"
+      ],
+      "anzahl_quellen": 11,
+      "schwere": 2.85,
+      "gewicht": 27.45,
+      "ursache": "Fakt (studien-06, studien-07, peer-06). Annahme: Wahrgenommene Rückständigkeit ist Summe aus Oberfläche, Mobile, Reporting und Betriebsproblemen, nicht fehlender Funktionstiefe.",
+      "loesung": "Positionierung als modernes Moodle ohne Lock-in: messbare Usability (SUS je Persona), Migration bestehender Instanzen, gebündelte Lösung der Top-Wechselgründe.",
+      "loesungstyp": [
+        "SaaS-Betrieb",
+        "Doku"
+      ],
+      "story_ids": [
+        "US-E29-014",
+        "US-E20-007",
+        "US-E12-007"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 6,
+      "id": "PP-06",
+      "titel": "Mobile App unzuverlässig: Login, Abstürze, Funktionslücken",
+      "rollen": [
+        "Lernende",
+        "Betreiber"
+      ],
+      "kategorie": "Mobile",
+      "beschreibung": "Trotz guter Store-Durchschnitte nennen Nutzer ständige Ladezustände, Abstürze, Login-Probleme bei SSO, fehlende Funktionen, Offline-Einschränkungen; eine Umfrage meldet, die App funktioniere für 18 von 25 Studierenden nicht; die Workplace-App liegt bei 3,94 Sternen.",
+      "belege": [
+        "community-33",
+        "community-34",
+        "community-36",
+        "community-48",
+        "peer-17",
+        "peer-27",
+        "peer-43",
+        "reviews-39",
+        "reviews-43",
+        "reviews-44",
+        "studien-30",
+        "studien-35",
+        "tracker-50",
+        "tracker-51",
+        "tracker-59",
+        "tracker-74",
+        "tracker-75"
+      ],
+      "anzahl_quellen": 15,
+      "schwere": 2.0,
+      "gewicht": 23.65,
+      "ursache": "Fakt (tracker-51): App nur mit freigeschalteten Sites, SSO als Problemzone. Fakt (tracker-50): Offline-Aktionen mit Synchronisationszeit, iOS-Vordergrundpflicht. Annahme: Eigene Plugins und Themes werden in der App nicht automatisch unterstützt.",
+      "loesung": "Branding der offiziellen App, Kernfunktionen der Lernenden in der App, App-Unterstützung aller eigenen Plugins, getestete SSO-Flows, Offline-Download, installierbare Web-App als Ergänzung. Eine eigene native App je Mandant ist bewusst nicht vorgesehen (US-E04-010 ist Won't).",
+      "loesungstyp": [
+        "Plugin",
+        "SaaS-Betrieb",
+        "Default-Konfiguration"
+      ],
+      "story_ids": [
+        "US-E04-003",
+        "US-E04-004",
+        "US-E04-005",
+        "US-E04-006",
+        "US-E04-011",
+        "US-E04-008"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 7,
+      "id": "PP-07",
+      "titel": "Kurserstellung ist aufwendig und entwicklerlastig",
+      "rollen": [
+        "Lehrende",
+        "Kursautoren",
+        "Management"
+      ],
+      "kategorie": "Kurserstellung",
+      "beschreibung": "Lehrende und Kursautoren brauchen viel Zeit für einen gut strukturierten Kurs; Formulare und Rechteverwaltung wirken entwicklerorientiert; Uploads umständlich; Komplexität ist zentrale Adoptionsbarriere.",
+      "belege": [
+        "community-25",
+        "community-30",
+        "peer-31",
+        "peer-32",
+        "peer-57",
+        "peer-76",
+        "reviews-19",
+        "reviews-32",
+        "reviews-33",
+        "reviews-34",
+        "studien-37",
+        "studien-46",
+        "studien-47",
+        "tracker-34",
+        "tracker-55",
+        "tracker-56"
+      ],
+      "anzahl_quellen": 14,
+      "schwere": 2.06,
+      "gewicht": 22.38,
+      "ursache": "Fakt (studien-37): Komplexität als Adoptionsbarriere. Fakt (tracker-34): Activities overview in 5.0/5.1 reduziert Teile des Aufwands. Annahme: Aktivitätsformulare zeigen alle Optionen auf einmal.",
+      "loesung": "Aktivitäten schnell hinzufügen, direkt auf der Kursseite bearbeiten, Massenbearbeitung, Kurz-Assistent für Kurseinstellungen, Kurse aus Vorlage, Umsortieren per Maus und Tastatur.",
+      "loesungstyp": [
+        "Theme-Einstellung",
+        "Plugin",
+        "Default-Konfiguration"
+      ],
+      "story_ids": [
+        "US-E05-003",
+        "US-E05-004",
+        "US-E05-005",
+        "US-E05-009",
+        "US-E05-011",
+        "US-E05-001"
+      ],
+      "luecke": "",
+      "ki_bezug": "Optional im KI-Paket: Gliederungs- und Quizentwürfe (US-E27-001, US-E27-002)."
+    },
+    {
+      "rang": 8,
+      "id": "PP-08",
+      "titel": "Bewertungsbuch ist verwirrend und fehleranfällig",
+      "rollen": [
+        "Lehrende"
+      ],
+      "kategorie": "Bewertung",
+      "beschreibung": "Aggregationstypen, Gewichtungen und Kategorien gelten als verwirrend (sinngemäß: ein kopfschmerzauslösendes Geflecht); Fehler bei Extra Credit und Nullwerten; Lehrende nutzen den Funktionsumfang deshalb kaum; Hochschulen nennen das Gradebook als Wechselgrund.",
+      "belege": [
+        "community-64",
+        "community-65",
+        "community-66",
+        "community-67",
+        "community-68",
+        "peer-48",
+        "reviews-36",
+        "reviews-37",
+        "reviews-38",
+        "studien-41",
+        "studien-42",
+        "studien-43",
+        "studien-44",
+        "tracker-09",
+        "tracker-33",
+        "tracker-57",
+        "tracker-58"
+      ],
+      "anzahl_quellen": 15,
+      "schwere": 1.94,
+      "gewicht": 20.9,
+      "ursache": "Fakt (studien-44): Moodle-Doku nannte das Gradebook einst das vielleicht größte Usability-Problem, Usability litt unter Backend-Entscheidungen. Fakt (tracker-33): 4.2 verbesserte den Grader Report. Annahme: Das Datenmodell bildet alle Bewertungsschemata ab und legt diese Komplexität offen.",
+      "loesung": "Vereinfachte Bewertungsbuch-Ansicht als Default (Darstellung im Theme, Datenmodell des Kerns unverändert), Natural-Aggregation (bereits Moodle-Standard) beibehalten und alternative Schemata nur auf Wunsch zeigen, Bewertungsfortschritt sichtbar, Lehrenden-Dashboard mit offenen Bewertungen.",
+      "loesungstyp": [
+        "Theme-Einstellung",
+        "Default-Konfiguration",
+        "Plugin"
+      ],
+      "story_ids": [
+        "US-E06-010",
+        "US-E06-009",
+        "US-E02-006"
+      ],
+      "luecke": "Neue Story: Assistent für Notenschema und Gewichtung mit Vorschau der Endnotenberechnung (Persona P02, Epic E06).",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 9,
+      "id": "PP-09",
+      "titel": "Verzeichnisumbau /public in 5.1 zerstört Installationen",
+      "rollen": [
+        "Betreiber"
+      ],
+      "kategorie": "Updates",
+      "beschreibung": "Seit 5.1 müssen Webserver auf /public zeigen und Drittplugins umziehen; Hosting-Panels und Shared Hosting kommen damit nicht zurecht, Updates bis 5.1.3 und 5.2 scheitern oder zerstören Installationen; Dienstleister schreiben eigene Anleitungen.",
+      "belege": [
+        "betrieb-13",
+        "betrieb-14",
+        "betrieb-17",
+        "betrieb-18",
+        "betrieb-19",
+        "betrieb-20",
+        "betrieb-22",
+        "tracker-39",
+        "tracker-40"
+      ],
+      "anzahl_quellen": 8,
+      "schwere": 2.44,
+      "gewicht": 19.56,
+      "ursache": "Fakt (tracker-39, betrieb-14): Upgrade blockiert, bis der Webserver umkonfiguriert ist. Fakt (betrieb-18, tracker-40): Panel-Installer und Shared Hosting berücksichtigen die Struktur nicht. Annahme: Die Änderung ist sicherheitstechnisch sinnvoll, wurde aber ohne Migrationswerkzeug für Nicht-Profis ausgeliefert.",
+      "loesung": "In der SaaS ist die /public-Struktur Teil der Container-Images und für Kunden unsichtbar; für Selbsthoster liefern offizielle Deployment-Artefakte (Container, Webserver-Konfiguration) die Struktur fertig mit; Migrationsservice für bestehende Instanzen.",
+      "loesungstyp": [
+        "SaaS-Betrieb",
+        "Doku"
+      ],
+      "story_ids": [
+        "US-E20-006",
+        "US-E20-007",
+        "US-E23-012",
+        "US-E29-007"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 10,
+      "id": "PP-10",
+      "titel": "Inhalte schwer auffindbar, zu viele Klicks",
+      "rollen": [
+        "Lernende",
+        "Lehrende",
+        "Betreiber"
+      ],
+      "kategorie": "Navigation",
+      "beschreibung": "Kursseiten sind mit Links und Dokumenten überladen, Funktionen liegen in mehreren Ebenen, Wechsel zwischen Kursen und Aufgaben kostet Klicks; nur 57 % der Studierenden finden Dinge leicht im VLE; defekte Links verhindern Onboarding.",
+      "belege": [
+        "community-01",
+        "community-10",
+        "community-14",
+        "community-24",
+        "peer-30",
+        "peer-38",
+        "peer-50",
+        "peer-73",
+        "reviews-17",
+        "reviews-22",
+        "reviews-28",
+        "reviews-31",
+        "reviews-77",
+        "studien-17",
+        "studien-24",
+        "studien-33",
+        "studien-45",
+        "tracker-60",
+        "tracker-71",
+        "tracker-80"
+      ],
+      "anzahl_quellen": 13,
+      "schwere": 2.05,
+      "gewicht": 18.12,
+      "ursache": "Fakt (community-24): Moodle räumt mehr Klicks als erwartet ein. Annahme: Navigation ist kursraumzentriert, ohne kursübergreifende Aufgabensicht und globale Suche.",
+      "loesung": "Flache Primärnavigation, Dashboard mit \"Als Nächstes\" und Fristen, globale Suche, Vor- und Zurück zwischen Aktivitäten, \"Weiter lernen\"-Einstieg.",
+      "loesungstyp": [
+        "Theme-Einstellung",
+        "Plugin"
+      ],
+      "story_ids": [
+        "US-E02-001",
+        "US-E02-002",
+        "US-E02-004",
+        "US-E02-005",
+        "US-E02-009",
+        "US-E03-001",
+        "US-E03-009"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 11,
+      "id": "PP-11",
+      "titel": "Kommunikation und Kollaboration finden außerhalb von Moodle statt",
+      "rollen": [
+        "Lernende",
+        "Lehrende"
+      ],
+      "kategorie": "Kommunikation",
+      "beschreibung": "68,4 % von 600 Studierenden nutzen WhatsApp, nur 23,6 % Moodle für Austausch; HQ-Research: Messaging erfüllt Bedürfnisse nicht; SUS für Kollaborationsfunktionen nur 46,75; Videokonferenzen fehlen.",
+      "belege": [
+        "community-41",
+        "community-55",
+        "community-56",
+        "community-57",
+        "community-58",
+        "community-61",
+        "peer-56",
+        "studien-03",
+        "studien-04",
+        "studien-19",
+        "tracker-23",
+        "tracker-67",
+        "tracker-68"
+      ],
+      "anzahl_quellen": 11,
+      "schwere": 1.85,
+      "gewicht": 15.93,
+      "ursache": "Fakt (tracker-23): HQ-Research zu Messaging. Annahme: Foren und Messaging folgen älteren Interaktionsmustern; Gruppenkommunikation ist durch Datenschutzvorgaben eingeschränkt.",
+      "loesung": "Lesbare, moderne Foren, Direktnachrichten mit Erreichbarkeitszeiten (ohne Online-Status und Lesebestätigungen, ADR-0007), Gruppenbereich für Projektarbeit, BigBlueButton (Kern-Plugin mod_bigbluebuttonbn) und optionale Teams- und Zoom-Anbindung, die ab Werk aus ist und nur mit Hinweis auf die Datenübermittlung an Drittanbieter und protokollierter Bestätigung aktiviert wird (US-E17-010).",
+      "loesungstyp": [
+        "Theme-Einstellung",
+        "Plugin"
+      ],
+      "story_ids": [
+        "US-E09-006",
+        "US-E09-008",
+        "US-E09-009",
+        "US-E09-001",
+        "US-E17-010"
+      ],
+      "luecke": "",
+      "ki_bezug": "Optional im KI-Paket: Forenzusammenfassung für Lehrende (US-E27-007)."
+    },
+    {
+      "rang": 12,
+      "id": "PP-12",
+      "titel": "Benachrichtigungen kommen zu spät, zu viel oder gar nicht",
+      "rollen": [
+        "Lernende",
+        "Lehrende",
+        "Betreiber"
+      ],
+      "kategorie": "Kommunikation",
+      "beschreibung": "Fristerinnerungen kommen verspätet oder nach Fristende, wichtige Updates gehen unter, Staff mit Kategorie-Einschreibung erhält Hunderte E-Mails; Push ab Android 12/14 ohne Freigabe unzuverlässig; Forenbeiträge werden erst nach 5 Minuten versendet.",
+      "belege": [
+        "community-19",
+        "community-77",
+        "peer-60",
+        "peer-72",
+        "reviews-41",
+        "reviews-42",
+        "studien-61",
+        "studien-62",
+        "studien-63",
+        "tracker-52"
+      ],
+      "anzahl_quellen": 10,
+      "schwere": 2.0,
+      "gewicht": 15.2,
+      "ursache": "Fakt (tracker-52): 5-Minuten-Bearbeitungsfrist und Digest-Optionen. Fakt (studien-62, tracker-51): Geräteberechtigungen. Annahme: Zustellung hängt von Cron-Intervallen und Mailkonfiguration des Betreibers ab.",
+      "loesung": "Gebündelte Benachrichtigungen, Push mit dokumentiertem Datenfluss (Kern-Ausgabe über den Airnotifier-Dienst, Information der Nutzenden vor Aktivierung), Fristen-Widget, freundliche Erinnerungen, Monitoring der Cron- und Mailzustellung im Betrieb.",
+      "loesungstyp": [
+        "Theme-Einstellung",
+        "Plugin",
+        "SaaS-Betrieb",
+        "Default-Konfiguration"
+      ],
+      "story_ids": [
+        "US-E02-011",
+        "US-E02-002",
+        "US-E04-007",
+        "US-E08-008",
+        "US-E11-004",
+        "US-E23-001"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 13,
+      "id": "PP-13",
+      "titel": "Abhängigkeit von vielen, teils verwaisten Community-Plugins",
+      "rollen": [
+        "Admin",
+        "Betreiber",
+        "Entwickler"
+      ],
+      "kategorie": "Plugin-Wildwuchs",
+      "beschreibung": "Institutionen betreiben bis zu rund 120 Plugins, viele aus der Community; Autoren geben Plugins auf, Qualität und Sicherheit schwanken, Barrierefreiheit von Drittplugins ist nicht durch die Moodle-Konformität gedeckt, Live-Einspielung ist schwierig.",
+      "belege": [
+        "betrieb-27",
+        "betrieb-32",
+        "betrieb-34",
+        "betrieb-65",
+        "community-05",
+        "community-07",
+        "peer-80",
+        "reviews-60",
+        "studien-53",
+        "tracker-47"
+      ],
+      "anzahl_quellen": 9,
+      "schwere": 1.8,
+      "gewicht": 14.9,
+      "ursache": "Fakt (betrieb-32, betrieb-34, studien-53): Jedes Plugin erhöht Aufwand und Fehlerquellen; es gibt einen formalen Adoptionsprozess für verwaiste Plugins; Konformität liegt beim Plugin-Anbieter. Annahme: Funktionslücken im Kern werden historisch über Plugins geschlossen, was zu Wildwuchs führt.",
+      "loesung": "Eine integrierte, von einem Anbieter gepflegte Suite deckt die häufigsten Zusatzbedarfe ab (Reporting, Vorlagen, Zertifikate, Compliance); Feature-Flags statt Einzelinstallation; Erweiterungsübersicht in der Steuerkonsole zeigt Herkunft und Status; Barrierefreiheitstests für jedes Plugin in CI.",
+      "loesungstyp": [
+        "Plugin",
+        "Default-Konfiguration",
+        "SaaS-Betrieb"
+      ],
+      "story_ids": [
+        "US-E14-004",
+        "US-E14-005",
+        "US-E28-010",
+        "US-E18-010",
+        "US-E29-006",
+        "US-E29-009"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 14,
+      "id": "PP-14",
+      "titel": "Siteweites Reporting schwach, Plugins nötig",
+      "rollen": [
+        "Lehrende",
+        "Admin",
+        "Management"
+      ],
+      "kategorie": "Reporting",
+      "beschreibung": "Kursbezogenes Reporting gilt als gut, siteweites als sehr schwach; Report Builder kann Tabellen nicht flexibel kombinieren; Lehrende prüfen mehrere Berichte, um Fortschritt Einzelner zu sehen; G2-Teilwert Tracking und Reporting 7,2.",
+      "belege": [
+        "community-74",
+        "community-75",
+        "peer-34",
+        "peer-36",
+        "peer-37",
+        "peer-82",
+        "peer-83",
+        "reviews-04",
+        "reviews-12",
+        "reviews-68",
+        "reviews-69",
+        "studien-74",
+        "studien-75",
+        "tracker-17",
+        "tracker-18",
+        "tracker-19",
+        "tracker-35"
+      ],
+      "anzahl_quellen": 13,
+      "schwere": 1.82,
+      "gewicht": 13.67,
+      "ursache": "Fakt (tracker-18): Report Builder kombiniert Berichte aus mehreren Tabellen offenbar nicht. Fakt (tracker-35): Activities overview ab 5.1 verbessert den Kursüberblick. Annahme: Kein Datenmodell für Programme und Organisationseinheiten im Kern.",
+      "loesung": "Berichtsvorlagen im Report Builder, Kursfortschritt für Lehrende, Programmstatus ohne Export, geplanter Versand, offene Export-API, registrierbare Datenquellen. Die Team-Sicht für Führungskräfte und andere personenbezogene Auswertungen für Dritte sind ab Werk aus und nur nach dokumentierter Freigabe aktivierbar (ADR-0007). Prognosemodelle der Kern-Lernanalytics (tool_analytics, report_insights) bleiben deaktiviert; angeboten werden nur deskriptive Berichte (ADR-0008).",
+      "loesungstyp": [
+        "Plugin",
+        "Default-Konfiguration"
+      ],
+      "story_ids": [
+        "US-E10-001",
+        "US-E10-002",
+        "US-E10-003",
+        "US-E10-005",
+        "US-E10-006",
+        "US-E10-007",
+        "US-E28-008"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 15,
+      "id": "PP-15",
+      "titel": "Uneinheitliche Kursräume zwischen Lehrenden und Fachbereichen",
+      "rollen": [
+        "Lernende",
+        "Management"
+      ],
+      "kategorie": "Navigation",
+      "beschreibung": "Studierende wünschen einheitlichere Kursräume; Inkonsistenz zwischen Modulen ist frustrierend, besonders bei mehreren Lehrenden; Studie mit 8.622 Studierenden: klare, vorhersehbare Strukturen helfen.",
+      "belege": [
+        "community-38",
+        "community-39",
+        "community-40",
+        "reviews-67",
+        "studien-22",
+        "studien-26",
+        "studien-31",
+        "studien-32",
+        "tracker-54"
+      ],
+      "anzahl_quellen": 7,
+      "schwere": 2.0,
+      "gewicht": 13.38,
+      "ursache": "Fakt (studien-32): Konsistenz ist die meistgesuchte Qualität. Annahme: Moodle gibt Lehrenden volle Gestaltungsfreiheit ohne institutionelle Vorlagen oder Leitplanken.",
+      "loesung": "Kursvorlagen und Vorlagenbibliothek, Vorlagen für Kurs-Startseiten im Builder, Seitenlayouts für Kernseiten und konsistente Orientierungselemente.",
+      "loesungstyp": [
+        "Plugin",
+        "Theme-Einstellung",
+        "Default-Konfiguration"
+      ],
+      "story_ids": [
+        "US-E05-001",
+        "US-E05-002",
+        "US-E13-005",
+        "US-E02-009",
+        "US-E12-006"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 16,
+      "id": "PP-16",
+      "titel": "Steile Lernkurve und überwältigende Funktionsfülle",
+      "rollen": [
+        "Lehrende",
+        "Management"
+      ],
+      "kategorie": "Administration",
+      "beschreibung": "Häufigste Kritik in Review-Zusammenfassungen: nicht benutzerfreundlich, zu viele Optionen und versteckte Funktionen, steile Lernkurve; HQ nennt Einfachheit selbst als Priorität.",
+      "belege": [
+        "betrieb-59",
+        "community-28",
+        "community-80",
+        "peer-26",
+        "peer-65",
+        "reviews-03",
+        "reviews-25",
+        "reviews-26",
+        "studien-51",
+        "tracker-29"
+      ],
+      "anzahl_quellen": 7,
+      "schwere": 2.0,
+      "gewicht": 11.76,
+      "ursache": "Fakt (reviews-26, tracker-29): G2-Zusammenfassung und HQ-Roadmap. Annahme: Moodle muss als Allzweck-LMS alle Szenarien bedienen und zeigt standardmäßig alle Funktionen allen Rollen.",
+      "loesung": "Feature-Flags pro Instanz, Kategorie und Kurs blenden ungenutzte Funktionen aus; Starter-Sites mit zielgruppenspezifischen Presets; Einführungstour.",
+      "loesungstyp": [
+        "Default-Konfiguration",
+        "Plugin",
+        "Onboarding"
+      ],
+      "story_ids": [
+        "US-E14-004",
+        "US-E14-006",
+        "US-E12-007",
+        "US-E01-005",
+        "US-E14-003"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 17,
+      "id": "PP-17",
+      "titel": "Ersteinrichtung und Hosting erfordern technisches Spezialwissen",
+      "rollen": [
+        "Admin",
+        "Betreiber"
+      ],
+      "kategorie": "Administration",
+      "beschreibung": "Deployment, Konfiguration, Hosting und Wartung gelten als nicht einsteigerfreundlich und erfordern Kenntnisse in Webserver, PHP und SQL oder bezahlten Hosting-Support.",
+      "belege": [
+        "peer-22",
+        "peer-25",
+        "peer-63",
+        "reviews-54",
+        "reviews-57",
+        "reviews-75"
+      ],
+      "anzahl_quellen": 6,
+      "schwere": 2.33,
+      "gewicht": 11.2,
+      "ursache": "Fakt (peer-63, reviews-57): Reviewer nennen technisches Wissen und Personal als Voraussetzung. Annahme: Moodle ist als selbst zu betreibende Software konzipiert; der Betrieb ist nicht Teil des Produkts.",
+      "loesung": "Self-Service-Bestellung mit automatischer Provisionierung in unter 10 Minuten, Starter-Site-Wahl bei der Bestellung und Übergabe an den Setup-Assistenten; für Selbsthoster offizielle Deployment-Artefakte.",
+      "loesungstyp": [
+        "SaaS-Betrieb",
+        "Onboarding"
+      ],
+      "story_ids": [
+        "US-E21-001",
+        "US-E21-003",
+        "US-E21-006",
+        "US-E21-009",
+        "US-E14-001",
+        "US-E20-006"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 18,
+      "id": "PP-18",
+      "titel": "Prüfungen: Session-Timeout, Timer und Verbindungsabbruch kosten Antworten",
+      "rollen": [
+        "Lernende"
+      ],
+      "kategorie": "Bewertung",
+      "beschreibung": "Studierende verlieren in Tests Zeit und Antworten durch automatischen Logout nach 30 Minuten Inaktivität, weiterlaufende Timer bei Verbindungsverlust oder Einfrieren kurz vor Abgabe; Staff braucht Wiederherstellungsverfahren.",
+      "belege": [
+        "community-03",
+        "community-45",
+        "community-46",
+        "community-47",
+        "studien-79"
+      ],
+      "anzahl_quellen": 5,
+      "schwere": 2.6,
+      "gewicht": 10.92,
+      "ursache": "Fakt (community-45, community-47): Session-Timeout und weiterlaufender Timer führen zu Verlust. Annahme: Session-Timeout ist eine globale Einstellung und nicht prüfungsbewusst; Autosave-Intervalle sind Konfigurationssache und werden nicht immer genutzt (nicht gegen docs.moodle.org geprüft, da gesperrt).",
+      "loesung": "Prüfungsfreundliche Default-Konfiguration (Autosave in Tests aktiv, Session-Dauer auf typische Prüfungslängen abgestimmt, ohne die Sitzungssicherheit global zu schwächen), Warnung vor Ablauf der Sitzung (Kern-Mechanismus nutzen, soweit vorhanden, sonst im Theme), Lehrenden-Doku für Wiederherstellung; kombiniert mit automatischer Skalierung. Zeitzuschläge für Nachteilsausgleich über US-E06-014.",
+      "loesungstyp": [
+        "Default-Konfiguration",
+        "Theme-Einstellung",
+        "Doku"
+      ],
+      "story_ids": [
+        "US-E06-014",
+        "US-E23-010"
+      ],
+      "luecke": "Neue Story: Prüfungsmodus mit Sitzungsschutz, sichtbarer Autosave-Bestätigung und Warnung vor Sitzungsablauf (Persona P01, Epic E06).",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 19,
+      "id": "PP-19",
+      "titel": "Lernende verstehen Abgabe- und Notenstatus nicht",
+      "rollen": [
+        "Lernende"
+      ],
+      "kategorie": "Bewertung",
+      "beschreibung": "Fristen werden verpasst, weil ein Bestätigungsschritt vergessen wurde; Studierende wissen nicht, wann Noten freigegeben werden und kennen ihren Stand nicht.",
+      "belege": [
+        "community-15",
+        "community-20",
+        "community-51",
+        "community-69",
+        "studien-34"
+      ],
+      "anzahl_quellen": 5,
+      "schwere": 2.2,
+      "gewicht": 10.12,
+      "ursache": "Fakt (community-20): mehrstufiger Abgabeprozess. Fakt (studien-34): fehlende Übersicht zu Notenfreigaben. Annahme: Entwurfsmodus und Einreichungsbestätigung sind kursweise konfigurierbar und für Lernende nicht erkennbar.",
+      "loesung": "Fristen der nächsten 7 Tage, verständlicher Aktivitätsabschluss, mein Feedback an einem Ort; Default-Konfiguration mit klarer Einreichung.",
+      "loesungstyp": [
+        "Theme-Einstellung",
+        "Plugin",
+        "Default-Konfiguration"
+      ],
+      "story_ids": [
+        "US-E02-002",
+        "US-E03-003",
+        "US-E06-007"
+      ],
+      "luecke": "Neue Story: Eindeutiger Abgabestatus mit Eingangsbestätigung und Warnung bei nicht eingereichtem Entwurf (Persona P01, Epic E06).",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 20,
+      "id": "PP-20",
+      "titel": "Kostenlose Lizenz, aber hohe Gesamtkosten für Betrieb und Personal",
+      "rollen": [
+        "Betreiber",
+        "Management"
+      ],
+      "kategorie": "Administration",
+      "beschreibung": "Hosting, Wartung, Updates und Eigenentwicklung verursachen erhebliche Kosten; MoodleCloud hat keinen dauerhaften Gratisplan mehr; benannte Personalzeit gilt als größte Barriere.",
+      "belege": [
+        "betrieb-57",
+        "peer-18",
+        "peer-78",
+        "reviews-56",
+        "studien-73"
+      ],
+      "anzahl_quellen": 5,
+      "schwere": 2.0,
+      "gewicht": 10.0,
+      "ursache": "Fakt (peer-18, reviews-56): Kosten für Hosting, Wartung, Updates. Annahme: Die Kosten verlagern sich von Lizenz zu Personal und Dienstleistern und sind vorab schwer kalkulierbar.",
+      "loesung": "Transparente Pakete inklusive Betrieb, Updates und Backups; Nutzungsübersicht und Limits mit Warnstufen; Rechnungen im Portal.",
+      "loesungstyp": [
+        "SaaS-Betrieb"
+      ],
+      "story_ids": [
+        "US-E22-001",
+        "US-E22-002",
+        "US-E22-005",
+        "US-E22-008",
+        "US-E21-001"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 21,
+      "id": "PP-21",
+      "titel": "Kein erreichbarer Hersteller-Support",
+      "rollen": [
+        "Admin",
+        "Management"
+      ],
+      "kategorie": "Support/Doku",
+      "beschreibung": "Reviewer beklagen fehlenden oder langsamen Support außer den Foren; HQ verweist auf zertifizierte Partner; Support hängt von der eigenen Institution ab.",
+      "belege": [
+        "peer-35",
+        "peer-51",
+        "peer-61",
+        "reviews-70",
+        "reviews-71",
+        "reviews-72",
+        "reviews-73",
+        "tracker-72"
+      ],
+      "anzahl_quellen": 5,
+      "schwere": 2.0,
+      "gewicht": 10.0,
+      "ursache": "Fakt (peer-61): Moodle verweist auf Partner. Annahme: Das Open-Source- und Partnermodell bietet Support nur über Dritte und gegen Bezahlung.",
+      "loesung": "Support aus einer Hand als Teil des SaaS-Pakets, delegierter Support-Zugang für Partner, öffentliche Statusseite, kontextuelle Hilfe.",
+      "loesungstyp": [
+        "SaaS-Betrieb",
+        "Doku"
+      ],
+      "story_ids": [
+        "US-E24-007",
+        "US-E23-007",
+        "US-E14-015"
+      ],
+      "luecke": "Neue Story: Supportanfragen im Kundenportal mit zugesagten Reaktionszeiten je Paket (Persona P06, Epic E23).",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 22,
+      "id": "PP-23",
+      "titel": "Administration ist unübersichtlich: hunderte Einstellungen ohne Ordnung",
+      "rollen": [
+        "Admin",
+        "Management",
+        "Entwickler"
+      ],
+      "kategorie": "Administration",
+      "beschreibung": "Admins verlieren sich in tief verschachtelten, nicht logisch organisierten Einstellungen; Datenschutz- und Gruppeneinstellungen sind für Erstnutzer schwer verständlich; HQ bestätigt Navigationsprobleme im Admin-Bereich, ein Issue zur Neuordnung wurde als Won't Do geschlossen.",
+      "belege": [
+        "betrieb-56",
+        "betrieb-58",
+        "betrieb-60",
+        "betrieb-61",
+        "peer-44",
+        "peer-64",
+        "peer-67",
+        "peer-75",
+        "reviews-53",
+        "reviews-55",
+        "tracker-05",
+        "tracker-06"
+      ],
+      "anzahl_quellen": 6,
+      "schwere": 2.0,
+      "gewicht": 9.6,
+      "ursache": "Fakt (tracker-05, betrieb-60): Organisation der Einstellungen hält mit ihrem Wachstum nicht Schritt. Fakt (tracker-06): HQ-Idee zur Trennung technischer und didaktischer Admins ist offen. Annahme: Jede neue Funktion bringt eigene Einstellungen ohne übergreifende Informationsarchitektur. Fakt (Kern-Plugin-Liste 5.3.1): tool_admin_presets ist im Kern enthalten, löst aber die Informationsarchitektur nicht.",
+      "loesung": "Steuerkonsole mit Setup-Assistent, durchsuchbaren Einstellungen, progressive Disclosure, Anzeige und Zurücksetzen von Standardwerten, kontextueller Hilfe und exportierbaren Presets; die Presets bauen auf dem Kern-Werkzeug tool_admin_presets auf (in Moodle 5.3.1 enthalten) statt es zu ersetzen; der Moodle-Admin-Baum bleibt für Experten unverändert erreichbar (Clean Core).",
+      "loesungstyp": [
+        "Plugin",
+        "Default-Konfiguration",
+        "Onboarding"
+      ],
+      "story_ids": [
+        "US-E14-001",
+        "US-E14-002",
+        "US-E14-003",
+        "US-E14-013",
+        "US-E14-015",
+        "US-E14-007"
+      ],
+      "luecke": "",
+      "ki_bezug": "Optional im KI-Paket: Einstellungen in natürlicher Sprache finden; Kernlösung ist die Suche ohne KI."
+    },
+    {
+      "rang": 23,
+      "id": "PP-24",
+      "titel": "Träge Oberfläche bei schwacher Verbindung und hohem Datenverbrauch",
+      "rollen": [
+        "Lernende",
+        "Lehrende"
+      ],
+      "kategorie": "Performance",
+      "beschreibung": "Moodle wird bei langsamer Verbindung träge, verbraucht viele Ressourcen auf Gerät und PC; Daten- und Speicherkosten erschweren die Nutzung in Regionen mit teurem Netz; jede vierte Lehrkraft in einer Befragung berichtet Probleme, darunter Performance.",
+      "belege": [
+        "community-11",
+        "peer-53",
+        "reviews-27",
+        "reviews-40",
+        "reviews-51",
+        "studien-50",
+        "tracker-26"
+      ],
+      "anzahl_quellen": 7,
+      "schwere": 1.86,
+      "gewicht": 9.29,
+      "ursache": "Annahme: Seitengewicht durch Boost, viele Blöcke und JavaScript-Module; Fakt (tracker-26): HQ-Interviews nennen Daten- und Speicherkosten als Hürde.",
+      "loesung": "Performance-Budgets für CSS und JavaScript im Theme, Datensparmodus, keine externen CDNs und Tracker, Monitoring der Ladezeiten im Betrieb.",
+      "loesungstyp": [
+        "Theme-Einstellung",
+        "SaaS-Betrieb"
+      ],
+      "story_ids": [
+        "US-E12-009",
+        "US-E04-009",
+        "US-E19-007",
+        "US-E23-001"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 24,
+      "id": "PP-25",
+      "titel": "Barrieren für Screenreader- und Tastaturnutzende",
+      "rollen": [
+        "Lernende",
+        "Betreiber"
+      ],
+      "kategorie": "Barrierefreiheit",
+      "beschreibung": "Fehlende Labels, Autocomplete-Widget nur visuell, keine Screenreader-Meldung neuer Nachrichten; Betreiber müssen eigene Erklärungen zur Barrierefreiheit veröffentlichen.",
+      "belege": [
+        "community-63",
+        "peer-85",
+        "studien-40",
+        "studien-57",
+        "studien-58",
+        "studien-60",
+        "tracker-49"
+      ],
+      "anzahl_quellen": 7,
+      "schwere": 2.0,
+      "gewicht": 9.2,
+      "ursache": "Fakt (studien-52, tracker-49): Kern hat WCAG-2.2-AA-Konformität für 4.5 bis 5.1, der VPAT nennt aber Restprobleme. Annahme: Drittplugins und Inhalte sind nicht abgedeckt.",
+      "loesung": "WCAG 2.2 AA im Theme, vollständige Tastaturbedienung, Screenreader-Kompatibilität, generierbare Barrierefreiheitserklärung, Feedbackkanal, A11y-Tests in CI.",
+      "loesungstyp": [
+        "Theme-Einstellung",
+        "Plugin",
+        "Doku"
+      ],
+      "story_ids": [
+        "US-E18-001",
+        "US-E18-002",
+        "US-E18-003",
+        "US-E18-005",
+        "US-E18-006",
+        "US-E18-010"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 25,
+      "id": "PP-26",
+      "titel": "Performance hängt von Experten-Tuning ab",
+      "rollen": [
+        "Admin",
+        "Betreiber"
+      ],
+      "kategorie": "Performance",
+      "beschreibung": "Standard-Caches auf Festplatte, PHP-memory_limit, Cron, Filterlast, Redis bei Lastverteilung: gute Performance erfordert Betriebs-Know-how, das die Standardinstallation nicht mitbringt; ein Standard-Benchmark fehlt.",
+      "belege": [
+        "betrieb-41",
+        "betrieb-42",
+        "betrieb-43",
+        "betrieb-44",
+        "betrieb-45",
+        "betrieb-46",
+        "betrieb-47",
+        "betrieb-54",
+        "community-08",
+        "tracker-48"
+      ],
+      "anzahl_quellen": 6,
+      "schwere": 1.6,
+      "gewicht": 8.83,
+      "ursache": "Fakt (betrieb-41, betrieb-47, tracker-48): Standard-Cache-Konfiguration verursacht auf langsamem Speicher Probleme, Redis wird empfohlen; Moodle-Prozesse bis 100 MB. Annahme: Defaults sind auf kleinste Installationen und maximale Kompatibilität ausgelegt.",
+      "loesung": "SaaS mit vorkonfiguriertem Redis-Cache, getunten PHP- und Cron-Einstellungen und Monitoring; für Selbsthoster werden dieselben Defaults als Deployment-Artefakt ausgeliefert; Performance-Budgets für eigenes CSS und JavaScript.",
+      "loesungstyp": [
+        "SaaS-Betrieb",
+        "Default-Konfiguration",
+        "Doku"
+      ],
+      "story_ids": [
+        "US-E23-001",
+        "US-E23-010",
+        "US-E23-012",
+        "US-E20-006",
+        "US-E12-009"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 26,
+      "id": "PP-27",
+      "titel": "Kursqualität hängt vom Können der Lehrenden ab",
+      "rollen": [
+        "Lernende",
+        "Kursautoren"
+      ],
+      "kategorie": "Kurserstellung",
+      "beschreibung": "Studierende führen Frust oft auf schlecht gestaltete Kurse zurück; Stichprobe aus rund 5.300 Kursen zeigt strukturelle Mängel; Plattformmöglichkeiten werden kaum genutzt.",
+      "belege": [
+        "community-02",
+        "community-49",
+        "community-54",
+        "community-76",
+        "studien-48",
+        "studien-49"
+      ],
+      "anzahl_quellen": 5,
+      "schwere": 1.67,
+      "gewicht": 8.33,
+      "ursache": "Fakt (studien-48): strukturelle Mängel in Kursräumen. Annahme: Ohne didaktische Bausteine und Qualitätsprüfung entsteht Qualität nur durch Schulung einzelner Lehrender.",
+      "loesung": "Kurse aus Vorlage, didaktische Inhaltsbausteine, Startcheckliste für Lehrende, Kursvorschau aus Sicht der Lernenden.",
+      "loesungstyp": [
+        "Plugin",
+        "Onboarding",
+        "Doku"
+      ],
+      "story_ids": [
+        "US-E05-001",
+        "US-E05-007",
+        "US-E01-007",
+        "US-E05-008"
+      ],
+      "luecke": "Neue Story: Qualitätscheckliste für Kursräume vor Freigabe mit Hinweisen zu Struktur, Fristen und Barrierefreiheit (Persona P03, Epic E05).",
+      "ki_bezug": "Optional im KI-Paket: Gliederungsentwurf (US-E27-001); Kernlösung bleiben Vorlagen und Checkliste."
+    },
+    {
+      "rang": 27,
+      "id": "PP-28",
+      "titel": "Keine Einführung für Lernende und Lehrende",
+      "rollen": [
+        "Lernende",
+        "Lehrende"
+      ],
+      "kategorie": "Support/Doku",
+      "beschreibung": "Studierende vermissen eine Einführung beim Plattformwechsel; fehlende Schulung beeinträchtigt die Nutzung; Einarbeitungsaufwand ist ungleich verteilt.",
+      "belege": [
+        "community-52",
+        "community-78",
+        "studien-36",
+        "studien-39"
+      ],
+      "anzahl_quellen": 4,
+      "schwere": 1.75,
+      "gewicht": 7.0,
+      "ursache": "Annahme: Moodle bietet im Kern nur eine optionale User-Tour-Funktion; Einführung wird an Institutionen delegiert.",
+      "loesung": "Einführungstour beim ersten Login, Startcheckliste für Lehrende, Systemtexte in Leichter Sprache, kontextuelle Hilfe.",
+      "loesungstyp": [
+        "Onboarding",
+        "Plugin"
+      ],
+      "story_ids": [
+        "US-E01-005",
+        "US-E01-007",
+        "US-E14-015",
+        "US-E18-011"
+      ],
+      "luecke": "",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 28,
+      "id": "PP-30",
+      "titel": "Sekundärnavigation und More-Menü verstecken Funktionen",
+      "rollen": [
+        "Lernende",
+        "Lehrende",
+        "Admin",
+        "Entwickler"
+      ],
+      "kategorie": "Navigation",
+      "beschreibung": "Seit 4.0 wandern Menüpunkte je nach Features, Theme und Bildschirmgröße ins More-Dropdown; Lehrende finden z. B. kursbezogene Rechte nicht mehr.",
+      "belege": [
+        "studien-76",
+        "tracker-03",
+        "tracker-04",
+        "tracker-27",
+        "tracker-28"
+      ],
+      "anzahl_quellen": 5,
+      "schwere": 2.0,
+      "gewicht": 6.8,
+      "ursache": "Fakt (tracker-04, tracker-28): Maximal 5 Tabs, Rest im More-Menü, Ort abhängig von Bildschirmgröße. Fakt (studien-76): HQ stellte fest, dass ein einzelnes Menü die Führung nicht leisten kann.",
+      "loesung": "Theme legt feste, rollenbezogene Reihenfolge der Sekundärnavigation fest und priorisiert häufige Lehrendenfunktionen; Bearbeitung direkt auf der Kursseite.",
+      "loesungstyp": [
+        "Theme-Einstellung",
+        "Default-Konfiguration"
+      ],
+      "story_ids": [
+        "US-E02-004",
+        "US-E02-009",
+        "US-E05-004"
+      ],
+      "luecke": "Neue Story: Konfigurierbare, stabile Reihenfolge der Kurs-Sekundärnavigation je Rolle (Persona P02, Epic E02).",
+      "ki_bezug": ""
+    },
+    {
+      "rang": 29,
+      "id": "PP-31",
+      "titel": "Lange Kursseiten und große Karten erzwingen Scrollen",
+      "rollen": [
+        "Lernende",
+        "Kursautoren"
+      ],
+      "kategorie": "Design",
+      "beschreibung": "Nach der Umstellung auf die Oberfläche ab Moodle 4 berichten Studierende mehr Scrollen; größere Aktivitätskarten verlängern ohnehin lange Kursseiten, besonders auf Smartphone und Tablet; Inhalte ohne klare Abschnitte sind schwer auffindbar.",
+      "belege": [
+        "community-35",
+        "community-37",
+        "studien-28",
+        "studien-29",
+        "tracker-37"
+      ],
+      "anzahl_quellen": 5,
+      "schwere": 1.8,
+      "gewicht": 6.12,
+      "ursache": "Fakt (community-37, studien-28): größere Aktivitätskarten der neuen Oberfläche verstärkten das Scrollen. Fakt (tracker-37): Subsections ab 5.0 nur eine Ebene tief; mod_subsection ist in 5.3.1 Kern-Plugin. Annahme: Boost-Standarddarstellung ist platzintensiv und für lange Kurse nicht verdichtet.",
+      "loesung": "Kompakte Darstellung von Aktivitäten im Theme (Dichte über Design Tokens), einklappbare Abschnitte mit gemerktem Zustand auf Basis des Kern-Kursformats, Nutzung der Kern-Subsections für Gliederung, Vor und Zurück zwischen Aktivitäten, Seitenlayouts für Kernseiten; Tastaturbedienung und aria-expanded bleiben erhalten.",
+      "loesungstyp": [
+        "Theme-Einstellung",
+        "Default-Konfiguration"
+      ],
+      "story_ids": [
+        "US-E03-002",
+        "US-E03-009",
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "luecke": "",
+      "ki_bezug": "",
+      "pruefhinweis": "Nachgerückt bei der Prüfung am 2026-11-14 (vorher Abschnitt 6). Hinweis: community-37 und studien-28 sind dieselbe Lancaster-Publikation (Artikelseite und PDF); nach der Methodik zählen sie je URL, inhaltlich ist es eine Studie."
+    },
+    {
+      "rang": 30,
+      "id": "PP-32",
+      "titel": "Autorenwerkzeuge nicht barrierefrei, Prüfung lückenhaft",
+      "rollen": [
+        "Kursautoren",
+        "Lernende"
+      ],
+      "kategorie": "Barrierefreiheit",
+      "beschreibung": "Blinde Lehrende mit Screenreader konnten Inhalte im Moodle-Autorenwerkzeug häufig nicht ohne Hilfe veröffentlichen (ältere Studie, Moodle 2.x); die Barrierefreiheitsprüfung im Kern (Brickfield) muss erst aktiviert werden und kann laut Hochschulleitfaden keine vollständige Prüfung leisten.",
+      "belege": [
+        "community-62",
+        "peer-84",
+        "studien-56",
+        "studien-59"
+      ],
+      "anzahl_quellen": 3,
+      "schwere": 2.75,
+      "gewicht": 5.77,
+      "ursache": "Fakt (studien-56, peer-84): Barrieren für Screenreader im Autorenwerkzeug, Stand Moodle 2.x. Fakt (studien-59): Prüfwerkzeug deckt nicht alles ab. Fakt (Kern-Plugin-Liste 5.3.1): tool_brickfield ist Kern-Plugin. Annahme: Autorenseite (Editor, Formulare) wird bei Konformitätserklärungen weniger geprüft als die Lernendenseite.",
+      "loesung": "Kern-Barrierefreiheitsprüfung (tool_brickfield, TinyMCE-Accessibility-Checker) im Preset aktiv, Alternativtext-Pflicht oder Markierung dekorativ im Editor, kursweiter Barrierefreiheitsbericht, Builder erzwingt barrierefreie Blöcke, A11y-Tests aller eigenen Autorenoberflächen in CI. Kernlösung ohne KI.",
+      "loesungstyp": [
+        "Default-Konfiguration",
+        "Plugin",
+        "Theme-Einstellung"
+      ],
+      "story_ids": [
+        "US-E05-006",
+        "US-E18-009",
+        "US-E13-009",
+        "US-E18-010"
+      ],
+      "luecke": "",
+      "ki_bezug": "Optional im KI-Paket: Vorschläge für Alternativtexte (US-E27-003); Kernlösung bleibt Pflichtfeld und Prüfung ohne KI.",
+      "pruefhinweis": "Nachgerückt bei der Prüfung am 2026-11-14 (vorher Abschnitt 6). Das nach Gewicht davor liegende Thema \"Stark gewünschte Verbesserungen bleiben lange liegen\" (5,88) fiel nach Entfernen des nicht deckenden Belegs tracker-30 auf 4,80 zurück. Hauptbelege sind älter (2014); peer-84 und studien-56 betreffen vermutlich dieselbe Studie."
+    }
+  ],
+  "herabgestuft": [
+    {
+      "id": "PP-22",
+      "titel": "Keine Mandantenfähigkeit im Moodle-LMS",
+      "rollen": [
+        "Admin",
+        "Betreiber",
+        "Management"
+      ],
+      "kategorie": "Integration",
+      "beschreibung": "Mandantenfähigkeit gibt es nur über IOMAD, was viele Probleme bringt und Upgrades verzögert; Bildungsanbieter kämpfen mit vielen angepassten Einzelinstanzen.",
+      "belege": [
+        "betrieb-37",
+        "peer-42",
+        "reviews-62",
+        "reviews-63"
+      ],
+      "anzahl_quellen": 3,
+      "schwere": 2.5,
+      "gewicht": 10.0,
+      "ursache": "Fakt (peer-42, reviews-62): Multi-Tenancy nur über Drittplugin IOMAD. Annahme: Moodle LMS ist auf eine Organisation pro Instanz ausgelegt; Mandanten gibt es nur in Moodle Workplace.",
+      "loesung": "Mandantentrennung auf Instanzebene in der SaaS mit Partner- und Mandantenmodell, Versionsmatrix und Unterbranding je Kategorie für einfache Untermandanten innerhalb einer Instanz.",
+      "loesungstyp": [
+        "SaaS-Betrieb",
+        "Theme-Einstellung"
+      ],
+      "story_ids": [
+        "US-E24-001",
+        "US-E24-003",
+        "US-E19-008",
+        "US-E15-011"
+      ],
+      "luecke": "",
+      "ki_bezug": "",
+      "herabgestuft": "Weniger als 2 unabhängige Quellen: peer-42 und reviews-62 identischer PeerSpot-Review, reviews-63 gleiche Plattform (Paraphrase), betrieb-37 belegt fehlende Mandantenfähigkeit nicht.",
+      "rang_vor_pruefung": 22
+    },
+    {
+      "id": "PP-29",
+      "titel": "Branding begrenzt: es sieht immer nach Moodle aus",
+      "rollen": [
+        "Admin",
+        "Management"
+      ],
+      "kategorie": "Design",
+      "beschreibung": "Themes lassen sich wechseln, aber das Ergebnis sieht immer nach Moodle aus; Farben und Bilder sind anpassbar, Layout von Dashboard und Kurskatalog nur mit Entwickler.",
+      "belege": [
+        "peer-39",
+        "reviews-30"
+      ],
+      "anzahl_quellen": 2,
+      "schwere": 2.33,
+      "gewicht": 7.0,
+      "ursache": "Annahme (Beleg peer-79 entfernt, Zuordnung unklar): Boost-Children erben die Seitenstruktur; Layoutänderungen erfordern Template-Overrides.",
+      "loesung": "Visueller Builder für Startseite, Dashboard je Rolle, Landingpages und Login-Seite; Blockbibliothek; Design Tokens und Markenfarben ohne Code.",
+      "loesungstyp": [
+        "Theme-Einstellung"
+      ],
+      "story_ids": [
+        "US-E13-001",
+        "US-E13-002",
+        "US-E13-003",
+        "US-E13-004",
+        "US-E15-001",
+        "US-E12-001"
+      ],
+      "luecke": "",
+      "ki_bezug": "",
+      "herabgestuft": "Weniger als 2 unabhängige Quellen: peer-39 und reviews-30 identischer PeerSpot-Review; peer-79 wegen unklarer Zuordnung entfernt.",
+      "rang_vor_pruefung": 29
+    }
+  ],
+  "pruefprotokoll": {
+    "geprueft_am": "2026-11-14",
+    "gepruefte_belege": 57,
+    "davon_zitate_wortgleich": 29,
+    "davon_inhaltlich": 28,
+    "online_abruf": "nicht möglich: WebFetch-Hosts in der Umgebung nicht freigegeben (uni-due.de, studies.helsinki.fi, tc.pef.czu.cz, its.inside.tru.ca, uni-potsdam.de, sebsoft.nl), WebSearch-Kontingent erschöpft; kein Beleg deswegen entfernt",
+    "entfernte_belege": [
+      {
+        "id": "peer-79",
+        "aus": "PP-29",
+        "grund": "Zuordnung der Suchzusammenfassung nicht eindeutig"
+      },
+      {
+        "id": "tracker-30",
+        "aus": "Thema Stark gewünschte Verbesserungen bleiben lange liegen",
+        "grund": "deckt Aussage nicht"
+      }
+    ],
+    "korrigierte_belege": [
+      {
+        "id": "studien-59",
+        "korrektur": "tool_brickfield ist Kern-Plugin (5.3.1), keine separate Installation"
+      }
+    ],
+    "herabgestuft": [
+      "PP-22",
+      "PP-29"
+    ],
+    "nachgerueckt": [
+      "PP-31",
+      "PP-32"
+    ],
+    "dubletten_gleicher_reviewtext": [
+      [
+        "peer-42",
+        "reviews-62"
+      ],
+      [
+        "peer-39",
+        "reviews-30"
+      ],
+      [
+        "peer-59",
+        "reviews-20"
+      ]
+    ],
+    "geaenderte_loesungen": [
+      "PP-01",
+      "PP-03",
+      "PP-06",
+      "PP-08",
+      "PP-11",
+      "PP-12",
+      "PP-14",
+      "PP-18",
+      "PP-23"
+    ],
+    "entfernte_story_ids": {
+      "PP-01": [
+        "US-E12-009"
+      ],
+      "PP-06": [
+        "US-E04-010"
+      ],
+      "PP-22": [
+        "US-E23-006"
+      ]
+    },
+    "neue_story_ids": {
+      "PP-06": [
+        "US-E04-008"
+      ]
+    },
+    "offener_punkt": "Inhaltliche Dubletten mit verschiedenen URLs werden in den Gewichten je URL gezählt; keine globale Neuberechnung."
+  }
+}

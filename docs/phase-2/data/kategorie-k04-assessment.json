@@ -1,0 +1,2699 @@
+{
+ "kategorie": "K04 Fragetypen und Assessment (Epic E06)",
+ "stand": "2026-11-14",
+ "kern_abdeckung": "Fakten (kern-plugins-moodle-5.3.1.txt, Branch MOODLE_503_STABLE; Einzelprüfungen auf raw.githubusercontent.com 2026-11-14): Fragetypen (18, inkl. missingtype): calculated, calculatedmulti, calculatedsimple, ddimageortext, ddmarker, ddwtos, description, essay, gapselect, match, multianswer (Cloze), multichoice, numerical, ordering (seit 4.3 im Kern, Drittplugin qtype_ordering endet bei 4.2), randomsamatch, shortanswer, truefalse, missingtype. Frageverhalten: adaptive, adaptivenopenalty, deferredfeedback, deferredcbm, immediatefeedback, immediatecbm, interactive, interactivecountback, manualgraded, informationitem. Fragenformate: aiken, blackboard_six, gift, missingword, multianswer, xhtml, xml (kein QTI, kein Word). Fragensammlung mit Versionierung, Statistik, Kommentaren, Custom Fields, Tags. mod_quiz mit Zugangsregeln delaybetweenattempts, ipaddress, numattempts, offlineattempts, openclosedate, password, seb (Safe Exam Browser), securewindow, timelimit sowie Berichten grading, overview, responses, statistics und Nutzer-/Gruppen-Überschreibungen. mod_assign mit Abgabearten file, onlinetext, comments; Feedback comments, editpdf (inkl. Kommentarbank), file, offline; Blind Marking mit Event identities_revealed; Bewertungsworkflow und Marker Allocation. Erweiterte Bewertung: gradingform_rubric und gradingform_guide (mit 'Frequently used comments'), Vorlagen teilbar. grade/penalty/duedate (Abzug bei Verspätung). Bewertungsbuch: gradereport grader, history, outcomes, overview, singleview, summary, user; Export ods, txt, xls, xml; Import csv, direct, xml. mod_workshop (Peer-Assessment mit geplanter Zuteilung), mod_feedback (anonyme Umfragen), mod_lesson, mod_h5pactivity; tiny_recordrtc für Audio/Video im Editor; Core Plagiarism API ohne Anbieter. Einschätzung: Alle Must/MVP-Stories von E06 außer US-E06-007 sind funktional mit Kern plus Konfiguration/Theme lösbar. Lücken: kursübergreifende Feedback-Übersicht, Aktivitätsvorlagen, QTI, Nachteilsausgleich als Regel, MINT-Fragetypen (CAS), Matrix/Kprim, Cloze-Editor.",
+ "bewertungen": [
+  {
+   "komponente": "qtype_gapfill",
+   "name": "Gapfill",
+   "kategorie": "Fragetyp",
+   "installationen": {
+    "wert": 4435,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner marcusgreen (Marcus Green) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-06",
+    "letzter_commit": "2026-11-13",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft; Drag-and-drop-Modus braucht Tastaturalternative, Dropdown- und Eingabemodus sind formularbasiert (Annahme). Behat-Tests vorhanden, axe-Prüfung offen.",
+   "performance": "Nicht gemessen; Fragetyp wirkt nur beim Rendern und Bewerten einzelner Fragen, keine Hintergrundlast erkennbar (Annahme aus Codeumfang).",
+   "codequalitaet": "4 PHPUnit-Dateien, 7 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 22/22 PHP-Dateien, Lizenzdatei: keine, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). Funktional überlappt gapfill mit multianswer und gapselect/ddwtos, ist aber deutlich einfacher zu erstellen (Wörter in eckigen Klammern).",
+   "entscheidung": "B",
+   "begruendung": "Kostenlos, GPL, 5.0 bis 5.3, aktiv (Commit 2026-11-13), null_provider (speichert keine personenbezogenen Daten außerhalb der Question-Engine), CI und Tests, keine CDN-Verweise. Mehrwert für Kursautorinnen (P03): schnellere Lückentext-Erstellung als Cloze-Syntax.",
+   "story_ids": [
+    "US-E06-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL v3 or later, kompatibel mit Paketlizenz GPL-3.0; keine Drittbibliotheken.",
+   "upstream_option": "Kein Fork. Barrierefreiheitsbefunde (Drag-and-drop) als Issues/PRs an den Maintainer; Mitarbeit an Übersetzung de über AMOS.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "qtype_wordselect",
+   "name": "Word Select",
+   "kategorie": "Fragetyp",
+   "installationen": {
+    "wert": 1692,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner marcusgreen (Marcus Green) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-07",
+    "letzter_commit": "2026-10-16",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft; Auswahl einzelner Wörter im Fließtext ist für Screenreader potenziell schwierig (Annahme).",
+   "performance": "Nicht gemessen; Fragetyp wirkt nur beim Rendern und Bewerten einzelner Fragen, keine Hintergrundlast erkennbar (Annahme aus Codeumfang).",
+   "codequalitaet": "2 PHPUnit-Dateien, 9 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 19/19 PHP-Dateien, Lizenzdatei: keine, requires 2025031400 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). Keine direkte Kernentsprechung (Wörter im Text markieren), ähnliche Didaktik mit multichoice oder gapselect möglich.",
+   "entscheidung": "D",
+   "begruendung": "Technisch bündelbar (5.0 bis 5.3, aktiv, null_provider, CI), aber keine Story verlangt den Fragetyp; Barrierefreiheit unklar. Schlanke Suite bevorzugt. Nachrüstung durch Kunden möglich.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Bei Kundennachfrage später als B prüfen; dann A11y-Befunde upstream melden.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qtype_ddmatch",
+   "name": "Drag-and-Drop Matching",
+   "kategorie": "Fragetyp",
+   "installationen": {
+    "wert": 3355,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner dualcube (DualCube) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-09-03",
+    "letzter_commit": "2026-09-03",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft; Drag-and-drop-Zuordnung ohne belegte Tastaturalternative (Annahme).",
+   "performance": "Nicht gemessen; Fragetyp wirkt nur beim Rendern und Bewerten einzelner Fragen, keine Hintergrundlast erkennbar (Annahme aus Codeumfang).",
+   "codequalitaet": "4 PHPUnit-Dateien, 5 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 17/17 PHP-Dateien, Lizenzdatei: keine, requires 2025041400 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). Kern match (Zuordnung per Dropdown) deckt die Funktion ab, barrierearmer als Drag-and-drop.",
+   "entscheidung": "A",
+   "begruendung": "Kern-Fragetyp match reicht funktional; ddmatch unterstützt laut API nur 5.0 bis 5.2. Kein Mehrwert, der zusätzliche A11y-Risiken rechtfertigt.",
+   "story_ids": [
+    "US-E06-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine Aktion; Kern-match per Theme besser gestalten.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qtype_matrix",
+   "name": "Matrix question",
+   "kategorie": "Fragetyp",
+   "installationen": {
+    "wert": 1949,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner ndunand (Maintainer laut Repo, Person nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2025-10-27",
+    "letzter_commit": "2026-06-03",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft; Tabellenlayout mit Radio/Checkbox-Gruppen braucht korrekte Tabellenköpfe für Screenreader (Annahme).",
+   "performance": "Nicht gemessen; Fragetyp wirkt nur beim Rendern und Bewerten einzelner Fragen, keine Hintergrundlast erkennbar (Annahme aus Codeumfang).",
+   "codequalitaet": "10 PHPUnit-Dateien, 3 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 32/35 PHP-Dateien, Lizenzdatei: keine, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). Kein Kernfragetyp für Matrix/Kprim (mehrere Aussagen richtig/falsch in einer Tabelle); im DACH-Raum (Schweiz, Hochschulen) verbreitetes Prüfungsformat (Annahme).",
+   "entscheidung": "C",
+   "begruendung": "Fachlich relevant (Kprim), Privacy null_provider, Tests und CI vorhanden, aber laut API nur 5.0 und 5.1 unterstützt, letztes Release 2025-10-27. Kriterium aktuelle Versionen nicht erfüllt. Statt Nachbau: Upstream-Beitrag (Tests und Freigabe für 5.2/5.3), danach Bündelung als B.",
+   "story_ids": [
+    "US-E06-005"
+   ],
+   "aufwand_pt": 4,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Bei Beitrag: Code unter GPL v3 or later beim Maintainer; keine eigene Lizenzpflicht.",
+   "upstream_option": "Zusammenarbeit mit Maintainer klar besser als Fork: PR für 5.2/5.3 (moodle-plugin-ci-Matrix), danach Bündelung. Aufwand 4 PT ist Schätzung.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "qtype_stack",
+   "name": "STACK",
+   "kategorie": "Fragetyp (MINT)",
+   "installationen": {
+    "wert": 2478,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner maths (STACK-Projekt, u. a. Chris Sangwin, Tim Hunt) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-16",
+    "letzter_commit": "2026-10-23",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, Lizenzdatei GPL-3.0 im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft; Formeleingabe mit Validierungsvorschau, MathJax-Ausgabe; Screenreader-Tauglichkeit der Eingabe ungeprüft (Annahme).",
+   "performance": "Benötigt CAS-Server Maxima (Plattformoptionen linux, server, server-proxy laut settings.php); jede Bewertung ruft Maxima auf, daher eigener skalierbarer Dienst (z. B. GoeMaxima-Container) im DE-Hosting nötig (Annahme zum Betrieb).",
+   "codequalitaet": "151 PHPUnit-Dateien, 24 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 495/497 PHP-Dateien, Lizenzdatei: ja, requires 2022041900, Drittbibliotheken: JSXGraph (GNU LGPL or MIT License); PEGJS autogenerated PHP files (MIT License); Sortable (MIT License); API vendor files (MIT License); Ace Editor (BSD 3-Clause License), CDN-Verweise: cdn.jsdelivr, cdnjs.cloudflare, ajax.googleapis, maxcdn, bootstrapcdn, Inline-Skripte in 1 Templates (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). Kern calculated/numerical prüft nur Zahlen, keine algebraische Äquivalenz; kein Kern-CAS.",
+   "entscheidung": "B",
+   "begruendung": "Kostenlos, GPL, 5.0 bis 5.3, aktiv, umfangreiche Tests (151 PHPUnit, 24 Behat) und CI, null_provider. CDN-Verweise (cdn.jsdelivr, cdnjs) nur für JSXGraph/Sortable, wenn Autorinnen ausdrücklich eine CDN-Version wählen; Standard ist 'local' (jsxgraph.block.php, parsons.block.php). Ergänzung Prüfung 2026-11-14 (Code-Klon): Im Laufzeitpfad lädt vle_specific.php (stack_get_mathjax_url) MathJax über die Kerneinstellung filter_mathjaxloader/httpsurl und fällt ohne Einstellung auf https://cdn.jsdelivr.net/npm/mathjax@3.2.2 zurück; der Kern-Standard für httpsurl ist selbst ein CDN (siehe offene_punkte). Weitere CDN-Verweise liegen im Ordner api/ (eigenständige STACK-API, nicht Moodle-Laufzeit). Behebbar: MathJax lokal ausliefern und httpsurl als Forced Setting setzen, api/ beim Paketbau ausschließen, CDN-Optionen im jsxgraph- und parsons-Block per Content-Security-Policy und Autorenrichtlinie sperren. Nur als optionales MINT-Paket wegen Maxima-Betriebsaufwand.",
+   "story_ids": [
+    "US-E06-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL v3 or later; Drittbibliotheken JSXGraph (LGPL/MIT), Sortable, PEGJS, Ace (BSD/MIT) GPL-kompatibel; Maxima ist GPL und läuft als separater Dienst.",
+   "upstream_option": "Kein Fork. Option als PR: Admin-Schalter, der CDN-Versionen im jsxgraph- und parsons-Block sperrt. Kooperation mit STACK-Projekt (EU-Hochschulnetzwerk) sinnvoll.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "qtype_formulas",
+   "name": "Formulas question type",
+   "kategorie": "Fragetyp (MINT)",
+   "installationen": {
+    "wert": 2320,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner FormulasQuestion (u. a. Philipp Imhof) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-08",
+    "letzter_commit": "2026-10-08",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft; formularbasierte Eingabe mit Einheiten (Annahme: ähnlich Kern numerical).",
+   "performance": "Nicht gemessen; Fragetyp wirkt nur beim Rendern und Bewerten einzelner Fragen, keine Hintergrundlast erkennbar (Annahme aus Codeumfang).",
+   "codequalitaet": "21 PHPUnit-Dateien, 16 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 61/61 PHP-Dateien, Lizenzdatei: keine, requires 2024100700, Drittbibliotheken: Tabulator (MIT) (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). Kern calculated deckt zufällige Zahlenwerte, aber keine mehrteiligen Antworten mit Einheiten.",
+   "entscheidung": "B",
+   "begruendung": "Kostenlos, GPL, 5.0 bis 5.3, aktiv, 21 PHPUnit und 16 Behat, CI, null_provider, keine CDN-Verweise, Tabulator (MIT) lokal. Ergänzt das MINT-Paket ohne externen Dienst.",
+   "story_ids": [
+    "US-E06-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL v3 or later, Tabulator MIT, kompatibel.",
+   "upstream_option": "Kein Fork; deutsche Sprachpakete über AMOS beitragen.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "qtype_coderunner",
+   "name": "CodeRunner",
+   "kategorie": "Fragetyp (Programmierung)",
+   "installationen": {
+    "wert": 4694,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner trampgeek (Richard Lobb, University of Canterbury) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-05-30",
+    "letzter_commit": "2026-11-02",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, Lizenzdatei GPL-3.0 im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE in WebSearch gefunden (nicht verifiziert). Datenschutzbefund: Standard-Jobe-Host ist jobe2.cosc.canterbury.ac.nz (Neuseeland, classes/constants.php), Lernenden-Code würde ohne Umkonfiguration ins Drittland gesendet.",
+    "quelle": "Evidenz-Klon 2026-11-14 (classes/constants.php, settings.php); WebSearch 2026-11-14 https://www.vulncheck.com/advisories/vpl-for-moodle-before-5.0.0-reflected-xss-via-similarity-diff-php-filename (nur VPL-Treffer)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft; Ace-Codeeditor ist für Screenreader eingeschränkt, Textarea-Fallback vorhanden (Annahme).",
+   "performance": "Benötigt Jobe-Sandbox-Server für Codeausführung; Last skaliert mit Testläufen (Annahme).",
+   "codequalitaet": "28 PHPUnit-Dateien, 35 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 104/104 PHP-Dateien, Lizenzdatei: ja, requires 2023100900, Drittbibliotheken: Twig (BSD 3-Clause); Ace (BSD 3-Clause), CDN-Verweise: cdn.jsdelivr, cdnjs.cloudflare, maxcdn (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). Kein Kernfragetyp führt Code aus.",
+   "entscheidung": "B",
+   "begruendung": "Kostenlos, GPL, aktiv (Commit 2026-11-02), Tests und CI, null_provider. Laut API bisher 5.0 bis 5.2 (5.3 fehlt). CDN-Verweise nur in scripts/ und site/ (Doku, Analyse-Skripte) sowie als Snippet-Text in ace/snippets/html.js und liquid.js (Vorlagentext für Lernende, wird nicht geladen), nicht im Laufzeitpfad (Prüfung Code-Klon 2026-11-14); behebbar durch Ausschluss beim Paketbau. Bedingungen: eigener Jobe-Server in DE, jobe_host per Forced Setting, Freigabe für 5.3 abwarten.",
+   "story_ids": [
+    "US-E06-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL v3 or later; Twig und Ace (BSD-3-Clause) kompatibel; Jobe-Server (MIT) separat betrieben.",
+   "upstream_option": "Kein Fork. 5.3-Tests ggf. per PR unterstützen; Vorschlag an Maintainer, Standard-Jobe-Host leer zu lassen statt Universitätsserver.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "qbehaviour_adaptive_adapted_for_coderunner",
+   "name": "Adaptive adapted for CodeRunner",
+   "kategorie": "Frageverhalten",
+   "installationen": {
+    "wert": 4730,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner trampgeek (Richard Lobb) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-05-31",
+    "letzter_commit": "2026-09-29",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Kein eigenes UI (Verhalten), keine Einschätzung nötig.",
+   "performance": "Vernachlässigbar (6 PHP-Dateien).",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 6/6 PHP-Dateien, Lizenzdatei: keine, requires 2022041900 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern hat qbehaviour adaptive und adaptivenopenalty; CodeRunner setzt diese Variante voraus.",
+   "entscheidung": "B",
+   "begruendung": "Pflichtabhängigkeit von qtype_coderunner, gleicher Maintainer, null_provider, GPL-Header 6/6. Keine Tests im eigenen Repo. Nur zusammen mit CodeRunner bündeln.",
+   "story_ids": [
+    "US-E06-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "GPL v3 or later.",
+   "upstream_option": "Kein Fork; mit CodeRunner gekoppelt.",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "qtype_essayautograde",
+   "name": "Essay (auto-grade)",
+   "kategorie": "Fragetyp",
+   "installationen": {
+    "wert": 1843,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner gbateson (Gordon Bateson) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2025-05-09",
+    "letzter_commit": "2025-10-30",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen; Fragetyp wirkt nur beim Rendern und Bewerten einzelner Fragen, keine Hintergrundlast erkennbar (Annahme aus Codeumfang).",
+   "codequalitaet": "4 PHPUnit-Dateien, 6 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 20/20 PHP-Dateien, Lizenzdatei: keine, requires 2015111600 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). Kern essay mit manueller Bewertung.",
+   "entscheidung": "D",
+   "begruendung": "Nur 5.0 und 5.1, letztes Release 2025-05-09. Automatische Notenvergabe für Freitexte widerspricht dem Phase-1-Grundsatz Mensch entscheidet (automatische Benotung als Won't). Kern essay reicht.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qtype_oumultiresponse",
+   "name": "OU multiple response",
+   "kategorie": "Fragetyp",
+   "installationen": {
+    "wert": 1616,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner moodleou (The Open University) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2025-07-29",
+    "letzter_commit": "2025-07-15",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen; Fragetyp wirkt nur beim Rendern und Bewerten einzelner Fragen, keine Hintergrundlast erkennbar (Annahme aus Codeumfang).",
+   "codequalitaet": "4 PHPUnit-Dateien, 6 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 21/21 PHP-Dateien, Lizenzdatei: keine, requires 2024042200 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). Kern multichoice mit mehreren richtigen Antworten deckt die Funktion ab.",
+   "entscheidung": "A",
+   "begruendung": "Laut API nur 5.0; Kern multichoice (Mehrfachauswahl) reicht.",
+   "story_ids": [
+    "US-E06-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qtype_pmatch",
+   "name": "Pattern match",
+   "kategorie": "Fragetyp",
+   "installationen": {
+    "wert": 1601,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner moodleou (The Open University) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2025-07-17",
+    "letzter_commit": "2025-07-17",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen; Fragetyp wirkt nur beim Rendern und Bewerten einzelner Fragen, keine Hintergrundlast erkennbar (Annahme aus Codeumfang).",
+   "codequalitaet": "11 PHPUnit-Dateien, 12 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 61/61 PHP-Dateien, Lizenzdatei: keine, requires 2024042200 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). Kern shortanswer mit Platzhaltern deckt einfache Fälle ab.",
+   "entscheidung": "A",
+   "begruendung": "Laut API nur 5.0, letzter Commit 2025-07-17; Kern shortanswer reicht für die Stories.",
+   "story_ids": [
+    "US-E06-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qtype_combined",
+   "name": "Combined",
+   "kategorie": "Fragetyp",
+   "installationen": {
+    "wert": 1357,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner moodleou (The Open University) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2025-07-17",
+    "letzter_commit": "2025-07-11",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen; Fragetyp wirkt nur beim Rendern und Bewerten einzelner Fragen, keine Hintergrundlast erkennbar (Annahme aus Codeumfang).",
+   "codequalitaet": "5 PHPUnit-Dateien, 7 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 32/32 PHP-Dateien, Lizenzdatei: keine, requires 2024042200 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). Kern multianswer (Cloze) kombiniert ebenfalls Teilfragen.",
+   "entscheidung": "A",
+   "begruendung": "Laut API nur 5.0; Kern multianswer, unterstützt durch tiny_cloze, reicht.",
+   "story_ids": [
+    "US-E06-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qtype_recordrtc",
+   "name": "Record audio/video question type",
+   "kategorie": "Fragetyp",
+   "installationen": {
+    "wert": 1367,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner moodleou (The Open University) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2025-10-03",
+    "letzter_commit": "2025-10-03",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Medienaufnahmen erhöhen Speicherbedarf (Annahme).",
+   "codequalitaet": "6 PHPUnit-Dateien, 7 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 30/30 PHP-Dateien, Lizenzdatei: keine, requires 2024042200, Drittbibliotheken: lamejs (LGPL); EBML (MIT) (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). Kern essay mit Editor und tiny_recordrtc (Kern) erlaubt Audio/Video-Antworten.",
+   "entscheidung": "A",
+   "begruendung": "Laut API nur 5.0; Kern essay plus tiny_recordrtc reicht.",
+   "story_ids": [
+    "US-E06-004"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qtype_geogebra",
+   "name": "GeoGebra",
+   "kategorie": "Fragetyp (MINT)",
+   "installationen": {
+    "wert": 1391,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner bycs-lp (ByCS, Bayern) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-01",
+    "letzter_commit": "2026-10-01",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft; interaktive Applets sind für Screenreader nur eingeschränkt zugänglich (Annahme).",
+   "performance": "Lädt GeoGebra-Applet von geogebra.org (amd/src/ggbq.js: 'https://www.geogebra.org/apps/deployggb.js', ggbq.js: cdn.geogebra.org).",
+   "codequalitaet": "4 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 98/98 PHP-Dateien, Lizenzdatei: keine, requires 2018051702 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). Kein Kern-Äquivalent.",
+   "entscheidung": "D",
+   "begruendung": "Laufzeitabhängigkeit von externen Servern geogebra.org/cdn.geogebra.org verletzt Regel keine externen CDNs; zudem GeoGebra-Apps-Lizenz nicht GPL (nicht verifiziert). Nur 5.0 bis 5.2.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Bei Bedarf Gespräch mit ByCS über Self-Hosting-Option des Applets; ohne das kein Einsatz.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tiny_cloze",
+   "name": "Cloze question editor",
+   "kategorie": "Editor (Fragenerstellung)",
+   "installationen": {
+    "wert": 2344,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner srobotta (Stephan Robotta) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-06",
+    "letzter_commit": "2026-10-06",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, Lizenzdatei GPL-3.0 im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft; TinyMCE-Dialog nach Kernmuster, 9 Behat-Features (Annahme: Tastaturbedienung über Kern-Modal).",
+   "performance": "Nur im Editor der Frage aktiv, keine Laufzeitlast für Lernende (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 9 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 8/8 PHP-Dateien, Lizenzdatei: ja, requires 2023100900 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern multianswer verlangt manuelle Cloze-Syntax; Kern-TinyMCE hat keinen Cloze-Dialog.",
+   "entscheidung": "B",
+   "begruendung": "Kostenlos, GPL, 5.0 bis 5.3, aktiv, null_provider, Behat und CI, keine CDN-Verweise. Senkt die Hürde für Lückentextfragen erheblich (P03, Selbsttest-Preset).",
+   "story_ids": [
+    "US-E06-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "GPL v3 or later.",
+   "upstream_option": "Kein Fork; deutsche Strings über AMOS, A11y-Befunde upstream.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz"
+  },
+  {
+   "komponente": "atto_cloze",
+   "name": "Cloze editor (Atto)",
+   "kategorie": "Editor (Fragenerstellung)",
+   "installationen": {
+    "wert": 2745,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner dthies (Daniel Thies) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-04-13",
+    "letzter_commit": "2026-09-23",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, Lizenzdatei GPL-3.0 im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht bewertet.",
+   "performance": "Nicht bewertet.",
+   "codequalitaet": "0 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 4/4 PHP-Dateien, Lizenzdatei: ja, requires 2023041800 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Atto ist im Kerninventar 5.3.1 nicht mehr enthalten (kein lib/editor/atto in kern-plugins-moodle-5.3.1.txt); Nachfolger tiny_cloze.",
+   "entscheidung": "D",
+   "begruendung": "Setzt Atto-Editor voraus, der nicht Teil von Moodle 5.3 ist. Funktion über tiny_cloze abgedeckt.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qtype_wq",
+   "name": "Wiris Quizzes Commons question type",
+   "kategorie": "Fragetyp (MINT, Wiris-Familie)",
+   "installationen": {
+    "wert": 2255,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner wiris (WIRIS / Maths for More) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-09-02",
+    "letzter_commit": "2026-10-08",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "Plugin-Code GPL v3 or later, aber Dienst WirisQuizzes kostenpflichtig: laut Sekundärquellen nutzerbasierte Lizenz, Preis auf Anfrage, keine Gratisversion (https://www.trustradius.com/products/wirisquizzes/pricing , https://www.capterra.com/p/237631/WirisQuizzes/ , Abruf 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE gefunden (nicht verifiziert). Datenfluss: Standard-Dienste unter www.wiris.net (qtype_wq/settings.php), Fragen- und Antwortdaten werden an externen Dienst gesendet.",
+    "quelle": "Evidenz-Klon 2026-11-14; WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Abhängig von Antwortzeiten des externen Wiris-Dienstes (Annahme).",
+   "codequalitaet": "1 PHPUnit-Dateien, 16 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 34/39 PHP-Dateien, Lizenzdatei: keine, requires 2024100700, Drittbibliotheken: WirisQuizzes generic integration (GPL) (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). MINT-Funktion alternativ über STACK/Formulas (beide ohne externen Dienst).",
+   "entscheidung": "D",
+   "begruendung": "Plugin selbst kostenlos und GPL, aber nur mit kostenpflichtiger WirisQuizzes-Lizenz und externem Dienst (wiris.net) nutzbar: verstößt gegen keine proprietären/kostenpflichtigen Abhängigkeiten bündeln und keine externen Dienste ab Werk. Kunden mit eigener Lizenz können selbst installieren.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine; Alternative STACK und Formulas.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "local_wirisquizzes",
+   "name": "WirisQuizzes",
+   "kategorie": "Fragetyp (MINT, Wiris-Familie)",
+   "installationen": {
+    "wert": 1602,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner wiris (WIRIS / Maths for More) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-09-02",
+    "letzter_commit": "2026-10-01",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "Plugin-Code GPL v3 or later, aber Dienst WirisQuizzes kostenpflichtig: laut Sekundärquellen nutzerbasierte Lizenz, Preis auf Anfrage, keine Gratisversion (https://www.trustradius.com/products/wirisquizzes/pricing , https://www.capterra.com/p/237631/WirisQuizzes/ , Abruf 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE gefunden (nicht verifiziert). Datenfluss: Standard-Dienste unter www.wiris.net (qtype_wq/settings.php), Fragen- und Antwortdaten werden an externen Dienst gesendet.",
+    "quelle": "Evidenz-Klon 2026-11-14; WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Abhängig von Antwortzeiten des externen Wiris-Dienstes (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 3/3 PHP-Dateien, Lizenzdatei: keine, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). MINT-Funktion alternativ über STACK/Formulas (beide ohne externen Dienst).",
+   "entscheidung": "D",
+   "begruendung": "Plugin selbst kostenlos und GPL, aber nur mit kostenpflichtiger WirisQuizzes-Lizenz und externem Dienst (wiris.net) nutzbar: verstößt gegen keine proprietären/kostenpflichtigen Abhängigkeiten bündeln und keine externen Dienste ab Werk. Kunden mit eigener Lizenz können selbst installieren.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine; Alternative STACK und Formulas.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qtype_multichoicewiris",
+   "name": "Wiris Quizzes Multi Choice",
+   "kategorie": "Fragetyp (MINT, Wiris-Familie)",
+   "installationen": {
+    "wert": 2029,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner wiris (WIRIS / Maths for More) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-09-02",
+    "letzter_commit": "2026-10-01",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "Plugin-Code GPL v3 or later, aber Dienst WirisQuizzes kostenpflichtig: laut Sekundärquellen nutzerbasierte Lizenz, Preis auf Anfrage, keine Gratisversion (https://www.trustradius.com/products/wirisquizzes/pricing , https://www.capterra.com/p/237631/WirisQuizzes/ , Abruf 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE gefunden (nicht verifiziert). Datenfluss: Standard-Dienste unter www.wiris.net (qtype_wq/settings.php), Fragen- und Antwortdaten werden an externen Dienst gesendet.",
+    "quelle": "Evidenz-Klon 2026-11-14; WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Abhängig von Antwortzeiten des externen Wiris-Dienstes (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 18/18 PHP-Dateien, Lizenzdatei: keine, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). MINT-Funktion alternativ über STACK/Formulas (beide ohne externen Dienst).",
+   "entscheidung": "D",
+   "begruendung": "Plugin selbst kostenlos und GPL, aber nur mit kostenpflichtiger WirisQuizzes-Lizenz und externem Dienst (wiris.net) nutzbar: verstößt gegen keine proprietären/kostenpflichtigen Abhängigkeiten bündeln und keine externen Dienste ab Werk. Kunden mit eigener Lizenz können selbst installieren.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine; Alternative STACK und Formulas.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qtype_shortanswerwiris",
+   "name": "Wiris Quizzes Short-Answer",
+   "kategorie": "Fragetyp (MINT, Wiris-Familie)",
+   "installationen": {
+    "wert": 1999,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner wiris (WIRIS / Maths for More) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-09-02",
+    "letzter_commit": "2026-10-08",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "Plugin-Code GPL v3 or later, aber Dienst WirisQuizzes kostenpflichtig: laut Sekundärquellen nutzerbasierte Lizenz, Preis auf Anfrage, keine Gratisversion (https://www.trustradius.com/products/wirisquizzes/pricing , https://www.capterra.com/p/237631/WirisQuizzes/ , Abruf 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE gefunden (nicht verifiziert). Datenfluss: Standard-Dienste unter www.wiris.net (qtype_wq/settings.php), Fragen- und Antwortdaten werden an externen Dienst gesendet.",
+    "quelle": "Evidenz-Klon 2026-11-14; WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Abhängig von Antwortzeiten des externen Wiris-Dienstes (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 19/19 PHP-Dateien, Lizenzdatei: keine, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). MINT-Funktion alternativ über STACK/Formulas (beide ohne externen Dienst).",
+   "entscheidung": "D",
+   "begruendung": "Plugin selbst kostenlos und GPL, aber nur mit kostenpflichtiger WirisQuizzes-Lizenz und externem Dienst (wiris.net) nutzbar: verstößt gegen keine proprietären/kostenpflichtigen Abhängigkeiten bündeln und keine externen Dienste ab Werk. Kunden mit eigener Lizenz können selbst installieren.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine; Alternative STACK und Formulas.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qtype_multianswerwiris",
+   "name": "Wiris Quizzes Embedded answer (Cloze)",
+   "kategorie": "Fragetyp (MINT, Wiris-Familie)",
+   "installationen": {
+    "wert": 1970,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner wiris (WIRIS / Maths for More) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-09-02",
+    "letzter_commit": "2026-10-08",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "Plugin-Code GPL v3 or later, aber Dienst WirisQuizzes kostenpflichtig: laut Sekundärquellen nutzerbasierte Lizenz, Preis auf Anfrage, keine Gratisversion (https://www.trustradius.com/products/wirisquizzes/pricing , https://www.capterra.com/p/237631/WirisQuizzes/ , Abruf 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE gefunden (nicht verifiziert). Datenfluss: Standard-Dienste unter www.wiris.net (qtype_wq/settings.php), Fragen- und Antwortdaten werden an externen Dienst gesendet.",
+    "quelle": "Evidenz-Klon 2026-11-14; WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Abhängig von Antwortzeiten des externen Wiris-Dienstes (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 18/18 PHP-Dateien, Lizenzdatei: keine, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). MINT-Funktion alternativ über STACK/Formulas (beide ohne externen Dienst).",
+   "entscheidung": "D",
+   "begruendung": "Plugin selbst kostenlos und GPL, aber nur mit kostenpflichtiger WirisQuizzes-Lizenz und externem Dienst (wiris.net) nutzbar: verstößt gegen keine proprietären/kostenpflichtigen Abhängigkeiten bündeln und keine externen Dienste ab Werk. Kunden mit eigener Lizenz können selbst installieren.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine; Alternative STACK und Formulas.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qtype_truefalsewiris",
+   "name": "Wiris Quizzes True/False",
+   "kategorie": "Fragetyp (MINT, Wiris-Familie)",
+   "installationen": {
+    "wert": 1944,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner wiris (WIRIS / Maths for More) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-09-02",
+    "letzter_commit": "2026-10-01",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "Plugin-Code GPL v3 or later, aber Dienst WirisQuizzes kostenpflichtig: laut Sekundärquellen nutzerbasierte Lizenz, Preis auf Anfrage, keine Gratisversion (https://www.trustradius.com/products/wirisquizzes/pricing , https://www.capterra.com/p/237631/WirisQuizzes/ , Abruf 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE gefunden (nicht verifiziert). Datenfluss: Standard-Dienste unter www.wiris.net (qtype_wq/settings.php), Fragen- und Antwortdaten werden an externen Dienst gesendet.",
+    "quelle": "Evidenz-Klon 2026-11-14; WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Abhängig von Antwortzeiten des externen Wiris-Dienstes (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 18/18 PHP-Dateien, Lizenzdatei: keine, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). MINT-Funktion alternativ über STACK/Formulas (beide ohne externen Dienst).",
+   "entscheidung": "D",
+   "begruendung": "Plugin selbst kostenlos und GPL, aber nur mit kostenpflichtiger WirisQuizzes-Lizenz und externem Dienst (wiris.net) nutzbar: verstößt gegen keine proprietären/kostenpflichtigen Abhängigkeiten bündeln und keine externen Dienste ab Werk. Kunden mit eigener Lizenz können selbst installieren.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine; Alternative STACK und Formulas.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qtype_matchwiris",
+   "name": "Wiris Quizzes Matching",
+   "kategorie": "Fragetyp (MINT, Wiris-Familie)",
+   "installationen": {
+    "wert": 1940,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner wiris (WIRIS / Maths for More) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-09-02",
+    "letzter_commit": "2026-10-01",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "Plugin-Code GPL v3 or later, aber Dienst WirisQuizzes kostenpflichtig: laut Sekundärquellen nutzerbasierte Lizenz, Preis auf Anfrage, keine Gratisversion (https://www.trustradius.com/products/wirisquizzes/pricing , https://www.capterra.com/p/237631/WirisQuizzes/ , Abruf 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE gefunden (nicht verifiziert). Datenfluss: Standard-Dienste unter www.wiris.net (qtype_wq/settings.php), Fragen- und Antwortdaten werden an externen Dienst gesendet.",
+    "quelle": "Evidenz-Klon 2026-11-14; WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Abhängig von Antwortzeiten des externen Wiris-Dienstes (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 17/17 PHP-Dateien, Lizenzdatei: keine, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). MINT-Funktion alternativ über STACK/Formulas (beide ohne externen Dienst).",
+   "entscheidung": "D",
+   "begruendung": "Plugin selbst kostenlos und GPL, aber nur mit kostenpflichtiger WirisQuizzes-Lizenz und externem Dienst (wiris.net) nutzbar: verstößt gegen keine proprietären/kostenpflichtigen Abhängigkeiten bündeln und keine externen Dienste ab Werk. Kunden mit eigener Lizenz können selbst installieren.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine; Alternative STACK und Formulas.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qtype_essaywiris",
+   "name": "Wiris Quizzes Essay",
+   "kategorie": "Fragetyp (MINT, Wiris-Familie)",
+   "installationen": {
+    "wert": 1927,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner wiris (WIRIS / Maths for More) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-09-02",
+    "letzter_commit": "2026-10-08",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "Plugin-Code GPL v3 or later, aber Dienst WirisQuizzes kostenpflichtig: laut Sekundärquellen nutzerbasierte Lizenz, Preis auf Anfrage, keine Gratisversion (https://www.trustradius.com/products/wirisquizzes/pricing , https://www.capterra.com/p/237631/WirisQuizzes/ , Abruf 2026-11-14)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine CVE gefunden (nicht verifiziert). Datenfluss: Standard-Dienste unter www.wiris.net (qtype_wq/settings.php), Fragen- und Antwortdaten werden an externen Dienst gesendet.",
+    "quelle": "Evidenz-Klon 2026-11-14; WebSearch 2026-11-14"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Abhängig von Antwortzeiten des externen Wiris-Dienstes (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 18/18 PHP-Dateien, Lizenzdatei: keine, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern 5.3.1 enthält 18 Fragetypen (inkl. missingtype), u. a. multichoice, truefalse, match, shortanswer, numerical, calculated (3 Varianten), essay, multianswer (Lückentext/Cloze), gapselect, ddwtos, ddimageortext, ddmarker, ordering, randomsamatch (kern-plugins-moodle-5.3.1.txt). MINT-Funktion alternativ über STACK/Formulas (beide ohne externen Dienst).",
+   "entscheidung": "D",
+   "begruendung": "Plugin selbst kostenlos und GPL, aber nur mit kostenpflichtiger WirisQuizzes-Lizenz und externem Dienst (wiris.net) nutzbar: verstößt gegen keine proprietären/kostenpflichtigen Abhängigkeiten bündeln und keine externen Dienste ab Werk. Kunden mit eigener Lizenz können selbst installieren.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine; Alternative STACK und Formulas.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qformat_wordtable",
+   "name": "Microsoft Word File Import/Export (Question Format)",
+   "kategorie": "Import-Format",
+   "installationen": {
+    "wert": 4368,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner ecampbell (Eoin Campbell) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2025-04-23",
+    "letzter_commit": "2025-04-24",
+    "bewertung": "verwaist"
+   },
+   "versionen_5x": [
+    "5.0"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Kein Lernenden-UI; nicht bewertet.",
+   "performance": "Import einmalig, nicht relevant.",
+   "codequalitaet": "1 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 8/8 PHP-Dateien, Lizenzdatei: keine, requires 2023041800 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern-Formate: aiken, gift, xml, xhtml, multianswer, missingword, blackboard_six (kern-plugins-moodle-5.3.1.txt). Kein Word-Import.",
+   "entscheidung": "D",
+   "begruendung": "Laut API nur 5.0, letztes Release 2025-04-23, letzter Commit 2025-04-24: aktuelle Versionen nicht unterstützt. Kein Story-Bedarf (Story verlangt QTI).",
+   "story_ids": [
+    "US-E06-011"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Bei Nachfrage Maintainer für 5.2/5.3-Release unterstützen statt Fork.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qformat_h5p",
+   "name": "H5P content types (Question Format)",
+   "kategorie": "Import-Format",
+   "installationen": {
+    "wert": 4071,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner dthies (Daniel Thies) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-09-21",
+    "letzter_commit": "2026-09-21",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, Lizenzdatei GPL-3.0 im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Kein Lernenden-UI.",
+   "performance": "Import einmalig.",
+   "codequalitaet": "0 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 18/18 PHP-Dateien, Lizenzdatei: ja, requires 2018051700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern hat keinen Import von H5P-Inhalten in die Fragensammlung; H5P selbst ist Kern (mod_h5pactivity).",
+   "entscheidung": "D",
+   "begruendung": "Technisch bündelbar (5.0 bis 5.3, aktiv, null_provider, CI, Lizenzdatei GPL-3.0, keine CDN-Verweise). Aber keine Story verlangt H5P-Import in die Fragensammlung: US-E06-011 und US-E17-006 verlangen QTI 2.1/3.0, nicht H5P. Gleiche Regel wie bei mod_vpl und qbank_importasversion (fachlich passend, ohne Story: D). Kandidat für R2, falls eine Migrations-Story für H5P-Quizze ergänzt wird. (Korrektur Prüfung 2026-11-14, vorher B.)",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "GPL v3 or later.",
+   "upstream_option": "Kein Fork.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "qbank_importasversion",
+   "name": "Import question as new version",
+   "kategorie": "Fragensammlung",
+   "installationen": {
+    "wert": 1383,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner maths (Tim Hunt u. a.) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-11-03",
+    "letzter_commit": "2026-11-03",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, Lizenzdatei GPL-3.0 im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Admin-/Autoren-UI nach Kernmuster (Annahme).",
+   "performance": "Nicht relevant.",
+   "codequalitaet": "3 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 12/12 PHP-Dateien, Lizenzdatei: ja, requires 2022041900 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern hat Fragenversionierung (qbank_history), aber Import erzeugt immer neue Fragen.",
+   "entscheidung": "D",
+   "begruendung": "Technisch bündelbar (5.0 bis 5.3, aktiv, null_provider, CI), jedoch keine Story mit diesem Bedarf. Kandidat für spätere Aufnahme.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Funktion wäre als Kernbeitrag sinnvoll; Beobachten.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "filter_embedquestion",
+   "name": "Embed questions",
+   "kategorie": "Filter (Fragen in Inhalten)",
+   "installationen": {
+    "wert": 1410,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner moodleou (The Open University) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-06-25",
+    "letzter_commit": "2026-06-25",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft; rendert Kernfragen in iframes, Titel der iframes prüfen (Annahme).",
+   "performance": "Jede eingebettete Frage startet eine Frageninstanz; bei vielen Fragen je Seite Last prüfen (Annahme).",
+   "codequalitaet": "8 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 45/45 PHP-Dateien, Lizenzdatei: keine, requires 2025100600 (Evidenz-Skript 2026-11-14); version.php: requires 2025100600 (Moodle 5.1), supported [501, 502] (Code-Klon, Prüfung 2026-11-14).",
+   "kern_ueberschneidung": "Kern: Fragen nur in mod_quiz/mod_lesson; keine Einbettung in Textseiten.",
+   "entscheidung": "B",
+   "begruendung": "Kostenlos, GPL, 5.0 bis 5.2, Pflege durch Open University (Commit 2026-06-25), null_provider, Tests und CI. Unterstützt formative Checks direkt im Lerninhalt (Selbsttest-Didaktik). Bedingung: 5.3-Freigabe vor Aufnahme prüfen. Ergänzung Prüfung 2026-11-14: Der aktuelle Code (version.php) hat requires 2025100600 (Moodle 5.1) und supported [501, 502]; 5.0 ist laut API nur über ein älteres Release abgedeckt. Für 5.0-Instanzen muss ein anderer Release-Stand gebündelt werden. Korrektur 2026-11-23: Der Privacy Provider ist vollständig (metadata); die frühere Angabe null_provider beruhte auf einem Erkennungsfehler im Evidenz-Skript (Wort nur im Kommentar). Entscheidung unverändert, die übrigen Gründe tragen.",
+   "story_ids": [
+    "US-E06-005"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL v3 or later.",
+   "upstream_option": "Kein Fork; 5.3-Tests beim Maintainer anfragen oder per PR beitragen.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs"
+  },
+  {
+   "komponente": "mod_studentquiz",
+   "name": "StudentQuiz",
+   "kategorie": "Aktivität (Peer-Fragen)",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Repo-Owner studentquiz (Community, u. a. HSR/OST Schweiz) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-03-13",
+    "letzter_commit": "2026-09-24",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, Lizenzdatei GPL-3.0 im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "18 PHPUnit-Dateien, 23 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 110/110 PHP-Dateien, Lizenzdatei: ja, requires 2024042200 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kein Kernmodul, in dem Lernende Fragen erstellen und bewerten.",
+   "entscheidung": "D",
+   "begruendung": "Laut API nur 5.0 und 5.1, letztes Release 2026-03-13; aktuelle Versionen nicht unterstützt. Rangliste/Punkte von Lernenden fällt unter ADR-0007 (personenbezogene Auswertungen). Keine Story.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Bei späterem Bedarf Maintainer bei 5.2/5.3 unterstützen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_hotpot",
+   "name": "HotPot",
+   "kategorie": "Aktivität (Legacy-Quiz)",
+   "installationen": {
+    "wert": 4284,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner gbateson (Gordon Bateson) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-11-12",
+    "letzter_commit": "2026-11-12",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft; Hot-Potatoes-Ausgaben sind Legacy-HTML (Annahme).",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "2 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 408/408 PHP-Dateien, Lizenzdatei: keine, requires 2010112400 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern mod_quiz und mod_h5pactivity decken interaktive Übungen ab.",
+   "entscheidung": "A",
+   "begruendung": "Kern reicht; Plugin dient vor allem dem Import alter Hot-Potatoes-Dateien. requires 2010112400, wenige Tests (2 PHPUnit, 1 Behat), keine CI.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_realtimequiz",
+   "name": "Realtime Quiz",
+   "kategorie": "Aktivität (Live-Quiz)",
+   "installationen": {
+    "wert": 1414,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner davosmith (Davo Smith) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-09-25",
+    "letzter_commit": "2026-09-25",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft; Zeitdruck im Live-Quiz kollidiert mit WCAG 2.2.1 (Timing Adjustable), falls nicht abschaltbar (Annahme).",
+   "performance": "Polling während Live-Sitzungen (Annahme).",
+   "codequalitaet": "1 PHPUnit-Dateien, 3 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 29/29 PHP-Dateien, Lizenzdatei: keine, requires 2022112800 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kein Live-Quiz im Kern.",
+   "entscheidung": "D",
+   "begruendung": "Bündelbar (5.0 bis 5.3, metadata-Privacy, CI), aber keine Story; Zeitdruck-Design A11y-kritisch. Nicht im Standardpaket.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_offlinequiz",
+   "name": "Offline Quiz",
+   "kategorie": "Aktivität (Papierklausur)",
+   "installationen": {
+    "wert": 2208,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner academic-moodle-cooperation (AMC, österreichische Hochschulen) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-08-04",
+    "letzter_commit": "2026-10-01",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, Lizenzdatei GPL-3.0 im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft; Papierbögen außerhalb des Systems, Online-Teil nach Kernmuster (Annahme).",
+   "performance": "Scan-Auswertung per Cron; bei großen Klausuren Last prüfen (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 20 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 173/174 PHP-Dateien, Lizenzdatei: ja, requires 2026042000, Drittbibliotheken: PHPOffice (LGPL); jquery (MIT), Inline-Skripte in 2 Templates (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kein Kernmodul für papierbasierte Klausuren mit Scan-Auswertung.",
+   "entscheidung": "D",
+   "begruendung": "Fachlich interessant für Hochschulen, aber keine Story; nur 5.0 bis 5.2; jQuery gebündelt und 2 Templates mit Inline-Skripten (CSP-Konflikt). Nicht im Standardpaket.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Bei Hochschulnachfrage Kooperation mit AMC (EU-Maintainer) prüfen, Inline-Skripte per PR in AMD-Module überführen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "gradereport_quizanalytics",
+   "name": "Quiz Analytics",
+   "kategorie": "Bericht",
+   "installationen": {
+    "wert": 1597,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner dualcube (DualCube) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-09-03",
+    "letzter_commit": "2026-09-03",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft; Chart.js-Diagramme ohne belegte Textalternative (Annahme).",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "1 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 14/14 PHP-Dateien, Lizenzdatei: keine, requires 2025041400, Drittbibliotheken: Chart.js (MIT); DataTables (MIT) (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern quiz_statistics, quiz_overview, quiz_responses und qbank_statistics liefern Fragen- und Testanalyse.",
+   "entscheidung": "A",
+   "begruendung": "Kernberichte reichen; zusätzliche personenbezogene Vergleichsdiagramme fallen unter ADR-0007. Nur 5.0 bis 5.2.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "assignfeedback_structured",
+   "name": "Structured feedback",
+   "kategorie": "Abgabe-Feedback",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Repo-Owner lucisgit (Lancaster University) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2025-10-31",
+    "letzter_commit": "2026-06-03",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht relevant.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 13/13 PHP-Dateien, Lizenzdatei: keine, requires 2025041400 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern gradingform_guide (Bewertungsleitfaden) bietet Kriterien mit Kommentarfeldern und 'Frequently used comments' (gradingform_guide.php, Branch MOODLE_503_STABLE, geprüft 2026-11-14).",
+   "entscheidung": "A",
+   "begruendung": "Kern-Bewertungsleitfaden deckt strukturiertes Feedback ab; Plugin nur 5.0 bis 5.2, keine Tests.",
+   "story_ids": [
+    "US-E06-002",
+    "US-E06-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "gradingform_btec",
+   "name": "BTEC marking",
+   "kategorie": "Bewertungsmethode",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Repo-Owner marcusgreen (Marcus Green) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-08",
+    "letzter_commit": "2026-10-08",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht relevant.",
+   "codequalitaet": "1 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 16/16 PHP-Dateien, Lizenzdatei: keine, requires 2025031400 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern gradingform_rubric und gradingform_guide.",
+   "entscheidung": "D",
+   "begruendung": "Auf britisches BTEC-Notensystem zugeschnitten, ohne DACH-Bezug; Kernraster reicht.",
+   "story_ids": [
+    "US-E06-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "gradingform_checklist",
+   "name": "Checklist (grading form)",
+   "kategorie": "Bewertungsmethode",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Repo-Owner moodlerooms (heute Anthology/Open LMS) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-02",
+    "letzter_commit": "2026-01-13",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "fehlt",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht relevant.",
+   "codequalitaet": "3 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 36/37 PHP-Dateien, Lizenzdatei: keine, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern gradingform_rubric/guide.",
+   "entscheidung": "D",
+   "begruendung": "Privacy Provider fehlt (Evidenz-Skript), 5.0 nicht unterstützt (nur 5.1 bis 5.3), keine CI. Ausschlusskriterium Privacy API.",
+   "story_ids": [
+    "US-E06-003"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "tiny_snippet",
+   "name": "Snippet for TinyMCE",
+   "kategorie": "Editor (Feedback-Bausteine)",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Repo-Owner justinhunt (Justin Hunt, Poodll) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-28",
+    "letzter_commit": "2026-10-28",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Nicht geprüft; Einfügedialog nach TinyMCE-Kernmuster (Annahme).",
+   "performance": "Nur im Editor aktiv.",
+   "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 11/11 PHP-Dateien, Lizenzdatei: keine, requires 2023100900 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: 'Frequently used comments' im Bewertungsleitfaden und Kommentarbank in assignfeedback_editpdf (comments_quick_list.php); keine allgemeinen Textbausteine im Editor.",
+   "entscheidung": "D",
+   "begruendung": "Fakt (Code-Klon github.com/justinhunt/moodle-tiny_snippet, Prüfung 2026-11-14): Bausteine werden nur in den Admin-Einstellungen gepflegt (settings.php mit admin_settingpage, classes/snippettable.php, classes/snippetpresets.php), Capabilities nur tiny/snippet:visible und tiny/snippet:use, keine Nutzer- oder Kurstabellen, Privacy null_provider. Damit sind AK1 (Lehrender legt eigene Bausteine an) und AK2 (persönliche Bausteine für den Kurs freigeben, Ko-Lehrende nutzen ohne Änderungsrecht) von US-E06-002 nicht erfüllbar. Keine Tests. Daher kein Bündeln; Abdeckung über neu:tiny_feedbackbausteine (C). (Korrektur Prüfung 2026-11-14, vorher B unter Vorbehalt.)",
+   "story_ids": [
+    "US-E06-002"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "GPL v3 or later.",
+   "upstream_option": "Vor Eigenentwicklung beim Maintainer anfragen, ob nutzer- und kursbezogene Bausteine als Beitrag willkommen sind. Das wäre ein grundlegender Umbau (eigene Tabellen, Privacy Provider metadata statt null_provider), daher Annahme durch Maintainer unsicher; Fallback neu:tiny_feedbackbausteine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "report_myfeedback",
+   "name": "My Feedback",
+   "kategorie": "Bericht (Feedback-Übersicht)",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Repo-Owner uclmoodle (University College London) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-05-12",
+    "letzter_commit": "2025-10-26",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Bericht über alle Kurse; bei vielen Kursen Abfragelast (Annahme).",
+   "codequalitaet": "0 PHPUnit-Dateien, 4 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 37/37 PHP-Dateien, Lizenzdatei: keine, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern gradereport_overview zeigt Noten je Kurs, aber kein kursübergreifendes Feedback mit Neu-Markierung.",
+   "entscheidung": "D",
+   "begruendung": "Fachlich nahe an US-E06-007, aber laut API keine 5.x-Unterstützung (max. 4.5), keine PHPUnit-Tests. Kriterium Versionen nicht erfüllt. Funktion wird über neu:local_meinfeedback abgedeckt.",
+   "story_ids": [
+    "US-E06-007"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Vor Eigenentwicklung Kontakt zu UCL: Wenn Portierung auf 5.x geplant ist, Mitarbeit statt Nachbau.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_questionnaire",
+   "name": "Questionnaire",
+   "kategorie": "Aktivität (Umfrage)",
+   "installationen": {
+    "wert": 17336,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner PoetOS (Mike Churchward) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-11-12",
+    "letzter_commit": "2026-11-12",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, Lizenzdatei GPL-3.0 im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft; formularbasiert (Annahme).",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "86 PHPUnit-Dateien, 45 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 240/240 PHP-Dateien, Lizenzdatei: ja, requires 2025041400, Drittbibliotheken: RGraph (MIT) (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern mod_feedback bietet anonyme Umfragen, Vorlagen und Auswertung (Basis für US-E06-013).",
+   "entscheidung": "A",
+   "begruendung": "Plugin wäre bündelbar (5.0 bis 5.3, aktiv, 86 PHPUnit, 45 Behat, metadata-Privacy, RGraph MIT), aber Kern mod_feedback reicht für die anonyme Kursevaluation laut Story-Hinweis. Doppelte Umfragemodule erhöhen Pflege- und Schulungsaufwand.",
+   "story_ids": [
+    "US-E06-013"
+   ],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Bei Kundenbedarf an Verzweigungslogik als B nachprüfen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "plagiarism_turnitin",
+   "name": "Turnitin plagiarism plugin",
+   "kategorie": "Plagiat",
+   "installationen": {
+    "wert": 3053,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Turnitin LLC (USA), Repo-Owner turnitin",
+   "pflege": {
+    "letztes_release": "2026-07-29",
+    "letzter_commit": "2026-11-12",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, Lizenzdatei GPL-3.0 im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE gefunden; CVE-2023-34831 betrifft Turnitins LTI-Tool, nicht dieses Plugin (Sekundärquelle).",
+    "quelle": "https://recordedfuture.com/vulnerability-database/CVE-2023-34831 (WebSearch 2026-11-14)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Asynchrone Übertragung per Cron (Annahme).",
+   "codequalitaet": "9 PHPUnit-Dateien, 11 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 68/68 PHP-Dateien, Lizenzdatei: ja, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern stellt Plagiarism API bereit, aber keinen Prüfdienst.",
+   "entscheidung": "D",
+   "begruendung": "Story US-E06-012 ist Won't: Übertragung von Prüfungsleistungen an Anbieter außerhalb der EU. Zudem kostenpflichtiger Turnitin-Vertrag nötig.",
+   "story_ids": [
+    "US-E06-012"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine; Core Plagiarism API bleibt für kundenseitig beauftragte EU-Anbieter offen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_turnitintooltwo",
+   "name": "Turnitin Assignment 2",
+   "kategorie": "Plagiat",
+   "installationen": {
+    "wert": 2163,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=6",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Turnitin LLC (USA), Repo-Owner turnitin",
+   "pflege": {
+    "letztes_release": "2026-10-28",
+    "letzter_commit": "2026-10-27",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische CVE gefunden (nicht verifiziert).",
+    "quelle": "WebSearch 2026-11-14"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "12 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 69/99 PHP-Dateien, Lizenzdatei: keine, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Eigenes Aufgabenmodul parallel zu Kern mod_assign.",
+   "entscheidung": "D",
+   "begruendung": "Wie plagiarism_turnitin: Drittlandtransfer (Won't US-E06-012), kostenpflichtiger Dienst; zusätzlich 5.0 nicht unterstützt, nur 69/99 PHP-Dateien mit GPL-Header.",
+   "story_ids": [
+    "US-E06-012"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "plagiarism_compilatio",
+   "name": "Compilatio Plagiarism and AI Content Detector",
+   "kategorie": "Plagiat (EU-Anbieter)",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Compilatio (Frankreich), Repo-Owner compilatio (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-09-29",
+    "letzter_commit": "2026-09-29",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Asynchron (Annahme).",
+   "codequalitaet": "3 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 63/63 PHP-Dateien, Lizenzdatei: keine, requires 2024100700, CDN-Verweise: cdnjs.cloudflare (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern stellt Plagiarism API bereit.",
+   "entscheidung": "D",
+   "begruendung": "EU-Anbieter (Frankreich, Annahme aus Firmensitz laut Website-Domain, nicht verifiziert), Plugin GPL und 5.0 bis 5.3 mit metadata-Privacy; aber kostenpflichtiger Dienst (app.compilatio.net, classes/compilatio/api.php), enthält KI-Inhaltserkennung (Konflikt mit Won't US-E27-013) und lädt bootstrap-table von cdnjs in admin_tab_statistics.php. Nicht bündeln; Kunden mit eigenem Vertrag können es selbst aktivieren (Liste geprüfter EU-Anbieter in Doku).",
+   "story_ids": [
+    "US-E06-012",
+    "US-E27-013"
+   ],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Für Kunden-Option: CDN-Verweis per PR durch lokale Ressource ersetzen; KI-Erkennung abschaltbar dokumentieren.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "plagiarism_strike",
+   "name": "StrikePlagiarism",
+   "kategorie": "Plagiat (EU-Anbieter)",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Repo-Owner sebsoft (Bitbucket) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-19",
+    "letzter_commit": "2018-09-06",
+    "bewertung": "verwaist"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "1 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 68/68 PHP-Dateien, Lizenzdatei: keine, requires 2015111600, Drittbibliotheken: Strikeplagiarism (GPL) (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern stellt Plagiarism API bereit.",
+   "entscheidung": "D",
+   "begruendung": "Kostenpflichtiger Dienst; geklonter Bitbucket-Stand mit letztem Commit 2018-09-06 und requires 2015111600 passt nicht zum API-Release 2026-10-19 (Quellcode des aktuellen Release nicht verifiziert).",
+   "story_ids": [
+    "US-E06-012"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "quizaccess_proctoring",
+   "name": "Proctoring for Moodle",
+   "kategorie": "Prüfungsaufsicht (Proctoring)",
+   "installationen": {
+    "wert": 2285,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner eLearning-BS23 (Brain Station 23) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-05-11",
+    "letzter_commit": "2025-07-18",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, Lizenzdatei GPL-3.0 im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht bewertet.",
+   "performance": "Kamerabilder und Gesichtserkennung (SSD MobileNet) im Browser.",
+   "codequalitaet": "2 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 31/31 PHP-Dateien, Lizenzdatei: ja, requires 2023100900, Drittbibliotheken: Lightbox2 (MIT); SSD MobileNet V1 (Shard 1) (Apache-2.0); SSD MobileNet V1 (Shard 2) (Apache-2.0) (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern quizaccess_seb (Safe Exam Browser) für gesicherte Prüfungsumgebung.",
+   "entscheidung": "D",
+   "begruendung": "Proctoring ist nach Phase 1 verboten (US-E27-010 Won't, Ausschlussliste EU AI Act/Emotionserkennung, Biometrie). Ausschluss unabhängig von Codequalität.",
+   "story_ids": [
+    "US-E27-010"
+   ],
+   "aufwand_pt": null,
+   "risiko": "hoch",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Keine.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "quizaccess_sebversion",
+   "name": "Enforce minimum version for Safe Exam Browser",
+   "kategorie": "Testzugangsregel",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Repo-Owner PhilippImhof (Philipp Imhof) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-06",
+    "letzter_commit": "2026-10-06",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, Lizenzdatei GPL-3.0 im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Kein eigenes Lernenden-UI außer Hinweis (Annahme).",
+   "performance": "Vernachlässigbar.",
+   "codequalitaet": "2 PHPUnit-Dateien, 5 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 11/11 PHP-Dateien, Lizenzdatei: ja, requires 2024100400 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern quizaccess_seb deckt Safe Exam Browser ab, ohne Mindestversion.",
+   "entscheidung": "D",
+   "begruendung": "Bündelbar (5.0 bis 5.3, null_provider, CI), aber keine Story; Kern-SEB reicht für MVP.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Funktion wäre als Kernbeitrag zu quizaccess_seb sinnvoll.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "quizaccess_wifiresilience",
+   "name": "Quiz Wifi Resilience Mode",
+   "kategorie": "Testzugangsregel",
+   "installationen": {
+    "wert": null,
+    "quelle": "nicht in Marketplace-Top-192 (popularitaet.json); moodle.org/plugins/stats.php gesperrt",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Repo-Owner ethz-let (ETH Zürich) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-07-28",
+    "letzter_commit": "2026-11-09",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Trefferlisten u. a. https://osv.dev/vulnerability/CVE-2024-43425 , https://cve.circl.lu/vuln/CVE-2024-43425 , https://www.tenable.com/plugins/was/114767 ohne Plugin-Bezug)"
+   },
+   "privacy_api": "fehlt",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Service Worker und lokale Speicherung im Browser.",
+   "codequalitaet": "1 PHPUnit-Dateien, 9 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 34/34 PHP-Dateien, Lizenzdatei: keine, requires 2023100900, Drittbibliotheken: localForage (Apache); JSEncrypt (MIT); Workbox SW (Apache); Stanford Javascript Crypto Library (GPL) (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern hat Autosave im Test, aber keinen Offline-Modus.",
+   "entscheidung": "D",
+   "begruendung": "Privacy Provider fehlt (Ausschlusskriterium), keine CI, nur 5.0 bis 5.2.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Bei Bedarf Privacy Provider per PR bei ETH beitragen.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "mod_vpl",
+   "name": "Virtual Programming Lab",
+   "kategorie": "Aktivität (Programmierung)",
+   "installationen": {
+    "wert": 2605,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace"
+   },
+   "maintainer": "Repo-Owner jcrodriguez-dis (Juan Carlos Rodríguez-del-Pino, Universidad de Las Palmas de Gran Canaria) (Personenzuordnung aus Fachwissen, nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-14",
+    "letzter_commit": "2026-11-11",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern, Lizenzdatei GPL-3.0 im Repo",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Reflected XSS in similarity/diff.php in Versionen vor 5.0.0 (Parameter filename1/filename2), behoben ab 5.0.0 (Sekundärquelle). Aktuelle Version höher (API 2026-11-14).",
+    "quelle": "https://www.vulncheck.com/advisories/vpl-for-moodle-before-5.0.0-reflected-xss-via-similarity-diff-php-filename (WebSearch 2026-11-14)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft; Ace-Editor, Terminal (xterm.js) und VNC-Ansicht (noVNC) sind für Screenreader stark eingeschränkt (Annahme).",
+   "performance": "Benötigt separate VPL-Jail-Server für Ausführung und Bewertung (Annahme zum Betrieb).",
+   "codequalitaet": "68 PHPUnit-Dateien, 17 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 340/340 PHP-Dateien, Lizenzdatei: ja, requires 2022112800, Drittbibliotheken: noVNC: VNC client web application (MPL); Xterm.js - An xterm emulator web application (MIT); Ace (Ajax.org Cloud9 Editor) (BSD); js-xss (JavaScript XSS filter) (MIT); marked (JavaScript Markdown parser) (MIT); ACE (Ajax.org Cloud9 Editor) (BSD); noVNC: HTML5 VNC Client (MPL); term.js - an xterm emulator (MIT); inflate.js, unzip.js (MIT); Blockly (Apache); JS-Interpreter (Apache), CDN-Verweise: cdnjs.cloudflare, fonts.googleapis (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kein Kernmodul für Programmieraufgaben mit Ausführung.",
+   "entscheidung": "D",
+   "begruendung": "Code- und Pflegebefund gut (5.0 bis 5.3, 68 PHPUnit, 17 Behat, CI, metadata-Privacy, Lizenzdatei GPL-3.0; Google-Fonts-Verweis nur als Kommentar in noVNC base.css). Aber keine Story, Überschneidung mit CodeRunner, eigene Jail-Infrastruktur und viele Drittbibliotheken (noVNC MPL, xterm.js, Blockly Apache-2.0). Nicht im Standardpaket; bei Hochschulnachfrage als Alternative zu CodeRunner prüfen.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Bei späterer Aufnahme kein Fork; Mitarbeit an A11y des Editors upstream.",
+   "mvp": false,
+   "feature_flag_ebene": "n/a"
+  },
+  {
+   "komponente": "neu:local_meinfeedback",
+   "name": "Mein Feedback (kursübergreifende Feedback-Übersicht)",
+   "kategorie": "Bewertung/Feedback",
+   "installationen": {
+    "wert": "n/a",
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security Review, sesskey- und Capability-Prüfung nach US-E19-003 vor Release geplant.",
+    "quelle": "Empfehlung"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Ziel WCAG 2.2 AA, axe-core-Schritte in Behat (US-E18-010) und manueller Screenreader-Test (Empfehlung).",
+   "performance": "Ziel: nur Core-APIs, MUC-Cache, keine Abfragen je Kurs in Schleifen (Empfehlung).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+   "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; nur GPL-kompatible Abhängigkeiten (US-E29-003).",
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz",
+   "entscheidung": "C",
+   "kern_ueberschneidung": "Kern gradereport_overview (Noten je Kurs) und Grades API/Assign-API liefern Daten, aber keine kursübergreifende chronologische Feedbackliste mit Neu-Markierung im Benutzermenü.",
+   "begruendung": "Must/MVP-Story US-E06-007, auch Grundlage für App-Sicht US-E04-011. report_myfeedback hat keine 5.x-Unterstützung. Liest nur über Core-APIs, respektiert verborgene Noten. Aufwand 12 PT (Schätzung) inkl. Web-Service für die App.",
+   "story_ids": [
+    "US-E06-007",
+    "US-E04-011"
+   ],
+   "aufwand_pt": 12,
+   "upstream_option": "Vor Start mit UCL (report_myfeedback) klären, ob eine gemeinsame 5.x-Version möglich ist; sonst eigenes Plugin, später Vorschlag als Kernfunktion im Tracker."
+  },
+  {
+   "komponente": "neu:local_assessmentpresets",
+   "name": "Bewertungs-Presets (Selbsttest, Prüfung, Peer-Feedback, Kursevaluation, Rastervorlagen)",
+   "kategorie": "Bewertung/Presets",
+   "installationen": {
+    "wert": "n/a",
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security Review, sesskey- und Capability-Prüfung nach US-E19-003 vor Release geplant.",
+    "quelle": "Empfehlung"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Ziel WCAG 2.2 AA, axe-core-Schritte in Behat (US-E18-010) und manueller Screenreader-Test (Empfehlung).",
+   "performance": "Ziel: nur Core-APIs, MUC-Cache, keine Abfragen je Kurs in Schleifen (Empfehlung).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+   "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; nur GPL-kompatible Abhängigkeiten (US-E29-003).",
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "mvp": true,
+   "feature_flag_ebene": "Kategorie",
+   "entscheidung": "C",
+   "kern_ueberschneidung": "Alle Zielfunktionen sind Kern: mod_quiz mit Verhalten Sofortige Rückmeldung, mod_assign Blind Marking und Marker Allocation, mod_workshop mit geplanten Phasenwechseln (workshopallocation_scheduled), mod_feedback anonym, gradingform_rubric mit geteilten Vorlagen. Es fehlen vorkonfigurierte Aktivitätsvorlagen in der Aktivitätsauswahl.",
+   "begruendung": "Must/MVP US-E06-003 (3 Rastervorlagen) und US-E06-005 (Selbsttest-Preset), Should US-E06-008, US-E06-013, Could US-E06-006. Reine Konfiguration über Core-APIs, kein neues Aktivitätsmodul. Aufwand 10 PT (Schätzung), sofern der Builder aus K01 (neu:local_builder) den Vorlagenmechanismus bereitstellt; sonst plus 5 PT.",
+   "story_ids": [
+    "US-E06-003",
+    "US-E06-005",
+    "US-E06-006",
+    "US-E06-008",
+    "US-E06-013"
+   ],
+   "aufwand_pt": 10,
+   "upstream_option": "Kern-Admin-Presets (tool_admin_presets) und Standard-Aktivitätseinstellungen nutzen; Aktivitätsvorlagen als generischer Kernbeitrag vorschlagen (MDL-Issue), Rastervorlagen als Inhalt (CC BY) veröffentlichen."
+  },
+  {
+   "komponente": "neu:theme_bewertungsansicht",
+   "name": "Theme-Overrides Bewertungsansicht und Bewertungsbuch",
+   "kategorie": "Bewertung/Theme",
+   "installationen": {
+    "wert": "n/a",
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security Review, sesskey- und Capability-Prüfung nach US-E19-003 vor Release geplant.",
+    "quelle": "Empfehlung"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Ziel WCAG 2.2 AA, axe-core-Schritte in Behat (US-E18-010) und manueller Screenreader-Test (Empfehlung).",
+   "performance": "Ziel: nur Core-APIs, MUC-Cache, keine Abfragen je Kurs in Schleifen (Empfehlung).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+   "lizenzfolgen": "Teil des Themes unter GPL-3.0-or-later.",
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "mvp": true,
+   "feature_flag_ebene": "n/a",
+   "entscheidung": "C",
+   "kern_ueberschneidung": "Kern mod_assign Bewertungsansicht (Speichern und nächste, PDF-Ansicht), Zusammenfassung und Filter, gradereport_grader mit fixierter Kopfzeile und Export (ods, txt, xls, xml).",
+   "begruendung": "Must/MVP US-E06-001 und US-E06-009, Should R2 US-E06-010. Kern liefert Funktion; Lücken sind Darstellung (Zähler mit gefilterten Links, Layout 13 Zoll, Tab-Reihenfolge, Ungespeichert-Warnung). Umsetzung als Mustache/SCSS-Overrides im Boost-Child-Theme, Clean Core. Aufwand 8 PT (Schätzung). XLSX-Export (AK2 US-E06-010) ist Kern gradeexport_xls (Format xlsx, Annahme). Privacy: Das Produkt-Theme (Boost-Child) implementiert einen null_provider, da die Overrides keine personenbezogenen Daten speichern (Korrektur Prüfung 2026-11-14, vorher 'Kern').",
+   "story_ids": [
+    "US-E06-001",
+    "US-E06-009",
+    "US-E06-010"
+   ],
+   "aufwand_pt": 8,
+   "upstream_option": "A11y-Mängel der Bewertungsansicht (Tab-Reihenfolge, Screenreader-Ansage im Bewerterbericht) zuerst als Kern-Issues/Patches melden, Theme-Override nur als Übergang."
+  },
+  {
+   "komponente": "neu:local_nachteilsausgleich",
+   "name": "Nachteilsausgleich für Tests und Abgaben",
+   "kategorie": "Bewertung/Barrierefreiheit",
+   "installationen": {
+    "wert": "n/a",
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security Review, sesskey- und Capability-Prüfung nach US-E19-003 vor Release geplant.",
+    "quelle": "Empfehlung"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Ziel WCAG 2.2 AA, axe-core-Schritte in Behat (US-E18-010) und manueller Screenreader-Test (Empfehlung).",
+   "performance": "Ziel: nur Core-APIs, MUC-Cache, keine Abfragen je Kurs in Schleifen (Empfehlung).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+   "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; nur GPL-kompatible Abhängigkeiten (US-E29-003).",
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs",
+   "entscheidung": "C",
+   "kern_ueberschneidung": "Kern: Nutzer-Überschreibungen in mod_quiz (override_manager, Branch MOODLE_503_STABLE) und mod_assign; keine kursweite Regel, die automatisch auf alle Aktivitäten wirkt.",
+   "begruendung": "Should/R2 US-E06-014; kein Plugin im Verzeichnis gefunden (Suche nach accommodation, extratime, override in plugin-verzeichnis.tsv ohne Treffer). Schreibt ausschließlich Kern-Überschreibungen per Event-Observer, speichert keine Begründung (Art. 9 DSGVO). Aufwand 12 PT (Schätzung).",
+   "story_ids": [
+    "US-E06-014"
+   ],
+   "aufwand_pt": 12,
+   "upstream_option": "Funktion ist generisch und für Hochschulen breit nützlich: als eigenständiges Plugin im Moodle-Verzeichnis veröffentlichen und langfristig als Kernfunktion vorschlagen."
+  },
+  {
+   "komponente": "neu:tiny_feedbackbausteine",
+   "name": "Feedback-Bausteine (TinyMCE)",
+   "kategorie": "Editor (Feedback-Bausteine)",
+   "installationen": {
+    "wert": "n/a",
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security Review, sesskey- und Capability-Prüfung nach US-E19-003 vor Release geplant.",
+    "quelle": "Empfehlung"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Ziel WCAG 2.2 AA, axe-core-Schritte in Behat (US-E18-010) und manueller Screenreader-Test (Empfehlung).",
+   "performance": "Ziel: nur Core-APIs, MUC-Cache, keine Abfragen je Kurs in Schleifen (Empfehlung).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+   "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; nur GPL-kompatible Abhängigkeiten (US-E29-003).",
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs",
+   "entscheidung": "C",
+   "kern_ueberschneidung": "Kern: 'Frequently used comments' in gradingform_guide und Kommentarbank in assignfeedback_editpdf, beide nur innerhalb ihres Werkzeugs; keine allgemeinen, nutzer- oder kursbezogenen Textbausteine im TinyMCE-Feedbackfeld.",
+   "begruendung": "Should/R2 US-E06-002. tiny_snippet erfüllt AK1/AK2 nicht (nur Admin-Bausteine, siehe dort). Umsetzung als tiny_-Plugin laut Story-Hinweis: eigene Tabelle für Bausteine je Nutzer mit Freigabe auf Kursebene (lesen ohne Ändern für Ko-Lehrende), Einfügen in höchstens 2 Klicks, vorbefüllte Bausteine nach Muster 'Stärke, nächster Schritt, Ressource', Feature-Flag (AK3). Privacy Provider metadata (Bausteine sind Inhalte der Lehrenden), Backup/Restore der Kursfreigabe. Aufwand 8 PT (Schätzung; bisherige Fallback-Schätzung 6 PT erhöht wegen Privacy Provider, Freigabelogik und Behat-Tests).",
+   "story_ids": [
+    "US-E06-002"
+   ],
+   "aufwand_pt": 8,
+   "upstream_option": "Zuerst Anfrage an Maintainer von tiny_snippet (Erweiterung um Nutzerbausteine); wenn abgelehnt, eigenes generisches Plugin im Moodle-Verzeichnis veröffentlichen. Langfristig Vorschlag an Kern, die Kommentarbank von editpdf als allgemeinen Dienst für alle Feedbackfelder bereitzustellen."
+  },
+  {
+   "komponente": "neu:qformat_qti",
+   "name": "QTI-2.1/3.0-Import (und Export für E17)",
+   "kategorie": "Import-Format",
+   "installationen": {
+    "wert": "n/a",
+    "quelle": "Eigenentwicklung",
+    "datum": "2026-11-14",
+    "art": "nicht verifiziert"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL-3.0-or-later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Neuentwicklung; Security Review, sesskey- und Capability-Prüfung nach US-E19-003 vor Release geplant.",
+    "quelle": "Empfehlung"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Ziel WCAG 2.2 AA, axe-core-Schritte in Behat (US-E18-010) und manueller Screenreader-Test (Empfehlung).",
+   "performance": "Ziel: nur Core-APIs, MUC-Cache, keine Abfragen je Kurs in Schleifen (Empfehlung).",
+   "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+   "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; nur GPL-kompatible Abhängigkeiten (US-E29-003).",
+   "risiko": "mittel",
+   "mehrwert": "mittel",
+   "mvp": false,
+   "feature_flag_ebene": "Instanz",
+   "entscheidung": "C",
+   "kern_ueberschneidung": "Kern-Fragenformate: aiken, gift, xml, xhtml, multianswer, missingword, blackboard_six. Kein QTI.",
+   "begruendung": "Could/R2 US-E06-011 und Should/R2 US-E17-006 (K10 verweist für QTI ausdrücklich auf diesen Eintrag); im API-Verzeichnis kein qformat mit QTI (grep qti in plugin-verzeichnis.tsv ohne Treffer, Prüfung 2026-11-14 bestätigt). US-E17-006 verlangt QTI 2.1 und 3.0, die Typen Single Choice, Multiple Choice, Lückentext und Zuordnung mit Punkten und Feedback, Export und verlustfreien Re-Import (AK3). Aufwand 25 PT (Schätzung): Import 2.1 und 3.0 mit vier Typen und Bericht ca. 17 PT, Export mit Round-Trip-Tests ca. 8 PT. (Korrektur Prüfung 2026-11-14: vorher 15 PT nur für Import ohne QTI 3.0 und ohne Zuordnung, obwohl US-E17-006 zugeordnet war.)",
+   "story_ids": [
+    "US-E06-011",
+    "US-E17-006"
+   ],
+   "aufwand_pt": 25,
+   "upstream_option": "Als offenes qformat im Moodle-Verzeichnis veröffentlichen; Kooperation mit Hochschulverbünden (z. B. ONYX/QTI-Nutzern im DACH-Raum) suchen. Bewertung vor Start, ob ein bestehendes Nicht-Verzeichnis-Projekt auf GitHub existiert (nicht geprüft)."
+  },
+  {
+   "komponente": "mod_journal",
+   "name": "Journal",
+   "kategorie": "Reflexion und Bewertung",
+   "installationen": {
+    "wert": 3750,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace (über popularitaet.json, Rang 66)"
+   },
+   "maintainer": "Organisation elearningsoftware (laut Repo, Person nicht verifiziert)",
+   "pflege": {
+    "letztes_release": "2026-10-24 (5.5.0 (Build: 2026102401), API 2026-11-14)",
+    "letzter_commit": "2026-10-26 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "aktiv"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (68/68 PHP-Dateien), Lizenzdatei: keine",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Sammelsuche nach Plugin-Namen; Treffer nur Kern-Advisories, u. a. https://www.tenable.com/plugins/was/114719 , https://feedly.com/cve/vendors/moodle)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "19 PHPUnit-Dateien, 15 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 68/68 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2022041900 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: mod_assign mit Online-Text, mod_forum, Kompetenz-Lernpläne mit Kommentaren. Kein persönliches, fortlaufendes Journal mit Lehrendenfeedback als eigene Aktivität.",
+   "entscheidung": "D",
+   "begruendung": "Erfüllt formal alle B-Kriterien (kostenlos, 5.0 bis 5.3, aktiv, Privacy metadata, CI, Tests, keine CDN-Verweise). Keine Must/MVP-Story; Reflexion (US-E07-012, Should R2) ist im Kern über Lernplan-Kommentare und mod_assign Online-Text abbildbar (K06 core_competency).",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "niedrig",
+   "mehrwert": "mittel",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Zu R2 mit US-E07-012 erneut prüfen; bei Aufnahme als B ohne Fork bündeln.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs",
+   "nachtrag": "Vollständigkeitsprüfung 2026-11-14: fehlte trotz Popularitätsliste (Rang 66)"
+  },
+  {
+   "komponente": "mod_publication",
+   "name": "Student folder",
+   "kategorie": "Abgaben (Studierendenordner)",
+   "installationen": {
+    "wert": 2611,
+    "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+    "datum": "2026-11-14 (Datenstand 2026-10)",
+    "art": "Primärquelle Moodle Marketplace (über popularitaet.json, Rang 106)"
+   },
+   "maintainer": "Academic Moodle Cooperation (laut Repo)",
+   "pflege": {
+    "letztes_release": "2026-08-11 (v5.2.0, API 2026-11-14)",
+    "letzter_commit": "2026-08-10 (Evidenz-Skript 2026-11-14)",
+    "bewertung": "eingeschränkt"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later laut Dateiheadern (62/62 PHP-Dateien), Lizenzdatei: keine",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+    "quelle": "WebSearch 2026-11-14 (Sammelsuche nach Plugin-Namen; Treffer nur Kern-Advisories, u. a. https://www.tenable.com/plugins/was/114719 , https://feedly.com/cve/vendors/moodle)"
+   },
+   "privacy_api": "metadata",
+   "barrierefreiheit": "Nicht geprüft.",
+   "performance": "Nicht gemessen.",
+   "codequalitaet": "2 PHPUnit-Dateien, 3 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 62/62 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2026042000 (Evidenz-Skript 2026-11-14).",
+   "kern_ueberschneidung": "Kern: mod_assign, mod_folder, mod_data, mod_workshop. Veröffentlichung von Abgaben für den Kurs fehlt als eigene Funktion.",
+   "entscheidung": "D",
+   "begruendung": "Unterstützt laut API nur 5.0 bis 5.2, nicht 5.3 LTS; Kriterium aktuelle Versionen nicht erfüllt. Keine Story verlangt Veröffentlichung von Abgaben an Mitlernende.",
+   "story_ids": [],
+   "aufwand_pt": null,
+   "risiko": "mittel",
+   "mehrwert": "niedrig",
+   "lizenzfolgen": "Keine, da nicht gebündelt.",
+   "upstream_option": "Maintainer (AMC) zu 5.3-Release kontaktieren; erneute Prüfung bei Kundenbedarf.",
+   "mvp": false,
+   "feature_flag_ebene": "Kurs",
+   "nachtrag": "Vollständigkeitsprüfung 2026-11-14: fehlte trotz Popularitätsliste (Rang 106)"
+  },
+  {
+   "komponente": "neu:local_notenschema",
+   "name": "Assistent für Notenschema und Gewichtung",
+   "kategorie": "Bewertung (Eigenentwicklung)",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": null,
+    "art": "n/a"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "geplant"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Eigenentwicklung, Security-Review nach Release-Prozess (E19/E23).",
+    "quelle": "n/a"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Schritt-Ansage, Tabellenköpfe, Tastaturbedienung laut AK4.",
+   "performance": "Vorschau rechnet nur Beispielwerte; Zählung betroffener Teilnehmender per SQL, unkritisch (Annahme).",
+   "codequalitaet": "Geplant: PHPUnit, Behat mit axe-core-Schritten, moodle-plugin-ci für 5.0 bis 5.3 (Annahme).",
+   "kern_ueberschneidung": "Kern: Bewertungsbuch-Einrichtung mit Kategorien, Aggregationsarten und Gewichten (Natural als Standard). Kein geführter Assistent mit Vorschau der Endnotenberechnung. In K04 kein passendes Drittplugin bewertet.",
+   "entscheidung": "C",
+   "begruendung": "Must-MVP-Story ohne Abdeckung. Schreibt ausschließlich über die Core Grades API, keine eigene Datenhaltung; Vorschau mit fiktiven Werten, Abgleich mit Kernberechnung (Toleranz 0,01).",
+   "story_ids": [
+    "US-E06-015"
+   ],
+   "aufwand_pt": 15,
+   "risiko": "mittel",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigener Code unter GPL v3 or later; keine Drittabhängigkeiten geplant.",
+   "upstream_option": "Vorher im Plugin-Verzeichnis nach Gradebook-Assistenten suchen (in dieser Prüfung nicht erfolgt); Rechenvorschau ist als Kernbeitrag (gradebook setup) denkbar, daher mit Moodle HQ abstimmen.",
+   "mvp": true,
+   "feature_flag_ebene": "Kurs",
+   "nachtrag": "Vollständigkeitsprüfung 2026-11-14: Must-MVP-Story war in keiner Kategorie durch A, B oder C abgedeckt; Aufwand ist Schätzung"
+  },
+  {
+   "komponente": "neu:local_pruefungsmodus",
+   "name": "Prüfungsmodus mit Sitzungsschutz und sichtbarer Speicherung",
+   "kategorie": "Assessment (Eigenentwicklung)",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": null,
+    "art": "n/a"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "geplant"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Eigenentwicklung, Security-Review nach Release-Prozess (E19/E23).",
+    "quelle": "n/a"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Live-Region polite, Fokus bleibt; Abnahme mit Screenreader.",
+   "performance": "Zusätzliche Keepalive-Anfragen während Prüfungen; Lasttest in Phase 3 (Annahme: gering).",
+   "codequalitaet": "Geplant: PHPUnit, Behat mit axe-core-Schritten, moodle-plugin-ci für 5.0 bis 5.3 (Annahme).",
+   "kern_ueberschneidung": "Kern: mod_quiz mit Autosave (Intervall konfigurierbar), Sitzungs-Keepalive und Timeout-Warnung (Annahmen, nicht gegen Code geprüft). Fehlend: sichtbares und angesagtes Speicherdatum, versuchsgebundene Sitzungsverlängerung, Offline-Pufferung. quizaccess_wifiresilience (K04, D) wurde verworfen.",
+   "entscheidung": "C",
+   "begruendung": "Must-MVP-Story ohne Abdeckung. Einbindung über Hooks API und quizaccess-Teilplugin; kein Proctoring, keine Verhaltensdaten (ADR-0007). Sitzungsverlängerung nur während laufendem Versuch, globale Sitzungssicherheit unverändert.",
+   "story_ids": [
+    "US-E06-016"
+   ],
+   "aufwand_pt": 15,
+   "risiko": "hoch",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigener Code unter GPL v3 or later; keine Drittabhängigkeiten geplant.",
+   "upstream_option": "Live-Region für Autosave-Status als Kernbeitrag an mod_quiz einreichen; versuchsgebundene Sitzungsverlängerung mit Moodle HQ abstimmen (sicherheitsrelevant).",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz",
+   "nachtrag": "Vollständigkeitsprüfung 2026-11-14: Must-MVP-Story war in keiner Kategorie durch A, B oder C abgedeckt; Aufwand ist Schätzung"
+  },
+  {
+   "komponente": "neu:theme_abgabestatus",
+   "name": "Eindeutiger Abgabestatus mit Eingangsbestätigung (Theme)",
+   "kategorie": "Theme (Eigenentwicklung)",
+   "installationen": {
+    "wert": null,
+    "quelle": "n/a (Eigenentwicklung)",
+    "datum": null,
+    "art": "n/a"
+   },
+   "maintainer": "Learnteq (geplant)",
+   "pflege": {
+    "letztes_release": null,
+    "letzter_commit": null,
+    "bewertung": "geplant"
+   },
+   "versionen_5x": [
+    "5.0",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "kostenpflichtig": false,
+   "lizenz": "GPL v3 or later (geplant)",
+   "gpl_kompatibel": true,
+   "sicherheit": {
+    "befund": "Eigenentwicklung, Security-Review nach Release-Prozess (E19/E23).",
+    "quelle": "n/a"
+   },
+   "privacy_api": "null_provider",
+   "barrierefreiheit": "Status als Text ohne Farbe, gemeinsame Ansage mit Aktivitätsname (WCAG 1.4.1, 1.3.1).",
+   "performance": "Unkritisch (Annahme).",
+   "codequalitaet": "Geplant: PHPUnit, Behat mit axe-core-Schritten, moodle-plugin-ci für 5.0 bis 5.3 (Annahme).",
+   "kern_ueberschneidung": "Kern: mod_assign mit Einreichungsschritt (Entwurf/eingereicht), Eingangsbestätigung per Benachrichtigung (sendstudentnotifications/submissionreceipts, Annahme), Status auf Kursseite über Activity Dates/Completion.",
+   "entscheidung": "C",
+   "begruendung": "Theme-Overrides der Statusanzeige an 3 Stellen (Aufgabe, Kursseite, Fristenübersicht) plus Preset (Einreichungsschritt nur bei Bedarf). Keine eigene Datenhaltung. Könnte mit neu:theme_bewertungsansicht zusammengelegt werden.",
+   "story_ids": [
+    "US-E06-017"
+   ],
+   "aufwand_pt": 6,
+   "risiko": "niedrig",
+   "mehrwert": "hoch",
+   "lizenzfolgen": "Eigener Code unter GPL v3 or later; keine Drittabhängigkeiten geplant.",
+   "upstream_option": "Unklare Kern-Statustexte als Upstream-Verbesserung an mod_assign einreichen.",
+   "mvp": true,
+   "feature_flag_ebene": "Instanz",
+   "nachtrag": "Vollständigkeitsprüfung 2026-11-14: Must-MVP-Story war in keiner Kategorie durch A, B oder C abgedeckt; Aufwand ist Schätzung"
+  }
+ ],
+ "eigenentwicklungen_begruendung": "Eigenentwicklungen nur dort, wo Must/MVP- oder Should-Stories weder durch Kern noch durch bündelbares Plugin abgedeckt sind: neu:local_meinfeedback (US-E06-007 Must/MVP; report_myfeedback ohne 5.x), neu:local_assessmentpresets (US-E06-003/005 Must/MVP; Vorlagen fehlen im Kern), neu:theme_bewertungsansicht (US-E06-001/009 Must/MVP; Darstellungslücken), neu:local_nachteilsausgleich (US-E06-014 Should/R2; kein Plugin vorhanden), neu:qformat_qti (US-E06-011/US-E17-006, R2; kein QTI-Plugin im Verzeichnis), neu:tiny_feedbackbausteine (US-E06-002 Should/R2; tiny_snippet nur Admin-Bausteine). qtype_matrix ist als C mit Upstream-Beitrag statt Nachbau geführt. Summe der C-Aufwände 79 PT (Schätzung, nach Prüfung 2026-11-14 inkl. QTI-Export und QTI 3.0 sowie neu:tiny_feedbackbausteine); davon MVP 30 PT. Alle Eigenentwicklungen nutzen ausschließlich Core-APIs (Clean Core), stehen unter GPL-3.0-or-later und sollen, wo generisch, im Moodle-Verzeichnis veröffentlicht bzw. als Kernbeitrag vorgeschlagen werden (Upstream first).",
+ "offene_punkte": [
+  "Installationszahlen stammen aus dem Moodle Marketplace (Primärquelle, Datenstand 2026-10); für Plugins außerhalb der Top-192 (z. B. tiny_snippet, mod_studentquiz, plagiarism_compilatio) nicht verifiziert.",
+  "Sicherheitshistorie (MSA) nicht verifizierbar, da moodle.org/security, tracker.moodle.org und NVD gesperrt; WebSearch fand nur CVE zu mod_vpl vor 5.0.0 (reflected XSS, https://www.vulncheck.com/advisories/vpl-for-moodle-before-5.0.0-reflected-xss-via-similarity-diff-php-filename). GitHub zeigt für qtype_stack keine Security Advisories (https://github.com/maths/moodle-qtype_stack/security, Abruf 2026-11-14).",
+  "MathJax: Fakt (Prüfung 2026-11-14): Der Kernfilter filter_mathjaxloader setzt als Standard für httpsurl 'https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js' (https://raw.githubusercontent.com/moodle/moodle/MOODLE_503_STABLE/public/filter/mathjaxloader/settings.php, Abruf 2026-11-14). qtype_stack übernimmt diese Einstellung und fällt ohne sie ebenfalls auf cdn.jsdelivr.net zurück. Empfehlung: MathJax lokal ausliefern und httpsurl per Forced Setting setzen; Abstimmung mit Kategorie Inhalte/Editor.",
+  "MINT-Paket (qtype_stack, qtype_formulas, qtype_coderunner) braucht Betriebsentscheidung: Maxima- und Jobe-Dienste im DE-Hosting, Kosten und Sandbox-Sicherheit (Phase 5). CodeRunner erst nach Freigabe für 5.3 aufnehmen.",
+  "Programmier-Aufgaben: Entscheidung zwischen CodeRunner (Quiz-integriert) und VPL (IDE, unterstützt 5.0 bis 5.3) mit Hochschulkunden validieren; aktuell VPL mangels Story nicht gebündelt (siehe Bewertung).",
+  "tiny_snippet: geprüft (Code-Klon 2026-11-14), nur Admin-Bausteine; US-E06-002 wird über neu:tiny_feedbackbausteine (C, 8 PT, Schätzung) abgedeckt. Vorher Anfrage an den Maintainer.",
+  "Plagiatsprüfung: Liste geprüfter EU-Anbieter für Kunden-Opt-in (Compilatio, weitere) juristisch bewerten (AVV, Drittlandtransfer, KI-Erkennung als Won't US-E27-013); kein Bündeln.",
+  "neu:local_assessmentpresets hängt vom Vorlagenmechanismus des Builders (K01 neu:local_builder) ab; Schnittstelle klären.",
+  "Barrierefreiheit aller B-Kandidaten (insb. Drag-and-drop-Modus von qtype_gapfill, Formeleingabe STACK) ist nicht geprüft; axe- und Screenreader-Test vor Aufnahme.",
+  "block_grade_me (Zu-bewerten-Block) wurde in K01 bewertet (D, Eigenentwicklung neu:block_zubewerten); hier nicht doppelt geführt. mod_pdfannotator (Popularitätsliste Rang 97) gehört eher zur Kategorie Inhalte/Kollaboration und wurde hier nicht bewertet.",
+  "US-E06-004 (Should/MVP, Audio-Feedback): Kern tiny_recordrtc deckt Aufnahme und Zeitlimit (AK1) ab. Für AK3 (browserspezifische Anleitung bei verweigertem Mikrofonzugriff) ist im Kern keine solche Anleitung belegt (nicht geprüft); kein Eintrag dieser Kategorie deckt AK3 ausdrücklich ab. Klären, ob über Hilfetexte im Preset (neu:local_assessmentpresets) oder Theme lösbar (Prüfung 2026-11-14).",
+  "Installationszahlen: Feld art lautet 'Primärquelle Moodle Marketplace' und weicht damit vom vorgegebenen Wertebereich 'Sekundärquelle|nicht verifiziert' ab; inhaltlich korrekt laut popularitaet-methodik.md, Abgleich mit popularitaet.json ergab keine Abweichung (Prüfung 2026-11-14)."
+ ],
+ "pruefung": {
+  "geprueft_am": "2026-11-14",
+  "korrekturen": [
+   "Anzahl Kern-Fragetypen von 19 auf 18 korrigiert (kern_abdeckung und 21 Einträge kern_ueberschneidung): kern-plugins-moodle-5.3.1.txt listet 18 Einträge unter question/type/ einschließlich missingtype.",
+   "qtype_gapfill: Story US-E06-011 (QTI-Import) entfernt; Gapfill hat keinen Bezug zu QTI-Import.",
+   "qformat_h5p: B auf D geändert, Story US-E06-011 entfernt. Das Plugin importiert H5P, die Stories verlangen QTI; ohne passende Story gilt die eigene Regel der Kategorie (fachlich passend ohne Story: D).",
+   "tiny_snippet: B auf D geändert. Im Code geprüft: Bausteine werden nur vom Admin gepflegt (settings.php, classes/snippettable.php), es gibt keine Nutzer- oder Kursbausteine. US-E06-002 AK1/AK2 ist damit nicht erfüllbar. Die bisher nur als Fallback genannte Eigenentwicklung wird als neuer C-Eintrag neu:tiny_feedbackbausteine geführt.",
+   "qtype_stack: Begründung ergänzt. Laut Code lädt vle_specific.php MathJax ohne lokale Einstellung von cdn.jsdelivr.net, und im Ordner api/ gibt es weitere CDN-Verweise. Die Aussage, CDN-Verweise gebe es nur bei JSXGraph/Sortable, war unvollständig. Die Abhilfe ist jetzt benannt, B bleibt mit dieser Bedingung.",
+   "qtype_coderunner: Fundorte der CDN-Verweise präzisiert (zusätzlich ace/snippets/html.js und liquid.js, die als Vorlagentext nicht geladen werden). Entscheidung B unter Bedingungen bleibt.",
+   "filter_embedquestion: Vermerk ergänzt, dass der aktuelle Code Moodle 5.1 voraussetzt (requires 2025100600, supported [501, 502]). 5.0 gibt es laut API nur über ein älteres Release.",
+   "neu:theme_bewertungsansicht: privacy_api von 'Kern' auf 'null_provider' geändert. Das Theme ist ein eigenes Plugin und braucht nach Projektregel einen Privacy Provider.",
+   "neu:qformat_qti: Aufwand von 15 auf 25 PT erhöht (Schätzung). US-E17-006 ist zugeordnet und K10 führt QTI nicht. Die Story verlangt QTI 3.0, Zuordnungsfragen, Export und Round-Trip, das fehlte in der Schätzung.",
+   "offene_punkte: MathJax-CDN von Annahme zu Fakt mit Quelle (Kern 5.3 settings.php) geändert. tiny_snippet-Punkt aktualisiert, Lücke US-E06-004 AK3 und Abweichung im Feld art der Installationszahlen ergänzt.",
+   "Summen aktualisiert: 53 Bewertungen, Verteilung A 9, B 7, C 7, D 30; C-Aufwand 79 PT (vorher 61), davon MVP 30 PT (Schätzung)."
+  ],
+  "geprueft_ohne_befund": "Versionen, Bezahlstatus, letztes Release, letzter Commit und Privacy-Status aller 47 Drittplugins stimmen mit evidenz-k04-assessment.json und plugin-verzeichnis.tsv überein; Installationszahlen stimmen mit popularitaet.json überein; alle Story-IDs existieren in stories.csv; alle Must/MVP-Stories von E06 sind zugeordnet; keine KI-Funktion als A/B/C außerhalb K12 (plagiarism_compilatio mit KI-Erkennung ist D); kein B für kostenpflichtige, nicht GPL-kompatible oder Plugins ohne Privacy Provider.",
+  "vollstaendigkeitspruefung": [
+   "Nachgetragen (Popularitätsliste): mod_journal, Entscheidung D.",
+   "Nachgetragen (Popularitätsliste): mod_publication, Entscheidung D.",
+   "Nachgetragen (Must-MVP-Lücke): neu:local_notenschema für US-E06-015, C, 15 PT (Schätzung).",
+   "Nachgetragen (Must-MVP-Lücke): neu:local_pruefungsmodus für US-E06-016, C, 15 PT (Schätzung).",
+   "Nachgetragen (Must-MVP-Lücke): neu:theme_abgabestatus für US-E06-017, C, 6 PT (Schätzung)."
+  ]
+ }
+}

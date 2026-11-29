@@ -1,0 +1,402 @@
+{
+  "produkt": "Totara (Totara Learn, Totara Engage, Totara Perform)",
+  "hersteller": "Totara Learning Solutions Ltd",
+  "sitz": "Nicht verifiziert: Quellen widersprechen sich (Brighton, England laut Profil 2024; London laut Unternehmensprofil; Wellington, Neuseeland laut Dokument 2022). Ursprung Neuseeland, aktuelle Pressemitteilungen mit UK-Bezug.",
+  "zielmarkt": "Fakt: Unternehmen, Organisationen mit Compliance-Anforderungen, Extended Enterprise (Mitarbeitende, Partner, Kunden), öffentlicher Sektor (u. a. UK G-Cloud über Partner). Vertrieb über zertifizierte Partner. Annahme: Hochschulen und Schulen sind kein Schwerpunkt.",
+  "stand": "2026-11-14",
+  "kurzprofil": "Fakt: Totara ist eine aus Moodle hervorgegangene Lernplattform; die Plattform besteht laut Lizenzvertrag aus Totara Core und Totara Enterprise Extensions. Teile stehen unter GPLv3, weitere Inhalte sind urheberrechtlich Totara vorbehalten; Quellcode und Updates erhält man über eine kostenpflichtige Subscription bei Partnern. Seit Version 19 sind Workspaces, Foren und nutzergenerierte Inhalte (früher Engage) Standard in Learn; Version 20 (Anfang 2026) mit mehrjährigen Rezertifizierungssequenzen und vier KI-Werkzeugen über eine OpenAI-Integration. Totara Perform (Ziele, Check-ins, Reviews, 360-Grad-Feedback) wird künftig zugunsten von Totara Skills nachrangig weiterentwickelt. Stärken: Multitenancy, Compliance-Automatisierung, Berichtswesen, ACR je Release. Bewertung: direktester Wettbewerber für Moodle-basierte Unternehmens- und Mandantenangebote, aber mit eingeschränkter Offenheit und intransparenten Partnerpreisen. Hinweis: www.totara.com war am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten Hersteller-, Dokumentations- und Partnerseiten und gilt als eingeschränkt verifiziert.",
+  "kriterien": {
+    "K01": {
+      "bewertung": null,
+      "befund": "Nicht verifiziert: Keine belastbare Quelle zur Bedienbarkeit geprüft. Annahme: Seit Version 13 eigene, modernisierte Oberfläche; Bewertung erst nach Vergleichstest.",
+      "staerken": [],
+      "schwaechen": [],
+      "quellen": []
+    },
+    "K02": {
+      "bewertung": 3,
+      "befund": "Fakt: Kursaktivitäten auf Moodle-Basis, SCORM-Aktivität, seit 19.1 KI-Schreibassistent (Kurstexte verfeinern und zusammenfassen), Bildgenerierung und Quizgenerierung aus Ressourcen. Nicht verifiziert: integriertes Autorenwerkzeug für interaktive Inhalte über H5P hinaus. Hinweis: www.totara.com war am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten Hersteller-, Dokumentations- und Partnerseiten und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "KI-gestützte Text-, Bild- und Quizerstellung",
+        "Breites Aktivitätenspektrum"
+      ],
+      "schwaechen": [
+        "Kein belegtes eigenes Rapid-Authoring-Werkzeug"
+      ],
+      "quellen": [
+        {
+          "url": "https://totara.com/articles/whats-new-totara-version-20/",
+          "titel": "What's new in Totara Version 20",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.totara.com/wp-content/uploads/2026/04/Totara-Functionality-Overview-Learn-Sheet-V20.pdf",
+          "titel": "Totara Functionality Overview Learn Sheet V20",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K03": {
+      "bewertung": 3,
+      "befund": "Fakt: Native App Totara Mobile mit eigenem Accessibility Conformance Report; native Apps laut G-Cloud-Listing optional. Nicht verifiziert: Offline-Umfang (nur Drittverzeichnis nennt Offline-Zugriff), White-Label-App. Hinweis: www.totara.com war am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten Hersteller-, Dokumentations- und Partnerseiten und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Eigene native App mit ACR"
+      ],
+      "schwaechen": [
+        "Offline-Umfang und gebrandete App nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://totara.atlassian.net/wiki/spaces/DEV/pages/132808783/ACR+for+Totara+Mobile",
+          "titel": "ACR for Totara Mobile",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/382732520717814",
+          "titel": "G-Cloud Listing Totara (Partner)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K04": {
+      "bewertung": 4,
+      "befund": "Fakt: Seit Version 19 sind Workspaces, Foren und das Teilen nutzergenerierter Inhalte (vormals Totara Engage) Standard in Totara Learn. Hinweis: www.totara.com war am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten Hersteller-, Dokumentations- und Partnerseiten und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Workspaces und Social Learning im Kern",
+        "Nutzergenerierte Inhalte"
+      ],
+      "schwaechen": [
+        "Kein belegtes integriertes Webkonferenz- oder Chatmodul"
+      ],
+      "quellen": [
+        {
+          "url": "https://totara.com/articles/totara-unveils-latest-product-updates-v19-press-release/",
+          "titel": "Totara unveils latest product updates (V19)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://trainingindustry.com/press-release/learning-technologies/totara-unveils-latest-product-updates-collaborative-learning-features-now-standard-in-core-lms/",
+          "titel": "Collaborative learning features now standard in core LMS",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K05": {
+      "bewertung": 3,
+      "befund": "Fakt: Dokumentation beschreibt Gamification mit Ranglisten, Zertifikaten und Badges; Open Badges 2.0 in der V20-Funktionsübersicht. Laut archiviertem Community-Beitrag Punkte-Ranglisten nur über Drittanbieter-Plugin (Level Up!). Hinweis: www.totara.com war am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten Hersteller-, Dokumentations- und Partnerseiten und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Open Badges 2.0",
+        "Zertifikate und Badges"
+      ],
+      "schwaechen": [
+        "Punkte und Ranglisten nicht nativ belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://totara.help/docs/gamification-in-totara",
+          "titel": "Gamification in Totara",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.totara.com/wp-content/uploads/2026/04/Totara-Functionality-Overview-Learn-Sheet-V20.pdf",
+          "titel": "Totara Functionality Overview Learn Sheet V20",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://totara.community/mod/forum/discuss.php?d=16629",
+          "titel": "Best practice forum (archiviert)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K06": {
+      "bewertung": 4,
+      "befund": "Fakt: Report Builder mit benutzerdefinierten Berichten, editierbaren eingebetteten Berichten, Berichtsvorlagen, grafischen und zeitgesteuerten Berichten; Compliance-Reporting und Audit-Trails. Hinweis: www.totara.com war am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten Hersteller-, Dokumentations- und Partnerseiten und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Flexibler Report Builder",
+        "Zeitgesteuerte Berichte"
+      ],
+      "schwaechen": [
+        "Kein belegtes Predictive Analytics oder LRS"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.totara.com/wp-content/uploads/2026/04/Totara-Functionality-Overview-Learn-Sheet-V20.pdf",
+          "titel": "Totara Functionality Overview Learn Sheet V20",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.totara.com/resources/talent-experience-platform-functionality-overview/totara-txp-functionality-overview",
+          "titel": "Totara TXP Functionality Overview",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K07": {
+      "bewertung": 3,
+      "befund": "Fakt: Seit 19.1 vier KI-Werkzeuge (Schreibassistent, Bildgenerierung, Quizgenerierung, SMART-Ziel-Assistent), mit Nutzer- und Rollenrechten steuerbar; ausgelegt auf OpenAI-Konto über Totara-Integration, andere LLM-Anbieter nur mit Partneranpassung. Hinweis: www.totara.com war am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten Hersteller-, Dokumentations- und Partnerseiten und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Rechtebasierte Freischaltung der KI-Werkzeuge"
+      ],
+      "schwaechen": [
+        "Standardmäßig an OpenAI gebunden, andere Anbieter nur per Anpassung"
+      ],
+      "quellen": [
+        {
+          "url": "https://totara.com/articles/whats-new-totara-version-20/",
+          "titel": "What's new in Totara Version 20",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://totara.com/articles/totara-unveils-compliance-skills-ai-features-product-update/",
+          "titel": "Totara unveils compliance, skills and AI features",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K08": {
+      "bewertung": 5,
+      "befund": "Fakt: Dynamische Zielgruppen mit regelbasierter, automatisch aktualisierter Mitgliedschaft; Zertifizierungspfade, Rezertifizierungshinweise, wiederkehrende Zertifizierungen, Eskalation bei überfälliger Schulung; V20 mit mehrjährigen Rezertifizierungssequenzen; HR Import zur automatischen Pflege. Bewertung: Referenz für Pflichtschulungen im Moodle-Umfeld. Hinweis: www.totara.com war am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten Hersteller-, Dokumentations- und Partnerseiten und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Regelbasierte dynamische Zielgruppen",
+        "Zertifizierung und mehrjährige Rezertifizierung"
+      ],
+      "schwaechen": [
+        "Konfiguration komplex, meist partnerabhängig (Annahme)"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.totara.com/wp-content/uploads/2026/04/Totara-Functionality-Overview-Learn-Sheet-V20.pdf",
+          "titel": "Totara Functionality Overview Learn Sheet V20",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://totara.com/articles/whats-new-totara-version-20/",
+          "titel": "What's new in Totara Version 20",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K09": {
+      "bewertung": 4,
+      "befund": "Fakt: Funktionsübersicht nennt OAuth 2.0, SSO, SAML-SSO, Mehrfaktor-Authentifizierung, Open Badges 2.0; Dokumentation zu SAML-SSO und OAuth-2-Provider vorhanden; Verzeichnisse nennen SCORM 1.2/2004, xAPI, IMS LTI, AICC (eingeschränkt verifiziert). Nicht verifiziert: LTI-1.3-Zertifizierung (eine Übersicht nennt LTI v2), cmi5, QTI, OneRoster, H5P-Version. Hinweis: www.totara.com war am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten Hersteller-, Dokumentations- und Partnerseiten und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "SAML, OAuth 2.0, MFA",
+        "Open Badges 2.0, SCORM, xAPI"
+      ],
+      "schwaechen": [
+        "LTI 1.3 nicht belegt",
+        "Schulstandards (OneRoster, QTI) nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://catalyst.net.nz/assets/Documents/Totara-Functionality-Overview-Learn-Sheet.pdf",
+          "titel": "Totara Functionality Overview Learn Sheet",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://totara.help/18/docs/",
+          "titel": "Totara Documentation Index",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://elearningindustry.com/directory/elearning-software/totara-lms",
+          "titel": "Totara LMS (Verzeichnis, Drittquelle)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K10": {
+      "bewertung": 4,
+      "befund": "Fakt: Multitenancy seit Totara 13; beliebig viele Mandanten und Untermandanten, manuell oder per HR Import gepflegt; Mandantenisolation, Site-Admins sehen alle Mandanten; mehrere Marken aus einer Instanz. Fallstudie: Anbieter betreut 221 Kundenorganisationen multitenant. Partnermodell mit über 75 zertifizierten Partnern laut Unternehmensprofil (nicht verifiziert). Hinweis: www.totara.com war am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten Hersteller-, Dokumentations- und Partnerseiten und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Native Mandanten und Untermandanten",
+        "Etabliertes Partner- und Resellermodell"
+      ],
+      "schwaechen": [
+        "White-Label nur über Partner, Lizenzbedingungen schränken Weitergabe ein"
+      ],
+      "quellen": [
+        {
+          "url": "https://totara.help/docs/multitenancy-in-totara-learn",
+          "titel": "Multitenancy in Totara Learn",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://totara.help/docs/what-is-multitenancy",
+          "titel": "What is multitenancy?",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.casestudies.com/company/totara/case-study/shift-supports-220-clients-with-their-multitenant-lms",
+          "titel": "Case Study: SHIFT (Drittquelle)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K11": {
+      "bewertung": 2,
+      "befund": "Fakt: E-Commerce wird in G-Cloud-Listings von Partnern bzw. als Partnerprodukt (z. B. AccipioOne) angeboten. Nicht verifiziert: E-Commerce-Funktion im Totara-Kern über Moodle-Einschreibung mit Zahlung hinaus. Hinweis: www.totara.com war am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten Hersteller-, Dokumentations- und Partnerseiten und gilt als eingeschränkt verifiziert.",
+      "staerken": [],
+      "schwaechen": [
+        "Kein belegter nativer Shop, Abhängigkeit von Partnerlösungen"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/224071785663376",
+          "titel": "Think Learning e-Commerce Platform (Partner)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K12": {
+      "bewertung": 4,
+      "befund": "Fakt: ACR je Release (u. a. Totara 17, 19, 20, Totara Mobile); Totara 18 (VPAT 2.4): Partially Supports WCAG 2.1 A und AA; aktuelle Versionen laut Hersteller an WCAG 2.2 AA ausgerichtet mit dokumentierten Ausnahmen; ACR ab 19 mit WCAG-2.2-Bewertung; Hersteller empfiehlt bei hohen Anforderungen unabhängiges Audit. Nicht verifiziert: EN-301-549-Abschnitt. Hinweis: www.totara.com war am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten Hersteller-, Dokumentations- und Partnerseiten und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "ACR je Hauptversion inklusive App",
+        "Ausrichtung an WCAG 2.2 AA"
+      ],
+      "schwaechen": [
+        "Selbstbewertung, nur Teilkonformität",
+        "EN 301 549 nicht belegt"
+      ],
+      "quellen": [
+        {
+          "url": "https://totara.atlassian.net/wiki/spaces/DEV/pages/1483210753/ACR+for+Totara+20",
+          "titel": "ACR for Totara 20",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://totara.atlassian.net/wiki/spaces/DEV/pages/910491649/ACR+for+Totara+19",
+          "titel": "ACR for Totara 19",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://totara.atlassian.net/wiki/spaces/DEV/pages/132579465/Accessibility+at+Totara",
+          "titel": "Accessibility at Totara",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K13": {
+      "bewertung": 3,
+      "befund": "Fakt: Hersteller veröffentlicht DSGVO-Ansatz (GDPR approach statement); Hosting erfolgt über Partner (z. B. Catalyst, UK-Hosting bei Think Learning, laut Listing auch AWS und Rackspace); Self-Hosting möglich. Nicht verifiziert: EU-Region, AVV-Muster und Subprozessoren des Herstellers; hängen vom Partner ab. Bewertung: Datenhoheit erreichbar, aber ohne einheitliche Zusicherung. Hinweis: www.totara.com war am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten Hersteller-, Dokumentations- und Partnerseiten und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Self-Hosting und Partnerhosting möglich",
+        "DSGVO-Dokumentation"
+      ],
+      "schwaechen": [
+        "Keine einheitliche EU-Hosting-Zusage",
+        "AVV und Subprozessoren partnerabhängig"
+      ],
+      "quellen": [
+        {
+          "url": "https://totara.atlassian.net/wiki/spaces/DEV/pages/137167313/GDPR",
+          "titel": "GDPR (Totara Developer Wiki)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://totara.com/articles/does-your-lms-support-gdpr/",
+          "titel": "Does your LMS support GDPR?",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/167046980823183",
+          "titel": "G-Cloud Listing (Partnerhosting)",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K14": {
+      "bewertung": 3,
+      "befund": "Fakt: Plattform aus Totara Core und Totara Enterprise Extensions; Lizenzvertrag untersagt Offenlegung des Quellcodes der Enterprise Extensions gegenüber Dritten; Dokumentation: Teile GPLv3, übriges urheberrechtlich Totara vorbehalten; Zugriff auf Code und Updates über Subscription. Nicht verifiziert: vollständiger GPL-Status von Learn (ältere Herstelleraussagen nennen Learn Open Source, Perform und Engage Open License). Bewertung: offener als SaaS-Wettbewerber, aber kein frei verfügbares Open Source wie Moodle; Lock-in an Partnerkanal. Hinweis: www.totara.com war am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten Hersteller-, Dokumentations- und Partnerseiten und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Self-Hosting und Codezugriff für Subscriber"
+      ],
+      "schwaechen": [
+        "Enterprise Extensions proprietär",
+        "Updates nur mit laufender Subscription"
+      ],
+      "quellen": [
+        {
+          "url": "https://totara.com/license/",
+          "titel": "Totara Product License and Subscription Agreement",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://totara.help/docs/available-file-licences",
+          "titel": "Available file licences",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://totara.community/mod/forum/discuss.php?d=24620",
+          "titel": "Totara Learn Open Discussions",
+          "datum": "2026-11-14"
+        }
+      ]
+    },
+    "K15": {
+      "bewertung": 2,
+      "befund": "Fakt: Subscription je Produkt (Learn, Engage, Perform) einzeln oder gebündelt mit Rabatt; Preise setzt der jeweilige Partner, Partner Catalyst veröffentlicht eine Gebührentabelle ab Version 18 (Werte nicht verifiziert). Nicht verifiziert: Drittquelle schätzt Einstieg auf etwa 3.500 bis 4.250 USD pro Jahr. Bewertung: intransparent, Hosting und Services kommen hinzu. Hinweis: www.totara.com war am Abrufdatum nicht direkt abrufbar; Befund stützt sich auf Seitenauszüge der genannten Hersteller-, Dokumentations- und Partnerseiten und gilt als eingeschränkt verifiziert.",
+      "staerken": [
+        "Bündelrabatte"
+      ],
+      "schwaechen": [
+        "Keine öffentlichen Herstellerpreise",
+        "Gesamtkosten partnerabhängig"
+      ],
+      "quellen": [
+        {
+          "url": "https://www.featuredcustomers.com/vendor/totara/faq",
+          "titel": "Totara FAQs (Drittquelle)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://catalyst.net.nz/totara",
+          "titel": "Catalyst Tōtara services (Partner)",
+          "datum": "2026-11-14"
+        },
+        {
+          "url": "https://www.educate-me.co/blog/totara-lms-pricing",
+          "titel": "Totara LMS Pricing in 2026 (Drittquelle)",
+          "datum": "2026-11-14"
+        }
+      ]
+    }
+  },
+  "besondere_features": [
+    {
+      "feature": "Multitenancy mit Untermandanten",
+      "beschreibung": "Beliebig viele Mandanten und Untermandanten in einer Instanz, Pflege per HR Import, Mandantenisolation.",
+      "quelle": "https://totara.help/docs/multitenancy-in-totara-learn",
+      "relevant_fuer_zielgruppe": "Bildungsanbieter, Verbände, öffentliche Hand, Partner-White-Label"
+    },
+    {
+      "feature": "Mehrjährige Rezertifizierungssequenzen",
+      "beschreibung": "Ab V20 Abfolgen wiederkehrender Zertifizierungen über mehrere Jahre für Pflichtschulungen.",
+      "quelle": "https://totara.com/articles/whats-new-totara-version-20/",
+      "relevant_fuer_zielgruppe": "Unternehmen, öffentliche Hand, Gesundheitswesen"
+    },
+    {
+      "feature": "Totara Perform",
+      "beschreibung": "Ziele, Check-ins, Reviews, 360-Grad-Feedback und Workflow-Builder, mit Learn verknüpft; Weiterentwicklung künftig vorrangig in Totara Skills.",
+      "quelle": "https://www.totara.com/wp-content/uploads/2025/04/Totara-Functionality-Overview-Perform-Sheet-V19.pdf",
+      "relevant_fuer_zielgruppe": "Unternehmen"
+    },
+    {
+      "feature": "ACR je Release",
+      "beschreibung": "Accessibility Conformance Reports für jede Hauptversion und die Mobile App.",
+      "quelle": "https://totara.atlassian.net/wiki/spaces/DEV/pages/1483210753/ACR+for+Totara+20",
+      "relevant_fuer_zielgruppe": "Öffentliche Hand, Hochschulen"
+    },
+    {
+      "feature": "Workspaces und nutzergenerierte Inhalte",
+      "beschreibung": "Ehemalige Engage-Funktionen seit V19 Standard in Learn.",
+      "quelle": "https://totara.com/articles/totara-unveils-latest-product-updates-v19-press-release/",
+      "relevant_fuer_zielgruppe": "Unternehmen, Verbände"
+    }
+  ],
+  "nicht_erreichbar": [
+    "https://www.totara.com/"
+  ]
+}

@@ -1,0 +1,2498 @@
+{
+  "kategorie": "K01 Kursformate, Navigation/Dashboard, Themes (Benchmark)",
+  "stand": "2026-11-14",
+  "kern_abdeckung": "Moodle 5.3.1 (Kerninventar kern-plugins-moodle-5.3.1.txt, Code geprüft auf github.com/moodle/moodle) deckt ab: Dashboard mit block_myoverview (Kurskarten mit Fortschritt, Filter), block_timeline (Fristen), block_calendar_upcoming, block_recentlyaccesseditems, block_starredcourses; Primärnavigation mit custommenuitems; Kursformate topics, weeks, singleactivity, social; mod_subsection (seit 5.0); Kursindex; einklappbare Abschnitte mit gespeicherter Nutzerpräferenz (geräteübergreifend, da serverseitig); Aktivitätsnavigation vor/zurück; Completion- und Availability-API; Kursübersichtsseite course/overview.php (seit 5.0); globale Suche (search_solr); theme_boost mit experimentellen Farbmodi nur in 5.3. Nicht im Kern: kursübergreifende nächste Aktivität (US-E02-001), kursübergreifender Block offener Bewertungen (US-E02-006), Dashboard-Vorlagen je Rolle (US-E02-008), visueller Builder (E13), Kurs-Header mit Weiter lernen (US-E03-001, Theme), Dark Mode für 5.0 bis 5.2 (Theme).",
+  "bewertungen": [
+    {
+      "komponente": "format_tiles",
+      "name": "Tiles format",
+      "kategorie": "Kursformat",
+      "installationen": {
+        "wert": 23439,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "David Watson (laut Plugin-Seite in WebSearch-Treffer https://moodle.org/plugins/format_tiles, Abruf 2026-11-14 nur Snippet)",
+      "pflege": {
+        "letztes_release": "2026-01-25",
+        "letzter_commit": "2026-01-25",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft; Kachelansicht mit Hintergrundbildern erfordert Alternativtexte und Kontrastprüfung (Annahme).",
+      "performance": "Nicht gemessen; Kachelbilder erhöhen Seitengewicht (Annahme).",
+      "codequalitaet": "4 PHPUnit-Dateien, 27 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 58/58 PHP-Dateien, Lizenzdatei: keine, requires 2025092600 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern 5.3.1 enthält format_topics, format_weeks, format_singleactivity, format_social sowie mod_subsection (Unterabschnitte, im Kern seit 5.0, geprüft über github.com/moodle/moodle Branch MOODLE_500_STABLE). Einklappbare Abschnitte mit nutzerbezogener Zustandsspeicherung (Nutzerpräferenz coursesectionspreferences_<kursid>, core_courseformat\\base, Branch MOODLE_503_STABLE) und Kursindex sind Kern. Kachel-Optik wäre über eigenes Theme (Mustache-Override der Abschnittsliste) erreichbar.",
+      "entscheidung": "D",
+      "begruendung": "Unterstützt laut API nur 5.0 und 5.1, nicht 5.2/5.3; Repo auf Bitbucket, letzter Commit 2026-01-25. Erfüllt damit das Kriterium aktuelle Versionen nicht. Kachel-Optik ist Darstellung und gehört in das eigene Theme (Story US-E03-002 verlangt Kernformat Themen).",
+      "story_ids": [
+        "US-E03-002"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Bei Kundenbedarf an Kacheln: Maintainer zu 5.2/5.3-Release kontaktieren statt Fork; erneute Prüfung zu R2.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "format_onetopic",
+      "name": "Onetopic format",
+      "kategorie": "Kursformat",
+      "installationen": {
+        "wert": 10711,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "David Herney (Repo-Inhaber davidherney, Doku bambuco.co)",
+      "pflege": {
+        "letztes_release": "2026-04-06",
+        "letzter_commit": "2026-10-29",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft; Tab-Navigation braucht korrekte ARIA-Tab-Semantik (Annahme, nicht verifiziert).",
+      "performance": "Nicht gemessen. Annahme: vergleichbar mit Kernformaten, solange keine zusätzlichen Abfragen je Abschnitt; Messung erst bei Bündelung.",
+      "codequalitaet": "4 PHPUnit-Dateien, 3 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 38/38 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2025021400 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern 5.3.1 enthält format_topics, format_weeks, format_singleactivity, format_social sowie mod_subsection (Unterabschnitte, im Kern seit 5.0, geprüft über github.com/moodle/moodle Branch MOODLE_500_STABLE). Einklappbare Abschnitte mit nutzerbezogener Zustandsspeicherung (Nutzerpräferenz coursesectionspreferences_<kursid>, core_courseformat\\base, Branch MOODLE_503_STABLE) und Kursindex sind Kern.",
+      "entscheidung": "D",
+      "begruendung": "Nur 5.0 und 5.1 laut API, obwohl Commits bis 2026-10-29 vorliegen. Tab-Darstellung je Abschnitt ist für die Stories nicht erforderlich; Kern mit Abschnitten und Unterabschnitten reicht.",
+      "story_ids": [
+        "US-E03-002"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Kein Fork. Bei Bedarf Release für 5.2/5.3 beim Maintainer anregen.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "format_remuiformat",
+      "name": "Edwiser Course Formats",
+      "kategorie": "Kursformat",
+      "installationen": {
+        "wert": 10314,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "WisdmLabs / Edwiser (Repo-Inhaber WisdmLabs)",
+      "pflege": {
+        "letztes_release": "2026-04-30",
+        "letzter_commit": "2023-03-10",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft; jQuery-DragSort und Touch Punch deuten auf Maus-zentrierte Interaktion hin (Annahme).",
+      "performance": "Nicht gemessen; jQuery-Abhängigkeiten zusätzlich zu Kern-AMD (Annahme).",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 24/24 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2017111300, Drittbibliotheken: jQuery List DragSort (MIT); jQuery UI Touch Punch (GPL) (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern 5.3.1 enthält format_topics, format_weeks, format_singleactivity, format_social sowie mod_subsection (Unterabschnitte, im Kern seit 5.0, geprüft über github.com/moodle/moodle Branch MOODLE_500_STABLE). Einklappbare Abschnitte mit nutzerbezogener Zustandsspeicherung (Nutzerpräferenz coursesectionspreferences_<kursid>, core_courseformat\\base, Branch MOODLE_503_STABLE) und Kursindex sind Kern.",
+      "entscheidung": "D",
+      "begruendung": "Öffentliches Repo seit 2023-03-10 ohne Commit, obwohl API-Release 2026-04-30 (Repo-Stand vermutlich nicht identisch mit Release, nicht verifiziert). Keine Tests. Gehört zum kommerziellen Edwiser-Ökosystem (RemUI).",
+      "story_ids": [
+        "US-E03-002"
+      ],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "format_flexsections",
+      "name": "Flexible sections format",
+      "kategorie": "Kursformat",
+      "installationen": {
+        "wert": 5085,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Marina Glancy (Repo-Inhaberin marinaglancy)",
+      "pflege": {
+        "letztes_release": "2026-10-02",
+        "letzter_commit": "2026-10-01",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft; nutzt laut Behat-Abdeckung Kern-Komponenten des Kursformats (Annahme: erbt Kern-Barrierefreiheit weitgehend).",
+      "performance": "Nicht gemessen. Annahme: vergleichbar mit Kernformaten, solange keine zusätzlichen Abfragen je Abschnitt; Messung erst bei Bündelung.",
+      "codequalitaet": "3 PHPUnit-Dateien, 14 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 32/32 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2025041400.00 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern 5.3.1 enthält format_topics, format_weeks, format_singleactivity, format_social sowie mod_subsection (Unterabschnitte, im Kern seit 5.0, geprüft über github.com/moodle/moodle Branch MOODLE_500_STABLE). Einklappbare Abschnitte mit nutzerbezogener Zustandsspeicherung (Nutzerpräferenz coursesectionspreferences_<kursid>, core_courseformat\\base, Branch MOODLE_503_STABLE) und Kursindex sind Kern. Verschachtelte Abschnitte deckt mod_subsection im Kern seit 5.0 mit einer Ebene ab.",
+      "entscheidung": "A",
+      "begruendung": "Plugin wäre bündelbar (5.0 bis 5.3, aktiv, CI, 14 Behat-Features, GPL), aber die Stories verlangen keine tiefere Verschachtelung als der Kern mit mod_subsection bietet. Core reicht.",
+      "story_ids": [
+        "US-E03-002"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine, da nicht gebündelt; bei späterer Bündelung GPL unproblematisch.",
+      "upstream_option": "Bester Kandidat, falls Kunden mehr als eine Unterebene fordern (R2). Dann bündeln statt nachbauen und Anforderungen upstream einbringen.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "format_buttons",
+      "name": "Buttons",
+      "kategorie": "Kursformat",
+      "installationen": {
+        "wert": 4776,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Repo-Inhaber jrangelardila (Maintainer laut Plugin-Seite nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-06-03",
+        "letzter_commit": "2026-06-02",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; GPL-Header nur in 16/17 PHP-Dateien)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Annahme: Kursformate erben Kern-Templates teilweise, eigene Templates müssen mit axe-core geprüft werden.",
+      "performance": "Nicht gemessen. Annahme: vergleichbar mit Kernformaten, solange keine zusätzlichen Abfragen je Abschnitt; Messung erst bei Bündelung.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 16/17 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2025041400.00 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern 5.3.1 enthält format_topics, format_weeks, format_singleactivity, format_social sowie mod_subsection (Unterabschnitte, im Kern seit 5.0, geprüft über github.com/moodle/moodle Branch MOODLE_500_STABLE). Einklappbare Abschnitte mit nutzerbezogener Zustandsspeicherung (Nutzerpräferenz coursesectionspreferences_<kursid>, core_courseformat\\base, Branch MOODLE_503_STABLE) und Kursindex sind Kern.",
+      "entscheidung": "D",
+      "begruendung": "Keine Tests, ein PHP-File ohne GPL-Header, Funktion (Abschnitte als Schaltflächen) nicht von Stories gefordert.",
+      "story_ids": [
+        "US-E03-002"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "format_multitopic",
+      "name": "Multitopic format",
+      "kategorie": "Kursformat",
+      "installationen": {
+        "wert": 3748,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "James Calder (Repo-Inhaber james-cnz)",
+      "pflege": {
+        "letztes_release": "2026-10-05",
+        "letzter_commit": "2026-10-06",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Annahme: Kursformate erben Kern-Templates teilweise, eigene Templates müssen mit axe-core geprüft werden.",
+      "performance": "Nicht gemessen. Annahme: vergleichbar mit Kernformaten, solange keine zusätzlichen Abfragen je Abschnitt; Messung erst bei Bündelung.",
+      "codequalitaet": "0 PHPUnit-Dateien, 12 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 30/30 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2025041400 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern 5.3.1 enthält format_topics, format_weeks, format_singleactivity, format_social sowie mod_subsection (Unterabschnitte, im Kern seit 5.0, geprüft über github.com/moodle/moodle Branch MOODLE_500_STABLE). Einklappbare Abschnitte mit nutzerbezogener Zustandsspeicherung (Nutzerpräferenz coursesectionspreferences_<kursid>, core_courseformat\\base, Branch MOODLE_503_STABLE) und Kursindex sind Kern.",
+      "entscheidung": "D",
+      "begruendung": "Technisch solide (5.0 bis 5.3, CI, 12 Behat-Features), aber Tab-Gliederung über mehrere Seiten wird von keiner Story verlangt; Kern mit mod_subsection reicht.",
+      "story_ids": [
+        "US-E03-002"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Keine; bei Bedarf eher format_flexsections.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "format_trail",
+      "name": "Trail format",
+      "kategorie": "Kursformat",
+      "installationen": {
+        "wert": 1550,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Repo-Inhaber JotaDF (nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-05-12",
+        "letzter_commit": "2026-04-22",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Annahme: Kursformate erben Kern-Templates teilweise, eigene Templates müssen mit axe-core geprüft werden.",
+      "performance": "Nicht gemessen. Annahme: vergleichbar mit Kernformaten, solange keine zusätzlichen Abfragen je Abschnitt; Messung erst bei Bündelung.",
+      "codequalitaet": "3 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 23/23 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024100700.00 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern 5.3.1 enthält format_topics, format_weeks, format_singleactivity, format_social sowie mod_subsection (Unterabschnitte, im Kern seit 5.0, geprüft über github.com/moodle/moodle Branch MOODLE_500_STABLE). Einklappbare Abschnitte mit nutzerbezogener Zustandsspeicherung (Nutzerpräferenz coursesectionspreferences_<kursid>, core_courseformat\\base, Branch MOODLE_503_STABLE) und Kursindex sind Kern.",
+      "entscheidung": "D",
+      "begruendung": "Nur 5.0 bis 5.2, keine Behat-Tests, Lernpfad-Grafik ist reine Darstellung. Lernpfade sind E07 zugeordnet.",
+      "story_ids": [
+        "US-E03-002"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "format_designer",
+      "name": "Designer",
+      "kategorie": "Kursformat",
+      "installationen": {
+        "wert": 1443,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "bdecent GmbH (Repo-Inhaber bdecentgmbh)",
+      "pflege": {
+        "letztes_release": "2026-04-20",
+        "letzter_commit": "2026-09-29",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Annahme: Kursformate erben Kern-Templates teilweise, eigene Templates müssen mit axe-core geprüft werden.",
+      "performance": "Nicht gemessen. Annahme: vergleichbar mit Kernformaten, solange keine zusätzlichen Abfragen je Abschnitt; Messung erst bei Bündelung.",
+      "codequalitaet": "2 PHPUnit-Dateien, 7 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 41/41 PHP-Dateien, Lizenzdatei: keine, requires 2020061500 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern 5.3.1 enthält format_topics, format_weeks, format_singleactivity, format_social sowie mod_subsection (Unterabschnitte, im Kern seit 5.0, geprüft über github.com/moodle/moodle Branch MOODLE_500_STABLE). Einklappbare Abschnitte mit nutzerbezogener Zustandsspeicherung (Nutzerpräferenz coursesectionspreferences_<kursid>, core_courseformat\\base, Branch MOODLE_503_STABLE) und Kursindex sind Kern.",
+      "entscheidung": "D",
+      "begruendung": "Nur 5.0 und 5.1 laut API, keine Lizenzdatei, Design-Funktionen überschneiden sich mit eigenem Theme und Builder (US-E13-005). Ob kostenpflichtige Pro-Erweiterungen existieren: nicht verifiziert.",
+      "story_ids": [
+        "US-E03-002",
+        "US-E13-005"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Gute Inspiration für Aktivitätskarten; Kooperation mit bdecent denkbar, falls deren Pro-Modell offen ist (nicht verifiziert).",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "format_popups",
+      "name": "Pop up activities",
+      "kategorie": "Kursformat",
+      "installationen": {
+        "wert": 1412,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Daniel Thies (Repo-Inhaber dthies)",
+      "pflege": {
+        "letztes_release": "2026-09-22",
+        "letzter_commit": "2026-08-31",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Risiko: Aktivitäten in Modaldialogen erfordern Fokusfalle und Escape-Verhalten nach WCAG 2.2 (Annahme, nicht geprüft).",
+      "performance": "Nicht gemessen. Annahme: vergleichbar mit Kernformaten, solange keine zusätzlichen Abfragen je Abschnitt; Messung erst bei Bündelung.",
+      "codequalitaet": "1 PHPUnit-Dateien, 5 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 40/40 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024041600 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern 5.3.1 enthält format_topics, format_weeks, format_singleactivity, format_social sowie mod_subsection (Unterabschnitte, im Kern seit 5.0, geprüft über github.com/moodle/moodle Branch MOODLE_500_STABLE). Einklappbare Abschnitte mit nutzerbezogener Zustandsspeicherung (Nutzerpräferenz coursesectionspreferences_<kursid>, core_courseformat\\base, Branch MOODLE_503_STABLE) und Kursindex sind Kern.",
+      "entscheidung": "D",
+      "begruendung": "Modale Aktivitätsanzeige widerspricht dem Fokusmodus-Konzept (US-E03-004, eigenes Theme). Keine Story verlangt Aktivitäten im Pop-up.",
+      "story_ids": [
+        "US-E03-004"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "format_kickstart",
+      "name": "Kickstart",
+      "kategorie": "Kursformat",
+      "installationen": {
+        "wert": "nicht verifiziert",
+        "quelle": "keine Sekundärquelle gefunden; moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "bdecent GmbH (Repo-Inhaber bdecentgmbh)",
+      "pflege": {
+        "letztes_release": "2026-11-04",
+        "letzter_commit": "2026-11-04",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Annahme: Kursformate erben Kern-Templates teilweise, eigene Templates müssen mit axe-core geprüft werden.",
+      "performance": "Nicht gemessen. Annahme: vergleichbar mit Kernformaten, solange keine zusätzlichen Abfragen je Abschnitt; Messung erst bei Bündelung.",
+      "codequalitaet": "1 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 39/39 PHP-Dateien, Lizenzdatei: keine, requires 2025041400 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern 5.3.1 enthält format_topics, format_weeks, format_singleactivity, format_social sowie mod_subsection (Unterabschnitte, im Kern seit 5.0, geprüft über github.com/moodle/moodle Branch MOODLE_500_STABLE). Einklappbare Abschnitte mit nutzerbezogener Zustandsspeicherung (Nutzerpräferenz coursesectionspreferences_<kursid>, core_courseformat\\base, Branch MOODLE_503_STABLE) und Kursindex sind Kern.",
+      "entscheidung": "D",
+      "begruendung": "Kursvorlagen-Assistent; gehört thematisch zu Kurserstellung (E05) bzw. Builder-Vorlagen (US-E13-005), nicht zu Kursformat/Navigation. Nur 5.0 bis 5.2. Hier nicht gebündelt; Bewertung ggf. durch die Kategorie Kurserstellung.",
+      "story_ids": [
+        "US-E13-005"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Bei Bedarf Abgleich mit der Kategorie Kurserstellung.",
+      "mvp": false,
+      "feature_flag_ebene": "Kategorie"
+    },
+    {
+      "komponente": "block_completion_progress",
+      "name": "Completion Progress",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": 18489,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Jonathon Fowler (Repo-Inhaber jonof; Maintainer-Name nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-10-12",
+        "letzter_commit": "2026-10-12",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht vollständig geprüft; farbcodierte Fortschrittsbalken benötigen Textalternative (WCAG 1.4.1). Annahme: per Theme-Override behebbar.",
+      "performance": "Nicht gemessen; Lehrenden-Übersicht über alle Teilnehmenden kann bei großen Kursen teuer sein (Annahme).",
+      "codequalitaet": "6 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 30/30 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: block_myoverview zeigt Fortschritt je Kurs, Kursabschlussbericht und Aktivitätsabschlussbericht, Kursübersichtsseite course/overview.php (seit 5.0). Fehlend im Kern: kompakter Aktivitäts-Fortschrittsbalken im Kurs.",
+      "entscheidung": "B",
+      "begruendung": "Erfüllt alle B-Kriterien: kostenlos, GPL v3, 5.0 bis 5.3, aktive Pflege (Commit 2026-10-12), Privacy Provider metadata, keine CDN-Verweise, CI und Tests. Hohe Verbreitung. Nicht MVP, da US-E02-003 und US-E03-001 Kern plus Theme abdecken; optionaler Mehrwert je Kurs.",
+      "story_ids": [
+        "US-E02-003",
+        "US-E03-001"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Bündelung unproblematisch (GPL v3 or later); Quellcode muss mit ausgeliefert werden, eigene Änderungen ebenfalls GPL.",
+      "upstream_option": "Upstream: Textalternative für Farbcodierung und Theme-Hooks beim Maintainer einbringen statt Fork. Lehrenden-Übersicht ist Kern-üblich (keine Dritt-Auswertung nach ADR-0007), trotzdem im Mitbestimmungs-Paket dokumentieren. Widerspruch zu K02 in der Vollständigkeitsprüfung 2026-11-14 aufgelöst: einheitlich B, nicht MVP, Feature-Flag ab Werk aus.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "block_course_modulenavigation",
+      "name": "Course Module navigation",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": 1682,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "DigiDago (Repo-Inhaber)",
+      "pflege": {
+        "letztes_release": "2026-04-17",
+        "letzter_commit": "2026-04-17",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 8/8 PHP-Dateien, Lizenzdatei: keine, requires 2024100100 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern-Kursindex (seit 4.0) bietet Abschnitts- und Aktivitätsnavigation mit Einklappen.",
+      "entscheidung": "A",
+      "begruendung": "Funktion durch Kern-Kursindex abgedeckt; zudem keine Tests, keine CI, Lizenzdatei fehlt.",
+      "story_ids": [
+        "US-E03-009",
+        "US-E02-009"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "block_grade_me",
+      "name": "Grade Me",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": 3578,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Remote-Learner (Repo-Inhaber remotelearner)",
+      "pflege": {
+        "letztes_release": "2024-10-29",
+        "letzter_commit": "2015-01-19",
+        "bewertung": "verwaist"
+      },
+      "versionen_5x": [],
+      "kostenpflichtig": false,
+      "lizenz": "GPL v3 or later laut Dateiheadern (nur 7/15 PHP-Dateien mit Header), keine Lizenzdatei im Repo",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "fehlt",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "1 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 7/15 PHP-Dateien, Lizenzdatei: keine, requires 2013051400 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: Bewertungsansichten je Aktivität, course/overview.php je Kurs (seit 5.0, zeigt Aktivitäten mit Bewertungsbedarf je Kurs; Detailumfang nicht verifiziert). Kein kursübergreifender Block im Kern.",
+      "entscheidung": "D",
+      "begruendung": "Keine 5.x-Unterstützung laut API (max. 4.5), Privacy Provider fehlt, nur 7 von 15 PHP-Dateien mit GPL-Header, Standard-Branch mit letztem Commit 2015-01-19. Funktion wird für US-E02-006 benötigt, daher Eigenentwicklung neu:block_zubewerten.",
+      "story_ids": [
+        "US-E02-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Fork nicht sinnvoll (Code-Basis veraltet). Idee und Abfragelogik als Referenz nutzen.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "block_gradingdashboard",
+      "name": "Grading Dashboard",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": "nicht verifiziert",
+        "quelle": "keine Sekundärquelle gefunden; moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Repo-Inhaber Redcryp7o (Einzelperson, nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-09-08",
+        "letzter_commit": "2026-11-12",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "5 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 21/21 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Wie block_grade_me.",
+      "entscheidung": "D",
+      "begruendung": "Deckt US-E02-006 inhaltlich ab, unterstützt laut API aber nur 5.2 (nicht 5.0, 5.1, 5.3), kein Behat, keine CI, junges Einzelpersonen-Projekt. Erfüllt B-Kriterien derzeit nicht.",
+      "story_ids": [
+        "US-E02-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Vor Eigenbau neu:block_zubewerten Kontakt zum Maintainer: gemeinsame Weiterentwicklung (5.0 bis 5.3, Behat, Barrierefreiheit) als Upstream-Beitrag prüfen; wäre günstiger als Nachbau, falls Maintainer kooperiert.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "block_dash",
+      "name": "Dash",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": "nicht verifiziert",
+        "quelle": "keine Sekundärquelle gefunden; moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "bdecent GmbH (Repo-Inhaber bdecentgmbh)",
+      "pflege": {
+        "letztes_release": "2026-03-24",
+        "letzter_commit": "2026-10-20",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "fehlt",
+      "barrierefreiheit": "Nicht geprüft; Slick-Carousel ist ohne Anpassung häufig nicht barrierefrei (Annahme).",
+      "performance": "Nicht gemessen; generischer Datenquellen-Ansatz mit SQL-Abfragen (Annahme).",
+      "codequalitaet": "7 PHPUnit-Dateien, 5 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 148/148 PHP-Dateien, Lizenzdatei: keine, requires 2024100700, Drittbibliotheken: Datepicker2 for Bootstrap (Apache); Searchable select (Apache); Datepicker2 for Bootstrap (Apache); Searchable select (Apache); Color picker (Apache); Slick Carousel (MIT), Inline-Skripte in 1 Templates (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: Dashboard-Blöcke, Standard-Dashboard zurücksetzen.",
+      "entscheidung": "D",
+      "begruendung": "Privacy Provider fehlt laut Skript, nur 5.0 und 5.1, Inline-Skript in Template, Drittbibliotheken (Apache 2.0, MIT; GPLv3-kompatibel). Ausschlusskriterium Privacy. Zusätzlich kommerzielle Erweiterungen von bdecent (Umfang nicht verifiziert).",
+      "story_ids": [
+        "US-E02-008",
+        "US-E13-004"
+      ],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Kein Fork. Privacy-Provider-Lücke als Issue beim Maintainer melden.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "block_todo",
+      "name": "My ToDo list",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": "nicht verifiziert",
+        "quelle": "keine Sekundärquelle gefunden; moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "David Woloszyn (Repo-Inhaber davewoloszyn)",
+      "pflege": {
+        "letztes_release": "2026-10-27",
+        "letzter_commit": "2026-10-27",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "1 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 19/19 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2026100500 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern hat keine persönliche Aufgabenliste; Zeitleiste zeigt Fristen.",
+      "entscheidung": "D",
+      "begruendung": "Technisch bündelbar (5.0 bis 5.3, metadata-Provider), aber keine Story fordert persönliche To-dos; Projektprinzip: nur bündeln, was Stories tragen.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "local_navbarplus",
+      "name": "Navbar Plus",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": "nicht verifiziert",
+        "quelle": "keine Sekundärquelle gefunden; moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Moodle an Hochschulen e. V. (Repo-Inhaber moodle-an-hochschulen)",
+      "pflege": {
+        "letztes_release": "2026-11-10",
+        "letzter_commit": "2026-11-10",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen; geringer Umfang (7 PHP-Dateien).",
+      "codequalitaet": "0 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 7/7 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2026100500 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: custommenuitems (admin/settings/appearance.php, MOODLE_503_STABLE) und Primärnavigations-API von Boost.",
+      "entscheidung": "A",
+      "begruendung": "US-E02-004 wird über Kern-Primärnavigation und custommenuitems im eigenen Theme umgesetzt; zusätzliche Navbar-Icons nicht erforderlich.",
+      "story_ids": [
+        "US-E02-004"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Bei späterem Bedarf an Navbar-Icons bündelbar (5.0 bis 5.3, GPL, CI).",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "local_staticpage",
+      "name": "Static Pages",
+      "kategorie": "Page Builder (Benchmark)",
+      "installationen": {
+        "wert": 5020,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Moodle an Hochschulen e. V. (Repo-Inhaber moodle-an-hochschulen)",
+      "pflege": {
+        "letztes_release": "2026-11-10",
+        "letzter_commit": "2026-11-10",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "0 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 12/12 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2026100500 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: Startseite, Textseiten (mod_page) nur in Kursen.",
+      "entscheidung": "D",
+      "begruendung": "Statische Seiten aus hochgeladenen HTML-Dateien widersprechen US-E13-001 AK2 (Speicherung als JSON nach Schema, kein gespeichertes HTML) und den erzwungenen Barrierefreiheitsprüfungen (US-E13-009). Landingpages kommen aus dem eigenen Builder.",
+      "story_ids": [
+        "US-E13-003"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Referenz für saubere URL-Umschreibung (Webserver-Rewrite) im Builder.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "local_boost_dark",
+      "name": "Boost Dark",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": 3942,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Eduardo Kraus (Repo-Inhaber EduardoKrausME)",
+      "pflege": {
+        "letztes_release": "2026-11-13",
+        "letzter_commit": "2026-11-11",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "1 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 15/15 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024042200 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern 5.3: experimentelle Farbmodi in theme_boost (Einstellungen enablecolourmodes, defaultcolourmode; in 5.0 bis 5.2 nicht vorhanden, geprüft auf github.com/moodle/moodle).",
+      "entscheidung": "D",
+      "begruendung": "Dark Mode wird im eigenen Theme über Design Tokens umgesetzt (US-E12-003), ab 5.3 per Feature Detection auf Kern-Farbmodi aufsetzend (US-E12-010). Ein zusätzliches Plugin würde mit den Tokens konkurrieren.",
+      "story_ids": [
+        "US-E12-003",
+        "US-E12-010"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Upstream: Erfahrungen mit Kern-Farbmodi (5.3, experimentell) an Moodle HQ zurückmelden.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "local_learningtools",
+      "name": "Learning Tools",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": "nicht verifiziert",
+        "quelle": "keine Sekundärquelle gefunden; moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "bdecent GmbH (Repo-Inhaber bdecentgmbh)",
+      "pflege": {
+        "letztes_release": "2026-10-28",
+        "letzter_commit": "2026-06-12",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "4 PHPUnit-Dateien, 6 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 85/85 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2025041400 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern-Notizen (notes) sind für Lehrende gedacht (laut US-E03-010).",
+      "entscheidung": "D",
+      "begruendung": "Deckt Lernnotizen (US-E03-010, Could, R3) ab, aber Hauptkomponente meldet null_provider, obwohl personenbezogene Notizen gespeichert werden; Subplugin-Provider nicht einzeln geprüft. Nur 5.0 bis 5.2. Für MVP nicht nötig.",
+      "story_ids": [
+        "US-E03-010"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Zu R3 neu bewerten: Kooperation mit bdecent (Privacy-Provider der Subplugins, 5.3-Support) ist sinnvoller als Eigenbau.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "block_navbuttons",
+      "name": "Navigation buttons",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": "nicht verifiziert",
+        "quelle": "keine Sekundärquelle gefunden; moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Davo Smith (Repo-Inhaber davosmith)",
+      "pflege": {
+        "letztes_release": "2026-09-28",
+        "letzter_commit": "2026-09-28",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "0 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 18/18 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2022112800 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: Aktivitätsnavigation vor/zurück (core_course\\output\\activity_navigation, MOODLE_503_STABLE).",
+      "entscheidung": "A",
+      "begruendung": "US-E03-009 wird über Kern-Aktivitätsnavigation plus Theme-Override erfüllt.",
+      "story_ids": [
+        "US-E03-009"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "local_commander",
+      "name": "Commander / quick navigation",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": "nicht verifiziert",
+        "quelle": "keine Sekundärquelle gefunden; moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Repo-Inhaber MFreakNL (Maintainer nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-10-16",
+        "letzter_commit": "2026-10-16",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "1 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 12/12 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2022041900 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: Admin-Suche, Lesezeichen (block_admin_bookmarks).",
+      "entscheidung": "D",
+      "begruendung": "Schnellnavigation für Admins, von keiner Story gefordert.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "theme_moove",
+      "name": "Moove",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 29050,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Willian Mano (Repo-Inhaber willianmano)",
+      "pflege": {
+        "letztes_release": "2026-10-13",
+        "letzter_commit": "2026-10-22",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GNU General Public License; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft. Bringt OpenDyslexic-Schrift (SIL OFL) als Lesehilfe.",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 33/33 PHP-Dateien, Lizenzdatei: GNU General Public License, requires 2026100200, Drittbibliotheken: OpenDyslexic (SIL-OFL), CDN/Tracker-Verweise: maxcdn, googletagmanager, google-analytics, fonts.googleapis, fonts.gstatic, Inline-Skripte in 1 Templates (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Eigenes Theme gesetzt. Zusätzlich Ausschluss: CDN- und Tracker-Verweise (fonts.googleapis, fonts.gstatic, maxcdn, google-analytics, googletagmanager) laut Skript, keine Tests. Benchmark für Kurskarten und Startseiten-Marketingblöcke.",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt. Übernahme einzelner Code-Teile wäre GPL-konform mit Copyright-Vermerk möglich.",
+      "upstream_option": "Inspiration für Startseitenblöcke und Barrierefreiheitsmenü; keine Code-Übernahme wegen CDN-Bezügen.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "theme_academi",
+      "name": "Academi",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 12968,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "LMSACE (Repo-Inhaber lmsace)",
+      "pflege": {
+        "letztes_release": "2026-10-17",
+        "letzter_commit": "2026-10-21",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft; Slider-Bibliotheken (Sudo Slider, Slick) sind typische Barrierefreiheitsrisiken (Annahme).",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 32/32 PHP-Dateien, Lizenzdatei: keine, requires 2026100500, Drittbibliotheken: Sudo Slider (Apache); Slick (Apache), Inline-Skripte in 1 Templates (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Eigenes Theme gesetzt; keine Tests, Slider-Bibliotheken, keine Lizenzdatei.",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt. Übernahme einzelner Code-Teile wäre GPL-konform mit Copyright-Vermerk möglich.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "theme_boost_union",
+      "name": "Boost Union",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 9853,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Moodle an Hochschulen e. V. (Repo-Inhaber moodle-an-hochschulen)",
+      "pflege": {
+        "letztes_release": "2026-11-13",
+        "letzter_commit": "2026-11-13",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft; aktiver Fokus auf Kern-Nähe (Boost-Child) laut Projektbeschreibung (nicht verifiziert).",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "7 PHPUnit-Dateien, 57 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 156/156 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2026100501, Inline-Skripte in 1 Templates (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Eigenes Theme gesetzt. Wichtigster Benchmark: Boost-Child, 5.0 bis 5.3, 57 Behat-Features, CI, metadata-Provider, keine CDN-Verweise. Gleichzeitiger Betrieb mit eigenem Theme nicht möglich (ein aktives Theme), daher D.",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt. Übernahme einzelner Code-Teile wäre GPL-konform mit Copyright-Vermerk möglich.",
+      "upstream_option": "Höchster Kooperationswert: Funktionsideen (Smart Menus, Kurs-Header, Flavours, Fußzeilen) als Referenz; Fehlerbehebungen an Kern-Templates gemeinsam upstream an Moodle HQ melden; Übernahme einzelner GPL-Code-Teile mit Copyright-Vermerk möglich. Prüfen: eigenes Theme als Boost-Union-Child statt Boost-Child (Entscheidung offen, siehe offene_punkte).",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "theme_trema",
+      "name": "Trema",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 4632,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Trema Tech (Repo-Inhaber trema-tech)",
+      "pflege": {
+        "letztes_release": "2026-10-12",
+        "letzter_commit": "2026-10-12",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "2 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 38/38 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2022112800 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Eigenes Theme gesetzt; Benchmark für schlanke Boost-Variante ohne CDN.",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt. Übernahme einzelner Code-Teile wäre GPL-konform mit Copyright-Vermerk möglich.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "theme_boost_magnific",
+      "name": "Boost Magnific",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 4182,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Eduardo Kraus (Repo-Inhaber EduardoKrausME)",
+      "pflege": {
+        "letztes_release": "2026-11-02",
+        "letzter_commit": "2026-11-02",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; GPL-Header nur in 54/94 PHP-Dateien)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft; enthält eigene Accessibility-Toolbar (acc_toolbar, MIT) und GrapesJS-Editor.",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 54/94 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024042200, Drittbibliotheken: GrapsJS (BSD 3-Clause); Twitter Bootstrap (MIT); Font Awesome - http://fontawesome.com ((MIT)); jQuery MiniColors ((MIT)); acc_toolbar (MIT license), CDN/Tracker-Verweise: maxcdn, fonts.googleapis, Inline-Skripte in 10 Templates (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Eigenes Theme gesetzt. Zusätzlich: CDN-Verweise (maxcdn, fonts.googleapis), Inline-Skripte in Templates, nur ca. 57 Prozent GPL-Header, keine Tests. Interessant als Benchmark für integrierten GrapesJS-Seiteneditor.",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt. Übernahme einzelner Code-Teile wäre GPL-konform mit Copyright-Vermerk möglich.",
+      "upstream_option": "GrapesJS (BSD-3) als Builder-Basis prüfen, siehe neu:local_builder; keine Code-Übernahme aus dem Theme.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "theme_degrade",
+      "name": "Degrade Theme",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 4043,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Eduardo Kraus (Repo-Inhaber EduardoKrausME)",
+      "pflege": {
+        "letztes_release": "2026-11-02",
+        "letzter_commit": "2026-11-02",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; GPL-Header nur in 57/97 PHP-Dateien)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft; enthält eigene Accessibility-Toolbar (acc_toolbar, MIT) und GrapesJS-Editor.",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 57/97 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024042200, Drittbibliotheken: GrapsJS (BSD 3-Clause); Twitter Bootstrap (MIT); Font Awesome - http://fontawesome.com ((MIT)); jQuery MiniColors ((MIT)); acc_toolbar (MIT license), CDN/Tracker-Verweise: maxcdn, fonts.googleapis, Inline-Skripte in 11 Templates (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Eigenes Theme gesetzt. Zusätzlich: CDN-Verweise (maxcdn, fonts.googleapis), Inline-Skripte in Templates, nur ca. 57 Prozent GPL-Header, keine Tests. Interessant als Benchmark für integrierten GrapesJS-Seiteneditor.",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt. Übernahme einzelner Code-Teile wäre GPL-konform mit Copyright-Vermerk möglich.",
+      "upstream_option": "GrapesJS (BSD-3) als Builder-Basis prüfen, siehe neu:local_builder; keine Code-Übernahme aus dem Theme.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "theme_eadtraining",
+      "name": "Ead Training",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 2445,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Eduardo Kraus (Repo-Inhaber EduardoKrausME)",
+      "pflege": {
+        "letztes_release": "2026-11-02",
+        "letzter_commit": "2026-11-02",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; GPL-Header nur in 54/94 PHP-Dateien)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft; enthält eigene Accessibility-Toolbar (acc_toolbar, MIT) und GrapesJS-Editor.",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 54/94 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024042200, Drittbibliotheken: GrapsJS (BSD 3-Clause); Twitter Bootstrap (MIT); Font Awesome - http://fontawesome.com ((MIT)); jQuery MiniColors ((MIT)); acc_toolbar (MIT license), CDN/Tracker-Verweise: maxcdn, fonts.googleapis, Inline-Skripte in 10 Templates (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Eigenes Theme gesetzt. Zusätzlich: CDN-Verweise (maxcdn, fonts.googleapis), Inline-Skripte in Templates, nur ca. 57 Prozent GPL-Header, keine Tests. Interessant als Benchmark für integrierten GrapesJS-Seiteneditor.",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt. Übernahme einzelner Code-Teile wäre GPL-konform mit Copyright-Vermerk möglich.",
+      "upstream_option": "GrapesJS (BSD-3) als Builder-Basis prüfen, siehe neu:local_builder; keine Code-Übernahme aus dem Theme.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "theme_almondb",
+      "name": "Almondb",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 3755,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Themes Almond (Repo-Inhaber themesalmond)",
+      "pflege": {
+        "letztes_release": "2026-10-21",
+        "letzter_commit": "2026-10-24",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 33/33 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2026100200, Drittbibliotheken: Splide.js (MIT), CDN/Tracker-Verweise: fonts.googleapis, Inline-Skripte in 6 Templates (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Eigenes Theme gesetzt; CDN-Verweis fonts.googleapis, Inline-Skripte in 6 Templates.",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt. Übernahme einzelner Code-Teile wäre GPL-konform mit Copyright-Vermerk möglich.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "theme_boost_o365teams",
+      "name": "Microsoft 365 Teams Theme",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 2322,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Microsoft (Repo-Inhaber Microsoft)",
+      "pflege": {
+        "letztes_release": "2026-11-05",
+        "letzter_commit": "2026-11-05",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL v3 or later laut Dateiheadern, keine Lizenzdatei im Repo",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 12/12 PHP-Dateien, Lizenzdatei: keine, requires 2026100500 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Spezial-Theme für Einbettung in Microsoft Teams; Integrationsfrage gehört zur Kategorie Integrationen. Eigenes Theme gesetzt.",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt. Übernahme einzelner Code-Teile wäre GPL-konform mit Copyright-Vermerk möglich.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "theme_snap",
+      "name": "Snap",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 1828,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Open LMS (Repo-Inhaber open-lms-open-source)",
+      "pflege": {
+        "letztes_release": "2026-10-02",
+        "letzter_commit": "2026-01-16",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.1"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft; hohe Testabdeckung (113 Behat-Features).",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "27 PHPUnit-Dateien, 113 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 183/183 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024100700, Drittbibliotheken: Jquery appear plugin (MIT); Headroom.js (https://github.com/WickyNilliams/headroom.js) (MIT); Progress bar https://kimmobrunfeldt.github.io/progressbar.js (MIT); Cropper https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.js (MIT); Cropper CSS (MIT), CDN/Tracker-Verweise: fonts.googleapis, cdnjs.cloudflare, Inline-Skripte in 1 Templates (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Eigenes Theme gesetzt; nur 5.1 laut API, CDN-Verweise (fonts.googleapis, cdnjs.cloudflare). Benchmark für Kursseiten-UX (Fortschritt, Weiter lernen).",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt. Übernahme einzelner Code-Teile wäre GPL-konform mit Copyright-Vermerk möglich.",
+      "upstream_option": "Inspiration für US-E03-001 Kurs-Header.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "theme_learnr",
+      "name": "LearnR",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 1728,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Chris Kenniburg (Repo-Inhaber dbnschools; Name nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-03-25",
+        "letzter_commit": "2024-02-13",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "0 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 17/17 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2023100900 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Eigenes Theme gesetzt; nur 5.0 und 5.1, letzter Commit 2024-02-13.",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt. Übernahme einzelner Code-Teile wäre GPL-konform mit Copyright-Vermerk möglich.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "theme_eadflix",
+      "name": "EadFlix",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 1467,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Eduardo Kraus (Repo-Inhaber EduardoKrausME)",
+      "pflege": {
+        "letztes_release": "2026-11-02",
+        "letzter_commit": "2026-11-02",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 39/39 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024042200, Inline-Skripte in 3 Templates (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Eigenes Theme gesetzt; Inline-Skripte in 3 Templates, keine Tests. Benchmark für Streaming-artige Kurskataloge.",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt. Übernahme einzelner Code-Teile wäre GPL-konform mit Copyright-Vermerk möglich.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "theme_fordson",
+      "name": "Fordson",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 11340,
+        "quelle": "https://www.mynaparrot.com/blog/191-top-10-moodle-plugins-by-active-sites-installation",
+        "datum": "undatiert (lt. Suchmaschinen-Metadaten ca. 5 Jahre alt, nicht verifiziert)",
+        "art": "Sekundärquelle"
+      },
+      "maintainer": "Chris Kenniburg (Repo-Inhaber dbnschools; Name nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2021-07-21",
+        "letzter_commit": "2021-07-21",
+        "bewertung": "verwaist"
+      },
+      "versionen_5x": [],
+      "kostenpflichtig": false,
+      "lizenz": "GPL v3 or later laut Dateiheadern (nur 27/29 PHP-Dateien mit Header), keine Lizenzdatei im Repo",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2); Grundlage nur Code-Sichtung durch Skript. Eigene Templates müssten vor einer Bündelung mit axe-core und Screenreader geprüft werden (Empfehlung).",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 27/29 PHP-Dateien, Lizenzdatei: keine, requires 2021051100, Inline-Skripte in 1 Templates (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Keine 5.x-Unterstützung (max. 3.11), letzter Commit 2021-07-21.",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt. Übernahme einzelner Code-Teile wäre GPL-konform mit Copyright-Vermerk möglich.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "theme_remui",
+      "name": "Edwiser RemUI Theme For Moodle",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 4208,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Edwiser / WisdmLabs",
+      "pflege": {
+        "letztes_release": "2026-11-10",
+        "letzter_commit": "nicht prüfbar (kein Repo)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": true,
+      "lizenz": "nicht prüfbar (kein öffentliches Repository laut API 2026-11-14); dass Verzeichnis-Plugins GPL-lizenziert sein müssen, ist eine Annahme (Richtlinie auf moodle.org gesperrt, nicht verifiziert)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "fehlt",
+      "barrierefreiheit": "Nicht prüfbar (kein öffentliches Repository).",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "Kein öffentliches Repository laut API; Code nicht prüfbar (Evidenz-Skript 2026-11-14). privacy_api 'fehlt' bedeutet hier: nicht nachweisbar, nicht 'nachweislich ohne Provider'. gpl_kompatibel true ist Annahme, nicht verifiziert.",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Kostenpflichtig laut API, kein öffentliches Repository; Bündelung ausgeschlossen. Nur Benchmark für Marktstandard kommerzieller Themes.",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt; Bündelung wäre wegen kostenpflichtigem Vertrieb ausgeschlossen (Projektregel).",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "theme_mb2nl",
+      "name": "New Learning - Premium Moodle Theme",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 3706,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Mariusz Boloz / lmsstyle (laut Doku-Domain, nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-10-25",
+        "letzter_commit": "nicht prüfbar (kein Repo)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": true,
+      "lizenz": "nicht prüfbar (kein öffentliches Repository laut API 2026-11-14); dass Verzeichnis-Plugins GPL-lizenziert sein müssen, ist eine Annahme (Richtlinie auf moodle.org gesperrt, nicht verifiziert)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "fehlt",
+      "barrierefreiheit": "Nicht prüfbar (kein öffentliches Repository).",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "Kein öffentliches Repository laut API; Code nicht prüfbar (Evidenz-Skript 2026-11-14). privacy_api 'fehlt' bedeutet hier: nicht nachweisbar, nicht 'nachweislich ohne Provider'. gpl_kompatibel true ist Annahme, nicht verifiziert.",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Kostenpflichtig laut API, kein öffentliches Repository; Bündelung ausgeschlossen. Nur Benchmark für Marktstandard kommerzieller Themes.",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt; Bündelung wäre wegen kostenpflichtigem Vertrieb ausgeschlossen (Projektregel).",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "theme_lambda2",
+      "name": "Lambda",
+      "kategorie": "Theme (Benchmark)",
+      "installationen": {
+        "wert": 3189,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "RedPiThemes (laut Doku-Domain)",
+      "pflege": {
+        "letztes_release": "2026-10-29",
+        "letzter_commit": "nicht prüfbar (kein Repo)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": true,
+      "lizenz": "nicht prüfbar (kein öffentliches Repository laut API 2026-11-14); dass Verzeichnis-Plugins GPL-lizenziert sein müssen, ist eine Annahme (Richtlinie auf moodle.org gesperrt, nicht verifiziert)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "fehlt",
+      "barrierefreiheit": "Nicht prüfbar (kein öffentliches Repository).",
+      "performance": "Nicht gemessen; nur Benchmark.",
+      "codequalitaet": "Kein öffentliches Repository laut API; Code nicht prüfbar (Evidenz-Skript 2026-11-14). privacy_api 'fehlt' bedeutet hier: nicht nachweisbar, nicht 'nachweislich ohne Provider'. gpl_kompatibel true ist Annahme, nicht verifiziert.",
+      "kern_ueberschneidung": "Eigenes Theme als Boost-Child ist gesetzt. Kern: theme_boost (einziges Kern-Theme in 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Kostenpflichtig laut API, kein öffentliches Repository; Bündelung ausgeschlossen. Nur Benchmark für Marktstandard kommerzieller Themes.",
+      "story_ids": [
+        "US-E12-001",
+        "US-E12-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt; Bündelung wäre wegen kostenpflichtigem Vertrieb ausgeschlossen (Projektregel).",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "local_mb2builder",
+      "name": "Mb2 Builder - Live Page Builder for Moodle",
+      "kategorie": "Page Builder (Benchmark)",
+      "installationen": {
+        "wert": 3672,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Mariusz Boloz / lmsstyle (laut Doku-Domain, nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-10-25",
+        "letzter_commit": "nicht prüfbar (kein Repo)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": true,
+      "lizenz": "nicht prüfbar (kein öffentliches Repository laut API 2026-11-14); dass Verzeichnis-Plugins GPL-lizenziert sein müssen, ist eine Annahme (Richtlinie auf moodle.org gesperrt, nicht verifiziert)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "fehlt",
+      "barrierefreiheit": "Nicht prüfbar (kein öffentliches Repository).",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "Kein öffentliches Repository laut API; Code nicht prüfbar (Evidenz-Skript 2026-11-14). privacy_api 'fehlt' bedeutet hier: nicht nachweisbar, nicht 'nachweislich ohne Provider'. gpl_kompatibel true ist Annahme, nicht verifiziert.",
+      "kern_ueberschneidung": "Kern hat keinen visuellen Seiten-Builder.",
+      "entscheidung": "D",
+      "begruendung": "Kostenpflichtig laut API, kein öffentliches Repository; Bündelung ausgeschlossen. Relevant als Marktbenchmark für E13 (Builder): Funktionsumfang dient als Abgrenzung für neu:local_builder.",
+      "story_ids": [
+        "US-E13-001",
+        "US-E13-002"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine, da nicht gebündelt; Bündelung wäre wegen kostenpflichtigem Vertrieb ausgeschlossen (Projektregel).",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "local_edwiserpagebuilder",
+      "name": "Edwiser Page Builder",
+      "kategorie": "Page Builder (Benchmark)",
+      "installationen": {
+        "wert": 3264,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=4",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Edwiser / WisdmLabs",
+      "pflege": {
+        "letztes_release": "2026-08-27",
+        "letzter_commit": "nicht prüfbar (kein Repo)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": true,
+      "lizenz": "nicht prüfbar (kein öffentliches Repository laut API 2026-11-14); dass Verzeichnis-Plugins GPL-lizenziert sein müssen, ist eine Annahme (Richtlinie auf moodle.org gesperrt, nicht verifiziert)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (u. a. https://cert.europa.eu/publications/security-advisories/2024-085/ , https://moodle.org/security nur als Suchtreffer, nicht abrufbar)"
+      },
+      "privacy_api": "fehlt",
+      "barrierefreiheit": "Nicht prüfbar (kein öffentliches Repository).",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "Kein öffentliches Repository laut API; Code nicht prüfbar (Evidenz-Skript 2026-11-14). privacy_api 'fehlt' bedeutet hier: nicht nachweisbar, nicht 'nachweislich ohne Provider'. gpl_kompatibel true ist Annahme, nicht verifiziert.",
+      "kern_ueberschneidung": "Kern hat keinen visuellen Seiten-Builder.",
+      "entscheidung": "D",
+      "begruendung": "Kostenpflichtig laut API, kein öffentliches Repository; Bündelung ausgeschlossen. Relevant als Marktbenchmark für E13 (Builder): Funktionsumfang dient als Abgrenzung für neu:local_builder.",
+      "story_ids": [
+        "US-E13-001",
+        "US-E13-002"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine, da nicht gebündelt; Bündelung wäre wegen kostenpflichtigem Vertrieb ausgeschlossen (Projektregel).",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "local_smart_resume",
+      "name": "Smart Resume",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": "nicht verifiziert",
+        "quelle": "nicht in popularitaet.json (Marketplace-Top 192); moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Repo-Inhaber hetcxp (Maintainer nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-10-13",
+        "letzter_commit": "2026-10-16",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL v3 or later laut Dateiheadern (12/12), keine Lizenzdatei im Repo",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Prüfer hat keine eigene Recherche ergänzt)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft; laut README Berücksichtigung von prefers-reduced-motion (Herstellerangabe, nicht verifiziert).",
+      "performance": "Nicht gemessen; laut README nutzt es den Completion-Cache je Kurs (Herstellerangabe).",
+      "codequalitaet": "2 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 12/12 PHP-Dateien, Lizenzdatei: keine, requires 2024100700, keine CDN-Verweise, keine Inline-Skripte in Templates (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: Completion API, Kursindex; keine Weiter-lernen-Funktion im Kern.",
+      "entscheidung": "D",
+      "begruendung": "Fakt (README, github.com/hetcxp/moodle-local_smart_resume, Abruf 2026-11-14): hebt auf der Kursseite die erste offene Aktivität per Completion API hervor, respektiert Verfügbarkeitsregeln und prefers-reduced-motion, keine eigenen Tabellen, Hook before_footer_html_generation. Erfüllt formal die B-Kriterien (kostenlos, 5.0 bis 5.3, null_provider, kein CDN, CI). Deckt aber weder den kursübergreifenden Block (US-E02-001) noch den Kurs-Header mit Fortschritt und Weiter lernen (US-E03-001) ab; das Einblenden per Footer-Hook kollidiert mit dem eigenen Kurs-Header. Daher D; Logik als Referenz für neu:block_alsnaechstes.",
+      "story_ids": [
+        "US-E03-001",
+        "US-E02-001"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Kooperation prüfen: resume_finder-Service als gemeinsame Bibliothek oder Upstream-Vorschlag an core_completion statt Doppelentwicklung. README spanischsprachig, Maintainer-Kapazität nicht verifiziert.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "block_ungraded_assignments",
+      "name": "Ungraded Activities (Assignment/Quiz)",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": "nicht verifiziert",
+        "quelle": "nicht in popularitaet.json (Marketplace-Top 192); moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Repo-Inhaber GopalSharma (Maintainer nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-07-13",
+        "letzter_commit": "2026-07-13",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Widersprüchlich: Lizenzdatei GNU AGPL v3, PHP-Header GPL (9/9) laut Evidenz-Skript 2026-11-14. AGPLv3 ist mit GPLv3 kombinierbar, bringt aber Netzwerk-Offenlegungspflichten für SaaS mit (Rechtsprüfung nötig).",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Prüfer hat keine eigene Recherche ergänzt)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2).",
+      "performance": "Nicht gemessen; kursübergreifende Abfragen bei vielen Kursen potenziell teuer (Annahme).",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 9/9 PHP-Dateien, Lizenzdatei: GNU AFFERO GENERAL PUBLIC LICENSE, requires 2021051700, keine CDN-Verweise, keine Inline-Skripte in Templates (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: course/overview.php je Kurs (seit 5.0), kein kursübergreifender Block.",
+      "entscheidung": "D",
+      "begruendung": "Kandidat für US-E02-006, der in der Erstbewertung fehlte. Unterstützt laut API nur 5.0 bis 5.2 (nicht 5.3), deckt laut README nur Aufgaben und Tests ab (US-E02-006 verlangt zusätzlich bewertete Foren), keine Tests, keine CI, Lizenzlage widersprüchlich (AGPL-Datei, GPL-Header). Erfüllt B-Kriterien nicht.",
+      "story_ids": [
+        "US-E02-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Als Referenz für neu:block_zubewerten nutzbar; vor Code-Übernahme Lizenz mit dem Maintainer klären. Kooperation weniger aussichtsreich als mit block_gradingdashboard.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "block_continue_course",
+      "name": "Continue Course",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": "nicht verifiziert",
+        "quelle": "nicht in popularitaet.json (Marketplace-Top 192); moodle.org/plugins/stats.php gesperrt",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Repo-Inhaber SadikUX (Maintainer nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-08-24",
+        "letzter_commit": "2026-08-24",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Lizenzdatei: GPL-3.0; Header GPL v3 or later, 7/7)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle-Security-Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Prüfer hat keine eigene Recherche ergänzt)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft (kein Audit in Phase 2).",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 7/7 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024041800, keine CDN-Verweise, keine Inline-Skripte in Templates (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: blocks/recentlyaccessedcourses und block_myoverview (Kerninventar 5.3.1).",
+      "entscheidung": "D",
+      "begruendung": "Zeigt laut README zuletzt besuchte Kurse mit Fortschritt, nicht die nächste Aktivität; damit Überschneidung mit Kern-Blöcken block_recentlyaccessedcourses und block_myoverview statt Abdeckung von US-E02-001. Nur 5.0 bis 5.2, keine Tests.",
+      "story_ids": [
+        "US-E02-001"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "neu:block_alsnaechstes",
+      "name": "Block Als Nächstes (inkl. Logik Weiter lernen)",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": "n/a",
+        "quelle": "Eigenentwicklung",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Neuentwicklung; Security Review und Prüfung nach Moodle Coding Style vor Release geplant.",
+        "quelle": "Empfehlung"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Ziel WCAG 2.2 AA, axe-core in CI und manueller Screenreader-Test (Empfehlung).",
+      "performance": "Ziel: MUC-Cache, keine Abfragen je Kurs in Schleifen (Empfehlung).",
+      "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+      "kern_ueberschneidung": "Kern: block_timeline (Fristen), Completion API, Kalender-API; kein Block mit nächster offener Aktivität kursübergreifend.",
+      "entscheidung": "C",
+      "begruendung": "Must/MVP-Story US-E02-001; kein Kern-Baustein und kein bündelbares Plugin gefunden. Die Ermittlungslogik (nächste offene Aktivität) wird als Service auch vom Theme-Kurs-Header (US-E03-001) genutzt. Aufwand Schätzung: 12 PT (Logik 4, Block und Templates 3, Privacy null_provider, Tests 3, Barrierefreiheit 2). Hinweis Prüfer: US-E03-001 AK1 verlangt die zuletzt besuchte offene Aktivität (Log-Store), US-E02-001 AK1 die nächste nach Frist bzw. Kursreihenfolge; der Service muss beide Regeln getrennt abbilden. Referenzlogik: local_smart_resume (resume_finder, 5.0 bis 5.3, siehe eigene Bewertung).",
+      "story_ids": [
+        "US-E02-001",
+        "US-E03-001"
+      ],
+      "aufwand_pt": 12,
+      "risiko": "niedrig",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; keine proprietären Abhängigkeiten zulässig.",
+      "upstream_option": "Prüfen, ob die Ermittlung der nächsten Aktivität als Kern-API (core_completion) upstream vorgeschlagen werden kann; Tracker aus Umgebung gesperrt, daher nicht verifiziert, ob ein entsprechendes MDL-Issue existiert.",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "neu:block_zubewerten",
+      "name": "Block Zu bewerten (kursübergreifend)",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": "n/a",
+        "quelle": "Eigenentwicklung",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Neuentwicklung; Security Review und Prüfung nach Moodle Coding Style vor Release geplant.",
+        "quelle": "Empfehlung"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Ziel WCAG 2.2 AA, axe-core in CI und manueller Screenreader-Test (Empfehlung).",
+      "performance": "Ziel: MUC-Cache, keine Abfragen je Kurs in Schleifen (Empfehlung).",
+      "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+      "kern_ueberschneidung": "Kern: course/overview.php je Kurs (seit 5.0), Bewertungsansichten von mod_assign, mod_quiz, mod_forum; kein kursübergreifender Block.",
+      "entscheidung": "C",
+      "begruendung": "Must/MVP-Story US-E02-006; block_grade_me verwaist (keine 5.x, kein Privacy Provider), block_gradingdashboard nur 5.2. Aufwand Schätzung: 15 PT (Abfragen für assign, quiz manuell, forum 6, Block 3, Tests 4, Barrierefreiheit 2). Alternative mit geringerem Aufwand: Kooperation mit block_gradingdashboard (Schätzung 8 PT). Privacy: null_provider, solange keine eigenen personenbezogenen Tabellen oder Nutzerpräferenzen entstehen; sonst metadata.",
+      "story_ids": [
+        "US-E02-006"
+      ],
+      "aufwand_pt": 15,
+      "risiko": "mittel",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; keine proprietären Abhängigkeiten zulässig.",
+      "upstream_option": "Erst Kooperation mit Maintainer von block_gradingdashboard anfragen; zusätzlich prüfen, ob Kern-Kursübersicht (course/overview.php) eine Datenquelle per API bereitstellt, die wiederverwendet werden kann.",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "neu:local_builder",
+      "name": "Visueller Builder (Datenhaltung, Revisionen, Rechte, Prüfungen) mit Theme-Rendering",
+      "kategorie": "Page Builder (Benchmark)",
+      "installationen": {
+        "wert": "n/a",
+        "quelle": "Eigenentwicklung",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Neuentwicklung; Security Review und Prüfung nach Moodle Coding Style vor Release geplant.",
+        "quelle": "Empfehlung"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Ziel WCAG 2.2 AA, axe-core in CI und manueller Screenreader-Test (Empfehlung).",
+      "performance": "Ziel: MUC-Cache, keine Abfragen je Kurs in Schleifen (Empfehlung).",
+      "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+      "kern_ueberschneidung": "Kern hat keinen Seiten-Builder; Startseite nur über Blöcke und Text. Kostenpflichtige Marktlösungen (local_mb2builder, local_edwiserpagebuilder) nicht bündelbar.",
+      "entscheidung": "C",
+      "begruendung": "Must/MVP-Stories US-E13-001, 002, 007, 008, 009, 011 sowie Should/MVP 003, 006, 010. Kein kostenloses, GPL-konformes Plugin mit JSON-Schema-Speicherung und erzwungener Barrierefreiheit gefunden. Empfehlung: Daten, Revisionen, Capabilities und Webservices in einem local-Plugin, Rendering per Mustache im Theme (Stories nennen Komponente Theme; Aufteilung per ADR festlegen). Kein freier HTML- oder JavaScript-Block (US-E13-014 ist Won't). Aufwand Schätzung nach Prüfung: 145 PT (Editor mit vollständiger Tastatur- und Screenreader-Bedienung inkl. Live-Regionen und Alternativen zu Drag and Drop nach US-E13-011: 50; 15 Blöcke inkl. Schema, Mustache, MUC und Tests: 40; Revisionen 12; Rechte und Sperren 10; Prüfungen 15; Vorschau 10; Seitenverwaltung/URL 8). Ursprünglich 120 PT (Editor 35, Blöcke 30); das war für einen barrierefreien Editor und rund 2 PT je Block zu knapp. Unsicherheit hoch; Spanne Schätzung 120 bis 180 PT je nach Editor-Basis (GrapesJS oder Eigenbau).",
+      "story_ids": [
+        "US-E13-001",
+        "US-E13-002",
+        "US-E13-003",
+        "US-E13-006",
+        "US-E13-007",
+        "US-E13-008",
+        "US-E13-009",
+        "US-E13-010",
+        "US-E13-011"
+      ],
+      "aufwand_pt": 145,
+      "risiko": "hoch",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; keine proprietären Abhängigkeiten zulässig.",
+      "upstream_option": "Editor-Basis prüfen: GrapesJS (BSD-3-Clause, GPL-kompatibel) oder eigener schlanker Editor; Lizenz und Barrierefreiheit von GrapesJS vor Entscheidung verifizieren. Austausch mit Moodle an Hochschulen e. V. (Boost Union) zu gemeinsamem Bedarf.",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "neu:theme_overrides_kurs_dashboard",
+      "name": "Theme-Overrides Dashboard und Kursseite (Teil des eigenen Boost-Child-Themes)",
+      "kategorie": "Theme",
+      "installationen": {
+        "wert": "n/a",
+        "quelle": "Eigenentwicklung",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Neuentwicklung; Security Review und Prüfung nach Moodle Coding Style vor Release geplant.",
+        "quelle": "Empfehlung"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Ziel WCAG 2.2 AA, axe-core in CI und manueller Screenreader-Test (Empfehlung).",
+      "performance": "Ziel: MUC-Cache, keine Abfragen je Kurs in Schleifen (Empfehlung).",
+      "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+      "kern_ueberschneidung": "Kern liefert Daten und Funktionen (block_myoverview, block_timeline, Kursindex, Abschnittszustand, activity_navigation, Availability API, Completion); es fehlen Darstellung und Bedienung nach Stories.",
+      "entscheidung": "C",
+      "begruendung": "Must/MVP-Stories, die laut Phase 1 Core konfigurieren plus Theme-Override verlangen. Kein Plugin nötig, aber Aufwand ist hier zu budgetieren. Aufwand Schätzung: 25 PT (Kurs-Header 5, Aktivitätskarte inkl. Abschluss und Voraussetzungen 7, Dashboard-Layout 5, Navigation und Sprunglinks 4, Aktivitätsnavigation 2, Abschnitte 2). Basis-Theme E12 (Tokens, Farbmodi, Layouts, Starter-Sites) separat budgetiert, nicht enthalten. Hinweis Prüfer: Ab 5.1 liegt der Kern im Verzeichnis public/ (geprüft: raw.githubusercontent.com/moodle/moodle, Branches MOODLE_500_STABLE und MOODLE_501_STABLE, 2026-11-14); Template-Overrides sind gegen alle vier Zielversionen zu testen. Die 25 PT setzen voraus, dass die Kern-Templates zwischen 5.0 und 5.3 weitgehend stabil sind (Annahme).",
+      "story_ids": [
+        "US-E02-002",
+        "US-E02-003",
+        "US-E02-004",
+        "US-E02-009",
+        "US-E03-001",
+        "US-E03-002",
+        "US-E03-003",
+        "US-E03-007",
+        "US-E03-009"
+      ],
+      "aufwand_pt": 25,
+      "risiko": "mittel",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Teil des eigenen Boost-Child-Themes unter GPL-3.0-or-later; kein eigenes Plugin. Übernommene Kern-Templates bleiben GPL.",
+      "upstream_option": "Template-Fehler (z. B. fehlende ARIA-Attribute in Kern-Templates) als Upstream-Patches an Moodle HQ statt nur im Theme überschreiben.",
+      "mvp": true,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "neu:local_dashboardvorlagen",
+      "name": "Dashboard-Vorlagen je Rolle",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": "n/a",
+        "quelle": "Eigenentwicklung",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Neuentwicklung; Security Review und Prüfung nach Moodle Coding Style vor Release geplant.",
+        "quelle": "Empfehlung"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Ziel WCAG 2.2 AA, axe-core in CI und manueller Screenreader-Test (Empfehlung).",
+      "performance": "Ziel: MUC-Cache, keine Abfragen je Kurs in Schleifen (Empfehlung).",
+      "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+      "kern_ueberschneidung": "Kern: Standard-Dashboard und Zurücksetzen für alle; keine Vorlagen je Rolle.",
+      "entscheidung": "C",
+      "begruendung": "Should/R2-Story US-E02-008 (Grundlage für US-E13-004). block_dash wegen fehlendem Privacy Provider nicht bündelbar. Aufwand Schätzung: 10 PT.",
+      "story_ids": [
+        "US-E02-008",
+        "US-E13-004"
+      ],
+      "aufwand_pt": 10,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; keine proprietären Abhängigkeiten zulässig.",
+      "upstream_option": "Prüfen, ob rollenbasierte Standard-Dashboards als Kern-Feature upstream vorgeschlagen werden können.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "neu:local_lernzeit",
+      "name": "Geschätzte Bearbeitungszeit",
+      "kategorie": "Navigation/Dashboard",
+      "installationen": {
+        "wert": "n/a",
+        "quelle": "Eigenentwicklung",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Neuentwicklung; Security Review und Prüfung nach Moodle Coding Style vor Release geplant.",
+        "quelle": "Empfehlung"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Ziel WCAG 2.2 AA, axe-core in CI und manueller Screenreader-Test (Empfehlung).",
+      "performance": "Ziel: MUC-Cache, keine Abfragen je Kurs in Schleifen (Empfehlung).",
+      "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+      "kern_ueberschneidung": "Kern: kein Feld für Bearbeitungszeit; Erweiterung über Callback coursemodule_standard_elements möglich.",
+      "entscheidung": "C",
+      "begruendung": "Could/R2-Story US-E03-011; kein Kandidat in dieser Kategorie geprüft. Aufwand Schätzung: 6 PT. Privacy: null_provider, solange keine eigenen personenbezogenen Tabellen oder Nutzerpräferenzen entstehen; sonst metadata.",
+      "story_ids": [
+        "US-E03-011"
+      ],
+      "aufwand_pt": 6,
+      "risiko": "niedrig",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; keine proprietären Abhängigkeiten zulässig.",
+      "upstream_option": "Vor Bau im Verzeichnis nach bestehenden Plugins suchen (in Phase 2 nicht vertieft).",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "tool_courserating",
+      "name": "Course ratings",
+      "kategorie": "Katalog (Kursbewertung)",
+      "installationen": {
+        "wert": 1759,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+        "datum": "2026-11-14 (Datenstand 2026-10)",
+        "art": "Primärquelle Moodle Marketplace (über popularitaet.json, Rang 150)"
+      },
+      "maintainer": "Marina Glancy (laut Repo-Owner marinaglancy)",
+      "pflege": {
+        "letztes_release": "2026-10-01 (4.5.2, API 2026-11-14)",
+        "letzter_commit": "2026-10-01 (Evidenz-Skript 2026-11-14)",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL v3 or later laut Dateiheadern (52/52 PHP-Dateien), Lizenzdatei: keine",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; Moodle Security Advisories und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Sammelsuche nach Plugin-Namen; Treffer nur Kern-Advisories, u. a. https://www.tenable.com/plugins/was/114719 , https://feedly.com/cve/vendors/moodle)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft.",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "7 PHPUnit-Dateien, 3 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 52/52 PHP-Dateien, Lizenzdatei: keine, Drittbibliotheken: keine, CDN-Verweise: keine, Inline-Skripte in Templates: 0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: mod_feedback für Kursevaluation, mod_questionnaire nicht Kern.",
+      "entscheidung": "D",
+      "begruendung": "Formal B-fähig (kostenlos, 5.0 bis 5.3, Privacy metadata, CI, Tests). Keine Story verlangt Sternebewertungen von Kursen; öffentliche Bewertungen berühren ADR-0007 (Auswertung von Lehrenden über Kursbewertungen möglich).",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Keine, da nicht gebündelt.",
+      "upstream_option": "Bei Kundenbedarf (Katalog, Kursverkauf R2) als B prüfen; Maintainer ist erfahrene Kernentwicklerin (Annahme), Zusammenarbeit statt Fork.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz",
+      "nachtrag": "Vollständigkeitsprüfung 2026-11-14: fehlte trotz Popularitätsliste (Rang 150)"
+    },
+    {
+      "komponente": "neu:theme_responsive",
+      "name": "Responsive Layout und Touch-Ziele (Boost-Child-Theme)",
+      "kategorie": "Theme (Eigenentwicklung)",
+      "installationen": {
+        "wert": null,
+        "quelle": "n/a (Eigenentwicklung)",
+        "datum": null,
+        "art": "n/a"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "geplant"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL v3 or later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Eigenentwicklung, Security-Review nach Release-Prozess (E19/E23).",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Kern des Auftrags: WCAG 1.4.10, 1.4.4, 2.5.7, 2.5.8.",
+      "performance": "LCP unter 2,5 s auf simuliertem 4G als Abnahmekriterium; Messung in Phase 3.",
+      "codequalitaet": "Geplant: PHPUnit, Behat mit axe-core-Schritten, moodle-plugin-ci für 5.0 bis 5.3 (Annahme).",
+      "kern_ueberschneidung": "Kern: theme_boost ist responsiv (Bootstrap), Annahme ohne Messung an den 20 Referenzseiten; breite Tabellen (Bewertungsbuch) und manche Kernseiten scrollen horizontal (Annahme). Drag-and-drop-Alternativen im Kurseditor (Verschieben-Dialog) sind Kern (Annahme).",
+      "entscheidung": "C",
+      "begruendung": "Theme-Arbeit im eigenen Boost-Child: Tokens für Mindestgrößen (24 und 44 CSS-px), Tabellen-Container mit Fokus und Beschriftung, Reflow bei 320 px und 200 % Zoom, LCP-Budget, automatisierte Messung im CI (zusammen mit neu:wl_a11y_ci, K11). Kein Drittplugin, da Theme-Bestandteil (ADR Theme als Boost-Child).",
+      "story_ids": [
+        "US-E04-001",
+        "US-E04-002"
+      ],
+      "aufwand_pt": 15,
+      "risiko": "mittel",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Eigener Code unter GPL v3 or later; keine Drittabhängigkeiten geplant.",
+      "upstream_option": "Gefundene Kernfehler (Reflow, Zielgrößen) als Patches an theme_boost/Kern upstream melden statt dauerhaft zu überschreiben (Upstream first).",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz",
+      "nachtrag": "Vollständigkeitsprüfung 2026-11-14: Must-MVP-Story war in keiner Kategorie durch A, B oder C abgedeckt; Aufwand ist Schätzung"
+    },
+    {
+      "komponente": "neu:theme_appstil",
+      "name": "Branding der offiziellen Moodle-App (mobilecssurl)",
+      "kategorie": "Theme (Eigenentwicklung)",
+      "installationen": {
+        "wert": null,
+        "quelle": "n/a (Eigenentwicklung)",
+        "datum": null,
+        "art": "n/a"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "geplant"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL v3 or later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Eigenentwicklung, Security-Review nach Release-Prozess (E19/E23).",
+        "quelle": "n/a"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Kontrast mindestens 4,5:1 im App-Dunkelmodus, Prüfung manuell mit Gerätetest.",
+      "performance": "Statisches CSS, unkritisch (Annahme).",
+      "codequalitaet": "Geplant: PHPUnit, Behat mit axe-core-Schritten, moodle-plugin-ci für 5.0 bis 5.3 (Annahme).",
+      "kern_ueberschneidung": "Kern: Einstellung mobilecssurl und Mobile-Web-Service (tool_mobile) sind Kern (Annahme, nicht gegen Code geprüft); keine eigene App (US-E04-010).",
+      "entscheidung": "C",
+      "begruendung": "Theme erzeugt aus Mandanten-Tokens ein App-Stylesheet (Primärfarbe, Logo, Dunkelmodus-Kontraste) mit Cache-Lebensdauer von höchstens 1 Stunde. Kleiner Theme-Baustein, kein Drittplugin am Markt nötig.",
+      "story_ids": [
+        "US-E04-003"
+      ],
+      "aufwand_pt": 5,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Eigener Code unter GPL v3 or later; keine Drittabhängigkeiten geplant.",
+      "upstream_option": "Abhängigkeit von Moodle-App-CSS-Klassen; Änderungen der App über Moodle HQ verfolgen, ggf. Upstream-Hinweise zu stabilen CSS-Variablen in der App einbringen.",
+      "mvp": true,
+      "feature_flag_ebene": "Mandant",
+      "nachtrag": "Vollständigkeitsprüfung 2026-11-14: Must-MVP-Story war in keiner Kategorie durch A, B oder C abgedeckt; Aufwand ist Schätzung"
+    }
+  ],
+  "eigenentwicklungen_begruendung": "Die Must/MVP-Stories US-E02-001, US-E02-006 und E13 (Builder) werden weder vom Kern noch von einem bündelbaren Plugin abgedeckt: Kandidaten sind verwaist (block_grade_me), unterstützen nicht 5.0 bis 5.3 (block_gradingdashboard), haben keinen Privacy Provider (block_dash) oder sind kostenpflichtig ohne öffentliches Repository (local_mb2builder, local_edwiserpagebuilder). Theme-Stories aus E02/E03 brauchen kein Plugin, aber budgetierte Theme-Overrides. Alle Aufwände sind Schätzungen ohne Referenzprojekt. Nachprüfung 2026-11-14: Weitere Kandidaten (local_smart_resume, block_ungraded_assignments, block_continue_course) decken US-E02-001 bzw. US-E02-006 nicht vollständig ab. Builder-Aufwand auf 145 PT (Schätzung) angehoben.",
+  "offene_punkte": [
+    "Installationszahlen stammen aus dem Moodle Marketplace (Primärquelle laut popularitaet-methodik.md); Feld art weicht daher vom Schema (Sekundärquelle|nicht verifiziert) ab. Klären, ob build_matrix.py das akzeptiert.",
+    "Sicherheitshistorie aller Plugins nicht verifiziert: Moodle Security Advisories und NVD gesperrt; WebSearch ergab keine plugin-spezifischen Treffer.",
+    "block_completion_progress wird auch in Kategorie K02 (Gamification/Zertifikate) geprüft; Entscheidung B hier mit K02 abgleichen, um Widerspruch in der Matrix zu vermeiden.",
+    "Barrierefreiheit keines Drittplugins geprüft; vor Bündelung von block_completion_progress axe-core und Screenreader-Test durchführen.",
+    "Kontakt zum Maintainer von block_gradingdashboard (Kooperation für US-E02-006) vor Start der Eigenentwicklung.",
+    "Architekturentscheidung (ADR) für den Builder: local-Plugin plus Theme-Rendering vs. alles im Theme; Editor-Basis GrapesJS (Lizenz BSD-3 laut thirdpartylibs von theme_degrade, nicht direkt verifiziert) prüfen.",
+    "Prüfen, ob das eigene Theme Boost-Child bleibt oder Boost-Union-Child wird (Abwägung Abhängigkeit vs. Funktionsumfang); Vorgabe laut Auftrag Boost-Child.",
+    "theme_adaptable, format_topcoll und format_grid sind nicht im API-Verzeichnis (Abruf 2026-11-14) und wurden daher nicht bewertet.",
+    "local_learningtools: Privacy Provider der Subplugins einzeln prüfen, falls zu R3 (US-E03-010) neu bewertet wird.",
+    "Detailumfang der Kern-Kursübersicht course/overview.php (Anzeige von Bewertungsbedarf) gegen 5.0 bis 5.3 testen; Release Notes auf docs.moodle.org gesperrt.",
+    "Prüfer: Kooperation mit dem Maintainer von local_smart_resume (resume_finder) vor Bau von neu:block_alsnaechstes prüfen.",
+    "Prüfer: Lizenz von block_ungraded_assignments (AGPL-Datei, GPL-Header) klären, falls Code als Referenz übernommen werden soll.",
+    "Prüfer: US-E02-005 (Globale Suche) und US-E03-004 (Fokusmodus) sind in keiner Kategorie budgetiert."
+  ],
+  "pruefung": {
+    "geprueft_am": "2026-11-14",
+    "korrekturen": [
+      "Barrierefreiheit: Textbaustein 'Kursformate erben Kern-Templates' bei Nicht-Kursformaten entfernt (block_course_modulenavigation, block_grade_me, block_gradingdashboard, block_todo, local_navbarplus, local_staticpage, local_boost_dark, local_learningtools, block_navbuttons, local_commander, theme_trema, theme_almondb, theme_boost_o365teams, theme_learnr, theme_eadflix, theme_fordson); Aussage traf auf Blöcke und local-Plugins nicht zu.",
+      "Kostenpflichtige Plugins (theme_remui, theme_mb2nl, theme_lambda2, local_mb2builder, local_edwiserpagebuilder): Lizenzangabe 'proprietäres/kommerzielles Vertriebsmodell' war unbelegt und widersprach gpl_kompatibel=true; ersetzt durch 'nicht prüfbar' mit Kennzeichnung als Annahme. Privacy 'fehlt' als 'nicht nachweisbar' präzisiert. Entscheidung D unverändert (kostenpflichtig laut API).",
+      "Lizenzfeld bei theme_boost_magnific, theme_degrade, theme_eadtraining, format_buttons, theme_fordson, block_grade_me um tatsächliche GPL-Header-Quote laut Evidenz ergänzt; zuvor wurde ein vollständiger Header suggeriert.",
+      "format_popups: US-E03-006 (SCORM, Must/MVP) aus story_ids entfernt, da fachfremd; die SCORM-Story wird in K10 abgedeckt und darf hier nicht als scheinbare Abdeckung durch ein D-Plugin erscheinen.",
+      "neu:block_alsnaechstes, neu:block_zubewerten, neu:local_lernzeit: privacy_api von metadata auf null_provider geändert. Die Plugins lesen nur Kerndaten (Completion, Log-Store, Bewertungsstatus) bzw. speichern Schätzwerte je Aktivität ohne Personenbezug; metadata wäre nur bei eigenen Tabellen oder Präferenzen nötig. Widerspruch in der Begründung von block_alsnaechstes ('null_provider bzw. metadata') aufgelöst.",
+      "neu:theme_overrides_kurs_dashboard: lizenzfolgen korrigiert (kein eigenes Plugin, sondern Teil des Themes); Annahme zur Template-Stabilität 5.0 bis 5.3 ergänzt.",
+      "neu:local_builder: Aufwand von 120 auf 145 PT (Schätzung) erhöht. Editor mit Tastatur/Screenreader-Pflicht (US-E13-011 AK1 bis AK3) mit 35 PT und 15 Blöcke mit 30 PT waren nicht plausibel. Won't-Story US-E13-014 (freier HTML/JS-Block) als Ausschluss ergänzt.",
+      "Fehlende Kandidaten für die MVP-Eigenentwicklungen ergänzt (Evidenz-Skript 2026-11-14 nachgeholt): local_smart_resume (5.0 bis 5.3, null_provider, für US-E03-001/US-E02-001 nur Teilfunktion), block_ungraded_assignments (US-E02-006, nur 5.0 bis 5.2, AGPL-Lizenzdatei), block_continue_course (zuletzt besuchte Kurse, nur 5.0 bis 5.2). Alle drei D; C-Entscheidungen bleiben begründet, aber local_smart_resume ist als Kooperations- bzw. Referenzoption vermerkt.",
+      "block_completion_progress: Entscheidung B in K01 widerspricht K02 (A); K05 hat ebenfalls B. build_matrix.py meldet das als Fehler. Nicht in K01 geändert, Abgleich durch Orchestrierung nötig.",
+      "Fakten geprüft und bestätigt: Versionen 5.x, Bezahlstatus, letztes Release, letzter Commit und Privacy-Status aller 40 Drittplugins stimmen mit evidenz-k01 und plugin-verzeichnis.tsv überein; Installationszahlen stimmen mit popularitaet.json überein; alle Story-IDs existieren in stories.csv; kein B verstößt gegen die Regeln (einziges B ohne CDN, mit metadata-Provider, 5.0 bis 5.3); A-Entscheidungen (format_flexsections, block_course_modulenavigation, local_navbarplus, block_navbuttons) durch Kerninventar 5.3.1 gedeckt (mod/subsection, Kursindex, activity_navigation, custommenuitems); keine KI-Funktion in K01; keine Abdeckung von Won't-Stories.",
+      "Kernaussagen verifiziert (raw.githubusercontent.com/moodle/moodle, 2026-11-14): Kern-Farbmodi theme_boost/enablecolourmodes nur in MOODLE_503_STABLE vorhanden (nicht in 5.1, 5.2); course/overview.php existiert in 5.0 bis 5.3; mod_subsection in 5.1 bis 5.3 vorhanden.",
+      "Story-Lücken ohne Abdeckung in irgendeiner Kategorie: US-E02-005 (Globale Suche, Should, R2, Komponente SaaS; Kern hat search/engine/simpledb und solr), US-E02-010 (Dashboard persönlich anordnen, Could, R3; Kern-Dashboard-Bearbeitung), US-E03-004 (Fokusmodus, Should, R2, Theme) ist nur über ein D-Plugin referenziert und nicht budgetiert. Keine MVP-Must-Story betroffen.",
+      "Feld installationen.art 'Primärquelle Moodle Marketplace' bleibt (Quelle mit URL und Datum vorhanden, build_matrix.py prüft das Feld nicht); Abweichung von der Schema-Aufzählung bleibt offener Punkt."
+    ],
+    "vollstaendigkeitspruefung": [
+      "Nachgetragen (Popularitätsliste): tool_courserating, Entscheidung D.",
+      "Nachgetragen (Must-MVP-Lücke): neu:theme_responsive für US-E04-001, US-E04-002, C, 15 PT (Schätzung).",
+      "Nachgetragen (Must-MVP-Lücke): neu:theme_appstil für US-E04-003, C, 5 PT (Schätzung).",
+      "block_completion_progress: Prüfvermerk zum Widerspruch aktualisiert (aufgelöst)."
+    ]
+  }
+}

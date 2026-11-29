@@ -1,0 +1,1695 @@
+{
+  "kategorie": "Reporting und Analytics",
+  "stand": "2026-11-14",
+  "kern_abdeckung": "Moodle 5.3.1 (kern-plugins-moodle-5.3.1.txt): core_reportbuilder (benutzerdefinierte Berichte mit Datenquellen, Filtern, Bedingungen, Aggregation, Zielgruppen, Zeitplänen, Export über Dataformats, Web Service core_reportbuilder_retrieve_report); report_completion, report_progress, report_participation, report_outline, report_log, report_loglive, report_stats, report_courseoverview, report_competency, report_configlog, report_security, report_status, report_performance, report_usersessions, report_aiusage, report_insights mit tool_analytics; Bewertungsberichte (gradereport_grader, user, overview, summary, history, outcomes, singleview); Quiz- und SCORM-Berichte; block_completionstatus, block_selfcompletion; tool_dataprivacy, tool_policy. Damit decken Kernfunktionen US-E10-005 (AK1, AK2, AK4), US-E10-011 (per Konfiguration) und die Datenbasis für E25 ab. Nicht im Kern: Berichtsvorlagen, Mindestgruppengröße, Team-Sicht für Führungskräfte, kombinierter Kursreport, Audit-Zentrale, Exportprotokoll mit Format, integritätsgeschützter Export. Fakt: Inventar laut Datei; Detailfunktionen der Datenquellen aus Kenntnis des Kerns, in dieser Sitzung nicht vollständig gegen den Code geprüft (Annahme).",
+  "bewertungen": [
+    {
+      "komponente": "block_configurable_reports",
+      "name": "Configurable Reports",
+      "kategorie": "Berichtsgenerator (Drittplugin)",
+      "installationen": {
+        "wert": 16655,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+        "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Juan Leyva (Repo jleyva; weitere Co-Maintainer nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-11-10",
+        "letzter_commit": "2026-11-11",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 191/191 PHP-Dateien; Lizenzdatei: keine)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Sekundärquellen nennen CVE-2026-113608: SQL-Injection über den Parameter filter_var in viewreport.php (report_sql::prepare_sql), betroffen vor Version 5.3.1, behoben in 5.3.1; Schweregrad uneinheitlich (CVSS 3.1 5.3 laut OpenCVE-Snippet, 'kritisch' laut Feedly-Snippet). Fakt aus Code: aktuelles release 5.3.3 (version.php) mit Test tests/sql_filter_var_test.php. GitHub-Repo: keine veröffentlichten Security Advisories, keine SECURITY.md. NVD und MSA nicht prüfbar (gesperrt).",
+        "quelle": "https://app.opencve.io/cve/CVE-2026-113608 und https://feedly.com/cve/CVE-2026-113608 (nur WebSearch-Snippet, Seiten nicht abrufbar), https://www.vulncheck.com/advisories/configurable-reports-block-for-moodle-before-5.3.1-sql-injection-via-filter-var (Snippet), https://github.com/jleyva/moodle-block_configurable_reports/security (abgerufen 2026-11-14), Evidenz-Skript 2026-11-14"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht systematisch geprüft. Eigene Tabellen-/Diagrammausgabe mit DataTables, TableSorter und pChart (serverseitige Bilder ohne Datentabelle), Annahme: WCAG 1.1.1 und 1.4.1 bei Diagrammen nicht erfüllt.",
+      "performance": "Freie SQL-Berichte laufen direkt gegen die Datenbank ohne Limits des Report Builders; bei großen Mandanten Lastspitzen möglich (Annahme, nicht gemessen).",
+      "codequalitaet": "23 PHPUnit-Dateien, 11 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 191/191 PHP-Dateien, Lizenzdatei: keine, requires 2022041900, Drittbibliotheken: CodeMirror (MIT); CodeMirror SQL mode (MIT); DataTables (MIT); TableSorter (MIT); Fork of pChart 2.0 compatible with PHP 7 (GPL) (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Hoch: core_reportbuilder (seit Moodle 4.0) bietet benutzerdefinierte Berichte, Filter, Bedingungen, Zielgruppen, Zeitpläne, Export und Web Service core_reportbuilder_retrieve_report.",
+      "entscheidung": "D",
+      "begruendung": "Formal fast alle B-Kriterien erfüllt (kostenlos, GPL-Header, 5.0 bis 5.3, aktiv, Privacy metadata, keine CDN), aber: 1) SQL-Berichte umgehen die Mindestgruppengröße (US-E10-004) und die Freigabelogik aus ADR-0007; 2) jüngste SQL-Injection (CVE-2026-113608, laut Sekundärquelle) zeigt erhöhte Angriffsfläche; 3) funktionale Dopplung zum Kern-Report-Builder, auf dem US-E10-001 bis E10-006 ausdrücklich aufbauen. Keine Lizenzdatei im Repo, nur Header.",
+      "story_ids": [
+        "US-E10-001",
+        "US-E10-004",
+        "US-E10-005",
+        "US-E10-010"
+      ],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME]. Bei kundenindividueller Installation: pChart-Fork (GPL) und MIT-Bibliotheken kompatibel.",
+      "upstream_option": "Kein Fork. Bei Kundenwunsch nur als kundenindividuelles Zusatzpaket ausserhalb des Standards, mit SQL-Berichten nur für Site-Admins. Migrationshilfe von Configurable Reports zu Report-Builder-Vorlagen anbieten (Mehrwert im Vertrieb).",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "report_customsql",
+      "name": "Ad-hoc database queries",
+      "kategorie": "Ad-hoc-SQL (Admin-Werkzeug)",
+      "installationen": {
+        "wert": 4952,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+        "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "The Open University (Copyright-Header; Repo moodleou)",
+      "pflege": {
+        "letztes_release": "2026-07-06",
+        "letzter_commit": "2026-02-16",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 41/41 PHP-Dateien; Lizenzdatei: keine)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Kern-Tabellenausgabe (flexible_table), Annahme: weitgehend wie Kern-Berichte; nicht geprüft.",
+      "performance": "Beliebige SQL-Abfragen, auch zeitgesteuert; Laufzeitrisiko liegt beim Abfrageautor (Annahme).",
+      "codequalitaet": "5 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 41/41 PHP-Dateien, Lizenzdatei: keine, requires 2024042200 (Evidenz-Skript 2026-11-14). Privacy Provider manuell geprüft: metadata (classes/privacy/provider.php, raw.githubusercontent.com 2026-11-14).",
+      "kern_ueberschneidung": "Hoch: Report Builder deckt die meisten Standardfragen ohne SQL ab; Zeitpläne und Export im Kern vorhanden.",
+      "entscheidung": "D",
+      "begruendung": "Laut API nur 5.0 und 5.1 (5.2 und 5.3 nicht freigegeben), letzter Commit 2026-02-16: Kriterium aktuelle Versionen nicht erfüllt. Privacy: classes/privacy/provider.php implementiert metadata\\provider, core_userlist_provider und request\\plugin\\provider für report_customsql_queries (u. a. usermodified); die Angabe null_provider des Evidenz-Skripts ist ein Fehltreffer aus dem Docblock (raw.githubusercontent.com 2026-11-14). Freie SQL umgeht Mindestgruppengröße und ADR-0007. Für den SaaS-Betrieb intern ggf. nützlich, nicht als Produktbestandteil.",
+      "story_ids": [
+        "US-E10-001",
+        "US-E10-004"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME].",
+      "upstream_option": "Bei Bedarf für Betriebsteam: Unterstützung 5.2/5.3 als Upstream-Beitrag bei der Open University einbringen statt Fork.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "block_completion_progress",
+      "name": "Completion Progress",
+      "kategorie": "Fortschrittsanzeige Kurs",
+      "installationen": {
+        "wert": 18489,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+        "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Jonathon Fowler (Repo jonof; Maintainer-Name nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-10-12",
+        "letzter_commit": "2026-10-12",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 30/30 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suche nach 'Completion Progress' CVE ohne Plugin-Treffer; Treffer betrafen Kern, z. B. https://vulnerability.circl.lu/vuln/CVE-2024-43440)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Farbcodierte Balken brauchen Textalternative (WCAG 1.4.1); Annahme: per Theme-Override behebbar (wie in K01 bewertet).",
+      "performance": "Lehrenden-Übersicht über alle Teilnehmenden kann bei großen Kursen teuer sein (Annahme, nicht gemessen).",
+      "codequalitaet": "6 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 30/30 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: Aktivitätsabschlussbericht (report_progress), Kursabschlussbericht (report_completion), block_myoverview, course/overview.php. Fehlend: kompakte Übersicht offene Abgaben plus Inaktivität je Person (US-E10-002).",
+      "entscheidung": "B",
+      "begruendung": "Erfüllt alle B-Kriterien; Entscheidung konsistent mit K01 (B, nicht MVP). Deckt US-E10-002 nur teilweise (Fortschritt ja, offene Abgaben und Inaktivitätsfilter nein), daher zusätzlich neu:report_kursfortschritt.",
+      "story_ids": [
+        "US-E10-002"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Bündelung lizenzrechtlich möglich (GPL v3 or later); Quellcode mitliefern, eigene Änderungen ebenfalls GPL.",
+      "upstream_option": "Textalternative und Theme-Hooks upstream beim Maintainer einbringen. Bereits in K01 bewertet, Doppelzählung vermeiden.",
+      "mvp": false,
+      "feature_flag_ebene": "Kurs",
+      "doppelbewertung": {
+        "primaer": "kategorie-k01-kursformate-navigation.json",
+        "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+      }
+    },
+    {
+      "komponente": "block_dedication",
+      "name": "Course dedication",
+      "kategorie": "Verweildauer-Messung",
+      "installationen": {
+        "wert": 7667,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=1",
+        "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Catalyst IT (laut README übernommen, Förderung University of Canterbury)",
+      "pflege": {
+        "letztes_release": "2024-07-22",
+        "letzter_commit": "2026-02-26",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 21/21 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft.",
+      "performance": "Berechnung per geplanter Aufgabe aus Logdaten (README); bei grossen Logtabellen aufwendig (Annahme).",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 21/21 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2025041400 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: keine Verweildauer-Schätzung; Kernlogs (report_log) vorhanden.",
+      "entscheidung": "D",
+      "begruendung": "Laut API keine 5.x-Version (max. 4.4), obwohl Code requires 2025041400 (Moodle 5.0) meldet: Freigabe nicht deklariert. Fachlich ausgeschlossen: Verweildauer je Person ist Verhaltensmonitoring (US-E10-010 Won't, ADR-0007).",
+      "story_ids": [
+        "US-E10-010"
+      ],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME].",
+      "upstream_option": "Keine; Funktion widerspricht ADR-0007. Aggregierte, anonyme Nutzungszeit allenfalls über neu:local_aggregation_mindestgruppe.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "report_benchmark",
+      "name": "Moodle Benchmark",
+      "kategorie": "Server-Benchmark (Betrieb)",
+      "installationen": {
+        "wert": 7426,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+        "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Repo mikasmart (Maintainer-Name nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-02-26",
+        "letzter_commit": "2026-07-30",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 9/9 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Admin-Werkzeug, nicht geprüft.",
+      "performance": "Führt Lasttests auf dem Produktivsystem aus; im Mandantenbetrieb unerwünscht (Annahme).",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 9/9 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2011120500 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: report_performance, report_status, Systemprüfungen; SaaS-Monitoring ausserhalb von Moodle.",
+      "entscheidung": "D",
+      "begruendung": "Nur 5.0 und 5.1, keine Tests. Betriebsfunktion gehört ins SaaS-Monitoring (E25-009), nicht in die Mandanten-Instanz.",
+      "story_ids": [
+        "US-E25-009"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME].",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "report_coursesize",
+      "name": "Course size",
+      "kategorie": "Speicherbedarf je Kurs (Betrieb)",
+      "installationen": {
+        "wert": 7259,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+        "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Catalyst IT (Repo catalyst; Ansprechpartner nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-11-09",
+        "letzter_commit": "2026-11-03",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 20/20 PHP-Dateien; Lizenzdatei: keine)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Kern-Tabellen; nicht geprüft.",
+      "performance": "Berechnung per geplanter Aufgabe; bei sehr vielen Dateien laufzeitintensiv (Annahme).",
+      "codequalitaet": "4 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 20/20 PHP-Dateien, Lizenzdatei: keine, requires 2022112804 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: kein Bericht zum Speicherbedarf je Kurs/Kategorie.",
+      "entscheidung": "B",
+      "begruendung": "Erfüllt B-Kriterien (kostenlos, GPL-Header, 5.0 bis 5.3, aktiv, Privacy metadata, Tests, CI, keine CDN; Lizenzdatei fehlt, Header vorhanden). Nutzen für Mandanten-Admins und SaaS-Kontingente; keine Must-Story in E10/E25, daher nicht MVP.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Bündelung lizenzrechtlich möglich (GPL v3 or later); Quellcode mitliefern, eigene Änderungen ebenfalls GPL.",
+      "upstream_option": "Upstream: ggf. Report-Builder-Datenquelle beitragen, damit Speicherbedarf in Audit-/Betriebsnachweise einfließt.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "local_kopere_dashboard",
+      "name": "Kopere Dashboard",
+      "kategorie": "Admin-Dashboard (Drittplugin)",
+      "installationen": {
+        "wert": 5938,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=2",
+        "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Eduardo Kraus (Copyright/Repo EduardoKrausME)",
+      "pflege": {
+        "letztes_release": "2026-11-06",
+        "letzter_commit": "2026-11-06",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 363/363 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert. Code-Befund: Verweise auf googletagmanager und google-analytics im Code.",
+        "quelle": "WebSearch 2026-11-14 (ohne Plugin-Treffer), Evidenz-Skript 2026-11-14"
+      },
+      "privacy_api": "fehlt",
+      "barrierefreiheit": "Nicht geprüft; eigener Page-Builder (VvvebJs) und DataTables, Annahme: erheblicher Prüfaufwand.",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "4 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 363/363 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024042200, Drittbibliotheken: VvvebJs (Apache-2.0 license); HTML5 export buttons for Buttons and DataTables (MIT license); Buttons for DataTables (MIT license); Print button for Buttons and DataTables (MIT license); DataTables (MIT license); iosCheckbox.js (MIT license), CDN-/Tracker-Verweise: fonts.googleapis, googletagmanager, google-analytics, maxcdn, unpkg.com, cdnjs.cloudflare, Inline-Skripte in 1 Template(s) (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Hoch: Report Builder, Kern-Dashboard, Nutzerverwaltung.",
+      "entscheidung": "D",
+      "begruendung": "Privacy Provider fehlt; CDN- und Tracker-Verweise (fonts.googleapis, googletagmanager, google-analytics, maxcdn, unpkg.com, cdnjs.cloudflare); Inline-Skript in Template. Verstösst gegen Grundsätze keine externen CDNs/Tracker und Privacy API.",
+      "story_ids": [
+        "US-E10-001"
+      ],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME]. VvvebJs ist Apache-2.0 (mit GPLv3 kompatibel).",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "local_kopere_bi",
+      "name": "Kopere BI",
+      "kategorie": "BI-Dashboards (Drittplugin)",
+      "installationen": {
+        "wert": 2332,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+        "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Eduardo Kraus (Copyright/Repo EduardoKrausME)",
+      "pflege": {
+        "letztes_release": "2026-11-13",
+        "letzter_commit": "2026-11-12",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 296/296 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "ApexCharts-Diagramme laut README; Tabellenalternative nicht verifiziert.",
+      "performance": "Freie SQL-Berichte, nicht gemessen.",
+      "codequalitaet": "15 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 296/296 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024042200, Drittbibliotheken: matomo/device-detector (LGPL-3.0-or-later); mustangostang/spyc (MIT); Composer (no-license-set), CDN-/Tracker-Verweise: fonts.googleapis, cdn.jsdelivr (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Hoch: Report Builder mit Kern-Diagrammen (core/chart) und Datentabelle.",
+      "entscheidung": "D",
+      "begruendung": "Setzt local_kopere_dashboard voraus (Privacy fehlt, Tracker-Verweise). Eigene CDN-Verweise (fonts.googleapis, cdn.jsdelivr). Freie SQL umgeht Mindestgruppengröße. Composer ohne Lizenzangabe in thirdpartylibs.",
+      "story_ids": [
+        "US-E10-001",
+        "US-E10-004",
+        "US-E10-008"
+      ],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME]. matomo/device-detector LGPL-3.0, spyc MIT: kompatibel.",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "report_overviewstats",
+      "name": "Overview Statistics",
+      "kategorie": "Plattformstatistik",
+      "installationen": {
+        "wert": 4021,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=3",
+        "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "David Mudrák (Ursprung), DualCube (Copyright 2023; aktuelle Pflege laut Header, nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-09-02",
+        "letzter_commit": "2026-09-03",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 9/9 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Diagramme über Kern-Charts (Annahme, nicht geprüft); Kern-Charts bieten Datentabellen-Umschaltung.",
+      "performance": "Leichtgewichtig (9 PHP-Dateien), Abfragen auf Nutzer- und Kurstabellen (Annahme).",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 9/9 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2025041400 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Hoch: Report Builder (Nutzer, Kurse, Einschreibungen mit Aggregation) plus Kern-Charts; report_stats im Kern.",
+      "entscheidung": "A",
+      "begruendung": "Plugin erfüllt B-Kriterien bis auf Tests (0 PHPUnit, 0 Behat). Die Kennzahlen (Anmeldungen, Länder, Sprachen, Kurse je Kategorie) lassen sich mit Report-Builder-Vorlagen (neu:local_berichtsvorlagen) abbilden; keine Mindestgruppengröße. Kern reicht.",
+      "story_ids": [
+        "US-E10-001"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME].",
+      "upstream_option": "Keine; Vorlagen im eigenen Plugin.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "block_analytics_graphs",
+      "name": "Analytics graphs",
+      "kategorie": "Lernanalyse-Diagramme je Kurs",
+      "installationen": {
+        "wert": 2594,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=5",
+        "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Marcelo Schmitt (Repo marceloschmitt)",
+      "pflege": {
+        "letztes_release": "2026-09-28",
+        "letzter_commit": "2026-09-22",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "Plugin GPL (Header); enthaltene Highcharts JS 5.0.2 mit Verweis auf www.highcharts.com/license (nicht MIT, entgegen thirdpartylibs.xml)",
+      "gpl_kompatibel": false,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Highcharts-Diagramme, Tabellenalternative nicht verifiziert.",
+      "performance": "Nicht gemessen; Auswertung von Logdaten je Kurs.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 29/29 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024100700, Drittbibliotheken: Highslide JS (MIT); Highcharts JS (MIT) (Evidenz-Skript 2026-11-14). Highcharts-Header manuell geprüft (Klon, 2026-11-14).",
+      "kern_ueberschneidung": "Mittel: Kern-Berichte report_participation, report_log, report_progress.",
+      "entscheidung": "D",
+      "begruendung": "Lizenzproblem: thirdpartylibs.xml deklariert Highcharts JS 5.0.2 als MIT, der Datei-Header verweist aber auf www.highcharts.com/license; Highcharts ist kein MIT-/GPL-Code (Annahme auf Basis des Repos highcharts/highcharts, dessen license.txt auf kommerzielle Lizenzoptionen verweist). Damit nicht GPL-kompatibel bündelbar. Zusätzlich: individuelle Zugriffsgraphen je Lernendem (ADR-0007), keine Tests, keine CI.",
+      "story_ids": [
+        "US-E10-002",
+        "US-E10-010"
+      ],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht bündeln: proprietäre Highcharts-Lizenz wäre mit GPLv3-Distribution unvereinbar (vorläufig, Prüfung in Phase 5).",
+      "upstream_option": "Upstream-Hinweis an Maintainer zur fehlerhaften Lizenzangabe und Wechsel auf Kern-Charts (Chart.js im Kern) anregen.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "block_rbreport",
+      "name": "Report",
+      "kategorie": "Report-Builder-Bericht als Block",
+      "installationen": {
+        "wert": 1477,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=8",
+        "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "Moodle Pty Ltd / Moodle-Workplace-Team (Copyright, Repo moodleworkplace)",
+      "pflege": {
+        "letztes_release": "2026-09-15",
+        "letzter_commit": "2026-09-15",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 15/15 PHP-Dateien; Lizenzdatei: keine)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Gibt Kern-Report-Builder-Ausgabe aus und erbt deren Barrierefreiheit (Annahme).",
+      "performance": "Rendert einen Report-Builder-Bericht je Block; Last wie Kernbericht (Annahme).",
+      "codequalitaet": "1 PHPUnit-Dateien, 2 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 15/15 PHP-Dateien, Lizenzdatei: keine, requires 2025041400.00 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Ergänzt den Kern: Report-Builder-Berichte lassen sich im Kern nicht als Block auf Dashboard oder Kursseite einbetten.",
+      "entscheidung": "B",
+      "begruendung": "B unter Vorbehalt. Erfüllt B-Kriterien: kostenlos, GPL-Header, aktiv gepflegt (Release 2026-09-15), null_provider plausibel (speichert nur Blockkonfiguration), Tests und CI, Maintainer Moodle HQ (Workplace-Team). Aber: version.php im Hauptzweig meldet supported [500, 502] (raw.githubusercontent.com 2026-11-14), API ebenfalls nur 5.0 bis 5.2; für die Zielversion 5.3 LTS ist das Plugin nicht freigegeben. Bündelung im 5.3-Build daher erst nach Freigabe durch den Maintainer oder nach eigenem Test mit Upstream-Pull-Request (Aufwand Schätzung 1 PT, nicht in der C-Summe). Ermöglicht Vorlagenberichte (US-E10-001) und Programmübersicht (US-E10-007) auf Dashboards ohne eigene Blockentwicklung. Nicht MVP-kritisch.",
+      "story_ids": [
+        "US-E10-001",
+        "US-E10-007"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Bündelung lizenzrechtlich möglich (GPL v3 or later); Quellcode mitliefern, eigene Änderungen ebenfalls GPL. Keine Lizenzdatei im Repo; Header ausreichend.",
+      "upstream_option": "Zusammenarbeit mit Moodle HQ: 5.3-Freigabe abwarten bzw. per Pull Request unterstützen; kein Fork.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "gradereport_quizanalytics",
+      "name": "Quiz Analytics",
+      "kategorie": "Quiz-Auswertung",
+      "installationen": {
+        "wert": 1597,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+        "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "DualCube (Repo dualcube)",
+      "pflege": {
+        "letztes_release": "2026-09-03",
+        "letzter_commit": "2026-09-03",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 14/14 PHP-Dateien; Lizenzdatei: keine)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Chart.js-Diagramme, Tabellenalternative nicht verifiziert.",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "1 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 14/14 PHP-Dateien, Lizenzdatei: keine, requires 2025041400, Drittbibliotheken: Chart.js (MIT); DataTables (MIT); DataTables (MIT) (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Hoch: Quiz-Berichte im Kern (quiz_overview, quiz_responses, quiz_statistics, quiz_grading) und Bewerterbericht.",
+      "entscheidung": "A",
+      "begruendung": "Konsistent mit K04 (A): Kernberichte reichen; zusätzliche personenbezogene Vergleichsdiagramme fallen unter ADR-0007. Nur 5.0 bis 5.2.",
+      "story_ids": [],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME].",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a",
+      "doppelbewertung": {
+        "primaer": "kategorie-k04-assessment.json",
+        "hinweis": "Zusatzbewertung aus Sicht dieser Kategorie; für Zählung und Matrix gilt die Primärbewertung (Vollständigkeitsprüfung 2026-11-14)."
+      }
+    },
+    {
+      "komponente": "block_edwiser_site_monitor",
+      "name": "Edwiser Site Monitor",
+      "kategorie": "Server-Monitor (Betrieb)",
+      "installationen": {
+        "wert": 1846,
+        "quelle": "https://marketplace.moodle.com/?s=aggsites&p=7",
+        "datum": "2026-11-14 (Datenstand lt. Marketplace 2026-10)",
+        "art": "Primärquelle Moodle Marketplace"
+      },
+      "maintainer": "WisdmLabs/Edwiser (Repo WisdmLabs)",
+      "pflege": {
+        "letztes_release": "2026-04-23",
+        "letzter_commit": "2026-10-14",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 32/32 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft.",
+      "performance": "Liest Serverauslastung aus; im Container-/Mandantenbetrieb wenig aussagekräftig (Annahme).",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 32/32 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2017111301 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: report_status, report_performance, Systemprüfungen; SaaS-Monitoring extern.",
+      "entscheidung": "D",
+      "begruendung": "Betriebsfunktion gehört ins SaaS-Monitoring (US-E25-009), nicht in die Instanz. Keine Tests, keine CI; Hersteller vertreibt kostenpflichtige Zusatzprodukte (Annahme: Upsell-Hinweise möglich, nicht geprüft).",
+      "story_ids": [
+        "US-E25-009"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME].",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "block_teamdashboard",
+      "name": "Team Dashboard",
+      "kategorie": "Trainer-Gruppenübersicht",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Statistikseite in dieser Sitzung nicht abgerufen",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Ralf Hagemeister, lernsteine (Copyright-Header)",
+      "pflege": {
+        "letztes_release": "2026-10-11",
+        "letzter_commit": "2026-10-11",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 6/6 PHP-Dateien; Lizenzdatei: keine)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Einfaches Balkendiagramm laut README; Tabellenalternative nicht verifiziert.",
+      "performance": "Klein (6 PHP-Dateien), nicht gemessen.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 6/6 PHP-Dateien, Lizenzdatei: keine, requires 2022041900 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Mittel: Kern-Abschlussberichte mit Gruppenfilter.",
+      "entscheidung": "D",
+      "begruendung": "Fachlich nur gruppenbasierte Trainersicht, nicht Führungskraft-Mitarbeitende-Zuordnung (US-E10-003). Keine Tests, keine Lizenzdatei; sehr kleiner Umfang. Nicht ausreichend für Team-Sicht mit ADR-0007-Freigabe und Transparenzseite.",
+      "story_ids": [
+        "US-E10-003"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME].",
+      "upstream_option": "Kontakt zum Maintainer (DE) für gemeinsame Statuswerte offen, in Bearbeitung, abgeschlossen, überfällig prüfen; ansonsten neu:local_teamsicht.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "report_completionall",
+      "name": "Course and Activity Completion Reports (all users)",
+      "kategorie": "Abschlussbericht alle Nutzer",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Statistikseite in dieser Sitzung nicht abgerufen",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Repo fmido88 (Maintainer-Name nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-04-04",
+        "letzter_commit": "2024-08-22",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 10/10 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft.",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 10/10 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2022111800 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Hoch: Report Builder (Kursteilnahmen mit Abschluss) und report_completion.",
+      "entscheidung": "D",
+      "begruendung": "Nur 5.1 und 5.2, letzter Commit 2024-08-22 trotz Release 2026-04-04, keine Tests, keine CI. Kern deckt die Funktion ab.",
+      "story_ids": [
+        "US-E10-001"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME].",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "logstore_xapi",
+      "name": "Logstore xAPI",
+      "kategorie": "xAPI-Export an LRS",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Statistikseite in dieser Sitzung nicht abgerufen",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "David Pesce (Repo davidpesce; Projekt ursprünglich xAPI-Community, nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-10-29",
+        "letzter_commit": "2026-10-29",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 559/559 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Keine Oberfläche für Lernende; Admin-Einstellungen im Kernformular.",
+      "performance": "Versand gebündelt per Cron; Last abhängig vom LRS (Annahme).",
+      "codequalitaet": "280 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 559/559 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: kein xAPI-Export (nur logstore_standard, logstore_database).",
+      "entscheidung": "B",
+      "begruendung": "Erfüllt B-Kriterien: kostenlos, GPL v3, 5.0 bis 5.3, aktiv (Commit 2026-10-29), Privacy metadata, 280 PHPUnit-Dateien, CI, keine CDN. Deckt xAPI-Brücke (US-E28-007, Should/MVP) und LRS-Anbindung (US-E17-004) nur teilweise: Pseudonym, Standort-/AV-Bestätigung und Audit-Log fehlen und werden in K10 (neu:xapi_lrs_datenschutz, 8 PT) ergänzt; federführend ist K10. Ab Werk aus, Aktivierung nur mit Ziel-LRS in DE/EU und dokumentierter Freigabe, da personenbezogene Lerndaten an Dritte gehen (ADR-0007).",
+      "story_ids": [
+        "US-E28-007",
+        "US-E17-004"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Bündelung lizenzrechtlich möglich (GPL v3 or later); Quellcode mitliefern, eigene Änderungen ebenfalls GPL.",
+      "upstream_option": "Zusammenarbeit mit Maintainer: Pseudonymisierung des Akteurs als Option upstream einbringen statt Fork. Abstimmung mit Kategorie Integrationen (E17/E28), um Doppelbewertung zu vermeiden.",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "report_growth",
+      "name": "Growth report",
+      "kategorie": "Wachstumsbericht (aggregiert)",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Statistikseite in dieser Sitzung nicht abgerufen",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "eWallah (Renaat Debleu; Copyright-Header eWallah)",
+      "pflege": {
+        "letztes_release": "2026-11-13",
+        "letzter_commit": "2026-11-13",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 18/18 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Diagramme über Kern-Charts (Annahme, nicht geprüft).",
+      "performance": "Aggregierte Zählungen je Zeitraum (Annahme).",
+      "codequalitaet": "5 PHPUnit-Dateien, 3 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 18/18 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2026042000 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Mittel: Report Builder mit Aggregation nach Zeitraum kann Einschreibungen und Nutzerzahlen abbilden.",
+      "entscheidung": "A",
+      "begruendung": "Qualitativ gutes Plugin (Tests, Behat, CI, 5.0 bis 5.3 laut API; Code-requires 2026042000, Abgleich mit 5.0/5.1 offen), aber Kern-Report-Builder plus Vorlagen decken Einschreibungen je Zeitraum (US-E10-001 AK1) ab. Keine Mindestgruppengröße bei Kategorie- und Kursansicht.",
+      "story_ids": [
+        "US-E10-001"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME].",
+      "upstream_option": "Bei späterem Bedarf an Wachstumskurven: Zusammenarbeit mit eWallah statt Nachbau.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "block_timestat",
+      "name": "Timestat",
+      "kategorie": "Zeiterfassung Lernende",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Statistikseite in dieser Sitzung nicht abgerufen",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Barbara Dębska, Łukasz Musiał, Łukasz Sanokowski (Copyright-Header); Repo elearnity",
+      "pflege": {
+        "letztes_release": "2026-11-12",
+        "letzter_commit": "2026-11-12",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 18/18 PHP-Dateien; Lizenzdatei: keine)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Nicht geprüft.",
+      "performance": "Misst Aktivzeit per JavaScript-Ping (Annahme), zusätzliche Requests je Seite.",
+      "codequalitaet": "3 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 18/18 PHP-Dateien, Lizenzdatei: keine, requires 2021051700 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Kern: keine Zeiterfassung.",
+      "entscheidung": "D",
+      "begruendung": "Zeiterfassung je Person ist Verhaltensmonitoring (US-E10-010 Won't, ADR-0007). Technisch sonst solide (CI, Tests, 5.0 bis 5.3).",
+      "story_ids": [
+        "US-E10-010"
+      ],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME].",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "report_lmsace_reports",
+      "name": "LMSACE reports",
+      "kategorie": "Übersichtsberichte LMSACE",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Statistikseite in dieser Sitzung nicht abgerufen",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "LMSACE (Copyright-Header)",
+      "pflege": {
+        "letztes_release": "2026-05-27",
+        "letzter_commit": "2026-05-27",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 95/95 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Chart.js-Diagramme, Tabellenalternative nicht verifiziert.",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "0 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 95/95 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2022041900, Drittbibliotheken: Chart js datalabels (MIT) (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Hoch: Report Builder und Kernberichte.",
+      "entscheidung": "D",
+      "begruendung": "Nur 5.0 und 5.1, keine PHPUnit-Tests, null_provider bei personenbezogenen Fortschrittsberichten (prüfen). Individuelle Fortschrittsdaten für Dritte ohne Freigabelogik (ADR-0007).",
+      "story_ids": [
+        "US-E10-002"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME].",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "local_learning_analytics",
+      "name": "Learning Analytics",
+      "kategorie": "Datensparsame Kursanalytik (RWTH Aachen)",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Statistikseite in dieser Sitzung nicht abgerufen",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "RWTH Aachen, Projekt rwthanalytics (Repo; Ansprechpartner nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2025-05-26",
+        "letzter_commit": "2025-05-26",
+        "bewertung": "eingeschränkt"
+      },
+      "versionen_5x": [
+        "5.0"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 64/64 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Plotly.js-Diagramme, Tabellenalternative nicht verifiziert.",
+      "performance": "Benötigt eigenen Logstore logstore_lanalytics (laut API ohne 5.x-Freigabe, max. 4.3).",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 64/64 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2017111302, Drittbibliotheken: Plotly.js (MIT) (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Mittel: Kernberichte ohne Datenschutzschwelle.",
+      "entscheidung": "D",
+      "begruendung": "Konzeptionell passend: Einstellung dataprivacy_threshold im Code (settings.php) unterdrückt kleine Gruppen, vergleichbar mit US-E10-004. Aber nur 5.0, letzter Commit 2025-05-26, keine Tests/CI, abhängiger Logstore ohne 5.x. Nicht bündelbar.",
+      "story_ids": [
+        "US-E10-004"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME]. Plotly.js MIT: kompatibel.",
+      "upstream_option": "Austausch mit RWTH zum Schwellenwert-Konzept vor Bau von neu:local_aggregation_mindestgruppe; ggf. gemeinsame Weiterentwicklung statt Nachbau prüfen.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "report_securityaudit",
+      "name": "NIS2 and GDPR Security Audit Report",
+      "kategorie": "NIS2-/DSGVO-Sicherheitsaudit",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Statistikseite in dieser Sitzung nicht abgerufen",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Repo lmswithai (Maintainer-Name nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2025-08-11",
+        "letzter_commit": "2025-08-11",
+        "bewertung": "verwaist"
+      },
+      "versionen_5x": [
+        "5.0"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 32/32 PHP-Dateien; Lizenzdatei: keine)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Nicht geprüft; Inline-Skripte in 2 Templates.",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "0 PHPUnit-Dateien, 0 Behat-Features, GitHub-Actions-CI: nein, GPL-Header 32/32 PHP-Dateien, Lizenzdatei: keine, requires 2020061500, CDN-/Tracker-Verweise: maxcdn, Inline-Skripte in 2 Template(s) (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Mittel: report_security (Sicherheitsübersicht), report_configlog, tool_dataprivacy im Kern.",
+      "entscheidung": "D",
+      "begruendung": "Reife RC, nur 5.0, letzter Commit 2025-08-11, CDN-Verweis (maxcdn), keine Tests/CI, keine Lizenzdatei.",
+      "story_ids": [
+        "US-E25-003",
+        "US-E25-004"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME].",
+      "upstream_option": "Keine; Funktionen in neu:local_auditzentrale.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "report_transcript",
+      "name": "Transcript",
+      "kategorie": "Lernnachweis-Transkript",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Statistikseite in dieser Sitzung nicht abgerufen",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Suraj Thalange (Copyright-Header)",
+      "pflege": {
+        "letztes_release": "2026-10-15",
+        "letzter_commit": "2026-10-16",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 37/37 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "README beschreibt Bildalternativen; nicht geprüft. PDF-Barrierefreiheit (PDF/UA) nicht verifiziert.",
+      "performance": "Nicht gemessen.",
+      "codequalitaet": "9 PHPUnit-Dateien, 1 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 37/37 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2024100700 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Mittel: Kern zeigt Kursabschlüsse im Profil und Bewertungsübersicht; kein Transkript mit Prüfcode.",
+      "entscheidung": "B",
+      "begruendung": "Erfüllt B-Kriterien: kostenlos, GPLv3, 5.0 bis 5.3, aktiv, Privacy metadata, Tests, CI. Mehrwert für lernendenbezogene Nachweise (Audit/Portabilität), aber keine Must-Story in E10/E25; Überschneidung mit Zertifikats-Prüfcode aus E08 (K02). Einzelmaintainer, sehr jung (release 1.0.2, version.php supported [405, 503], raw.githubusercontent.com 2026-11-14): Risiko mittel. Nicht MVP.",
+      "story_ids": [
+        "US-E25-002"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Bündelung lizenzrechtlich möglich (GPL v3 or later); Quellcode mitliefern, eigene Änderungen ebenfalls GPL.",
+      "upstream_option": "Mit K02 abstimmen (Prüfcode-Logik E08); falls übernommen, PDF/UA und Mandanten-Branding upstream beitragen.",
+      "mvp": false,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "local_reportfeed",
+      "name": "Reportfeed",
+      "kategorie": "Geplanter CSV-Feed für HR",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in popularitaet.json (Top 192); Marketplace-Statistikseite in dieser Sitzung nicht abgerufen",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Pawarit Pingmuang, Edvanced.me (Copyright-Header)",
+      "pflege": {
+        "letztes_release": "2026-10-14",
+        "letzter_commit": "2026-10-14",
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL (Header GPL v3 or later in 62/62 PHP-Dateien; Lizenzdatei: GPL-3.0)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Keine plugin-spezifische MSA oder CVE in WebSearch-Sekundärquellen gefunden; moodle.org/security und NVD aus der Umgebung gesperrt, daher nicht verifiziert.",
+        "quelle": "WebSearch 2026-11-14 (Suchtreffer u. a. https://www.cert.europa.eu/publications/security-advisories/2024-085/ ; keine Nennung des Plugins)"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Kaum Oberfläche; nicht geprüft.",
+      "performance": "Laut README mit 50.000 Lernenden und 9 Mio. Logzeilen getestet (Herstellerangabe, nicht verifiziert).",
+      "codequalitaet": "17 PHPUnit-Dateien, 3 Behat-Features, GitHub-Actions-CI: ja, GPL-Header 62/62 PHP-Dateien, Lizenzdatei: GPL-3.0, requires 2025041400 (Evidenz-Skript 2026-11-14).",
+      "kern_ueberschneidung": "Hoch: Report-Builder-Zeitpläne versenden CSV per E-Mail an Moodle-Nutzer.",
+      "entscheidung": "D",
+      "begruendung": "Technisch gut (17 PHPUnit, 3 Behat, CI, Privacy metadata), laut version.php im Hauptzweig aber release 0.9.4 mit MATURITY_RC (raw.githubusercontent.com 2026-11-14), während die API 1.0.0 stable meldet. Versand personenbezogener CSV-Anhänge per E-Mail widerspricht US-E10-006 AK1 (nur Link mit Anmeldung). Einzelmaintainer, sehr jung.",
+      "story_ids": [
+        "US-E10-006",
+        "US-E25-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME].",
+      "upstream_option": "Ideen (versionierter CSV-Vertrag, SHA-256 je Datei, Formel-Injection-Schutz) für neu:local_berichtsvorlagen und neu:local_auditzentrale aufgreifen; Kontakt zum Maintainer statt Kopie.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "local_reportbuilderpro",
+      "name": "Kavira Report Builder Pro",
+      "kategorie": "Reporting (kostenpflichtig)",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in popularitaet.json",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "kommerzieller Anbieter (nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-04-29",
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": true,
+      "lizenz": "nicht verifiziert (kein öffentliches Repo in API)",
+      "gpl_kompatibel": false,
+      "sicherheit": {
+        "befund": "Nicht geprüft (kein Quellcode).",
+        "quelle": "API 2026-11-14"
+      },
+      "privacy_api": "fehlt",
+      "barrierefreiheit": "Nicht geprüft.",
+      "performance": "Nicht geprüft.",
+      "codequalitaet": "Kein Quell-Repo in der API, Evidenz-Skript nicht anwendbar.",
+      "kern_ueberschneidung": "Hoch: core_reportbuilder.",
+      "entscheidung": "D",
+      "begruendung": "Laut API kostenpflichtig; Bündelung kostenpflichtiger Plugins ausgeschlossen. privacy_api 'fehlt' bedeutet hier: nicht prüfbar.",
+      "story_ids": [
+        "US-E10-001"
+      ],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME].",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "report_trainingsessions",
+      "name": "Training Sessions",
+      "kategorie": "Reporting (kostenpflichtig)",
+      "installationen": {
+        "wert": null,
+        "quelle": "nicht in popularitaet.json",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "kommerzieller Anbieter (nicht verifiziert)",
+      "pflege": {
+        "letztes_release": "2026-06-24",
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2"
+      ],
+      "kostenpflichtig": true,
+      "lizenz": "nicht verifiziert (kein öffentliches Repo in API)",
+      "gpl_kompatibel": false,
+      "sicherheit": {
+        "befund": "Nicht geprüft (kein Quellcode).",
+        "quelle": "API 2026-11-14"
+      },
+      "privacy_api": "fehlt",
+      "barrierefreiheit": "Nicht geprüft.",
+      "performance": "Nicht geprüft.",
+      "codequalitaet": "Kein Quell-Repo in der API, Evidenz-Skript nicht anwendbar.",
+      "kern_ueberschneidung": "Mittel: Kernlogs; Verweildaueranalyse widerspricht ADR-0007.",
+      "entscheidung": "D",
+      "begruendung": "Laut API kostenpflichtig; Bündelung kostenpflichtiger Plugins ausgeschlossen. privacy_api 'fehlt' bedeutet hier: nicht prüfbar.",
+      "story_ids": [
+        "US-E10-010"
+      ],
+      "aufwand_pt": null,
+      "risiko": "hoch",
+      "mehrwert": "niedrig",
+      "lizenzfolgen": "Nicht gebündelt, daher keine Lizenzfolgen für [PRODUKTNAME].",
+      "upstream_option": "Keine.",
+      "mvp": false,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "core_reportbuilder",
+      "name": "Report Builder (Kern)",
+      "kategorie": "Kern",
+      "installationen": {
+        "wert": null,
+        "quelle": "Moodle-Kern",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Moodle HQ",
+      "pflege": {
+        "letztes_release": "5.3.1 (Build 20261112)",
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Kern-Sicherheitsprozess (MSA); Sekundärquelle nennt CVE-2026-58348 'Missing capability checks in report builder fragment callbacks' (betrifft Kern-Report-Builder, Fixversion nicht verifiziert).",
+        "quelle": "https://bugzilla.redhat.com/show_bug.cgi?id=2494836 (WebSearch-Snippet 2026-11-14, nicht abgerufen)"
+      },
+      "privacy_api": "Kern",
+      "barrierefreiheit": "Kern-Tabellen; Kern-Charts mit Umschaltung auf Datentabelle (Annahme aus Kenntnis von core/chart_output, nicht in dieser Sitzung getestet).",
+      "performance": "Kern-Standard; grosse Logtabellen bei report_log beachten (Annahme).",
+      "codequalitaet": "Kern mit PHPUnit/Behat (Moodle-CI).",
+      "kern_ueberschneidung": "Benutzerdefinierte Berichte, Datenquellen, Filter, Bedingungen, Aggregation, Zielgruppen, Zeitpläne mit E-Mail-Versand, Export über Dataformats (CSV, XLSX, ODS, JSON, HTML, PDF), Web Service core_reportbuilder_retrieve_report, Capability moodle/reportbuilder:view.",
+      "entscheidung": "A",
+      "begruendung": "Basis für US-E10-001, E10-005, E10-006; US-E10-005 AK1, AK2, AK4 sind laut Kernfunktion abgedeckt (AK3 Exportprotokoll offen). Erweiterung nur über eigene Datenquellen und Vorlagen (Clean Core).",
+      "story_ids": [
+        "US-E10-001",
+        "US-E10-005",
+        "US-E10-006"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Keine zusätzlichen (Kern).",
+      "upstream_option": "Fehlende Erweiterungspunkte (z. B. Nachbearbeitung aggregierter Zeilen für Mindestgruppengröße) als Tracker-Vorschlag an Moodle HQ (Upstream first).",
+      "mvp": true,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "tool_analytics",
+      "name": "Lernanalytics/Prognosemodelle (Kern)",
+      "kategorie": "Kern",
+      "installationen": {
+        "wert": null,
+        "quelle": "Moodle-Kern",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Moodle HQ",
+      "pflege": {
+        "letztes_release": "5.3.1 (Build 20261112)",
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Kern-Sicherheitsprozess (MSA, nicht abrufbar). Funktion wird abgeschaltet; die CVE-2026-58348 (Sekundärquelle) betrifft core_reportbuilder, nicht tool_analytics.",
+        "quelle": "WebSearch 2026-11-14 (siehe core_reportbuilder); nicht verifiziert"
+      },
+      "privacy_api": "Kern",
+      "barrierefreiheit": "n/a (abgeschaltet).",
+      "performance": "Abgeschaltet: keine Analytics-Cron-Last (Annahme).",
+      "codequalitaet": "Kern mit PHPUnit/Behat (Moodle-CI).",
+      "kern_ueberschneidung": "tool_analytics und report_insights mit Prognosemodellen (z. B. Abbruchrisiko).",
+      "entscheidung": "A",
+      "begruendung": "Keine Entwicklung nötig: Abschaltung per erzwungener Konfiguration in config.php (enableanalytics aus, Modelle deaktiviert) im SaaS-Preset nach ADR-0008 (US-E10-011); Upgrade-Test prüft Status. US-E10-012 Won't.",
+      "story_ids": [
+        "US-E10-011",
+        "US-E10-012"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Keine zusätzlichen (Kern).",
+      "upstream_option": "Keine Upstream-Änderung nötig; Abschaltung über offizielle Einstellungen und erzwungene Konfiguration (Clean Core).",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "report_configlog",
+      "name": "Konfigurationsänderungen, Datenschutz-Werkzeuge (Kern)",
+      "kategorie": "Kern",
+      "installationen": {
+        "wert": null,
+        "quelle": "Moodle-Kern",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Moodle HQ",
+      "pflege": {
+        "letztes_release": "5.3.1 (Build 20261112)",
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (Moodle-Kern)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Kern-Sicherheitsprozess (MSA, nicht abrufbar). Keine plugin-spezifische Meldung in Sekundärquellen gefunden; die CVE-2026-58348 (Sekundärquelle) betrifft core_reportbuilder, nicht report_configlog.",
+        "quelle": "WebSearch 2026-11-14 (siehe core_reportbuilder); nicht verifiziert"
+      },
+      "privacy_api": "Kern",
+      "barrierefreiheit": "Kern-Tabellen.",
+      "performance": "Kern-Standard; grosse Logtabellen bei report_log beachten (Annahme).",
+      "codequalitaet": "Kern mit PHPUnit/Behat (Moodle-CI).",
+      "kern_ueberschneidung": "report_configlog (Einstellung, alter und neuer Wert, Person, Zeit), tool_dataprivacy (Anfragen, Löschungen), tool_policy (Richtlinienversionen, Zustimmungen), report_log, report_security. report_aiusage (Kern-KI) wird hier bewusst nicht als Datenbasis geführt: KI-Nutzungsbericht US-E25-007 gehört nach ADR-0004 zur Komponente KI-Paket (K12, neu:ki_audit), Kern-KI ist nach ADR-0006 gesperrt.",
+      "entscheidung": "A",
+      "begruendung": "Datenbasis für US-E25-003 und US-E25-004 vorhanden; Bündelung, Prüferrolle, Filter nach Kategorien, Privacy-Provider-Liste und integritätsgeschützter Export fehlen und kommen aus neu:local_auditzentrale. Hinweis: Ob report_configlog Passwort-Einstellungen maskiert (US-E25-003 AK3), ist im Code zu prüfen.",
+      "story_ids": [
+        "US-E25-003",
+        "US-E25-004"
+      ],
+      "aufwand_pt": null,
+      "risiko": "niedrig",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Keine zusätzlichen (Kern).",
+      "upstream_option": "Falls report_configlog Passwort- und Schlüsselwerte im Klartext speichert (US-E25-003 AK3, im Code zu prüfen): Maskierung als Upstream-Beitrag an Moodle HQ statt eigener Umgehung.",
+      "mvp": true,
+      "feature_flag_ebene": "n/a"
+    },
+    {
+      "komponente": "neu:local_berichtsvorlagen",
+      "name": "Berichtsvorlagen und Empfängerregeln",
+      "kategorie": "Eigenentwicklung",
+      "installationen": {
+        "wert": null,
+        "quelle": "Eigenentwicklung",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Neuentwicklung; Security Review, Capability-Prüfung und Behat-Negativtests (direkter URL- und WS-Aufruf) vor Release geplant.",
+        "quelle": "Empfehlung"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Ziel WCAG 2.2 AA: Datentabellen mit Kopfzellen, Status als Text und Symbol, axe-core in CI, manueller NVDA-Test (Empfehlung).",
+      "performance": "Ziel: Report-Builder-Datenquellen mit indizierten Joins, MUC-Cache für Zuordnungen, Paginierung; Lasttest mit 50.000 Nutzenden (Empfehlung).",
+      "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+      "kern_ueberschneidung": "Kern: Report Builder ohne mitgelieferte Vorlagen (Vorlagen-Bibliothek nur in Moodle Workplace, Annahme); Zeitpläne vorhanden, aber ohne Regel 'nur Link bei Personenbezug' und ohne Rechteprüfung beim späteren Linkaufruf.",
+      "entscheidung": "C",
+      "begruendung": "Kein bündelbares Plugin liefert Vorlagen auf Basis von core_reportbuilder. Mindestens 8 Vorlagen (AK1), als normale Report-Builder-Berichte kopierbar (AK2), Feature-Flag (AK3), Empfängerregeln für US-E10-006. Aufwand Schätzung: 12 PT.",
+      "story_ids": [
+        "US-E10-001",
+        "US-E10-006"
+      ],
+      "aufwand_pt": 12,
+      "risiko": "niedrig",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; nur GPL-kompatible Abhängigkeiten, keine CDN-Ressourcen.",
+      "upstream_option": "Vorlagenmechanismus als Vorschlag an Moodle HQ (Tracker) einbringen; Vorlagen selbst bleiben Produktinhalt.",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "neu:report_kursfortschritt",
+      "name": "Kursreport für Lehrende",
+      "kategorie": "Eigenentwicklung",
+      "installationen": {
+        "wert": null,
+        "quelle": "Eigenentwicklung",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Neuentwicklung; Security Review, Capability-Prüfung und Behat-Negativtests (direkter URL- und WS-Aufruf) vor Release geplant.",
+        "quelle": "Empfehlung"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Ziel WCAG 2.2 AA: Datentabellen mit Kopfzellen, Status als Text und Symbol, axe-core in CI, manueller NVDA-Test (Empfehlung).",
+      "performance": "Ziel: Report-Builder-Datenquellen mit indizierten Joins, MUC-Cache für Zuordnungen, Paginierung; Lasttest mit 50.000 Nutzenden (Empfehlung).",
+      "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+      "kern_ueberschneidung": "Kern: Teilnehmendenseite mit Filter 'inaktiv seit' und Sammelnachricht, report_progress, report_completion; fehlend: kombinierte Sicht Abschlussquote, offene Abgaben, letzter Zugriff.",
+      "entscheidung": "C",
+      "begruendung": "US-E10-002 (Must/MVP) wird von block_completion_progress nur teilweise gedeckt. Umsetzung als Kurs-Report-Plugin auf Report-Builder-Systembericht, Sammelaktion über Kern-Nachrichten. Regelbasiert, keine Prognose (ADR-0008). Aufwand Schätzung: 8 PT. Abgrenzung: US-E10-012 (Won't, Prognosen) wird ausdrücklich nicht umgesetzt.",
+      "story_ids": [
+        "US-E10-002"
+      ],
+      "aufwand_pt": 8,
+      "risiko": "niedrig",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; nur GPL-kompatible Abhängigkeiten, keine CDN-Ressourcen.",
+      "upstream_option": "Prüfen, ob eine Report-Builder-Datenquelle 'offene Abgaben' upstream (mod_assign) sinnvoll ist.",
+      "mvp": true,
+      "feature_flag_ebene": "Kurs"
+    },
+    {
+      "komponente": "neu:local_teamsicht",
+      "name": "Team-Sicht für Führungskräfte mit Transparenzseite",
+      "kategorie": "Eigenentwicklung",
+      "installationen": {
+        "wert": null,
+        "quelle": "Eigenentwicklung",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Neuentwicklung; Security Review, Capability-Prüfung und Behat-Negativtests (direkter URL- und WS-Aufruf) vor Release geplant.",
+        "quelle": "Empfehlung"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Ziel WCAG 2.2 AA: Datentabellen mit Kopfzellen, Status als Text und Symbol, axe-core in CI, manueller NVDA-Test (Empfehlung).",
+      "performance": "Ziel: Report-Builder-Datenquellen mit indizierten Joins, MUC-Cache für Zuordnungen, Paginierung; Lasttest mit 50.000 Nutzenden (Empfehlung).",
+      "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+      "kern_ueberschneidung": "Kern: kein Vorgesetztenmodell; Rollenzuweisung im Nutzerkontext (Parent-Rolle) als Mechanismus vorhanden.",
+      "entscheidung": "C",
+      "begruendung": "US-E10-003 und US-E10-013 (Must/Should, MVP); block_teamdashboard nur gruppenbasiert. Gemeinsame Basis mit US-E11-006 (Team-Compliance) und neu:local_pflichtschulungen aus K02 (Statuswerte, Zuordnung). Ab Werk aus, Aktivierung nur mit dokumentierter Freigabe (ADR-0007, US-E19-015). Aufwand Schätzung: 15 PT. US-E11-006 (Team-Compliance-Matrix) wird in K02 von neu:local_pflichtschulungen mit 8 PT geführt und hier nicht doppelt gezählt; gemeinsame Basis (Zuordnung Führungskraft, Freigabe nach ADR-0007) nur einmal bauen.",
+      "story_ids": [
+        "US-E10-003",
+        "US-E10-013"
+      ],
+      "aufwand_pt": 15,
+      "risiko": "mittel",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; nur GPL-kompatible Abhängigkeiten, keine CDN-Ressourcen.",
+      "upstream_option": "Zuordnung über Kern-Rollen im Nutzerkontext statt eigener Tabelle, damit Kernmechanismen wiederverwendet werden; Abstimmung mit K02 zur gemeinsamen Komponente.",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "neu:local_aggregation_mindestgruppe",
+      "name": "Aggregations-Reports mit Mindestgruppengröße",
+      "kategorie": "Eigenentwicklung",
+      "installationen": {
+        "wert": null,
+        "quelle": "Eigenentwicklung",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Neuentwicklung; Security Review, Capability-Prüfung und Behat-Negativtests (direkter URL- und WS-Aufruf) vor Release geplant.",
+        "quelle": "Empfehlung"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Ziel WCAG 2.2 AA: Datentabellen mit Kopfzellen, Status als Text und Symbol, axe-core in CI, manueller NVDA-Test (Empfehlung).",
+      "performance": "Ziel: Report-Builder-Datenquellen mit indizierten Joins, MUC-Cache für Zuordnungen, Paginierung; Lasttest mit 50.000 Nutzenden (Empfehlung).",
+      "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+      "kern_ueberschneidung": "Kern: Report Builder aggregiert, kennt aber keine Unterdrückung kleiner Gruppen; kein Erweiterungspunkt zur Nachbearbeitung von Ergebniszeilen, Export und WS-Antwort (Annahme, im Code zu prüfen).",
+      "entscheidung": "C",
+      "begruendung": "US-E10-004 (Must/MVP) und Grundlage für E10-007 und E10-009 (E25-007 nur über neutralen Registrierungspunkt nach ADR-0004, Umsetzung in K12). Ohne Core-Änderung nur über eigene Datenquellen mit HAVING-Schwelle und eigene Export-/WS-Pfade lösbar; Differenzangriffe (AK3) zunächst nur Ein-Filter. Höchstes technisches Risiko der Kategorie. Aufwand Schätzung: 25 PT (Spanne 20 bis 35): eigene Datenquellen mit Schwellenwert 8, Export/WS-Gleichheit (AK2) 5, Differenzprüfung mit Abfragehistorie (AK3) 6, Tests/CI 4, Doku 2.",
+      "story_ids": [
+        "US-E10-004",
+        "US-E10-005",
+        "US-E10-007",
+        "US-E10-009"
+      ],
+      "aufwand_pt": 25,
+      "risiko": "hoch",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; nur GPL-kompatible Abhängigkeiten, keine CDN-Ressourcen.",
+      "upstream_option": "Upstream first: Hook im Report Builder für Zeilen-Nachbearbeitung vorschlagen (Tracker); Konzeptaustausch mit RWTH (local_learning_analytics, dataprivacy_threshold).",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "neu:local_berichtsexport_log",
+      "name": "Exportprotokoll für Berichte",
+      "kategorie": "Eigenentwicklung",
+      "installationen": {
+        "wert": null,
+        "quelle": "Eigenentwicklung",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Neuentwicklung; Security Review, Capability-Prüfung und Behat-Negativtests (direkter URL- und WS-Aufruf) vor Release geplant.",
+        "quelle": "Empfehlung"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Ziel WCAG 2.2 AA: Datentabellen mit Kopfzellen, Status als Text und Symbol, axe-core in CI, manueller NVDA-Test (Empfehlung).",
+      "performance": "Ziel: Report-Builder-Datenquellen mit indizierten Joins, MUC-Cache für Zuordnungen, Paginierung; Lasttest mit 50.000 Nutzenden (Empfehlung).",
+      "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+      "kern_ueberschneidung": "Kern: Export und WS vorhanden; ob ein Download-Ereignis mit Format protokolliert wird, nicht verifiziert.",
+      "entscheidung": "C",
+      "begruendung": "Schliesst US-E10-005 AK3 (Log mit Nutzer, Zeit, Bericht, Format) und liefert Quelle für E25. Kann in neu:local_berichtsvorlagen aufgehen. Aufwand Schätzung: 5 PT (Spanne 3 bis 8). Risiko mittel: Ob der Kern beim Export ein Ereignis mit Format auslöst, ist nicht verifiziert; ohne Ereignis ist ein Clean-Core-konformer Abgriff nur über eigene Exportpfade oder einen Upstream-Beitrag möglich.",
+      "story_ids": [
+        "US-E10-005"
+      ],
+      "aufwand_pt": 5,
+      "risiko": "mittel",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; nur GPL-kompatible Abhängigkeiten, keine CDN-Ressourcen.",
+      "upstream_option": "Falls Kern kein Exportereignis hat: Ereignis upstream vorschlagen statt eigener Hook-Umgehung.",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "neu:local_auditzentrale",
+      "name": "Audit-Zentrale",
+      "kategorie": "Eigenentwicklung",
+      "installationen": {
+        "wert": null,
+        "quelle": "Eigenentwicklung",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Neuentwicklung; Security Review, Capability-Prüfung und Behat-Negativtests (direkter URL- und WS-Aufruf) vor Release geplant.",
+        "quelle": "Empfehlung"
+      },
+      "privacy_api": "metadata",
+      "barrierefreiheit": "Ziel WCAG 2.2 AA: Datentabellen mit Kopfzellen, Status als Text und Symbol, axe-core in CI, manueller NVDA-Test (Empfehlung).",
+      "performance": "Ziel: Report-Builder-Datenquellen mit indizierten Joins, MUC-Cache für Zuordnungen, Paginierung; Lasttest mit 50.000 Nutzenden (Empfehlung).",
+      "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+      "kern_ueberschneidung": "Kern: report_configlog, tool_dataprivacy, tool_policy, report_log, Rollen und Capabilities; fehlend: befristete Prüferrolle, Stichtagsbericht aus historisierten Nachweisen, gebündelte Datenschutzauswertung, Privacy-Provider-Liste, Export PDF/A plus CSV mit SHA-256 und Verifikationsseite, Löschprotokoll mit Fristregeln.",
+      "entscheidung": "C",
+      "begruendung": "US-E25-001 bis 004 (Must/MVP), 006 und 008 (Should/MVP). Kein geprüftes Drittplugin deckt dies ab (report_securityaudit verwaist). Stichtagsbericht setzt Historisierung aus E11 voraus (Abhängigkeit zu neu:local_pflichtschulungen). KI-Bericht E25-007 nur über neutralen Erweiterungspunkt (ADR-0004). Aufwand Schätzung: 40 PT (Spanne 35 bis 50): Prüferrolle mit Ablauf und Aktionsprotokoll 4, Stichtagsbericht 8, Änderungsprotokoll mit Kategorien und Maskierung 5, Datenschutznachweise 5, Export PDF/A und CSV mit SHA-256 und Verifikationsseite 7, Löschprotokoll 3, Tests/CI/A11y 8. US-E25-008 mit K08 (neu:local_securitylog, tool_lifecycle) abstimmen, um Doppelzählung zu vermeiden.",
+      "story_ids": [
+        "US-E25-001",
+        "US-E25-002",
+        "US-E25-003",
+        "US-E25-004",
+        "US-E25-006",
+        "US-E25-008"
+      ],
+      "aufwand_pt": 40,
+      "risiko": "mittel",
+      "mehrwert": "hoch",
+      "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; nur GPL-kompatible Abhängigkeiten, keine CDN-Ressourcen.",
+      "upstream_option": "Privacy-Provider-Übersicht und Maskierung sensibler Einstellungen im Konfigurationsprotokoll als Upstream-Beitrag prüfen.",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz"
+    },
+    {
+      "komponente": "neu:theme_diagramme_a11y",
+      "name": "Barrierefreie Diagramme (Theme-Overrides)",
+      "kategorie": "Eigenentwicklung",
+      "installationen": {
+        "wert": null,
+        "quelle": "Eigenentwicklung",
+        "datum": "2026-11-14",
+        "art": "nicht verifiziert"
+      },
+      "maintainer": "Learnteq (geplant)",
+      "pflege": {
+        "letztes_release": null,
+        "letzter_commit": null,
+        "bewertung": "aktiv"
+      },
+      "versionen_5x": [
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "kostenpflichtig": false,
+      "lizenz": "GPL-3.0-or-later (geplant)",
+      "gpl_kompatibel": true,
+      "sicherheit": {
+        "befund": "Neuentwicklung; Security Review, Capability-Prüfung und Behat-Negativtests (direkter URL- und WS-Aufruf) vor Release geplant.",
+        "quelle": "Empfehlung"
+      },
+      "privacy_api": "null_provider",
+      "barrierefreiheit": "Ziel WCAG 2.2 AA: Datentabellen mit Kopfzellen, Status als Text und Symbol, axe-core in CI, manueller NVDA-Test (Empfehlung).",
+      "performance": "Nur Template- und SCSS-Overrides, keine zusätzliche Last (Annahme).",
+      "codequalitaet": "Geplant: PHPUnit, Behat, GitHub Actions mit moodle-plugin-ci für 5.0 bis 5.3 (Empfehlung).",
+      "kern_ueberschneidung": "Kern: core/chart mit Datentabelle (Annahme, nicht getestet); Muster/Beschriftung zusätzlich zur Farbe und Kontrast 3:1 nicht gesichert.",
+      "entscheidung": "C",
+      "begruendung": "US-E10-008 (Should/MVP, Komponente Theme): Overrides der Chart-Templates und Farbpalette im Boost-Child, axe-core-Tests. Aufwand Schätzung: 4 PT. Umsetzung als Teil des Boost-Child-Themes, kein eigenständiges zweites Theme-Plugin (ein Moodle-Theme kann nicht parallel aktiv sein).",
+      "story_ids": [
+        "US-E10-008"
+      ],
+      "aufwand_pt": 4,
+      "risiko": "niedrig",
+      "mehrwert": "mittel",
+      "lizenzfolgen": "Eigenes Plugin unter GPL-3.0-or-later; nur GPL-kompatible Abhängigkeiten, keine CDN-Ressourcen.",
+      "upstream_option": "Muster-/Kontrastoptionen für core/chart als Upstream-Beitrag (Chart.js im Kern) einbringen.",
+      "mvp": true,
+      "feature_flag_ebene": "Instanz"
+    }
+  ],
+  "eigenentwicklungen_begruendung": "Für die Must-/MVP-Stories US-E10-001 bis 005, US-E10-013 und US-E25-001 bis 004, 006, 008 gibt es weder Kernfunktion noch bündelbares Drittplugin: Drittlösungen mit Berichtsfreiheit (Configurable Reports, Kopere BI, Ad-hoc SQL) umgehen Mindestgruppengröße und ADR-0007; Zeit-/Verhaltensplugins (block_dedication, block_timestat, block_analytics_graphs) sind fachlich ausgeschlossen; Kandidaten mit passendem Konzept (local_learning_analytics, block_teamdashboard, local_reportfeed) sind nicht 5.x-fähig, zu klein oder widersprechen AK. Eigenentwicklungen bauen ausschließlich auf core_reportbuilder und Kern-APIs auf (Clean Core), Summe Schätzung 109 PT (nach Prüfung, vorher 92 PT); davon neu:local_teamsicht mit K02/E11 gemeinsam zu planen.",
+  "offene_punkte": [
+    "CVE-2026-113608 (block_configurable_reports) nur über Sekundärquellen-Snippets belegt; NVD/MSA gesperrt, Bestätigung ausstehend.",
+    "Installationszahlen für nicht in popularitaet.json enthaltene Kandidaten nicht erhoben (Abruf der Marketplace-Statistikseiten in dieser Sitzung nicht freigegeben): block_teamdashboard, report_completionall, logstore_xapi, report_growth, block_timestat, report_lmsace_reports, local_learning_analytics, report_securityaudit, report_transcript, local_reportfeed.",
+    "Highcharts-Lizenz in block_analytics_graphs: Einstufung als nicht GPL-kompatibel vorläufig, juristische Bestätigung in Phase 5.",
+    "Kern-Report-Builder: Erweiterungspunkt zur Unterdrückung kleiner Gruppen in Anzeige, Export und WS im Code prüfen (entscheidet über Aufwand und Risiko von neu:local_aggregation_mindestgruppe).",
+    "Prüfen, ob der Kern beim Berichtsexport ein Ereignis mit Format schreibt (US-E10-005 AK3) und ob report_configlog sensible Werte maskiert (US-E25-003 AK3).",
+    "Sekundärquelle nennt CVE-2026-58348 (fehlende Capability-Prüfungen in Report-Builder-Fragment-Callbacks, Kern); Fixversion in 5.0 bis 5.3 verifizieren.",
+    "block_rbreport: Freigabe für 5.3 fehlt (version.php supported [500, 502], raw.githubusercontent.com 2026-11-14); report_growth: requires 2026042000 im Hauptzweig gegen API-Angabe 5.0/5.1 abgleichen.",
+    "Abgrenzung mit anderen Kategorien: logstore_xapi (Integrationen E17/E28), report_transcript (Zertifikate K02/E08), report_coursesize und Betriebsplugins (SaaS-Betrieb), block_completion_progress (K01), gradereport_quizanalytics (K04).",
+    "report_allbackups und report_editdates aus der Popularitätsliste sind Kurs-/Betriebsverwaltung, nicht Reporting; hier nicht bewertet, Zuordnung zu Verwaltungs-Kategorie prüfen.",
+    "Doppelzählungen mit anderen Kategorien klären: US-E11-006 (K02), US-E25-008 (K08 neu:local_securitylog, tool_lifecycle), US-E28-007/US-E17-004 (K10).",
+    "Evidenz-Skript: Privacy-Erkennung zählt Docblock-Text 'null_provider' (Fehltreffer bei report_customsql); weitere null_provider-Befunde mit personenbezogenen Daten (report_lmsace_reports, block_teamdashboard) im Code nachprüfen."
+  ],
+  "pruefung": {
+    "geprueft_am": "2026-11-14",
+    "korrekturen": [
+      "report_customsql: privacy_api 'null_provider' -> 'metadata'. classes/privacy/provider.php (master) implementiert metadata\\provider, core_userlist_provider und request\\plugin\\provider für report_customsql_queries (raw.githubusercontent.com 2026-11-14); das Evidenz-Skript hat den Docblock-Text 'null_provider' gezählt. Entscheidung D bleibt (laut API nur 5.0/5.1, ADR-0007).",
+      "block_rbreport: Regelkonflikt B ohne 5.3. version.php (master) bestätigt supported [500, 502] (raw.githubusercontent.com 2026-11-14). Entscheidung B bleibt nur unter Vorbehalt (Bündelung für 5.3 erst nach Upstream-Freigabe oder eigenem Test plus Pull Request), Risiko niedrig -> mittel; Begründung umformuliert.",
+      "report_transcript: Versionsangabe v1.0.1 -> 1.0.2 (Evidenz-Datei und version.php, raw.githubusercontent.com 2026-11-14).",
+      "report_completionall: Pflege 'verwaist' -> 'eingeschränkt' (API meldet Release 2026-04-04 für 5.1/5.2; nur der Hauptzweig hat letzten Commit 2024-08-22). D bleibt (keine 5.0/5.3, keine Tests, Kern deckt Funktion).",
+      "local_reportfeed: Angabe 'README: RC 0.9.0' durch Befund aus version.php ersetzt (release 0.9.4, MATURITY_RC, supported [500, 503], raw.githubusercontent.com 2026-11-14); Widerspruch zur API (1.0.0 stable) vermerkt. D bleibt.",
+      "report_configlog: US-E25-007 (KI-Nutzungsbericht, Komponente KI-Paket, R2) aus story_ids entfernt und report_aiusage als Datenbasis gestrichen; gehört nach ADR-0004/0006 in K12 (dort neu:ki_audit). Kopierte, sachfremde Texte in upstream_option (Mindestgruppengröße) und sicherheit (Report-Builder-CVE) ersetzt.",
+      "tool_analytics: Kopierte, sachfremde Texte in upstream_option, sicherheit und performance ersetzt. Entscheidung A bleibt (US-E10-011 per erzwungener Konfiguration, US-E10-012 Won't nur als Abgrenzung).",
+      "neu:report_kursfortschritt: Won't-Story US-E10-012 aus story_ids entfernt (eine Eigenentwicklung darf keine Won't-Story abdecken); nur noch als Abgrenzung in der Begründung.",
+      "neu:local_teamsicht: US-E11-006 aus story_ids entfernt, da K02 (neu:local_pflichtschulungen, Teilposten Team-Sicht 8 PT) die Story bereits führt; Doppelzählung vermieden. Aufwand 15 PT für US-E10-003 (5 AK) und US-E10-013 (3 AK) inkl. Freigabelogik plausibel, bleibt.",
+      "neu:local_aggregation_mindestgruppe: Aufwand 20 -> 25 PT (Schätzung, Spanne 20 bis 35). AK3 (Differenzangriffe) braucht eine Abfragehistorie je Nutzer, AK2 verlangt identische Unterdrückung in core_reportbuilder_retrieve_report; ohne Kern-Erweiterungspunkt ist 20 PT optimistisch. Bezug auf E25-007 auf ADR-0004 umgestellt.",
+      "neu:local_berichtsexport_log: Aufwand 3 -> 5 PT (Schätzung, Spanne 3 bis 8), Risiko niedrig -> mittel, weil ein Kern-Ereignis für Exporte mit Format nicht verifiziert ist.",
+      "neu:local_auditzentrale: Aufwand 30 -> 40 PT (Schätzung, Spanne 35 bis 50). 6 Stories mit 19 Akzeptanzkriterien, darunter Historisierung (AK5 US-E25-002), PDF/A mit Integritätsschutz und Verifikationsseite, sind mit 30 PT nicht plausibel. Überschneidung US-E25-008 mit K08 (neu:local_securitylog) vermerkt.",
+      "neu:local_berichtsvorlagen: AK-Zuordnung korrigiert (8 Vorlagen = AK1, Kopie = AK2). Aufwand 12 PT bleibt (Schätzung).",
+      "neu:theme_diagramme_a11y: klargestellt, dass es Teil des Boost-Child-Themes ist; kopierter Performance-Text (Report-Builder-Datenquellen, Lasttest) ersetzt.",
+      "logstore_xapi: Aussage 'deckt US-E28-007 und US-E17-004' auf 'teilweise' korrigiert; K10 ergänzt AK2/AK4 über neu:xapi_lrs_datenschutz. Entscheidung B und Daten stimmen mit Evidenz und TSV überein.",
+      "Abgleich Versionen, Bezahlstatus, letztes Release, letzter Commit und Lizenz aller 23 Drittplugins mit Evidenz und plugin-verzeichnis.tsv sowie 13 Installationszahlen mit popularitaet.json: keine weiteren Abweichungen. Alle Story-IDs existieren in stories.csv; alle Must-MVP-Stories aus E10 und E25 bleiben abgedeckt. C-Summe 92 -> 109 PT (Schätzung). Feld installationen.art 'Primärquelle Moodle Marketplace' weicht vom Schema-Enum ab, ist aber sachlich korrekt und projektweit einheitlich."
+    ],
+    "vollstaendigkeitspruefung": [
+      "Als Doppelbewertung markiert (Feld doppelbewertung, Primärbewertung in früherer Kategorie): block_completion_progress, gradereport_quizanalytics."
+    ]
+  }
+}
