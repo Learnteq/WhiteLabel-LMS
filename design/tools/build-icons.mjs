@@ -39,7 +39,7 @@ export const ICONS = {
   'universal-access': ['solid', 'universal-access'], 'circle-play': ['regular', 'circle-play'], grip: ['solid', 'grip-vertical'],
   'layer-group': ['solid', 'layer-group'], compass: ['regular', 'compass'], 'circle-dot': ['regular', 'circle-dot'],
   font: ['solid', 'font'], desktop: ['solid', 'desktop'], certificate: ['solid', 'certificate'], flag: ['regular', 'flag'],
-  paperclip: ['solid', 'paperclip'], copy: ['regular', 'copy'], circle: ['regular', 'circle'],
+  paperclip: ['solid', 'paperclip'], bolt: ['solid', 'bolt'], copy: ['regular', 'copy'], circle: ['regular', 'circle'],
 };
 
 function symbol(id) {

@@ -50,7 +50,7 @@
 :root[data-ltq-font="readable"] {
   --ltq-font-family-body: var(--ltq-font-family-readable);
   --ltq-font-family-heading: var(--ltq-font-family-readable);
-  --ltq-font-line-height-body: var(--ltq-g-font-line-height-relaxed);
+  --ltq-font-line-height-body: var(--ltq-font-line-height-reading);
   --ltq-font-letter-spacing-heading: 0;
   --ltq-font-letter-spacing-display: 0;
 }
@@ -128,7 +128,7 @@ h6, .ltq-h6 { font-size: var(--ltq-font-size-h6); }
 
 .ltq-lead { font-size: var(--ltq-font-size-lead); color: var(--ltq-color-text-muted); line-height: var(--ltq-font-line-height-reading); }
 .ltq-small, small { font-size: var(--ltq-font-size-small); }
-.ltq-caption { font-size: var(--ltq-font-size-caption); line-height: var(--ltq-g-font-line-height-snug); }
+.ltq-caption { font-size: var(--ltq-font-size-caption); line-height: var(--ltq-font-line-height-heading); }
 .ltq-muted { color: var(--ltq-color-text-muted); }
 .ltq-eyebrow {
   font-size: var(--ltq-font-size-caption);
