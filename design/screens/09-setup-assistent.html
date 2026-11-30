@@ -1,0 +1,526 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 Learnteq UG (haftungsbeschränkt)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ersteinrichtung · [PRODUKTNAME]</title>
+  <script type="module" async src="../js/theme-init.mjs"></script>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/screens-verwalten.css">
+  <script type="module" src="../js/theme-toggle.mjs"></script>
+  <script type="module" src="../js/ui.mjs"></script>
+  <script type="module" src="../js/screens-verwalten.mjs"></script>
+</head>
+<body data-lv-page="setup" data-lv-state="standard" data-lv-step="2">
+<!-- ltq-sprite:start -->
+<svg class="ltq-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><!-- Font Awesome Free 6.7.2 by @fontawesome, https://fontawesome.com, License https://fontawesome.com/license/free (Icons: CC BY 4.0), Copyright 2024 Fonticons, Inc. --><symbol id="i-arrow-left" viewBox="0 0 448 512" fill="currentColor"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 448 512" fill="currentColor"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="i-award" viewBox="0 0 384 512" fill="currentColor"><path d="M173.8 5.5c11-7.3 25.4-7.3 36.4 0L228 17.2c6 3.9 13 5.8 20.1 5.4l21.3-1.3c13.2-.8 25.6 6.4 31.5 18.2l9.6 19.1c3.2 6.4 8.4 11.5 14.7 14.7L344.5 83c11.8 5.9 19 18.3 18.2 31.5l-1.3 21.3c-.4 7.1 1.5 14.2 5.4 20.1l11.8 17.8c7.3 11 7.3 25.4 0 36.4L366.8 228c-3.9 6-5.8 13-5.4 20.1l1.3 21.3c.8 13.2-6.4 25.6-18.2 31.5l-19.1 9.6c-6.4 3.2-11.5 8.4-14.7 14.7L301 344.5c-5.9 11.8-18.3 19-31.5 18.2l-21.3-1.3c-7.1-.4-14.2 1.5-20.1 5.4l-17.8 11.8c-11 7.3-25.4 7.3-36.4 0L156 366.8c-6-3.9-13-5.8-20.1-5.4l-21.3 1.3c-13.2 .8-25.6-6.4-31.5-18.2l-9.6-19.1c-3.2-6.4-8.4-11.5-14.7-14.7L39.5 301c-11.8-5.9-19-18.3-18.2-31.5l1.3-21.3c.4-7.1-1.5-14.2-5.4-20.1L5.5 210.2c-7.3-11-7.3-25.4 0-36.4L17.2 156c3.9-6 5.8-13 5.4-20.1l-1.3-21.3c-.8-13.2 6.4-25.6 18.2-31.5l19.1-9.6C65 70.2 70.2 65 73.4 58.6L83 39.5c5.9-11.8 18.3-19 31.5-18.2l21.3 1.3c7.1 .4 14.2-1.5 20.1-5.4L173.8 5.5zM272 192a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM1.3 441.8L44.4 339.3c.2 .1 .3 .2 .4 .4l9.6 19.1c11.7 23.2 36 37.3 62 35.8l21.3-1.3c.2 0 .5 0 .7 .2l17.8 11.8c5.1 3.3 10.5 5.9 16.1 7.7l-37.6 89.3c-2.3 5.5-7.4 9.2-13.3 9.7s-11.6-2.2-14.8-7.2L74.4 455.5l-56.1 8.3c-5.7 .8-11.4-1.5-15-6s-4.3-10.7-2.1-16zm248 60.4L211.7 413c5.6-1.8 11-4.3 16.1-7.7l17.8-11.8c.2-.1 .4-.2 .7-.2l21.3 1.3c26 1.5 50.3-12.6 62-35.8l9.6-19.1c.1-.2 .2-.3 .4-.4l43.2 102.5c2.2 5.3 1.4 11.4-2.1 16s-9.3 6.9-15 6l-56.1-8.3-32.2 49.2c-3.2 5-8.9 7.7-14.8 7.2s-11-4.3-13.3-9.7z"/></symbol><symbol id="i-book-open" viewBox="0 0 576 512" fill="currentColor"><path d="M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5l0-377.4c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8L0 454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5l0-370.3c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11L304 456c0 11.4 11.7 19.3 22.4 15.5z"/></symbol><symbol id="i-briefcase" viewBox="0 0 512 512" fill="currentColor"><path d="M184 48l144 0c4.4 0 8 3.6 8 8l0 40L176 96l0-40c0-4.4 3.6-8 8-8zm-56 8l0 40L64 96C28.7 96 0 124.7 0 160l0 96 192 0 128 0 192 0 0-96c0-35.3-28.7-64-64-64l-64 0 0-40c0-30.9-25.1-56-56-56L184 0c-30.9 0-56 25.1-56 56zM512 288l-192 0 0 32c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-32L0 288 0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-128z"/></symbol><symbol id="i-building" viewBox="0 0 384 512" fill="currentColor"><path d="M64 48c-8.8 0-16 7.2-16 16l0 384c0 8.8 7.2 16 16 16l80 0 0-64c0-26.5 21.5-48 48-48s48 21.5 48 48l0 64 80 0c8.8 0 16-7.2 16-16l0-384c0-8.8-7.2-16-16-16L64 48zM0 64C0 28.7 28.7 0 64 0L320 0c35.3 0 64 28.7 64 64l0 384c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zm88 40c0-8.8 7.2-16 16-16l48 0c8.8 0 16 7.2 16 16l0 48c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-48zM232 88l48 0c8.8 0 16 7.2 16 16l0 48c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-48c0-8.8 7.2-16 16-16zM88 232c0-8.8 7.2-16 16-16l48 0c8.8 0 16 7.2 16 16l0 48c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-48zm144-16l48 0c8.8 0 16 7.2 16 16l0 48c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-48c0-8.8 7.2-16 16-16z"/></symbol><symbol id="i-building-columns" viewBox="0 0 512 512" fill="currentColor"><path d="M243.4 2.6l-224 96c-14 6-21.8 21-18.7 35.8S16.8 160 32 160l0 8c0 13.3 10.7 24 24 24l400 0c13.3 0 24-10.7 24-24l0-8c15.2 0 28.3-10.7 31.3-25.6s-4.8-29.9-18.7-35.8l-224-96c-8-3.4-17.2-3.4-25.2 0zM128 224l-64 0 0 196.3c-.6 .3-1.2 .7-1.8 1.1l-48 32c-11.7 7.8-17 22.4-12.9 35.9S17.9 512 32 512l448 0c14.1 0 26.5-9.2 30.6-22.7s-1.1-28.1-12.9-35.9l-48-32c-.6-.4-1.2-.7-1.8-1.1L448 224l-64 0 0 192-40 0 0-192-64 0 0 192-48 0 0-192-64 0 0 192-40 0 0-192zM256 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></symbol><symbol id="i-check" viewBox="0 0 448 512" fill="currentColor"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></symbol><symbol id="i-chevron-down" viewBox="0 0 512 512" fill="currentColor"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></symbol><symbol id="i-circle" viewBox="0 0 512 512" fill="currentColor"><path d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></symbol><symbol id="i-circle-check" viewBox="0 0 512 512" fill="currentColor"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></symbol><symbol id="i-circle-exclamation" viewBox="0 0 512 512" fill="currentColor"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24l0 112c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-112c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol><symbol id="i-circle-question" viewBox="0 0 512 512" fill="currentColor"><path d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm169.8-90.7c7.9-22.3 29.1-37.3 52.8-37.3l58.3 0c34.9 0 63.1 28.3 63.1 63.1c0 22.6-12.1 43.5-31.7 54.8L280 264.4c-.2 13-10.9 23.6-24 23.6c-13.3 0-24-10.7-24-24l0-13.5c0-8.6 4.6-16.5 12.1-20.8l44.3-25.4c4.7-2.7 7.6-7.7 7.6-13.1c0-8.4-6.8-15.1-15.1-15.1l-58.3 0c-3.4 0-6.4 2.1-7.5 5.3l-.4 1.2c-4.4 12.5-18.2 19-30.6 14.6s-19-18.2-14.6-30.6l.4-1.2zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol><symbol id="i-envelope" viewBox="0 0 512 512" fill="currentColor"><path d="M64 112c-8.8 0-16 7.2-16 16l0 22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1l0-22.1c0-8.8-7.2-16-16-16L64 112zM48 212.2L48 384c0 8.8 7.2 16 16 16l384 0c8.8 0 16-7.2 16-16l0-171.8L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64l384 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 448c-35.3 0-64-28.7-64-64L0 128z"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 640 512" fill="currentColor"><path d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9l0 28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5l0-24.6c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"/></symbol><symbol id="i-history" viewBox="0 0 512 512" fill="currentColor"><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9L0 168c0 13.3 10.7 24 24 24l110.1 0c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24l0 104c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65 0-94.1c0-13.3-10.7-24-24-24z"/></symbol><symbol id="i-id-card" viewBox="0 0 576 512" fill="currentColor"><path d="M0 96l576 0c0-35.3-28.7-64-64-64L64 32C28.7 32 0 60.7 0 96zm0 32L0 416c0 35.3 28.7 64 64 64l448 0c35.3 0 64-28.7 64-64l0-288L0 128zM64 405.3c0-29.5 23.9-53.3 53.3-53.3l117.3 0c29.5 0 53.3 23.9 53.3 53.3c0 5.9-4.8 10.7-10.7 10.7L74.7 416c-5.9 0-10.7-4.8-10.7-10.7zM176 192a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm176 16c0-8.8 7.2-16 16-16l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16zm0 64c0-8.8 7.2-16 16-16l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16zm0 64c0-8.8 7.2-16 16-16l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16z"/></symbol><symbol id="i-key" viewBox="0 0 512 512" fill="currentColor"><path d="M336 352c97.2 0 176-78.8 176-176S433.2 0 336 0S160 78.8 160 176c0 18.7 2.9 36.8 8.3 53.7L7 391c-4.5 4.5-7 10.6-7 17l0 80c0 13.3 10.7 24 24 24l80 0c13.3 0 24-10.7 24-24l0-40 40 0c13.3 0 24-10.7 24-24l0-40 40 0c6.4 0 12.5-2.5 17-7l33.3-33.3c16.9 5.4 35 8.3 53.7 8.3zM376 96a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"/></symbol><symbol id="i-layer-group" viewBox="0 0 576 512" fill="currentColor"><path d="M264.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 149.8C37.4 145.8 32 137.3 32 128s5.4-17.9 13.9-21.8L264.5 5.2zM476.9 209.6l53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 277.8C37.4 273.8 32 265.3 32 256s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0l152-70.2zm-152 198.2l152-70.2 53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 405.8C37.4 401.8 32 393.3 32 384s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0z"/></symbol><symbol id="i-link" viewBox="0 0 640 512" fill="currentColor"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"/></symbol><symbol id="i-moon" viewBox="0 0 384 512" fill="currentColor"><path d="M144.7 98.7c-21 34.1-33.1 74.3-33.1 117.3c0 98 62.8 181.4 150.4 211.7c-12.4 2.8-25.3 4.3-38.6 4.3C126.6 432 48 353.3 48 256c0-68.9 39.4-128.4 96.8-157.3zm62.1-66C91.1 41.2 0 137.9 0 256C0 379.7 100 480 223.5 480c47.8 0 92-15 128.4-40.6c1.9-1.3 3.7-2.7 5.5-4c4.8-3.6 9.4-7.4 13.9-11.4c2.7-2.4 5.3-4.8 7.9-7.3c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-3.7 .6-7.4 1.2-11.1 1.6c-5 .5-10.1 .9-15.3 1c-1.2 0-2.5 0-3.7 0l-.3 0c-96.8-.2-175.2-78.9-175.2-176c0-54.8 24.9-103.7 64.1-136c1-.9 2.1-1.7 3.2-2.6c4-3.2 8.2-6.2 12.5-9c3.1-2 6.3-4 9.6-5.8c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-3.6-.3-7.1-.5-10.7-.6c-2.7-.1-5.5-.1-8.2-.1c-3.3 0-6.5 .1-9.8 .2c-2.3 .1-4.6 .2-6.9 .4z"/></symbol><symbol id="i-puzzle-piece" viewBox="0 0 512 512" fill="currentColor"><path d="M192 104.8c0-9.2-5.8-17.3-13.2-22.8C167.2 73.3 160 61.3 160 48c0-26.5 28.7-48 64-48s64 21.5 64 48c0 13.3-7.2 25.3-18.8 34c-7.4 5.5-13.2 13.6-13.2 22.8c0 12.8 10.4 23.2 23.2 23.2l56.8 0c26.5 0 48 21.5 48 48l0 56.8c0 12.8 10.4 23.2 23.2 23.2c9.2 0 17.3-5.8 22.8-13.2c8.7-11.6 20.7-18.8 34-18.8c26.5 0 48 28.7 48 64s-21.5 64-48 64c-13.3 0-25.3-7.2-34-18.8c-5.5-7.4-13.6-13.2-22.8-13.2c-12.8 0-23.2 10.4-23.2 23.2L384 464c0 26.5-21.5 48-48 48l-56.8 0c-12.8 0-23.2-10.4-23.2-23.2c0-9.2 5.8-17.3 13.2-22.8c11.6-8.7 18.8-20.7 18.8-34c0-26.5-28.7-48-64-48s-64 21.5-64 48c0 13.3 7.2 25.3 18.8 34c7.4 5.5 13.2 13.6 13.2 22.8c0 12.8-10.4 23.2-23.2 23.2L48 512c-26.5 0-48-21.5-48-48L0 343.2C0 330.4 10.4 320 23.2 320c9.2 0 17.3 5.8 22.8 13.2C54.7 344.8 66.7 352 80 352c26.5 0 48-28.7 48-64s-21.5-64-48-64c-13.3 0-25.3 7.2-34 18.8C40.5 250.2 32.4 256 23.2 256C10.4 256 0 245.6 0 232.8L0 176c0-26.5 21.5-48 48-48l120.8 0c12.8 0 23.2-10.4 23.2-23.2z"/></symbol><symbol id="i-rocket" viewBox="0 0 512 512" fill="currentColor"><path d="M156.6 384.9L125.7 354c-8.5-8.5-11.5-20.8-7.7-32.2c3-8.9 7-20.5 11.8-33.8L24 288c-8.6 0-16.6-4.6-20.9-12.1s-4.2-16.7 .2-24.1l52.5-88.5c13-21.9 36.5-35.3 61.9-35.3l82.3 0c2.4-4 4.8-7.7 7.2-11.3C289.1-4.1 411.1-8.1 483.9 5.3c11.6 2.1 20.6 11.2 22.8 22.8c13.4 72.9 9.3 194.8-111.4 276.7c-3.5 2.4-7.3 4.8-11.3 7.2l0 82.3c0 25.4-13.4 49-35.3 61.9l-88.5 52.5c-7.4 4.4-16.6 4.5-24.1 .2s-12.1-12.2-12.1-20.9l0-107.2c-14.1 4.9-26.4 8.9-35.7 11.9c-11.2 3.6-23.4 .5-31.8-7.8zM384 168a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/></symbol><symbol id="i-shield" viewBox="0 0 512 512" fill="currentColor"><path d="M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0zm0 66.8l0 378.1C394 378 431.1 230.1 432 141.4L256 66.8s0 0 0 0z"/></symbol><symbol id="i-sliders" viewBox="0 0 512 512" fill="currentColor"><path d="M0 416c0 17.7 14.3 32 32 32l54.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-246.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 384c-17.7 0-32 14.3-32 32zm128 0a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM320 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm32-80c-32.8 0-61 19.7-73.3 48L32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l246.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48l54.7 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-54.7 0c-12.3-28.3-40.5-48-73.3-48zM192 128a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm73.3-64C253 35.7 224.8 16 192 16s-61 19.7-73.3 48L32 64C14.3 64 0 78.3 0 96s14.3 32 32 32l86.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 128c17.7 0 32-14.3 32-32s-14.3-32-32-32L265.3 64z"/></symbol><symbol id="i-sun" viewBox="0 0 512 512" fill="currentColor"><path d="M375.7 19.7c-1.5-8-6.9-14.7-14.4-17.8s-16.1-2.2-22.8 2.4L256 61.1 173.5 4.2c-6.7-4.6-15.3-5.5-22.8-2.4s-12.9 9.8-14.4 17.8l-18.1 98.5L19.7 136.3c-8 1.5-14.7 6.9-17.8 14.4s-2.2 16.1 2.4 22.8L61.1 256 4.2 338.5c-4.6 6.7-5.5 15.3-2.4 22.8s9.8 13 17.8 14.4l98.5 18.1 18.1 98.5c1.5 8 6.9 14.7 14.4 17.8s16.1 2.2 22.8-2.4L256 450.9l82.5 56.9c6.7 4.6 15.3 5.5 22.8 2.4s12.9-9.8 14.4-17.8l18.1-98.5 98.5-18.1c8-1.5 14.7-6.9 17.8-14.4s2.2-16.1-2.4-22.8L450.9 256l56.9-82.5c4.6-6.7 5.5-15.3 2.4-22.8s-9.8-12.9-17.8-14.4l-98.5-18.1L375.7 19.7zM269.6 110l65.6-45.2 14.4 78.3c1.8 9.8 9.5 17.5 19.3 19.3l78.3 14.4L402 242.4c-5.7 8.2-5.7 19 0 27.2l45.2 65.6-78.3 14.4c-9.8 1.8-17.5 9.5-19.3 19.3l-14.4 78.3L269.6 402c-8.2-5.7-19-5.7-27.2 0l-65.6 45.2-14.4-78.3c-1.8-9.8-9.5-17.5-19.3-19.3L64.8 335.2 110 269.6c5.7-8.2 5.7-19 0-27.2L64.8 176.8l78.3-14.4c9.8-1.8 17.5-9.5 19.3-19.3l14.4-78.3L242.4 110c8.2 5.7 19 5.7 27.2 0zM256 368a112 112 0 1 0 0-224 112 112 0 1 0 0 224zM192 256a64 64 0 1 1 128 0 64 64 0 1 1 -128 0z"/></symbol><symbol id="i-triangle-exclamation" viewBox="0 0 512 512" fill="currentColor"><path d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480L40 480c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24l0 112c0 13.3 10.7 24 24 24s24-10.7 24-24l0-112c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></symbol><symbol id="i-upload" viewBox="0 0 512 512" fill="currentColor"><path d="M288 109.3L288 352c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-242.7-73.4 73.4c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l128-128c12.5-12.5 32.8-12.5 45.3 0l128 128c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L288 109.3zM64 352l128 0c0 35.3 28.7 64 64 64s64-28.7 64-64l128 0c35.3 0 64 28.7 64 64l0 32c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64l0-32c0-35.3 28.7-64 64-64zM432 456a24 24 0 1 0 0-48 24 24 0 1 0 0 48z"/></symbol><symbol id="i-xmark" viewBox="0 0 384 512" fill="currentColor"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol></svg>
+<!-- ltq-sprite:end -->
+<a class="ltq-skip-link" href="#inhalt">Zum Inhalt springen</a>
+<div id="lv-live" class="ltq-visually-hidden" role="status" aria-live="polite"></div>
+<div id="lv-alert" class="ltq-visually-hidden" role="alert" aria-live="assertive"></div>
+
+<header class="ltq-topbar ltq-topbar--wide">
+  <div class="ltq-topbar__inner">
+    <a class="ltq-brand" href="#inhalt">
+      <span class="ltq-brand__mark" aria-hidden="true">P</span>
+      <span class="ltq-brand__name">[PRODUKTNAME]</span>
+    </a>
+    <span class="ltq-badge ltq-wizard-badge">Ersteinrichtung</span>
+    <span class="ltq-spacer"></span>
+    <div class="ltq-topbar__actions">
+      <span class="ltq-tooltip-wrap">
+        <button type="button" class="ltq-icon-btn ltq-theme-toggle" data-ltq-theme-toggle aria-pressed="false" aria-label="Dunkelmodus" aria-describedby="tt-theme">
+          <svg class="ltq-icon ltq-theme-toggle__light" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="ltq-icon ltq-theme-toggle__dark" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <span class="ltq-tooltip ltq-tooltip--end" role="tooltip" id="tt-theme">Hell oder dunkel</span>
+      </span>
+      <button type="button" class="ltq-icon-btn" data-ltq-dialog-open="dlg-help" aria-label="Hilfe zu diesem Schritt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-question"/></svg></button>
+      <button type="button" class="ltq-btn ltq-btn--ghost ltq-btn--sm" data-ltq-toast data-variant="info" data-title="Fortschritt gespeichert" data-message="Beim nächsten Anmelden geht es mit diesem Schritt weiter."><svg class="ltq-icon" aria-hidden="true"><use href="#i-history"/></svg><span class="ltq-resume-btn__text">Später fortsetzen</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+  <div class="ltq-container ltq-container--wide">
+    <div class="ltq-wizard">
+      <div class="ltq-wizard__aside">
+        <div class="ltq-wizard__intro">
+          <p class="ltq-eyebrow">Ersteinrichtung</p>
+          <h1 id="wiz-h">Plattform einrichten</h1>
+          <p class="ltq-small ltq-muted">Sechs Schritte, rund 45 Minuten. Alles lässt sich später in der Steuerkonsole ändern.</p>
+        </div>
+        <div class="ltq-wizard__progress">
+          <div class="ltq-wizard__progress-row"><span id="wiz-prog-label"><strong data-lv-step-text>Schritt 2 von 6</strong></span><span data-lv-time-text>noch etwa 35 Minuten</span></div>
+          <progress class="ltq-progress ltq-progress--sm" max="6" value="1" aria-labelledby="wiz-prog-label" data-lv-step-progress></progress>
+        </div>
+        <nav aria-label="Schritte der Einrichtung">
+          <ol class="ltq-stepper ltq-stepper--vertical" data-lv-stepper>
+            <li class="ltq-stepper__step" data-lv-step-item="1"><button type="button" class="ltq-stepper__go" data-lv-goto-step="1"><span class="ltq-stepper__marker"><svg class="ltq-icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ltq-stepper__label"><span>Organisation</span><small data-lv-step-status>erledigt</small></span></button></li>
+            <li class="ltq-stepper__step" data-lv-step-item="2"><button type="button" class="ltq-stepper__go" data-lv-goto-step="2"><span class="ltq-stepper__marker"><svg class="ltq-icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ltq-stepper__label"><span>Marke</span><small data-lv-step-status>aktueller Schritt</small></span></button></li>
+            <li class="ltq-stepper__step" data-lv-step-item="3"><button type="button" class="ltq-stepper__go" data-lv-goto-step="3"><span class="ltq-stepper__marker"><svg class="ltq-icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ltq-stepper__label"><span>Anmeldung</span><small data-lv-step-status>offen</small></span></button></li>
+            <li class="ltq-stepper__step" data-lv-step-item="4"><button type="button" class="ltq-stepper__go" data-lv-goto-step="4"><span class="ltq-stepper__marker"><svg class="ltq-icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ltq-stepper__label"><span>Sprache</span><small data-lv-step-status>offen</small></span></button></li>
+            <li class="ltq-stepper__step" data-lv-step-item="5"><button type="button" class="ltq-stepper__go" data-lv-goto-step="5"><span class="ltq-stepper__marker"><svg class="ltq-icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ltq-stepper__label"><span>Starter-Site</span><small data-lv-step-status>offen</small></span></button></li>
+            <li class="ltq-stepper__step" data-lv-step-item="6"><button type="button" class="ltq-stepper__go" data-lv-goto-step="6"><span class="ltq-stepper__marker"><svg class="ltq-icon" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ltq-stepper__label"><span>Zusammenfassung</span><small data-lv-step-status>offen</small></span></button></li>
+          </ol>
+        </nav>
+        <p class="ltq-savestate"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>Eingaben werden automatisch gespeichert</p>
+      </div>
+
+      <div class="ltq-wizard__main">
+        <div class="ltq-alert ltq-alert--danger" id="wiz-errors" tabindex="-1" hidden>
+          <svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg>
+          <div class="ltq-alert__content">
+            <p class="ltq-alert__title" data-lv-errors-title>Bitte prüfen Sie 1 Angabe</p>
+            <ul class="ltq-stack ltq-stack--xs" data-lv-errors-list></ul>
+          </div>
+        </div>
+
+        <!-- Schritt 1: Organisation -->
+        <section class="ltq-wizard__step" data-lv-step-panel="1" aria-labelledby="step1-h" hidden>
+          <div class="ltq-wizard__stephead">
+            <p class="ltq-eyebrow">Schritt 1 von 6</p>
+            <h2 id="step1-h" tabindex="-1">Ihre Organisation</h2>
+            <p>Name und Art der Organisation bestimmen die Vorschläge in den folgenden Schritten, etwa Begriffe und Starter-Site.</p>
+          </div>
+          <div class="ltq-alert ltq-alert--success" role="note" data-lv-when="leer">
+            <svg class="ltq-icon" aria-hidden="true"><use href="#i-rocket"/></svg>
+            <div class="ltq-alert__content"><p class="ltq-alert__title">Willkommen, Ihre Instanz ist bereit</p><p>lernen.corvana-academy.de wurde am 30. November 2026 bereitgestellt. Der Assistent führt Sie bis zur nutzbaren Plattform; Sie können jederzeit unterbrechen.</p></div>
+          </div>
+          <div class="ltq-wizard__panel">
+            <h3>Name und Art</h3>
+            <div class="ltq-wizard__row">
+              <div class="ltq-field">
+                <label class="ltq-field__label" for="f-org">Name der Organisation<span class="ltq-field__req" aria-hidden="true">*</span><span class="ltq-visually-hidden">(Pflichtfeld)</span></label>
+                <input class="ltq-input" id="f-org" type="text" value="Corvana Academy" required autocomplete="organization" aria-describedby="f-org-hint e-f-org" data-lv-clear-when-empty>
+                <p class="ltq-field__hint" id="f-org-hint">Erscheint in Kopfleiste, Anmeldeseite und E-Mails.</p>
+                <p class="ltq-field__error" id="e-f-org" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg><span>Bitte geben Sie den Namen Ihrer Organisation ein.</span></p>
+              </div>
+              <div class="ltq-field">
+                <label class="ltq-field__label" for="f-domain">Adresse der Plattform</label>
+                <input class="ltq-input" id="f-domain" type="text" value="lernen.corvana-academy.de" readonly aria-describedby="f-domain-hint">
+                <p class="ltq-field__hint" id="f-domain-hint">Eine eigene Domain hinterlegen Sie im Kundenportal.</p>
+              </div>
+            </div>
+            <fieldset class="ltq-fieldset">
+              <legend>Art der Organisation</legend>
+              <ul class="ltq-choices" role="list">
+                <li><label class="ltq-choice"><span class="ltq-choice__head"><span class="ltq-choice__icon" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-building-columns"/></svg></span><span class="ltq-choice__title">Hochschule</span><input type="radio" name="orgtype" value="hochschule"></span><span class="ltq-choice__desc">Studierende, Lehrende, Fakultäten</span></label></li>
+                <li><label class="ltq-choice"><span class="ltq-choice__head"><span class="ltq-choice__icon" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span><span class="ltq-choice__title">Schule</span><input type="radio" name="orgtype" value="schule"></span><span class="ltq-choice__desc">Klassen, Fächer, Jugendschutz</span></label></li>
+                <li><label class="ltq-choice"><span class="ltq-choice__head"><span class="ltq-choice__icon" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="ltq-choice__title">Unternehmen</span><input type="radio" name="orgtype" value="unternehmen" checked data-lv-clear-when-empty></span><span class="ltq-choice__desc">Corporate Academy, Pflichtschulungen, Teams</span></label></li>
+                <li><label class="ltq-choice"><span class="ltq-choice__head"><span class="ltq-choice__icon" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-award"/></svg></span><span class="ltq-choice__title">Weiterbildung</span><input type="radio" name="orgtype" value="weiterbildung"></span><span class="ltq-choice__desc">Kursanbieter mit Buchung und Zertifikaten</span></label></li>
+                <li><label class="ltq-choice"><span class="ltq-choice__head"><span class="ltq-choice__icon" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-building"/></svg></span><span class="ltq-choice__title">Öffentliche Verwaltung</span><input type="radio" name="orgtype" value="verwaltung"></span><span class="ltq-choice__desc">Fortbildungsprogramm, Personalrat</span></label></li>
+              </ul>
+            </fieldset>
+          </div>
+          <div class="ltq-wizard__panel">
+            <h3>Verantwortlich für die Plattform</h3>
+            <div class="ltq-wizard__row">
+              <div class="ltq-field">
+                <label class="ltq-field__label" for="f-contact">Ansprechperson</label>
+                <input class="ltq-input" id="f-contact" type="text" value="Sandra Vogel" autocomplete="name" data-lv-clear-when-empty>
+              </div>
+              <div class="ltq-field">
+                <label class="ltq-field__label" for="f-mail">E-Mail für Systemhinweise</label>
+                <input class="ltq-input" id="f-mail" type="email" value="lernplattform@corvana.com" autocomplete="email" aria-describedby="f-mail-hint" data-lv-clear-when-empty>
+                <p class="ltq-field__hint" id="f-mail-hint">Für Wartungsfenster, Kontingentwarnungen und Sicherheitsmeldungen.</p>
+              </div>
+              <div class="ltq-field">
+                <label class="ltq-field__label" for="f-tz">Zeitzone</label>
+                <div class="ltq-select"><select id="f-tz"><option selected>Europa/Berlin (MEZ)</option><option>Europa/Wien (MEZ)</option><option>Europa/Zürich (MEZ)</option><option>Europa/Warschau (MEZ)</option></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Schritt 2: Marke -->
+        <section class="ltq-wizard__step" data-lv-step-panel="2" aria-labelledby="step2-h">
+          <div class="ltq-wizard__stephead">
+            <p class="ltq-eyebrow">Schritt 2 von 6</p>
+            <h2 id="step2-h" tabindex="-1">Ihre Marke</h2>
+            <p>Logo und Farben erscheinen in Kopfleiste, Anmeldeseite, E-Mails und Favicon. Die Kontrastprüfung läuft bei jeder Eingabe mit.</p>
+          </div>
+          <div class="ltq-alert" role="note" data-lv-when="standard">
+            <svg class="ltq-icon" aria-hidden="true"><use href="#i-history"/></svg>
+            <div class="ltq-alert__content"><p class="ltq-alert__title">Willkommen zurück</p><p>Sie haben die Einrichtung am 27. November begonnen. Schritt 1 ist gespeichert; es geht hier weiter.</p></div>
+          </div>
+          <div class="ltq-wizard__split" data-lv-brand-scope>
+            <div class="ltq-stack ltq-stack--lg">
+              <div class="ltq-wizard__panel">
+                <h3>Logo</h3>
+                <div class="ltq-cluster ltq-cluster--lg">
+                  <span class="ltq-choice__icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 4a12 12 0 1 0 10.4 18h-5.2A7 7 0 1 1 21.2 10h5.2A12 12 0 0 0 16 4z" fill="currentColor"/><circle cx="24" cy="16" r="2.6" fill="currentColor"/></svg>
+                  </span>
+                  <div class="ltq-stack ltq-stack--xs">
+                    <p class="ltq-small"><strong>corvana-logo.svg</strong> · 4 KB</p>
+                    <p class="ltq-small ltq-muted"><svg class="ltq-icon" aria-hidden="true"><use href="#i-shield"/></svg> Geprüft: keine Skripte, keine externen Verweise</p>
+                  </div>
+                  <span class="ltq-spacer"></span>
+                  <label class="ltq-btn ltq-btn--secondary ltq-btn--sm" for="f-logo"><svg class="ltq-icon" aria-hidden="true"><use href="#i-upload"/></svg>Anderes Logo wählen</label>
+                  <input class="ltq-visually-hidden" type="file" id="f-logo" accept=".svg,.png,image/svg+xml,image/png">
+                </div>
+                <div class="ltq-wizard__row">
+                  <div class="ltq-field">
+                    <label class="ltq-field__label" for="f-alt">Alternativtext des Logos<span class="ltq-field__req" aria-hidden="true">*</span><span class="ltq-visually-hidden">(Pflichtfeld)</span></label>
+                    <input class="ltq-input" id="f-alt" type="text" value="Corvana Academy, zur Startseite" required aria-describedby="f-alt-hint e-f-alt">
+                    <p class="ltq-field__hint" id="f-alt-hint">Screenreader lesen diesen Text statt des Logos vor.</p>
+                    <p class="ltq-field__error" id="e-f-alt" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg><span>Bitte beschreiben Sie das Logo, z. B. mit dem Namen Ihrer Organisation.</span></p>
+                  </div>
+                  <div class="ltq-field">
+                    <span class="ltq-field__label" id="fav-l">Favicon</span>
+                    <label class="ltq-check"><input type="checkbox" checked aria-describedby="fav-l"><span class="ltq-check__text">Aus dem Logo erzeugen<small>32, 180 und 512 px, auch für die installierbare Web-App</small></span></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ltq-wizard__panel">
+                <h3>Farben</h3>
+                <div class="ltq-wizard__row">
+                  <div class="ltq-field">
+                    <label class="ltq-field__label" for="f-primary-hex">Primärfarbe</label>
+                    <div class="ltq-colorfield">
+                      <input type="color" id="f-primary" value="#f06418" aria-label="Primärfarbe mit Farbwähler wählen" data-lv-color="primary">
+                      <input class="ltq-input" id="f-primary-hex" type="text" value="#f06418" inputmode="text" maxlength="7" spellcheck="false" autocomplete="off" aria-describedby="f-primary-hint e-f-primary-hex" data-lv-color-hex="primary">
+                    </div>
+                    <p class="ltq-field__hint" id="f-primary-hint">Für Schaltflächen, Links und Hervorhebungen.</p>
+                    <p class="ltq-field__error" id="e-f-primary-hex" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg><span>Bitte einen Farbwert im Format #rrggbb eingeben, z. B. #0b5cad.</span></p>
+                  </div>
+                  <div class="ltq-field">
+                    <label class="ltq-field__label" for="f-accent-hex">Akzentfarbe<span class="ltq-field__opt">optional</span></label>
+                    <div class="ltq-colorfield">
+                      <input type="color" id="f-accent" value="#2a7d6f" aria-label="Akzentfarbe mit Farbwähler wählen" data-lv-color="accent">
+                      <input class="ltq-input" id="f-accent-hex" type="text" value="#2a7d6f" maxlength="7" spellcheck="false" autocomplete="off" aria-describedby="f-accent-hint" data-lv-color-hex="accent">
+                    </div>
+                    <p class="ltq-field__hint" id="f-accent-hint">Für Überschriften-Zusätze und Auszeichnungen, nie für Status.</p>
+                  </div>
+                </div>
+
+                <div class="ltq-alert ltq-alert--warning" data-lv-contrast-warn>
+                  <svg class="ltq-icon" aria-hidden="true"><use href="#i-triangle-exclamation"/></svg>
+                  <div class="ltq-alert__content">
+                    <p class="ltq-alert__title">Ihre Primärfarbe ist auf Weiß zu hell für Text</p>
+                    <p>Wir übernehmen sie für Flächen und Akzente und verwenden für Schaltflächen und Links automatisch eine dunklere Stufe derselben Farbe. So bleibt die Marke erkennbar und alles lesbar.</p>
+                  </div>
+                </div>
+                <div class="ltq-alert ltq-alert--success" data-lv-contrast-ok hidden>
+                  <svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>
+                  <div class="ltq-alert__content"><p class="ltq-alert__title">Kontrast erfüllt</p><p>Ihre Primärfarbe erreicht auf Weiß mindestens 4,5:1 und wird unverändert verwendet.</p></div>
+                </div>
+
+                <ul class="ltq-contrast" role="list" aria-label="Kontrastprüfung der Primärfarbe">
+                  <li><span class="ltq-contrast__swatch ltq-contrast__swatch--input" aria-hidden="true"></span><span><strong>Ihre Eingabe</strong> <code data-lv-c="input-hex">#f06418</code><br><span class="ltq-muted"><span data-lv-c="input-ratio">3,21:1</span> auf Weiß</span></span><span data-lv-c="input-badge"><span class="ltq-badge ltq-badge--warning"><svg class="ltq-icon" aria-hidden="true"><use href="#i-triangle-exclamation"/></svg>unter 4,5:1</span></span></li>
+                  <li><span class="ltq-contrast__swatch ltq-contrast__swatch--used" aria-hidden="true"></span><span><strong>Schaltflächen und Links, hell</strong> <code data-lv-c="used-hex">#bf4a00</code><br><span class="ltq-muted"><span data-lv-c="used-ratio">5,01:1</span> mit weißer Schrift</span></span><span class="ltq-badge ltq-badge--success"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>erfüllt</span></li>
+                  <li><span class="ltq-contrast__swatch ltq-contrast__swatch--dark" aria-hidden="true"></span><span><strong>Schaltflächen und Links, dunkel</strong> <code data-lv-c="dark-hex">#fd814a</code><br><span class="ltq-muted"><span data-lv-c="dark-ratio">7,40:1</span> mit dunkler Schrift</span></span><span class="ltq-badge ltq-badge--success"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>erfüllt</span></li>
+                </ul>
+              </div>
+
+              <div class="ltq-wizard__panel">
+                <h3>Schrift und Form</h3>
+                <div class="ltq-wizard__row">
+                  <div class="ltq-field">
+                    <label class="ltq-field__label" for="f-font">Schrift</label>
+                    <div class="ltq-select"><select id="f-font" aria-describedby="f-font-hint" data-lv-font><option value="inter" selected>Inter · SIL Open Font License 1.1</option><option value="readable">Atkinson Hyperlegible · SIL Open Font License 1.1</option><option value="system">Systemschrift des Geräts</option></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+                    <p class="ltq-field__hint" id="f-font-hint">Schriften werden von Ihrer Plattform ausgeliefert, nicht von fremden Servern.</p>
+                  </div>
+                  <fieldset class="ltq-fieldset">
+                    <legend>Ecken</legend>
+                    <div class="ltq-cluster">
+                      <label class="ltq-radio"><input type="radio" name="radius" value="4" data-lv-radius><span class="ltq-radio__text">kantig</span></label>
+                      <label class="ltq-radio"><input type="radio" name="radius" value="8" checked data-lv-radius><span class="ltq-radio__text">ausgewogen</span></label>
+                      <label class="ltq-radio"><input type="radio" name="radius" value="14" data-lv-radius><span class="ltq-radio__text">weich</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
+            </div>
+
+            <div class="ltq-wizard__sticky">
+              <section class="ltq-preview" aria-labelledby="prev-h">
+                <div class="ltq-cluster ltq-cluster--between">
+                  <h3 class="ltq-h6" id="prev-h">Live-Vorschau</h3>
+                  <div class="ltq-cluster ltq-cluster--xs">
+                    <div class="ltq-segmented" role="group" aria-label="Vorschau zeigt">
+                      <button type="button" class="ltq-segmented__btn" data-lv-preview-view="login" aria-pressed="true">Anmeldung</button>
+                      <button type="button" class="ltq-segmented__btn" data-lv-preview-view="dash" aria-pressed="false">Dashboard</button>
+                    </div>
+                    <div class="ltq-segmented" role="group" aria-label="Farbmodus der Vorschau">
+                      <button type="button" class="ltq-segmented__btn" data-lv-preview-mode="light" aria-pressed="true">Hell</button>
+                      <button type="button" class="ltq-segmented__btn" data-lv-preview-mode="dark" aria-pressed="false">Dunkel</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="ltq-preview__frame" data-mode="light" data-lv-preview role="img" aria-label="Vorschau der Anmeldeseite mit Ihrem Logo und Ihren Farben">
+                  <div class="ltq-preview__chrome" aria-hidden="true"><span></span><span></span><span></span><span class="ltq-preview__url">lernen.corvana-academy.de</span></div>
+                  <div class="ltq-preview__bar" aria-hidden="true">
+                    <span class="ltq-preview__logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 1 0 10.4 18h-5.2A7 7 0 1 1 21.2 10h5.2A12 12 0 0 0 16 4z" fill="currentColor"/><circle cx="24" cy="16" r="2.6" fill="currentColor"/></svg></span>
+                    <span class="ltq-preview__brand" data-lv-preview-name>Corvana Academy</span>
+                    <span class="ltq-preview__nav" data-lv-preview-only="dash"><b>Start</b><span>Schulungen</span></span>
+                  </div>
+                  <div class="ltq-preview__body" aria-hidden="true" data-lv-preview-only="login">
+                    <div class="ltq-preview__login">
+                      <span class="ltq-preview__eyebrow">Lernplattform</span>
+                      <span class="ltq-preview__title">Willkommen bei der <span data-lv-preview-name>Corvana Academy</span></span>
+                      <span class="ltq-preview__btn ltq-preview__btn--block">Mit Corvana-Konto anmelden</span>
+                      <span class="ltq-preview__or">oder</span>
+                      <span class="ltq-preview__btn2">E-Mail und Passwort</span>
+                      <span class="ltq-preview__link">Hilfe bei der Anmeldung</span>
+                    </div>
+                  </div>
+                  <div class="ltq-preview__body" aria-hidden="true" data-lv-preview-only="dash" hidden>
+                    <span class="ltq-preview__eyebrow">Guten Morgen, Lena</span>
+                    <span class="ltq-preview__title">Als Nächstes</span>
+                    <div class="ltq-preview__card">
+                      <span class="ltq-preview__chip">Pflichtschulung</span>
+                      <strong>Datenschutz-Grundschulung 2027</strong>
+                      <div class="ltq-preview__row"><span>Fortschritt</span><strong>64 %</strong></div>
+                      <span class="ltq-preview__bartrack"><span class="ltq-preview__barfill"></span></span>
+                      <span class="ltq-preview__btn">Weiter lernen</span>
+                    </div>
+                    <span class="ltq-preview__link">Alle Schulungen ansehen</span>
+                  </div>
+                </div>
+                <p class="ltq-preview__caption">Vorschau mit den geprüften Farbstufen. Gespeichert wird erst mit „Weiter“.</p>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- Schritt 3: Anmeldung -->
+        <section class="ltq-wizard__step" data-lv-step-panel="3" aria-labelledby="step3-h" hidden>
+          <div class="ltq-wizard__stephead">
+            <p class="ltq-eyebrow">Schritt 3 von 6</p>
+            <h2 id="step3-h" tabindex="-1">Wie melden sich Mitarbeitende an?</h2>
+            <p>Mit Single Sign-on nutzen alle ihr Firmenkonto; es entstehen keine zusätzlichen Passwörter.</p>
+          </div>
+          <fieldset class="ltq-fieldset">
+            <legend class="ltq-visually-hidden">Anmeldeverfahren</legend>
+            <ul class="ltq-choices ltq-choices--wide" role="list">
+              <li><label class="ltq-choice"><span class="ltq-choice__head"><span class="ltq-choice__icon" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-key"/></svg></span><span class="ltq-choice__title">OpenID Connect</span><input type="radio" name="auth" value="oidc" checked></span><span class="ltq-choice__desc">Für Microsoft Entra ID, Keycloak, Okta und ähnliche Anbieter.</span><span class="ltq-choice__tags"><span class="ltq-badge ltq-badge--accent">Empfohlen</span></span></label></li>
+              <li><label class="ltq-choice"><span class="ltq-choice__head"><span class="ltq-choice__icon" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-id-card"/></svg></span><span class="ltq-choice__title">SAML 2.0</span><input type="radio" name="auth" value="saml"></span><span class="ltq-choice__desc">Für Shibboleth, ADFS und Föderationen wie DFN-AAI.</span></label></li>
+              <li><label class="ltq-choice"><span class="ltq-choice__head"><span class="ltq-choice__icon" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-envelope"/></svg></span><span class="ltq-choice__title">E-Mail und Passwort</span><input type="radio" name="auth" value="lokal"></span><span class="ltq-choice__desc">Konten auf der Plattform, Einladung per E-Mail.</span></label></li>
+            </ul>
+          </fieldset>
+          <div class="ltq-wizard__panel">
+            <h3>Verbindung zu Ihrem Identitätsanbieter</h3>
+            <div class="ltq-wizard__row">
+              <div class="ltq-field">
+                <label class="ltq-field__label" for="f-issuer">Aussteller-Adresse (Issuer)<span class="ltq-field__req" aria-hidden="true">*</span><span class="ltq-visually-hidden">(Pflichtfeld)</span></label>
+                <input class="ltq-input" id="f-issuer" type="url" value="https://login.corvana.com/realms/mitarbeitende" required spellcheck="false">
+              </div>
+              <div class="ltq-field">
+                <label class="ltq-field__label" for="f-client">Client-ID<span class="ltq-field__req" aria-hidden="true">*</span><span class="ltq-visually-hidden">(Pflichtfeld)</span></label>
+                <input class="ltq-input" id="f-client" type="text" value="lernen-corvana" required spellcheck="false" aria-describedby="e-f-client">
+                <p class="ltq-field__error" id="e-f-client" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg><span>Der Anbieter kennt diese Client-ID nicht. Kopieren Sie sie aus der App-Registrierung, dort heißt sie oft „Anwendungs-ID“.</span></p>
+              </div>
+              <div class="ltq-field">
+                <label class="ltq-field__label" for="f-secret">Geheimer Schlüssel<span class="ltq-field__req" aria-hidden="true">*</span><span class="ltq-visually-hidden">(Pflichtfeld)</span></label>
+                <input class="ltq-input" id="f-secret" type="password" value="geheimer-schluessel" required autocomplete="off" aria-describedby="f-secret-hint">
+                <p class="ltq-field__hint" id="f-secret-hint">Wird verschlüsselt gespeichert und nie wieder angezeigt.</p>
+              </div>
+              <div class="ltq-field">
+                <label class="ltq-field__label" for="f-redirect">Rücksprungadresse für den Anbieter</label>
+                <input class="ltq-input" id="f-redirect" type="text" value="https://lernen.corvana-academy.de/auth/oidc/" readonly aria-describedby="f-redirect-hint">
+                <p class="ltq-field__hint" id="f-redirect-hint">Tragen Sie diese Adresse in der App-Registrierung ein.</p>
+              </div>
+            </div>
+            <div class="ltq-cluster">
+              <button type="button" class="ltq-btn ltq-btn--secondary" data-lv-sso-test><svg class="ltq-icon" aria-hidden="true"><use href="#i-link"/></svg>Verbindung testen</button>
+              <span class="ltq-cluster ltq-cluster--xs" data-lv-sso-busy hidden><span class="ltq-spinner" aria-hidden="true"></span><span class="ltq-small ltq-muted">Anbieter wird abgefragt</span></span>
+            </div>
+            <div class="ltq-alert ltq-alert--success" data-lv-sso-ok hidden>
+              <svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>
+              <div class="ltq-alert__content"><p class="ltq-alert__title">Verbindung erfolgreich</p><p>Der Anbieter hat geantwortet und 4 Merkmale geliefert: E-Mail, Vorname, Nachname, Abteilung.</p></div>
+            </div>
+            <div class="ltq-alert ltq-alert--danger" data-lv-sso-fail hidden>
+              <svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg>
+              <div class="ltq-alert__content"><p class="ltq-alert__title">Verbindung fehlgeschlagen</p><p>Antwort des Anbieters: „invalid_client“. Die Client-ID „lernen-corvana“ ist dort nicht registriert. Alle anderen Angaben sind gespeichert.</p></div>
+            </div>
+          </div>
+          <div class="ltq-wizard__panel">
+            <h3>Zuordnung der Merkmale</h3>
+            <div class="ltq-table-wrap" role="region" aria-labelledby="map-cap" tabindex="0">
+              <table class="ltq-table ltq-table--compact">
+                <caption id="map-cap" class="ltq-visually-hidden">Zuordnung der Merkmale des Anbieters zu Profilfeldern</caption>
+                <thead><tr><th scope="col">Merkmal beim Anbieter</th><th scope="col">Profilfeld</th><th scope="col">Bei jeder Anmeldung aktualisieren</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><code>email</code></th><td>E-Mail-Adresse</td><td>ja</td></tr>
+                  <tr><th scope="row"><code>given_name</code></th><td>Vorname</td><td>ja</td></tr>
+                  <tr><th scope="row"><code>family_name</code></th><td>Nachname</td><td>ja</td></tr>
+                  <tr><th scope="row"><code>department</code></th><td>Abteilung</td><td>ja, für Zuweisung der Pflichtschulungen</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <label class="ltq-switch"><input type="checkbox" role="switch" checked><span class="ltq-switch__text">Notfallzugang mit Passwort für Instanz-Admins behalten<small>Falls der Identitätsanbieter ausfällt; nur mit zweitem Faktor.</small></span></label>
+          </div>
+        </section>
+
+        <!-- Schritt 4: Sprache -->
+        <section class="ltq-wizard__step" data-lv-step-panel="4" aria-labelledby="step4-h" hidden>
+          <div class="ltq-wizard__stephead">
+            <p class="ltq-eyebrow">Schritt 4 von 6</p>
+            <h2 id="step4-h" tabindex="-1">Sprache und Begriffe</h2>
+            <p>Die Plattform spricht die Sprache Ihrer Organisation: in der Oberfläche, in E-Mails und in der Hilfe.</p>
+          </div>
+          <div class="ltq-wizard__panel">
+            <h3>Sprachen</h3>
+            <div class="ltq-wizard__row">
+              <div class="ltq-field">
+                <label class="ltq-field__label" for="f-lang">Standardsprache</label>
+                <div class="ltq-select"><select id="f-lang"><option selected>Deutsch</option><option>Englisch</option></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+              </div>
+              <fieldset class="ltq-fieldset">
+                <legend>Weitere Sprachen</legend>
+                <label class="ltq-check"><input type="checkbox" checked><span class="ltq-check__text">Englisch</span></label>
+                <label class="ltq-check"><input type="checkbox" checked><span class="ltq-check__text">Polnisch</span></label>
+                <label class="ltq-check"><input type="checkbox"><span class="ltq-check__text">Türkisch</span></label>
+                <label class="ltq-check"><input type="checkbox"><span class="ltq-check__text">Arabisch<small>Schreibrichtung von rechts nach links</small></span></label>
+              </fieldset>
+            </div>
+          </div>
+          <div class="ltq-wizard__panel">
+            <h3>Ansprache und Begriffe</h3>
+            <fieldset class="ltq-fieldset">
+              <legend>Anrede</legend>
+              <div class="ltq-cluster">
+                <label class="ltq-radio"><input type="radio" name="anrede" checked><span class="ltq-radio__text">Sie</span></label>
+                <label class="ltq-radio"><input type="radio" name="anrede"><span class="ltq-radio__text">du</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="ltq-fieldset">
+              <legend>Begriffe</legend>
+              <ul class="ltq-choices" role="list">
+                <li><label class="ltq-choice"><span class="ltq-choice__head"><span class="ltq-choice__title">Hochschule</span><input type="radio" name="terms"></span><span class="ltq-choice__desc">Kurs, Studierende, Lehrende</span></label></li>
+                <li><label class="ltq-choice"><span class="ltq-choice__head"><span class="ltq-choice__title">Unternehmen</span><input type="radio" name="terms" checked></span><span class="ltq-choice__desc">Schulung, Mitarbeitende, Trainerinnen und Trainer</span><span class="ltq-choice__tags"><span class="ltq-badge ltq-badge--accent">Passt zu Ihrer Organisation</span></span></label></li>
+                <li><label class="ltq-choice"><span class="ltq-choice__head"><span class="ltq-choice__title">Weiterbildung</span><input type="radio" name="terms"></span><span class="ltq-choice__desc">Kurs, Teilnehmende, Kursleitung</span></label></li>
+              </ul>
+            </fieldset>
+          </div>
+        </section>
+
+        <!-- Schritt 5: Starter-Site -->
+        <section class="ltq-wizard__step" data-lv-step-panel="5" aria-labelledby="step5-h" hidden>
+          <div class="ltq-wizard__stephead">
+            <p class="ltq-eyebrow">Schritt 5 von 6</p>
+            <h2 id="step5-h" tabindex="-1">Womit möchten Sie starten?</h2>
+            <p>Eine Starter-Site legt Startseite, Kategorien, Menü und auf Wunsch Beispielschulungen an. Alles bleibt bearbeitbar.</p>
+          </div>
+          <fieldset class="ltq-fieldset">
+            <legend class="ltq-visually-hidden">Starter-Site</legend>
+            <ul class="ltq-choices ltq-choices--wide" role="list">
+              <li><label class="ltq-choice"><span class="ltq-sitemini" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span class="ltq-choice__head"><span class="ltq-choice__title">Corporate Academy</span><input type="radio" name="starter" value="ss03" checked></span><span class="ltq-choice__desc">Lernangebot, Pflichtschulungen, Kennzahlen. Kategorien Onboarding, Fachtrainings, Führung.</span><span class="ltq-choice__tags"><span class="ltq-badge ltq-badge--accent">Empfohlen für Unternehmen</span><span class="ltq-badge">3 Beispielschulungen</span></span></label></li>
+              <li><label class="ltq-choice"><span class="ltq-sitemini" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span class="ltq-choice__head"><span class="ltq-choice__title">Compliance-Akademie</span><input type="radio" name="starter" value="ss05"></span><span class="ltq-choice__desc">Pflichtschulungen im Mittelpunkt, Statushinweise, Fristen-FAQ, Kontakt Compliance.</span><span class="ltq-choice__tags"><span class="ltq-badge">2 Beispielschulungen</span></span></label></li>
+              <li><label class="ltq-choice"><span class="ltq-sitemini" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span class="ltq-choice__head"><span class="ltq-choice__title">Kursanbieter</span><input type="radio" name="starter" value="ss04"></span><span class="ltq-choice__desc">Kampagnen, Kurskarten nach Themen, Termine und Anmeldung.</span><span class="ltq-choice__tags"><span class="ltq-badge">3 Beispielkurse</span></span></label></li>
+              <li><label class="ltq-choice"><span class="ltq-sitemini" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span><span class="ltq-choice__head"><span class="ltq-choice__title">Leer starten</span><input type="radio" name="starter" value="leer"></span><span class="ltq-choice__desc">Nur Startseite mit Anmeldung und Ihr Menü. Für Teams mit fertigem Konzept.</span></label></li>
+            </ul>
+          </fieldset>
+          <div class="ltq-alert" role="note">
+            <svg class="ltq-icon" aria-hidden="true"><use href="#i-puzzle-piece"/></svg>
+            <div class="ltq-alert__content"><p class="ltq-alert__title">Benötigt das Modul Pflichtschulungen</p><p>Es ist ausgeschaltet und wird beim Abschluss eingeschaltet. Sie können es in der Steuerkonsole jederzeit wieder ausschalten, ohne Daten zu verlieren.</p></div>
+          </div>
+          <label class="ltq-check"><input type="checkbox" checked><span class="ltq-check__text">Beispielschulungen anlegen<small>Lassen sich später mit einem Klick entfernen; dabei werden nur Beispielinhalte gelöscht.</small></span></label>
+        </section>
+
+        <!-- Schritt 6: Zusammenfassung -->
+        <section class="ltq-wizard__step" data-lv-step-panel="6" aria-labelledby="step6-h" hidden>
+          <div class="ltq-wizard__stephead">
+            <p class="ltq-eyebrow">Schritt 6 von 6</p>
+            <h2 id="step6-h" tabindex="-1">Alles bereit zum Start?</h2>
+            <p>Prüfen Sie Ihre Angaben. Mit „Einrichtung abschließen“ wird alles angewendet; das dauert etwa zwei Minuten.</p>
+          </div>
+          <ul class="ltq-recap" role="list" data-lv-unless="laden">
+            <li><h3><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>Organisation</h3><button type="button" class="ltq-btn ltq-btn--link ltq-btn--sm" data-lv-goto-step="1">Ändern<span class="ltq-visually-hidden">: Organisation</span></button>
+              <dl class="ltq-deflist"><dt>Name</dt><dd>Corvana Academy</dd><dt>Art</dt><dd>Unternehmen</dd><dt>Ansprechperson</dt><dd>Sandra Vogel, lernplattform@corvana.com</dd></dl></li>
+            <li><h3><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>Marke</h3><button type="button" class="ltq-btn ltq-btn--link ltq-btn--sm" data-lv-goto-step="2">Ändern<span class="ltq-visually-hidden">: Marke</span></button>
+              <dl class="ltq-deflist"><dt>Logo</dt><dd>corvana-logo.svg, Alternativtext vorhanden</dd><dt>Primärfarbe</dt><dd><code>#f06418</code>, für Text angepasst auf <code>#bf4a00</code></dd><dt>Schrift</dt><dd>Inter</dd></dl></li>
+            <li><h3><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>Anmeldung</h3><button type="button" class="ltq-btn ltq-btn--link ltq-btn--sm" data-lv-goto-step="3">Ändern<span class="ltq-visually-hidden">: Anmeldung</span></button>
+              <dl class="ltq-deflist"><dt>Verfahren</dt><dd>OpenID Connect, Verbindung getestet</dd><dt>Notfallzugang</dt><dd>für Instanz-Admins mit zweitem Faktor</dd></dl></li>
+            <li><h3><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>Sprache</h3><button type="button" class="ltq-btn ltq-btn--link ltq-btn--sm" data-lv-goto-step="4">Ändern<span class="ltq-visually-hidden">: Sprache</span></button>
+              <dl class="ltq-deflist"><dt>Sprachen</dt><dd>Deutsch (Standard), Englisch, Polnisch</dd><dt>Begriffe</dt><dd>Unternehmen, Anrede „Sie“</dd></dl></li>
+            <li><h3><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>Starter-Site</h3><button type="button" class="ltq-btn ltq-btn--link ltq-btn--sm" data-lv-goto-step="5">Ändern<span class="ltq-visually-hidden">: Starter-Site</span></button>
+              <dl class="ltq-deflist"><dt>Vorlage</dt><dd>Corporate Academy mit 3 Beispielschulungen</dd><dt>Module</dt><dd>Pflichtschulungen wird eingeschaltet</dd></dl></li>
+          </ul>
+
+          <div class="ltq-wizard__panel" data-lv-when="laden" aria-labelledby="apply-h">
+            <h3 id="apply-h">Einrichtung wird angewendet</h3>
+            <div class="ltq-course-card__progress-label"><span id="apply-l">Fortschritt</span><strong data-lv-apply-count>3 von 5 erledigt</strong></div>
+            <progress class="ltq-progress" max="5" value="3" aria-labelledby="apply-l" data-lv-apply-progress></progress>
+            <ul class="ltq-tasklist" role="list" data-lv-tasklist>
+              <li><span class="ltq-tasklist__state ltq-tasklist__state--done"><svg class="ltq-icon" role="img" aria-label="erledigt"><use href="#i-circle-check"/></svg></span><span class="ltq-tasklist__text">Marke angewendet und Favicon erzeugt</span><span class="ltq-tasklist__meta">4 s</span></li>
+              <li><span class="ltq-tasklist__state ltq-tasklist__state--done"><svg class="ltq-icon" role="img" aria-label="erledigt"><use href="#i-circle-check"/></svg></span><span class="ltq-tasklist__text">Anmeldung über OpenID Connect aktiviert</span><span class="ltq-tasklist__meta">2 s</span></li>
+              <li><span class="ltq-tasklist__state ltq-tasklist__state--done"><svg class="ltq-icon" role="img" aria-label="erledigt"><use href="#i-circle-check"/></svg></span><span class="ltq-tasklist__text">Sprachpakete Englisch und Polnisch installiert</span><span class="ltq-tasklist__meta">71 s</span></li>
+              <li><span class="ltq-tasklist__state"><span class="ltq-spinner" aria-hidden="true"></span></span><span class="ltq-tasklist__text">Starter-Site Corporate Academy wird angelegt<span class="ltq-visually-hidden">, läuft</span></span><span class="ltq-tasklist__meta">läuft</span></li>
+              <li><span class="ltq-tasklist__state ltq-tasklist__state--open"><svg class="ltq-icon" role="img" aria-label="offen"><use href="#i-circle"/></svg></span><span class="ltq-tasklist__text">Modul Pflichtschulungen einschalten</span><span class="ltq-tasklist__meta">wartet</span></li>
+            </ul>
+            <p class="ltq-small ltq-muted">Sie können diese Seite schließen; die Einrichtung läuft weiter und Sie erhalten eine E-Mail.</p>
+          </div>
+        </section>
+
+        <!-- Abschluss -->
+        <section class="ltq-wizard__step" data-lv-step-panel="fertig" aria-labelledby="done-h" hidden>
+          <div class="ltq-done">
+            <span class="ltq-done__badge" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <h2 id="done-h" tabindex="-1">Corvana Academy ist startklar</h2>
+            <p>Die Einrichtung hat 38 Minuten gedauert. Mitarbeitende können sich ab sofort mit ihrem Firmenkonto anmelden.</p>
+            <ul class="ltq-next" role="list">
+              <li class="ltq-card ltq-card--interactive"><div class="ltq-card__body ltq-stack ltq-stack--xs"><svg class="ltq-icon ltq-icon--md" aria-hidden="true"><use href="#i-book-open"/></svg><h3 class="ltq-h6"><a class="ltq-card__link" href="05-kurseditor.html">Erste Schulung anlegen</a></h3><p class="ltq-small ltq-muted">Aus einer Vorlage in unter 15 Minuten.</p></div></li>
+              <li class="ltq-card ltq-card--interactive"><div class="ltq-card__body ltq-stack ltq-stack--xs"><svg class="ltq-icon ltq-icon--md" aria-hidden="true"><use href="#i-layer-group"/></svg><h3 class="ltq-h6"><a class="ltq-card__link" href="07-builder.html">Startseite gestalten</a></h3><p class="ltq-small ltq-muted">Blöcke anpassen und veröffentlichen.</p></div></li>
+              <li class="ltq-card ltq-card--interactive"><div class="ltq-card__body ltq-stack ltq-stack--xs"><svg class="ltq-icon ltq-icon--md" aria-hidden="true"><use href="#i-sliders"/></svg><h3 class="ltq-h6"><a class="ltq-card__link" href="08-steuerkonsole.html">Steuerkonsole öffnen</a></h3><p class="ltq-small ltq-muted">Module, Einstellungen und Presets.</p></div></li>
+            </ul>
+            <a class="ltq-btn ltq-btn--primary ltq-btn--lg" href="#inhalt">Zur Startseite<svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </section>
+
+        <div class="ltq-wizard__footer" data-lv-wizard-footer>
+          <button type="button" class="ltq-btn ltq-btn--ghost" data-lv-step-prev><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-left"/></svg>Zurück</button>
+          <p class="ltq-savestate"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span data-lv-saved-text>Gespeichert um 10:42 Uhr</span></p>
+          <button type="button" class="ltq-btn ltq-btn--primary ltq-btn--lg" data-lv-step-next><span data-lv-next-label>Weiter: Anmeldung</span><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="ltq-protobar">
+    <div class="ltq-protobar__inner">
+      <div class="ltq-protobar__group">
+        <span class="ltq-protobar__label" id="proto-state">Zustand im Prototyp</span>
+        <div class="ltq-segmented" role="group" aria-labelledby="proto-state">
+          <button type="button" class="ltq-segmented__btn" data-lv-state-option="leer" aria-pressed="false">Leer</button>
+          <button type="button" class="ltq-segmented__btn" data-lv-state-option="standard" aria-pressed="true">Standard</button>
+          <button type="button" class="ltq-segmented__btn" data-lv-state-option="fehler" aria-pressed="false">Fehler</button>
+          <button type="button" class="ltq-segmented__btn" data-lv-state-option="laden" aria-pressed="false">Laden</button>
+          <button type="button" class="ltq-segmented__btn" data-lv-state-option="erfolg" aria-pressed="false">Erfolg</button>
+        </div>
+      </div>
+      <p class="ltq-protobar__note">Leer: Schritt 1 ohne Eingaben. Standard: Schritt 2 Marke (Kernseite KS-24). Fehler: Schritt 3 mit fehlgeschlagenem Verbindungstest. Laden: Abschluss läuft. Erfolg: fertig. Farbe ändern, um die Kontrastprüfung zu sehen.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="ltq-dialog ltq-drawer" id="dlg-help" aria-labelledby="help-h" data-ltq-dismissable>
+  <div class="ltq-dialog__header">
+    <h2 id="help-h">Hilfe: <span data-lv-help-step>Marke</span></h2>
+    <button type="button" class="ltq-icon-btn" data-ltq-dialog-close aria-label="Hilfe schließen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-xmark"/></svg></button>
+  </div>
+  <div class="ltq-dialog__body">
+    <p class="ltq-small">Die Plattform berechnet aus Ihrer Primärfarbe eine Tonleiter mit elf Stufen. Für Text und Schaltflächen nimmt sie automatisch die erste Stufe, die auf Weiß und im Dunkelmodus den Kontrast von mindestens 4,5:1 erreicht.</p>
+    <p class="ltq-small">Statusfarben für Erfolg, Warnung und Fehler bleiben fest, damit Hinweise auf allen Plattformen gleich verstanden werden.</p>
+    <p class="ltq-small">Logos im SVG-Format werden beim Hochladen bereinigt. Bilder und Schriften liefert ausschließlich Ihre Plattform aus.</p>
+    <p class="ltq-small"><a class="ltq-link" href="#inhalt">Dokumentation zu [PRODUKTNAME] 1.4: Marke einrichten<svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+  </div>
+</dialog>
+
+<div class="ltq-toast-region" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,557 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 Learnteq UG (haftungsbeschränkt)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<html lang="de" dir="ltr" data-ltq-brand="corvana">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Startseite bearbeiten · Builder · Corvana Academy</title>
+  <script type="module" async src="../js/theme-init.mjs"></script>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/brand-corvana.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/screens-lehren.css">
+  <script type="module" src="../js/theme-toggle.mjs"></script>
+  <script type="module" src="../js/ui.mjs"></script>
+  <script type="module" src="../js/screens-lehren.mjs"></script>
+</head>
+<body data-lt-page="builder" data-lt-state="standard">
+<!-- ltq-sprite:start -->
+<svg class="ltq-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><!-- Font Awesome Free 6.7.2 by @fontawesome, https://fontawesome.com, License https://fontawesome.com/license/free (Icons: CC BY 4.0), Copyright 2024 Fonticons, Inc. --><symbol id="i-address-card" viewBox="0 0 576 512" fill="currentColor"><path d="M512 80c8.8 0 16 7.2 16 16l0 320c0 8.8-7.2 16-16 16L64 432c-8.8 0-16-7.2-16-16L48 96c0-8.8 7.2-16 16-16l448 0zM64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l448 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zM208 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128zm-32 32c-44.2 0-80 35.8-80 80c0 8.8 7.2 16 16 16l192 0c8.8 0 16-7.2 16-16c0-44.2-35.8-80-80-80l-64 0zM376 144c-13.3 0-24 10.7-24 24s10.7 24 24 24l80 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-80 0zm0 96c-13.3 0-24 10.7-24 24s10.7 24 24 24l80 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-80 0z"/></symbol><symbol id="i-align-left" viewBox="0 0 448 512" fill="currentColor"><path d="M288 64c0 17.7-14.3 32-32 32L32 96C14.3 96 0 81.7 0 64S14.3 32 32 32l224 0c17.7 0 32 14.3 32 32zm0 256c0 17.7-14.3 32-32 32L32 352c-17.7 0-32-14.3-32-32s14.3-32 32-32l224 0c17.7 0 32 14.3 32 32zM0 192c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 224c-17.7 0-32-14.3-32-32zM448 448c0 17.7-14.3 32-32 32L32 480c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></symbol><symbol id="i-arrow-down" viewBox="0 0 384 512" fill="currentColor"><path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></symbol><symbol id="i-arrow-left" viewBox="0 0 448 512" fill="currentColor"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 448 512" fill="currentColor"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="i-arrow-up" viewBox="0 0 384 512" fill="currentColor"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2 160 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></symbol><symbol id="i-building" viewBox="0 0 384 512" fill="currentColor"><path d="M64 48c-8.8 0-16 7.2-16 16l0 384c0 8.8 7.2 16 16 16l80 0 0-64c0-26.5 21.5-48 48-48s48 21.5 48 48l0 64 80 0c8.8 0 16-7.2 16-16l0-384c0-8.8-7.2-16-16-16L64 48zM0 64C0 28.7 28.7 0 64 0L320 0c35.3 0 64 28.7 64 64l0 384c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zm88 40c0-8.8 7.2-16 16-16l48 0c8.8 0 16 7.2 16 16l0 48c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-48zM232 88l48 0c8.8 0 16 7.2 16 16l0 48c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-48c0-8.8 7.2-16 16-16zM88 232c0-8.8 7.2-16 16-16l48 0c8.8 0 16 7.2 16 16l0 48c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-48zm144-16l48 0c8.8 0 16 7.2 16 16l0 48c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-48c0-8.8 7.2-16 16-16z"/></symbol><symbol id="i-bullhorn" viewBox="0 0 512 512" fill="currentColor"><path d="M480 32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9L381.7 53c-48 48-113.1 75-181 75l-8.7 0-32 0-96 0c-35.3 0-64 28.7-64 64l0 96c0 35.3 28.7 64 64 64l0 128c0 17.7 14.3 32 32 32l64 0c17.7 0 32-14.3 32-32l0-128 8.7 0c67.9 0 133 27 181 75l43.6 43.6c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6l0-147.6c18.6-8.8 32-32.5 32-60.4s-13.4-51.6-32-60.4L480 32zm-64 76.7L416 240l0 131.3C357.2 317.8 280.5 288 200.7 288l-8.7 0 0-96 8.7 0c79.8 0 156.5-29.8 215.3-83.3z"/></symbol><symbol id="i-calendar-days" viewBox="0 0 448 512" fill="currentColor"><path d="M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40L64 64C28.7 64 0 92.7 0 128l0 16 0 48L0 448c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-256 0-48 0-16c0-35.3-28.7-64-64-64l-40 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40L152 64l0-40zM48 192l80 0 0 56-80 0 0-56zm0 104l80 0 0 64-80 0 0-64zm128 0l96 0 0 64-96 0 0-64zm144 0l80 0 0 64-80 0 0-64zm80-48l-80 0 0-56 80 0 0 56zm0 160l0 40c0 8.8-7.2 16-16 16l-64 0 0-56 80 0zm-128 0l0 56-96 0 0-56 96 0zm-144 0l0 56-64 0c-8.8 0-16-7.2-16-16l0-40 80 0zM272 248l-96 0 0-56 96 0 0 56z"/></symbol><symbol id="i-chart-simple" viewBox="0 0 448 512" fill="currentColor"><path d="M160 80c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 352c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-352zM0 272c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 160c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48L0 272zM368 96l32 0c26.5 0 48 21.5 48 48l0 288c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-288c0-26.5 21.5-48 48-48z"/></symbol><symbol id="i-chevron-down" viewBox="0 0 512 512" fill="currentColor"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></symbol><symbol id="i-circle-check" viewBox="0 0 512 512" fill="currentColor"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></symbol><symbol id="i-circle-exclamation" viewBox="0 0 512 512" fill="currentColor"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24l0 112c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-112c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol><symbol id="i-circle-play" viewBox="0 0 512 512" fill="currentColor"><path d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zM188.3 147.1c7.6-4.2 16.8-4.1 24.3 .5l144 88c7.1 4.4 11.5 12.1 11.5 20.5s-4.4 16.1-11.5 20.5l-144 88c-7.4 4.5-16.7 4.7-24.3 .5s-12.3-12.2-12.3-20.9l0-176c0-8.7 4.7-16.7 12.3-20.9z"/></symbol><symbol id="i-circle-question" viewBox="0 0 512 512" fill="currentColor"><path d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm169.8-90.7c7.9-22.3 29.1-37.3 52.8-37.3l58.3 0c34.9 0 63.1 28.3 63.1 63.1c0 22.6-12.1 43.5-31.7 54.8L280 264.4c-.2 13-10.9 23.6-24 23.6c-13.3 0-24-10.7-24-24l0-13.5c0-8.6 4.6-16.5 12.1-20.8l44.3-25.4c4.7-2.7 7.6-7.7 7.6-13.1c0-8.4-6.8-15.1-15.1-15.1l-58.3 0c-3.4 0-6.4 2.1-7.5 5.3l-.4 1.2c-4.4 12.5-18.2 19-30.6 14.6s-19-18.2-14.6-30.6l.4-1.2zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol><symbol id="i-folder" viewBox="0 0 512 512" fill="currentColor"><path d="M0 96C0 60.7 28.7 32 64 32l132.1 0c19.1 0 37.4 7.6 50.9 21.1L289.9 96 448 96c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zM64 80c-8.8 0-16 7.2-16 16l0 320c0 8.8 7.2 16 16 16l384 0c8.8 0 16-7.2 16-16l0-256c0-8.8-7.2-16-16-16l-161.4 0c-10.6 0-20.8-4.2-28.3-11.7L213.1 87c-4.5-4.5-10.6-7-17-7L64 80z"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 640 512" fill="currentColor"><path d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9l0 28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5l0-24.6c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"/></symbol><symbol id="i-heading" viewBox="0 0 448 512" fill="currentColor"><path d="M0 64C0 46.3 14.3 32 32 32l48 0 48 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-16 0 0 112 224 0 0-112-16 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l48 0 48 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-16 0 0 144 0 176 16 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-48 0-48 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l16 0 0-144-224 0 0 144 16 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-48 0-48 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l16 0 0-176L48 96 32 96C14.3 96 0 81.7 0 64z"/></symbol><symbol id="i-history" viewBox="0 0 512 512" fill="currentColor"><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9L0 168c0 13.3 10.7 24 24 24l110.1 0c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24l0 104c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65 0-94.1c0-13.3-10.7-24-24-24z"/></symbol><symbol id="i-image" viewBox="0 0 512 512" fill="currentColor"><path d="M448 80c8.8 0 16 7.2 16 16l0 319.8-5-6.5-136-176c-4.5-5.9-11.6-9.3-19-9.3s-14.4 3.4-19 9.3L202 340.7l-30.5-42.7C167 291.7 159.8 288 152 288s-15 3.7-19.5 10.1l-80 112L48 416.3l0-.3L48 96c0-8.8 7.2-16 16-16l384 0zM64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm80 192a48 48 0 1 0 0-96 48 48 0 1 0 0 96z"/></symbol><symbol id="i-layer-group" viewBox="0 0 576 512" fill="currentColor"><path d="M264.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 149.8C37.4 145.8 32 137.3 32 128s5.4-17.9 13.9-21.8L264.5 5.2zM476.9 209.6l53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 277.8C37.4 273.8 32 265.3 32 256s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0l152-70.2zm-152 198.2l152-70.2 53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 405.8C37.4 401.8 32 393.3 32 384s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0z"/></symbol><symbol id="i-list-check" viewBox="0 0 512 512" fill="currentColor"><path d="M152.1 38.2c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 113C-2.3 103.6-2.3 88.4 7 79s24.6-9.4 33.9 0l22.1 22.1 55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zm0 160c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 273c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l22.1 22.1 55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zM224 96c0-17.7 14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32zM160 416c0-17.7 14.3-32 32-32l288 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0c-17.7 0-32-14.3-32-32zM48 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></symbol><symbol id="i-lock" viewBox="0 0 448 512" fill="currentColor"><path d="M144 144l0 48 160 0 0-48c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192l0-48C80 64.5 144.5 0 224 0s144 64.5 144 144l0 48 16 0c35.3 0 64 28.7 64 64l0 192c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 256c0-35.3 28.7-64 64-64l16 0z"/></symbol><symbol id="i-moon" viewBox="0 0 384 512" fill="currentColor"><path d="M144.7 98.7c-21 34.1-33.1 74.3-33.1 117.3c0 98 62.8 181.4 150.4 211.7c-12.4 2.8-25.3 4.3-38.6 4.3C126.6 432 48 353.3 48 256c0-68.9 39.4-128.4 96.8-157.3zm62.1-66C91.1 41.2 0 137.9 0 256C0 379.7 100 480 223.5 480c47.8 0 92-15 128.4-40.6c1.9-1.3 3.7-2.7 5.5-4c4.8-3.6 9.4-7.4 13.9-11.4c2.7-2.4 5.3-4.8 7.9-7.3c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-3.7 .6-7.4 1.2-11.1 1.6c-5 .5-10.1 .9-15.3 1c-1.2 0-2.5 0-3.7 0l-.3 0c-96.8-.2-175.2-78.9-175.2-176c0-54.8 24.9-103.7 64.1-136c1-.9 2.1-1.7 3.2-2.6c4-3.2 8.2-6.2 12.5-9c3.1-2 6.3-4 9.6-5.8c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-3.6-.3-7.1-.5-10.7-.6c-2.7-.1-5.5-.1-8.2-.1c-3.3 0-6.5 .1-9.8 .2c-2.3 .1-4.6 .2-6.9 .4z"/></symbol><symbol id="i-paper-plane" viewBox="0 0 512 512" fill="currentColor"><path d="M16.1 260.2c-22.6 12.9-20.5 47.3 3.6 57.3L160 376l0 103.3c0 18.1 14.6 32.7 32.7 32.7c9.7 0 18.9-4.3 25.1-11.8l62-74.3 123.9 51.6c18.9 7.9 40.8-4.5 43.9-24.7l64-416c1.9-12.1-3.4-24.3-13.5-31.2s-23.3-7.5-34-1.4l-448 256zm52.1 25.5L409.7 90.6 190.1 336l1.2 1L68.2 285.7zM403.3 425.4L236.7 355.9 450.8 116.6 403.3 425.4z"/></symbol><symbol id="i-pen" viewBox="0 0 512 512" fill="currentColor"><path d="M362.7 19.3L314.3 67.7 444.3 197.7l48.4-48.4c25-25 25-65.5 0-90.5L453.3 19.3c-25-25-65.5-25-90.5 0zm-71 71L58.6 323.5c-10.4 10.4-18 23.3-22.2 37.4L1 481.2C-1.5 489.7 .8 498.8 7 505s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L421.7 220.3 291.7 90.3z"/></symbol><symbol id="i-plus" viewBox="0 0 448 512" fill="currentColor"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></symbol><symbol id="i-quote-left" viewBox="0 0 448 512" fill="currentColor"><path d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-32 0-32 0-72zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-32 0-32 0-72z"/></symbol><symbol id="i-rotate-left" viewBox="0 0 512 512" fill="currentColor"><path d="M48.5 224L40 224c-13.3 0-24-10.7-24-24L16 72c0-9.7 5.8-18.5 14.8-22.2s19.3-1.7 26.2 5.2L98.6 96.6c87.6-86.5 228.7-86.2 315.8 1c87.5 87.5 87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3c-62.2-62.2-162.7-62.5-225.3-1L185 183c6.9 6.9 8.9 17.2 5.2 26.2s-12.5 14.8-22.2 14.8L48.5 224z"/></symbol><symbol id="i-rotate-right" viewBox="0 0 512 512" fill="currentColor"><path d="M463.5 224l8.5 0c13.3 0 24-10.7 24-24l0-128c0-9.7-5.8-18.5-14.8-22.2s-19.3-1.7-26.2 5.2L413.4 96.6c-87.6-86.5-228.7-86.2-315.8 1c-87.5 87.5-87.5 229.3 0 316.8s229.3 87.5 316.8 0c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0c-62.5 62.5-163.8 62.5-226.3 0s-62.5-163.8 0-226.3c62.2-62.2 162.7-62.5 225.3-1L327 183c-6.9 6.9-8.9 17.2-5.2 26.2s12.5 14.8 22.2 14.8l119.5 0z"/></symbol><symbol id="i-search" viewBox="0 0 512 512" fill="currentColor"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></symbol><symbol id="i-sun" viewBox="0 0 512 512" fill="currentColor"><path d="M375.7 19.7c-1.5-8-6.9-14.7-14.4-17.8s-16.1-2.2-22.8 2.4L256 61.1 173.5 4.2c-6.7-4.6-15.3-5.5-22.8-2.4s-12.9 9.8-14.4 17.8l-18.1 98.5L19.7 136.3c-8 1.5-14.7 6.9-17.8 14.4s-2.2 16.1 2.4 22.8L61.1 256 4.2 338.5c-4.6 6.7-5.5 15.3-2.4 22.8s9.8 13 17.8 14.4l98.5 18.1 18.1 98.5c1.5 8 6.9 14.7 14.4 17.8s16.1 2.2 22.8-2.4L256 450.9l82.5 56.9c6.7 4.6 15.3 5.5 22.8 2.4s12.9-9.8 14.4-17.8l18.1-98.5 98.5-18.1c8-1.5 14.7-6.9 17.8-14.4s2.2-16.1-2.4-22.8L450.9 256l56.9-82.5c4.6-6.7 5.5-15.3 2.4-22.8s-9.8-12.9-17.8-14.4l-98.5-18.1L375.7 19.7zM269.6 110l65.6-45.2 14.4 78.3c1.8 9.8 9.5 17.5 19.3 19.3l78.3 14.4L402 242.4c-5.7 8.2-5.7 19 0 27.2l45.2 65.6-78.3 14.4c-9.8 1.8-17.5 9.5-19.3 19.3l-14.4 78.3L269.6 402c-8.2-5.7-19-5.7-27.2 0l-65.6 45.2-14.4-78.3c-1.8-9.8-9.5-17.5-19.3-19.3L64.8 335.2 110 269.6c5.7-8.2 5.7-19 0-27.2L64.8 176.8l78.3-14.4c9.8-1.8 17.5-9.5 19.3-19.3l14.4-78.3L242.4 110c8.2 5.7 19 5.7 27.2 0zM256 368a112 112 0 1 0 0-224 112 112 0 1 0 0 224zM192 256a64 64 0 1 1 128 0 64 64 0 1 1 -128 0z"/></symbol><symbol id="i-table-cells-large" viewBox="0 0 512 512" fill="currentColor"><path d="M448 96l0 128-160 0 0-128 160 0zm0 192l0 128-160 0 0-128 160 0zM224 224L64 224 64 96l160 0 0 128zM64 288l160 0 0 128L64 416l0-128zM64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32z"/></symbol><symbol id="i-table-columns" viewBox="0 0 512 512" fill="currentColor"><path d="M0 96C0 60.7 28.7 32 64 32l384 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zm64 64l0 256 160 0 0-256L64 160zm384 0l-160 0 0 256 160 0 0-256z"/></symbol><symbol id="i-triangle-exclamation" viewBox="0 0 512 512" fill="currentColor"><path d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480L40 480c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24l0 112c0 13.3 10.7 24 24 24s24-10.7 24-24l0-112c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></symbol><symbol id="i-xmark" viewBox="0 0 384 512" fill="currentColor"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol></svg>
+<!-- ltq-sprite:end -->
+<a class="ltq-skip-link" href="#inhalt">Zur Arbeitsfläche springen</a>
+<div id="lt-live" class="ltq-visually-hidden" role="status" aria-live="polite"></div>
+<div id="lt-alert" class="ltq-visually-hidden" role="alert" aria-live="assertive"></div>
+<div class="ltq-app">
+  <header class="ltq-appbar">
+    <div class="ltq-appbar__title">
+      <a class="ltq-icon-btn" href="#inhalt" aria-label="Zurück zur Website-Verwaltung"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-left"/></svg></a>
+      <span class="ltq-brand__mark" aria-hidden="true">CA</span>
+      <div>
+        <h1>Startseite <span class="ltq-badge" id="page-status"><span class="ltq-badge__dot" aria-hidden="true"></span>Entwurf</span></h1>
+        <p class="ltq-appbar__sub"><span>Corvana Academy · Builder</span><span class="ltq-savestate" data-lt-savestate data-state="saved"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span data-lt-savestate-text>Entwurf gespeichert um 10:42</span></span></p>
+      </div>
+    </div>
+    <div class="ltq-appbar__actions">
+      <button type="button" class="ltq-icon-btn" id="undo-btn" aria-label="Rückgängig" aria-keyshortcuts="Control+Z" disabled><svg class="ltq-icon" aria-hidden="true"><use href="#i-rotate-left"/></svg></button>
+      <button type="button" class="ltq-icon-btn" aria-label="Wiederholen" disabled><svg class="ltq-icon" aria-hidden="true"><use href="#i-rotate-right"/></svg></button>
+      <span class="ltq-tooltip-wrap">
+        <button type="button" class="ltq-icon-btn ltq-theme-toggle" data-ltq-theme-toggle aria-pressed="false" aria-label="Dunkelmodus" aria-describedby="tt-theme">
+          <svg class="ltq-icon ltq-theme-toggle__light" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="ltq-icon ltq-theme-toggle__dark" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <span class="ltq-tooltip ltq-tooltip--end" role="tooltip" id="tt-theme">Hell oder dunkel</span>
+      </span>
+      <span class="ltq-appbar__sep" aria-hidden="true"></span>
+      <button type="button" class="ltq-btn ltq-btn--ghost ltq-btn--sm" data-ltq-dialog-open="dlg-revisions"><svg class="ltq-icon" aria-hidden="true"><use href="#i-history"/></svg>Revisionen</button>
+      <button type="button" class="ltq-btn ltq-btn--secondary ltq-btn--sm" id="check-btn"><svg class="ltq-icon" aria-hidden="true"><use href="#i-list-check"/></svg>Prüfen<span class="ltq-badge ltq-badge--danger" data-lt-error-badge><span data-lt-error-count>2</span><span class="ltq-visually-hidden"> Fehler</span></span></button>
+      <button type="button" class="ltq-btn ltq-btn--primary ltq-btn--sm" id="publish-btn" aria-disabled="true" aria-describedby="publish-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-paper-plane"/></svg>Veröffentlichen</button>
+      <span class="ltq-visually-hidden" id="publish-hint">Gesperrt: 2 Fehler in der Prüfung</span>
+    </div>
+  </header>
+
+  <div class="ltq-banner" role="region" aria-label="Bearbeitungssperre" data-lt-when="gesperrt">
+    <svg class="ltq-icon" aria-hidden="true"><use href="#i-lock"/></svg><span><strong>Jonas Weber bearbeitet diese Seite seit 10:12.</strong> Sie können sie nur ansehen. Die Sperre endet nach 30 Minuten ohne Aktivität.</span>
+    <button type="button" class="ltq-btn ltq-btn--sm ltq-btn--secondary">Jonas Weber benachrichtigen</button>
+  </div>
+
+  <main id="inhalt" class="ltq-builder" data-pane="canvas" tabindex="-1">
+    <div class="ltq-builder__paneswitch">
+      <div class="ltq-segmented" role="group" aria-label="Bereich anzeigen">
+        <button type="button" class="ltq-segmented__btn" data-lt-pane="library" aria-pressed="false">Blöcke</button>
+        <button type="button" class="ltq-segmented__btn" data-lt-pane="canvas" aria-pressed="true">Seite</button>
+        <button type="button" class="ltq-segmented__btn" data-lt-pane="props" aria-pressed="false">Eigenschaften</button>
+      </div>
+    </div>
+
+    <section class="ltq-panel ltq-builder__lib" aria-labelledby="lib-h">
+      <h2 class="ltq-visually-hidden" id="lib-h">Blöcke und Seitenstruktur</h2>
+      <div class="ltq-panel__head">
+        <div class="ltq-tabs__list" role="tablist" aria-label="Blöcke und Struktur">
+          <button type="button" class="ltq-tabs__tab" role="tab" id="tab-lib" aria-controls="panel-lib" aria-selected="true">Blöcke</button>
+          <button type="button" class="ltq-tabs__tab" role="tab" id="tab-tree" aria-controls="panel-tree" aria-selected="false">Struktur <span class="ltq-badge">7</span></button>
+        </div>
+      </div>
+      <div class="ltq-panel__body ltq-tabs__panel" role="tabpanel" id="panel-lib" aria-labelledby="tab-lib">
+        <div class="ltq-field">
+          <label class="ltq-visually-hidden" for="lib-search">Blöcke durchsuchen</label>
+          <div class="ltq-input-group"><svg class="ltq-icon" aria-hidden="true"><use href="#i-search"/></svg><input class="ltq-input" id="lib-search" type="search" placeholder="Blöcke durchsuchen" autocomplete="off" aria-describedby="lib-live"></div>
+          <p class="ltq-field__hint" id="lib-live" role="status" aria-live="polite"></p>
+        </div>
+        <p class="ltq-small ltq-muted">Klicken fügt nach dem gewählten Block ein, Ziehen legt an einer Stelle der Seite ab.</p>
+        <div class="ltq-blocklib__cat">
+          <h3 class="ltq-panel__h">Kopf</h3>
+          <ul class="ltq-blocklib__grid" role="list">
+                <li data-lt-lib-item data-lt-search="Hero Kopf Titel, Text, Aktion"><button type="button" class="ltq-blocktile" draggable="true" data-lt-insert="hero" data-lt-label="Hero" data-lt-icon="heading"><svg class="ltq-icon" aria-hidden="true"><use href="#i-heading"/></svg><span>Hero</span><small>Titel, Text, Aktion</small></button></li>
+          </ul>
+        </div>
+        <div class="ltq-blocklib__cat">
+          <h3 class="ltq-panel__h">Inhalt</h3>
+          <ul class="ltq-blocklib__grid" role="list">
+                <li data-lt-lib-item data-lt-search="Text Inhalt Absätze, Listen"><button type="button" class="ltq-blocktile" draggable="true" data-lt-insert="text" data-lt-label="Text" data-lt-icon="align-left"><svg class="ltq-icon" aria-hidden="true"><use href="#i-align-left"/></svg><span>Text</span><small>Absätze, Listen</small></button></li>
+                <li data-lt-lib-item data-lt-search="Bild mit Text Inhalt Zwei Spalten"><button type="button" class="ltq-blocktile" draggable="true" data-lt-insert="imgtext" data-lt-label="Bild mit Text" data-lt-icon="image"><svg class="ltq-icon" aria-hidden="true"><use href="#i-image"/></svg><span>Bild mit Text</span><small>Zwei Spalten</small></button></li>
+                <li data-lt-lib-item data-lt-search="FAQ Inhalt Akkordeon"><button type="button" class="ltq-blocktile" draggable="true" data-lt-insert="faq" data-lt-label="FAQ" data-lt-icon="circle-question"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-question"/></svg><span>FAQ</span><small>Akkordeon</small></button></li>
+                <li data-lt-lib-item data-lt-search="Testimonial Inhalt Zitat mit Quelle"><button type="button" class="ltq-blocktile" draggable="true" data-lt-insert="quote" data-lt-label="Testimonial" data-lt-icon="quote-left"><svg class="ltq-icon" aria-hidden="true"><use href="#i-quote-left"/></svg><span>Testimonial</span><small>Zitat mit Quelle</small></button></li>
+                <li data-lt-lib-item data-lt-search="Logoleiste Inhalt Partner, Kunden"><button type="button" class="ltq-blocktile" draggable="true" data-lt-insert="logos" data-lt-label="Logoleiste" data-lt-icon="building"><svg class="ltq-icon" aria-hidden="true"><use href="#i-building"/></svg><span>Logoleiste</span><small>Partner, Kunden</small></button></li>
+                <li data-lt-lib-item data-lt-search="Kontakt Inhalt Adresse, Telefon"><button type="button" class="ltq-blocktile" draggable="true" data-lt-insert="contact" data-lt-label="Kontakt" data-lt-icon="address-card"><svg class="ltq-icon" aria-hidden="true"><use href="#i-address-card"/></svg><span>Kontakt</span><small>Adresse, Telefon</small></button></li>
+          </ul>
+        </div>
+        <div class="ltq-blocklib__cat">
+          <h3 class="ltq-panel__h">Medien</h3>
+          <ul class="ltq-blocklib__grid" role="list">
+                <li data-lt-lib-item data-lt-search="Bild Medien Mit Bildunterschrift"><button type="button" class="ltq-blocktile" draggable="true" data-lt-insert="image" data-lt-label="Bild" data-lt-icon="image"><svg class="ltq-icon" aria-hidden="true"><use href="#i-image"/></svg><span>Bild</span><small>Mit Bildunterschrift</small></button></li>
+                <li data-lt-lib-item data-lt-search="Video Medien Mit Untertiteln"><button type="button" class="ltq-blocktile" draggable="true" data-lt-insert="video" data-lt-label="Video" data-lt-icon="circle-play"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-play"/></svg><span>Video</span><small>Mit Untertiteln</small></button></li>
+          </ul>
+        </div>
+        <div class="ltq-blocklib__cat">
+          <h3 class="ltq-panel__h">Struktur</h3>
+          <ul class="ltq-blocklib__grid" role="list">
+                <li data-lt-lib-item data-lt-search="Spalten Struktur 2 bis 4 Spalten"><button type="button" class="ltq-blocktile" draggable="true" data-lt-insert="columns" data-lt-label="Spalten" data-lt-icon="table-columns"><svg class="ltq-icon" aria-hidden="true"><use href="#i-table-columns"/></svg><span>Spalten</span><small>2 bis 4 Spalten</small></button></li>
+          </ul>
+        </div>
+        <div class="ltq-blocklib__cat">
+          <h3 class="ltq-panel__h">Daten</h3>
+          <ul class="ltq-blocklib__grid" role="list">
+                <li data-lt-lib-item data-lt-search="Kurskarten Daten Aus dem Katalog"><button type="button" class="ltq-blocktile" draggable="true" data-lt-insert="courses" data-lt-label="Kurskarten" data-lt-icon="graduation-cap"><svg class="ltq-icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg><span>Kurskarten</span><small>Aus dem Katalog</small></button></li>
+                <li data-lt-lib-item data-lt-search="Kategorie-Kacheln Daten Bereiche, Anzahl"><button type="button" class="ltq-blocktile" draggable="true" data-lt-insert="categories" data-lt-label="Kategorie-Kacheln" data-lt-icon="table-cells-large"><svg class="ltq-icon" aria-hidden="true"><use href="#i-table-cells-large"/></svg><span>Kategorie-Kacheln</span><small>Bereiche, Anzahl</small></button></li>
+                <li data-lt-lib-item data-lt-search="Kennzahlen Daten 1 bis 6 Werte"><button type="button" class="ltq-blocktile" draggable="true" data-lt-insert="stats" data-lt-label="Kennzahlen" data-lt-icon="chart-simple"><svg class="ltq-icon" aria-hidden="true"><use href="#i-chart-simple"/></svg><span>Kennzahlen</span><small>1 bis 6 Werte</small></button></li>
+                <li data-lt-lib-item data-lt-search="Termine Daten Aus dem Kalender"><button type="button" class="ltq-blocktile" draggable="true" data-lt-insert="events" data-lt-label="Termine" data-lt-icon="calendar-days"><svg class="ltq-icon" aria-hidden="true"><use href="#i-calendar-days"/></svg><span>Termine</span><small>Aus dem Kalender</small></button></li>
+          </ul>
+        </div>
+        <div class="ltq-blocklib__cat">
+          <h3 class="ltq-panel__h">Aktion</h3>
+          <ul class="ltq-blocklib__grid" role="list">
+                <li data-lt-lib-item data-lt-search="Call to Action Aktion Hinweis mit Schaltfläche"><button type="button" class="ltq-blocktile" draggable="true" data-lt-insert="cta" data-lt-label="Call to Action" data-lt-icon="bullhorn"><svg class="ltq-icon" aria-hidden="true"><use href="#i-bullhorn"/></svg><span>Call to Action</span><small>Hinweis mit Schaltfläche</small></button></li>
+          </ul>
+        </div>
+        <div class="ltq-blocklib__cat">
+          <h3 class="ltq-panel__h">System</h3>
+          <ul class="ltq-blocklib__grid" role="list">
+                <li data-lt-lib-item data-lt-search="Login-Formular System Nur auf der Login-Seite"><button type="button" class="ltq-blocktile" aria-disabled="true" aria-describedby="login-only" data-lt-insert="login" data-lt-label="Login-Formular" data-lt-icon="lock"><svg class="ltq-icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Login-Formular</span><small id="login-only">Nur auf der Login-Seite</small></button></li>
+          </ul>
+        </div>
+        <div class="ltq-empty" data-lt-lib-empty hidden>
+          <h3>Kein Block für „<span data-lt-lib-query></span>“</h3>
+          <p>Versuchen Sie „Bild“, „Kurs“ oder „Text“.</p>
+        </div>
+      </div>
+      <div class="ltq-panel__body ltq-tabs__panel" role="tabpanel" id="panel-tree" aria-labelledby="tab-tree" hidden>
+        <p class="ltq-small ltq-muted" id="tree-hint">Pfeiltasten wechseln den Block, Alt und Pfeiltaste verschieben ihn.</p>
+        <ol class="ltq-tree" id="tree" aria-label="Blöcke der Startseite in Reihenfolge">
+            <li class="ltq-tree__item" data-id="b-hero" data-name="Hero" data-type="Hero">
+              <button type="button" class="ltq-tree__select" aria-describedby="tree-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-heading"/></svg><span data-lt-tree-name>Hero · Lernen, das im Arbeitsalltag ankommt</span><span class="ltq-tree__flag" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg><span class="ltq-visually-hidden"></span></span></button>
+              <span class="ltq-tree__move">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="-1" aria-label="Hero nach oben verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="1" aria-label="Hero nach unten verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+              </span>
+            </li>
+            <li class="ltq-tree__item" data-id="b-stats" data-name="Kennzahlen" data-type="Kennzahlen">
+              <button type="button" class="ltq-tree__select" aria-describedby="tree-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-chart-simple"/></svg><span data-lt-tree-name>Kennzahlen · Die Academy in Zahlen</span><span class="ltq-tree__flag" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg><span class="ltq-visually-hidden"></span></span></button>
+              <span class="ltq-tree__move">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="-1" aria-label="Kennzahlen nach oben verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="1" aria-label="Kennzahlen nach unten verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+              </span>
+            </li>
+            <li class="ltq-tree__item" data-id="b-courses" data-name="Kurskarten" data-type="Kurskarten">
+              <button type="button" class="ltq-tree__select" aria-describedby="tree-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg><span data-lt-tree-name>Kurskarten · Beliebte Trainings</span><span class="ltq-tree__flag" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg><span class="ltq-visually-hidden"></span></span></button>
+              <span class="ltq-tree__move">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="-1" aria-label="Kurskarten nach oben verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="1" aria-label="Kurskarten nach unten verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+              </span>
+            </li>
+            <li class="ltq-tree__item" data-id="b-imgtext" data-name="Bild mit Text" data-type="Bild mit Text">
+              <button type="button" class="ltq-tree__select" aria-describedby="tree-hint" aria-current="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-image"/></svg><span data-lt-tree-name>Bild mit Text · Coaching im Arbeitsalltag</span><span class="ltq-tree__flag" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg><span class="ltq-visually-hidden"></span></span></button>
+              <span class="ltq-tree__move">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="-1" aria-label="Bild mit Text nach oben verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="1" aria-label="Bild mit Text nach unten verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+              </span>
+            </li>
+            <li class="ltq-tree__item" data-id="b-cta" data-name="Call to Action" data-type="Call to Action">
+              <button type="button" class="ltq-tree__select" aria-describedby="tree-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-bullhorn"/></svg><span data-lt-tree-name>Call to Action · Pflichtschulungen 2027</span><span class="ltq-tree__flag" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg><span class="ltq-visually-hidden"></span></span></button>
+              <span class="ltq-tree__move">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="-1" aria-label="Call to Action nach oben verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="1" aria-label="Call to Action nach unten verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+              </span>
+            </li>
+            <li class="ltq-tree__item" data-id="b-faq" data-name="FAQ" data-type="FAQ">
+              <button type="button" class="ltq-tree__select" aria-describedby="tree-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-question"/></svg><span data-lt-tree-name>FAQ · Häufige Fragen</span><span class="ltq-tree__flag" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg><span class="ltq-visually-hidden"></span></span></button>
+              <span class="ltq-tree__move">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="-1" aria-label="FAQ nach oben verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="1" aria-label="FAQ nach unten verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+              </span>
+            </li>
+            <li class="ltq-tree__item" data-id="b-quote" data-name="Testimonial" data-type="Testimonial">
+              <button type="button" class="ltq-tree__select" aria-describedby="tree-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-quote-left"/></svg><span data-lt-tree-name>Testimonial · Stimme aus dem Team</span><span class="ltq-tree__flag" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg><span class="ltq-visually-hidden"></span></span></button>
+              <span class="ltq-tree__move">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="-1" aria-label="Testimonial nach oben verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="1" aria-label="Testimonial nach unten verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+              </span>
+            </li>
+        </ol>
+        <div class="ltq-panel__section">
+          <h3 class="ltq-panel__h">Tastenkürzel</h3>
+          <dl class="ltq-keys">
+            <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Block wählen</dd>
+            <dt><kbd>Alt</kbd> + <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Block verschieben, Position wird angesagt</dd>
+            <dt><kbd>Strg</kbd> + <kbd>Z</kbd></dt><dd>Rückgängig</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="ltq-builder__canvas" aria-labelledby="canvas-h">
+      <div class="ltq-canvas__bar">
+        <h2 class="ltq-canvas__title" id="canvas-h">Vorschau <span class="ltq-visually-hidden">: <span data-lt-device-label>Desktop, volle Breite</span>, <span data-lt-mode-label>Hell</span></span></h2>
+        <div class="ltq-canvas__controls" role="group" aria-label="Vorschau">
+          <div class="ltq-segmented" role="group" aria-label="Gerät">
+            <button type="button" class="ltq-segmented__btn" data-lt-device="mobil" aria-pressed="false">Mobil</button>
+            <button type="button" class="ltq-segmented__btn" data-lt-device="tablet" aria-pressed="false">Tablet</button>
+            <button type="button" class="ltq-segmented__btn" data-lt-device="desktop" aria-pressed="true">Desktop</button>
+          </div>
+          <div class="ltq-segmented" role="group" aria-label="Farbmodus der Vorschau">
+            <button type="button" class="ltq-segmented__btn" data-lt-preview-mode="light" aria-pressed="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-sun"/></svg>Hell</button>
+            <button type="button" class="ltq-segmented__btn" data-lt-preview-mode="dark" aria-pressed="false"><svg class="ltq-icon" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
+          </div>
+        </div>
+      </div>
+      <div class="ltq-alert ltq-alert--danger" data-lt-when="fehler">
+        <svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg>
+        <div class="ltq-alert__content">
+          <h3 class="ltq-alert__title">Entwurf nicht gespeichert</h3>
+          <p>Die Verbindung zum Server ist unterbrochen. Ihre Änderungen bleiben in diesem Browser erhalten und werden gespeichert, sobald die Verbindung zurück ist.</p>
+          <div class="ltq-alert__actions"><button type="button" class="ltq-btn ltq-btn--secondary ltq-btn--sm" data-lt-state-option="standard">Jetzt erneut speichern</button></div>
+        </div>
+      </div>
+      <div class="ltq-canvas__stage" data-lt-unless="leer laden">
+        <div class="ltq-canvas__frame" data-device="desktop">
+          <iframe id="preview-frame" src="07-builder-vorschau.html" title="Vorschau der Startseite der Corvana Academy"></iframe>
+        </div>
+      </div>
+      <div class="ltq-canvas__empty" data-lt-when="leer">
+        <div class="ltq-empty">
+          <svg class="ltq-empty__art" viewBox="0 0 120 96" aria-hidden="true">
+            <circle class="a" cx="60" cy="50" r="44"/>
+            <rect class="b" x="28" y="22" width="64" height="54" rx="8"/>
+            <rect class="d" x="38" y="34" width="44" height="10" rx="3"/>
+            <rect class="d" x="38" y="50" width="20" height="16" rx="3"/>
+            <rect class="d" x="62" y="50" width="20" height="16" rx="3"/>
+            <circle class="c" cx="88" cy="70" r="12"/>
+            <path d="M88 64v12M82 70h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="ltq-empty__check"/>
+          </svg>
+          <h3>Diese Seite ist noch leer</h3>
+          <p>Ziehen Sie einen Block aus der Bibliothek hierher oder übernehmen Sie die Starter-Vorlage. Alle Blöcke sind barrierefrei vorkonfiguriert.</p>
+          <div class="ltq-cluster">
+            <button type="button" class="ltq-btn ltq-btn--primary" data-lt-state-option="standard"><svg class="ltq-icon" aria-hidden="true"><use href="#i-layer-group"/></svg>Starter-Vorlage Corporate Academy</button>
+            <button type="button" class="ltq-btn ltq-btn--secondary" data-lt-insert="hero" data-lt-label="Hero" data-lt-icon="heading"><svg class="ltq-icon" aria-hidden="true"><use href="#i-plus"/></svg>Hero einfügen</button>
+          </div>
+        </div>
+      </div>
+      <div class="ltq-canvas__stage" data-lt-when="laden">
+        <div class="ltq-canvas__frame ltq-canvas__loading" aria-busy="true">
+          <p class="ltq-visually-hidden">Vorschau wird geladen</p>
+          <span class="ltq-skeleton ltq-skeleton--title" aria-hidden="true"></span>
+          <span class="ltq-skeleton" aria-hidden="true"></span>
+          <span class="ltq-skeleton ltq-skeleton--short" aria-hidden="true"></span>
+          <span class="ltq-skeleton ltq-skeleton--media" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ltq-panel ltq-builder__props" aria-labelledby="props-h">
+      <h2 class="ltq-visually-hidden" id="props-h">Eigenschaften und Prüfung</h2>
+      <div class="ltq-panel__head">
+        <div class="ltq-tabs__list" role="tablist" aria-label="Eigenschaften und Prüfung">
+          <button type="button" class="ltq-tabs__tab" role="tab" id="tab-props" aria-controls="panel-props" aria-selected="true">Eigenschaften</button>
+          <button type="button" class="ltq-tabs__tab" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false">Prüfung <span class="ltq-badge ltq-badge--danger" data-lt-error-badge><span data-lt-error-count>2</span><span class="ltq-visually-hidden"> Fehler</span></span></button>
+        </div>
+      </div>
+      <div class="ltq-panel__body ltq-tabs__panel" role="tabpanel" id="panel-props" aria-labelledby="tab-props">
+        <form class="ltq-props" data-lt-props-for="b-hero" hidden action="#">
+          <div class="ltq-props__block">
+            <span class="ltq-list__lead ltq-list__lead--primary" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-heading"/></svg></span>
+            <div><h3>Hero</h3><p>Kopfbereich · Überschrift ist die H1 der Seite</p></div>
+          </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-hero-title">Überschrift</label>
+              <input class="ltq-input" id="p-hero-title" type="text" value="Lernen, das im Arbeitsalltag ankommt" data-lt-bind="b-hero.title">
+              
+            </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-hero-lead">Einleitung</label>
+              <textarea class="ltq-textarea" id="p-hero-lead" rows="3" data-lt-bind="b-hero.lead">Trainings, Onboarding und Pflichtschulungen für alle Mitarbeitenden der Corvana Gruppe. Kurz, praxisnah und auf jedem Gerät.</textarea>
+              
+            </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-hero-cta">Text der Schaltfläche</label>
+              <input class="ltq-input" id="p-hero-cta" type="text" value="Lernkatalog ansehen" data-lt-bind="b-hero.cta" aria-describedby="p-hero-cta-hint">
+              <p class="ltq-field__hint" id="p-hero-cta-hint">Beschreibt das Ziel, nicht „Hier klicken“.</p>
+            </div>
+            <div class="ltq-field">
+              <span class="ltq-field__label" id="p-hero-img-l">Hintergrundgrafik</span>
+              <div class="ltq-filethumb"><span class="ltq-filethumb__img" aria-hidden="true"></span><span><span>hero-academy.webp</span><small>212 KB · dekorativ</small></span><button type="button" class="ltq-btn ltq-btn--ghost ltq-btn--sm" id="p-hero-img" aria-describedby="p-hero-img-l p-hero-img-hint">Ersetzen</button></div>
+              <p class="ltq-field__hint" id="p-hero-img-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-triangle-exclamation"/></svg> Größer als das Budget von 150 KB; wird beim Veröffentlichen optimiert.</p>
+            </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-hero-vis">Sichtbar für</label>
+              <div class="ltq-select"><select id="p-hero-vis"><option value="alle" selected>Alle Besucherinnen und Besucher</option><option value="gaeste">Nur Gäste</option><option value="angemeldet">Nur angemeldete Personen</option></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+              <p class="ltq-field__hint" id="p-hero-vis-hint">Mit „Ansicht als Rolle“ in der Vorschau prüfen.</p>
+            </div>
+        </form>
+
+        <form class="ltq-props" data-lt-props-for="b-stats" hidden action="#">
+          <div class="ltq-props__block">
+            <span class="ltq-list__lead ltq-list__lead--primary" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-chart-simple"/></svg></span>
+            <div><h3>Kennzahlen</h3><p>Daten · 4 Werte</p></div>
+          </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-stats-title">Überschrift</label>
+              <input class="ltq-input" id="p-stats-title" type="text" value="Die Academy in Zahlen" data-lt-bind="b-stats.title">
+              
+            </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-stats-level">Überschriftenebene</label>
+              <div class="ltq-select"><select id="p-stats-level" aria-describedby="p-stats-level-error p-stats-level-hint" aria-invalid="true"><option value="h2">H2 (vorgeschlagen)</option><option value="h3">H3</option><option value="h4" selected>H4</option></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+              <p class="ltq-field__error" id="p-stats-level-error"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg>Ebene übersprungen: Auf die H1 im Hero folgt H4. Vorschlag aus der Seitenstruktur: H2.</p>
+              <p class="ltq-field__hint" id="p-stats-level-hint">Ebenen folgen der Reihenfolge der Blöcke.</p>
+            </div>
+            <label class="ltq-switch"><input type="checkbox" role="switch" checked><span class="ltq-switch__text">Zahlen beim Erscheinen hochzählen<small>Nur ohne „Bewegung reduzieren“; der Endwert steht sofort im Text.</small></span></label>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-stats-vis">Sichtbar für</label>
+              <div class="ltq-select"><select id="p-stats-vis"><option value="alle" selected>Alle Besucherinnen und Besucher</option><option value="gaeste">Nur Gäste</option><option value="angemeldet">Nur angemeldete Personen</option></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+              <p class="ltq-field__hint" id="p-stats-vis-hint">Mit „Ansicht als Rolle“ in der Vorschau prüfen.</p>
+            </div>
+        </form>
+
+        <form class="ltq-props" data-lt-props-for="b-imgtext" action="#">
+          <div class="ltq-props__block">
+            <span class="ltq-list__lead ltq-list__lead--primary" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-image"/></svg></span>
+            <div><h3>Bild mit Text</h3><p>Inhalt · Coaching im Arbeitsalltag</p></div>
+          </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-img-title">Überschrift</label>
+              <input class="ltq-input" id="p-img-title" type="text" value="Coaching im Arbeitsalltag" data-lt-bind="b-imgtext.title">
+              
+            </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-img-text">Text</label>
+              <textarea class="ltq-textarea" id="p-img-text" rows="3" data-lt-bind="b-imgtext.text">Unsere Coaches begleiten Führungskräfte und Teams bei schwierigen Gesprächen, Veränderungen und dem ersten Jahr in neuer Rolle.</textarea>
+              
+            </div>
+            <div class="ltq-field">
+              <span class="ltq-field__label" id="p-img-file-l">Bild</span>
+              <div class="ltq-filethumb"><span class="ltq-filethumb__img" aria-hidden="true"></span><span><span>coaching-gespraech.webp</span><small>96 KB · 1600 × 1200</small></span><button type="button" class="ltq-btn ltq-btn--ghost ltq-btn--sm" aria-describedby="p-img-file-l">Ersetzen</button></div>
+            </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-alt">Alternativtext <span class="ltq-field__req" aria-hidden="true">*</span></label>
+              <input class="ltq-input" id="p-alt" type="text" value="" aria-required="true" aria-invalid="true" aria-describedby="p-alt-error p-alt-hint">
+              <p class="ltq-field__error" id="p-alt-error"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg>Alternativtext fehlt. Beschreiben Sie, was das Bild zeigt, oder markieren Sie es als dekorativ.</p>
+              <p class="ltq-field__hint" id="p-alt-hint">Kurz und konkret, nicht der Dateiname. Beispiel: „Zwei Kolleginnen besprechen am Stehtisch einen Gesprächsleitfaden“.</p>
+            </div>
+            <label class="ltq-check"><input type="checkbox" id="p-deco"><span class="ltq-check__text">Bild ist dekorativ<small>Screenreader überspringen das Bild.</small></span></label>
+            <div class="ltq-field">
+              <span class="ltq-field__label" id="p-side-l">Bildposition</span>
+              <div class="ltq-segmented" role="group" aria-labelledby="p-side-l">
+                <button type="button" class="ltq-segmented__btn" data-lt-side="start" aria-pressed="true">Bild am Anfang</button>
+                <button type="button" class="ltq-segmented__btn" data-lt-side="end" aria-pressed="false">Bild am Ende</button>
+              </div>
+              <p class="ltq-field__hint">Die Lesereihenfolge bleibt gleich: erst Text, dann Bild.</p>
+            </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-img-vis">Sichtbar für</label>
+              <div class="ltq-select"><select id="p-img-vis"><option value="alle" selected>Alle Besucherinnen und Besucher</option><option value="gaeste">Nur Gäste</option><option value="angemeldet">Nur angemeldete Personen</option></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+              <p class="ltq-field__hint" id="p-img-vis-hint">Mit „Ansicht als Rolle“ in der Vorschau prüfen.</p>
+            </div>
+        </form>
+
+        <form class="ltq-props" data-lt-props-for="b-cta" hidden action="#">
+          <div class="ltq-props__block">
+            <span class="ltq-list__lead ltq-list__lead--primary" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-bullhorn"/></svg></span>
+            <div><h3>Call to Action</h3><p>Aktion · Pflichtschulungen 2027</p></div>
+          </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-cta-title">Überschrift</label>
+              <input class="ltq-input" id="p-cta-title" type="text" value="Pflichtschulungen 2027 sind freigeschaltet" data-lt-bind="b-cta.title">
+              
+            </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-cta-btn">Text der Schaltfläche</label>
+              <input class="ltq-input" id="p-cta-btn" type="text" value="Jetzt starten" data-lt-bind="b-cta.btn">
+              
+            </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-cta-bg">Hintergrund</label>
+              <div class="ltq-select"><select id="p-cta-bg" aria-describedby="cta-contrast cta-contrast-error"><option value="accent-700" selected>Akzent dunkel</option><option value="primary-600">Primär</option><option value="accent-50">Akzent hell, dunkle Schrift</option><option value="accent-400">Akzent mittel</option></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+              <p class="ltq-contrast" id="cta-contrast" aria-live="polite"><span class="ltq-contrast__swatch" id="cta-swatch" data-bg="accent-700" aria-hidden="true">Aa</span><span>Kontrast <strong id="cta-ratio">6,04:1</strong>, <span id="cta-verdict">erfüllt 4,5:1 in Hell und Dunkel</span></span></p>
+              <div class="ltq-field__error" id="cta-contrast-error" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg><span>Zu wenig Kontrast für Text. <button type="button" class="ltq-btn ltq-btn--link" data-lt-suggest="accent-700">Akzent dunkel übernehmen (6,04:1)</button></span></div>
+            </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-cta-vis">Sichtbar für</label>
+              <div class="ltq-select"><select id="p-cta-vis"><option value="alle" selected>Alle Besucherinnen und Besucher</option><option value="gaeste">Nur Gäste</option><option value="angemeldet">Nur angemeldete Personen</option></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+              <p class="ltq-field__hint" id="p-cta-vis-hint">Mit „Ansicht als Rolle“ in der Vorschau prüfen.</p>
+            </div>
+        </form>
+
+        <form class="ltq-props" data-lt-props-generic hidden action="#">
+          <div class="ltq-props__block">
+            <span class="ltq-list__lead ltq-list__lead--primary" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-layer-group"/></svg></span>
+            <div><h3 data-lt-generic-name>Block</h3><p><span data-lt-generic-type>Block</span> · Inhalte aus Kurskatalog bzw. Block</p></div>
+          </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-gen-landmark">Name des Bereichs für Screenreader</label>
+              <input class="ltq-input" id="p-gen-landmark" type="text" value="" placeholder="optional" aria-describedby="p-gen-landmark-hint">
+              <p class="ltq-field__hint" id="p-gen-landmark-hint">Nur nötig, wenn der Block als eigener Bereich angesagt werden soll (Regel R09).</p>
+            </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-gen-space">Abstand</label>
+              <div class="ltq-select"><select id="p-gen-space"><option value="normal" selected>Normal</option><option value="eng">Eng</option><option value="weit">Weit</option></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+              
+            </div>
+            <div class="ltq-field">
+              <label class="ltq-field__label" for="p-gen-vis">Sichtbar für</label>
+              <div class="ltq-select"><select id="p-gen-vis"><option value="alle" selected>Alle Besucherinnen und Besucher</option><option value="gaeste">Nur Gäste</option><option value="angemeldet">Nur angemeldete Personen</option></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+              <p class="ltq-field__hint" id="p-gen-vis-hint">Mit „Ansicht als Rolle“ in der Vorschau prüfen.</p>
+            </div>
+        </form>
+      </div>
+
+      <div class="ltq-panel__body ltq-tabs__panel" role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
+        <div class="ltq-stack">
+          <div class="ltq-checksum">
+            <strong>Prüfung vor Veröffentlichung</strong>
+            <p id="check-summary" role="status">2 Fehler blockieren die Veröffentlichung, 1 Warnung.</p>
+            <p class="ltq-muted ltq-small">11 Regeln, serverseitig und verbindlich · zuletzt um 10:42</p>
+          </div>
+          <ul class="ltq-findings" role="list">
+            <li class="ltq-finding" data-lt-finding="r01" data-lt-level="error" data-lt-sev-text="Fehler" data-lt-target="b-imgtext" data-lt-field="p-alt" data-open="true">
+              <div class="ltq-finding__head"><span class="ltq-badge ltq-badge--danger"><span data-lt-sev>Fehler</span></span><span class="ltq-finding__rule">R01 Alternativtext</span><span class="ltq-finding__block">im Block Bild mit Text</span></div>
+              <p>Das Bild „coaching-gespraech.webp“ hat keinen Alternativtext und ist nicht als dekorativ markiert.</p>
+              <button type="button" class="ltq-btn ltq-btn--secondary ltq-btn--sm" data-lt-fix>Beheben<svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            </li>
+            <li class="ltq-finding" data-lt-finding="r03" data-lt-level="error" data-lt-sev-text="Fehler" data-lt-target="b-stats" data-lt-field="p-stats-level" data-open="true">
+              <div class="ltq-finding__head"><span class="ltq-badge ltq-badge--danger"><span data-lt-sev>Fehler</span></span><span class="ltq-finding__rule">R03 Überschriften</span><span class="ltq-finding__block">im Block Kennzahlen</span></div>
+              <p>Auf die H1 im Hero folgt eine H4. Ebenen dürfen nicht übersprungen werden. Vorschlag: H2.</p>
+              <button type="button" class="ltq-btn ltq-btn--secondary ltq-btn--sm" data-lt-fix>Beheben<svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            </li>
+            <li class="ltq-finding" data-lt-finding="r02" data-lt-level="error" data-lt-sev-text="Fehler" data-lt-target="b-cta" data-lt-field="p-cta-bg" data-open="true" data-lt-active="false" hidden>
+              <div class="ltq-finding__head"><span class="ltq-badge ltq-badge--danger"><span data-lt-sev>Fehler</span></span><span class="ltq-finding__rule">R02 Kontrast</span><span class="ltq-finding__block">im Block Call to Action</span></div>
+              <p>Weiße Schrift auf „Akzent mittel“ erreicht 2,26:1. Nötig sind 4,5:1 in Hell und Dunkel.</p>
+              <button type="button" class="ltq-btn ltq-btn--secondary ltq-btn--sm" data-lt-fix>Beheben<svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            </li>
+            <li class="ltq-finding ltq-finding--warning" data-lt-finding="r11" data-lt-level="warning" data-lt-sev-text="Warnung" data-lt-target="b-hero" data-lt-field="p-hero-img" data-open="true">
+              <div class="ltq-finding__head"><span class="ltq-badge ltq-badge--warning"><span data-lt-sev>Warnung</span></span><span class="ltq-finding__rule">R11 Budget</span><span class="ltq-finding__block">im Block Hero</span></div>
+              <p>Hintergrundgrafik mit 212 KB über dem Budget von 150 KB. Wird beim Veröffentlichen automatisch optimiert.</p>
+              <button type="button" class="ltq-btn ltq-btn--secondary ltq-btn--sm" data-lt-fix>Zum Block<svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            </li>
+          </ul>
+          <details class="ltq-panel__section">
+            <summary class="ltq-small">Bestandene Regeln anzeigen</summary>
+            <ul class="ltq-passed ltq-flow" role="list">
+              <li><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>R04 Linktext: alle Links mit eindeutigem Ziel</span></li>
+              <li><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>R05 Medien: kein Video auf der Seite</span></li>
+              <li><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>R06 Text auf Bild: Hero mit Fläche hinter dem Text</span></li>
+              <li><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>R07 Bewegung: Zählanimation nur ohne reduzierte Bewegung</span></li>
+              <li><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>R08 Sprache: Seite und Blöcke auf Deutsch</span></li>
+              <li><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>R09 Landmarken: alle Bereiche eindeutig benannt</span></li>
+              <li><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span>R10 Login-Pflichtblock: gilt nur für die Login-Seite</span></li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="ltq-statebar">
+    <div class="ltq-statebar__inner">
+      <span id="statebar-label"><strong>Zustand im Prototyp</strong></span>
+      <div class="ltq-segmented" role="group" aria-labelledby="statebar-label">
+        <button type="button" class="ltq-segmented__btn" data-lt-state-option="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="ltq-segmented__btn" data-lt-state-option="leer" aria-pressed="false">Leer</button>
+        <button type="button" class="ltq-segmented__btn" data-lt-state-option="laden" aria-pressed="false">Laden</button>
+        <button type="button" class="ltq-segmented__btn" data-lt-state-option="fehler" aria-pressed="false">Fehler</button>
+        <button type="button" class="ltq-segmented__btn" data-lt-state-option="erfolg" aria-pressed="false">Erfolg</button>
+        <button type="button" class="ltq-segmented__btn" data-lt-state-option="gesperrt" aria-pressed="false">Gesperrt</button>
+      </div>
+      <p class="ltq-statebar__note">„Standard“ zeigt einen Entwurf mit zwei blockierenden Befunden. Mit „Erfolg“ sind alle Regeln erfüllt und die Seite ist veröffentlicht.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="ltq-dialog" id="dlg-publish" aria-labelledby="publish-h" aria-describedby="publish-d">
+  <div class="ltq-dialog__header"><h2 id="publish-h">Startseite veröffentlichen?</h2></div>
+  <div class="ltq-dialog__body" id="publish-d">
+    <p>Alle 11 Prüfregeln sind erfüllt, 1 Warnung bleibt. Gäste sehen die neue Fassung sofort; die bisherige bleibt als Revision 46 erhalten und lässt sich wiederherstellen.</p>
+  </div>
+  <div class="ltq-dialog__footer">
+    <button type="button" class="ltq-btn ltq-btn--secondary" data-ltq-dialog-close>Abbrechen</button>
+    <button type="button" class="ltq-btn ltq-btn--primary" data-ltq-dialog-close value="bestaetigt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-paper-plane"/></svg>Veröffentlichen</button>
+  </div>
+</dialog>
+
+<dialog class="ltq-dialog ltq-dialog--lg" id="dlg-revisions" aria-labelledby="rev-h" data-ltq-dismissable>
+  <div class="ltq-dialog__header">
+    <h2 id="rev-h">Revisionen der Startseite</h2>
+    <button type="button" class="ltq-icon-btn" data-ltq-dialog-close aria-label="Schließen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-xmark"/></svg></button>
+  </div>
+  <div class="ltq-dialog__body ltq-dialog__body--plain">
+    <div class="ltq-tabs">
+      <div class="ltq-tabs__list" role="tablist" aria-label="Revisionen">
+        <button type="button" class="ltq-tabs__tab" role="tab" id="tab-rev-list" aria-controls="panel-rev-list" aria-selected="true">Verlauf</button>
+        <button type="button" class="ltq-tabs__tab" role="tab" id="tab-rev-diff" aria-controls="panel-rev-diff" aria-selected="false">Vergleich</button>
+      </div>
+      <div class="ltq-tabs__panel ltq-stack" role="tabpanel" id="panel-rev-list" aria-labelledby="tab-rev-list" tabindex="0">
+        <ul class="ltq-revlist" id="rev-list" role="list">
+          <li><div class="ltq-revlist__main"><strong>Revision 48</strong><span>Heute, 10:42 · Mira Krüger · aktueller Entwurf</span></div><span class="ltq-badge"><span class="ltq-badge__dot" aria-hidden="true"></span>Entwurf</span></li>
+          <li><div class="ltq-revlist__main"><strong>Revision 47</strong><span>Heute, 09:15 · Mira Krüger</span></div><span class="ltq-badge"><span class="ltq-badge__dot" aria-hidden="true"></span>Entwurf</span><button type="button" class="ltq-btn ltq-btn--ghost ltq-btn--sm" data-lt-restore="47">Wiederherstellen<span class="ltq-visually-hidden">: Revision 47</span></button></li>
+          <li><div class="ltq-revlist__main"><strong>Revision 46</strong><span>24. November, 16:03 · Sandra Okafor</span></div><span class="ltq-badge ltq-badge--success"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>Veröffentlicht, live</span><button type="button" class="ltq-btn ltq-btn--ghost ltq-btn--sm" data-lt-restore="46">Wiederherstellen<span class="ltq-visually-hidden">: Revision 46</span></button></li>
+          <li><div class="ltq-revlist__main"><strong>Revision 45</strong><span>24. November, 15:40 · Sandra Okafor</span></div><span class="ltq-badge"><span class="ltq-badge__dot" aria-hidden="true"></span>Entwurf</span><button type="button" class="ltq-btn ltq-btn--ghost ltq-btn--sm" data-lt-restore="45">Wiederherstellen<span class="ltq-visually-hidden">: Revision 45</span></button></li>
+          <li><div class="ltq-revlist__main"><strong>Revision 41</strong><span>2. Oktober, 11:12 · Sandra Okafor</span></div><span class="ltq-badge ltq-badge--info"><svg class="ltq-icon" aria-hidden="true"><use href="#i-folder"/></svg>Archiviert</span><button type="button" class="ltq-btn ltq-btn--ghost ltq-btn--sm" data-lt-restore="41">Wiederherstellen<span class="ltq-visually-hidden">: Revision 41</span></button></li>
+        </ul>
+        <p class="ltq-small ltq-muted">Wiederherstellen legt eine neue Revision an; nichts wird überschrieben. Aufbewahrt werden 50 Revisionen, veröffentlichte der letzten 90 Tage immer.</p>
+      </div>
+      <div class="ltq-tabs__panel ltq-stack" role="tabpanel" id="panel-rev-diff" aria-labelledby="tab-rev-diff" tabindex="0" hidden>
+        <div class="ltq-cluster ltq-cluster--lg">
+          <div class="ltq-field">
+            <label class="ltq-field__label" for="rev-a">Ältere Revision</label>
+            <div class="ltq-select"><select id="rev-a"><option value="46" selected>Revision 46, veröffentlicht</option><option value="45">Revision 45</option><option value="41">Revision 41</option></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+          </div>
+          <div class="ltq-field">
+            <label class="ltq-field__label" for="rev-b">Neuere Revision</label>
+            <div class="ltq-select"><select id="rev-b"><option value="48" selected>Revision 48, Entwurf</option><option value="47">Revision 47</option><option value="46">Revision 46</option></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+          </div>
+          <button type="button" class="ltq-btn ltq-btn--secondary" id="rev-compare">Vergleichen</button>
+        </div>
+        <h3 class="ltq-h6" id="diff-title">Revision 46 mit Revision 48</h3>
+        <ul class="ltq-diff" id="diff-list" role="list" aria-labelledby="diff-title">
+          <li><span class="ltq-badge ltq-badge--success"><svg class="ltq-icon" aria-hidden="true"><use href="#i-plus"/></svg>Hinzugefügt</span><div><strong>Kennzahlen</strong> · Die Academy in Zahlen, 4 Werte</div></li>
+          <li><span class="ltq-badge ltq-badge--danger"><svg class="ltq-icon" aria-hidden="true"><use href="#i-xmark"/></svg>Entfernt</span><div><strong>Termine</strong> · Nächste Live-Sessions</div></li>
+          <li><span class="ltq-badge ltq-badge--info"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg>Geändert</span><div><strong>Hero</strong> · Überschrift: <del>Willkommen in der Corvana Academy</del> <ins>Lernen, das im Arbeitsalltag ankommt</ins></div></li>
+          <li><span class="ltq-badge ltq-badge--info"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg>Geändert</span><div><strong>Call to Action</strong> · Hintergrund: <del>Primär</del> <ins>Akzent dunkel</ins></div></li>
+        </ul>
+        <p id="diff-same" hidden>Gleiche Revision gewählt. Es gibt keine Unterschiede.</p>
+      </div>
+    </div>
+  </div>
+  <div class="ltq-dialog__footer">
+    <button type="button" class="ltq-btn ltq-btn--secondary" data-ltq-dialog-close>Schließen</button>
+  </div>
+</dialog>
+
+<template id="tpl-tree-item">
+<li class="ltq-tree__item" data-id="b-neu" data-name="Neu" data-type="Neu">
+              <button type="button" class="ltq-tree__select" aria-describedby="tree-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-layer-group"/></svg><span data-lt-tree-name>Neu</span><span class="ltq-tree__flag" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg><span class="ltq-visually-hidden"></span></span></button>
+              <span class="ltq-tree__move">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="-1" aria-label="Neu nach oben verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-move="1" aria-label="Neu nach unten verschieben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></button>
+              </span>
+            </li>
+</template>
+</body>
+</html>

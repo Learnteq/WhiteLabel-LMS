@@ -1,0 +1,1436 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 Learnteq UG (haftungsbeschränkt)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<html lang="de" dir="ltr" data-ltq-brand="lindenau">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Kurs bearbeiten mit KI-Paket: Einführung in das wissenschaftliche Arbeiten · Hochschule Lindenau</title>
+  <script type="module" async src="../js/theme-init.mjs"></script>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/brand-lindenau.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/screens-lehren.css">
+  <link rel="stylesheet" href="../css/screens-verwalten.css">
+  <script type="module" src="../js/theme-toggle.mjs"></script>
+  <script type="module" src="../js/ui.mjs"></script>
+  <script type="module" src="../js/screens-lehren.mjs"></script>
+  <script type="module" src="../js/screens-verwalten.mjs"></script>
+</head>
+<body data-lt-page="kurseditor" data-lt-state="standard" data-lv-page="editor-ext" data-lv-ext="an">
+<!-- ltq-sprite:start -->
+<svg class="ltq-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><!-- Font Awesome Free 6.7.2 by @fontawesome, https://fontawesome.com, License https://fontawesome.com/license/free (Icons: CC BY 4.0), Copyright 2024 Fonticons, Inc. --><symbol id="i-arrow-right" viewBox="0 0 448 512" fill="currentColor"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="i-bars" viewBox="0 0 448 512" fill="currentColor"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></symbol><symbol id="i-bell" viewBox="0 0 448 512" fill="currentColor"><path d="M224 0c-17.7 0-32 14.3-32 32l0 19.2C119 66 64 130.6 64 208l0 25.4c0 45.4-15.5 89.5-43.8 124.9L5.3 377c-5.8 7.2-6.9 17.1-2.9 25.4S14.8 416 24 416l400 0c9.2 0 17.6-5.3 21.6-13.6s2.9-18.2-2.9-25.4l-14.9-18.6C399.5 322.9 384 278.8 384 233.4l0-25.4c0-77.4-55-142-128-156.8L256 32c0-17.7-14.3-32-32-32zm0 96c61.9 0 112 50.1 112 112l0 25.4c0 47.9 13.9 94.6 39.7 134.6L72.3 368C98.1 328 112 281.3 112 233.4l0-25.4c0-61.9 50.1-112 112-112zm64 352l-64 0-64 0c0 17 6.7 33.3 18.7 45.3s28.3 18.7 45.3 18.7s33.3-6.7 45.3-18.7s18.7-28.3 18.7-45.3z"/></symbol><symbol id="i-bolt" viewBox="0 0 448 512" fill="currentColor"><path d="M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288l111.5 0L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-16.6-20.7-30-20.7l-111.5 0L349.4 44.6z"/></symbol><symbol id="i-book-open" viewBox="0 0 576 512" fill="currentColor"><path d="M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5l0-377.4c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8L0 454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5l0-370.3c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11L304 456c0 11.4 11.7 19.3 22.4 15.5z"/></symbol><symbol id="i-calendar" viewBox="0 0 448 512" fill="currentColor"><path d="M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40L64 64C28.7 64 0 92.7 0 128l0 16 0 48L0 448c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-256 0-48 0-16c0-35.3-28.7-64-64-64l-40 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40L152 64l0-40zM48 192l352 0 0 256c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256z"/></symbol><symbol id="i-check" viewBox="0 0 448 512" fill="currentColor"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></symbol><symbol id="i-chevron-down" viewBox="0 0 512 512" fill="currentColor"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></symbol><symbol id="i-circle-check" viewBox="0 0 512 512" fill="currentColor"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></symbol><symbol id="i-circle-check-r" viewBox="0 0 512 512" fill="currentColor"><path d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z"/></symbol><symbol id="i-circle-exclamation" viewBox="0 0 512 512" fill="currentColor"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24l0 112c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-112c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol><symbol id="i-circle-info" viewBox="0 0 512 512" fill="currentColor"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l24 0 0-64-24 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l48 0c13.3 0 24 10.7 24 24l0 88 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-80 0c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></symbol><symbol id="i-circle-play" viewBox="0 0 512 512" fill="currentColor"><path d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zM188.3 147.1c7.6-4.2 16.8-4.1 24.3 .5l144 88c7.1 4.4 11.5 12.1 11.5 20.5s-4.4 16.1-11.5 20.5l-144 88c-7.4 4.5-16.7 4.7-24.3 .5s-12.3-12.2-12.3-20.9l0-176c0-8.7 4.7-16.7 12.3-20.9z"/></symbol><symbol id="i-clipboard-check" viewBox="0 0 384 512" fill="currentColor"><path d="M192 0c-41.8 0-77.4 26.7-90.5 64L64 64C28.7 64 0 92.7 0 128L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64l-37.5 0C269.4 26.7 233.8 0 192 0zm0 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM305 273L177 401c-9.4 9.4-24.6 9.4-33.9 0L79 337c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L271 239c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></symbol><symbol id="i-clock" viewBox="0 0 512 512" fill="currentColor"><path d="M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></symbol><symbol id="i-comment" viewBox="0 0 512 512" fill="currentColor"><path d="M123.6 391.3c12.9-9.4 29.6-11.8 44.6-6.4c26.5 9.6 56.2 15.1 87.8 15.1c124.7 0 208-80.5 208-160s-83.3-160-208-160S48 160.5 48 240c0 32 12.4 62.8 35.7 89.2c8.6 9.7 12.8 22.5 11.8 35.5c-1.4 18.1-5.7 34.7-11.3 49.4c17-7.9 31.1-16.7 39.4-22.7zM21.2 431.9c1.8-2.7 3.5-5.4 5.1-8.1c10-16.6 19.5-38.4 21.4-62.9C17.7 326.8 0 285.1 0 240C0 125.1 114.6 32 256 32s256 93.1 256 208s-114.6 208-256 208c-37.1 0-72.3-6.4-104.1-17.9c-11.9 8.7-31.3 20.6-54.3 30.6c-15.1 6.6-32.3 12.6-50.1 16.1c-.8 .2-1.6 .3-2.4 .5c-4.4 .8-8.7 1.5-13.2 1.9c-.2 0-.5 .1-.7 .1c-5.1 .5-10.2 .8-15.3 .8c-6.5 0-12.3-3.9-14.8-9.9c-2.5-6-1.1-12.8 3.4-17.4c4.1-4.2 7.8-8.7 11.3-13.5c1.7-2.3 3.3-4.6 4.8-6.9l.3-.5z"/></symbol><symbol id="i-copy" viewBox="0 0 448 512" fill="currentColor"><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l140.1 0L400 115.9 400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-204.1c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-32-48 0 0 32c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l32 0 0-48-32 0z"/></symbol><symbol id="i-desktop" viewBox="0 0 576 512" fill="currentColor"><path d="M64 0C28.7 0 0 28.7 0 64L0 352c0 35.3 28.7 64 64 64l176 0-10.7 32L160 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l256 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-69.3 0L336 416l176 0c35.3 0 64-28.7 64-64l0-288c0-35.3-28.7-64-64-64L64 0zM512 64l0 224L64 288 64 64l448 0z"/></symbol><symbol id="i-ellipsis-vertical" viewBox="0 0 128 512" fill="currentColor"><path d="M64 360a56 56 0 1 0 0 112 56 56 0 1 0 0-112zm0-160a56 56 0 1 0 0 112 56 56 0 1 0 0-112zM120 96A56 56 0 1 0 8 96a56 56 0 1 0 112 0z"/></symbol><symbol id="i-envelope" viewBox="0 0 512 512" fill="currentColor"><path d="M64 112c-8.8 0-16 7.2-16 16l0 22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1l0-22.1c0-8.8-7.2-16-16-16L64 112zM48 212.2L48 384c0 8.8 7.2 16 16 16l384 0c8.8 0 16-7.2 16-16l0-171.8L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64l384 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 448c-35.3 0-64-28.7-64-64L0 128z"/></symbol><symbol id="i-eye" viewBox="0 0 576 512" fill="currentColor"><path d="M288 80c-65.2 0-118.8 29.6-159.9 67.7C89.6 183.5 63 226 49.4 256c13.6 30 40.2 72.5 78.6 108.3C169.2 402.4 222.8 432 288 432s118.8-29.6 159.9-67.7C486.4 328.5 513 286 526.6 256c-13.6-30-40.2-72.5-78.6-108.3C406.8 109.6 353.2 80 288 80zM95.4 112.6C142.5 68.8 207.2 32 288 32s145.5 36.8 192.6 80.6c46.8 43.5 78.1 95.4 93 131.1c3.3 7.9 3.3 16.7 0 24.6c-14.9 35.7-46.2 87.7-93 131.1C433.5 443.2 368.8 480 288 480s-145.5-36.8-192.6-80.6C48.6 356 17.3 304 2.5 268.3c-3.3-7.9-3.3-16.7 0-24.6C17.3 208 48.6 156 95.4 112.6zM288 336c44.2 0 80-35.8 80-80s-35.8-80-80-80c-.7 0-1.3 0-2 0c1.3 5.1 2 10.5 2 16c0 35.3-28.7 64-64 64c-5.5 0-10.9-.7-16-2c0 .7 0 1.3 0 2c0 44.2 35.8 80 80 80zm0-208a128 128 0 1 1 0 256 128 128 0 1 1 0-256z"/></symbol><symbol id="i-eye-slash" viewBox="0 0 640 512" fill="currentColor"><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zm151 118.3C226 97.7 269.5 80 320 80c65.2 0 118.8 29.6 159.9 67.7C518.4 183.5 545 226 558.6 256c-12.6 28-36.6 66.8-70.9 100.9l-53.8-42.2c9.1-17.6 14.2-37.5 14.2-58.7c0-70.7-57.3-128-128-128c-32.2 0-61.7 11.9-84.2 31.5l-46.1-36.1zM394.9 284.2l-81.5-63.9c4.2-8.5 6.6-18.2 6.6-28.3c0-5.5-.7-10.9-2-16c.7 0 1.3 0 2 0c44.2 0 80 35.8 80 80c0 9.9-1.8 19.4-5.1 28.2zm9.4 130.3C378.8 425.4 350.7 432 320 432c-65.2 0-118.8-29.6-159.9-67.7C121.6 328.5 95 286 81.4 256c8.3-18.4 21.5-41.5 39.4-64.8L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5l-41.9-33zM192 256c0 70.7 57.3 128 128 128c13.3 0 26.1-2 38.2-5.8L302 334c-23.5-5.4-43.1-21.2-53.7-42.3l-56.1-44.2c-.2 2.8-.3 5.6-.3 8.5z"/></symbol><symbol id="i-file-lines" viewBox="0 0 384 512" fill="currentColor"><path d="M64 464c-8.8 0-16-7.2-16-16L48 64c0-8.8 7.2-16 16-16l160 0 0 80c0 17.7 14.3 32 32 32l80 0 0 288c0 8.8-7.2 16-16 16L64 464zM64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-293.5c0-17-6.7-33.3-18.7-45.3L274.7 18.7C262.7 6.7 246.5 0 229.5 0L64 0zm56 256c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0zm0 96c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0z"/></symbol><symbol id="i-gauge" viewBox="0 0 512 512" fill="currentColor"><path d="M0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM256 416c35.3 0 64-28.7 64-64c0-17.4-6.9-33.1-18.1-44.6L366 161.7c5.3-12.1-.2-26.3-12.3-31.6s-26.3 .2-31.6 12.3L257.9 288c-.6 0-1.3 0-1.9 0c-35.3 0-64 28.7-64 64s28.7 64 64 64zM176 144a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM96 288a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm352-32a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></symbol><symbol id="i-gear" viewBox="0 0 512 512" fill="currentColor"><path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></symbol><symbol id="i-grip" viewBox="0 0 320 512" fill="currentColor"><path d="M40 352l48 0c22.1 0 40 17.9 40 40l0 48c0 22.1-17.9 40-40 40l-48 0c-22.1 0-40-17.9-40-40l0-48c0-22.1 17.9-40 40-40zm192 0l48 0c22.1 0 40 17.9 40 40l0 48c0 22.1-17.9 40-40 40l-48 0c-22.1 0-40-17.9-40-40l0-48c0-22.1 17.9-40 40-40zM40 320c-22.1 0-40-17.9-40-40l0-48c0-22.1 17.9-40 40-40l48 0c22.1 0 40 17.9 40 40l0 48c0 22.1-17.9 40-40 40l-48 0zM232 192l48 0c22.1 0 40 17.9 40 40l0 48c0 22.1-17.9 40-40 40l-48 0c-22.1 0-40-17.9-40-40l0-48c0-22.1 17.9-40 40-40zM40 160c-22.1 0-40-17.9-40-40L0 72C0 49.9 17.9 32 40 32l48 0c22.1 0 40 17.9 40 40l0 48c0 22.1-17.9 40-40 40l-48 0zM232 32l48 0c22.1 0 40 17.9 40 40l0 48c0 22.1-17.9 40-40 40l-48 0c-22.1 0-40-17.9-40-40l0-48c0-22.1 17.9-40 40-40z"/></symbol><symbol id="i-inbox" viewBox="0 0 512 512" fill="currentColor"><path d="M121 32C91.6 32 66 52 58.9 80.5L1.9 308.4C.6 313.5 0 318.7 0 323.9L0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-92.1c0-5.2-.6-10.4-1.9-15.5l-57-227.9C446 52 420.4 32 391 32L121 32zm0 64l270 0 48 192-51.2 0c-12.1 0-23.2 6.8-28.6 17.7l-14.3 28.6c-5.4 10.8-16.5 17.7-28.6 17.7l-120.4 0c-12.1 0-23.2-6.8-28.6-17.7l-14.3-28.6c-5.4-10.8-16.5-17.7-28.6-17.7L73 288 121 96z"/></symbol><symbol id="i-keyboard" viewBox="0 0 576 512" fill="currentColor"><path d="M64 112c-8.8 0-16 7.2-16 16l0 256c0 8.8 7.2 16 16 16l448 0c8.8 0 16-7.2 16-16l0-256c0-8.8-7.2-16-16-16L64 112zM0 128C0 92.7 28.7 64 64 64l448 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 448c-35.3 0-64-28.7-64-64L0 128zM176 320l224 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-224 0c-8.8 0-16-7.2-16-16l0-16c0-8.8 7.2-16 16-16zm-72-72c0-8.8 7.2-16 16-16l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16zm16-96l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16c0-8.8 7.2-16 16-16zm64 96c0-8.8 7.2-16 16-16l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16zm16-96l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16c0-8.8 7.2-16 16-16zm64 96c0-8.8 7.2-16 16-16l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16zm16-96l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16c0-8.8 7.2-16 16-16zm64 96c0-8.8 7.2-16 16-16l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16zm16-96l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16c0-8.8 7.2-16 16-16zm64 96c0-8.8 7.2-16 16-16l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16zm16-96l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16c0-8.8 7.2-16 16-16z"/></symbol><symbol id="i-layer-group" viewBox="0 0 576 512" fill="currentColor"><path d="M264.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 149.8C37.4 145.8 32 137.3 32 128s5.4-17.9 13.9-21.8L264.5 5.2zM476.9 209.6l53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 277.8C37.4 273.8 32 265.3 32 256s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0l152-70.2zm-152 198.2l152-70.2 53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 405.8C37.4 401.8 32 393.3 32 384s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0z"/></symbol><symbol id="i-list-check" viewBox="0 0 512 512" fill="currentColor"><path d="M152.1 38.2c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 113C-2.3 103.6-2.3 88.4 7 79s24.6-9.4 33.9 0l22.1 22.1 55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zm0 160c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 273c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l22.1 22.1 55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zM224 96c0-17.7 14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32zM160 416c0-17.7 14.3-32 32-32l288 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0c-17.7 0-32-14.3-32-32zM48 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></symbol><symbol id="i-lock" viewBox="0 0 448 512" fill="currentColor"><path d="M144 144l0 48 160 0 0-48c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192l0-48C80 64.5 144.5 0 224 0s144 64.5 144 144l0 48 16 0c35.3 0 64 28.7 64 64l0 192c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 256c0-35.3 28.7-64 64-64l16 0z"/></symbol><symbol id="i-logout" viewBox="0 0 512 512" fill="currentColor"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"/></symbol><symbol id="i-moon" viewBox="0 0 384 512" fill="currentColor"><path d="M144.7 98.7c-21 34.1-33.1 74.3-33.1 117.3c0 98 62.8 181.4 150.4 211.7c-12.4 2.8-25.3 4.3-38.6 4.3C126.6 432 48 353.3 48 256c0-68.9 39.4-128.4 96.8-157.3zm62.1-66C91.1 41.2 0 137.9 0 256C0 379.7 100 480 223.5 480c47.8 0 92-15 128.4-40.6c1.9-1.3 3.7-2.7 5.5-4c4.8-3.6 9.4-7.4 13.9-11.4c2.7-2.4 5.3-4.8 7.9-7.3c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-3.7 .6-7.4 1.2-11.1 1.6c-5 .5-10.1 .9-15.3 1c-1.2 0-2.5 0-3.7 0l-.3 0c-96.8-.2-175.2-78.9-175.2-176c0-54.8 24.9-103.7 64.1-136c1-.9 2.1-1.7 3.2-2.6c4-3.2 8.2-6.2 12.5-9c3.1-2 6.3-4 9.6-5.8c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-3.6-.3-7.1-.5-10.7-.6c-2.7-.1-5.5-.1-8.2-.1c-3.3 0-6.5 .1-9.8 .2c-2.3 .1-4.6 .2-6.9 .4z"/></symbol><symbol id="i-paperclip" viewBox="0 0 448 512" fill="currentColor"><path d="M364.2 83.8c-24.4-24.4-64-24.4-88.4 0l-184 184c-42.1 42.1-42.1 110.3 0 152.4s110.3 42.1 152.4 0l152-152c10.9-10.9 28.7-10.9 39.6 0s10.9 28.7 0 39.6l-152 152c-64 64-167.6 64-231.6 0s-64-167.6 0-231.6l184-184c46.3-46.3 121.3-46.3 167.6 0s46.3 121.3 0 167.6l-176 176c-28.6 28.6-75 28.6-103.6 0s-28.6-75 0-103.6l144-144c10.9-10.9 28.7-10.9 39.6 0s10.9 28.7 0 39.6l-144 144c-6.7 6.7-6.7 17.7 0 24.4s17.7 6.7 24.4 0l176-176c24.4-24.4 24.4-64 0-88.4z"/></symbol><symbol id="i-pen" viewBox="0 0 512 512" fill="currentColor"><path d="M362.7 19.3L314.3 67.7 444.3 197.7l48.4-48.4c25-25 25-65.5 0-90.5L453.3 19.3c-25-25-65.5-25-90.5 0zm-71 71L58.6 323.5c-10.4 10.4-18 23.3-22.2 37.4L1 481.2C-1.5 489.7 .8 498.8 7 505s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L421.7 220.3 291.7 90.3z"/></symbol><symbol id="i-plus" viewBox="0 0 448 512" fill="currentColor"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></symbol><symbol id="i-search" viewBox="0 0 512 512" fill="currentColor"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></symbol><symbol id="i-sitemap" viewBox="0 0 576 512" fill="currentColor"><path d="M208 80c0-26.5 21.5-48 48-48l64 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-8 0 0 40 152 0c30.9 0 56 25.1 56 56l0 32 8 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-64 0c-26.5 0-48-21.5-48-48l0-64c0-26.5 21.5-48 48-48l8 0 0-32c0-4.4-3.6-8-8-8l-152 0 0 40 8 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-64 0c-26.5 0-48-21.5-48-48l0-64c0-26.5 21.5-48 48-48l8 0 0-40-152 0c-4.4 0-8 3.6-8 8l0 32 8 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-64 0c-26.5 0-48-21.5-48-48l0-64c0-26.5 21.5-48 48-48l8 0 0-32c0-30.9 25.1-56 56-56l152 0 0-40-8 0c-26.5 0-48-21.5-48-48l0-64z"/></symbol><symbol id="i-star" viewBox="0 0 576 512" fill="currentColor"><path d="M287.9 0c9.2 0 17.6 5.2 21.6 13.5l68.6 141.3 153.2 22.6c9 1.3 16.5 7.6 19.3 16.3s.5 18.1-5.9 24.5L433.6 328.4l26.2 155.6c1.5 9-2.2 18.1-9.7 23.5s-17.3 6-25.3 1.7l-137-73.2L151 509.1c-8.1 4.3-17.9 3.7-25.3-1.7s-11.2-14.5-9.7-23.5l26.2-155.6L31.1 218.2c-6.5-6.4-8.7-15.9-5.9-24.5s10.3-14.9 19.3-16.3l153.2-22.6L266.3 13.5C270.4 5.2 278.7 0 287.9 0zm0 79L235.4 187.2c-3.5 7.1-10.2 12.1-18.1 13.3L99 217.9 184.9 303c5.5 5.5 8.1 13.3 6.8 21L171.4 443.7l105.2-56.2c7.1-3.8 15.6-3.8 22.6 0l105.2 56.2L384.2 324.1c-1.3-7.7 1.2-15.5 6.8-21l85.9-85.1L358.6 200.5c-7.8-1.2-14.6-6.1-18.1-13.3L287.9 79z"/></symbol><symbol id="i-sun" viewBox="0 0 512 512" fill="currentColor"><path d="M375.7 19.7c-1.5-8-6.9-14.7-14.4-17.8s-16.1-2.2-22.8 2.4L256 61.1 173.5 4.2c-6.7-4.6-15.3-5.5-22.8-2.4s-12.9 9.8-14.4 17.8l-18.1 98.5L19.7 136.3c-8 1.5-14.7 6.9-17.8 14.4s-2.2 16.1 2.4 22.8L61.1 256 4.2 338.5c-4.6 6.7-5.5 15.3-2.4 22.8s9.8 13 17.8 14.4l98.5 18.1 18.1 98.5c1.5 8 6.9 14.7 14.4 17.8s16.1 2.2 22.8-2.4L256 450.9l82.5 56.9c6.7 4.6 15.3 5.5 22.8 2.4s12.9-9.8 14.4-17.8l18.1-98.5 98.5-18.1c8-1.5 14.7-6.9 17.8-14.4s2.2-16.1-2.4-22.8L450.9 256l56.9-82.5c4.6-6.7 5.5-15.3 2.4-22.8s-9.8-12.9-17.8-14.4l-98.5-18.1L375.7 19.7zM269.6 110l65.6-45.2 14.4 78.3c1.8 9.8 9.5 17.5 19.3 19.3l78.3 14.4L402 242.4c-5.7 8.2-5.7 19 0 27.2l45.2 65.6-78.3 14.4c-9.8 1.8-17.5 9.5-19.3 19.3l-14.4 78.3L269.6 402c-8.2-5.7-19-5.7-27.2 0l-65.6 45.2-14.4-78.3c-1.8-9.8-9.5-17.5-19.3-19.3L64.8 335.2 110 269.6c5.7-8.2 5.7-19 0-27.2L64.8 176.8l78.3-14.4c9.8-1.8 17.5-9.5 19.3-19.3l14.4-78.3L242.4 110c8.2 5.7 19 5.7 27.2 0zM256 368a112 112 0 1 0 0-224 112 112 0 1 0 0 224zM192 256a64 64 0 1 1 128 0 64 64 0 1 1 -128 0z"/></symbol><symbol id="i-trash" viewBox="0 0 448 512" fill="currentColor"><path d="M135.2 17.7L128 32 32 32C14.3 32 0 46.3 0 64S14.3 96 32 96l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0-7.2-14.3C307.4 6.8 296.3 0 284.2 0L163.8 0c-12.1 0-23.2 6.8-28.6 17.7zM416 128L32 128 53.2 467c1.6 25.3 22.6 45 47.9 45l245.8 0c25.3 0 46.3-19.7 47.9-45L416 128z"/></symbol><symbol id="i-universal-access" viewBox="0 0 512 512" fill="currentColor"><path d="M0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm161.5-86.1c-12.2-5.2-26.3 .4-31.5 12.6s.4 26.3 12.6 31.5l11.9 5.1c17.3 7.4 35.2 12.9 53.6 16.3l0 50.1c0 4.3-.7 8.6-2.1 12.6l-28.7 86.1c-4.2 12.6 2.6 26.2 15.2 30.4s26.2-2.6 30.4-15.2l24.4-73.2c1.3-3.8 4.8-6.4 8.8-6.4s7.6 2.6 8.8 6.4l24.4 73.2c4.2 12.6 17.8 19.4 30.4 15.2s19.4-17.8 15.2-30.4l-28.7-86.1c-1.4-4.1-2.1-8.3-2.1-12.6l0-50.1c18.4-3.5 36.3-8.9 53.6-16.3l11.9-5.1c12.2-5.2 17.8-19.3 12.6-31.5s-19.3-17.8-31.5-12.6L338.7 175c-26.1 11.2-54.2 17-82.7 17s-56.5-5.8-82.7-17l-11.9-5.1zM256 160a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/></symbol><symbol id="i-users" viewBox="0 0 640 512" fill="currentColor"><path d="M144 0a80 80 0 1 1 0 160A80 80 0 1 1 144 0zM512 0a80 80 0 1 1 0 160A80 80 0 1 1 512 0zM0 298.7C0 239.8 47.8 192 106.7 192l42.7 0c15.9 0 31 3.5 44.6 9.7c-1.3 7.2-1.9 14.7-1.9 22.3c0 38.2 16.8 72.5 43.3 96c-.2 0-.4 0-.7 0L21.3 320C9.6 320 0 310.4 0 298.7zM405.3 320c-.2 0-.4 0-.7 0c26.6-23.5 43.3-57.8 43.3-96c0-7.6-.7-15-1.9-22.3c13.6-6.3 28.7-9.7 44.6-9.7l42.7 0C592.2 192 640 239.8 640 298.7c0 11.8-9.6 21.3-21.3 21.3l-213.3 0zM224 224a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zM128 485.3C128 411.7 187.7 352 261.3 352l117.3 0C452.3 352 512 411.7 512 485.3c0 14.7-11.9 26.7-26.7 26.7l-330.7 0c-14.7 0-26.7-11.9-26.7-26.7z"/></symbol><symbol id="i-video" viewBox="0 0 576 512" fill="currentColor"><path d="M0 128C0 92.7 28.7 64 64 64l256 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 448c-35.3 0-64-28.7-64-64L0 128zM559.1 99.8c10.4 5.6 16.9 16.4 16.9 28.2l0 256c0 11.8-6.5 22.6-16.9 28.2s-23 5-32.9-1.6l-96-64L416 337.1l0-17.1 0-128 0-17.1 14.2-9.5 96-64c9.8-6.5 22.4-7.2 32.9-1.6z"/></symbol><symbol id="i-xmark" viewBox="0 0 384 512" fill="currentColor"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol></svg>
+<!-- ltq-sprite:end -->
+<a class="ltq-skip-link" href="#inhalt">Zum Inhalt springen</a>
+<div id="lt-live" class="ltq-visually-hidden" role="status" aria-live="polite"></div>
+<div id="lt-alert" class="ltq-visually-hidden" role="alert" aria-live="assertive"></div>
+
+<header class="ltq-topbar ltq-topbar--wide">
+  <div class="ltq-topbar__inner">
+    <button type="button" class="ltq-icon-btn ltq-topbar__menu-btn" aria-label="Navigation öffnen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-bars"/></svg></button>
+    <a class="ltq-brand" href="#inhalt">
+      <span class="ltq-brand__mark" aria-hidden="true">HL</span>
+      <span class="ltq-brand__name">Hochschule Lindenau</span>
+    </a>
+    <nav class="ltq-topnav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="#inhalt">Startseite</a></li>
+        <li><a href="#inhalt">Dashboard</a></li>
+        <li><a href="#inhalt" aria-current="page">Meine Kurse</a></li>
+        <li><a href="#inhalt">Kalender</a></li>
+      </ul>
+    </nav>
+    <form class="ltq-topbar__search" role="search" action="#">
+      <div class="ltq-input-group">
+        <svg class="ltq-icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="ltq-visually-hidden" for="topsearch">Kurse und Inhalte durchsuchen</label>
+        <input class="ltq-input" id="topsearch" type="search" placeholder="Suchen" autocomplete="off">
+      </div>
+    </form>
+    <div class="ltq-topbar__actions">
+      <span class="ltq-tooltip-wrap">
+        <button type="button" class="ltq-icon-btn ltq-theme-toggle" data-ltq-theme-toggle aria-pressed="false" aria-label="Dunkelmodus" aria-describedby="tt-theme">
+          <svg class="ltq-icon ltq-theme-toggle__light" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="ltq-icon ltq-theme-toggle__dark" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <span class="ltq-tooltip ltq-tooltip--end" role="tooltip" id="tt-theme">Hell oder dunkel</span>
+      </span>
+      <button type="button" class="ltq-icon-btn ltq-hide-sm" aria-label="Nachrichten, 2 ungelesen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-envelope"/></svg><span class="ltq-count" aria-hidden="true">2</span></button>
+      <button type="button" class="ltq-icon-btn" aria-label="Mitteilungen, 4 neu"><svg class="ltq-icon" aria-hidden="true"><use href="#i-bell"/></svg><span class="ltq-count" aria-hidden="true">4</span></button>
+      <div class="ltq-menu-wrap">
+        <button type="button" class="ltq-user-btn" id="user-btn" data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu">
+          <span class="ltq-avatar ltq-avatar--sm" aria-hidden="true">MK</span>
+          <span class="ltq-visually-hidden">Benutzermenü für </span><span class="ltq-user-btn__name">Mira Krüger</span>
+          <svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="ltq-menu ltq-menu--end" id="user-menu" role="menu" aria-labelledby="user-btn" hidden>
+          <a class="ltq-menu__item" role="menuitem" href="#inhalt">
+            <span class="ltq-avatar ltq-avatar--sm" aria-hidden="true">MK</span>
+            <span><strong>Mira Krüger</strong><br><span class="ltq-muted">Kursautorin, Zentrum für Lehre</span></span>
+          </a>
+          <div class="ltq-menu__sep" role="separator"></div>
+          <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen</a>
+          <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-universal-access"/></svg>Darstellung und Bedienung</a>
+          <div class="ltq-menu__sep" role="separator"></div>
+          <div role="group" aria-label="Farbmodus">
+            <div class="ltq-menu__label" aria-hidden="true">Farbmodus</div>
+            <button type="button" class="ltq-menu__item" role="menuitemradio" aria-checked="false" data-ltq-theme-option="light"><svg class="ltq-icon" aria-hidden="true"><use href="#i-sun"/></svg>Hell<svg class="ltq-icon ltq-menu__check" aria-hidden="true"><use href="#i-check"/></svg></button>
+            <button type="button" class="ltq-menu__item" role="menuitemradio" aria-checked="false" data-ltq-theme-option="dark"><svg class="ltq-icon" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel<svg class="ltq-icon ltq-menu__check" aria-hidden="true"><use href="#i-check"/></svg></button>
+            <button type="button" class="ltq-menu__item" role="menuitemradio" aria-checked="true" data-ltq-theme-option="system"><svg class="ltq-icon" aria-hidden="true"><use href="#i-desktop"/></svg>Systemeinstellung folgen<svg class="ltq-icon ltq-menu__check" aria-hidden="true"><use href="#i-check"/></svg></button>
+          </div>
+          <div class="ltq-menu__sep" role="separator"></div>
+          <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-logout"/></svg>Abmelden</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ltq-banner ltq-rolebar" id="rolebar" role="region" aria-label="Ansicht als Lernende" hidden>
+  <svg class="ltq-icon" aria-hidden="true"><use href="#i-eye"/></svg><span><strong>Sie sehen den Kurs als Lernende.</strong> Verborgene Inhalte und Bearbeitungsfunktionen sind ausgeblendet.</span>
+  <button type="button" class="ltq-btn ltq-btn--sm ltq-btn--secondary" data-lt-preview-toggle>Zurück zur Bearbeitung</button>
+</div>
+
+<main id="inhalt" tabindex="-1" data-lt-bulk="false" data-lt-preview="false" data-lt-edit="true">
+  <div class="ltq-container">
+    <div class="ltq-page-header">
+      <nav class="ltq-breadcrumb" aria-label="Brotkrumen">
+        <ol>
+          <li><a href="#inhalt">Meine Kurse</a></li>
+          <li><a href="#inhalt">Fakultät für Sozialwissenschaften</a></li>
+          <li><span aria-current="page">WA-101</span></li>
+        </ol>
+      </nav>
+      <div class="ltq-page-header__row">
+        <div class="ltq-page-header__titles">
+          <p class="ltq-eyebrow">WA-101 · Wintersemester 2026/27</p>
+          <h1>Einführung in das wissenschaftliche Arbeiten</h1>
+          <div class="ltq-page-header__meta">
+            <span><svg class="ltq-icon" aria-hidden="true"><use href="#i-layer-group"/></svg>6 Abschnitte</span>
+            <span><svg class="ltq-icon" aria-hidden="true"><use href="#i-list-check"/></svg>18 Aktivitäten</span>
+            <span><svg class="ltq-icon" aria-hidden="true"><use href="#i-users"/></svg>142 Teilnehmende</span>
+            <span class="ltq-badge ltq-badge--success"><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye"/></svg>Für Lernende sichtbar</span>
+          </div>
+        </div>
+        <div class="ltq-page-header__actions">
+          <button type="button" class="ltq-btn ltq-btn--secondary" id="preview-btn" data-lt-preview-toggle><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye"/></svg>Als Lernende ansehen</button>
+          <a class="ltq-btn ltq-btn--ghost" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Kurseinstellungen</a>
+        </div>
+      </div>
+      <nav class="ltq-tabs" aria-label="Kursbereiche">
+        <ul class="ltq-tabs__list" role="list">
+          <li><a class="ltq-tabs__tab" href="#inhalt" aria-current="page">Kurs</a></li>
+          <li><a class="ltq-tabs__tab" href="#inhalt">Teilnehmende</a></li>
+          <li><a class="ltq-tabs__tab" href="06-bewertung.html">Bewertungen <span class="ltq-badge ltq-badge--primary">20</span></a></li>
+          <li><a class="ltq-tabs__tab" href="#inhalt">Fragensammlung</a></li>
+          <li><a class="ltq-tabs__tab" href="#inhalt">Berichte</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="ltq-editbar" role="region" aria-label="Bearbeitung">
+    <div class="ltq-container ltq-editbar__inner">
+      <div class="ltq-editbar__mode">
+        <label class="ltq-switch"><input type="checkbox" role="switch" id="edit-switch" checked><span class="ltq-switch__text">Bearbeitungsmodus</span></label>
+      </div>
+      <p class="ltq-savestate" data-lt-savestate data-state="saved"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg><span data-lt-savestate-text>Alle Änderungen gespeichert</span></p>
+      <span class="ltq-spacer"></span>
+      <div class="ltq-editbar__group">
+        <label class="ltq-switch"><input type="checkbox" role="switch" id="bulk-switch"><span class="ltq-switch__text">Mehrfachauswahl</span></label>
+        <button type="button" class="ltq-btn ltq-btn--secondary ltq-btn--sm" data-ltq-dialog-open="dlg-templates"><svg class="ltq-icon" aria-hidden="true"><use href="#i-layer-group"/></svg>Abschnitt aus Vorlage</button>
+        <div class="ltq-cluster ltq-cluster--xs" data-ltq-region="course_edit_tools" data-lv-ext-when="an limit"><button type="button" class="ltq-btn ltq-btn--secondary ltq-btn--sm" data-ltq-dialog-open="dlg-draft"><svg class="ltq-icon" aria-hidden="true"><use href="#i-sitemap"/></svg>Gliederungsvorschlag<span class="ltq-badge ltq-badge--info">KI</span></button></div>
+        <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-ltq-dialog-open="dlg-keys" aria-label="Tastenkürzel anzeigen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-keyboard"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ltq-container">
+    <div class="ltq-editor">
+      <nav class="ltq-editor__index" aria-labelledby="index-h">
+        <h2 class="ltq-eyebrow" id="index-h">Kursgliederung</h2>
+        <ul class="ltq-sidenav ltq-sidenav--app ltq-sidenav__items" role="list">
+          <li><a class="ltq-sidenav__link" href="#s0" aria-current="true"><span>Allgemeines</span><span class="ltq-sidenav__count ltq-muted" data-lt-index-count="s0">3</span></a></li>
+          <li><a class="ltq-sidenav__link" href="#s1"><span>Woche 1: Orientierung und Themenfindung</span><span class="ltq-sidenav__count ltq-muted" data-lt-index-count="s1">4</span></a></li>
+          <li><a class="ltq-sidenav__link" href="#s2"><span>Woche 2: Literaturrecherche</span><span class="ltq-sidenav__count ltq-muted" data-lt-index-count="s2">4</span></a></li>
+          <li><a class="ltq-sidenav__link" href="#s3"><span>Woche 3: Zitieren und Belegen</span><span class="ltq-sidenav__count ltq-muted" data-lt-index-count="s3">3</span></a></li>
+          <li><a class="ltq-sidenav__link" href="#s4"><span>Woche 4: Exposé schreiben</span><span class="ltq-sidenav__count ltq-muted" data-lt-index-count="s4">2</span></a></li>
+          <li data-lv-draft-target="1" hidden><a class="ltq-sidenav__link" href="#ks-1"><span data-lv-draft-title>Woche 5: Wissenschaftlich schreiben</span><span class="ltq-sidenav__count ltq-muted">0</span></a></li>
+          <li data-lv-draft-target="2" hidden><a class="ltq-sidenav__link" href="#ks-2"><span data-lv-draft-title>Woche 6: Peer-Feedback zum Exposé</span><span class="ltq-sidenav__count ltq-muted">0</span></a></li>
+          <li data-lv-draft-target="3" hidden><a class="ltq-sidenav__link" href="#ks-3"><span data-lv-draft-title>Woche 7: Ergebnisse präsentieren</span><span class="ltq-sidenav__count ltq-muted">0</span></a></li>
+          <li data-lv-draft-target="4" hidden><a class="ltq-sidenav__link" href="#ks-4"><span data-lv-draft-title>Recherche in Fachdatenbanken</span><span class="ltq-sidenav__count ltq-muted">0</span></a></li>
+          <li data-lv-draft-target="5" hidden><a class="ltq-sidenav__link" href="#ks-5"><span data-lv-draft-title>Richtig zitieren nach APA</span><span class="ltq-sidenav__count ltq-muted">0</span></a></li>
+          <li><a class="ltq-sidenav__link" href="#s5"><span>Prüfungsphase: Hausarbeit</span><span class="ltq-badge ltq-badge--warning"><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg><span class="ltq-visually-hidden">Verborgen</span></span></a></li>
+        </ul>
+        <div class="ltq-card ltq-card--sunken ltq-card--flat">
+          <div class="ltq-card__body ltq-stack ltq-stack--xs">
+            <h3 class="ltq-small" id="keys-h">Verschieben ohne Maus</h3>
+            <p class="ltq-small ltq-muted" id="drag-hint">Griff wählen, mit Pfeil nach oben oder unten verschieben, mit Leertaste ablegen, mit Escape abbrechen. Alternativ im Menü einer Aktivität: Verschieben nach.</p>
+          </div>
+        </div>
+      </nav>
+
+      <div class="ltq-editor__content">
+        <div class="ltq-alert ltq-alert--danger" data-lt-when="fehler">
+          <svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg>
+          <div class="ltq-alert__content">
+            <h2 class="ltq-alert__title">Verbindung unterbrochen</h2>
+            <p>Änderungen an Titeln und Reihenfolge werden gerade nicht gespeichert. Ihre Eingaben bleiben erhalten; probieren Sie es gleich noch einmal.</p>
+            <div class="ltq-alert__actions"><button type="button" class="ltq-btn ltq-btn--secondary ltq-btn--sm" data-lt-state-option="standard">Erneut verbinden</button></div>
+          </div>
+        </div>
+        <div class="ltq-alert ltq-alert--danger" id="move-error" hidden>
+          <svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg>
+          <div class="ltq-alert__content">
+            <h2 class="ltq-alert__title">Verschieben nicht gespeichert</h2>
+            <p>„<span data-lt-move-name></span>“ ist wieder an der alten Position. Prüfen Sie Ihre Verbindung und verschieben Sie erneut.</p>
+          </div>
+        </div>
+        <div class="ltq-alert ltq-alert--success" data-lt-when="erfolg">
+          <svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>
+          <div class="ltq-alert__content">
+            <h2 class="ltq-alert__title">Kurs aus Vorlage angelegt</h2>
+            <p>„Seminar mit Hausarbeit“ hat 6 Abschnitte und 18 Aktivitäten eingefügt. Passen Sie Titel und Termine an; neue Abschnitte bleiben verborgen, bis Sie sie freigeben.</p>
+          </div>
+        </div>
+
+        <div class="ltq-stack" aria-busy="true" data-lt-when="laden">
+          <p class="ltq-visually-hidden">Kursinhalte werden geladen</p>
+          <div class="ltq-section ltq-card__body ltq-stack ltq-stack--sm" aria-hidden="true">
+            <span class="ltq-skeleton ltq-skeleton--title"></span>
+            <span class="ltq-skeleton ltq-skeleton--short"></span>
+            <div class="ltq-cluster"><span class="ltq-skeleton ltq-skeleton--circle"></span><span class="ltq-skeleton"></span></div>
+            <div class="ltq-cluster"><span class="ltq-skeleton ltq-skeleton--circle"></span><span class="ltq-skeleton"></span></div>
+          </div>
+          <div class="ltq-section ltq-card__body ltq-stack ltq-stack--sm" aria-hidden="true">
+            <span class="ltq-skeleton ltq-skeleton--title"></span>
+            <span class="ltq-skeleton ltq-skeleton--short"></span>
+            <div class="ltq-cluster"><span class="ltq-skeleton ltq-skeleton--circle"></span><span class="ltq-skeleton"></span></div>
+            <div class="ltq-cluster"><span class="ltq-skeleton ltq-skeleton--circle"></span><span class="ltq-skeleton"></span></div>
+          </div>
+          <div class="ltq-section ltq-card__body ltq-stack ltq-stack--sm" aria-hidden="true">
+            <span class="ltq-skeleton ltq-skeleton--title"></span>
+            <span class="ltq-skeleton ltq-skeleton--short"></span>
+            <div class="ltq-cluster"><span class="ltq-skeleton ltq-skeleton--circle"></span><span class="ltq-skeleton"></span></div>
+            <div class="ltq-cluster"><span class="ltq-skeleton ltq-skeleton--circle"></span><span class="ltq-skeleton"></span></div>
+          </div>
+        </div>
+
+        <section class="ltq-card" data-lt-when="leer" aria-labelledby="empty-h">
+          <div class="ltq-empty">
+            <svg class="ltq-empty__art" viewBox="0 0 120 96" aria-hidden="true">
+              <circle class="a" cx="60" cy="50" r="44"/>
+              <rect class="b" x="28" y="22" width="64" height="54" rx="8"/>
+              <rect class="d" x="38" y="34" width="30" height="5" rx="2.5"/>
+              <rect class="d" x="38" y="45" width="44" height="5" rx="2.5"/>
+              <rect class="d" x="38" y="56" width="22" height="5" rx="2.5"/>
+              <circle class="c" cx="88" cy="70" r="12"/>
+              <path d="M88 64v12M82 70h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="ltq-empty__check"/>
+            </svg>
+            <h2 id="empty-h">Dieser Kurs hat noch keine Inhalte</h2>
+            <p>Starten Sie mit einer Vorlage Ihrer Fakultät. Struktur, Abschlussregeln und Bewertungsraster sind dann schon eingerichtet.</p>
+          </div>
+          <form class="ltq-card__body ltq-stack" action="#">
+            <fieldset class="ltq-fieldset">
+              <legend>Vorlage wählen</legend>
+              <ul class="ltq-template-grid" role="list">
+                <li><label class="ltq-template">
+                  <input type="radio" name="kursvorlage" value="kv1" checked>
+                  <span class="ltq-template__mini" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+                  <span class="ltq-template__title">Seminar mit Hausarbeit</span>
+                  <span class="ltq-template__desc">8 Abschnitte, 12 Aktivitäten. Themenfindung, Recherche, Exposé, Hausarbeit mit Raster.</span>
+                  <span class="ltq-template__parts"><span class="ltq-badge ltq-badge--accent">Fakultät für Sozialwissenschaften</span></span>
+                </label></li>
+                <li><label class="ltq-template">
+                  <input type="radio" name="kursvorlage" value="kv2">
+                  <span class="ltq-template__mini" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+                  <span class="ltq-template__title">Vorlesung mit Übungsbetrieb</span>
+                  <span class="ltq-template__desc">14 Wochen mit Folien, Übungsblättern, Tutorien und Probeklausur.</span>
+                  <span class="ltq-template__parts"><span class="ltq-badge ltq-badge--accent">Zentrale Vorlage</span></span>
+                </label></li>
+                <li><label class="ltq-template">
+                  <input type="radio" name="kursvorlage" value="kv3">
+                  <span class="ltq-template__mini" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+                  <span class="ltq-template__title">Selbstlernkurs</span>
+                  <span class="ltq-template__desc">Lernpfad mit Videos, Selbsttests und Abschlusszertifikat.</span>
+                  <span class="ltq-template__parts"><span class="ltq-badge ltq-badge--accent">Zentrale Vorlage</span></span>
+                </label></li>
+              </ul>
+            </fieldset>
+            <div class="ltq-cluster">
+              <button type="button" class="ltq-btn ltq-btn--primary" data-lt-state-option="erfolg"><svg class="ltq-icon" aria-hidden="true"><use href="#i-layer-group"/></svg>Mit Vorlage beginnen</button>
+              <button type="button" class="ltq-btn ltq-btn--secondary" data-ltq-dialog-open="dlg-templates">Leeren Abschnitt anlegen</button>
+              <button type="button" class="ltq-btn ltq-btn--secondary" data-ltq-dialog-open="dlg-draft" data-lv-ext-when="an limit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-sitemap"/></svg>Gliederung vorschlagen lassen<span class="ltq-badge ltq-badge--info">KI</span></button>
+            </div>
+          </form>
+        </section>
+
+        <div class="ltq-stack ltq-stack--lg" data-lt-unless="laden leer">
+          <section class="ltq-section" id="s0" data-lt-item data-hidden="false" aria-labelledby="s0-t">
+            <div class="ltq-section__head">
+              <span class="ltq-drag-handle" aria-hidden="true"></span>
+              <div class="ltq-section__titles">
+                <h2 class="ltq-section__title"><button type="button" class="ltq-section__toggle" data-ltq-disclosure aria-expanded="true" aria-controls="s0-body"><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="s0-t" data-lt-title>Allgemeines</span></button></h2>
+                <p class="ltq-section__meta"><span data-lt-count>3 Aktivitäten</span><span class="ltq-badge" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-section__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-edit-title aria-label="Titel von Abschnitt Allgemeines bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="s0-mb" data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="s0-menu" aria-label="Weitere Aktionen für Abschnitt Allgemeines"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="s0-menu" role="menu" aria-labelledby="s0-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg>Zusammenfassung bearbeiten</a>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-lock"/></svg>Voraussetzungen festlegen</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Abschnitt duplizieren</button>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ltq-section__body" id="s0-body">
+              <p class="ltq-section__summary">Organisatorisches, Ankündigungen und Sprechstunde für das ganze Semester.</p>
+              <ol class="ltq-cm-list" data-lt-cm-list aria-label="Aktivitäten in Allgemeines">
+            <li class="ltq-cm" id="cm-01" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Ankündigungen verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-01-sel"><span class="ltq-visually-hidden">Ankündigungen auswählen</span></label>
+              <span class="ltq-cm__lead ltq-cm__lead--talk" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-comment"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Ankündigungen</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Ankündigungen bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Forum</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-bell"/></svg>Nur Lehrende schreiben</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-users"/></svg>alle 142 abonniert</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Ankündigungen für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-01-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-01-menu" aria-label="Weitere Aktionen für Ankündigungen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-01-menu" role="menu" aria-labelledby="cm-01-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="ltq-cm" id="cm-02" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Modulhandbuch WA-101 verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-02-sel"><span class="ltq-visually-hidden">Modulhandbuch WA-101 auswählen</span></label>
+              <span class="ltq-cm__lead" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-paperclip"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Modulhandbuch WA-101</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Modulhandbuch WA-101 bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Datei</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-file-lines"/></svg>PDF, 420 KB</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Modulhandbuch WA-101 für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-02-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-02-menu" aria-label="Weitere Aktionen für Modulhandbuch WA-101"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-02-menu" role="menu" aria-labelledby="cm-02-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="ltq-cm" id="cm-03" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Offene Sprechstunde verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-03-sel"><span class="ltq-visually-hidden">Offene Sprechstunde auswählen</span></label>
+              <span class="ltq-cm__lead ltq-cm__lead--talk" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-video"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Offene Sprechstunde</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Offene Sprechstunde bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Videokonferenz</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-calendar"/></svg>donnerstags, 14:00 Uhr</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Offene Sprechstunde für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-03-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-03-menu" aria-label="Weitere Aktionen für Offene Sprechstunde"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-03-menu" role="menu" aria-labelledby="cm-03-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+              </ol>
+              <button type="button" class="ltq-add-btn" data-lt-add-to="s0" data-ltq-dialog-open="dlg-chooser"><svg class="ltq-icon" aria-hidden="true"><use href="#i-plus"/></svg>Aktivität oder Material hinzufügen</button>
+            </div>
+          </section>
+          <div class="ltq-stack ltq-stack--lg" data-lt-section-list>
+          <section class="ltq-section" id="s1" data-lt-item data-hidden="false" aria-labelledby="s1-t">
+            <div class="ltq-section__head">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Abschnitt Woche 1: Orientierung und Themenfindung verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <div class="ltq-section__titles">
+                <h2 class="ltq-section__title"><button type="button" class="ltq-section__toggle" data-ltq-disclosure aria-expanded="true" aria-controls="s1-body"><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="s1-t" data-lt-title>Woche 1: Orientierung und Themenfindung</span></button></h2>
+                <p class="ltq-section__meta"><span data-lt-count>4 Aktivitäten</span><span class="ltq-badge" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-section__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-edit-title aria-label="Titel von Abschnitt Woche 1: Orientierung und Themenfindung bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-visibility aria-label="Abschnitt Woche 1: Orientierung und Themenfindung für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="s1-mb" data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="s1-menu" aria-label="Weitere Aktionen für Abschnitt Woche 1: Orientierung und Themenfindung"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="s1-menu" role="menu" aria-labelledby="s1-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg>Zusammenfassung bearbeiten</a>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-lock"/></svg>Voraussetzungen festlegen</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Abschnitt duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>Abschnitt in den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ltq-section__body" id="s1-body">
+              <p class="ltq-section__summary">Aus einem Interesse wird eine bearbeitbare Forschungsfrage.</p>
+              <ol class="ltq-cm-list" data-lt-cm-list aria-label="Aktivitäten in Woche 1: Orientierung und Themenfindung">
+            <li class="ltq-cm" id="cm-11" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Was ist eine gute Forschungsfrage? verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-11-sel"><span class="ltq-visually-hidden">Was ist eine gute Forschungsfrage? auswählen</span></label>
+              <span class="ltq-cm__lead ltq-cm__lead--media" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-play"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Was ist eine gute Forschungsfrage?</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Was ist eine gute Forschungsfrage? bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Video</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-clock"/></svg>12 Min.</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check-r"/></svg>Abschluss: ansehen</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Was ist eine gute Forschungsfrage? für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-11-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-11-menu" aria-label="Weitere Aktionen für Was ist eine gute Forschungsfrage?"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-11-menu" role="menu" aria-labelledby="cm-11-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="ltq-cm" id="cm-12" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Leitfaden Themenfindung verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-12-sel"><span class="ltq-visually-hidden">Leitfaden Themenfindung auswählen</span></label>
+              <span class="ltq-cm__lead" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-file-lines"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Leitfaden Themenfindung</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Leitfaden Themenfindung bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Textseite</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-clock"/></svg>Lesezeit 8 Min.</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Leitfaden Themenfindung für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-12-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-12-menu" aria-label="Weitere Aktionen für Leitfaden Themenfindung"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-12-menu" role="menu" aria-labelledby="cm-12-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="ltq-cm" id="cm-13" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Themenbörse: Ideen teilen und Feedback geben verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-13-sel"><span class="ltq-visually-hidden">Themenbörse: Ideen teilen und Feedback geben auswählen</span></label>
+              <span class="ltq-cm__lead ltq-cm__lead--talk" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-comment"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Themenbörse: Ideen teilen und Feedback geben</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Themenbörse: Ideen teilen und Feedback geben bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Forum</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check-r"/></svg>Abschluss: 1 Beitrag, 2 Antworten</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Themenbörse: Ideen teilen und Feedback geben für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-13-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-13-menu" aria-label="Weitere Aktionen für Themenbörse: Ideen teilen und Feedback geben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-13-menu" role="menu" aria-labelledby="cm-13-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="ltq-cm" id="cm-14" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Selbsttest: Thema oder Forschungsfrage? verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-14-sel"><span class="ltq-visually-hidden">Selbsttest: Thema oder Forschungsfrage? auswählen</span></label>
+              <span class="ltq-cm__lead ltq-cm__lead--assess" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-list-check"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Selbsttest: Thema oder Forschungsfrage?</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Selbsttest: Thema oder Forschungsfrage? bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Test</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-list-check"/></svg>6 Fragen</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check-r"/></svg>beliebig viele Versuche</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Selbsttest: Thema oder Forschungsfrage? für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-14-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-14-menu" aria-label="Weitere Aktionen für Selbsttest: Thema oder Forschungsfrage?"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-14-menu" role="menu" aria-labelledby="cm-14-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+              </ol>
+              <button type="button" class="ltq-add-btn" data-lt-add-to="s1" data-ltq-dialog-open="dlg-chooser"><svg class="ltq-icon" aria-hidden="true"><use href="#i-plus"/></svg>Aktivität oder Material hinzufügen</button>
+            </div>
+          </section>
+          <section class="ltq-section" id="s2" data-lt-item data-hidden="false" aria-labelledby="s2-t">
+            <div class="ltq-section__head">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Abschnitt Woche 2: Literaturrecherche verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <div class="ltq-section__titles">
+                <h2 class="ltq-section__title"><button type="button" class="ltq-section__toggle" data-ltq-disclosure aria-expanded="true" aria-controls="s2-body"><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="s2-t" data-lt-title>Woche 2: Literaturrecherche</span></button></h2>
+                <p class="ltq-section__meta"><span data-lt-count>4 Aktivitäten</span><span class="ltq-badge" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-section__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-edit-title aria-label="Titel von Abschnitt Woche 2: Literaturrecherche bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-visibility aria-label="Abschnitt Woche 2: Literaturrecherche für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="s2-mb" data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="s2-menu" aria-label="Weitere Aktionen für Abschnitt Woche 2: Literaturrecherche"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="s2-menu" role="menu" aria-labelledby="s2-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg>Zusammenfassung bearbeiten</a>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-lock"/></svg>Voraussetzungen festlegen</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Abschnitt duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>Abschnitt in den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ltq-section__body" id="s2-body">
+              <p class="ltq-section__summary">Suchstrategien in Fachdatenbanken planen und dokumentieren.</p>
+              <ol class="ltq-cm-list" data-lt-cm-list aria-label="Aktivitäten in Woche 2: Literaturrecherche">
+            <li class="ltq-cm" id="cm-21" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Recherchestrategien in Fachdatenbanken verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-21-sel"><span class="ltq-visually-hidden">Recherchestrategien in Fachdatenbanken auswählen</span></label>
+              <span class="ltq-cm__lead" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-file-lines"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Recherchestrategien in Fachdatenbanken</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Recherchestrategien in Fachdatenbanken bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Textseite</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-clock"/></svg>Lesezeit 15 Min.</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Recherchestrategien in Fachdatenbanken für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-21-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-21-menu" aria-label="Weitere Aktionen für Recherchestrategien in Fachdatenbanken"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-21-menu" role="menu" aria-labelledby="cm-21-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="ltq-cm" id="cm-22" data-lt-item data-hidden="true">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Boolesche Operatoren üben verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-22-sel"><span class="ltq-visually-hidden">Boolesche Operatoren üben auswählen</span></label>
+              <span class="ltq-cm__lead ltq-cm__lead--media" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Boolesche Operatoren üben</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Boolesche Operatoren üben bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>H5P</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-clock"/></svg>10 Min.</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check-r"/></svg>Abschluss: 80 % richtig</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Boolesche Operatoren üben für Lernende anzeigen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on" hidden><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off"><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-22-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-22-menu" aria-label="Weitere Aktionen für Boolesche Operatoren üben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-22-menu" role="menu" aria-labelledby="cm-22-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="ltq-cm" id="cm-23" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Vorlage Suchprotokoll verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-23-sel"><span class="ltq-visually-hidden">Vorlage Suchprotokoll auswählen</span></label>
+              <span class="ltq-cm__lead" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-paperclip"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Vorlage Suchprotokoll</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Vorlage Suchprotokoll bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Datei</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-file-lines"/></svg>DOCX, 38 KB</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Vorlage Suchprotokoll für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-23-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-23-menu" aria-label="Weitere Aktionen für Vorlage Suchprotokoll"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-23-menu" role="menu" aria-labelledby="cm-23-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="ltq-cm" id="cm-24" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Suchprotokoll verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-24-sel"><span class="ltq-visually-hidden">Suchprotokoll auswählen</span></label>
+              <span class="ltq-cm__lead ltq-cm__lead--assess" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-clipboard-check"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Suchprotokoll</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Suchprotokoll bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Aufgabe</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-calendar"/></svg>Fällig 3. November 2026, 23:59</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-inbox"/></svg>38 von 42 abgegeben</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Suchprotokoll für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-24-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-24-menu" aria-label="Weitere Aktionen für Suchprotokoll"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-24-menu" role="menu" aria-labelledby="cm-24-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+              </ol>
+              <button type="button" class="ltq-add-btn" data-lt-add-to="s2" data-ltq-dialog-open="dlg-chooser"><svg class="ltq-icon" aria-hidden="true"><use href="#i-plus"/></svg>Aktivität oder Material hinzufügen</button>
+            </div>
+          </section>
+          <section class="ltq-section" id="s3" data-lt-item data-hidden="false" aria-labelledby="s3-t">
+            <div class="ltq-section__head">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Abschnitt Woche 3: Zitieren und Belegen verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <div class="ltq-section__titles">
+                <h2 class="ltq-section__title"><button type="button" class="ltq-section__toggle" data-ltq-disclosure aria-expanded="false" aria-controls="s3-body"><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="s3-t" data-lt-title>Woche 3: Zitieren und Belegen</span></button></h2>
+                <p class="ltq-section__meta"><span data-lt-count>3 Aktivitäten</span><span class="ltq-badge" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-section__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-edit-title aria-label="Titel von Abschnitt Woche 3: Zitieren und Belegen bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-visibility aria-label="Abschnitt Woche 3: Zitieren und Belegen für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="s3-mb" data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="s3-menu" aria-label="Weitere Aktionen für Abschnitt Woche 3: Zitieren und Belegen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="s3-menu" role="menu" aria-labelledby="s3-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg>Zusammenfassung bearbeiten</a>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-lock"/></svg>Voraussetzungen festlegen</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Abschnitt duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>Abschnitt in den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ltq-section__body" id="s3-body" hidden>
+              <p class="ltq-section__summary">Zitierstile sicher anwenden, Plagiate vermeiden.</p>
+              <ol class="ltq-cm-list" data-lt-cm-list aria-label="Aktivitäten in Woche 3: Zitieren und Belegen">
+            <li class="ltq-cm" id="cm-31" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Zitierstile im Vergleich: APA und Harvard verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-31-sel"><span class="ltq-visually-hidden">Zitierstile im Vergleich: APA und Harvard auswählen</span></label>
+              <span class="ltq-cm__lead ltq-cm__lead--media" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-play"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Zitierstile im Vergleich: APA und Harvard</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Zitierstile im Vergleich: APA und Harvard bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Video</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-clock"/></svg>9 Min.</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Zitierstile im Vergleich: APA und Harvard für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-31-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-31-menu" aria-label="Weitere Aktionen für Zitierstile im Vergleich: APA und Harvard"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-31-menu" role="menu" aria-labelledby="cm-31-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="ltq-cm" id="cm-32" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Begriffe des wissenschaftlichen Arbeitens verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-32-sel"><span class="ltq-visually-hidden">Begriffe des wissenschaftlichen Arbeitens auswählen</span></label>
+              <span class="ltq-cm__lead" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-book-open"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Begriffe des wissenschaftlichen Arbeitens</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Begriffe des wissenschaftlichen Arbeitens bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Glossar</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-book-open"/></svg>64 Einträge</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Begriffe des wissenschaftlichen Arbeitens für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-32-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-32-menu" aria-label="Weitere Aktionen für Begriffe des wissenschaftlichen Arbeitens"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-32-menu" role="menu" aria-labelledby="cm-32-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="ltq-cm" id="cm-33" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Plagiat oder korrekt belegt? 8 Fälle verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-33-sel"><span class="ltq-visually-hidden">Plagiat oder korrekt belegt? 8 Fälle auswählen</span></label>
+              <span class="ltq-cm__lead ltq-cm__lead--assess" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-list-check"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Plagiat oder korrekt belegt? 8 Fälle</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Plagiat oder korrekt belegt? 8 Fälle bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Test</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-list-check"/></svg>8 Fragen</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Plagiat oder korrekt belegt? 8 Fälle für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-33-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-33-menu" aria-label="Weitere Aktionen für Plagiat oder korrekt belegt? 8 Fälle"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-33-menu" role="menu" aria-labelledby="cm-33-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+              </ol>
+              <button type="button" class="ltq-add-btn" data-lt-add-to="s3" data-ltq-dialog-open="dlg-chooser"><svg class="ltq-icon" aria-hidden="true"><use href="#i-plus"/></svg>Aktivität oder Material hinzufügen</button>
+            </div>
+          </section>
+          <section class="ltq-section" id="s4" data-lt-item data-hidden="false" aria-labelledby="s4-t">
+            <div class="ltq-section__head">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Abschnitt Woche 4: Exposé schreiben verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <div class="ltq-section__titles">
+                <h2 class="ltq-section__title"><button type="button" class="ltq-section__toggle" data-ltq-disclosure aria-expanded="true" aria-controls="s4-body"><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="s4-t" data-lt-title>Woche 4: Exposé schreiben</span></button></h2>
+                <p class="ltq-section__meta"><span data-lt-count>2 Aktivitäten</span><span class="ltq-badge" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-section__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-edit-title aria-label="Titel von Abschnitt Woche 4: Exposé schreiben bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-visibility aria-label="Abschnitt Woche 4: Exposé schreiben für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="s4-mb" data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="s4-menu" aria-label="Weitere Aktionen für Abschnitt Woche 4: Exposé schreiben"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="s4-menu" role="menu" aria-labelledby="s4-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg>Zusammenfassung bearbeiten</a>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-lock"/></svg>Voraussetzungen festlegen</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Abschnitt duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>Abschnitt in den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ltq-section__body" id="s4-body">
+              <p class="ltq-section__summary">Vom Thema zum Exposé: Fragestellung, Methode, Gliederung, Zeitplan.</p>
+              <ol class="ltq-cm-list" data-lt-cm-list aria-label="Aktivitäten in Woche 4: Exposé schreiben">
+            <li class="ltq-cm" id="cm-41" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Exposé zur Hausarbeit verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-41-sel"><span class="ltq-visually-hidden">Exposé zur Hausarbeit auswählen</span></label>
+              <span class="ltq-cm__lead ltq-cm__lead--assess" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-clipboard-check"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Exposé zur Hausarbeit</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Exposé zur Hausarbeit bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Aufgabe</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-calendar"/></svg>Fällig 10. November 2026, 23:59</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-inbox"/></svg>20 zu bewerten</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Exposé zur Hausarbeit für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-41-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-41-menu" aria-label="Weitere Aktionen für Exposé zur Hausarbeit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-41-menu" role="menu" aria-labelledby="cm-41-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="ltq-cm" id="cm-42" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Peer-Feedback zum Exposé verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-42-sel"><span class="ltq-visually-hidden">Peer-Feedback zum Exposé auswählen</span></label>
+              <span class="ltq-cm__lead ltq-cm__lead--assess" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Peer-Feedback zum Exposé</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Peer-Feedback zum Exposé bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Gegenseitige Beurteilung</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-clock"/></svg>Phase: Einreichung bis 12. November</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Peer-Feedback zum Exposé für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-42-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-42-menu" aria-label="Weitere Aktionen für Peer-Feedback zum Exposé"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-42-menu" role="menu" aria-labelledby="cm-42-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+              </ol>
+              <button type="button" class="ltq-add-btn" data-lt-add-to="s4" data-ltq-dialog-open="dlg-chooser"><svg class="ltq-icon" aria-hidden="true"><use href="#i-plus"/></svg>Aktivität oder Material hinzufügen</button>
+            </div>
+          </section>
+          <section class="ltq-section" id="ks-1" aria-labelledby="ks-1-t" data-lv-draft-target="1" hidden>
+            <div class="ltq-section__head">
+              <span class="ltq-drag-handle" aria-hidden="true"></span>
+              <div class="ltq-section__titles">
+                <h2 class="ltq-section__title"><button type="button" class="ltq-section__toggle" data-ltq-disclosure aria-expanded="true" aria-controls="ks-1-body"><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="ks-1-t" data-lv-draft-title>Woche 5: Wissenschaftlich schreiben</span></button></h2>
+                <p class="ltq-section__meta"><span>0 Aktivitäten</span><span class="ltq-badge"><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span><span class="ltq-provenance"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-info"/></svg>Mit KI erstellt, von Kursautorin geprüft am 30.11.2026</span></p>
+              </div>
+            </div>
+            <div class="ltq-section__body" id="ks-1-body">
+              <p class="ltq-section__summary">Aufbau einer Hausarbeit, Argumentationslinie, Absatzlogik und wissenschaftlicher Stil.</p>
+              <button type="button" class="ltq-add-btn" data-ltq-dialog-open="dlg-chooser"><svg class="ltq-icon" aria-hidden="true"><use href="#i-plus"/></svg>Aktivität oder Material hinzufügen</button>
+            </div>
+          </section>
+          <section class="ltq-section" id="ks-2" aria-labelledby="ks-2-t" data-lv-draft-target="2" hidden>
+            <div class="ltq-section__head">
+              <span class="ltq-drag-handle" aria-hidden="true"></span>
+              <div class="ltq-section__titles">
+                <h2 class="ltq-section__title"><button type="button" class="ltq-section__toggle" data-ltq-disclosure aria-expanded="true" aria-controls="ks-2-body"><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="ks-2-t" data-lv-draft-title>Woche 6: Peer-Feedback zum Exposé</span></button></h2>
+                <p class="ltq-section__meta"><span>0 Aktivitäten</span><span class="ltq-badge"><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span><span class="ltq-provenance"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-info"/></svg>Mit KI erstellt, von Kursautorin geprüft am 30.11.2026</span></p>
+              </div>
+            </div>
+            <div class="ltq-section__body" id="ks-2-body">
+              <p class="ltq-section__summary">Gegenseitiges Feedback mit einem Raster, danach Überarbeitung des eigenen Exposés.</p>
+              <button type="button" class="ltq-add-btn" data-ltq-dialog-open="dlg-chooser"><svg class="ltq-icon" aria-hidden="true"><use href="#i-plus"/></svg>Aktivität oder Material hinzufügen</button>
+            </div>
+          </section>
+          <section class="ltq-section" id="ks-3" aria-labelledby="ks-3-t" data-lv-draft-target="3" hidden>
+            <div class="ltq-section__head">
+              <span class="ltq-drag-handle" aria-hidden="true"></span>
+              <div class="ltq-section__titles">
+                <h2 class="ltq-section__title"><button type="button" class="ltq-section__toggle" data-ltq-disclosure aria-expanded="true" aria-controls="ks-3-body"><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="ks-3-t" data-lv-draft-title>Woche 7: Ergebnisse präsentieren</span></button></h2>
+                <p class="ltq-section__meta"><span>0 Aktivitäten</span><span class="ltq-badge"><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span><span class="ltq-provenance"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-info"/></svg>Mit KI erstellt, von Kursautorin geprüft am 30.11.2026</span></p>
+              </div>
+            </div>
+            <div class="ltq-section__body" id="ks-3-body">
+              <p class="ltq-section__summary">Kurzvortrag mit Folien, Fragen aus der Gruppe beantworten, Rückmeldung einholen.</p>
+              <button type="button" class="ltq-add-btn" data-ltq-dialog-open="dlg-chooser"><svg class="ltq-icon" aria-hidden="true"><use href="#i-plus"/></svg>Aktivität oder Material hinzufügen</button>
+            </div>
+          </section>
+          <section class="ltq-section" id="ks-4" aria-labelledby="ks-4-t" data-lv-draft-target="4" hidden>
+            <div class="ltq-section__head">
+              <span class="ltq-drag-handle" aria-hidden="true"></span>
+              <div class="ltq-section__titles">
+                <h2 class="ltq-section__title"><button type="button" class="ltq-section__toggle" data-ltq-disclosure aria-expanded="true" aria-controls="ks-4-body"><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="ks-4-t" data-lv-draft-title>Recherche in Fachdatenbanken</span></button></h2>
+                <p class="ltq-section__meta"><span>0 Aktivitäten</span><span class="ltq-badge"><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span><span class="ltq-provenance"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-info"/></svg>Mit KI erstellt, von Kursautorin geprüft am 30.11.2026</span></p>
+              </div>
+            </div>
+            <div class="ltq-section__body" id="ks-4-body">
+              <p class="ltq-section__summary">Suchstrategien, Schlagwörter und Filter in Fachdatenbanken der Sozialwissenschaften.</p>
+              <button type="button" class="ltq-add-btn" data-ltq-dialog-open="dlg-chooser"><svg class="ltq-icon" aria-hidden="true"><use href="#i-plus"/></svg>Aktivität oder Material hinzufügen</button>
+            </div>
+          </section>
+          <section class="ltq-section" id="ks-5" aria-labelledby="ks-5-t" data-lv-draft-target="5" hidden>
+            <div class="ltq-section__head">
+              <span class="ltq-drag-handle" aria-hidden="true"></span>
+              <div class="ltq-section__titles">
+                <h2 class="ltq-section__title"><button type="button" class="ltq-section__toggle" data-ltq-disclosure aria-expanded="true" aria-controls="ks-5-body"><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="ks-5-t" data-lv-draft-title>Richtig zitieren nach APA</span></button></h2>
+                <p class="ltq-section__meta"><span>0 Aktivitäten</span><span class="ltq-badge"><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span><span class="ltq-provenance"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-info"/></svg>Mit KI erstellt, von Kursautorin geprüft am 30.11.2026</span></p>
+              </div>
+            </div>
+            <div class="ltq-section__body" id="ks-5-body">
+              <p class="ltq-section__summary">Direkte und indirekte Zitate, Literaturverzeichnis, typische Fehler.</p>
+              <button type="button" class="ltq-add-btn" data-ltq-dialog-open="dlg-chooser"><svg class="ltq-icon" aria-hidden="true"><use href="#i-plus"/></svg>Aktivität oder Material hinzufügen</button>
+            </div>
+          </section>
+          <section class="ltq-section" id="s5" data-lt-item data-hidden="true" aria-labelledby="s5-t">
+            <div class="ltq-section__head">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Abschnitt Prüfungsphase: Hausarbeit verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <div class="ltq-section__titles">
+                <h2 class="ltq-section__title"><button type="button" class="ltq-section__toggle" data-ltq-disclosure aria-expanded="true" aria-controls="s5-body"><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="s5-t" data-lt-title>Prüfungsphase: Hausarbeit</span></button></h2>
+                <p class="ltq-section__meta"><span data-lt-count>1 Aktivität</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-section__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-edit-title aria-label="Titel von Abschnitt Prüfungsphase: Hausarbeit bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-visibility aria-label="Abschnitt Prüfungsphase: Hausarbeit für Lernende anzeigen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on" hidden><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off"><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="s5-mb" data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="s5-menu" aria-label="Weitere Aktionen für Abschnitt Prüfungsphase: Hausarbeit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="s5-menu" role="menu" aria-labelledby="s5-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg>Zusammenfassung bearbeiten</a>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-lock"/></svg>Voraussetzungen festlegen</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Abschnitt duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>Abschnitt in den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ltq-section__body" id="s5-body">
+              <p class="ltq-section__summary">Wird nach der Exposé-Phase freigegeben.</p>
+              <ol class="ltq-cm-list" data-lt-cm-list aria-label="Aktivitäten in Prüfungsphase: Hausarbeit">
+            <li class="ltq-cm" id="cm-51" data-lt-item data-hidden="true">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Hausarbeit (Prüfungsleistung) verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-51-sel"><span class="ltq-visually-hidden">Hausarbeit (Prüfungsleistung) auswählen</span></label>
+              <span class="ltq-cm__lead ltq-cm__lead--assess" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-clipboard-check"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Hausarbeit (Prüfungsleistung)</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Hausarbeit (Prüfungsleistung) bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Aufgabe</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-calendar"/></svg>Fällig 15. Februar 2027, 23:59</span><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-lock"/></svg>Voraussetzung: Exposé bestanden</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Hausarbeit (Prüfungsleistung) für Lernende anzeigen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on" hidden><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off"><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-51-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-51-menu" aria-label="Weitere Aktionen für Hausarbeit (Prüfungsleistung)"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-51-menu" role="menu" aria-labelledby="cm-51-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+              </ol>
+              <button type="button" class="ltq-add-btn" data-lt-add-to="s5" data-ltq-dialog-open="dlg-chooser"><svg class="ltq-icon" aria-hidden="true"><use href="#i-plus"/></svg>Aktivität oder Material hinzufügen</button>
+            </div>
+          </section>
+          </div>
+          <button type="button" class="ltq-add-btn" data-ltq-dialog-open="dlg-templates"><svg class="ltq-icon" aria-hidden="true"><use href="#i-plus"/></svg>Abschnitt hinzufügen oder aus Vorlage einfügen</button>
+        </div>
+
+        <div class="ltq-bulkbar" data-lt-bulkbar role="region" aria-label="Aktionen für ausgewählte Aktivitäten" hidden>
+          <p class="ltq-bulkbar__count" data-lt-bulk-count role="status">0 Aktivitäten ausgewählt</p>
+          <button type="button" class="ltq-btn ltq-btn--ghost ltq-btn--sm" data-lt-bulk-action data-lt-bulk-hide disabled><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verbergen</button>
+          <button type="button" class="ltq-btn ltq-btn--ghost ltq-btn--sm" data-lt-bulk-action data-lt-move-open data-ltq-dialog-open="dlg-move" disabled><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben</button>
+          <button type="button" class="ltq-btn ltq-btn--ghost ltq-btn--sm" data-lt-bulk-action data-lt-delete-open data-ltq-dialog-open="dlg-delete" disabled><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>Löschen</button>
+          <button type="button" class="ltq-btn ltq-btn--ghost ltq-btn--sm" data-lt-bulk-action data-lt-bulk-clear disabled>Auswahl aufheben</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="ltq-statebar">
+    <div class="ltq-statebar__inner">
+      <span id="statebar-label"><strong>Zustand im Prototyp</strong></span>
+      <div class="ltq-segmented" role="group" aria-labelledby="statebar-label">
+        <button type="button" class="ltq-segmented__btn" data-lt-state-option="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="ltq-segmented__btn" data-lt-state-option="leer" aria-pressed="false">Leer</button>
+        <button type="button" class="ltq-segmented__btn" data-lt-state-option="laden" aria-pressed="false">Laden</button>
+        <button type="button" class="ltq-segmented__btn" data-lt-state-option="fehler" aria-pressed="false">Fehler</button>
+        <button type="button" class="ltq-segmented__btn" data-lt-state-option="erfolg" aria-pressed="false">Erfolg</button>
+      </div>
+      <span id="ext-label"><strong>KI-Paket</strong></span>
+      <div class="ltq-segmented" role="group" aria-labelledby="ext-label">
+        <button type="button" class="ltq-segmented__btn" data-lv-ext-option="ohne" aria-pressed="false">Nicht installiert</button>
+        <button type="button" class="ltq-segmented__btn" data-lv-ext-option="aus" aria-pressed="false">Installiert, nicht freigegeben</button>
+        <button type="button" class="ltq-segmented__btn" data-lv-ext-option="an" aria-pressed="true">Freigegeben</button>
+        <button type="button" class="ltq-segmented__btn" data-lv-ext-option="limit" aria-pressed="false">Kontingent erschöpft</button>
+      </div>
+      <p class="ltq-statebar__note">Im Zustand „Fehler“ schlagen Verschieben und Umbenennen fehl, die Eingabe bleibt erhalten. Ohne KI-Paket und ohne Freigabe gibt es keinen Button, kein Symbol und keinen leeren Bereich: die Seite entspricht dann genau Screen 05. Im Zustand „Fehler“ scheitert auch der Entwurf. Direkt aufrufbar mit ?zustand=leer&amp;paket=ohne.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Gliederungsvorschlag: Beitrag des KI-Pakets über den neutralen Erweiterungspunkt course_edit_tools.
+     Ohne Paket oder ohne Freigabe wird weder dieser Dialog noch der Auslöser ausgegeben. -->
+<dialog class="ltq-dialog ltq-dialog--lg" id="dlg-draft" aria-labelledby="draft-h" data-lv-ext-when="an limit">
+  <div class="ltq-dialog__header">
+    <h2 id="draft-h">Gliederungsvorschlag <span class="ltq-badge ltq-badge--info">KI-Funktion</span></h2>
+    <button type="button" class="ltq-icon-btn" data-ltq-dialog-close aria-label="Dialog schließen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-xmark"/></svg></button>
+  </div>
+  <div class="ltq-dialog__body ltq-stack">
+    <div class="ltq-stack" data-lv-draft-show="eingabe">
+      <p>Aus Titel, Zielgruppe und Lernzielen entsteht ein Entwurf. Sie prüfen und bearbeiten ihn; angelegt wird nur, was Sie übernehmen.</p>
+      <div class="ltq-alert ltq-alert--warning" role="alert" data-lv-ext-when="limit">
+        <svg class="ltq-icon" aria-hidden="true"><use href="#i-gauge"/></svg>
+        <div class="ltq-alert__content"><p class="ltq-alert__title">Kontingent erschöpft</p><p>Diese Funktion steht ab 1. Dezember wieder zur Verfügung. Es wurde keine Anfrage gesendet. Alle anderen Funktionen des Kurseditors arbeiten normal.</p></div>
+      </div>
+      <div class="ltq-field">
+        <label class="ltq-field__label" for="draft-course">Titel der Schulung</label>
+        <input class="ltq-input" id="draft-course" type="text" value="Einführung in das wissenschaftliche Arbeiten" readonly>
+      </div>
+      <div class="ltq-field">
+        <label class="ltq-field__label" for="draft-audience">Zielgruppe</label>
+        <input class="ltq-input" id="draft-audience" type="text" value="Erstsemester im Bachelor Sozialwissenschaften">
+      </div>
+      <fieldset class="ltq-fieldset">
+        <legend>Lernziele<span class="ltq-field__opt">mindestens eines</span></legend>
+        <div class="ltq-field"><label class="ltq-field__label" for="draft-goal-1">Lernziel 1</label><input class="ltq-input" id="draft-goal-1" type="text" value="Eine Forschungsfrage eingrenzen und begründen" data-lv-draft-goal aria-describedby="e-draft-goals"></div>
+        <div class="ltq-field"><label class="ltq-field__label" for="draft-goal-2">Lernziel 2</label><input class="ltq-input" id="draft-goal-2" type="text" value="Quellen recherchieren, bewerten und korrekt belegen" data-lv-draft-goal></div>
+        <div class="ltq-field"><label class="ltq-field__label" for="draft-goal-3">Lernziel 3</label><input class="ltq-input" id="draft-goal-3" type="text" value="Ein Exposé mit Gliederung und Zeitplan verfassen" data-lv-draft-goal></div>
+        <p class="ltq-field__error" id="e-draft-goals" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg>Bitte geben Sie mindestens ein Lernziel ein.</p>
+      </fieldset>
+      <div class="ltq-card ltq-card--sunken ltq-card--flat">
+        <div class="ltq-card__body ltq-stack ltq-stack--xs">
+          <p class="ltq-small"><strong>Was gesendet wird</strong></p>
+          <dl class="ltq-deflist">
+            <dt>Gesendet</dt><dd>Titel, Zielgruppe, Lernziele, vorhandene Abschnittstitel</dd>
+            <dt>Nie gesendet</dt><dd>Namen, E-Mail-Adressen, Teilnehmende, Abgaben, Noten</dd>
+            <dt>Verarbeitung</dt><dd>Learnteq-Gateway, Frankfurt am Main, kein Training mit Ihren Daten</dd>
+          </dl>
+          <div class="ltq-quota">
+            <div class="ltq-quota__row"><span id="draft-quota-l">Ihr Kontingent im November</span><strong data-lv-ext-when="an">3.160 von 5.000 Token frei</strong><strong data-lv-ext-when="limit">0 Token frei</strong></div>
+            <meter min="0" max="5000" low="4000" high="4750" optimum="0" value="1840" aria-labelledby="draft-quota-l" aria-valuetext="1.840 von 5.000 Token verbraucht" data-lv-ext-when="an"></meter>
+            <meter min="0" max="5000" low="4000" high="4750" optimum="0" value="5000" aria-labelledby="draft-quota-l" aria-valuetext="Kontingent erschöpft" data-lv-ext-when="limit"></meter>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ltq-cluster" role="status" data-lv-draft-show="laeuft" hidden>
+      <span class="ltq-spinner" aria-hidden="true"></span>
+      <span>Entwurf wird erstellt. Anfrage an Learnteq-Gateway (DE), etwa 10 Sekunden.</span>
+    </div>
+
+    <div class="ltq-draft" data-lv-draft-show="ergebnis" hidden>
+      <div class="ltq-draft__head">
+        <h3 id="draft-result-h" tabindex="-1">Entwurf mit 5 Abschnitten</h3>
+        <span class="ltq-provenance"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-info"/></svg>KI-Entwurf, noch nicht geprüft</span>
+      </div>
+      <p class="ltq-small">3 Abschnitte sind neu und vorausgewählt. 2 ähneln vorhandenen Abschnitten und sind abgewählt. Bearbeiten Sie Titel und Beschreibung nach Bedarf; übernommene Abschnitte bleiben für Lernende verborgen, bis Sie sie freigeben.</p>
+      <ol class="ltq-draft__list" aria-label="Vorgeschlagene Abschnitte">
+            <li class="ltq-draft__item">
+              <label class="ltq-check"><input type="checkbox" class="ltq-draft__take" data-lv-draft-index="1" checked><span class="ltq-visually-hidden">Abschnitt 1 übernehmen</span></label>
+              <div class="ltq-draft__fields">
+                <div class="ltq-field"><label class="ltq-field__label" for="draft-title-1">Titel von Abschnitt 1</label><input class="ltq-input" id="draft-title-1" type="text" value="Woche 5: Wissenschaftlich schreiben"></div>
+                <div class="ltq-field"><label class="ltq-field__label" for="draft-desc-1">Kurzbeschreibung</label><textarea class="ltq-textarea" id="draft-desc-1" rows="2">Aufbau einer Hausarbeit, Argumentationslinie, Absatzlogik und wissenschaftlicher Stil.</textarea></div>
+                <p class="ltq-small ltq-muted">Neu in Ihrer Gliederung.</p>
+              </div>
+            </li>
+            <li class="ltq-draft__item">
+              <label class="ltq-check"><input type="checkbox" class="ltq-draft__take" data-lv-draft-index="2" checked><span class="ltq-visually-hidden">Abschnitt 2 übernehmen</span></label>
+              <div class="ltq-draft__fields">
+                <div class="ltq-field"><label class="ltq-field__label" for="draft-title-2">Titel von Abschnitt 2</label><input class="ltq-input" id="draft-title-2" type="text" value="Woche 6: Peer-Feedback zum Exposé"></div>
+                <div class="ltq-field"><label class="ltq-field__label" for="draft-desc-2">Kurzbeschreibung</label><textarea class="ltq-textarea" id="draft-desc-2" rows="2">Gegenseitiges Feedback mit einem Raster, danach Überarbeitung des eigenen Exposés.</textarea></div>
+                <p class="ltq-small ltq-muted">Neu in Ihrer Gliederung.</p>
+              </div>
+            </li>
+            <li class="ltq-draft__item">
+              <label class="ltq-check"><input type="checkbox" class="ltq-draft__take" data-lv-draft-index="3" checked><span class="ltq-visually-hidden">Abschnitt 3 übernehmen</span></label>
+              <div class="ltq-draft__fields">
+                <div class="ltq-field"><label class="ltq-field__label" for="draft-title-3">Titel von Abschnitt 3</label><input class="ltq-input" id="draft-title-3" type="text" value="Woche 7: Ergebnisse präsentieren"></div>
+                <div class="ltq-field"><label class="ltq-field__label" for="draft-desc-3">Kurzbeschreibung</label><textarea class="ltq-textarea" id="draft-desc-3" rows="2">Kurzvortrag mit Folien, Fragen aus der Gruppe beantworten, Rückmeldung einholen.</textarea></div>
+                <p class="ltq-small ltq-muted">Neu in Ihrer Gliederung.</p>
+              </div>
+            </li>
+            <li class="ltq-draft__item">
+              <label class="ltq-check"><input type="checkbox" class="ltq-draft__take" data-lv-draft-index="4"><span class="ltq-visually-hidden">Abschnitt 4 übernehmen</span></label>
+              <div class="ltq-draft__fields">
+                <div class="ltq-field"><label class="ltq-field__label" for="draft-title-4">Titel von Abschnitt 4</label><input class="ltq-input" id="draft-title-4" type="text" value="Recherche in Fachdatenbanken"></div>
+                <div class="ltq-field"><label class="ltq-field__label" for="draft-desc-4">Kurzbeschreibung</label><textarea class="ltq-textarea" id="draft-desc-4" rows="2">Suchstrategien, Schlagwörter und Filter in Fachdatenbanken der Sozialwissenschaften.</textarea></div>
+                <p class="ltq-small ltq-muted"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg> Ähnelt dem vorhandenen Abschnitt „Woche 2: Literaturrecherche“, daher abgewählt.</p>
+              </div>
+            </li>
+            <li class="ltq-draft__item">
+              <label class="ltq-check"><input type="checkbox" class="ltq-draft__take" data-lv-draft-index="5"><span class="ltq-visually-hidden">Abschnitt 5 übernehmen</span></label>
+              <div class="ltq-draft__fields">
+                <div class="ltq-field"><label class="ltq-field__label" for="draft-title-5">Titel von Abschnitt 5</label><input class="ltq-input" id="draft-title-5" type="text" value="Richtig zitieren nach APA"></div>
+                <div class="ltq-field"><label class="ltq-field__label" for="draft-desc-5">Kurzbeschreibung</label><textarea class="ltq-textarea" id="draft-desc-5" rows="2">Direkte und indirekte Zitate, Literaturverzeichnis, typische Fehler.</textarea></div>
+                <p class="ltq-small ltq-muted"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg> Ähnelt dem vorhandenen Abschnitt „Woche 3: Zitieren und Belegen“, daher abgewählt.</p>
+              </div>
+            </li>
+      </ol>
+    </div>
+
+    <div class="ltq-alert ltq-alert--danger" data-lv-draft-show="fehler" hidden>
+      <svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg>
+      <div class="ltq-alert__content">
+        <h3 class="ltq-alert__title" id="draft-fail-h" tabindex="-1">Entwurf konnte nicht erstellt werden</h3>
+        <p>Der Provider hat nicht rechtzeitig geantwortet. Es wurde nichts angelegt und kein Kontingent verbraucht. Ihre Eingaben sind erhalten.</p>
+      </div>
+    </div>
+  </div>
+  <div class="ltq-dialog__footer">
+    <button type="button" class="ltq-btn ltq-btn--ghost" data-ltq-dialog-close data-lv-draft-show="eingabe fehler">Schließen</button>
+    <button type="button" class="ltq-btn ltq-btn--primary" data-lv-draft-generate data-lv-draft-show="eingabe" data-lv-ext-when="an"><svg class="ltq-icon" aria-hidden="true"><use href="#i-sitemap"/></svg>Entwurf erzeugen</button>
+    <button type="button" class="ltq-btn ltq-btn--secondary" data-lv-draft-back data-lv-draft-show="fehler">Erneut versuchen</button>
+    <button type="button" class="ltq-btn ltq-btn--secondary" data-lv-draft-cancel data-lv-draft-show="laeuft" hidden>Abbrechen</button>
+    <button type="button" class="ltq-btn ltq-btn--ghost" data-lv-draft-discard data-lv-draft-show="ergebnis" hidden>Verwerfen</button>
+    <button type="button" class="ltq-btn ltq-btn--secondary" data-lv-draft-back data-lv-draft-show="ergebnis" hidden>Eingaben ändern</button>
+    <button type="button" class="ltq-btn ltq-btn--primary" data-lv-draft-apply data-lv-draft-show="ergebnis" hidden><span data-lv-draft-apply-label>3 Abschnitte prüfen und übernehmen</span></button>
+  </div>
+</dialog>
+
+<!-- Aktivitätsauswahl (US-E05-003) -->
+<dialog class="ltq-dialog ltq-dialog--xl" id="dlg-chooser" aria-labelledby="chooser-h" data-ltq-dismissable>
+  <div class="ltq-dialog__header">
+    <h2 id="chooser-h">Hinzufügen zu „<span data-lt-chooser-target>Woche 2: Literaturrecherche</span>“</h2>
+    <button type="button" class="ltq-icon-btn" data-ltq-dialog-close aria-label="Schließen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-xmark"/></svg></button>
+  </div>
+  <div class="ltq-dialog__body ltq-dialog__body--plain">
+    <div class="ltq-chooser">
+      <div class="ltq-field">
+        <label class="ltq-field__label" for="chooser-search">Aktivitäten und Materialien durchsuchen</label>
+        <div class="ltq-input-group">
+          <svg class="ltq-icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input class="ltq-input" id="chooser-search" type="search" autofocus autocomplete="off" placeholder="z. B. Abgabe, Quiz, Diskussion" aria-describedby="chooser-live">
+        </div>
+        <p class="ltq-field__hint" id="chooser-live" role="status" aria-live="polite"></p>
+      </div>
+      <div class="ltq-tabs">
+        <div class="ltq-tabs__list" role="tablist" aria-label="Auswahl">
+          <button type="button" class="ltq-tabs__tab" role="tab" id="tab-empfohlen" aria-controls="panel-empfohlen" aria-selected="true">Empfohlen</button>
+          <button type="button" class="ltq-tabs__tab" role="tab" id="tab-favoriten" aria-controls="panel-favoriten" aria-selected="false">Favoriten <span class="ltq-badge">2</span></button>
+          <button type="button" class="ltq-tabs__tab" role="tab" id="tab-alle" aria-controls="panel-alle" aria-selected="false">Alle</button>
+        </div>
+        <div class="ltq-tabs__panel" role="tabpanel" id="panel-empfohlen" aria-labelledby="tab-empfohlen" tabindex="0">
+          <p class="ltq-small ltq-muted">Vom Zentrum für Lehre für Seminare empfohlen.</p>
+          <ul class="ltq-chooser__grid" role="list">
+                  <li class="ltq-chooser__cell" data-lt-search="Aufgabe Abgaben einsammeln, mit Raster bewerten und Feedback geben. Bewertung">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="Aufgabe" data-lt-icon="clipboard-check" data-lt-tone="assess">
+                      <span class="ltq-cm__lead ltq-cm__lead--assess" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-clipboard-check"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>Aufgabe</strong><span>Abgaben einsammeln, mit Raster bewerten und Feedback geben.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="Aufgabe" aria-pressed="false" aria-label="Aufgabe als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+                  <li class="ltq-chooser__cell" data-lt-search="Test Wissen prüfen oder üben, mit automatischer Auswertung. Bewertung">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="Test" data-lt-icon="list-check" data-lt-tone="assess">
+                      <span class="ltq-cm__lead ltq-cm__lead--assess" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-list-check"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>Test</strong><span>Wissen prüfen oder üben, mit automatischer Auswertung.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="Test" aria-pressed="false" aria-label="Test als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+                  <li class="ltq-chooser__cell" data-lt-search="Textseite Kurze Erklärung oder Anleitung direkt im Kurs lesen. Inhalte">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="Textseite" data-lt-icon="file-lines" data-lt-tone="">
+                      <span class="ltq-cm__lead" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-file-lines"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>Textseite</strong><span>Kurze Erklärung oder Anleitung direkt im Kurs lesen.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="Textseite" aria-pressed="false" aria-label="Textseite als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+                  <li class="ltq-chooser__cell" data-lt-search="Forum Fragen stellen, diskutieren und Ideen austauschen. Kommunikation und Zusammenarbeit">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="Forum" data-lt-icon="comment" data-lt-tone="talk">
+                      <span class="ltq-cm__lead ltq-cm__lead--talk" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-comment"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>Forum</strong><span>Fragen stellen, diskutieren und Ideen austauschen.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="Forum" aria-pressed="false" aria-label="Forum als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+          </ul>
+        </div>
+        <div class="ltq-tabs__panel" role="tabpanel" id="panel-favoriten" aria-labelledby="tab-favoriten" tabindex="0" hidden>
+          <ul class="ltq-chooser__grid" role="list">
+                  <li class="ltq-chooser__cell" data-lt-search="Datei Dokument zum Herunterladen, etwa Skript oder Vorlage. Inhalte">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="Datei" data-lt-icon="paperclip" data-lt-tone="">
+                      <span class="ltq-cm__lead" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-paperclip"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>Datei</strong><span>Dokument zum Herunterladen, etwa Skript oder Vorlage.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="Datei" aria-pressed="true" aria-label="Datei als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+                  <li class="ltq-chooser__cell" data-lt-search="Video Lernvideo aus der Mediathek der Hochschule mit Untertiteln. Inhalte">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="Video" data-lt-icon="circle-play" data-lt-tone="media">
+                      <span class="ltq-cm__lead ltq-cm__lead--media" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-play"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>Video</strong><span>Lernvideo aus der Mediathek der Hochschule mit Untertiteln.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="Video" aria-pressed="true" aria-label="Video als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+          </ul>
+        </div>
+        <div class="ltq-tabs__panel" role="tabpanel" id="panel-alle" aria-labelledby="tab-alle" tabindex="0" hidden>
+          <div class="ltq-chooser__group">
+            <h3>Bewertung</h3>
+            <ul class="ltq-chooser__grid" role="list">
+                  <li class="ltq-chooser__cell" data-lt-search="Aufgabe Abgaben einsammeln, mit Raster bewerten und Feedback geben. Bewertung">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="Aufgabe" data-lt-icon="clipboard-check" data-lt-tone="assess">
+                      <span class="ltq-cm__lead ltq-cm__lead--assess" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-clipboard-check"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>Aufgabe</strong><span>Abgaben einsammeln, mit Raster bewerten und Feedback geben.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="Aufgabe" aria-pressed="false" aria-label="Aufgabe als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+                  <li class="ltq-chooser__cell" data-lt-search="Test Wissen prüfen oder üben, mit automatischer Auswertung. Bewertung">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="Test" data-lt-icon="list-check" data-lt-tone="assess">
+                      <span class="ltq-cm__lead ltq-cm__lead--assess" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-list-check"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>Test</strong><span>Wissen prüfen oder üben, mit automatischer Auswertung.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="Test" aria-pressed="false" aria-label="Test als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+                  <li class="ltq-chooser__cell" data-lt-search="Gegenseitige Beurteilung Studierende geben sich anhand von Kriterien Feedback. Bewertung">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="Gegenseitige Beurteilung" data-lt-icon="users" data-lt-tone="assess">
+                      <span class="ltq-cm__lead ltq-cm__lead--assess" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>Gegenseitige Beurteilung</strong><span>Studierende geben sich anhand von Kriterien Feedback.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="Gegenseitige Beurteilung" aria-pressed="false" aria-label="Gegenseitige Beurteilung als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+                  <li class="ltq-chooser__cell" data-lt-search="H5P Interaktive Übungen wie Lückentext, Zuordnung oder Video mit Fragen. Bewertung">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="H5P" data-lt-icon="bolt" data-lt-tone="media">
+                      <span class="ltq-cm__lead ltq-cm__lead--media" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>H5P</strong><span>Interaktive Übungen wie Lückentext, Zuordnung oder Video mit Fragen.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="H5P" aria-pressed="false" aria-label="H5P als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+            </ul>
+          </div>
+          <div class="ltq-chooser__group">
+            <h3>Inhalte</h3>
+            <ul class="ltq-chooser__grid" role="list">
+                  <li class="ltq-chooser__cell" data-lt-search="Textseite Kurze Erklärung oder Anleitung direkt im Kurs lesen. Inhalte">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="Textseite" data-lt-icon="file-lines" data-lt-tone="">
+                      <span class="ltq-cm__lead" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-file-lines"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>Textseite</strong><span>Kurze Erklärung oder Anleitung direkt im Kurs lesen.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="Textseite" aria-pressed="false" aria-label="Textseite als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+                  <li class="ltq-chooser__cell" data-lt-search="Datei Dokument zum Herunterladen, etwa Skript oder Vorlage. Inhalte">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="Datei" data-lt-icon="paperclip" data-lt-tone="">
+                      <span class="ltq-cm__lead" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-paperclip"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>Datei</strong><span>Dokument zum Herunterladen, etwa Skript oder Vorlage.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="Datei" aria-pressed="true" aria-label="Datei als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+                  <li class="ltq-chooser__cell" data-lt-search="Video Lernvideo aus der Mediathek der Hochschule mit Untertiteln. Inhalte">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="Video" data-lt-icon="circle-play" data-lt-tone="media">
+                      <span class="ltq-cm__lead ltq-cm__lead--media" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-play"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>Video</strong><span>Lernvideo aus der Mediathek der Hochschule mit Untertiteln.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="Video" aria-pressed="true" aria-label="Video als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+                  <li class="ltq-chooser__cell" data-lt-search="Glossar Fachbegriffe gemeinsam sammeln und erklären. Inhalte">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="Glossar" data-lt-icon="book-open" data-lt-tone="">
+                      <span class="ltq-cm__lead" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-book-open"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>Glossar</strong><span>Fachbegriffe gemeinsam sammeln und erklären.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="Glossar" aria-pressed="false" aria-label="Glossar als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+            </ul>
+          </div>
+          <div class="ltq-chooser__group">
+            <h3>Kommunikation und Zusammenarbeit</h3>
+            <ul class="ltq-chooser__grid" role="list">
+                  <li class="ltq-chooser__cell" data-lt-search="Forum Fragen stellen, diskutieren und Ideen austauschen. Kommunikation und Zusammenarbeit">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="Forum" data-lt-icon="comment" data-lt-tone="talk">
+                      <span class="ltq-cm__lead ltq-cm__lead--talk" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-comment"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>Forum</strong><span>Fragen stellen, diskutieren und Ideen austauschen.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="Forum" aria-pressed="false" aria-label="Forum als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+                  <li class="ltq-chooser__cell" data-lt-search="Videokonferenz Live-Sitzung oder Sprechstunde mit Aufzeichnung. Kommunikation und Zusammenarbeit">
+                    <button type="button" class="ltq-chooser__item" data-lt-add-kind="Videokonferenz" data-lt-icon="video" data-lt-tone="talk">
+                      <span class="ltq-cm__lead ltq-cm__lead--talk" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-video"/></svg></span>
+                      <span class="ltq-chooser__text"><strong>Videokonferenz</strong><span>Live-Sitzung oder Sprechstunde mit Aufzeichnung.</span></span>
+                    </button>
+                    <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-chooser__fav" data-lt-kind="Videokonferenz" aria-pressed="false" aria-label="Videokonferenz als Favorit"><svg class="ltq-icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  </li>
+            </ul>
+          </div>
+          <div class="ltq-empty" data-lt-chooser-empty hidden>
+            <h3>Keine Treffer für „<span data-lt-chooser-query></span>“</h3>
+            <p>Prüfen Sie die Schreibweise oder suchen Sie nach einem allgemeineren Begriff wie „Abgabe“ oder „Diskussion“.</p>
+            <div class="ltq-cluster"><button type="button" class="ltq-btn ltq-btn--secondary ltq-btn--sm" data-lt-chooser-reset>Suche zurücksetzen</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ltq-dialog__footer">
+    <button type="button" class="ltq-btn ltq-btn--secondary" data-ltq-dialog-close>Abbrechen</button>
+  </div>
+</dialog>
+
+<!-- Verschieben nach (US-E05-005 AK2, AK3) -->
+<dialog class="ltq-dialog" id="dlg-move" aria-labelledby="move-h">
+  <div class="ltq-dialog__header">
+    <h2 id="move-h">Verschieben nach</h2>
+    <button type="button" class="ltq-icon-btn" data-ltq-dialog-close aria-label="Schließen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-xmark"/></svg></button>
+  </div>
+  <div class="ltq-dialog__body ltq-dialog__body--plain ltq-stack">
+    <p><span id="move-what">„Suchprotokoll“</span> wird verschoben.</p>
+    <div class="ltq-field">
+      <label class="ltq-field__label" for="move-section">Abschnitt</label>
+      <div class="ltq-select"><select id="move-section"></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+    </div>
+    <div class="ltq-field">
+      <label class="ltq-field__label" for="move-pos">Position</label>
+      <div class="ltq-select"><select id="move-pos"></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+    </div>
+  </div>
+  <div class="ltq-dialog__footer">
+    <button type="button" class="ltq-btn ltq-btn--secondary" data-ltq-dialog-close>Abbrechen</button>
+    <button type="button" class="ltq-btn ltq-btn--primary" data-ltq-dialog-close value="bestaetigt">Verschieben</button>
+  </div>
+</dialog>
+
+<!-- Löschen (US-E05-009 AK2) -->
+<dialog class="ltq-dialog" id="dlg-delete" aria-labelledby="delete-h" aria-describedby="delete-d">
+  <div class="ltq-dialog__header">
+    <span class="ltq-dialog__icon" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg></span>
+    <h2 id="delete-h">In den Papierkorb verschieben?</h2>
+  </div>
+  <div class="ltq-dialog__body" id="delete-d">
+    <p><strong id="delete-count">1 Aktivität</strong> wird in den Papierkorb verschoben:</p>
+    <ul id="delete-list" class="ltq-flow"></ul>
+    <p>Abgaben, Beiträge und Bewertungen bleiben 30 Tage im Papierkorb und lassen sich vollständig wiederherstellen.</p>
+  </div>
+  <div class="ltq-dialog__footer">
+    <button type="button" class="ltq-btn ltq-btn--secondary" data-ltq-dialog-close>Abbrechen</button>
+    <button type="button" class="ltq-btn ltq-btn--danger" data-ltq-dialog-close value="bestaetigt">In den Papierkorb</button>
+  </div>
+</dialog>
+
+<!-- Abschnitt aus Vorlage (US-E05-001, US-E05-002) -->
+<dialog class="ltq-dialog ltq-dialog--lg" id="dlg-templates" aria-labelledby="tpl-h">
+  <div class="ltq-dialog__header">
+    <h2 id="tpl-h">Abschnitt aus Vorlage einfügen</h2>
+    <button type="button" class="ltq-icon-btn" data-ltq-dialog-close aria-label="Schließen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-xmark"/></svg></button>
+  </div>
+  <div class="ltq-dialog__body ltq-dialog__body--plain ltq-stack">
+    <fieldset class="ltq-fieldset">
+      <legend>Vorlage <span class="ltq-badge ltq-badge--accent">freigegeben vom Zentrum für Lehre</span></legend>
+      <ul class="ltq-template-grid" role="list">
+              <li><label class="ltq-template">
+                <input type="radio" name="vorlage" value="v1" data-lt-title="Neue Lernwoche" data-lt-parts="Einstieg: Worum geht es diese Woche?|Textseite|file-lines|;Pflichtlektüre|Datei|paperclip|;Diskussion zur Lektüre|Forum|comment|talk;Selbsttest|Test|list-check|assess" checked>
+                <span class="ltq-template__mini" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span class="ltq-template__title">Lernwoche</span>
+                <span class="ltq-template__desc">Einstieg, Pflichtlektüre, Austausch und Selbsttest. Bewährt für Seminare mit wöchentlichem Rhythmus.</span>
+                <span class="ltq-template__parts"><span class="ltq-badge">Textseite</span><span class="ltq-badge">Datei</span><span class="ltq-badge">Forum</span><span class="ltq-badge">Test</span></span>
+              </label></li>
+              <li><label class="ltq-template">
+                <input type="radio" name="vorlage" value="v2" data-lt-title="Projektphase" data-lt-parts="Arbeitsauftrag|Textseite|file-lines|;Sprechstunde zur Projektphase|Videokonferenz|video|talk;Zwischenstand abgeben|Aufgabe|clipboard-check|assess;Peer-Feedback|Gegenseitige Beurteilung|users|assess">
+                <span class="ltq-template__mini" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span class="ltq-template__title">Projektphase mit Abgabe</span>
+                <span class="ltq-template__desc">Arbeitsauftrag, Sprechstunde, Zwischenabgabe und Peer-Feedback.</span>
+                <span class="ltq-template__parts"><span class="ltq-badge">Textseite</span><span class="ltq-badge">Videokonferenz</span><span class="ltq-badge">Aufgabe</span><span class="ltq-badge">Gegenseitige Beurteilung</span></span>
+              </label></li>
+              <li><label class="ltq-template">
+                <input type="radio" name="vorlage" value="v3" data-lt-title="Prüfungsvorbereitung" data-lt-parts="Lernziele im Überblick|Textseite|file-lines|;Probeklausur|Test|list-check|assess;Fragen zur Prüfung|Forum|comment|talk">
+                <span class="ltq-template__mini" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="ltq-template__title">Prüfungsvorbereitung</span>
+                <span class="ltq-template__desc">Lernziele im Überblick, Probeklausur und offene Fragen.</span>
+                <span class="ltq-template__parts"><span class="ltq-badge">Textseite</span><span class="ltq-badge">Test</span><span class="ltq-badge">Forum</span></span>
+              </label></li>
+      </ul>
+    </fieldset>
+    <div class="ltq-field">
+      <label class="ltq-field__label" for="tpl-after">Einfügen</label>
+      <div class="ltq-select"><select id="tpl-after"><option value="s5">Nach „Prüfungsphase: Hausarbeit“</option></select><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></div>
+      <p class="ltq-field__hint">Eingefügte Inhalte sind zunächst für Lernende verborgen.</p>
+    </div>
+  </div>
+  <div class="ltq-dialog__footer">
+    <button type="button" class="ltq-btn ltq-btn--secondary" data-ltq-dialog-close>Abbrechen</button>
+    <button type="button" class="ltq-btn ltq-btn--primary" data-ltq-dialog-close value="bestaetigt">Einfügen</button>
+  </div>
+</dialog>
+
+<!-- Tastenkürzel -->
+<dialog class="ltq-dialog" id="dlg-keys" aria-labelledby="keys-dlg-h" data-ltq-dismissable>
+  <div class="ltq-dialog__header">
+    <h2 id="keys-dlg-h">Tastenkürzel im Bearbeitungsmodus</h2>
+    <button type="button" class="ltq-icon-btn" data-ltq-dialog-close aria-label="Schließen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-xmark"/></svg></button>
+  </div>
+  <div class="ltq-dialog__body ltq-dialog__body--plain">
+    <dl class="ltq-keys">
+      <dt><kbd>Leertaste</kbd> auf dem Griff</dt><dd>Aktivität oder Abschnitt aufnehmen bzw. ablegen</dd>
+      <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Aufgenommenes Element verschieben, auch in den nächsten Abschnitt</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Verschieben abbrechen, Element kehrt zurück</dd>
+      <dt><kbd>Enter</kbd> im Titel</dt><dd>Neuen Titel speichern</dd>
+      <dt><kbd>Esc</kbd> im Titel</dt><dd>Umbenennen abbrechen</dd>
+    </dl>
+  </div>
+  <div class="ltq-dialog__footer">
+    <button type="button" class="ltq-btn ltq-btn--primary" data-ltq-dialog-close>Verstanden</button>
+  </div>
+</dialog>
+
+<template id="tpl-cm">
+<li class="ltq-cm" id="cm-neu" data-lt-item data-hidden="false">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Neu verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <label class="ltq-check ltq-cm__check"><input type="checkbox" id="cm-neu-sel"><span class="ltq-visually-hidden">Neu auswählen</span></label>
+              <span class="ltq-cm__lead" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-file-lines"/></svg></span>
+              <div class="ltq-cm__body">
+                <div class="ltq-cm__titlerow">
+                  <span class="ltq-cm__name" data-lt-title>Neu</span>
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-edit-title aria-label="Titel von Neu bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                </div>
+                <p class="ltq-cm__meta"><span class="ltq-cm__type" data-lt-type>Textseite</span><span class="ltq-badge ltq-badge--warning" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-cm__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm ltq-cm__quick" data-lt-visibility aria-label="Neu für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="cm-neu-mb" data-lt-menu-btn data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="cm-neu-menu" aria-label="Weitere Aktionen für Neu"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="cm-neu-menu" role="menu" aria-labelledby="cm-neu-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen bearbeiten</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem" data-lt-move-open data-ltq-dialog-open="dlg-move"><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>Verschieben nach</button>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem" data-lt-delete-open data-ltq-dialog-open="dlg-delete"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>In den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+</template>
+<template id="tpl-section">
+<section class="ltq-section" id="s-neu" data-lt-item data-hidden="false" aria-labelledby="s-neu-t">
+            <div class="ltq-section__head">
+              <button type="button" class="ltq-drag-handle" aria-pressed="false" aria-label="Abschnitt Neuer Abschnitt verschieben" aria-describedby="drag-hint"><svg class="ltq-icon" aria-hidden="true"><use href="#i-grip"/></svg></button>
+              <div class="ltq-section__titles">
+                <h2 class="ltq-section__title"><button type="button" class="ltq-section__toggle" data-ltq-disclosure aria-expanded="true" aria-controls="s-neu-body"><svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><span id="s-neu-t" data-lt-title>Neuer Abschnitt</span></button></h2>
+                <p class="ltq-section__meta"><span data-lt-count>0 Aktivitäten</span><span class="ltq-badge" data-lt-hidden-badge hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye-slash"/></svg>Verborgen</span></p>
+              </div>
+              <div class="ltq-section__actions">
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-edit-title aria-label="Titel von Abschnitt Neuer Abschnitt bearbeiten"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+                <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" data-lt-visibility aria-label="Abschnitt Neuer Abschnitt für Lernende verbergen"><svg class="ltq-icon" aria-hidden="true" data-lt-eye="on"><use href="#i-eye"/></svg><svg class="ltq-icon" aria-hidden="true" data-lt-eye="off" hidden><use href="#i-eye-slash"/></svg></button>
+                <div class="ltq-menu-wrap">
+                  <button type="button" class="ltq-icon-btn ltq-icon-btn--sm" id="s-neu-mb" data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="s-neu-menu" aria-label="Weitere Aktionen für Abschnitt Neuer Abschnitt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-ellipsis-vertical"/></svg></button>
+                  <div class="ltq-menu ltq-menu--end" id="s-neu-menu" role="menu" aria-labelledby="s-neu-mb" hidden>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg>Zusammenfassung bearbeiten</a>
+                    <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-lock"/></svg>Voraussetzungen festlegen</a>
+                    <button type="button" class="ltq-menu__item" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-copy"/></svg>Abschnitt duplizieren</button>
+                    <div class="ltq-menu__sep" role="separator"></div>
+                    <button type="button" class="ltq-menu__item ltq-menu__item--danger" role="menuitem"><svg class="ltq-icon" aria-hidden="true"><use href="#i-trash"/></svg>Abschnitt in den Papierkorb</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ltq-section__body" id="s-neu-body">
+              <p class="ltq-section__summary">Aus Vorlage eingefügt. Zusammenfassung ergänzen.</p>
+              <ol class="ltq-cm-list" data-lt-cm-list aria-label="Aktivitäten in Neuer Abschnitt">
+
+              </ol>
+              <button type="button" class="ltq-add-btn" data-lt-add-to="s-neu" data-ltq-dialog-open="dlg-chooser"><svg class="ltq-icon" aria-hidden="true"><use href="#i-plus"/></svg>Aktivität oder Material hinzufügen</button>
+            </div>
+          </section>
+</template>
+</body>
+</html>

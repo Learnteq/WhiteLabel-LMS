@@ -49,6 +49,15 @@ export const ICONS = {
   'arrow-down': ['solid', 'arrow-down'], 'zoom-in': ['solid', 'magnifying-glass-plus'], 'zoom-out': ['solid', 'magnifying-glass-minus'],
   newspaper: ['regular', 'newspaper'], keyboard: ['regular', 'keyboard'], clone: ['regular', 'clone'],
   'square-check': ['regular', 'square-check'], 'paper-plane': ['regular', 'paper-plane'],
+  /* Verwalten (Steuerkonsole, Setup-Assistent) */
+  sliders: ['solid', 'sliders'], shield: ['solid', 'shield-halved'], key: ['solid', 'key'], globe: ['solid', 'globe'],
+  language: ['solid', 'language'], server: ['solid', 'server'], database: ['solid', 'database'], sitemap: ['solid', 'sitemap'],
+  palette: ['solid', 'palette'], rocket: ['solid', 'rocket'], 'turn-down': ['solid', 'arrow-turn-down'],
+  'file-export': ['solid', 'file-export'], 'file-import': ['solid', 'file-import'], 'building-columns': ['solid', 'building-columns'],
+  'user-shield': ['solid', 'user-shield'], microchip: ['solid', 'microchip'], gauge: ['solid', 'gauge-high'],
+  'puzzle-piece': ['solid', 'puzzle-piece'], 'earth-europe': ['solid', 'earth-europe'], scale: ['solid', 'scale-balanced'],
+  coins: ['solid', 'coins'], briefcase: ['solid', 'briefcase'], 'power-off': ['solid', 'power-off'], 'chart-line': ['solid', 'chart-line'],
+  rotate: ['solid', 'rotate'], 'id-card': ['solid', 'id-card'], 'toggle-on': ['solid', 'toggle-on'],
 };
 
 function symbol(id) {

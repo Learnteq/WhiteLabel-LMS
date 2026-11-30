@@ -46,6 +46,9 @@
 }
 
 :root[data-ltq-brand="lindenau"][data-theme="dark"] {
+  --ltq-color-action-primary-bg: var(--ltq-g-color-primary-400);
+  --ltq-color-action-primary-bg-hover: var(--ltq-g-color-primary-300);
+  --ltq-color-action-primary-bg-active: var(--ltq-g-color-primary-200);
   --bs-primary-rgb: 110, 172, 249;
   --bs-success-rgb: 90, 194, 124;
   --bs-warning-rgb: 228, 150, 35;
@@ -62,6 +65,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root[data-ltq-brand="lindenau"]:not([data-theme]), :root[data-ltq-brand="lindenau"][data-theme="system"] {
+    --ltq-color-action-primary-bg: var(--ltq-g-color-primary-400);
+    --ltq-color-action-primary-bg-hover: var(--ltq-g-color-primary-300);
+    --ltq-color-action-primary-bg-active: var(--ltq-g-color-primary-200);
     --bs-primary-rgb: 110, 172, 249;
     --bs-success-rgb: 90, 194, 124;
     --bs-warning-rgb: 228, 150, 35;
@@ -78,6 +84,9 @@
 }
 
 :root[data-ltq-brand="lindenau"][data-theme="high-contrast"] {
+  --ltq-color-action-primary-bg: var(--ltq-g-color-primary-900);
+  --ltq-color-action-primary-bg-hover: var(--ltq-g-color-primary-950);
+  --ltq-color-action-primary-bg-active: var(--ltq-g-color-neutral-1000);
   --bs-primary-rgb: 15, 61, 112;
   --bs-success-rgb: 0, 75, 34;
   --bs-warning-rgb: 87, 52, 0;
@@ -94,6 +103,9 @@
 
 @media (prefers-contrast: more) {
   :root[data-ltq-brand="lindenau"]:not([data-theme]), :root[data-ltq-brand="lindenau"][data-theme="system"] {
+    --ltq-color-action-primary-bg: var(--ltq-g-color-primary-900);
+    --ltq-color-action-primary-bg-hover: var(--ltq-g-color-primary-950);
+    --ltq-color-action-primary-bg-active: var(--ltq-g-color-neutral-1000);
     --bs-primary-rgb: 15, 61, 112;
     --bs-success-rgb: 0, 75, 34;
     --bs-warning-rgb: 87, 52, 0;

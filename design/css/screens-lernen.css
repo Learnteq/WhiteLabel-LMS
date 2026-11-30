@@ -32,14 +32,24 @@
 .ltq-demo__label { color: var(--ltq-color-text-muted); font-size: var(--ltq-font-size-caption); font-weight: var(--ltq-font-weight-strong); letter-spacing: var(--ltq-font-letter-spacing-caps); text-transform: uppercase; }
 .ltq-demo .ltq-segmented { flex-wrap: wrap; max-inline-size: 100%; }
 
+/* Kopfleiste: Einträge und Name brechen nicht um (Kandidat für components.css) */
+.ltq-topnav a, .ltq-user-btn__name { white-space: nowrap; }
+
 /* ================================================================== */
 /* Login (T04 theme_boost/login, T05 core/loginform)                    */
 /* ================================================================== */
 
+/* Raster: Kopf, Formular und Fußzeile links, Markenfläche rechts; mobil in Quellreihenfolge untereinander */
 .ltq-auth { display: grid; grid-template-columns: minmax(0, 1fr); min-block-size: 100vh; min-block-size: 100dvh; background-color: var(--ltq-color-surface-default); }
-@media (min-width: 992px) { .ltq-auth { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
-
-.ltq-auth__panel { display: flex; flex-direction: column; min-inline-size: 0; }
+@media (min-width: 992px) {
+  .ltq-auth { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto 1fr auto; grid-template-areas: "top visual" "main visual" "legal visual"; }
+  .ltq-auth__top { grid-area: top; }
+  .ltq-auth__main { grid-area: main; }
+  .ltq-auth__legal { grid-area: legal; }
+  .ltq-auth__visual { grid-area: visual; }
+}
+/* Mandantenname bleibt auf der Login-Seite auch schmal sichtbar (US-E01-001 AK1) */
+.ltq-auth .ltq-brand__name { position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none; white-space: normal; }
 .ltq-auth__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ltq-space-sm); padding: var(--ltq-space-md) clamp(var(--ltq-space-md), 5vw, var(--ltq-space-2xl)); }
 .ltq-auth__tools { display: flex; align-items: center; gap: var(--ltq-space-xs); }
 .ltq-auth__tools .ltq-select select { min-block-size: var(--ltq-size-control-md); font-size: var(--ltq-font-size-small); }
@@ -165,6 +175,7 @@
 .ltq-agenda__day .ltq-icon { inline-size: 0.85rem; block-size: 0.85rem; }
 .ltq-agenda__time { flex: none; inline-size: 3.25rem; color: var(--ltq-color-text-heading); font-size: var(--ltq-font-size-small); font-weight: var(--ltq-font-weight-strong); font-variant-numeric: tabular-nums; }
 .ltq-agenda .ltq-list__item { align-items: flex-start; }
+.ltq-agenda .ltq-list__content { flex: 1 1 0; }
 .ltq-agenda .ltq-list__lead { margin-block-start: 2px; }
 .ltq-agenda .ltq-list__trail { align-self: center; }
 @media (max-width: 575.98px) {
@@ -191,6 +202,8 @@
 
 /* Kopf einer Karte mit Aktionen, umbrechend */
 .ltq-card__header--wrap { flex-wrap: wrap; row-gap: var(--ltq-space-xs); }
+.ltq-card__header--wrap > .ltq-card__title { flex: 1 1 auto; }
+.ltq-card__header--wrap > .ltq-spacer { display: none; }
 .ltq-card__header .ltq-card__sub { flex-basis: 100%; color: var(--ltq-color-text-muted); font-size: var(--ltq-font-size-small); }
 .ltq-card__body--flush { padding: var(--ltq-space-xs) 0; }
 .ltq-card__footer--link { justify-content: center; }
@@ -277,7 +290,7 @@
 .ltq-activity__desc { max-inline-size: var(--ltq-size-reading-max); color: var(--ltq-color-text-muted); font-size: var(--ltq-font-size-small); }
 .ltq-activity__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ltq-space-2xs) var(--ltq-space-sm); color: var(--ltq-color-text-muted); font-size: var(--ltq-font-size-small); }
 .ltq-activity__meta > span:not(.ltq-badge) { display: inline-flex; align-items: center; gap: var(--ltq-space-2xs); }
-.ltq-activity__status { grid-area: status; display: flex; align-items: center; justify-content: flex-end; gap: var(--ltq-space-xs); }
+.ltq-activity__status { grid-area: status; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--ltq-space-xs); min-inline-size: 0; }
 .ltq-activity--current { background-color: color-mix(in oklab, var(--ltq-color-surface-selected) 55%, transparent); }
 .ltq-activity--current::before { content: ""; position: absolute; inset-block: var(--ltq-space-sm); inset-inline-start: -1px; inline-size: 3px; border-radius: 3px; background-color: var(--ltq-nav-indicator); }
 .ltq-activity--locked .ltq-activity__title { color: var(--ltq-color-text-muted); }
@@ -517,3 +530,14 @@ html:has(.ltq-m--actionbar) { scroll-padding-block-end: calc(8rem + env(safe-are
   .ltq-auth__visual { forced-color-adjust: auto; background-image: none; }
   .ltq-auth__art { display: none; }
 }
+
+/* Kursindex: aktuelle Position im Kurs (aria-current="location"), gleiche Gestalt wie die aktuelle Seite */
+:is(.ltq-course-index, .ltq-sheet) .ltq-sidenav__link[aria-current="location"] { background-color: var(--ltq-nav-item-bg-active); color: var(--ltq-color-text-link); font-weight: var(--ltq-font-weight-strong); }
+:is(.ltq-course-index, .ltq-sheet) .ltq-sidenav__link[aria-current="location"]::before { content: ""; position: absolute; inset-inline-start: calc(var(--ltq-space-md) * -1 + 3px); inset-block: 0.4rem; inline-size: 3px; border-radius: 3px; background-color: var(--ltq-nav-indicator); }
+@media (forced-colors: active) { :is(.ltq-course-index, .ltq-sheet) .ltq-sidenav__link[aria-current="location"]::before { background-color: Highlight; } }
+
+/* Fließtext in Karten: Zwischenüberschriften in Kartengröße */
+.ltq-card .ltq-prose :where(h3) { margin-block-start: var(--ltq-space-lg); font-size: var(--ltq-font-size-h5); }
+.ltq-lesson > .ltq-lesson__state--done { color: var(--ltq-color-feedback-success-icon); }
+.ltq-lesson > .ltq-lesson__state--open { color: var(--ltq-color-border-control); }
+.ltq-lesson__here { color: var(--ltq-color-text-link); font-weight: var(--ltq-font-weight-strong); }

@@ -332,13 +332,18 @@ function buildBrand(file) {
   const glob = [];
   for (const fam of brandFams) for (const s of STEPS) glob.push(`--ltq-g-color-${fam}-${s}: ${set.get(`global.color.${fam}.${s}`).value};`);
   const ov = (mode) => [...overrides[mode]].map(([p, v]) => `${cssName(p)}: var(${cssName(refPath(v))});`);
+  // Überschreibungen des hellen Modus stehen ohne Modus-Selektor im Layer und gewinnen sonst auch in Dunkel und
+  // Hochkontrast. Deshalb schreibt jeder Modusblock diese Tokens mit seinem eigenen Wert erneut.
+  const keep = (mode) => [...overrides.light.keys()]
+    .filter((p) => !overrides[mode].has(p) && set.get(p).modes?.[mode])
+    .map((p) => `${cssName(p)}: ${cssValue(set.get(p), p, set.get(p).modes[mode])};`);
   let css = HEADER + ` * Mandanten-Layer "${brand.name}". Erzeugt aus tokens/brands/${brand.id}.json, nicht von Hand bearbeiten.\n`
     + ` * Eingaben: Primärfarbe ${brand.primary}${brand.accent ? `, Akzentfarbe ${brand.accent}` : ''}. Nur Custom Properties, keine SCSS-Logik (ADR-0014).\n */\n\n`;
   css += block(sel, [...glob, ...ov('light'), ...bridge(set, 'light')]);
-  const darkLines = [...ov('dark'), ...bridge(set, 'dark')];
+  const darkLines = [...keep('dark'), ...ov('dark'), ...bridge(set, 'dark')];
   css += '\n' + block(`${sel}[data-theme="dark"]`, darkLines);
   css += `\n@media (prefers-color-scheme: dark) {\n` + block(`${sel}:not([data-theme]), ${sel}[data-theme="system"]`, darkLines, '  ') + '}\n';
-  const hcLines = [...ov('high-contrast'), ...bridge(set, 'high-contrast')];
+  const hcLines = [...keep('high-contrast'), ...ov('high-contrast'), ...bridge(set, 'high-contrast')];
   css += '\n' + block(`${sel}[data-theme="high-contrast"]`, hcLines);
   css += `\n@media (prefers-contrast: more) {\n` + block(`${sel}:not([data-theme]), ${sel}[data-theme="system"]`, hcLines, '  ') + '}\n';
   return { brand, css, adjustments, fails, results, anchors, set };

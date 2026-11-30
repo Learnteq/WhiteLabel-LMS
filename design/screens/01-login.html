@@ -1,0 +1,200 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 Learnteq UG (haftungsbeschränkt)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<html lang="de" dir="ltr" data-ltq-brand="lindenau" data-ltq-state="standard">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Anmelden · Lernplattform Hochschule Lindenau</title>
+  <script type="module" async src="../js/theme-init.mjs"></script>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/brand-lindenau.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/screens-lernen.css">
+  <script type="module" src="../js/theme-toggle.mjs"></script>
+  <script type="module" src="../js/ui.mjs"></script>
+  <script type="module" src="../js/screens-lernen.mjs"></script>
+</head>
+<body>
+<!-- ltq-sprite:start -->
+<svg class="ltq-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><!-- Font Awesome Free 6.7.2 by @fontawesome, https://fontawesome.com, License https://fontawesome.com/license/free (Icons: CC BY 4.0), Copyright 2024 Fonticons, Inc. --><symbol id="i-arrow-right" viewBox="0 0 448 512" fill="currentColor"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="i-calendar-days" viewBox="0 0 448 512" fill="currentColor"><path d="M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40L64 64C28.7 64 0 92.7 0 128l0 16 0 48L0 448c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-256 0-48 0-16c0-35.3-28.7-64-64-64l-40 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40L152 64l0-40zM48 192l80 0 0 56-80 0 0-56zm0 104l80 0 0 64-80 0 0-64zm128 0l96 0 0 64-96 0 0-64zm144 0l80 0 0 64-80 0 0-64zm80-48l-80 0 0-56 80 0 0 56zm0 160l0 40c0 8.8-7.2 16-16 16l-64 0 0-56 80 0zm-128 0l0 56-96 0 0-56 96 0zm-144 0l0 56-64 0c-8.8 0-16-7.2-16-16l0-40 80 0zM272 248l-96 0 0-56 96 0 0 56z"/></symbol><symbol id="i-chevron-down" viewBox="0 0 512 512" fill="currentColor"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></symbol><symbol id="i-circle-check" viewBox="0 0 512 512" fill="currentColor"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></symbol><symbol id="i-circle-exclamation" viewBox="0 0 512 512" fill="currentColor"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24l0 112c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-112c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol><symbol id="i-circle-info" viewBox="0 0 512 512" fill="currentColor"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l24 0 0-64-24 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l48 0c13.3 0 24 10.7 24 24l0 88 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-80 0c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></symbol><symbol id="i-clipboard-check" viewBox="0 0 384 512" fill="currentColor"><path d="M192 0c-41.8 0-77.4 26.7-90.5 64L64 64C28.7 64 0 92.7 0 128L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64l-37.5 0C269.4 26.7 233.8 0 192 0zm0 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM305 273L177 401c-9.4 9.4-24.6 9.4-33.9 0L79 337c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L271 239c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></symbol><symbol id="i-eye" viewBox="0 0 576 512" fill="currentColor"><path d="M288 80c-65.2 0-118.8 29.6-159.9 67.7C89.6 183.5 63 226 49.4 256c13.6 30 40.2 72.5 78.6 108.3C169.2 402.4 222.8 432 288 432s118.8-29.6 159.9-67.7C486.4 328.5 513 286 526.6 256c-13.6-30-40.2-72.5-78.6-108.3C406.8 109.6 353.2 80 288 80zM95.4 112.6C142.5 68.8 207.2 32 288 32s145.5 36.8 192.6 80.6c46.8 43.5 78.1 95.4 93 131.1c3.3 7.9 3.3 16.7 0 24.6c-14.9 35.7-46.2 87.7-93 131.1C433.5 443.2 368.8 480 288 480s-145.5-36.8-192.6-80.6C48.6 356 17.3 304 2.5 268.3c-3.3-7.9-3.3-16.7 0-24.6C17.3 208 48.6 156 95.4 112.6zM288 336c44.2 0 80-35.8 80-80s-35.8-80-80-80c-.7 0-1.3 0-2 0c1.3 5.1 2 10.5 2 16c0 35.3-28.7 64-64 64c-5.5 0-10.9-.7-16-2c0 .7 0 1.3 0 2c0 44.2 35.8 80 80 80zm0-208a128 128 0 1 1 0 256 128 128 0 1 1 0-256z"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 640 512" fill="currentColor"><path d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9l0 28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5l0-24.6c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"/></symbol><symbol id="i-moon" viewBox="0 0 384 512" fill="currentColor"><path d="M144.7 98.7c-21 34.1-33.1 74.3-33.1 117.3c0 98 62.8 181.4 150.4 211.7c-12.4 2.8-25.3 4.3-38.6 4.3C126.6 432 48 353.3 48 256c0-68.9 39.4-128.4 96.8-157.3zm62.1-66C91.1 41.2 0 137.9 0 256C0 379.7 100 480 223.5 480c47.8 0 92-15 128.4-40.6c1.9-1.3 3.7-2.7 5.5-4c4.8-3.6 9.4-7.4 13.9-11.4c2.7-2.4 5.3-4.8 7.9-7.3c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-3.7 .6-7.4 1.2-11.1 1.6c-5 .5-10.1 .9-15.3 1c-1.2 0-2.5 0-3.7 0l-.3 0c-96.8-.2-175.2-78.9-175.2-176c0-54.8 24.9-103.7 64.1-136c1-.9 2.1-1.7 3.2-2.6c4-3.2 8.2-6.2 12.5-9c3.1-2 6.3-4 9.6-5.8c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-3.6-.3-7.1-.5-10.7-.6c-2.7-.1-5.5-.1-8.2-.1c-3.3 0-6.5 .1-9.8 .2c-2.3 .1-4.6 .2-6.9 .4z"/></symbol><symbol id="i-sun" viewBox="0 0 512 512" fill="currentColor"><path d="M375.7 19.7c-1.5-8-6.9-14.7-14.4-17.8s-16.1-2.2-22.8 2.4L256 61.1 173.5 4.2c-6.7-4.6-15.3-5.5-22.8-2.4s-12.9 9.8-14.4 17.8l-18.1 98.5L19.7 136.3c-8 1.5-14.7 6.9-17.8 14.4s-2.2 16.1 2.4 22.8L61.1 256 4.2 338.5c-4.6 6.7-5.5 15.3-2.4 22.8s9.8 13 17.8 14.4l98.5 18.1 18.1 98.5c1.5 8 6.9 14.7 14.4 17.8s16.1 2.2 22.8-2.4L256 450.9l82.5 56.9c6.7 4.6 15.3 5.5 22.8 2.4s12.9-9.8 14.4-17.8l18.1-98.5 98.5-18.1c8-1.5 14.7-6.9 17.8-14.4s2.2-16.1-2.4-22.8L450.9 256l56.9-82.5c4.6-6.7 5.5-15.3 2.4-22.8s-9.8-12.9-17.8-14.4l-98.5-18.1L375.7 19.7zM269.6 110l65.6-45.2 14.4 78.3c1.8 9.8 9.5 17.5 19.3 19.3l78.3 14.4L402 242.4c-5.7 8.2-5.7 19 0 27.2l45.2 65.6-78.3 14.4c-9.8 1.8-17.5 9.5-19.3 19.3l-14.4 78.3L269.6 402c-8.2-5.7-19-5.7-27.2 0l-65.6 45.2-14.4-78.3c-1.8-9.8-9.5-17.5-19.3-19.3L64.8 335.2 110 269.6c5.7-8.2 5.7-19 0-27.2L64.8 176.8l78.3-14.4c9.8-1.8 17.5-9.5 19.3-19.3l14.4-78.3L242.4 110c8.2 5.7 19 5.7 27.2 0zM256 368a112 112 0 1 0 0-224 112 112 0 1 0 0 224zM192 256a64 64 0 1 1 128 0 64 64 0 1 1 -128 0z"/></symbol><symbol id="i-triangle-exclamation" viewBox="0 0 512 512" fill="currentColor"><path d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480L40 480c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24l0 112c0 13.3 10.7 24 24 24s24-10.7 24-24l0-112c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></symbol><symbol id="i-universal-access" viewBox="0 0 512 512" fill="currentColor"><path d="M0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm161.5-86.1c-12.2-5.2-26.3 .4-31.5 12.6s.4 26.3 12.6 31.5l11.9 5.1c17.3 7.4 35.2 12.9 53.6 16.3l0 50.1c0 4.3-.7 8.6-2.1 12.6l-28.7 86.1c-4.2 12.6 2.6 26.2 15.2 30.4s26.2-2.6 30.4-15.2l24.4-73.2c1.3-3.8 4.8-6.4 8.8-6.4s7.6 2.6 8.8 6.4l24.4 73.2c4.2 12.6 17.8 19.4 30.4 15.2s19.4-17.8 15.2-30.4l-28.7-86.1c-1.4-4.1-2.1-8.3-2.1-12.6l0-50.1c18.4-3.5 36.3-8.9 53.6-16.3l11.9-5.1c12.2-5.2 17.8-19.3 12.6-31.5s-19.3-17.8-31.5-12.6L338.7 175c-26.1 11.2-54.2 17-82.7 17s-56.5-5.8-82.7-17l-11.9-5.1zM256 160a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/></symbol></svg>
+<!-- ltq-sprite:end -->
+<a class="ltq-skip-link" href="#anmeldung">Zur Anmeldung springen</a>
+
+<div class="ltq-auth">
+  <header class="ltq-auth__top">
+    <a class="ltq-brand" href="#anmeldung">
+      <span class="ltq-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8c4.6 3 7.2 6.7 7.2 10.6A7.2 7.2 0 0 1 13 19.5V23h-2v-3.5a7.2 7.2 0 0 1-6.2-7.1C4.8 8.5 7.4 4.8 12 1.8Zm0 3.1c-3 2.3-4.6 4.9-4.6 7.5A4.6 4.6 0 0 0 11 16.9v-5.6l-2.1-2.1 1.4-1.4.7.7V6.2h2v2.3l.7-.7 1.4 1.4-2.1 2.1v5.6a4.6 4.6 0 0 0 3.6-4.5c0-2.6-1.6-5.2-4.6-7.5Z"/></svg>
+      </span>
+      <span class="ltq-brand__name">Hochschule Lindenau</span>
+    </a>
+    <div class="ltq-auth__tools">
+      <label class="ltq-visually-hidden" for="sprache">Sprache der Oberfläche</label>
+      <div class="ltq-select">
+        <select id="sprache" autocomplete="language">
+          <option value="de" selected>Deutsch</option>
+          <option value="en" lang="en">English</option>
+          <option value="tr" lang="tr">Türkçe</option>
+          <option value="ar" lang="ar" dir="rtl">العربية</option>
+        </select>
+        <svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </div>
+      <span class="ltq-tooltip-wrap">
+        <button type="button" class="ltq-icon-btn ltq-theme-toggle" data-ltq-theme-toggle aria-pressed="false" aria-label="Dunkelmodus" aria-describedby="tt-theme">
+          <svg class="ltq-icon ltq-theme-toggle__light" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="ltq-icon ltq-theme-toggle__dark" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <span class="ltq-tooltip ltq-tooltip--end" role="tooltip" id="tt-theme">Hell oder dunkel, ohne Anmeldung</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="ltq-auth__main" id="anmeldung" tabindex="-1">
+    <div class="ltq-auth__form">
+      <div class="ltq-auth__intro">
+        <p class="ltq-eyebrow">Lernplattform</p>
+        <h1>Willkommen zurück</h1>
+        <p>Melden Sie sich an, um zu Ihren Kursen, Fristen und Abgaben zu gelangen.</p>
+      </div>
+
+      <!-- Rückmeldungen: Live-Regionen, nur im jeweiligen Zustand sichtbar -->
+      <div class="ltq-alert ltq-alert--danger" role="alert" data-ltq-variant="fehler" hidden>
+        <svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg>
+        <div class="ltq-alert__content">
+          <p class="ltq-alert__title">Anmeldung fehlgeschlagen</p>
+          <p>Benutzername und Passwort passen nicht zusammen. Bitte prüfen Sie die Großschreibung. Nach 5 Fehlversuchen ist das Konto 15 Minuten gesperrt.</p>
+        </div>
+      </div>
+      <div class="ltq-alert ltq-alert--danger" role="alert" data-ltq-variant="sso-fehler" hidden>
+        <svg class="ltq-icon" aria-hidden="true"><use href="#i-triangle-exclamation"/></svg>
+        <div class="ltq-alert__content">
+          <p class="ltq-alert__title">Lindenau ID gerade nicht erreichbar</p>
+          <p>Die Anmeldung über Lindenau ID ist gerade nicht erreichbar. Bitte versuchen Sie es später oder wenden Sie sich an den IT-Servicedesk, Telefon <a href="tel:+495618042000">0561&nbsp;804&nbsp;2000</a>.</p>
+        </div>
+      </div>
+      <div class="ltq-alert ltq-alert--success" role="status" data-ltq-variant="abgemeldet" hidden>
+        <svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>
+        <div class="ltq-alert__content">
+          <p class="ltq-alert__title">Sie sind abgemeldet</p>
+          <p>Schließen Sie auf gemeinsam genutzten Geräten zusätzlich den Browser.</p>
+        </div>
+      </div>
+      <div class="ltq-alert ltq-alert--success" role="status" data-ltq-variant="erfolg" hidden>
+        <svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>
+        <div class="ltq-alert__content">
+          <p class="ltq-alert__title">Anmeldung erfolgreich</p>
+          <p>Sie werden zum Dashboard weitergeleitet. <a href="02-dashboard-lernende.html">Jetzt öffnen</a></p>
+        </div>
+      </div>
+
+      <section class="ltq-auth__sso" aria-labelledby="sso-h">
+        <h2 class="ltq-visually-hidden" id="sso-h">Mit Organisationskonto anmelden</h2>
+        <a class="ltq-btn ltq-btn--primary ltq-btn--lg ltq-btn--block ltq-sso-btn" href="#anmeldung" data-ltq-sso="Lindenau ID" data-ltq-busy-in="laden">
+          <span class="ltq-sso-btn__logo" aria-hidden="true">HL</span>
+          <span class="ltq-sso-btn__text">Mit Lindenau ID anmelden<small>Studierende und Beschäftigte</small></span>
+          <svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+        <a class="ltq-btn ltq-btn--secondary ltq-btn--lg ltq-btn--block ltq-sso-btn" href="#anmeldung" data-ltq-sso="eduGAIN">
+          <span class="ltq-sso-btn__logo" aria-hidden="true"><svg class="ltq-icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span>
+          <span class="ltq-sso-btn__text">Über eduGAIN anmelden<small>Gasthörende anderer Hochschulen</small></span>
+          <svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+      </section>
+
+      <p class="ltq-divider">oder mit lokalem Konto</p>
+
+      <form class="ltq-auth__fields" action="#anmeldung" method="post" novalidate data-ltq-login aria-labelledby="local-h">
+        <h2 class="ltq-visually-hidden" id="local-h">Mit lokalem Konto anmelden</h2>
+        <div class="ltq-field">
+          <label class="ltq-field__label" for="login-user">Benutzername oder E-Mail-Adresse</label>
+          <input class="ltq-input" id="login-user" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required data-ltq-error="login-user-err" aria-describedby="login-user-err" value="lea.hoffmann">
+          <p class="ltq-field__error" id="login-user-err" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg><span data-ltq-error-text></span></p>
+        </div>
+        <div class="ltq-field">
+          <label class="ltq-field__label" for="login-pass">Passwort</label>
+          <div class="ltq-input-action">
+            <input class="ltq-input" id="login-pass" name="password" type="password" autocomplete="current-password" required data-ltq-error="login-pass-err" aria-describedby="login-pass-err">
+            <button type="button" class="ltq-icon-btn" data-ltq-password-toggle aria-controls="login-pass" aria-pressed="false" aria-label="Passwort anzeigen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+          </div>
+          <p class="ltq-field__error" id="login-pass-err" hidden><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg><span data-ltq-error-text></span></p>
+        </div>
+        <div class="ltq-auth__row">
+          <label class="ltq-check"><input type="checkbox" name="rememberusername" checked><span class="ltq-check__text">Benutzernamen merken</span></label>
+          <a class="ltq-small" href="#anmeldung">Passwort vergessen?</a>
+        </div>
+        <button type="submit" class="ltq-btn ltq-btn--secondary ltq-btn--lg ltq-btn--block">Anmelden</button>
+      </form>
+
+      <div class="ltq-auth__help">
+        <p><strong>Probleme bei der Anmeldung?</strong></p>
+        <p>IT-Servicedesk, Montag bis Freitag 8 bis 18 Uhr, Telefon <a href="tel:+495618042000">0561&nbsp;804&nbsp;2000</a> oder <a href="mailto:servicedesk@hs-lindenau.de">servicedesk@hs-lindenau.de</a></p>
+        <p>Neu hier? <a href="#anmeldung">Schnupperkurse ohne Konto ansehen</a></p>
+      </div>
+    </div>
+  </main>
+
+  <section class="ltq-auth__visual" aria-labelledby="visual-h">
+    <svg class="ltq-auth__art" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle class="o" cx="520" cy="120" r="90"/>
+      <circle class="o" cx="520" cy="120" r="150"/>
+      <circle class="o" cx="520" cy="120" r="210"/>
+      <circle class="o" cx="520" cy="120" r="270"/>
+      <circle class="o" cx="520" cy="120" r="330"/>
+      <path class="o" d="M0 640 C150 560 260 700 420 620 S600 560 600 560"/>
+      <path class="o" d="M0 690 C150 610 260 750 420 670 S600 610 600 610"/>
+      <path class="o" d="M0 740 C150 660 260 800 420 720 S600 660 600 660"/>
+      <circle class="f" cx="452" cy="508" r="3"/><circle class="f" cx="484" cy="508" r="3"/><circle class="f" cx="516" cy="508" r="3"/>
+      <circle class="f" cx="452" cy="540" r="3"/><circle class="f" cx="484" cy="540" r="3"/><circle class="f" cx="516" cy="540" r="3"/>
+      <circle class="f" cx="452" cy="572" r="3"/><circle class="f" cx="484" cy="572" r="3"/><circle class="f" cx="516" cy="572" r="3"/>
+    </svg>
+    <div class="ltq-auth__claim">
+      <p class="ltq-eyebrow">Hochschule Lindenau · Wintersemester 2026/27</p>
+      <h2 id="visual-h">Ihr Studium. Alles an einem Ort.</h2>
+      <p class="ltq-lead">Kurse, Fristen, Abgaben und Feedback, am Laptop und unterwegs.</p>
+      <ul class="ltq-auth__features">
+        <li><svg class="ltq-icon" aria-hidden="true"><use href="#i-calendar-days"/></svg>Fristen im Blick</li>
+        <li><svg class="ltq-icon" aria-hidden="true"><use href="#i-clipboard-check"/></svg>Abgaben mit Eingangsbestätigung</li>
+        <li><svg class="ltq-icon" aria-hidden="true"><use href="#i-universal-access"/></svg>Barrierefrei bedienbar</li>
+      </ul>
+    </div>
+    <div class="ltq-auth__notice">
+      <svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-info"/></svg>
+      <p><strong>Wartung am Samstag, 5. Dezember</strong>Von 6 bis 8 Uhr ist die Lernplattform nicht erreichbar. Abgabefristen in diesem Zeitraum verlängern sich automatisch um 2 Stunden.</p>
+    </div>
+  </section>
+
+  <footer class="ltq-auth__legal">
+    <ul>
+      <li><a href="#anmeldung">Impressum</a></li>
+      <li><a href="#anmeldung">Datenschutz</a></li>
+      <li><a href="#anmeldung">Barrierefreiheit</a></li>
+      <li><a href="#anmeldung">Barriere melden</a></li>
+    </ul>
+    <p>Bereitgestellt mit [PRODUKTNAME] · Speichert nur technisch notwendige Angaben wie Sprache und Farbmodus</p>
+  </footer>
+</div>
+
+<aside class="ltq-demo" aria-label="Prototyp: Zustände vorführen">
+  <div class="ltq-demo__inner">
+    <span class="ltq-demo__label" id="demo-label">Prototyp · Zustand</span>
+    <div class="ltq-segmented" role="group" aria-labelledby="demo-label">
+      <button type="button" class="ltq-segmented__btn" data-ltq-demo-state="standard" aria-pressed="true">Standard</button>
+      <button type="button" class="ltq-segmented__btn" data-ltq-demo-state="laden" aria-pressed="false">Weiterleitung</button>
+      <button type="button" class="ltq-segmented__btn" data-ltq-demo-state="fehler" aria-pressed="false">Fehler</button>
+      <button type="button" class="ltq-segmented__btn" data-ltq-demo-state="sso-fehler" aria-pressed="false">SSO nicht erreichbar</button>
+      <button type="button" class="ltq-segmented__btn" data-ltq-demo-state="abgemeldet" aria-pressed="false">Abgemeldet</button>
+      <button type="button" class="ltq-segmented__btn" data-ltq-demo-state="erfolg" aria-pressed="false">Erfolg</button>
+    </div>
+  </div>
+</aside>
+<p class="ltq-visually-hidden" aria-live="polite" data-ltq-announce></p>
+<div class="ltq-toast-region" role="status" aria-live="polite"></div>
+</body>
+</html>
