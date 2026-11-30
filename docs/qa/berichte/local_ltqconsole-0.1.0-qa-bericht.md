@@ -7,7 +7,7 @@
 
 ## 1 Zusammenfassung
 
-Freigabe: nein (Inkrement, kein Release-Kandidat) · Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 3 (QA-0.1.0-011, -012, -013 zurückgestellt), 2 niedrige teilweise behoben (QA-0.1.0-010, -016)
+Freigabe: Merge in main und Vorabversion 0.1.0 (Alpha) freigegeben; kein Produktiv-Release · Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 3 (QA-0.1.0-011, -012, -013 zurückgestellt), 2 niedrige teilweise behoben (QA-0.1.0-010, -016)
 
 Alle Befunde der Stufen hoch und mittel aus Runde 1 sind behoben und haben Regressionstests. PHPUnit: 81 Tests, 447 Assertions, alle grün (vorher 54 Tests, 332 Assertions). phpcs moodle-extra: 0 Fehler, 0 Warnungen. Die Sperre des Releases nach `qa-prozess.md` wegen QA-0.1.0-001 ist aufgehoben. Für ein Release fehlen der Behat-Lauf, die Matrix 5.1 und 5.2 sowie MariaDB/MySQL in CI und die manuelle Screenreader-Prüfung.
 
@@ -57,6 +57,7 @@ Nicht durchlaufen, weil Inkrement und kein Release-Kandidat. Die Tore werden mit
 - Runde 1 (2026-11-30): Erstlauf als Review. PHPUnit 54 Tests, 332 Assertions grün; phpcs 0/0; 17 Befunde (1 hoch, 7 mittel, 9 niedrig). Release blockiert wegen QA-0.1.0-001.
 - Runde 2 (2026-11-30): Nachtest nach Patches für QA-0.1.0-001 bis -010 und -014 bis -017. PHPUnit 81 Tests, 447 Assertions grün; Gegenprobe `core_cache_testsuite` 111 Tests grün; phpcs moodle-extra 0 Fehler, 0 Warnungen; Upgrade-Schritt und Datenbankschema auf der Entwicklungsinstanz geprüft; Installation (PHPUnit-Init) und Deinstallation (`uninstall_plugin()`, Tabellenliste vor und nach) per PHPUnit-Test; AMD-Modul mit ESLint geprüft und neu gebaut; Gherkin der 7 Feature-Dateien geparst. Behat nicht ausgeführt.
 - Runde 3 (2026-11-30): erster CI-Lauf (moodle-plugin-ci, Moodle 5.3, MariaDB 11.4, Chrome). Mustache-Lint, Grunt und Behat rot: 14 Szenarien, 5 fehlgeschlagen. Neue Befunde QA-0.1.0-018 bis -022, alle behoben. Lokaler Nachtest: PHPUnit 81 Tests grün, phpcs 0/0, Behat ohne JavaScript 4 Szenarien grün. Nachtest der JavaScript-Szenarien und der Matrix 5.1 bis 5.3 in der CI.
+- Runde 4 (2026-11-30): CI-Nachtest auf Commit d29721a. Alle 6 Kombinationen (Moodle 5.1, 5.2, 5.3 x PostgreSQL 17 und MariaDB 11.4, PHP 8.2 bis 8.4) grün: PHP-Lint, moodle-cs, PHPDoc, Validierung, Savepoints, Mustache-Lint, Grunt, PHPUnit, Behat mit Chrome einschließlich JavaScript-Szenarien und axe-Prüfung. Dokumentationsprüfung grün. Keine offenen Befunde der Stufen kritisch, hoch oder mittel; offen bleiben nur die zurückgestellten niedrigen Befunde QA-0.1.0-011 bis -013 sowie die Teile von -010 (manuelle Screenreader-Prüfung) und -016 (Paginierung).
 
 ## 6 Risikoakzeptanzen
 
