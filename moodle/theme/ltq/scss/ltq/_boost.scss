@@ -1,0 +1,210 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+// Boost and Bootstrap components bound to the tokens. Bootstrap computes some values at build time
+// (button variants, form controls); these are re-pointed here through their component custom properties.
+//
+// @package    theme_ltq
+// @copyright  2026 Learnteq UG (haftungsbeschränkt)
+// @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Plain CSS syntax on purpose: the partials also serve as precompiled fallback (US-E12-015 AK4).
+// Rules: colours only from tokens, logical properties only (RTL), motion only with motion tokens.
+
+.btn {
+    --bs-btn-font-weight: var(--ltq-button-font-weight);
+    --bs-btn-border-radius: var(--ltq-button-radius);
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: var(--ltq-motion-duration-instant);
+    transition-timing-function: var(--ltq-motion-easing-standard);
+}
+
+.btn-primary {
+    --bs-btn-color: var(--ltq-color-action-primary-fg);
+    --bs-btn-bg: var(--ltq-color-action-primary-bg);
+    --bs-btn-border-color: var(--ltq-color-action-primary-bg);
+    --bs-btn-hover-color: var(--ltq-color-action-primary-fg);
+    --bs-btn-hover-bg: var(--ltq-color-action-primary-bg-hover);
+    --bs-btn-hover-border-color: var(--ltq-color-action-primary-bg-hover);
+    --bs-btn-active-color: var(--ltq-color-action-primary-fg);
+    --bs-btn-active-bg: var(--ltq-color-action-primary-bg-active);
+    --bs-btn-active-border-color: var(--ltq-color-action-primary-bg-active);
+    --bs-btn-disabled-color: var(--ltq-color-action-primary-fg);
+    --bs-btn-disabled-bg: var(--ltq-color-action-primary-bg);
+    --bs-btn-disabled-border-color: var(--ltq-color-action-primary-bg);
+    --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+}
+
+.btn-secondary {
+    --bs-btn-color: var(--ltq-color-action-secondary-fg);
+    --bs-btn-bg: var(--ltq-color-action-secondary-bg);
+    --bs-btn-border-color: var(--ltq-color-action-secondary-border);
+    --bs-btn-hover-color: var(--ltq-color-action-secondary-fg);
+    --bs-btn-hover-bg: var(--ltq-color-action-secondary-bg-hover);
+    --bs-btn-hover-border-color: var(--ltq-color-action-secondary-border);
+    --bs-btn-active-color: var(--ltq-color-action-secondary-fg);
+    --bs-btn-active-bg: var(--ltq-color-action-secondary-bg-active);
+    --bs-btn-active-border-color: var(--ltq-color-action-secondary-border);
+    --bs-btn-disabled-color: var(--ltq-color-text-disabled);
+    --bs-btn-disabled-bg: var(--ltq-color-action-secondary-bg);
+    --bs-btn-disabled-border-color: var(--ltq-color-border-default);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--ltq-color-text-link);
+    --bs-btn-border-color: var(--ltq-color-action-primary-bg);
+    --bs-btn-hover-color: var(--ltq-color-action-primary-fg);
+    --bs-btn-hover-bg: var(--ltq-color-action-primary-bg);
+    --bs-btn-hover-border-color: var(--ltq-color-action-primary-bg);
+    --bs-btn-active-color: var(--ltq-color-action-primary-fg);
+    --bs-btn-active-bg: var(--ltq-color-action-primary-bg-active);
+    --bs-btn-active-border-color: var(--ltq-color-action-primary-bg-active);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--ltq-color-text-default);
+    --bs-btn-border-color: var(--ltq-color-border-control);
+    --bs-btn-hover-color: var(--ltq-color-text-default);
+    --bs-btn-hover-bg: var(--ltq-color-surface-hover);
+    --bs-btn-hover-border-color: var(--ltq-color-border-strong);
+    --bs-btn-active-color: var(--ltq-color-text-default);
+    --bs-btn-active-bg: var(--ltq-color-surface-active);
+    --bs-btn-active-border-color: var(--ltq-color-border-strong);
+}
+
+.btn-danger {
+    --bs-btn-color: var(--ltq-color-action-danger-fg);
+    --bs-btn-bg: var(--ltq-color-action-danger-bg);
+    --bs-btn-border-color: var(--ltq-color-action-danger-bg);
+    --bs-btn-hover-color: var(--ltq-color-action-danger-fg);
+    --bs-btn-hover-bg: var(--ltq-color-action-danger-bg-hover);
+    --bs-btn-hover-border-color: var(--ltq-color-action-danger-bg-hover);
+    --bs-btn-active-color: var(--ltq-color-action-danger-fg);
+    --bs-btn-active-bg: var(--ltq-color-action-danger-bg-active);
+    --bs-btn-active-border-color: var(--ltq-color-action-danger-bg-active);
+}
+
+.btn-link {
+    --bs-btn-color: var(--ltq-color-text-link);
+    --bs-btn-hover-color: var(--ltq-color-text-link-hover);
+    --bs-btn-active-color: var(--ltq-color-text-link-hover);
+}
+
+.form-control,
+.form-select {
+    background-color: var(--ltq-input-bg);
+    border-color: var(--ltq-input-border);
+    color: var(--ltq-input-fg);
+    border-radius: var(--ltq-input-radius);
+}
+
+.form-control:hover,
+.form-select:hover {
+    border-color: var(--ltq-input-border-hover);
+}
+
+.form-control::placeholder {
+    color: var(--ltq-input-placeholder);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--ltq-input-border-invalid);
+}
+
+.form-check-input {
+    background-color: var(--ltq-input-bg);
+    border-color: var(--ltq-input-border);
+}
+
+.form-check-input:checked {
+    background-color: var(--ltq-color-action-primary-bg);
+    border-color: var(--ltq-color-action-primary-bg);
+}
+
+.card {
+    --bs-card-bg: var(--ltq-card-bg);
+    --bs-card-border-color: var(--ltq-card-border);
+    --bs-card-border-radius: var(--ltq-card-radius);
+    --bs-card-color: var(--ltq-color-text-default);
+}
+
+.dropdown-menu {
+    --bs-dropdown-bg: var(--ltq-color-surface-overlay);
+    --bs-dropdown-color: var(--ltq-color-text-default);
+    --bs-dropdown-border-color: var(--ltq-color-border-default);
+    --bs-dropdown-link-color: var(--ltq-color-text-default);
+    --bs-dropdown-link-hover-color: var(--ltq-color-text-default);
+    --bs-dropdown-link-hover-bg: var(--ltq-color-surface-hover);
+    --bs-dropdown-link-active-color: var(--ltq-color-action-primary-fg);
+    --bs-dropdown-link-active-bg: var(--ltq-color-action-primary-bg);
+    --bs-dropdown-header-color: var(--ltq-color-text-muted);
+    --bs-dropdown-divider-bg: var(--ltq-color-border-subtle);
+    --bs-dropdown-box-shadow: var(--ltq-elevation-floating);
+}
+
+.modal-content {
+    --bs-modal-bg: var(--ltq-color-surface-raised);
+    --bs-modal-color: var(--ltq-color-text-default);
+    --bs-modal-border-color: var(--ltq-color-border-default);
+}
+
+.list-group {
+    --bs-list-group-bg: var(--ltq-color-surface-default);
+    --bs-list-group-color: var(--ltq-color-text-default);
+    --bs-list-group-border-color: var(--ltq-color-border-subtle);
+    --bs-list-group-action-color: var(--ltq-color-text-default);
+    --bs-list-group-action-hover-bg: var(--ltq-color-surface-hover);
+    --bs-list-group-active-bg: var(--ltq-color-surface-selected);
+    --bs-list-group-active-color: var(--ltq-color-text-default);
+    --bs-list-group-active-border-color: var(--ltq-color-border-selected);
+}
+
+.table {
+    --bs-table-color: var(--ltq-color-text-default);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--ltq-table-border);
+    --bs-table-hover-bg: var(--ltq-table-row-hover-bg);
+    --bs-table-hover-color: var(--ltq-color-text-default);
+    --bs-table-active-bg: var(--ltq-table-row-selected-bg);
+}
+
+.nav-tabs {
+    --bs-nav-tabs-border-color: var(--ltq-color-border-default);
+    --bs-nav-tabs-link-active-color: var(--ltq-color-text-heading);
+    --bs-nav-tabs-link-active-bg: var(--ltq-color-surface-default);
+}
+
+.nav {
+    --bs-nav-link-color: var(--ltq-nav-item-fg);
+    --bs-nav-link-hover-color: var(--ltq-nav-item-fg-active);
+}
+
+.breadcrumb {
+    --bs-breadcrumb-divider-color: var(--ltq-color-text-muted);
+    --bs-breadcrumb-item-active-color: var(--ltq-color-text-muted);
+}
+
+.progress {
+    --bs-progress-bg: var(--ltq-color-progress-track);
+    --bs-progress-bar-bg: var(--ltq-color-progress-fill);
+}
+
+.badge.bg-secondary,
+.text-bg-secondary {
+    background-color: var(--ltq-badge-neutral-bg) !important; /* stylelint-disable-line declaration-no-important */
+    color: var(--ltq-badge-neutral-fg) !important; /* stylelint-disable-line declaration-no-important */
+}

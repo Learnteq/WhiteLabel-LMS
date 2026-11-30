@@ -1,0 +1,101 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+// Dark palette for Boost on Moodle versions without the core colour mode (5.1, 5.2). Included only there,
+// by feature detection in theme_ltq\local\compat. From 5.3 the core dark palette and the token bridge apply.
+//
+// @package    theme_ltq
+// @copyright  2026 Learnteq UG (haftungsbeschränkt)
+// @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Plain CSS syntax on purpose: the partials also serve as precompiled fallback (US-E12-015 AK4).
+// Rules: colours only from tokens, logical properties only (RTL), motion only with motion tokens.
+
+[data-bs-theme="dark"] body,
+[data-bs-theme="dark"] #page,
+[data-bs-theme="dark"] #page.drawers,
+[data-bs-theme="dark"] #topofscroll {
+    background-color: var(--ltq-color-surface-page);
+    color: var(--ltq-color-text-default);
+}
+
+[data-bs-theme="dark"] .bg-white {
+    background-color: var(--ltq-color-surface-default) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+[data-bs-theme="dark"] .bg-light,
+[data-bs-theme="dark"] .bg-gray {
+    background-color: var(--ltq-color-surface-sunken) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+[data-bs-theme="dark"] .text-dark {
+    color: var(--ltq-color-text-default) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+[data-bs-theme="dark"] .drawer,
+[data-bs-theme="dark"] .courseindex,
+[data-bs-theme="dark"] .block,
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .list-group-item,
+[data-bs-theme="dark"] .modal-content,
+[data-bs-theme="dark"] .popover,
+[data-bs-theme="dark"] .dropdown-menu {
+    background-color: var(--ltq-color-surface-default);
+    color: var(--ltq-color-text-default);
+    border-color: var(--ltq-color-border-default);
+}
+
+[data-bs-theme="dark"] .secondary-navigation,
+[data-bs-theme="dark"] .secondary-navigation .navigation {
+    background-color: var(--ltq-color-surface-page);
+    border-color: var(--ltq-color-border-default);
+}
+
+[data-bs-theme="dark"] .secondary-navigation .nav-link,
+[data-bs-theme="dark"] .moremenu .nav-link,
+[data-bs-theme="dark"] .courseindex .courseindex-link,
+[data-bs-theme="dark"] .courseindex .courseindex-section-title {
+    color: var(--ltq-color-text-default);
+}
+
+[data-bs-theme="dark"] .moremenu .nav-link.active,
+[data-bs-theme="dark"] .secondary-navigation .nav-link.active {
+    color: var(--ltq-color-text-heading);
+    border-color: var(--ltq-nav-indicator);
+}
+
+[data-bs-theme="dark"] a:not(.btn):not(.nav-link):not(.dropdown-item):not(.list-group-item):not(.page-link) {
+    color: var(--ltq-color-text-link);
+}
+
+[data-bs-theme="dark"] .text-muted,
+[data-bs-theme="dark"] .dimmed_text {
+    color: var(--ltq-color-text-muted) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+[data-bs-theme="dark"] .form-control:disabled,
+[data-bs-theme="dark"] .form-select:disabled {
+    background-color: var(--ltq-color-surface-sunken);
+    color: var(--ltq-color-text-disabled);
+}
+
+[data-bs-theme="dark"] .table,
+[data-bs-theme="dark"] .generaltable {
+    --bs-table-color: var(--ltq-color-text-default);
+    --bs-table-striped-color: var(--ltq-color-text-default);
+    --bs-table-striped-bg: var(--ltq-color-surface-sunken);
+    color: var(--ltq-color-text-default);
+}
