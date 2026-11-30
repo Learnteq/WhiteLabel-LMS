@@ -1165,6 +1165,8 @@ th[aria-sort] .ltq-table__sort .ltq-icon { opacity: 1; }
 @media (max-width: 767.98px) {
   .ltq-bottom-nav { display: block; }
   .ltq-has-bottom-nav { padding-block-end: calc(3.5rem + env(safe-area-inset-bottom)); }
+  /* Fokus nicht verdeckt (WCAG 2.4.11): beim Scrollen zum fokussierten Element Platz über der Leiste lassen */
+  html:has(.ltq-has-bottom-nav) { scroll-padding-block-end: calc(3.5rem + env(safe-area-inset-bottom) + var(--ltq-space-md)); }
 }
 
 /* ================================================================== */

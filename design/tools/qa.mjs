@@ -49,7 +49,7 @@ const MAX_TABS = 600;
 const screens = readdirSync(root + 'screens').filter((f) => f.endsWith('.html') && (!only.length || only.includes(f))).sort();
 const isMobileScreen = (s) => /mobile/.test(s);
 
-const findings = { axe: [], reflow: [], focus: [], console: [], network: [], csp: [], chars: [], mode: [] };
+const findings = { axe: [], reflow: [], focus: [], console: [], network: [], csp: [], chars: [], mode: [], orientation: [] };
 const runs = [];
 
 /* ------------------------------------------------------------------ */
@@ -60,6 +60,11 @@ const own = ['tokens', 'tools', 'css', 'js', 'screens'].flatMap((d) => existsSyn
   .filter((f) => /\.(json|mjs|css|html|md)$/.test(f));
 for (const f of [...own, 'README.md'].filter((x) => existsSync(root + x))) {
   if (/[\u2013\u2014]/.test(readFileSync(root + f, 'utf8'))) findings.chars.push({ file: f, message: 'enthält einen Gedankenstrich' });
+}
+
+// Ersatz für die axe-Regel css-orientation-lock (WCAG 1.3.4): keine Media Queries auf die Ausrichtung
+for (const f of readdirSync(root + 'css').filter((x) => x.endsWith('.css'))) {
+  if (/@media[^{]*\borientation\s*:/i.test(readFileSync(root + 'css/' + f, 'utf8'))) findings.orientation.push({ file: `css/${f}`, message: 'Media Query auf orientation, Ausrichtung manuell prüfen' });
 }
 
 for (const s of screens) {
@@ -90,7 +95,10 @@ if (!NO_SHOTS) {
 }
 
 /** Im Seitenkontext: sichtbarer Fokus, Sichtbarkeit, Verdeckung des fokussierten Elements. */
-function inspectFocus() {
+async function inspectFocus() {
+  // Erst messen, wenn Übergänge abgeschlossen sind (bei reduzierter Bewegung 10 ms)
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  await Promise.race([Promise.all(document.getAnimations().map((a) => a.finished.catch(() => null))), new Promise((r) => setTimeout(r, 600))]);
   const el = document.activeElement;
   if (!el || el === document.body || el === document.documentElement) return { done: true };
   if (el.tagName === 'IFRAME') return { iframe: true, key: 'iframe#' + el.id };
@@ -120,11 +128,24 @@ function inspectFocus() {
   // Ersatzträger des Indikators (z. B. gestaltete Checkbox: Eingabe unsichtbar, Label zeigt den Fokus)
   const carriers = [...(el.labels ?? []), el.nextElementSibling].filter(Boolean).filter(visible);
   const carrierRing = carriers.some((c) => ring(getComputedStyle(c)) || ring(getComputedStyle(c, '::before')) || ring(getComputedStyle(c, '::after')));
+  // Indikator auf einem Vorfahren (z. B. Karte mit :has(:focus-visible)): nur gültig, wenn er ohne Fokus fehlt
+  let ancestorRing = false;
+  if (!ownRing && !carrierRing) {
+    const ancestors = [];
+    for (let p = el.parentElement, i = 0; p && p !== document.body && i < 5; p = p.parentElement, i++) if (ring(getComputedStyle(p))) ancestors.push(p);
+    if (ancestors.length) {
+      const sig = (p) => { const cs = getComputedStyle(p); return `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor} ${cs.boxShadow}`; };
+      const withFocus = ancestors.map(sig);
+      el.blur();
+      ancestorRing = ancestors.some((p, i) => sig(p) !== withFocus[i]);
+      el.focus({ preventScroll: true, focusVisible: true });
+    }
+  }
   const elVisible = visible(el);
   const target = elVisible ? el : carriers[0];
   const issues = [];
   if (!elVisible && !carriers.length) issues.push('Fokus auf unsichtbarem Element');
-  if (!ownRing && !carrierRing) issues.push('kein sichtbarer Fokusindikator (weder outline noch box-shadow)');
+  if (!ownRing && !carrierRing && !ancestorRing) issues.push('kein sichtbarer Fokusindikator (weder outline noch box-shadow)');
   if (target) {
     const r = target.getBoundingClientRect();
     const vw = document.documentElement.clientWidth;
@@ -199,7 +220,9 @@ for (const screen of screens) {
         // axe
         await page.evaluate(axeSource);
         const violations = await page.evaluate(async (tags) => {
-          const r = await window.axe.run(document, { runOnly: { type: 'tag', values: tags }, resultTypes: ['violations'] });
+          // preload: false, weil axe sonst die Stylesheets per XHR nachlädt, was file:// nicht erlaubt.
+          // Die davon abhängige Regel css-orientation-lock deckt die statische CSS-Prüfung unten ab.
+          const r = await window.axe.run(document, { runOnly: { type: 'tag', values: tags }, resultTypes: ['violations'], preload: false });
           return r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map((n) => n.target.join(' ')) }));
         }, AXE_TAGS);
         for (const v of violations) {
@@ -256,6 +279,7 @@ const totals = {
   csp: findings.csp.length,
   chars: findings.chars.length,
   mode: findings.mode.length,
+  orientation: findings.orientation.length,
   tabStops: runs.reduce((s, r) => s + r.tabStops, 0),
 };
 const ok = Object.entries(totals).every(([k, v]) => ['screens', 'runs', 'tabStops'].includes(k) || v === 0);
@@ -266,7 +290,7 @@ if (!only.length) {
 }
 
 console.log(`QA${ROUND ? ` Runde ${ROUND}` : ''}: ${totals.screens} Screens, ${totals.runs} Läufe, ${totals.tabStops} Tab-Stopps`);
-console.log(`  axe-Verstöße ${totals.axeViolations} (Knoten ${totals.axeNodes}) · Reflow ${totals.reflow} · Fokus ${totals.focus} · Konsole ${totals.console} · extern ${totals.network} · CSP statisch ${totals.csp} · Zeichen ${totals.chars} · Farbmodus ${totals.mode}`);
+console.log(`  axe-Verstöße ${totals.axeViolations} (Knoten ${totals.axeNodes}) · Reflow ${totals.reflow} · Fokus ${totals.focus} · Konsole ${totals.console} · extern ${totals.network} · CSP statisch ${totals.csp} · Zeichen ${totals.chars} · Farbmodus ${totals.mode} · Ausrichtung ${totals.orientation}`);
 if (!ok) {
   const summarize = (list, keyFn) => { const m = new Map(); for (const x of list) { const k = keyFn(x); m.set(k, (m.get(k) ?? 0) + 1); } return [...m].sort((a, b) => b[1] - a[1]); };
   for (const [kind, list] of Object.entries(findings)) {
