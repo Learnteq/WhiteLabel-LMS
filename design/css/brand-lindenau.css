@@ -1,0 +1,110 @@
+/* SPDX-FileCopyrightText: 2026 Learnteq UG (haftungsbeschränkt)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Mandanten-Layer "Hochschule Lindenau". Erzeugt aus tokens/brands/lindenau.json, nicht von Hand bearbeiten.
+ * Eingaben: Primärfarbe #0b5cad, Akzentfarbe #b3721b. Nur Custom Properties, keine SCSS-Logik (ADR-0014).
+ */
+
+:root[data-ltq-brand="lindenau"] {
+  --ltq-g-color-primary-50: #f1f7ff;
+  --ltq-g-color-primary-100: #e3efff;
+  --ltq-g-color-primary-200: #c8e0ff;
+  --ltq-g-color-primary-300: #a1cbff;
+  --ltq-g-color-primary-400: #6eacf9;
+  --ltq-g-color-primary-500: #478fe5;
+  --ltq-g-color-primary-600: #2c75c8;
+  --ltq-g-color-primary-700: #0b5cad;
+  --ltq-g-color-primary-800: #154d8b;
+  --ltq-g-color-primary-900: #0f3d70;
+  --ltq-g-color-primary-950: #06294f;
+  --ltq-g-color-accent-50: #fff5eb;
+  --ltq-g-color-accent-100: #fcebd9;
+  --ltq-g-color-accent-200: #f6d8ba;
+  --ltq-g-color-accent-300: #ecbe8d;
+  --ltq-g-color-accent-400: #d79c59;
+  --ltq-g-color-accent-500: #b3721b;
+  --ltq-g-color-accent-600: #a36400;
+  --ltq-g-color-accent-700: #885200;
+  --ltq-g-color-accent-800: #6e4100;
+  --ltq-g-color-accent-900: #583400;
+  --ltq-g-color-accent-950: #3d2200;
+  --ltq-color-action-primary-bg: var(--ltq-g-color-primary-700);
+  --ltq-color-action-primary-bg-hover: var(--ltq-g-color-primary-800);
+  --ltq-color-action-primary-bg-active: var(--ltq-g-color-primary-900);
+  --bs-primary-rgb: 11, 92, 173;
+  --bs-success-rgb: 0, 116, 57;
+  --bs-warning-rgb: 228, 150, 35;
+  --bs-danger-rgb: 181, 12, 31;
+  --bs-info-rgb: 0, 103, 153;
+  --bs-body-bg-rgb: 248, 249, 251;
+  --bs-body-color-rgb: 26, 30, 38;
+  --bs-emphasis-color-rgb: 16, 20, 26;
+  --bs-link-color-rgb: 11, 92, 173;
+  --bs-link-hover-color-rgb: 21, 77, 139;
+  --bs-secondary-color-rgb: 97, 102, 112;
+  --bs-tertiary-bg-rgb: 241, 243, 246;
+}
+
+:root[data-ltq-brand="lindenau"][data-theme="dark"] {
+  --bs-primary-rgb: 110, 172, 249;
+  --bs-success-rgb: 90, 194, 124;
+  --bs-warning-rgb: 228, 150, 35;
+  --bs-danger-rgb: 255, 123, 116;
+  --bs-info-rgb: 87, 179, 239;
+  --bs-body-bg-rgb: 16, 20, 26;
+  --bs-body-color-rgb: 241, 243, 246;
+  --bs-emphasis-color-rgb: 248, 249, 251;
+  --bs-link-color-rgb: 161, 203, 255;
+  --bs-link-hover-color-rgb: 200, 224, 255;
+  --bs-secondary-color-rgb: 160, 165, 174;
+  --bs-tertiary-bg-rgb: 16, 20, 26;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-ltq-brand="lindenau"]:not([data-theme]), :root[data-ltq-brand="lindenau"][data-theme="system"] {
+    --bs-primary-rgb: 110, 172, 249;
+    --bs-success-rgb: 90, 194, 124;
+    --bs-warning-rgb: 228, 150, 35;
+    --bs-danger-rgb: 255, 123, 116;
+    --bs-info-rgb: 87, 179, 239;
+    --bs-body-bg-rgb: 16, 20, 26;
+    --bs-body-color-rgb: 241, 243, 246;
+    --bs-emphasis-color-rgb: 248, 249, 251;
+    --bs-link-color-rgb: 161, 203, 255;
+    --bs-link-hover-color-rgb: 200, 224, 255;
+    --bs-secondary-color-rgb: 160, 165, 174;
+    --bs-tertiary-bg-rgb: 16, 20, 26;
+  }
+}
+
+:root[data-ltq-brand="lindenau"][data-theme="high-contrast"] {
+  --bs-primary-rgb: 15, 61, 112;
+  --bs-success-rgb: 0, 75, 34;
+  --bs-warning-rgb: 87, 52, 0;
+  --bs-danger-rgb: 119, 4, 16;
+  --bs-info-rgb: 0, 66, 100;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color-rgb: 0, 0, 0;
+  --bs-emphasis-color-rgb: 0, 0, 0;
+  --bs-link-color-rgb: 15, 61, 112;
+  --bs-link-hover-color-rgb: 6, 41, 79;
+  --bs-secondary-color-rgb: 50, 55, 64;
+  --bs-tertiary-bg-rgb: 248, 249, 251;
+}
+
+@media (prefers-contrast: more) {
+  :root[data-ltq-brand="lindenau"]:not([data-theme]), :root[data-ltq-brand="lindenau"][data-theme="system"] {
+    --bs-primary-rgb: 15, 61, 112;
+    --bs-success-rgb: 0, 75, 34;
+    --bs-warning-rgb: 87, 52, 0;
+    --bs-danger-rgb: 119, 4, 16;
+    --bs-info-rgb: 0, 66, 100;
+    --bs-body-bg-rgb: 255, 255, 255;
+    --bs-body-color-rgb: 0, 0, 0;
+    --bs-emphasis-color-rgb: 0, 0, 0;
+    --bs-link-color-rgb: 15, 61, 112;
+    --bs-link-hover-color-rgb: 6, 41, 79;
+    --bs-secondary-color-rgb: 50, 55, 64;
+    --bs-tertiary-bg-rgb: 248, 249, 251;
+  }
+}

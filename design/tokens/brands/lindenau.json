@@ -1,0 +1,8 @@
+{
+  "$description": "Beispiel-Mandant Hochschule: Markenfarben als einzige Eingabe, alles Weitere berechnet der Build.",
+  "$extensions": { "org.learnteq.meta": { "SPDX-License-Identifier": "GPL-3.0-or-later", "SPDX-FileCopyrightText": "2026 Learnteq UG (haftungsbeschränkt)" } },
+  "id": "lindenau",
+  "name": "Hochschule Lindenau",
+  "primary": "#0b5cad",
+  "accent": "#b3721b"
+}

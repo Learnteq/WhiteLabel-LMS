@@ -1,0 +1,110 @@
+/* SPDX-FileCopyrightText: 2026 Learnteq UG (haftungsbeschränkt)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Mandanten-Layer "Corvana Academy". Erzeugt aus tokens/brands/corvana.json, nicht von Hand bearbeiten.
+ * Eingaben: Primärfarbe #f06418, Akzentfarbe #2a7d6f. Nur Custom Properties, keine SCSS-Logik (ADR-0014).
+ */
+
+:root[data-ltq-brand="corvana"] {
+  --ltq-g-color-primary-50: #fff4f0;
+  --ltq-g-color-primary-100: #ffe8df;
+  --ltq-g-color-primary-200: #ffd3c1;
+  --ltq-g-color-primary-300: #ffb293;
+  --ltq-g-color-primary-400: #fd814a;
+  --ltq-g-color-primary-500: #f06418;
+  --ltq-g-color-primary-600: #bf4a00;
+  --ltq-g-color-primary-700: #a03c00;
+  --ltq-g-color-primary-800: #812f00;
+  --ltq-g-color-primary-900: #682500;
+  --ltq-g-color-primary-950: #491700;
+  --ltq-g-color-accent-50: #eff9f7;
+  --ltq-g-color-accent-100: #e1f2ee;
+  --ltq-g-color-accent-200: #c7e6df;
+  --ltq-g-color-accent-300: #a2d3c8;
+  --ltq-g-color-accent-400: #75b9ab;
+  --ltq-g-color-accent-500: #4f9e8f;
+  --ltq-g-color-accent-600: #2a7d6f;
+  --ltq-g-color-accent-700: #236e62;
+  --ltq-g-color-accent-800: #19594e;
+  --ltq-g-color-accent-900: #13473e;
+  --ltq-g-color-accent-950: #08302a;
+  --ltq-color-action-primary-bg: var(--ltq-g-color-primary-600);
+  --ltq-color-action-primary-bg-hover: var(--ltq-g-color-primary-700);
+  --ltq-color-action-primary-bg-active: var(--ltq-g-color-primary-800);
+  --bs-primary-rgb: 191, 74, 0;
+  --bs-success-rgb: 0, 116, 57;
+  --bs-warning-rgb: 228, 150, 35;
+  --bs-danger-rgb: 181, 12, 31;
+  --bs-info-rgb: 0, 103, 153;
+  --bs-body-bg-rgb: 248, 249, 251;
+  --bs-body-color-rgb: 26, 30, 38;
+  --bs-emphasis-color-rgb: 16, 20, 26;
+  --bs-link-color-rgb: 160, 60, 0;
+  --bs-link-hover-color-rgb: 129, 47, 0;
+  --bs-secondary-color-rgb: 97, 102, 112;
+  --bs-tertiary-bg-rgb: 241, 243, 246;
+}
+
+:root[data-ltq-brand="corvana"][data-theme="dark"] {
+  --bs-primary-rgb: 253, 129, 74;
+  --bs-success-rgb: 90, 194, 124;
+  --bs-warning-rgb: 228, 150, 35;
+  --bs-danger-rgb: 255, 123, 116;
+  --bs-info-rgb: 87, 179, 239;
+  --bs-body-bg-rgb: 16, 20, 26;
+  --bs-body-color-rgb: 241, 243, 246;
+  --bs-emphasis-color-rgb: 248, 249, 251;
+  --bs-link-color-rgb: 255, 178, 147;
+  --bs-link-hover-color-rgb: 255, 211, 193;
+  --bs-secondary-color-rgb: 160, 165, 174;
+  --bs-tertiary-bg-rgb: 16, 20, 26;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-ltq-brand="corvana"]:not([data-theme]), :root[data-ltq-brand="corvana"][data-theme="system"] {
+    --bs-primary-rgb: 253, 129, 74;
+    --bs-success-rgb: 90, 194, 124;
+    --bs-warning-rgb: 228, 150, 35;
+    --bs-danger-rgb: 255, 123, 116;
+    --bs-info-rgb: 87, 179, 239;
+    --bs-body-bg-rgb: 16, 20, 26;
+    --bs-body-color-rgb: 241, 243, 246;
+    --bs-emphasis-color-rgb: 248, 249, 251;
+    --bs-link-color-rgb: 255, 178, 147;
+    --bs-link-hover-color-rgb: 255, 211, 193;
+    --bs-secondary-color-rgb: 160, 165, 174;
+    --bs-tertiary-bg-rgb: 16, 20, 26;
+  }
+}
+
+:root[data-ltq-brand="corvana"][data-theme="high-contrast"] {
+  --bs-primary-rgb: 104, 37, 0;
+  --bs-success-rgb: 0, 75, 34;
+  --bs-warning-rgb: 87, 52, 0;
+  --bs-danger-rgb: 119, 4, 16;
+  --bs-info-rgb: 0, 66, 100;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color-rgb: 0, 0, 0;
+  --bs-emphasis-color-rgb: 0, 0, 0;
+  --bs-link-color-rgb: 104, 37, 0;
+  --bs-link-hover-color-rgb: 73, 23, 0;
+  --bs-secondary-color-rgb: 50, 55, 64;
+  --bs-tertiary-bg-rgb: 248, 249, 251;
+}
+
+@media (prefers-contrast: more) {
+  :root[data-ltq-brand="corvana"]:not([data-theme]), :root[data-ltq-brand="corvana"][data-theme="system"] {
+    --bs-primary-rgb: 104, 37, 0;
+    --bs-success-rgb: 0, 75, 34;
+    --bs-warning-rgb: 87, 52, 0;
+    --bs-danger-rgb: 119, 4, 16;
+    --bs-info-rgb: 0, 66, 100;
+    --bs-body-bg-rgb: 255, 255, 255;
+    --bs-body-color-rgb: 0, 0, 0;
+    --bs-emphasis-color-rgb: 0, 0, 0;
+    --bs-link-color-rgb: 104, 37, 0;
+    --bs-link-hover-color-rgb: 73, 23, 0;
+    --bs-secondary-color-rgb: 50, 55, 64;
+    --bs-tertiary-bg-rgb: 248, 249, 251;
+  }
+}
