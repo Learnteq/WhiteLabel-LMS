@@ -28,6 +28,13 @@ namespace theme_ltq\admin;
 #[\PHPUnit\Framework\Attributes\CoversClass(setting_customscss::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\theme_ltq\local\scss::class)]
 final class settings_test extends \advanced_testcase {
+    #[\Override]
+    public static function setUpBeforeClass(): void {
+        global $CFG;
+        require_once($CFG->libdir . '/adminlib.php');
+        parent::setUpBeforeClass();
+    }
+
     /**
      * Brand colour setting.
      *

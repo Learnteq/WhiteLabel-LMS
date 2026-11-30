@@ -32,7 +32,8 @@
     transition-timing-function: var(--ltq-motion-easing-standard);
 }
 
-.btn-primary {
+.btn-primary,
+[data-bs-theme] .btn-primary {
     --bs-btn-color: var(--ltq-color-action-primary-fg);
     --bs-btn-bg: var(--ltq-color-action-primary-bg);
     --bs-btn-border-color: var(--ltq-color-action-primary-bg);
@@ -48,7 +49,8 @@
     --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
 }
 
-.btn-secondary {
+.btn-secondary,
+[data-bs-theme] .btn-secondary {
     --bs-btn-color: var(--ltq-color-action-secondary-fg);
     --bs-btn-bg: var(--ltq-color-action-secondary-bg);
     --bs-btn-border-color: var(--ltq-color-action-secondary-border);
@@ -63,7 +65,8 @@
     --bs-btn-disabled-border-color: var(--ltq-color-border-default);
 }
 
-.btn-outline-primary {
+.btn-outline-primary,
+[data-bs-theme] .btn-outline-primary {
     --bs-btn-color: var(--ltq-color-text-link);
     --bs-btn-border-color: var(--ltq-color-action-primary-bg);
     --bs-btn-hover-color: var(--ltq-color-action-primary-fg);
@@ -74,7 +77,8 @@
     --bs-btn-active-border-color: var(--ltq-color-action-primary-bg-active);
 }
 
-.btn-outline-secondary {
+.btn-outline-secondary,
+[data-bs-theme] .btn-outline-secondary {
     --bs-btn-color: var(--ltq-color-text-default);
     --bs-btn-border-color: var(--ltq-color-border-control);
     --bs-btn-hover-color: var(--ltq-color-text-default);
@@ -85,7 +89,8 @@
     --bs-btn-active-border-color: var(--ltq-color-border-strong);
 }
 
-.btn-danger {
+.btn-danger,
+[data-bs-theme] .btn-danger {
     --bs-btn-color: var(--ltq-color-action-danger-fg);
     --bs-btn-bg: var(--ltq-color-action-danger-bg);
     --bs-btn-border-color: var(--ltq-color-action-danger-bg);
@@ -97,7 +102,8 @@
     --bs-btn-active-border-color: var(--ltq-color-action-danger-bg-active);
 }
 
-.btn-link {
+.btn-link,
+[data-bs-theme] .btn-link {
     --bs-btn-color: var(--ltq-color-text-link);
     --bs-btn-hover-color: var(--ltq-color-text-link-hover);
     --bs-btn-active-color: var(--ltq-color-text-link-hover);
@@ -207,4 +213,16 @@
 .text-bg-secondary {
     background-color: var(--ltq-badge-neutral-bg) !important; /* stylelint-disable-line declaration-no-important */
     color: var(--ltq-badge-neutral-fg) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+/* block_myoverview sets a fixed white background on this button (all branches). */
+.block_myoverview .whitebutton .btn-secondary {
+    background: var(--ltq-color-surface-default);
+    border-color: var(--ltq-color-action-primary-bg);
+    color: var(--ltq-color-text-link);
+}
+
+/* .text-dark keeps the light palette value in dark mode (filepicker file types, among others). */
+[data-bs-theme="dark"] .text-dark {
+    color: var(--ltq-color-text-default) !important; /* stylelint-disable-line declaration-no-important */
 }

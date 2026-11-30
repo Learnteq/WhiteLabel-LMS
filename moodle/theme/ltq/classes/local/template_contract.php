@@ -38,6 +38,7 @@ final class template_contract {
         'theme_boost/login' => 'templates/theme_boost/login.mustache',
         'theme_boost/footer' => 'templates/theme_boost/footer.mustache',
         'core/full_header' => 'templates/core/full_header.mustache',
+        'theme_boost/admin_setting_tabs' => 'templates/theme_boost/admin_setting_tabs.mustache',
     ];
 
     /**

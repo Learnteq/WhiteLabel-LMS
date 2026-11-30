@@ -12,7 +12,8 @@ Inkrement 2: Grundgerüst des Themes.
 - Zusätzliches SCSS mit Syntaxprüfung und Staging-Kompilierung; ungültiger Code wird nie live geschaltet, vorkompiliertes CSS als Rückfall (US-E12-015).
 - Farbmodus nach US-E12-003: Kern-Farbmodus ab 5.3, eigene Schicht für 5.1 und 5.2; externes Startskript ohne Aufblitzen; Umschalter in Kopfleiste (1 Klick, auch auf der Login-Seite ohne Anmeldung), Benutzermenü und Einstellungsseite „Darstellung“; Kopfleisten-Umschalter abschaltbar; Übernahme der Wahl nach dem Login nur ohne vorhandene Präferenz; einmalige Migration der eigenen Präferenz nach einem Upgrade auf 5.3.
 - Kompatibilitätsschicht `\theme_ltq\local\compat` (Kern-Farbmodus, React und Design System, Benutzermenü-Einträge).
-- Template-Overrides T01 `theme_boost/navbar`, T03 `theme_boost/footer`, T04 `theme_boost/login`, T11 `core/full_header` mit Vertragstests gegen die Kern-Templates der Zweige 5.1 bis 5.3.
+- Template-Overrides T01 `theme_boost/navbar`, T03 `theme_boost/footer`, T04 `theme_boost/login`, T11 `core/full_header` und `theme_boost/admin_setting_tabs` (Reiter mit `role="presentation"`, `aria-controls`, `aria-labelledby`) mit Vertragstests gegen die Kern-Templates der Zweige 5.1 bis 5.3.
+- Dunkelmodus auf 5.1 und 5.2 deckt alle Flächen ab, die Boost dort fest weiß kompiliert, einschließlich der Login-Seite; Button-Tokens gelten in beiden Modi.
 - Schriften Inter Variable und Atkinson Hyperlegible lokal (SIL OFL 1.1) mit Lizenztexten und `thirdpartylibs.xml`.
 - RTL ausschließlich über logische Eigenschaften, reduzierte Bewegung, unterstrichene Links im Fließtext.
 - SVG-Logos werden von Skripten und externen Verweisen bereinigt; Alternativtext ist Pflicht, sobald ein Logo gesetzt ist.

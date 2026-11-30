@@ -97,8 +97,11 @@ const apply = (mode) => {
     if (config.canstore) {
         const pending = new Pending('theme_ltq/colourmode:store');
         setUserPreference(config.preference, mode)
-            .catch(Notification.exception)
-            .then(() => pending.resolve());
+            .then(() => pending.resolve())
+            .catch((error) => {
+                pending.resolve();
+                Notification.exception(error);
+            });
     }
 };
 

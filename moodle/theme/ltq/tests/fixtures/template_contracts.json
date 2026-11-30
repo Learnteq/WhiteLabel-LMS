@@ -73,6 +73,29 @@
                 "leftinstructions"
             ]
         },
+        "theme_boost/admin_setting_tabs": {
+            "501": [
+                "active",
+                "displayname",
+                "html",
+                "name",
+                "tabs"
+            ],
+            "502": [
+                "active",
+                "displayname",
+                "html",
+                "name",
+                "tabs"
+            ],
+            "503": [
+                "active",
+                "displayname",
+                "html",
+                "name",
+                "tabs"
+            ]
+        },
         "theme_boost/footer": {
             "501": [
                 "output.communication_link",

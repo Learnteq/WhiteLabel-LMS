@@ -99,3 +99,91 @@
     --bs-table-striped-bg: var(--ltq-color-surface-sunken);
     color: var(--ltq-color-text-default);
 }
+
+/* Boost 5.1 and 5.2 compile these backgrounds from $body-bg or $white as fixed values; they do not follow
+   data-bs-theme. List from public/theme/boost/scss/moodle/ on MOODLE_501_STABLE and MOODLE_502_STABLE. */
+[data-bs-theme="dark"] #region-main,
+[data-bs-theme="dark"] #page.drawers .main-inner,
+[data-bs-theme="dark"] .pagelayout-maintenance .page-header-headings,
+[data-bs-theme="dark"] .pagelayout-secure .page-header-headings,
+[data-bs-theme="dark"] .moodle-dialogue-base .moodle-dialogue .moodle-dialogue-bd body,
+[data-bs-theme="dark"] .moremenu .nav-tabs,
+[data-bs-theme="dark"] .modchoosernav,
+[data-bs-theme="dark"] .region_main_settings_menu_proxy,
+[data-bs-theme="dark"] .path-admin-reportbuilder.pagelayout-popup .dynamictabs .nav-tabs {
+    background-color: var(--ltq-color-surface-page) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+[data-bs-theme="dark"] #page-backup-restore .filealiasesfailures .aliaseslist,
+[data-bs-theme="dark"] .block .block-cards .course-summaryitem,
+[data-bs-theme="dark"] .btn-add-content,
+[data-bs-theme="dark"] #course-category-listings .listitem.highlight,
+[data-bs-theme="dark"] #course-category-listings.columns-3,
+[data-bs-theme="dark"] #course-category-listings.columns-3 #category-listing > div,
+[data-bs-theme="dark"] #course-category-listings.columns-3 #course-listing > div,
+[data-bs-theme="dark"] #course-category-listings.columns-3 #course-detail > div,
+[data-bs-theme="dark"] .form-autocomplete-suggestions li.suggestions-heading,
+[data-bs-theme="dark"] .form-autocomplete-downarrow .loading-icon,
+[data-bs-theme="dark"] .login-container .login-identityprovider-btn,
+[data-bs-theme="dark"] .modchooser .optionsummary,
+[data-bs-theme="dark"] #quiz-timer-wrapper #quiz-timer,
+[data-bs-theme="dark"] .path-mod-feedback #feedback_edit_form .feedback_itemlist,
+[data-bs-theme="dark"] .feedback_itemlist.sortable-list-is-dragged,
+[data-bs-theme="dark"] table.question-bank-table,
+[data-bs-theme="dark"] table.question-bank-table .header.sortable-list-is-dragged,
+[data-bs-theme="dark"] #page-mod-quiz-edit div.question div.content div.questioncontrols,
+[data-bs-theme="dark"] #page-mod-quiz-edit div.question div.content div.points,
+[data-bs-theme="dark"] #page-mod-quiz-edit div.quizpage .pagecontent .pagestatus,
+[data-bs-theme="dark"] #page-mod-quiz-edit div.editq div.question div.content,
+[data-bs-theme="dark"] .reportbuilder-sortable-list li.sortable-list-is-dragged,
+[data-bs-theme="dark"] .reportbuilder-table th.sortable-list-is-dragged,
+[data-bs-theme="dark"] .reportbuilder-conditions-list .condition.sortable-list-is-dragged,
+[data-bs-theme="dark"] #page-report-outline-index #outlinereport tbody tr,
+[data-bs-theme="dark"] .simplesearchform .collapse.show,
+[data-bs-theme="dark"] .simplesearchform .collapsing,
+[data-bs-theme="dark"] .userloggedinas .usermenu .userbutton .avatars .avatar.current .userinitials.size-35 {
+    background-color: var(--ltq-color-surface-default) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+[data-bs-theme="dark"] .course-content .divider .divider-content {
+    --ltq-divider-bg: var(--ltq-color-surface-page);
+    background: linear-gradient(transparent 40%, var(--ltq-divider-bg) 40%, var(--ltq-divider-bg) 60%, transparent 60%);
+}
+
+/* Login page of Boost 5.1 (gradient, white container) and 5.2 (fixed input and link colours). */
+[data-bs-theme="dark"] .pagelayout-login #page {
+    background: var(--ltq-color-surface-page) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+[data-bs-theme="dark"] .login-container,
+[data-bs-theme="dark"] .login-container .login-form .form-control,
+[data-bs-theme="dark"] .login-container .login-form .form-control:hover,
+[data-bs-theme="dark"] .login-container .login-form .form-control:focus {
+    background-color: var(--ltq-color-surface-default);
+    color: var(--ltq-color-text-default);
+}
+
+[data-bs-theme="dark"] .login-container .login-form .toggle-sensitive-wrapper .toggle-sensitive-btn {
+    --bs-btn-bg: var(--ltq-color-surface-default);
+    --bs-btn-hover-bg: var(--ltq-color-surface-hover);
+    --bs-btn-active-bg: var(--ltq-color-surface-active);
+    --bs-btn-border-color: var(--ltq-color-border-control);
+    --bs-btn-hover-border-color: var(--ltq-color-border-control);
+    --bs-btn-active-border-color: var(--ltq-color-border-control);
+    color: var(--ltq-color-text-default);
+}
+
+[data-bs-theme="dark"] .login-container .login-separator,
+[data-bs-theme="dark"] .login-container .login-identityprovider-btn,
+[data-bs-theme="dark"] .login-container .login-cookiesnotice .btn-link {
+    color: var(--ltq-color-text-muted);
+}
+
+[data-bs-theme="dark"] .login-container .login-cookiesnotice .btn-link:hover,
+[data-bs-theme="dark"] .login-container .login-cookiesnotice .btn-link:focus {
+    color: var(--ltq-color-text-default);
+}
+
+[data-bs-theme="dark"] .login-container .divider {
+    background-color: var(--ltq-color-border-default);
+}

@@ -38,7 +38,7 @@ final class compat {
     /**
      * Override detection results, for tests only.
      *
-     * @param array<string, bool>|null $overrides Feature name => result, or null to reset.
+     * @param array|null $overrides Feature name => result (bool), or null to reset.
      */
     public static function override_for_testing(?array $overrides): void {
         if (!defined('PHPUNIT_TEST') || !PHPUNIT_TEST) {
