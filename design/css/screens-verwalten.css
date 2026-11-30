@@ -90,6 +90,9 @@ body[data-lv-changed-only="true"] .ltq-setting:not(.ltq-setting--changed) { disp
 .ltq-kpis .ltq-stat__value { font-size: var(--ltq-font-size-h4); }
 .ltq-kpis a { color: inherit; }
 
+/* Visuell versteckte Texte in Tabellenzellen bleiben im Scrollbereich (kein Seiten-Scrollen bei 320 px) */
+:is(.ltq-tabs__panel, .ltq-wizard) .ltq-table-wrap { position: relative; }
+
 /* Codeblock (CLI-Beispiele, Schlüssel) */
 .ltq-codeblock { margin: 0; padding: var(--ltq-space-sm) var(--ltq-space-md); border-radius: var(--ltq-radius-control); background-color: var(--ltq-color-surface-sunken); border: var(--ltq-border-width) solid var(--ltq-color-border-subtle); color: var(--ltq-color-text-default); font-size: var(--ltq-font-size-small); line-height: var(--ltq-font-line-height-body); overflow-x: auto; white-space: pre; }
 .ltq-codeblock:focus-visible { outline-offset: 2px; }
@@ -295,7 +298,9 @@ body[data-lv-changed-only="true"] .ltq-setting:not(.ltq-setting--changed) { disp
 
 .ltq-scopebar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--ltq-space-md); padding: var(--ltq-space-md); border: var(--ltq-border-width) solid var(--ltq-card-border); border-radius: var(--ltq-card-radius); background-color: var(--ltq-color-surface-sunken); }
 .ltq-scopebar .ltq-field { flex: 1 1 16rem; min-inline-size: 0; margin: 0; }
-.ltq-scopebar__levels { display: flex; flex-direction: column; gap: var(--ltq-space-2xs); }
+.ltq-scopebar__levels { display: flex; flex-direction: column; gap: var(--ltq-space-2xs); min-inline-size: 0; max-inline-size: 100%; }
+.ltq-scopebar .ltq-segmented { flex-wrap: wrap; max-inline-size: 100%; }
+.ltq-dropzone .ltq-btn--link { white-space: normal; text-align: center; block-size: auto; }
 
 .ltq-modlist { list-style: none; padding: 0; margin: 0; border: var(--ltq-border-width) solid var(--ltq-card-border); border-radius: var(--ltq-card-radius); background-color: var(--ltq-card-bg); box-shadow: var(--ltq-card-shadow); }
 .ltq-mod { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--ltq-space-xs) var(--ltq-space-md); align-items: start; padding: var(--ltq-space-md) var(--ltq-space-lg); }
