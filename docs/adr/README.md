@@ -32,3 +32,4 @@ Format: Kontext, Entscheidung, Alternativen, Konsequenzen, Status. Nummerierung 
 | [0026](0026-app-oekosystem.md) | App-Ökosystem rund um das LMS | angenommen (Entscheidungen Auftraggeber 2026-11-18: E30 im Backlog, R2 nur Fundament und Apps ab R3, gemeinsame Store-App R3, eigenständige Apps intern); Identität ohne Kunden-IdP offen (OE-03) | Vision |
 | [0027](0027-pflicht-testtor-vor-produktion.md) | Pflicht-Testtor vor jeder Produktionsfreigabe | angenommen | 5 |
 | [0028](0028-qa-berichte-und-patchzyklus.md) | QA-Bericht je Release und verbindlicher Reparatur- und Patchzyklus | angenommen | 5 |
+| [0029](0029-versionsmatrix-ohne-5-0-und-matrix-rueckfallweg.md) | Versionsmatrix ohne Moodle 5.0 und Rückfallweg für Matrix | angenommen | 5 |

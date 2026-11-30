@@ -1,6 +1,6 @@
 # [PRODUKTNAME]: Projektdokumentation
 
-White-Label-LMS der Learnteq UG auf unverändertem Moodle 5.0 bis 5.3 LTS. Docs-as-Code nach ADR-0001.
+White-Label-LMS der Learnteq UG auf unverändertem Moodle 5.1 bis 5.3 LTS. Docs-as-Code nach ADR-0001.
 
 ## Einstieg
 - [Zusammenfassung und aktueller Stand](00-zusammenfassung.md)
