@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['approvalmissing'] = 'Vor dem Einschalten ist eine dokumentierte Freigabe erforderlich.';
-$string['approvalnew'] = 'Freigabe erfassen';
+$string['approvalnew'] = 'Neue Freigabe';
 $string['approvalnotrequired'] = 'Die Funktion {$a} benötigt keine Freigabe.';
 $string['approvalrecord'] = 'Freigabe erfassen';
 $string['approvalrecordedmsg'] = 'Die Freigabe wurde erfasst.';

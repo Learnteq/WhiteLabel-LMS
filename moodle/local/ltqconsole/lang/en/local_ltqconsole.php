@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['approvalmissing'] = 'A documented approval is required before this feature can be switched on.';
-$string['approvalnew'] = 'Record approval';
+$string['approvalnew'] = 'New approval';
 $string['approvalnotrequired'] = 'The feature {$a} does not require an approval.';
 $string['approvalrecord'] = 'Record approval';
 $string['approvalrecordedmsg'] = 'The approval was recorded.';

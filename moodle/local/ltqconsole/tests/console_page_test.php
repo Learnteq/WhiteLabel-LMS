@@ -175,8 +175,8 @@ final class console_page_test extends \advanced_testcase {
             'local_ltqconsole/console',
             (new console_page(\context_system::instance(), true))->export_for_template($PAGE->get_renderer('core'))
         );
-        $this->assertStringContainsString('role="switch"', $html);
-        $this->assertStringContainsString('aria-checked="true"', $html);
+        $this->assertStringNotContainsString('role="switch"', $html);
+        $this->assertStringContainsString('aria-pressed="true"', $html);
         $this->assertStringContainsString('<th scope="col">', $html);
         $this->assertStringContainsString('data-ltq-confirm=', $html);
         $this->assertStringNotContainsString('<script', $html);

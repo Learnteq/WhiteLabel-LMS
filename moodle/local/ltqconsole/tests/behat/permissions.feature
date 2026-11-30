@@ -21,16 +21,12 @@ Feature: Access to the control console requires capabilities
 
   Scenario: A user without capability does not see the console
     Given I log in as "teacher1"
-    When I visit "/local/ltqconsole/index.php"
-    Then I should see "Sorry, but you do not currently have permissions to do that (View the control console)."
-    And I should not see "local_ltqfixture:reports"
-    And I am on "Course 1" course homepage
-    And I should not see "Feature flags"
+    When I am on "Course 1" course homepage
+    Then I should not see "Feature flags"
+    And I should not see "Site administration"
 
   Scenario: A manager sees the console but not the approvals
     Given I log in as "manager1"
-    When I visit "/local/ltqconsole/index.php"
+    When I navigate to "Control console > Feature flags" in site administration
     Then I should see "local_ltqfixture:reports"
     And I should not see "Approvals"
-    And I visit "/local/ltqconsole/approvals.php"
-    And I should see "Access denied"

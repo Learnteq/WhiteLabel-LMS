@@ -115,9 +115,9 @@
                             <input type="hidden" name="feature" value="{{key}}">
                             <input type="hidden" name="state" value="{{nextstate}}">
                             <input type="hidden" name="confirm" value="0">
-                            <button type="submit" role="switch" id="{{domid}}-switch"
+                            <button type="submit" id="{{domid}}-switch"
                                     class="btn btn-sm {{#checked}}btn-success{{/checked}}{{^checked}}btn-outline-secondary{{/checked}} ltq-switch"
-                                    aria-checked="{{#checked}}true{{/checked}}{{^checked}}false{{/checked}}"
+                                    aria-pressed="{{#checked}}true{{/checked}}{{^checked}}false{{/checked}}"
                                 aria-labelledby="{{domid}}-title"
                                     {{#hasnotes}}aria-describedby="{{domid}}-notes"{{/hasnotes}}
                                     {{^switchable}}disabled{{/switchable}}>
@@ -146,7 +146,7 @@
                         {{/hasnotes}}
                     </td>
                     <td>
-                        <span class="badge {{#enabled}}bg-success{{/enabled}}{{^enabled}}bg-secondary{{/enabled}}">{{effectivelabel}}</span>
+                        <span class="badge {{#enabled}}text-bg-success{{/enabled}}{{^enabled}}text-bg-secondary{{/enabled}}">{{effectivelabel}}</span>
                     </td>
                 </tr>
             {{/features}}

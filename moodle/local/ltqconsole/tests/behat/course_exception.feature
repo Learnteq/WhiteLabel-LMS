@@ -27,7 +27,7 @@ Feature: Switch a feature differently for a single course
     And I am on "Course 2" course homepage
     And I navigate to "Feature flags" in current page administration
     And I should see "Inherited" in the "#ltq-feature-local-ltqfixture-reports" "css_element"
-    And the "aria-checked" attribute of "#ltq-feature-local-ltqfixture-reports-switch" "css_element" should contain "true"
+    And the "aria-pressed" attribute of "#ltq-feature-local-ltqfixture-reports-switch" "css_element" should contain "true"
     And I navigate to "Control console > Feature flags" in site administration
     And I should see "Course 1" in the "ltq-console-deviations" "table"
     And I should not see "Course 2" in the "ltq-console-deviations" "table"
@@ -40,4 +40,4 @@ Feature: Switch a feature differently for a single course
     And I should see "Set on this level" in the "#ltq-feature-local-ltqfixture-badges" "css_element"
     When I click on "Use inherited value" "button" in the "#ltq-feature-local-ltqfixture-badges" "css_element"
     Then I should see "Inherited" in the "#ltq-feature-local-ltqfixture-badges" "css_element"
-    And the "aria-checked" attribute of "#ltq-feature-local-ltqfixture-badges-switch" "css_element" should contain "false"
+    And the "aria-pressed" attribute of "#ltq-feature-local-ltqfixture-badges-switch" "css_element" should contain "false"

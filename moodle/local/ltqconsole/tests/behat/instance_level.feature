@@ -7,24 +7,24 @@ Feature: Switch features on the instance level
   Scenario: Admin turns a feature off with confirmation and on again
     Given I log in as "admin"
     When I navigate to "Control console > Feature flags" in site administration
-    Then the "aria-checked" attribute of "#ltq-feature-local-ltqfixture-reports-switch" "css_element" should contain "true"
+    Then the "aria-pressed" attribute of "#ltq-feature-local-ltqfixture-reports-switch" "css_element" should contain "true"
     And I should see "Active" in the "#ltq-feature-local-ltqfixture-reports" "css_element"
     And I click on "On" "button" in the "#ltq-feature-local-ltqfixture-reports" "css_element"
     And I should see "No data is deleted" in the ".modal-dialog" "css_element"
     And I click on "Turn off" "button" in the ".modal-dialog" "css_element"
     And I should see "The feature state was saved."
-    And the "aria-checked" attribute of "#ltq-feature-local-ltqfixture-reports-switch" "css_element" should contain "false"
+    And the "aria-pressed" attribute of "#ltq-feature-local-ltqfixture-reports-switch" "css_element" should contain "false"
     And I should see "Inactive" in the "#ltq-feature-local-ltqfixture-reports" "css_element"
     And I click on "Off" "button" in the "#ltq-feature-local-ltqfixture-reports" "css_element"
     And I should see "The feature state was saved."
-    And the "aria-checked" attribute of "#ltq-feature-local-ltqfixture-reports-switch" "css_element" should contain "true"
+    And the "aria-pressed" attribute of "#ltq-feature-local-ltqfixture-reports-switch" "css_element" should contain "true"
 
   Scenario: Cancelling the confirmation keeps the feature on
     Given I log in as "admin"
     When I navigate to "Control console > Feature flags" in site administration
     And I click on "On" "button" in the "#ltq-feature-local-ltqfixture-reports" "css_element"
     And I click on "Cancel" "button" in the ".modal-dialog" "css_element"
-    Then the "aria-checked" attribute of "#ltq-feature-local-ltqfixture-reports-switch" "css_element" should contain "true"
+    Then the "aria-pressed" attribute of "#ltq-feature-local-ltqfixture-reports-switch" "css_element" should contain "true"
     And I should not see "The feature state was saved."
 
   Scenario: A dependent feature is inactive while its requirement is off

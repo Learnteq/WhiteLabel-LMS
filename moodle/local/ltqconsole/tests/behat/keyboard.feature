@@ -21,7 +21,7 @@ Feature: Operate the control console with the keyboard only
     And the focused element is "Turn off" "button"
     And I press the enter key
     And I should see "The feature state was saved."
-    And the "aria-checked" attribute of "#ltq-feature-local-ltqfixture-reports-switch" "css_element" should contain "false"
+    And the "aria-pressed" attribute of "#ltq-feature-local-ltqfixture-reports-switch" "css_element" should contain "false"
     And I set the focus on the "#ltq-feature-local-ltqfixture-reports-switch" "css_element"
     And I press the enter key
-    And the "aria-checked" attribute of "#ltq-feature-local-ltqfixture-reports-switch" "css_element" should contain "true"
+    And the "aria-pressed" attribute of "#ltq-feature-local-ltqfixture-reports-switch" "css_element" should contain "true"
