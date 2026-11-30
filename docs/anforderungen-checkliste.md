@@ -20,7 +20,7 @@ Jede Anforderung hat eine ID `R-xx-nn`; Stories und Tests referenzieren sie zur 
 - R-CC-03 Deinstallation hinterlässt sauberes Standard-Moodle
 
 ## R-VK Versionskompatibilität
-- R-VK-01 Moodle 5.0, 5.1, 5.2, 5.3 LTS; vorbereitet auf 6.0
+- R-VK-01 Moodle 5.1, 5.2, 5.3 LTS; vorbereitet auf 6.0 (5.0 gestrichen, ADR-0029; Upgrade-Pfad von 5.0 bleibt getestet)
 - R-VK-02 Brüche berücksichtigen: Bootstrap 5, public-Ordner, React, Moodle Design System, Composer, Dark Mode in Boost
 - R-VK-03 Feature Detection mit Fallback
 - R-VK-04 CI-Matrix Moodle x PHP x PostgreSQL/MariaDB/MySQL, Upgrade-Tests zwischen allen Versionen

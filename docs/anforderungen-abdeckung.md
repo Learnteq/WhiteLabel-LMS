@@ -18,7 +18,7 @@ Zählung: Stories (ohne Won't), deren Hinweise die Anforderungs-ID nennen.
 | R-CC-01 | Kein Core-Hack, nur offizielle Erweiterungspunkte | 8 | 5 | 8 | 1 | abgedeckt |
 | R-CC-02 | Jede Funktion als Modul mit Feature-Flag, pro Instanz und wo sinnvoll pro Kategorie/Kurs, ohne Datenverlust und Fehler | 12 | 6 | 9 | 1 | abgedeckt |
 | R-CC-03 | Deinstallation hinterlässt sauberes Standard-Moodle | 4 | 1 | 3 | 0 | abgedeckt |
-| R-VK-01 | Moodle 5.0, 5.1, 5.2, 5.3 LTS; vorbereitet auf 6.0 | 2 | 0 | 1 | 0 | abgedeckt |
+| R-VK-01 | Moodle 5.1, 5.2, 5.3 LTS; vorbereitet auf 6.0 (5.0 gestrichen, ADR-0029; Upgrade-Pfad von 5.0 bleibt getestet) | 2 | 0 | 1 | 0 | abgedeckt |
 | R-VK-02 | Brüche berücksichtigen: Bootstrap 5, public-Ordner, React, Moodle Design System, Composer, Dark Mode in Boost | 3 | 0 | 0 | 0 | abgedeckt |
 | R-VK-03 | Feature Detection mit Fallback | 3 | 1 | 0 | 0 | abgedeckt |
 | R-VK-04 | CI-Matrix Moodle x PHP x PostgreSQL/MariaDB/MySQL, Upgrade-Tests zwischen allen Versionen | 3 | 0 | 0 | 0 | abgedeckt |

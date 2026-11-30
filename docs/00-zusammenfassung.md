@@ -3,13 +3,13 @@
 Stand: 2026-11-18 · Verantwortlich: Chefarchitektur/Produktleitung · Status: Phasen 1 bis 5 abgeschlossen, Phase 6 kann beginnen
 
 ## Vision
-[PRODUKTNAME] ist ein souveränes, offenes White-Label-Lernmanagementsystem für DACH und Europa: so einfach wie moderne SaaS-Plattformen, vollständig Open Source, ohne Lock-in, betrieben nur in Deutschland/EU. Basis ist ein unverändertes Moodle 5.0 bis 5.3 (Clean Core, vorbereitet auf 6.0). Der Mehrwert entsteht durch Design, Kuratierung, Betrieb und Service; KI ist ein optionales, getrenntes Paket und ab Werk aus. „Moodle“ erscheint nie im Produktnamen.
+[PRODUKTNAME] ist ein souveränes, offenes White-Label-Lernmanagementsystem für DACH und Europa: so einfach wie moderne SaaS-Plattformen, vollständig Open Source, ohne Lock-in, betrieben nur in Deutschland/EU. Basis ist ein unverändertes Moodle 5.1 bis 5.3 LTS (Clean Core, vorbereitet auf 6.0; 5.0 gestrichen nach ADR-0029). Der Mehrwert entsteht durch Design, Kuratierung, Betrieb und Service; KI ist ein optionales, getrenntes Paket und ab Werk aus. „Moodle“ erscheint nie im Produktnamen.
 
 **Ökosystem:** Um das LMS herum entsteht ein vollständiges Ökosystem aus Apps, das Lernen, Lehren, Verwalten und Nachweisen über das LMS hinaus abdeckt. Dazu gehören Lern-App, Autoren-Studio, Verwaltungskonsole, Nachweis- und Zertifikats-App, Kommunikation, Analytics, Integrationen sowie Schnittstellen und Werkzeuge für Partner und Entwickler. Jede App ist eigenständig nutzbar. Gekoppelt wird nur über offene Standards (LTI 1.3, OIDC/SAML, xAPI, Open Badges 3.0, Web Services, Events). Das LMS bleibt das Herzstück, der Moodle-Kern bleibt unverändert, und KI-Funktionen bleiben auch im Ökosystem im getrennten KI-Paket. Nach den Entscheidungen des Auftraggebers vom 2026-11-18 (ADR-0026, angenommen) liefert R2 nur das Plattform-Fundament (gemeinsame Identität über OIDC, App-API `ltq_apps` mit Versionierung, signierte Webhooks, App-Registrierung je Instanz, Design-Paket `ltq-design`); alle eigenständigen Apps folgen frühestens in R3, darunter eine gemeinsame White-Label-Store-App für alle Mandanten. Eigenständige Apps außerhalb von Moodle sind intern wie das SaaS-Portal und nicht Teil des Open-Source-Versprechens. Offen bleiben alle LMS-seitigen Teile (Moodle-Plugins, Theme und die darin genutzten Teile von `ltq-design`, GPL-3.0-or-later) sowie SDKs und API-Beschreibung (Apache-2.0); Selbsthosting und Datenexport funktionieren vollständig ohne die internen Apps, weil alle Lern- und Nachweisdaten im LMS liegen. Konzept: [vision/oekosystem.md](vision/oekosystem.md), ADR-0026, Epic E30.
 
 | Schicht | Inhalt |
 |---|---|
-| 1 Moodle-Kern | 5.0 bis 5.3, unverändert |
+| 1 Moodle-Kern | 5.1 bis 5.3 LTS, unverändert (ADR-0029) |
 | 2 Theme | `theme_ltq` (Boost-Child), Design-Tokens, Farbmodi, visueller Builder, Starter-Sites |
 | 3 Plugin-Suite | Präfix `ltq` (ADR-0011): Steuerkonsole `local_ltqconsole`, Presets, Builder, Fach-Plugins, kuratierte Drittplugins; jedes Modul einzeln schaltbar und sauber deinstallierbar |
 | 4 KI-Paket | Präfix `ltqai`, 7 Komponenten nur über das AI Subsystem des Kerns (ADR-0017), frühestens R2 |

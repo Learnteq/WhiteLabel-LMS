@@ -1,6 +1,6 @@
 # ADR-0012: Versionsstrategie für Moodle 5.0 bis 5.3 und Vorbereitung auf 6.0
 
-- Status: angenommen · Datum: 2026-11-14 · Stories: US-E12-003, US-E12-010, US-E14-004, US-E14-007, US-E29-006, US-E29-007, US-E29-012 · Anforderungen: R-VK-01, R-VK-02, R-VK-03, R-VK-04, R-CC-01, R-DES-01 · Grundlage: [Moodle-Versionsfakten](../phase-5/data/moodle-versionsfakten.md), [Gesamtarchitektur](../phase-5/01-gesamtarchitektur.md) Abschnitt 9
+- Status: angenommen, Nr. 1 geändert durch ADR-0029 (Matrix 5.1 bis 5.3) · Datum: 2026-11-14 · Stories: US-E12-003, US-E12-010, US-E14-004, US-E14-007, US-E29-006, US-E29-007, US-E29-012 · Anforderungen: R-VK-01, R-VK-02, R-VK-03, R-VK-04, R-CC-01, R-DES-01 · Grundlage: [Moodle-Versionsfakten](../phase-5/data/moodle-versionsfakten.md), [Gesamtarchitektur](../phase-5/01-gesamtarchitektur.md) Abschnitt 9
 - Kontext (Fakten aus github.com/moodle/moodle, Zweige MOODLE_500_STABLE bis MOODLE_503_STABLE und main, Abruf 2026-11-14):
   - **public-Verzeichnis:** 5.0 liegt flach im Wurzelverzeichnis. Ab 5.1 liegt der Web-Code unter `public/`, `composer.json` trägt `"extra": {"haspublicdir": true}`. `public/config.php` lädt die `config.php` aus dem Wurzelverzeichnis (Zweig MOODLE_503_STABLE, Pfad public/config.php). `$CFG->root` existiert ab 5.1 (Zweig MOODLE_501_STABLE, Pfad public/lib/setup.php).
   - **PHP:** Mindestens 8.2 für 5.0 und 5.1, 8.3 ab 5.2 (Versionsfakten).
