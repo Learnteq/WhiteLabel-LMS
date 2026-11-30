@@ -59,7 +59,7 @@ const runs = [];
 const own = ['tokens', 'tools', 'css', 'js', 'screens'].flatMap((d) => existsSync(root + d) ? readdirSync(root + d, { recursive: true }).map((f) => `${d}/${f}`) : [])
   .filter((f) => /\.(json|mjs|css|html|md)$/.test(f));
 for (const f of [...own, 'README.md'].filter((x) => existsSync(root + x))) {
-  if (/[–—]/.test(readFileSync(root + f, 'utf8'))) findings.chars.push({ file: f, message: 'enthält einen Gedankenstrich' });
+  if (/[\u2013\u2014]/.test(readFileSync(root + f, 'utf8'))) findings.chars.push({ file: f, message: 'enthält einen Gedankenstrich' });
 }
 
 for (const s of screens) {
