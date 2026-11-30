@@ -27,30 +27,45 @@ const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 
 function lum(rgb) { const [r, g, b] = rgb.match(/[\d.]+/g).map(Number); return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b); }
 function ratio(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
 
+function apply() {
+  for (const el of document.querySelectorAll('[data-swatch]')) {
+    const chip = el.querySelector('.ltq-doc-swatch__chip') ?? el;
+    chip.style.backgroundColor = `var(${el.dataset.swatch})`;
+  }
+  for (const el of document.querySelectorAll('[data-pair]')) {
+    const [fg, bg] = el.dataset.pair.split('|');
+    const probe = el.querySelector('.ltq-doc-pair__sample');
+    probe.style[probe.classList.contains('ltq-doc-pair__sample--ui') ? 'borderColor' : 'color'] = `var(${fg})`;
+    probe.style.backgroundColor = `var(${bg})`;
+  }
+}
+
+function read() {
+  for (const el of document.querySelectorAll('[data-swatch]')) {
+    const chip = el.querySelector('.ltq-doc-swatch__chip') ?? el;
+    const out = el.querySelector('[data-hex]');
+    if (out) out.textContent = toHex(getComputedStyle(chip).backgroundColor);
+  }
+  for (const el of document.querySelectorAll('[data-pair]')) {
+    const min = el.dataset.pair.split('|')[2];
+    const probe = el.querySelector('.ltq-doc-pair__sample');
+    const ui = probe.classList.contains('ltq-doc-pair__sample--ui');
+    const cs = getComputedStyle(probe);
+    const r = ratio(ui ? cs.borderTopColor : cs.color, cs.backgroundColor);
+    const need = Number(root.dataset.theme === 'high-contrast' ? (min === '3' ? 4.5 : 7) : min);
+    el.querySelector('[data-ratio]').textContent = `${r.toFixed(2).replace('.', ',')}:1`;
+    const state = el.querySelector('[data-ratio-state]');
+    state.textContent = r >= need ? `erfüllt ${String(need).replace('.', ',')}:1` : `unter ${String(need).replace('.', ',')}:1`;
+    state.className = `ltq-badge ${r >= need ? 'ltq-badge--success' : 'ltq-badge--danger'}`;
+  }
+}
+
+// Werte erst nach dem Moduswechsel lesen: Auch verkürzte Übergänge (reduzierte Bewegung) liefern sonst Zwischenwerte.
+let pending;
 function refresh() {
-  requestAnimationFrame(() => {
-    for (const el of document.querySelectorAll('[data-swatch]')) {
-      const chip = el.querySelector('.ltq-doc-swatch__chip') ?? el;
-      chip.style.backgroundColor = `var(${el.dataset.swatch})`;
-      const out = el.querySelector('[data-hex]');
-      if (out) out.textContent = toHex(getComputedStyle(chip).backgroundColor);
-    }
-    for (const el of document.querySelectorAll('[data-pair]')) {
-      const [fg, bg, min] = el.dataset.pair.split('|');
-      const probe = el.querySelector('.ltq-doc-pair__sample');
-      const ui = probe.classList.contains('ltq-doc-pair__sample--ui');
-      probe.style[ui ? 'borderColor' : 'color'] = `var(${fg})`;
-      probe.style.backgroundColor = `var(${bg})`;
-      const cs = getComputedStyle(probe);
-      const r = ratio(ui ? cs.borderTopColor : cs.color, cs.backgroundColor);
-      const need = Number(root.dataset.theme === 'high-contrast' ? (min === '3' ? 4.5 : 7) : min);
-      const out = el.querySelector('[data-ratio]');
-      out.textContent = `${r.toFixed(2).replace('.', ',')}:1`;
-      const state = el.querySelector('[data-ratio-state]');
-      state.textContent = r >= need ? `erfüllt ${String(need).replace('.', ',')}:1` : `unter ${String(need).replace('.', ',')}:1`;
-      state.className = `ltq-badge ${r >= need ? 'ltq-badge--success' : 'ltq-badge--danger'}`;
-    }
-  });
+  apply();
+  clearTimeout(pending);
+  pending = setTimeout(read, 120);
 }
 
 function setBrand(id) {

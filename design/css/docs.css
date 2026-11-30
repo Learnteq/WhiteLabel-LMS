@@ -8,6 +8,9 @@
 .ltq-doc__nav { position: sticky; inset-block-start: calc(var(--ltq-size-header) + 4.5rem); align-self: start; max-block-size: calc(100dvh - var(--ltq-size-header) - 6rem); overflow-y: auto; padding-block: var(--ltq-space-lg); }
 .ltq-doc__nav h2 { margin-block-end: var(--ltq-space-xs); padding-inline: var(--ltq-space-sm); }
 .ltq-doc__main { display: flex; flex-direction: column; gap: var(--ltq-space-3xl); padding-block: var(--ltq-space-xl) var(--ltq-space-4xl); min-inline-size: 0; }
+@media (max-width: 767.98px) {
+  .ltq-doc-toolbar { position: static; }
+}
 @media (max-width: 991.98px) {
   .ltq-doc { grid-template-columns: minmax(0, 1fr); }
   .ltq-doc__nav { display: none; }

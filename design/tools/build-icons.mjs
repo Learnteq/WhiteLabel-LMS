@@ -40,6 +40,15 @@ export const ICONS = {
   'layer-group': ['solid', 'layer-group'], compass: ['regular', 'compass'], 'circle-dot': ['regular', 'circle-dot'],
   font: ['solid', 'font'], desktop: ['solid', 'desktop'], certificate: ['solid', 'certificate'], flag: ['regular', 'flag'],
   paperclip: ['solid', 'paperclip'], bolt: ['solid', 'bolt'], copy: ['regular', 'copy'], circle: ['regular', 'circle'],
+  /* Lehren und Builder (Kurseditor, Bewertung, Builder) */
+  'rotate-left': ['solid', 'rotate-left'], 'rotate-right': ['solid', 'rotate-right'], image: ['regular', 'image'],
+  heading: ['solid', 'heading'], 'align-left': ['solid', 'align-left'], 'table-columns': ['solid', 'table-columns'],
+  'table-cells-large': ['solid', 'table-cells-large'], bullhorn: ['solid', 'bullhorn'], 'quote-left': ['solid', 'quote-left'],
+  building: ['regular', 'building'], 'address-card': ['regular', 'address-card'], video: ['solid', 'video'],
+  'eye-slash': ['regular', 'eye-slash'], history: ['solid', 'clock-rotate-left'], 'arrow-up': ['solid', 'arrow-up'],
+  'arrow-down': ['solid', 'arrow-down'], 'zoom-in': ['solid', 'magnifying-glass-plus'], 'zoom-out': ['solid', 'magnifying-glass-minus'],
+  newspaper: ['regular', 'newspaper'], keyboard: ['regular', 'keyboard'], clone: ['regular', 'clone'],
+  'square-check': ['regular', 'square-check'], 'paper-plane': ['regular', 'paper-plane'],
 };
 
 function symbol(id) {
