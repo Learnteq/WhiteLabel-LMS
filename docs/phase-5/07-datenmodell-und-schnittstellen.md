@@ -155,6 +155,7 @@ erDiagram
     char documentref
     int approvedat
     int revokedat "leer solange gültig"
+    text scope "JSON-Liste der sichtbaren Felder (US-E19-015 AK2)"
     int usermodified FK
     int timecreated
     int timemodified
