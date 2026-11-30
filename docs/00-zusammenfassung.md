@@ -25,8 +25,8 @@ Stand: 2026-11-18 · Verantwortlich: Chefarchitektur/Produktleitung · Status: P
 | 3 Pain Points | [Ergebnis Phase 3](phase-3/02-ergebnis-phase-3.md): Top 30 Moodle-Schwächen mit Lösung | abgeschlossen |
 | 4 Wettbewerb | [Ergebnis Phase 4](phase-4/02-ergebnis-phase-4.md): 15 LMS, Feature-Gap-Matrix, USPs | abgeschlossen |
 | 5 Architektur | [Ergebnis Phase 5](phase-5/10-ergebnis-phase-5.md): Gesamtarchitektur, ADR-0011 bis ADR-0025, Aufwand und Releaseplan | abgeschlossen |
-| 6 Design | Design-System, Hi-Fi-Screens mit A11y-Annotationen | nächster Schritt |
-| 7 Implementierung | Theme-Gerüst und Tokens, Builder, Plugins nach MVP-Kern, zuletzt KI-Paket | nach Hosting-Entscheidung |
+| 6 Design | [Ergebnis Phase 6](phase-6/10-ergebnis-phase-6.md): Design-System mit Tokens, 40 Komponenten, 14 High-Fidelity-Screens mit A11y-Annotationen | abgeschlossen |
+| 7 Implementierung | `local_ltqconsole` 0.1.0 in `main` (CI grün auf 5.1 bis 5.3); als Nächstes `theme_ltq` | läuft |
 | 8 SaaS und GTM | Pakete, Preislogik, Positionierung | offen |
 
 Die Ergebnisdokumente der Phasen sind historische Stände; aktuelle Zahlen stehen hier.

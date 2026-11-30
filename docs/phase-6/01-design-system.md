@@ -413,7 +413,7 @@ Ergebnis der Prüfung [F]: `node tools/qa.mjs` meldet für die Galerie 10 Läufe
 
 | Nr. | Punkt | Art | Vorschlag |
 |---|---|---|---|
-| OP-6.01 | Inter statt Noto Sans als Standardschrift (Abweichung von ADR-0014, Entscheidung 9) | Entscheidung Produktleitung | Inter als Standard, Noto Sans als Rückfall und wählbare Markenschrift; ADR-0014 ergänzen |
+| OP-6.01 | Inter statt Noto Sans als Standardschrift | entschieden 2026-11-30 | Inter als Standard, Noto Sans als Rückfall und wählbare Markenschrift; ADR-0014 Nr. 9 angepasst |
 | OP-6.02 | Kern-Templates ohne Override-Nummer im Katalog | [A] | im Theme-Spike je Zweig 5.0 bis 5.3 prüfen und die Tabelle als Fakt kennzeichnen |
 | OP-6.03 | MDS-Brücke `--mds-*` | [A] | aus der Token-Liste von 5.3 generieren, CI-Warnung bei neuen Tokens (ADR-0014) |
 | OP-6.04 | Prototyp speichert den Farbmodus lokal, das Theme als Präferenz bzw. Cookie | [E] | Verhalten und Schlüssel im Theme-Gerüst übernehmen, Migration von `theme_boost_colourmode` beachten |

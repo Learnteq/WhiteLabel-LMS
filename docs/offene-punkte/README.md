@@ -78,6 +78,7 @@ Status: **erledigt** · **in Arbeit** · **vorbereitet** (Unterlagen fertig, Dur
 | A-OE-02 | Token-Fluss über `tool_mobile` für `ltq_apps` ohne Kernänderung | `op-5-annahmen-kern.md` Abschnitt 1.2: bestätigt mit Bedingung, App-Nutzende brauchen `moodle/webservice:createtoken` im Systemkontext, übrige Dienste auf `restrictedusers` | offen (Sicherheitsprüfung im Spike R2, RS-06) |
 | A-OE-03 | Kern ohne ausgehende Webhooks | `op-5-annahmen-kern.md` Abschnitt 1.3: bestätigt; Webhooks in `local_ltqapps` bleiben nötig | erledigt |
 | A-OE-10 | Push nur über Plattformdienste, ohne Inhalt | `op-5-annahmen-kern.md` Abschnitt 1.5: Kern sendet ab Werk Nachrichtentext, Betreff und Absendername im Klartext; ohne Inhalt nur mit `encryptnotifications` oder eigenem Ausgabekanal | offen (Datenschutzprüfung R-DS-03 mit US-E04-007) |
+| OP-6.02 bis OP-6.06 | Technische Punkte aus dem Design-System (Kern-Templates je Zweig, MDS-Brücke, Speicherung Farbmodus, dunkler Hochkontrast, Icon-Sprite) | `phase-6/01-design-system.md` Abschnitt 16 | geplant für Phase 7 (theme_ltq) |
 
 ## Blockierte Punkte: benötigte Freigaben
 Folgende Hosts sind aus der Arbeitsumgebung nicht erreichbar. Eine Freigabe in der Netzwerkkonfiguration löst OP-2.05 (vollständig), OP-3.01, OP-4.01 und OP-4.09:
