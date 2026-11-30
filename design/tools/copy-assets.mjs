@@ -13,6 +13,7 @@ for (const f of readdirSync(nm + '@fontsource/atkinson-hyperlegible/files')) {
   if (/latin-(400|700)-normal\.woff2$/.test(f)) cpSync(nm + '@fontsource/atkinson-hyperlegible/files/' + f, out + 'fonts/' + f);
 }
 // Nur referenzierte Icons (tools/lib/icons.mjs), nicht den ganzen Satz
+for (const set of ['solid', 'regular']) mkdirSync(out + 'icons/' + set, { recursive: true });
 for (const [set, name] of Object.values(ICONS)) cpSync(`${nm}@fortawesome/fontawesome-free/svgs/${set}/${name}.svg`, `${out}icons/${set}/${name}.svg`);
 cpSync(nm + '@fontsource-variable/inter/LICENSE', out + 'fonts/LICENSE-Inter-OFL.txt');
 cpSync(nm + '@fontsource/atkinson-hyperlegible/LICENSE', out + 'fonts/LICENSE-AtkinsonHyperlegible-OFL.txt');

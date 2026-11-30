@@ -11,8 +11,8 @@ Kennzeichnung: **[F]** Fakt (gemessen oder im Repository belegt), **[A]** Annahm
 - **Fundament für alle Screens:** Tokens im DTCG-Format, daraus generiertes CSS mit Brücke auf Bootstrap, Basis-CSS, 40 Komponenten mit allen Zuständen, Farbmodus-Umschalter und APG-konforme Interaktionsmuster. Alle Screens der Phase 6 bauen ausschließlich darauf auf.
 - **Palette:** markenneutrales Ultramarin als Primärfarbe (`primary-600` `#4164ed`), kühles Neutralgrau mit minimaler Blautönung, Petrol als Akzent, getrennte Statusfarben. Jede Skala ist in OKLCH berechnet, damit Stufen gleicher Nummer über alle Farben gleich hell wirken.
 - **Kontrast als Build-Regel [F]:** 92 Paare aus Text, Fläche und Bedienelement werden je Modus geprüft (276 Prüfungen), dazu jeder Mandant. Ein Verstoß bricht den Build mit Liste ab. Stand heute: alle Paare bestehen, auch im Hochkontrastmodus mit 7:1 für Text und 4,5:1 für UI.
-- **Drei Modi ohne Aufblitzen:** Hell, Dunkel und Hochkontrast. „System folgen“ löst reines CSS über `prefers-color-scheme` und `prefers-contrast` auf, ohne Skript. Eine explizite Wahl setzt ein Startmodul unter 1 KB.
-- **Budgets eingehalten [F]:** Theme-CSS 19,7 KB gzip (Budget 60 KB), Theme-JavaScript initial 6,3 KB gzip (Budget 40 KB), Startmodul 0,5 KB (Budget 1 KB), Mandanten-Layer je 1,0 KB (Budget 4 KB).
+- **Drei Modi ohne Aufblitzen:** Hell, Dunkel und Hochkontrast. „System folgen“ löst reines CSS über `prefers-color-scheme` und `prefers-contrast` auf, ohne Skript. Eine explizite Wahl setzt ein synchrones Startskript unter 1 KB.
+- **Budgets eingehalten [F]:** Theme-CSS 19,8 KB gzip (Budget 60 KB), Theme-JavaScript initial 6,4 KB gzip (Budget 40 KB), Startskript 0,5 KB (Budget 1 KB), Mandanten-Layer je 1,1 KB (Budget 4 KB).
 - **Barrierefreiheit geprüft [F]:** Die Komponentengalerie läuft in 10 Kombinationen aus Modus, Richtung und Viewport mit axe-core (WCAG 2.0 bis 2.2, A und AA), strenger CSP ohne Inline-Skript und Inline-Style, ohne fremde Anfragen und ohne horizontales Scrollen bei 360 px: 0 Befunde.
 
 ## 2 Gestaltungsprinzipien
@@ -221,14 +221,14 @@ Regeln:
 Mechanik [F]:
 - `tokens.css` definiert Hell auf `:root`. `[data-theme="dark"]` und `[data-theme="high-contrast"]` überschreiben nur semantische Tokens und die Bootstrap-Kanalwerte.
 - Ohne Wahl (`data-theme="system"` oder kein Attribut) entscheiden `@media (prefers-color-scheme: dark)` und `@media (prefers-contrast: more)` im CSS. Dafür läuft kein Skript, also blitzt nichts auf (US-E12-003 AK1).
-- `js/theme-init.mjs` (0,5 KB gzip, `type="module" async` im head) setzt eine gespeicherte explizite Wahl vor dem Rendern des Inhalts und spiegelt sie auf `data-bs-theme` für Bootstrap. Im Theme rendert der Server die Wahl bereits ins HTML (ADR-0014); das Modul deckt dort nur den Gast mit Cookie ab.
+- `js/theme-init.mjs` (0,5 KB gzip, externes synchrones Skript im head vor den Stylesheets, wie `colourmode-boot.js` in Phase 5) setzt eine gespeicherte explizite Wahl vor dem ersten Rendern und spiegelt sie auf `data-bs-theme` für Bootstrap. Im Theme rendert der Server die Wahl bereits ins HTML (ADR-0014); das Skript deckt dort nur den Gast mit Cookie ab.
 - `color-scheme` ist je Modus gesetzt, damit Formularelemente und Scrollleisten folgen.
 
 Umschalter `js/theme-toggle.mjs` nach US-E12-003:
 
 | AK | Umsetzung im Design-System |
 |---|---|
-| AK1 kein Aufblitzen | System über CSS, explizite Wahl über Startmodul bzw. Server |
+| AK1 kein Aufblitzen | System über CSS, explizite Wahl über Startskript bzw. Server |
 | AK4 Tastatur, Name, Zustand | `button` „Dunkelmodus“ mit `aria-pressed`; Menüeinträge `menuitemradio` mit `aria-checked`; Fokusring aus Tokens |
 | AK5 1 Klick ohne Neuladen | Kopfleisten-Button wechselt Hell und Dunkel, keine Übergangsanimation |
 | AK6 drei Wahlorte, ein Zustand | alle Bedienelemente mit `data-ltq-theme-toggle` bzw. `data-ltq-theme-option` werden gemeinsam synchronisiert; „System folgen“ nur in Menü und Profil |
@@ -337,19 +337,56 @@ Messung mit `node tools/budget.mjs` (gzip Stufe 9 und Brotli) gegen Phase 5, Abs
 <!-- budgets:start -->
 | Asset | roh | gzip | Brotli | Budget | Ergebnis |
 |---|---|---|---|---|---|
-| Theme-CSS: tokens.css, base.css, components.css | 128,2 KB | 19,7 KB | 16,5 KB | ≤ 60,0 KB gzip (US-E12-009 AK1) | eingehalten |
+| Theme-CSS: tokens.css, base.css, components.css | 128,4 KB | 19,8 KB | 16,5 KB | ≤ 60,0 KB gzip (US-E12-009 AK1) | eingehalten |
 | davon tokens.css | 44,0 KB | 5,6 KB | 4,2 KB | n/a | gemessen |
-| davon components.css | 71,0 KB | 10,7 KB | 9,2 KB | n/a | gemessen |
-| Mandanten-Layer brand-corvana.css | 3,9 KB | 1,0 KB | 0,8 KB | ≤ 4,0 KB gzip (Phase 5, 4.4) | eingehalten |
-| Mandanten-Layer brand-lindenau.css | 3,9 KB | 1,0 KB | 0,9 KB | ≤ 4,0 KB gzip (Phase 5, 4.4) | eingehalten |
-| Theme-JavaScript initial: theme-init, theme-toggle, ui | 19,2 KB | 6,3 KB | 5,6 KB | ≤ 40,0 KB gzip (US-E12-009 AK1) | eingehalten |
-| Farbmodus-Startmodul theme-init.mjs | 0,7 KB | 0,5 KB | 0,4 KB | ≤ 1,0 KB gzip (US-E12-003 AK1) | eingehalten |
+| davon components.css | 71,3 KB | 10,8 KB | 9,3 KB | n/a | gemessen |
+| Mandanten-Layer brand-corvana.css | 4,7 KB | 1,1 KB | 0,9 KB | ≤ 4,0 KB gzip (Phase 5, 4.4) | eingehalten |
+| Mandanten-Layer brand-lindenau.css | 4,8 KB | 1,1 KB | 0,9 KB | ≤ 4,0 KB gzip (Phase 5, 4.4) | eingehalten |
+| Theme-JavaScript initial: theme-init, theme-toggle, ui | 20,1 KB | 6,4 KB | 5,8 KB | ≤ 40,0 KB gzip (US-E12-009 AK1) | eingehalten |
+| Farbmodus-Startskript theme-init.mjs | 0,8 KB | 0,5 KB | 0,4 KB | ≤ 1,0 KB gzip (US-E12-003 AK1) | eingehalten |
 | Inter Variable latin (alle Stärken, ersetzt 4 Schnitte) | 47,1 KB | n/a | n/a | ≤ 120,0 KB Datei (US-E12-009 AK4 (gesamt)) | eingehalten |
 | Inter Variable latin-ext (lädt nur bei Bedarf über unicode-range) | 83,1 KB | n/a | n/a | n/a | gemessen |
 | Atkinson Hyperlegible 400 und 700 (nur bei Leseschrift) | 33,9 KB | n/a | n/a | ≤ 60,0 KB Datei (je Schnitt ≤ 30 KB) | eingehalten |
-| Icon-Sprite Prototyp (71 Symbole) | 33,8 KB | 10,6 KB | 9,2 KB | n/a | gemessen |
-| Galerie-CSS docs.css (nicht im Theme) | 10,2 KB | 2,2 KB | 1,9 KB | n/a | gemessen |
-| Galerie-JavaScript gallery.mjs (nicht im Theme) | 5,6 KB | 2,1 KB | 1,8 KB | n/a | gemessen |
+| Icon-Sprite Prototyp (108 Symbole) | 56,4 KB | 16,3 KB | 14,0 KB | n/a | gemessen |
+| Galerie-CSS docs.css (nicht im Theme) | 10,5 KB | 2,4 KB | 2,1 KB | n/a | gemessen |
+| Galerie-JavaScript gallery.mjs (nicht im Theme) | 5,9 KB | 2,1 KB | 1,9 KB | n/a | gemessen |
+
+| Datei | roh | gzip |
+|---|---|---|
+| `css/base.css` | 13,1 KB | 3,4 KB |
+| `css/brand-corvana.css` | 4,7 KB | 1,1 KB |
+| `css/brand-lindenau.css` | 4,8 KB | 1,1 KB |
+| `css/components.css` | 71,3 KB | 10,8 KB |
+| `css/docs.css` | 10,5 KB | 2,4 KB |
+| `css/screens-lehren.css` | 65,6 KB | 10,2 KB |
+| `css/screens-lernen.css` | 53,5 KB | 8,8 KB |
+| `css/screens-verwalten.css` | 53,0 KB | 8,4 KB |
+| `css/tokens.css` | 44,0 KB | 5,6 KB |
+| `js/gallery.mjs` | 5,9 KB | 2,1 KB |
+| `js/screens-lehren.mjs` | 63,8 KB | 16,5 KB |
+| `js/screens-lernen.mjs` | 15,7 KB | 4,5 KB |
+| `js/screens-verwalten.mjs` | 60,4 KB | 16,7 KB |
+| `js/theme-init.mjs` | 0,8 KB | 0,5 KB |
+| `js/theme-toggle.mjs` | 4,2 KB | 1,7 KB |
+| `js/ui.mjs` | 15,1 KB | 4,3 KB |
+
+| Screen | CSS gzip (alle Stylesheets) | JavaScript gzip (alle Skripte) | davon Theme-JavaScript |
+|---|---|---|---|
+| 00-komponenten.html | 24,3 KB | 8,6 KB | 6,4 KB |
+| 01-login.html | 29,7 KB | 10,9 KB | 6,4 KB |
+| 02-dashboard-lernende.html | 29,7 KB | 10,9 KB | 6,4 KB |
+| 03-kursseite.html | 29,7 KB | 10,9 KB | 6,4 KB |
+| 04-aktivitaet-aufgabe.html | 29,7 KB | 10,9 KB | 6,4 KB |
+| 05-kurseditor.html | 31,1 KB | 22,9 KB | 6,4 KB |
+| 06-bewertung.html | 31,1 KB | 22,9 KB | 6,4 KB |
+| 07-builder-vorschau.html | 31,0 KB | 22,9 KB | 6,4 KB |
+| 07-builder.html | 31,0 KB | 22,9 KB | 6,4 KB |
+| 08-steuerkonsole.html | 29,3 KB | 23,2 KB | 6,4 KB |
+| 09-setup-assistent.html | 28,2 KB | 23,2 KB | 6,4 KB |
+| 10-mobile-dashboard.html | 29,7 KB | 10,9 KB | 6,4 KB |
+| 10-mobile-kursseite.html | 29,7 KB | 10,9 KB | 6,4 KB |
+| k05-kurseditor-ki.html | 39,4 KB | 39,6 KB | 6,4 KB |
+| k08-steuerkonsole-ki.html | 29,3 KB | 23,2 KB | 6,4 KB |
 
 <!-- budgets:end -->
 
@@ -367,7 +404,7 @@ Einordnung [E]: Das Theme-CSS nutzt ein Drittel des Budgets; Platz bleibt für K
 | `design/tools/qa.mjs` | axe-core, CSP, fremde Anfragen, Reflow, Screenshots |
 | `design/css/base.css` | Schriften, Reset, Typografie, Fokus, Sprunglink, reduzierte Bewegung, Layout-Primitives |
 | `design/css/components.css` | alle Komponenten |
-| `design/js/theme-init.mjs`, `theme-toggle.mjs`, `ui.mjs` | Startmodul, Farbmodus, Menü, Tabs, Dialog, Toast, Tooltip, Disclosure, Sortierung |
+| `design/js/theme-init.mjs`, `theme-toggle.mjs`, `ui.mjs` | Startskript, Farbmodus, Menü, Tabs, Dialog, Toast, Tooltip, Disclosure, Sortierung |
 | `design/screens/00-komponenten.html` | Komponentengalerie mit Umschaltern für Modus, Richtung, Mandant und Schrift |
 
 Ergebnis der Prüfung [F]: `node tools/qa.mjs` meldet für die Galerie 10 Läufe (Hell, Dunkel, Hochkontrast; LTR und RTL; 1280 und 360 px), 0 axe-Verstöße, keine fremden Anfragen, keine CSP-Verstöße, kein horizontales Scrollen.

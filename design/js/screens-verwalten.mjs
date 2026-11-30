@@ -1019,11 +1019,11 @@
     while (d > 0 && contrast(p.steps[STEPS[d]], DARK_TEXT) < 4.5) d--;
     const actionDark = p.steps[STEPS[d]];
     const a = scale(accent);
-    let ai = STEPS.indexOf(Math.max(600, a.anchorStep));
-    while (ai < STEPS.length - 1 && contrast(a.steps[STEPS[ai]], WHITE) < 4.5) ai++;
+    let accentStep = STEPS.indexOf(Math.max(600, a.anchorStep));
+    while (accentStep < STEPS.length - 1 && contrast(a.steps[STEPS[accentStep]], WHITE) < 4.5) accentStep++;
     let ad = STEPS.indexOf(400);
     while (ad > 0 && contrast(a.steps[STEPS[ad]], DARK_SURFACE) < 4.5) ad--;
-    return { input: primary.toLowerCase(), action, link, actionDark, tint: p.steps[50], accent: a.steps[STEPS[ai]], accentDark: a.steps[STEPS[ad]] };
+    return { input: primary.toLowerCase(), action, link, actionDark, tint: p.steps[50], accent: a.steps[STEPS[accentStep]], accentDark: a.steps[STEPS[ad]] };
   }
 
   function initBrandPreview() {

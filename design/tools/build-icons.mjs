@@ -8,7 +8,7 @@
 // 1. Schreibt assets/icons/sprite.svg mit allen Symbolen der Liste unten (fill="currentColor").
 // 2. Ersetzt in jeder Datei unter screens/ den Bereich zwischen
 //    <!-- ltq-sprite:start --> und <!-- ltq-sprite:end --> durch ein eingebettetes Sprite mit genau
-//    den Symbolen, die die Datei über <use href="#i-..."> nutzt. Eingebettet, weil externe
+//    den Symbolen, die die Datei über <use href="#i-..."> nutzt oder die ihre Skripte zur Laufzeit einsetzen. Eingebettet, weil externe
 //    <use>-Verweise bei file:// nicht laden; im Theme liefert der Kern das Icon-System.
 
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
@@ -36,7 +36,12 @@ let n = 0;
 for (const f of readdirSync(screens).filter((x) => x.endsWith('.html'))) {
   const html = readFileSync(screens + f, 'utf8');
   if (!html.includes('<!-- ltq-sprite:start -->')) continue;
-  const used = [...new Set([...html.matchAll(/href="#i-([a-z0-9-]+)"/g)].map((m) => m[1]))].sort();
+  // Statisch referenzierte Icons plus Icons, die geladene Skripte zur Laufzeit einsetzen
+  // (Toast, neu eingefügte Blöcke): Icon-Namen als Zeichenketten in den Skripten bzw. in data-*-icon
+  const dynamic = [...html.matchAll(/<script[^>]*src="\.\.\/(js\/[^"]+)"/g)].flatMap((m) => [...readFileSync(root + m[1], 'utf8').matchAll(/'([a-z0-9-]+)'/g)].map((x) => x[1]))
+    .concat([...html.matchAll(/data-[a-z-]*icon="([a-z0-9-]+)"/g)].map((m) => m[1]))
+    .filter((k) => ICONS[k]);
+  const used = [...new Set([...html.matchAll(/href="#i-([a-z0-9-]+)"/g)].map((m) => m[1]).concat(dynamic))].sort();
   const missing = used.filter((u) => !ICONS[u]);
   if (missing.length) { console.error(`${f}: unbekannte Icons ${missing.join(', ')}`); process.exitCode = 1; continue; }
   const sprite = `<svg class="ltq-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">${LICENSE}${used.map(symbol).join('')}</svg>`;

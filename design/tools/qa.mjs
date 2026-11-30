@@ -15,6 +15,7 @@
 //   Tastatur     Tab durch die ganze Seite: jeder fokussierte Knoten zeigt einen Fokusindikator
 //                (outline oder box-shadow), ist sichtbar und nicht von anderen Ebenen verdeckt
 //                (WCAG 2.4.7, 2.4.11)
+//   Icons        jeder <use>-Verweis zeigt auf ein Symbol im eingebetteten Sprite
 //   Konsole      keine Fehler, keine Skriptfehler, keine CSP-Verletzungen
 //   Netzwerk     keine Anfragen außerhalb von file://
 // Statisch je Screen
@@ -49,7 +50,7 @@ const MAX_TABS = 600;
 const screens = readdirSync(root + 'screens').filter((f) => f.endsWith('.html') && (!only.length || only.includes(f))).sort();
 const isMobileScreen = (s) => /mobile/.test(s);
 
-const findings = { axe: [], reflow: [], focus: [], console: [], network: [], csp: [], chars: [], mode: [], orientation: [] };
+const findings = { axe: [], reflow: [], focus: [], console: [], network: [], csp: [], chars: [], mode: [], orientation: [], icons: [] };
 const runs = [];
 
 /* ------------------------------------------------------------------ */
@@ -217,6 +218,10 @@ for (const screen of screens) {
         const theme = await page.evaluate(() => document.documentElement.dataset.theme);
         if (theme !== mode) { findings.mode.push({ run: label, message: `Farbmodus nicht gesetzt (data-theme=${theme})` }); run.mode = 1; }
 
+        // Icon-Verweise: jedes <use href="#i-..."> braucht ein Symbol im eingebetteten Sprite
+        const brokenIcons = await page.evaluate(() => [...document.querySelectorAll('use')].map((u) => u.getAttribute('href')).filter((h) => h?.startsWith('#') && !document.getElementById(h.slice(1))));
+        for (const h of new Set(brokenIcons)) findings.icons.push({ run: label, message: `Icon-Verweis ohne Symbol ${h}` });
+
         // axe
         await page.evaluate(axeSource);
         const violations = await page.evaluate(async (tags) => {
@@ -232,7 +237,16 @@ for (const screen of screens) {
 
         // Screenshot vor der Tastaturprüfung (Ausgangszustand ohne Fokus)
         const wantShot = !NO_SHOTS && dir === 'ltr' && mode !== 'high-contrast' && (vpName === 'desktop' || isMobileScreen(screen));
-        if (wantShot) await page.screenshot({ path: `${shotDir}${screen.replace('.html', '')}-${mode}-${vpName}.png`, fullPage: true });
+        if (wantShot) {
+          // Viewport auf volle Seitenhöhe, damit fixierte Leisten (Bottom-Navigation) am Seitenende stehen
+          const h = await page.evaluate(() => document.documentElement.scrollHeight);
+          await page.setViewportSize({ width: VIEWPORTS[vpName].width, height: Math.min(h, 16000) });
+          await page.waitForTimeout(100);
+          await page.screenshot({ path: `${shotDir}${screen.replace('.html', '')}-${mode}-${vpName}.png`, fullPage: true });
+          await page.setViewportSize(VIEWPORTS[vpName]);
+          await page.evaluate(() => window.scrollTo(0, 0));
+          await page.waitForTimeout(100);
+        }
 
         // Tastatur
         const walk = await tabWalk(page, label);
@@ -280,6 +294,7 @@ const totals = {
   chars: findings.chars.length,
   mode: findings.mode.length,
   orientation: findings.orientation.length,
+  icons: findings.icons.length,
   tabStops: runs.reduce((s, r) => s + r.tabStops, 0),
 };
 const ok = Object.entries(totals).every(([k, v]) => ['screens', 'runs', 'tabStops'].includes(k) || v === 0);
@@ -290,7 +305,7 @@ if (!only.length) {
 }
 
 console.log(`QA${ROUND ? ` Runde ${ROUND}` : ''}: ${totals.screens} Screens, ${totals.runs} Läufe, ${totals.tabStops} Tab-Stopps`);
-console.log(`  axe-Verstöße ${totals.axeViolations} (Knoten ${totals.axeNodes}) · Reflow ${totals.reflow} · Fokus ${totals.focus} · Konsole ${totals.console} · extern ${totals.network} · CSP statisch ${totals.csp} · Zeichen ${totals.chars} · Farbmodus ${totals.mode} · Ausrichtung ${totals.orientation}`);
+console.log(`  axe-Verstöße ${totals.axeViolations} (Knoten ${totals.axeNodes}) · Reflow ${totals.reflow} · Fokus ${totals.focus} · Konsole ${totals.console} · extern ${totals.network} · CSP statisch ${totals.csp} · Zeichen ${totals.chars} · Farbmodus ${totals.mode} · Ausrichtung ${totals.orientation} · Icons ${totals.icons}`);
 if (!ok) {
   const summarize = (list, keyFn) => { const m = new Map(); for (const x of list) { const k = keyFn(x); m.set(k, (m.get(k) ?? 0) + 1); } return [...m].sort((a, b) => b[1] - a[1]); };
   for (const [kind, list] of Object.entries(findings)) {

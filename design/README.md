@@ -1,6 +1,6 @@
 # [PRODUKTNAME] Design-System und Prototypen
 
-Design-Tokens, CSS, JavaScript-Module und High-Fidelity-Screens der Phase 6. Grundlage für das Theme `theme_ltq` (Boost-Child) und den Builder `local_ltqbuilder`. Gestaltungsregeln und Komponentenkatalog: [docs/phase-6/01-design-system.md](../docs/phase-6/01-design-system.md).
+Design-Tokens, CSS, JavaScript-Moduldateien und High-Fidelity-Screens der Phase 6. Grundlage für das Theme `theme_ltq` (Boost-Child) und den Builder `local_ltqbuilder`. Gestaltungsregeln und Komponentenkatalog: [docs/phase-6/01-design-system.md](../docs/phase-6/01-design-system.md).
 
 ## Struktur
 
@@ -13,8 +13,9 @@ design/
     build-tokens.mjs         Schema- und Kontrastprüfung, erzeugt css/tokens.css und css/brand-*.css
     build-icons.mjs          Icon-Sprite aus Font Awesome Free, Einbettung in Screens
     budget.mjs               Größenmessung gegen die Budgets aus Phase 5
-    qa.mjs                   axe-core, CSP, fremde Anfragen, Reflow, Screenshots
-    copy-assets.mjs          kopiert Schriften und Icons aus node_modules nach assets/
+    qa.mjs                   axe-core, Tastatur und Fokus, Reflow, CSP, fremde Anfragen, Screenshots (file://)
+    copy-assets.mjs          kopiert Schriften und die referenzierten Icons aus node_modules nach assets/
+    lib/icons.mjs            Liste der genutzten Icons (Quelle für Sprite und Kopie)
     lib/color.mjs            sRGB, OKLCH, WCAG-Kontrast, Skalen
   css/
     tokens.css               erzeugt, nicht von Hand bearbeiten
@@ -23,7 +24,7 @@ design/
     components.css           Komponenten
     docs.css                 nur für die Galerie
   js/
-    theme-init.mjs           Startmodul im head, setzt den gespeicherten Farbmodus
+    theme-init.mjs           synchrones Startskript im head, setzt den gespeicherten Farbmodus
     theme-toggle.mjs         Farbmodus-Umschalter (US-E12-003)
     ui.mjs                   Menü, Tabs, Dialog, Toast, Tooltip, Disclosure, Sortierung (WAI-ARIA APG)
     gallery.mjs              nur für die Galerie
@@ -45,13 +46,13 @@ design/
 | `node tools/build-tokens.mjs --check` | nur prüfen |
 | `node tools/build-icons.mjs` | Sprite erzeugen und in Screens einbetten (Bereich `<!-- ltq-sprite:start -->`) |
 | `node tools/budget.mjs` | Budgets messen; bricht bei Überschreitung ab |
-| `npm run qa` bzw. `node tools/qa.mjs [datei.html] [--no-shots]` | Screens prüfen; braucht Playwright und Chrome |
+| `npm run qa` bzw. `node tools/qa.mjs [datei.html] [--no-shots] [--runde=N]` | Screens über `file://` prüfen (Playwright, Chromium); Ergebnis in `screenshots/qa-ergebnis.json` |
 
-Die Screens laden JavaScript als Modul. Über `file://` blockiert der Browser Module, daher die Screens über einen lokalen Webserver öffnen, z. B. `npx http-server design -p 8080` und dann `http://localhost:8080/screens/00-komponenten.html`.
+Die Screens laufen ohne Webserver direkt über `file://` (Doppelklick genügt). Dafür sind die Moduldateien in `js/` in sich geschlossen (Funktionsumfang in einer IIFE, Austausch nur über den Namensraum `ltq`) und werden als klassische Skripte mit `defer` geladen; ES-Module und vorab geladene Schriften blockiert der Browser bei `file://`. Jeder Screen trägt seine Content-Security-Policy als `meta`, damit sie auch ohne Server gilt. Im Theme werden die Dateien zu AMD-Modulen, die CSP setzt der Server.
 
 ## Regeln für neue Screens
 
-- Kopf: `tokens.css`, gewünschte `brand-*.css`, `base.css`, `components.css`; `theme-init.mjs` als `<script type="module" async>` vor den Stylesheets, danach `theme-toggle.mjs` und `ui.mjs` als Module.
+- Kopf: `meta` mit der Content-Security-Policy (wie in den vorhandenen Screens), `theme-init.mjs` als synchrones `<script src>` vor den Stylesheets, dann `tokens.css`, gewünschte `brand-*.css`, `base.css`, `components.css`, danach `theme-toggle.mjs`, `ui.mjs` und Seitenskripte mit `defer` in dieser Reihenfolge.
 - Keine Inline-Skripte, keine `style`-Attribute, keine externen Ressourcen. Die QA liefert alle Dateien mit strenger CSP aus.
 - Nur Klassen aus `components.css` und `base.css`; Farben nur über Tokens.
 - Icons: `<svg class="ltq-icon" aria-hidden="true"><use href="#i-name"/></svg>` und danach `node tools/build-icons.mjs`.
