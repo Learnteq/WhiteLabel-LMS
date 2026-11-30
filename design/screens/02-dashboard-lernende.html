@@ -1,0 +1,500 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 Learnteq UG (haftungsbeschränkt)
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<html lang="de" dir="ltr" data-ltq-brand="lindenau" data-ltq-state="standard">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="color-scheme" content="light dark">
+  <title>Dashboard · Lernplattform Hochschule Lindenau</title>
+  <script src="../js/theme-init.mjs"></script>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/brand-lindenau.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/screens-lernen.css">
+  <script defer src="../js/theme-toggle.mjs"></script>
+  <script defer src="../js/ui.mjs"></script>
+  <script defer src="../js/screens-lernen.mjs"></script>
+</head>
+<body class="ltq-has-bottom-nav">
+<!-- ltq-sprite:start -->
+<svg class="ltq-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><!-- Font Awesome Free 6.7.2 by @fontawesome, https://fontawesome.com, License https://fontawesome.com/license/free (Icons: CC BY 4.0), Copyright 2024 Fonticons, Inc. --><symbol id="i-arrow-right" viewBox="0 0 448 512" fill="currentColor"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="i-award" viewBox="0 0 384 512" fill="currentColor"><path d="M173.8 5.5c11-7.3 25.4-7.3 36.4 0L228 17.2c6 3.9 13 5.8 20.1 5.4l21.3-1.3c13.2-.8 25.6 6.4 31.5 18.2l9.6 19.1c3.2 6.4 8.4 11.5 14.7 14.7L344.5 83c11.8 5.9 19 18.3 18.2 31.5l-1.3 21.3c-.4 7.1 1.5 14.2 5.4 20.1l11.8 17.8c7.3 11 7.3 25.4 0 36.4L366.8 228c-3.9 6-5.8 13-5.4 20.1l1.3 21.3c.8 13.2-6.4 25.6-18.2 31.5l-19.1 9.6c-6.4 3.2-11.5 8.4-14.7 14.7L301 344.5c-5.9 11.8-18.3 19-31.5 18.2l-21.3-1.3c-7.1-.4-14.2 1.5-20.1 5.4l-17.8 11.8c-11 7.3-25.4 7.3-36.4 0L156 366.8c-6-3.9-13-5.8-20.1-5.4l-21.3 1.3c-13.2 .8-25.6-6.4-31.5-18.2l-9.6-19.1c-3.2-6.4-8.4-11.5-14.7-14.7L39.5 301c-11.8-5.9-19-18.3-18.2-31.5l1.3-21.3c.4-7.1-1.5-14.2-5.4-20.1L5.5 210.2c-7.3-11-7.3-25.4 0-36.4L17.2 156c3.9-6 5.8-13 5.4-20.1l-1.3-21.3c-.8-13.2 6.4-25.6 18.2-31.5l19.1-9.6C65 70.2 70.2 65 73.4 58.6L83 39.5c5.9-11.8 18.3-19 31.5-18.2l21.3 1.3c7.1 .4 14.2-1.5 20.1-5.4L173.8 5.5zM272 192a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM1.3 441.8L44.4 339.3c.2 .1 .3 .2 .4 .4l9.6 19.1c11.7 23.2 36 37.3 62 35.8l21.3-1.3c.2 0 .5 0 .7 .2l17.8 11.8c5.1 3.3 10.5 5.9 16.1 7.7l-37.6 89.3c-2.3 5.5-7.4 9.2-13.3 9.7s-11.6-2.2-14.8-7.2L74.4 455.5l-56.1 8.3c-5.7 .8-11.4-1.5-15-6s-4.3-10.7-2.1-16zm248 60.4L211.7 413c5.6-1.8 11-4.3 16.1-7.7l17.8-11.8c.2-.1 .4-.2 .7-.2l21.3 1.3c26 1.5 50.3-12.6 62-35.8l9.6-19.1c.1-.2 .2-.3 .4-.4l43.2 102.5c2.2 5.3 1.4 11.4-2.1 16s-9.3 6.9-15 6l-56.1-8.3-32.2 49.2c-3.2 5-8.9 7.7-14.8 7.2s-11-4.3-13.3-9.7z"/></symbol><symbol id="i-bars" viewBox="0 0 448 512" fill="currentColor"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></symbol><symbol id="i-bell" viewBox="0 0 448 512" fill="currentColor"><path d="M224 0c-17.7 0-32 14.3-32 32l0 19.2C119 66 64 130.6 64 208l0 25.4c0 45.4-15.5 89.5-43.8 124.9L5.3 377c-5.8 7.2-6.9 17.1-2.9 25.4S14.8 416 24 416l400 0c9.2 0 17.6-5.3 21.6-13.6s2.9-18.2-2.9-25.4l-14.9-18.6C399.5 322.9 384 278.8 384 233.4l0-25.4c0-77.4-55-142-128-156.8L256 32c0-17.7-14.3-32-32-32zm0 96c61.9 0 112 50.1 112 112l0 25.4c0 47.9 13.9 94.6 39.7 134.6L72.3 368C98.1 328 112 281.3 112 233.4l0-25.4c0-61.9 50.1-112 112-112zm64 352l-64 0-64 0c0 17 6.7 33.3 18.7 45.3s28.3 18.7 45.3 18.7s33.3-6.7 45.3-18.7s18.7-28.3 18.7-45.3z"/></symbol><symbol id="i-bolt" viewBox="0 0 448 512" fill="currentColor"><path d="M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288l111.5 0L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-16.6-20.7-30-20.7l-111.5 0L349.4 44.6z"/></symbol><symbol id="i-book-open" viewBox="0 0 576 512" fill="currentColor"><path d="M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5l0-377.4c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8L0 454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5l0-370.3c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11L304 456c0 11.4 11.7 19.3 22.4 15.5z"/></symbol><symbol id="i-calendar" viewBox="0 0 448 512" fill="currentColor"><path d="M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40L64 64C28.7 64 0 92.7 0 128l0 16 0 48L0 448c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-256 0-48 0-16c0-35.3-28.7-64-64-64l-40 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40L152 64l0-40zM48 192l352 0 0 256c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256z"/></symbol><symbol id="i-calendar-days" viewBox="0 0 448 512" fill="currentColor"><path d="M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40L64 64C28.7 64 0 92.7 0 128l0 16 0 48L0 448c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-256 0-48 0-16c0-35.3-28.7-64-64-64l-40 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40L152 64l0-40zM48 192l80 0 0 56-80 0 0-56zm0 104l80 0 0 64-80 0 0-64zm128 0l96 0 0 64-96 0 0-64zm144 0l80 0 0 64-80 0 0-64zm80-48l-80 0 0-56 80 0 0 56zm0 160l0 40c0 8.8-7.2 16-16 16l-64 0 0-56 80 0zm-128 0l0 56-96 0 0-56 96 0zm-144 0l0 56-64 0c-8.8 0-16-7.2-16-16l0-40 80 0zM272 248l-96 0 0-56 96 0 0 56z"/></symbol><symbol id="i-check" viewBox="0 0 448 512" fill="currentColor"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></symbol><symbol id="i-chevron-down" viewBox="0 0 512 512" fill="currentColor"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></symbol><symbol id="i-circle" viewBox="0 0 512 512" fill="currentColor"><path d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"/></symbol><symbol id="i-circle-check" viewBox="0 0 512 512" fill="currentColor"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></symbol><symbol id="i-circle-exclamation" viewBox="0 0 512 512" fill="currentColor"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24l0 112c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-112c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol><symbol id="i-circle-info" viewBox="0 0 512 512" fill="currentColor"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l24 0 0-64-24 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l48 0c13.3 0 24 10.7 24 24l0 88 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-80 0c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></symbol><symbol id="i-circle-user" viewBox="0 0 512 512" fill="currentColor"><path d="M406.5 399.6C387.4 352.9 341.5 320 288 320l-64 0c-53.5 0-99.4 32.9-118.5 79.6C69.9 362.2 48 311.7 48 256C48 141.1 141.1 48 256 48s208 93.1 208 208c0 55.7-21.9 106.2-57.5 143.6zm-40.1 32.7C334.4 452.4 296.6 464 256 464s-78.4-11.6-110.5-31.7c7.3-36.7 39.7-64.3 78.5-64.3l64 0c38.8 0 71.2 27.6 78.5 64.3zM256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-272a40 40 0 1 1 0-80 40 40 0 1 1 0 80zm-88-40a88 88 0 1 0 176 0 88 88 0 1 0 -176 0z"/></symbol><symbol id="i-clipboard-check" viewBox="0 0 384 512" fill="currentColor"><path d="M192 0c-41.8 0-77.4 26.7-90.5 64L64 64C28.7 64 0 92.7 0 128L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64l-37.5 0C269.4 26.7 233.8 0 192 0zm0 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM305 273L177 401c-9.4 9.4-24.6 9.4-33.9 0L79 337c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L271 239c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></symbol><symbol id="i-clock" viewBox="0 0 512 512" fill="currentColor"><path d="M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></symbol><symbol id="i-comment" viewBox="0 0 512 512" fill="currentColor"><path d="M123.6 391.3c12.9-9.4 29.6-11.8 44.6-6.4c26.5 9.6 56.2 15.1 87.8 15.1c124.7 0 208-80.5 208-160s-83.3-160-208-160S48 160.5 48 240c0 32 12.4 62.8 35.7 89.2c8.6 9.7 12.8 22.5 11.8 35.5c-1.4 18.1-5.7 34.7-11.3 49.4c17-7.9 31.1-16.7 39.4-22.7zM21.2 431.9c1.8-2.7 3.5-5.4 5.1-8.1c10-16.6 19.5-38.4 21.4-62.9C17.7 326.8 0 285.1 0 240C0 125.1 114.6 32 256 32s256 93.1 256 208s-114.6 208-256 208c-37.1 0-72.3-6.4-104.1-17.9c-11.9 8.7-31.3 20.6-54.3 30.6c-15.1 6.6-32.3 12.6-50.1 16.1c-.8 .2-1.6 .3-2.4 .5c-4.4 .8-8.7 1.5-13.2 1.9c-.2 0-.5 .1-.7 .1c-5.1 .5-10.2 .8-15.3 .8c-6.5 0-12.3-3.9-14.8-9.9c-2.5-6-1.1-12.8 3.4-17.4c4.1-4.2 7.8-8.7 11.3-13.5c1.7-2.3 3.3-4.6 4.8-6.9l.3-.5z"/></symbol><symbol id="i-compass" viewBox="0 0 512 512" fill="currentColor"><path d="M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm306.7 69.1L162.4 380.6c-19.4 7.5-38.5-11.6-31-31l55.5-144.3c3.3-8.5 9.9-15.1 18.4-18.4l144.3-55.5c19.4-7.5 38.5 11.6 31 31L325.1 306.7c-3.2 8.5-9.9 15.1-18.4 18.4zM288 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></symbol><symbol id="i-desktop" viewBox="0 0 576 512" fill="currentColor"><path d="M64 0C28.7 0 0 28.7 0 64L0 352c0 35.3 28.7 64 64 64l176 0-10.7 32L160 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l256 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-69.3 0L336 416l176 0c35.3 0 64-28.7 64-64l0-288c0-35.3-28.7-64-64-64L64 0zM512 64l0 224L64 288 64 64l448 0z"/></symbol><symbol id="i-envelope" viewBox="0 0 512 512" fill="currentColor"><path d="M64 112c-8.8 0-16 7.2-16 16l0 22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1l0-22.1c0-8.8-7.2-16-16-16L64 112zM48 212.2L48 384c0 8.8 7.2 16 16 16l384 0c8.8 0 16-7.2 16-16l0-171.8L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64l384 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 448c-35.3 0-64-28.7-64-64L0 128z"/></symbol><symbol id="i-file-lines" viewBox="0 0 384 512" fill="currentColor"><path d="M64 464c-8.8 0-16-7.2-16-16L48 64c0-8.8 7.2-16 16-16l160 0 0 80c0 17.7 14.3 32 32 32l80 0 0 288c0 8.8-7.2 16-16 16L64 464zM64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-293.5c0-17-6.7-33.3-18.7-45.3L274.7 18.7C262.7 6.7 246.5 0 229.5 0L64 0zm56 256c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0zm0 96c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0z"/></symbol><symbol id="i-gear" viewBox="0 0 512 512" fill="currentColor"><path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></symbol><symbol id="i-graduation-cap" viewBox="0 0 640 512" fill="currentColor"><path d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9l0 28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5l0-24.6c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"/></symbol><symbol id="i-house" viewBox="0 0 576 512" fill="currentColor"><path d="M575.8 255.5c0 18-15 32.1-32 32.1l-32 0 .7 160.2c0 2.7-.2 5.4-.5 8.1l0 16.2c0 22.1-17.9 40-40 40l-16 0c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1L416 512l-24 0c-22.1 0-40-17.9-40-40l0-24 0-64c0-17.7-14.3-32-32-32l-64 0c-17.7 0-32 14.3-32 32l0 64 0 24c0 22.1-17.9 40-40 40l-24 0-31.9 0c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2l-16 0c-22.1 0-40-17.9-40-40l0-112c0-.9 0-1.9 .1-2.8l0-69.7-32 0c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></symbol><symbol id="i-list-check" viewBox="0 0 512 512" fill="currentColor"><path d="M152.1 38.2c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 113C-2.3 103.6-2.3 88.4 7 79s24.6-9.4 33.9 0l22.1 22.1 55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zm0 160c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 273c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l22.1 22.1 55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zM224 96c0-17.7 14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32zM160 416c0-17.7 14.3-32 32-32l288 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0c-17.7 0-32-14.3-32-32zM48 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></symbol><symbol id="i-logout" viewBox="0 0 512 512" fill="currentColor"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"/></symbol><symbol id="i-moon" viewBox="0 0 384 512" fill="currentColor"><path d="M144.7 98.7c-21 34.1-33.1 74.3-33.1 117.3c0 98 62.8 181.4 150.4 211.7c-12.4 2.8-25.3 4.3-38.6 4.3C126.6 432 48 353.3 48 256c0-68.9 39.4-128.4 96.8-157.3zm62.1-66C91.1 41.2 0 137.9 0 256C0 379.7 100 480 223.5 480c47.8 0 92-15 128.4-40.6c1.9-1.3 3.7-2.7 5.5-4c4.8-3.6 9.4-7.4 13.9-11.4c2.7-2.4 5.3-4.8 7.9-7.3c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-3.7 .6-7.4 1.2-11.1 1.6c-5 .5-10.1 .9-15.3 1c-1.2 0-2.5 0-3.7 0l-.3 0c-96.8-.2-175.2-78.9-175.2-176c0-54.8 24.9-103.7 64.1-136c1-.9 2.1-1.7 3.2-2.6c4-3.2 8.2-6.2 12.5-9c3.1-2 6.3-4 9.6-5.8c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-3.6-.3-7.1-.5-10.7-.6c-2.7-.1-5.5-.1-8.2-.1c-3.3 0-6.5 .1-9.8 .2c-2.3 .1-4.6 .2-6.9 .4z"/></symbol><symbol id="i-pen" viewBox="0 0 512 512" fill="currentColor"><path d="M362.7 19.3L314.3 67.7 444.3 197.7l48.4-48.4c25-25 25-65.5 0-90.5L453.3 19.3c-25-25-65.5-25-90.5 0zm-71 71L58.6 323.5c-10.4 10.4-18 23.3-22.2 37.4L1 481.2C-1.5 489.7 .8 498.8 7 505s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L421.7 220.3 291.7 90.3z"/></symbol><symbol id="i-search" viewBox="0 0 512 512" fill="currentColor"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></symbol><symbol id="i-sun" viewBox="0 0 512 512" fill="currentColor"><path d="M375.7 19.7c-1.5-8-6.9-14.7-14.4-17.8s-16.1-2.2-22.8 2.4L256 61.1 173.5 4.2c-6.7-4.6-15.3-5.5-22.8-2.4s-12.9 9.8-14.4 17.8l-18.1 98.5L19.7 136.3c-8 1.5-14.7 6.9-17.8 14.4s-2.2 16.1 2.4 22.8L61.1 256 4.2 338.5c-4.6 6.7-5.5 15.3-2.4 22.8s9.8 13 17.8 14.4l98.5 18.1 18.1 98.5c1.5 8 6.9 14.7 14.4 17.8s16.1 2.2 22.8-2.4L256 450.9l82.5 56.9c6.7 4.6 15.3 5.5 22.8 2.4s12.9-9.8 14.4-17.8l18.1-98.5 98.5-18.1c8-1.5 14.7-6.9 17.8-14.4s2.2-16.1-2.4-22.8L450.9 256l56.9-82.5c4.6-6.7 5.5-15.3 2.4-22.8s-9.8-12.9-17.8-14.4l-98.5-18.1L375.7 19.7zM269.6 110l65.6-45.2 14.4 78.3c1.8 9.8 9.5 17.5 19.3 19.3l78.3 14.4L402 242.4c-5.7 8.2-5.7 19 0 27.2l45.2 65.6-78.3 14.4c-9.8 1.8-17.5 9.5-19.3 19.3l-14.4 78.3L269.6 402c-8.2-5.7-19-5.7-27.2 0l-65.6 45.2-14.4-78.3c-1.8-9.8-9.5-17.5-19.3-19.3L64.8 335.2 110 269.6c5.7-8.2 5.7-19 0-27.2L64.8 176.8l78.3-14.4c9.8-1.8 17.5-9.5 19.3-19.3l14.4-78.3L242.4 110c8.2 5.7 19 5.7 27.2 0zM256 368a112 112 0 1 0 0-224 112 112 0 1 0 0 224zM192 256a64 64 0 1 1 128 0 64 64 0 1 1 -128 0z"/></symbol><symbol id="i-triangle-exclamation" viewBox="0 0 512 512" fill="currentColor"><path d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480L40 480c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24l0 112c0 13.3 10.7 24 24 24s24-10.7 24-24l0-112c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></symbol><symbol id="i-universal-access" viewBox="0 0 512 512" fill="currentColor"><path d="M0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm161.5-86.1c-12.2-5.2-26.3 .4-31.5 12.6s.4 26.3 12.6 31.5l11.9 5.1c17.3 7.4 35.2 12.9 53.6 16.3l0 50.1c0 4.3-.7 8.6-2.1 12.6l-28.7 86.1c-4.2 12.6 2.6 26.2 15.2 30.4s26.2-2.6 30.4-15.2l24.4-73.2c1.3-3.8 4.8-6.4 8.8-6.4s7.6 2.6 8.8 6.4l24.4 73.2c4.2 12.6 17.8 19.4 30.4 15.2s19.4-17.8 15.2-30.4l-28.7-86.1c-1.4-4.1-2.1-8.3-2.1-12.6l0-50.1c18.4-3.5 36.3-8.9 53.6-16.3l11.9-5.1c12.2-5.2 17.8-19.3 12.6-31.5s-19.3-17.8-31.5-12.6L338.7 175c-26.1 11.2-54.2 17-82.7 17s-56.5-5.8-82.7-17l-11.9-5.1zM256 160a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/></symbol><symbol id="i-user" viewBox="0 0 448 512" fill="currentColor"><path d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM49.3 464l349.5 0c-8.9-63.3-63.3-112-129-112l-91.4 0c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304l91.4 0C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7L29.7 512C13.3 512 0 498.7 0 482.3z"/></symbol><symbol id="i-users" viewBox="0 0 640 512" fill="currentColor"><path d="M144 0a80 80 0 1 1 0 160A80 80 0 1 1 144 0zM512 0a80 80 0 1 1 0 160A80 80 0 1 1 512 0zM0 298.7C0 239.8 47.8 192 106.7 192l42.7 0c15.9 0 31 3.5 44.6 9.7c-1.3 7.2-1.9 14.7-1.9 22.3c0 38.2 16.8 72.5 43.3 96c-.2 0-.4 0-.7 0L21.3 320C9.6 320 0 310.4 0 298.7zM405.3 320c-.2 0-.4 0-.7 0c26.6-23.5 43.3-57.8 43.3-96c0-7.6-.7-15-1.9-22.3c13.6-6.3 28.7-9.7 44.6-9.7l42.7 0C592.2 192 640 239.8 640 298.7c0 11.8-9.6 21.3-21.3 21.3l-213.3 0zM224 224a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zM128 485.3C128 411.7 187.7 352 261.3 352l117.3 0C452.3 352 512 411.7 512 485.3c0 14.7-11.9 26.7-26.7 26.7l-330.7 0c-14.7 0-26.7-11.9-26.7-26.7z"/></symbol><symbol id="i-xmark" viewBox="0 0 384 512" fill="currentColor"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol></svg>
+<!-- ltq-sprite:end -->
+<a class="ltq-skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="ltq-topbar">
+  <div class="ltq-topbar__inner">
+    <button type="button" class="ltq-icon-btn ltq-topbar__menu-btn" data-ltq-dialog-open="dlg-nav" aria-haspopup="dialog" aria-label="Navigation öffnen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-bars"/></svg></button>
+    <a class="ltq-brand" href="02-dashboard-lernende.html">
+      <span class="ltq-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8c4.6 3 7.2 6.7 7.2 10.6A7.2 7.2 0 0 1 13 19.5V23h-2v-3.5a7.2 7.2 0 0 1-6.2-7.1C4.8 8.5 7.4 4.8 12 1.8Zm0 3.1c-3 2.3-4.6 4.9-4.6 7.5A4.6 4.6 0 0 0 11 16.9v-5.6l-2.1-2.1 1.4-1.4.7.7V6.2h2v2.3l.7-.7 1.4 1.4-2.1 2.1v5.6a4.6 4.6 0 0 0 3.6-4.5c0-2.6-1.6-5.2-4.6-7.5Z"/></svg>
+      </span>
+      <span class="ltq-brand__name">Hochschule Lindenau</span>
+    </a>
+    <nav class="ltq-topnav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="02-dashboard-lernende.html" aria-current="page">Dashboard</a></li>
+        <li><a href="03-kursseite.html">Meine Kurse</a></li>
+        <li><a href="#inhalt">Kalender</a></li>
+        <li><a href="#inhalt">Noten</a></li>
+      </ul>
+    </nav>
+    <form class="ltq-topbar__search" role="search" action="#inhalt">
+      <div class="ltq-input-group">
+        <svg class="ltq-icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="ltq-visually-hidden" for="topsearch">Kurse und Inhalte durchsuchen</label>
+        <input class="ltq-input" id="topsearch" type="search" placeholder="Kurse und Inhalte suchen" autocomplete="off">
+      </div>
+    </form>
+    <div class="ltq-topbar__actions">
+      <span class="ltq-tooltip-wrap">
+        <button type="button" class="ltq-icon-btn ltq-theme-toggle" data-ltq-theme-toggle aria-pressed="false" aria-label="Dunkelmodus" aria-describedby="tt-theme">
+          <svg class="ltq-icon ltq-theme-toggle__light" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="ltq-icon ltq-theme-toggle__dark" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <span class="ltq-tooltip ltq-tooltip--end" role="tooltip" id="tt-theme">Hell oder dunkel</span>
+      </span>
+      <a class="ltq-icon-btn ltq-hide-sm" href="#inhalt" aria-label="Nachrichten, 2 ungelesen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-envelope"/></svg><span class="ltq-count" aria-hidden="true">2</span></a>
+      <a class="ltq-icon-btn" href="#mitteilungen" data-ltq-notify-btn aria-label="Mitteilungen, 3 neu"><svg class="ltq-icon" aria-hidden="true"><use href="#i-bell"/></svg><span class="ltq-count" aria-hidden="true" data-ltq-notify-count>3</span></a>
+      <div class="ltq-menu-wrap">
+        <button type="button" class="ltq-user-btn" id="user-btn" data-ltq-menu-button aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu">
+          <span class="ltq-avatar ltq-avatar--sm" aria-hidden="true">LH</span>
+          <span class="ltq-visually-hidden">Benutzermenü für </span><span class="ltq-user-btn__name">Lea Hoffmann</span>
+          <svg class="ltq-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="ltq-menu ltq-menu--end" id="user-menu" role="menu" aria-labelledby="user-btn" hidden>
+          <a class="ltq-menu__item" role="menuitem" href="#inhalt">
+            <span class="ltq-avatar ltq-avatar--sm" aria-hidden="true">LH</span>
+            <span><strong>Lea Hoffmann</strong><br><span class="ltq-muted">Profil ansehen</span></span>
+          </a>
+          <div class="ltq-menu__sep" role="separator"></div>
+          <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-comment"/></svg>Mein Feedback</a>
+          <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-award"/></svg>Nachweise und Zertifikate</a>
+          <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-universal-access"/></svg>Darstellung und Bedienung</a>
+          <a class="ltq-menu__item" role="menuitem" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-gear"/></svg>Einstellungen</a>
+          <div class="ltq-menu__sep" role="separator"></div>
+          <div role="group" aria-label="Farbmodus">
+            <div class="ltq-menu__label" aria-hidden="true">Farbmodus</div>
+            <button type="button" class="ltq-menu__item" role="menuitemradio" aria-checked="false" data-ltq-theme-option="light"><svg class="ltq-icon" aria-hidden="true"><use href="#i-sun"/></svg>Hell<svg class="ltq-icon ltq-menu__check" aria-hidden="true"><use href="#i-check"/></svg></button>
+            <button type="button" class="ltq-menu__item" role="menuitemradio" aria-checked="false" data-ltq-theme-option="dark"><svg class="ltq-icon" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel<svg class="ltq-icon ltq-menu__check" aria-hidden="true"><use href="#i-check"/></svg></button>
+            <button type="button" class="ltq-menu__item" role="menuitemradio" aria-checked="true" data-ltq-theme-option="system"><svg class="ltq-icon" aria-hidden="true"><use href="#i-desktop"/></svg>Systemeinstellung folgen<svg class="ltq-icon ltq-menu__check" aria-hidden="true"><use href="#i-check"/></svg></button>
+          </div>
+          <div class="ltq-menu__sep" role="separator"></div>
+          <a class="ltq-menu__item" role="menuitem" href="01-login.html?zustand=abgemeldet"><svg class="ltq-icon" aria-hidden="true"><use href="#i-logout"/></svg>Abmelden</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<dialog class="ltq-dialog ltq-sheet" id="dlg-nav" aria-labelledby="dlg-nav-h" data-ltq-dismissable>
+  <span class="ltq-sheet__grip" aria-hidden="true"></span>
+  <div class="ltq-dialog__header">
+    <h2 id="dlg-nav-h">Navigation</h2>
+    <button type="button" class="ltq-icon-btn" data-ltq-dialog-close aria-label="Navigation schließen"><svg class="ltq-icon" aria-hidden="true"><use href="#i-xmark"/></svg></button>
+  </div>
+  <div class="ltq-dialog__body">
+    <nav aria-label="Hauptnavigation, mobil">
+      <ul class="ltq-sidenav ltq-sidenav--app ltq-sidenav__items" role="list">
+        <li><a class="ltq-sidenav__link" href="02-dashboard-lernende.html" aria-current="page"><svg class="ltq-icon" aria-hidden="true"><use href="#i-house"/></svg>Dashboard</a></li>
+        <li><a class="ltq-sidenav__link" href="03-kursseite.html"><svg class="ltq-icon" aria-hidden="true"><use href="#i-book-open"/></svg>Meine Kurse</a></li>
+        <li><a class="ltq-sidenav__link" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-calendar-days"/></svg>Kalender</a></li>
+        <li><a class="ltq-sidenav__link" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-award"/></svg>Noten und Feedback</a></li>
+        <li><a class="ltq-sidenav__link" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-search"/></svg>Suchen</a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+
+<main class="ltq-container ltq-page" id="inhalt" tabindex="-1">
+  <div class="ltq-greeting">
+    <div class="ltq-greeting__text">
+      <p class="ltq-eyebrow">Montag, 30. November 2026 · Woche 6 im Wintersemester</p>
+      <h1>Guten Tag, Lea</h1>
+      <p class="ltq-lead" data-ltq-variant="standard fehler">Diese Woche stehen 4 Fristen an, eine Aufgabe ist überfällig.</p>
+      <p class="ltq-lead" data-ltq-variant="erledigt" hidden>Alles erledigt. Für diese Woche steht nichts mehr an.</p>
+      <p class="ltq-lead" data-ltq-variant="leer" hidden>Schön, dass Sie da sind. Ihre Kurse erscheinen hier, sobald Sie eingeschrieben sind.</p>
+      <p class="ltq-lead" data-ltq-variant="laden" hidden>Ihre Übersicht wird geladen.</p>
+    </div>
+    <a class="ltq-btn ltq-btn--secondary" href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-calendar-days"/></svg>Kalender öffnen</a>
+  </div>
+
+  <div class="ltq-dash">
+    <div class="ltq-dash__col">
+
+      <!-- Als Nächstes (US-E02-001, block_ltqnext) -->
+      <section class="ltq-card ltq-next" aria-labelledby="next-h" data-ltq-variant="standard fehler">
+        <div class="ltq-next__inner">
+          <div class="ltq-next__body">
+            <h2 class="ltq-next__label" id="next-h"><svg class="ltq-icon" aria-hidden="true"><use href="#i-bolt"/></svg>Als Nächstes</h2>
+            <p class="ltq-next__course">BWL-101 · Einführung in die Betriebswirtschaftslehre</p>
+            <h3 class="ltq-next__title">Fallstudie Kostenrechnung einreichen</h3>
+            <p class="ltq-next__meta">
+              <span class="ltq-badge ltq-badge--warning"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg>Entwurf, noch nicht eingereicht</span>
+              <span><svg class="ltq-icon" aria-hidden="true"><use href="#i-clock"/></svg>Frist morgen, 23:59 Uhr</span>
+              <span><svg class="ltq-icon" aria-hidden="true"><use href="#i-file-lines"/></svg>1 Datei hochgeladen</span>
+            </p>
+            <div class="ltq-next__actions">
+              <a class="ltq-btn ltq-btn--primary ltq-btn--lg" href="04-aktivitaet-aufgabe.html">Weiter lernen<span class="ltq-visually-hidden">: Fallstudie Kostenrechnung einreichen, Kurs BWL-101, Frist morgen 23:59 Uhr, Status Entwurf, noch nicht eingereicht</span><svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              <p class="ltq-next__after">Danach: <a href="#inhalt">Selbsttest Kapitel 4</a>, Statistik II</p>
+            </div>
+          </div>
+          <div class="ltq-next__aside">
+            <div class="ltq-ring ltq-ring--lg" role="img" aria-label="Kurs BWL-101 zu 64 Prozent abgeschlossen">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><circle class="ltq-ring__track" cx="20" cy="20" r="17"/><circle class="ltq-ring__fill" cx="20" cy="20" r="17" pathLength="100" stroke-dasharray="64 100"/></svg>
+              <span class="ltq-ring__value" aria-hidden="true">64 %</span>
+            </div>
+            <div>
+              <strong>BWL-101</strong><br>
+              <span>9 von 14 Aktivitäten</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ltq-card" aria-labelledby="next-done-h" data-ltq-variant="erledigt" hidden>
+        <div class="ltq-empty">
+          <svg class="ltq-empty__art" viewBox="0 0 120 96" aria-hidden="true">
+            <circle class="a" cx="60" cy="50" r="44"/>
+            <rect class="b" x="28" y="22" width="64" height="54" rx="8"/>
+            <rect class="d" x="38" y="34" width="30" height="5" rx="2.5"/>
+            <rect class="d" x="38" y="45" width="44" height="5" rx="2.5"/>
+            <rect class="d" x="38" y="56" width="22" height="5" rx="2.5"/>
+            <circle class="c" cx="88" cy="70" r="12"/>
+            <path d="M82.5 70.5l3.6 3.6 7.4-7.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="ltq-empty__check"/>
+          </svg>
+          <h2 id="next-done-h">Alles erledigt</h2>
+          <p>In Ihren Kursen ist gerade nichts offen. Neue Aktivitäten erscheinen hier, sobald Lehrende sie freigeben.</p>
+          <div class="ltq-cluster"><a class="ltq-btn ltq-btn--primary" href="#inhalt">Kurskatalog öffnen</a></div>
+        </div>
+      </section>
+
+      <section class="ltq-card" aria-labelledby="next-empty-h" data-ltq-variant="leer" hidden>
+        <div class="ltq-empty">
+          <svg class="ltq-empty__art" viewBox="0 0 120 96" aria-hidden="true">
+            <circle class="a" cx="60" cy="50" r="44"/>
+            <rect class="b" x="24" y="30" width="44" height="40" rx="6"/>
+            <rect class="b" x="52" y="22" width="44" height="40" rx="6"/>
+            <rect class="d" x="60" y="32" width="24" height="5" rx="2.5"/>
+            <rect class="d" x="60" y="42" width="16" height="5" rx="2.5"/>
+            <circle class="c" cx="88" cy="70" r="12"/>
+          </svg>
+          <h2 id="next-empty-h">Noch keine Kurse</h2>
+          <p>Ihre Lehrenden schreiben Sie zu Semesterbeginn ein. Offene Kurse können Sie im Kurskatalog selbst belegen.</p>
+          <div class="ltq-cluster"><a class="ltq-btn ltq-btn--primary" href="#inhalt">Kurskatalog öffnen</a><a class="ltq-btn ltq-btn--ghost" href="#inhalt">Hilfe zum Studienstart</a></div>
+        </div>
+      </section>
+
+      <section class="ltq-card" aria-labelledby="next-load-h" data-ltq-variant="laden" data-ltq-busy-in="laden" aria-busy="false" hidden>
+        <h2 class="ltq-visually-hidden" id="next-load-h">Als Nächstes wird geladen</h2>
+        <div class="ltq-loading-card">
+          <span class="ltq-skeleton ltq-skeleton--short"></span>
+          <span class="ltq-skeleton ltq-skeleton--title"></span>
+          <span class="ltq-skeleton"></span>
+          <span class="ltq-skeleton ltq-skeleton--short"></span>
+        </div>
+      </section>
+
+      <!-- Fristen der nächsten 7 Tage (US-E02-002), überfällige oben, Status als Text -->
+      <section class="ltq-card" aria-labelledby="fristen-h">
+        <div class="ltq-card__header ltq-card__header--wrap">
+          <h2 class="ltq-card__title" id="fristen-h">Fristen in den nächsten 7 Tagen</h2>
+          <span class="ltq-spacer"></span>
+          <a class="ltq-link ltq-small" href="#inhalt">Alle Termine<svg class="ltq-icon ltq-icon--dir" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+        <div class="ltq-card__body ltq-card__body--flush" data-ltq-variant="standard">
+          <div class="ltq-agenda">
+            <div class="ltq-agenda__group">
+              <h3 class="ltq-agenda__day ltq-agenda__day--overdue"><svg class="ltq-icon" aria-hidden="true"><use href="#i-triangle-exclamation"/></svg>Überfällig</h3>
+              <ul class="ltq-list ltq-list--interactive" role="list">
+                <li class="ltq-list__item">
+                  <span class="ltq-agenda__time">27.11.</span>
+                  <span class="ltq-list__lead ltq-list__lead--danger" aria-hidden="true"><svg class="ltq-icon"><use href="#i-comment"/></svg></span>
+                  <span class="ltq-list__content"><span class="ltq-list__title"><a href="#inhalt">Forumsbeitrag: Nachhaltige Lieferketten</a></span><span class="ltq-list__sub">BWL-101 · Forum · fällig war Fr., 27. Nov., 23:59 Uhr</span></span>
+                  <span class="ltq-list__trail"><span class="ltq-badge ltq-badge--danger"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg>überfällig</span></span>
+                </li>
+              </ul>
+            </div>
+            <div class="ltq-agenda__group">
+              <h3 class="ltq-agenda__day">Morgen, Dienstag, 1. Dezember</h3>
+              <ul class="ltq-list ltq-list--interactive" role="list">
+                <li class="ltq-list__item">
+                  <span class="ltq-agenda__time">23:59</span>
+                  <span class="ltq-list__lead ltq-list__lead--warning" aria-hidden="true"><svg class="ltq-icon"><use href="#i-file-lines"/></svg></span>
+                  <span class="ltq-list__content"><span class="ltq-list__title"><a href="04-aktivitaet-aufgabe.html">Fallstudie Kostenrechnung</a></span><span class="ltq-list__sub">BWL-101 · Aufgabe · Einzelabgabe</span></span>
+                  <span class="ltq-list__trail"><span class="ltq-badge ltq-badge--warning"><svg class="ltq-icon" aria-hidden="true"><use href="#i-pen"/></svg>Entwurf, noch nicht eingereicht</span></span>
+                </li>
+              </ul>
+            </div>
+            <div class="ltq-agenda__group">
+              <h3 class="ltq-agenda__day">Donnerstag, 3. Dezember</h3>
+              <ul class="ltq-list ltq-list--interactive" role="list">
+                <li class="ltq-list__item">
+                  <span class="ltq-agenda__time">12:00</span>
+                  <span class="ltq-list__lead ltq-list__lead--primary" aria-hidden="true"><svg class="ltq-icon"><use href="#i-clipboard-check"/></svg></span>
+                  <span class="ltq-list__content"><span class="ltq-list__title"><a href="#inhalt">Selbsttest Kapitel 4</a></span><span class="ltq-list__sub">Statistik II · Test · 10 Fragen, etwa 20 Minuten</span></span>
+                  <span class="ltq-list__trail"><span class="ltq-badge">offen</span></span>
+                </li>
+                <li class="ltq-list__item">
+                  <span class="ltq-agenda__time">18:00</span>
+                  <span class="ltq-list__lead ltq-list__lead--primary" aria-hidden="true"><svg class="ltq-icon"><use href="#i-list-check"/></svg></span>
+                  <span class="ltq-list__content"><span class="ltq-list__title"><a href="#inhalt">Gruppenwahl für das Referat</a></span><span class="ltq-list__sub">Wissenschaftliches Arbeiten · Abstimmung</span></span>
+                  <span class="ltq-list__trail"><span class="ltq-badge">offen</span></span>
+                </li>
+              </ul>
+            </div>
+            <div class="ltq-agenda__group">
+              <h3 class="ltq-agenda__day">Montag, 7. Dezember</h3>
+              <ul class="ltq-list ltq-list--interactive" role="list">
+                <li class="ltq-list__item">
+                  <span class="ltq-agenda__time">10:00</span>
+                  <span class="ltq-list__lead ltq-list__lead--success" aria-hidden="true"><svg class="ltq-icon"><use href="#i-pen"/></svg></span>
+                  <span class="ltq-list__content"><span class="ltq-list__title"><a href="#inhalt">Lerntagebuch Woche 6</a></span><span class="ltq-list__sub">Wissenschaftliches Arbeiten · Aufgabe</span></span>
+                  <span class="ltq-list__trail"><span class="ltq-badge ltq-badge--success"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>eingereicht</span></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="ltq-card__body" data-ltq-variant="fehler" hidden>
+          <div class="ltq-alert ltq-alert--danger" role="alert">
+            <svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-exclamation"/></svg>
+            <div class="ltq-alert__content">
+              <p class="ltq-alert__title">Fristen konnten nicht geladen werden</p>
+              <p>Die Verbindung wurde unterbrochen. Ihre Abgaben und Fristen sind davon nicht betroffen.</p>
+              <div class="ltq-alert__actions"><button type="button" class="ltq-btn ltq-btn--secondary ltq-btn--sm" data-ltq-retry>Erneut versuchen</button><a href="#inhalt">Kalender öffnen</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="ltq-empty" data-ltq-variant="erledigt leer" hidden>
+          <h3>Keine Fristen in den nächsten 7 Tagen</h3>
+          <p>Neue Termine erscheinen hier automatisch, sobald Lehrende sie veröffentlichen.</p>
+        </div>
+        <div class="ltq-card__body ltq-stack ltq-stack--sm" data-ltq-variant="laden" data-ltq-busy-in="laden" aria-busy="false" hidden>
+          <div class="ltq-loading-row"><span class="ltq-skeleton ltq-skeleton--circle"></span><div class="ltq-stack ltq-stack--xs"><span class="ltq-skeleton ltq-skeleton--title"></span><span class="ltq-skeleton ltq-skeleton--short"></span></div></div>
+          <div class="ltq-loading-row"><span class="ltq-skeleton ltq-skeleton--circle"></span><div class="ltq-stack ltq-stack--xs"><span class="ltq-skeleton ltq-skeleton--title"></span><span class="ltq-skeleton ltq-skeleton--short"></span></div></div>
+          <p class="ltq-small ltq-muted">Fristen werden geladen</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="ltq-dash__col">
+      <!-- Persönlicher Fortschritt, ohne Vergleich mit anderen (US-E08-005) -->
+      <section class="ltq-card" aria-labelledby="fortschritt-h">
+        <div class="ltq-card__header"><h2 class="ltq-card__title" id="fortschritt-h">Ihr Wintersemester</h2></div>
+        <div class="ltq-card__body ltq-progress-card" data-ltq-variant="standard fehler erledigt">
+          <div class="ltq-progress-card__top">
+            <div class="ltq-ring ltq-ring--lg" role="img" aria-label="58 Prozent der Pflichtaktivitäten erledigt">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><circle class="ltq-ring__track" cx="20" cy="20" r="17"/><circle class="ltq-ring__fill" cx="20" cy="20" r="17" pathLength="100" stroke-dasharray="58 100"/></svg>
+              <span class="ltq-ring__value" aria-hidden="true">58 %</span>
+            </div>
+            <p><strong>42 von 72 Pflichtaktivitäten</strong>in 4 laufenden Kursen. Sie liegen im Plan bis Semesterende am 12. Februar.</p>
+          </div>
+          <dl class="ltq-mini-stats">
+            <div><dt>diese Woche erledigt</dt><dd>6</dd></div>
+            <div><dt>Abgaben offen</dt><dd>2</dd></div>
+            <div><dt>neues Feedback</dt><dd>1</dd></div>
+          </dl>
+          <p class="ltq-small ltq-muted">2 Aktivitäten mehr als in Ihrer Vorwoche.</p>
+        </div>
+        <div class="ltq-card__body" data-ltq-variant="leer" hidden>
+          <p class="ltq-muted ltq-small">Ihr Fortschritt erscheint, sobald Sie in einem Kurs mit Abschlussverfolgung eingeschrieben sind.</p>
+        </div>
+        <div class="ltq-card__body ltq-stack ltq-stack--sm" data-ltq-variant="laden" data-ltq-busy-in="laden" aria-busy="false" hidden>
+          <div class="ltq-loading-row"><span class="ltq-skeleton ltq-skeleton--circle"></span><div class="ltq-stack ltq-stack--xs"><span class="ltq-skeleton ltq-skeleton--title"></span><span class="ltq-skeleton"></span></div></div>
+        </div>
+      </section>
+
+      <!-- Mitteilungen nach Kurs gruppiert (US-E02-011) -->
+      <section class="ltq-card" id="mitteilungen" aria-labelledby="mitteilungen-h">
+        <div class="ltq-card__header ltq-card__header--wrap">
+          <h2 class="ltq-card__title" id="mitteilungen-h">Mitteilungen</h2>
+          <span class="ltq-spacer"></span>
+          <button type="button" class="ltq-btn ltq-btn--ghost ltq-btn--sm" data-ltq-mark-read data-ltq-variant="standard fehler">Alle gelesen</button>
+        </div>
+        <div class="ltq-card__body ltq-card__body--flush ltq-notes" data-ltq-variant="standard fehler">
+          <h3 class="ltq-notes__group">BWL-101</h3>
+          <ul class="ltq-list" role="list">
+            <li class="ltq-list__item" data-unread><span class="ltq-avatar ltq-avatar--sm" data-color="2" aria-hidden="true">AW</span><span class="ltq-list__content"><span class="ltq-list__title">Prof. Dr. Anna Weber hat Übungsblatt 2 bewertet</span><span class="ltq-list__sub">vor 12 Minuten</span></span><span class="ltq-badge ltq-badge--primary">neu</span></li>
+            <li class="ltq-list__item" data-unread><span class="ltq-avatar ltq-avatar--sm" data-color="2" aria-hidden="true">AW</span><span class="ltq-list__content"><span class="ltq-list__title">Ankündigung: Übung am Donnerstag in Hörsaal B 2.04</span><span class="ltq-list__sub">vor 2 Stunden</span></span><span class="ltq-badge ltq-badge--primary">neu</span></li>
+          </ul>
+          <h3 class="ltq-notes__group">Statistik II</h3>
+          <ul class="ltq-list" role="list">
+            <li class="ltq-list__item" data-unread><span class="ltq-avatar ltq-avatar--sm" data-color="6" aria-hidden="true">KY</span><span class="ltq-list__content"><span class="ltq-list__title">Dr. Kaya Yilmaz hat Folien zu Kapitel 5 veröffentlicht</span><span class="ltq-list__sub">gestern, 17:40 Uhr</span></span><span class="ltq-badge ltq-badge--primary">neu</span></li>
+          </ul>
+          <h3 class="ltq-notes__group">Wissenschaftliches Arbeiten</h3>
+          <ul class="ltq-list" role="list">
+            <li class="ltq-list__item"><span class="ltq-avatar ltq-avatar--sm" data-color="3" aria-hidden="true">MS</span><span class="ltq-list__content"><span class="ltq-list__title">Eingangsbestätigung: Lerntagebuch Woche 6</span><span class="ltq-list__sub">Freitag, 27. Nov., 21:14 Uhr</span></span></li>
+          </ul>
+        </div>
+        <div class="ltq-empty" data-ltq-variant="erledigt leer" hidden>
+          <h3>Keine neuen Mitteilungen</h3>
+          <p>Sie werden benachrichtigt, wenn Lehrende etwas veröffentlichen oder bewerten.</p>
+        </div>
+        <div class="ltq-card__body ltq-stack ltq-stack--sm" data-ltq-variant="laden" data-ltq-busy-in="laden" aria-busy="false" hidden>
+          <div class="ltq-loading-row"><span class="ltq-skeleton ltq-skeleton--circle"></span><div class="ltq-stack ltq-stack--xs"><span class="ltq-skeleton"></span><span class="ltq-skeleton ltq-skeleton--short"></span></div></div>
+          <div class="ltq-loading-row"><span class="ltq-skeleton ltq-skeleton--circle"></span><div class="ltq-stack ltq-stack--xs"><span class="ltq-skeleton"></span><span class="ltq-skeleton ltq-skeleton--short"></span></div></div>
+        </div>
+        <div class="ltq-card__footer ltq-card__footer--link"><a class="ltq-link ltq-small" href="#inhalt">Alle Mitteilungen und Einstellungen</a></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Kursübersicht mit Fortschritt (US-E02-003, T18, T19) -->
+  <section class="ltq-stack" aria-labelledby="kurse-h">
+    <div class="ltq-section-head">
+      <h2 id="kurse-h">Meine Kurse</h2>
+      <div class="ltq-toolbar" data-ltq-variant="standard fehler erledigt">
+        <div class="ltq-segmented" role="group" aria-label="Kurse filtern">
+          <button type="button" class="ltq-segmented__btn" data-ltq-filter="laufend" aria-pressed="true">Laufend <span class="ltq-muted">4</span></button>
+          <button type="button" class="ltq-segmented__btn" data-ltq-filter="abgeschlossen" aria-pressed="false">Abgeschlossen <span class="ltq-muted">2</span></button>
+          <button type="button" class="ltq-segmented__btn" data-ltq-filter="favorit" aria-pressed="false">Favoriten <span class="ltq-muted">1</span></button>
+          <button type="button" class="ltq-segmented__btn" data-ltq-filter="alle" aria-pressed="false">Alle <span class="ltq-muted">6</span></button>
+        </div>
+        <p class="ltq-toolbar__status" role="status" data-ltq-filter-status>4 Kurse angezeigt</p>
+      </div>
+    </div>
+
+    <ul class="ltq-grid ltq-course-grid" role="list" data-ltq-variant="standard fehler erledigt">
+      <li class="ltq-card ltq-card--interactive ltq-course-card" data-ltq-course="laufend favorit">
+        <div class="ltq-course-card__media" data-pattern="1"><span class="ltq-badge ltq-badge--on-media"><svg class="ltq-icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg>Pflichtmodul</span></div>
+        <div class="ltq-course-card__body">
+          <p class="ltq-eyebrow">BWL-101 · 5 ECTS</p>
+          <h3 class="ltq-course-card__title"><a class="ltq-card__link" href="03-kursseite.html">Einführung in die Betriebswirtschaftslehre</a></h3>
+          <p class="ltq-course-card__meta"><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-user"/></svg>Prof. Dr. Anna Weber</span></p>
+          <div class="ltq-course-card__progress">
+            <p class="ltq-course-card__progress-label" id="cc1-l"><span>Fortschritt</span><strong>64 %</strong></p>
+            <progress class="ltq-progress" max="100" value="64" aria-labelledby="cc1-l"></progress>
+          </div>
+        </div>
+        <div class="ltq-course-card__footer"><span class="ltq-badge ltq-badge--warning"><svg class="ltq-icon" aria-hidden="true"><use href="#i-clock"/></svg>Abgabe morgen</span><span class="ltq-muted">9 von 14</span></div>
+      </li>
+      <li class="ltq-card ltq-card--interactive ltq-course-card" data-ltq-course="laufend">
+        <div class="ltq-course-card__media" data-pattern="6"><span class="ltq-badge ltq-badge--on-media"><svg class="ltq-icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg>Pflichtmodul</span></div>
+        <div class="ltq-course-card__body">
+          <p class="ltq-eyebrow">STA-201 · 5 ECTS</p>
+          <h3 class="ltq-course-card__title"><a class="ltq-card__link" href="#inhalt">Statistik II</a></h3>
+          <p class="ltq-course-card__meta"><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-user"/></svg>Dr. Kaya Yilmaz</span></p>
+          <div class="ltq-course-card__progress">
+            <p class="ltq-course-card__progress-label" id="cc2-l"><span>Fortschritt</span><strong>38 %</strong></p>
+            <progress class="ltq-progress" max="100" value="38" aria-labelledby="cc2-l"></progress>
+          </div>
+        </div>
+        <div class="ltq-course-card__footer"><span class="ltq-badge ltq-badge--info"><svg class="ltq-icon" aria-hidden="true"><use href="#i-clipboard-check"/></svg>Test bis Do.</span><span class="ltq-muted">5 von 13</span></div>
+      </li>
+      <li class="ltq-card ltq-card--interactive ltq-course-card" data-ltq-course="laufend">
+        <div class="ltq-course-card__media" data-pattern="2"><span class="ltq-badge ltq-badge--on-media"><svg class="ltq-icon" aria-hidden="true"><use href="#i-users"/></svg>Seminar</span></div>
+        <div class="ltq-course-card__body">
+          <p class="ltq-eyebrow">WIA-110 · 3 ECTS</p>
+          <h3 class="ltq-course-card__title"><a class="ltq-card__link" href="#inhalt">Wissenschaftliches Arbeiten</a></h3>
+          <p class="ltq-course-card__meta"><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-user"/></svg>Mira Schulz</span></p>
+          <div class="ltq-course-card__progress">
+            <p class="ltq-course-card__progress-label" id="cc3-l"><span>Fortschritt</span><strong>81 %</strong></p>
+            <progress class="ltq-progress" max="100" value="81" aria-labelledby="cc3-l"></progress>
+          </div>
+        </div>
+        <div class="ltq-course-card__footer"><span class="ltq-badge"><svg class="ltq-icon" aria-hidden="true"><use href="#i-calendar"/></svg>nächste Frist 7. Dez.</span><span class="ltq-muted">13 von 16</span></div>
+      </li>
+      <li class="ltq-card ltq-card--interactive ltq-course-card" data-ltq-course="laufend">
+        <div class="ltq-course-card__media" data-pattern="4"><span class="ltq-badge ltq-badge--on-media"><svg class="ltq-icon" aria-hidden="true"><use href="#i-comment"/></svg>Sprachkurs</span></div>
+        <div class="ltq-course-card__body">
+          <p class="ltq-eyebrow">ENG-120 · 2 ECTS</p>
+          <h3 class="ltq-course-card__title"><a class="ltq-card__link" href="#inhalt" lang="en">Business English B2</a></h3>
+          <p class="ltq-course-card__meta"><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-user"/></svg>Sarah Collins</span></p>
+          <div class="ltq-course-card__progress">
+            <p class="ltq-course-card__progress-label" id="cc4-l"><span>Fortschritt</span><strong>45 %</strong></p>
+            <progress class="ltq-progress" max="100" value="45" aria-labelledby="cc4-l"></progress>
+          </div>
+        </div>
+        <div class="ltq-course-card__footer"><span class="ltq-badge ltq-badge--success"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>keine Fristen</span><span class="ltq-muted">15 von 33</span></div>
+      </li>
+      <li class="ltq-card ltq-card--interactive ltq-course-card" data-ltq-course="abgeschlossen" hidden>
+        <div class="ltq-course-card__media" data-pattern="3"><span class="ltq-badge ltq-badge--on-media"><svg class="ltq-icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg>Pflichtmodul</span></div>
+        <div class="ltq-course-card__body">
+          <p class="ltq-eyebrow">MAT-100 · Sommersemester 2026</p>
+          <h3 class="ltq-course-card__title"><a class="ltq-card__link" href="#inhalt">Mathematik für Wirtschaftswissenschaften</a></h3>
+          <p class="ltq-course-card__meta"><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-user"/></svg>Prof. Dr. Jan Petersen</span></p>
+          <div class="ltq-course-card__progress">
+            <p class="ltq-course-card__progress-label" id="cc5-l"><span>Fortschritt</span><strong>100 %</strong></p>
+            <progress class="ltq-progress ltq-progress--success" max="100" value="100" aria-labelledby="cc5-l"></progress>
+          </div>
+        </div>
+        <div class="ltq-course-card__footer"><span class="ltq-badge ltq-badge--success"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-check"/></svg>Bestanden, Note 1,7</span><span class="ltq-muted">am 24. Juli</span></div>
+      </li>
+      <li class="ltq-card ltq-card--interactive ltq-course-card" data-ltq-course="abgeschlossen" hidden>
+        <div class="ltq-course-card__media" data-pattern="5"><span class="ltq-badge ltq-badge--on-media"><svg class="ltq-icon" aria-hidden="true"><use href="#i-compass"/></svg>Selbstlernkurs</span></div>
+        <div class="ltq-course-card__body">
+          <p class="ltq-eyebrow">Studienstart · 1 Stunde</p>
+          <h3 class="ltq-course-card__title"><a class="ltq-card__link" href="#inhalt">Gut ankommen an der Hochschule Lindenau</a></h3>
+          <p class="ltq-course-card__meta"><span><svg class="ltq-icon" aria-hidden="true"><use href="#i-users"/></svg>Studienberatung</span></p>
+          <div class="ltq-course-card__progress">
+            <p class="ltq-course-card__progress-label" id="cc6-l"><span>Fortschritt</span><strong>100 %</strong></p>
+            <progress class="ltq-progress ltq-progress--success" max="100" value="100" aria-labelledby="cc6-l"></progress>
+          </div>
+        </div>
+        <div class="ltq-course-card__footer"><span class="ltq-badge ltq-badge--success"><svg class="ltq-icon" aria-hidden="true"><use href="#i-award"/></svg>Badge erhalten</span><span class="ltq-muted">am 2. Okt.</span></div>
+      </li>
+    </ul>
+
+    <div class="ltq-card" data-ltq-variant="leer" hidden>
+      <div class="ltq-empty">
+        <h3>Noch keine Kurse</h3>
+        <p>Sobald Sie eingeschrieben sind, sehen Sie hier jeden Kurs mit Fortschritt und nächster Frist.</p>
+        <div class="ltq-cluster"><a class="ltq-btn ltq-btn--secondary" href="#inhalt">Kurskatalog öffnen</a></div>
+      </div>
+    </div>
+
+    <ul class="ltq-grid ltq-course-grid" role="list" data-ltq-variant="laden" data-ltq-busy-in="laden" aria-busy="false" aria-label="Kurse werden geladen" hidden>
+      <li class="ltq-card ltq-course-card"><span class="ltq-skeleton ltq-skeleton--media"></span><div class="ltq-course-card__body"><span class="ltq-skeleton ltq-skeleton--short"></span><span class="ltq-skeleton ltq-skeleton--title"></span><span class="ltq-skeleton"></span></div></li>
+      <li class="ltq-card ltq-course-card"><span class="ltq-skeleton ltq-skeleton--media"></span><div class="ltq-course-card__body"><span class="ltq-skeleton ltq-skeleton--short"></span><span class="ltq-skeleton ltq-skeleton--title"></span><span class="ltq-skeleton"></span></div></li>
+      <li class="ltq-card ltq-course-card"><span class="ltq-skeleton ltq-skeleton--media"></span><div class="ltq-course-card__body"><span class="ltq-skeleton ltq-skeleton--short"></span><span class="ltq-skeleton ltq-skeleton--title"></span><span class="ltq-skeleton"></span></div></li>
+    </ul>
+  </section>
+</main>
+
+<aside class="ltq-demo" aria-label="Prototyp: Zustände vorführen">
+  <div class="ltq-demo__inner">
+    <span class="ltq-demo__label" id="demo-label">Prototyp · Zustand</span>
+    <div class="ltq-segmented" role="group" aria-labelledby="demo-label">
+      <button type="button" class="ltq-segmented__btn" data-ltq-demo-state="standard" aria-pressed="true">Standard</button>
+      <button type="button" class="ltq-segmented__btn" data-ltq-demo-state="laden" aria-pressed="false">Laden</button>
+      <button type="button" class="ltq-segmented__btn" data-ltq-demo-state="fehler" aria-pressed="false">Fehler</button>
+      <button type="button" class="ltq-segmented__btn" data-ltq-demo-state="erledigt" aria-pressed="false">Alles erledigt</button>
+      <button type="button" class="ltq-segmented__btn" data-ltq-demo-state="leer" aria-pressed="false">Leer, neu eingeschrieben</button>
+    </div>
+  </div>
+</aside>
+
+<footer class="ltq-footer">
+  <div class="ltq-footer__inner">
+    <nav aria-label="Rechtliches und Hilfe">
+      <ul>
+        <li><a href="#inhalt">Hilfe und Kontakt</a></li>
+        <li><a href="#inhalt">Barrierefreiheit</a></li>
+        <li><a href="#inhalt">Barriere melden</a></li>
+        <li><a href="#inhalt">Datenschutz</a></li>
+        <li><a href="#inhalt">Impressum</a></li>
+      </ul>
+    </nav>
+    <p>Lernplattform der Hochschule Lindenau · Bereitgestellt mit [PRODUKTNAME]</p>
+  </div>
+</footer>
+
+<nav class="ltq-bottom-nav" aria-label="Mobile Navigation">
+  <ul>
+    <li><a href="02-dashboard-lernende.html" aria-current="page"><svg class="ltq-icon" aria-hidden="true"><use href="#i-house"/></svg>Start</a></li>
+    <li><a href="03-kursseite.html"><svg class="ltq-icon" aria-hidden="true"><use href="#i-book-open"/></svg>Kurse</a></li>
+    <li><a href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-calendar-days"/></svg>Fristen<span class="ltq-count" aria-hidden="true">4</span><span class="ltq-visually-hidden">, 4 offen</span></a></li>
+    <li><a href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-envelope"/></svg>Nachrichten</a></li>
+    <li><a href="#inhalt"><svg class="ltq-icon" aria-hidden="true"><use href="#i-circle-user"/></svg>Profil</a></li>
+  </ul>
+</nav>
+<p class="ltq-visually-hidden" aria-live="polite" data-ltq-announce></p>
+<div class="ltq-toast-region" role="status" aria-live="polite"></div>
+<template data-ltq-icons><svg><use href="#i-circle-check"/><use href="#i-circle-info"/><use href="#i-circle-exclamation"/><use href="#i-xmark"/><use href="#i-circle"/></svg></template>
+</body>
+</html>

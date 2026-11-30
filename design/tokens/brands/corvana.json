@@ -1,0 +1,8 @@
+{
+  "$description": "Beispiel-Mandant Corporate Academy mit heller Markenfarbe; der Build erzeugt konforme Varianten.",
+  "$extensions": { "org.learnteq.meta": { "SPDX-License-Identifier": "GPL-3.0-or-later", "SPDX-FileCopyrightText": "2026 Learnteq UG (haftungsbeschränkt)" } },
+  "id": "corvana",
+  "name": "Corvana Academy",
+  "primary": "#f06418",
+  "accent": "#2a7d6f"
+}
