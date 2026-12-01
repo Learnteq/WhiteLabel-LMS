@@ -450,8 +450,14 @@ final class page_html_test extends \advanced_testcase {
         $page = $this->create_frontpage();
         $revision = page_manager::get_draft($page);
         $key = page_html::cache_key($page, $revision, 'en', 'g');
+        $current = preg_replace('/[^a-z0-9_]/', '', $PAGE->theme->name);
+        $this->assertStringContainsString('_' . $current . '_t', $key);
+        // A second theme is only installed together with other themes (Boost is the only core theme from 5.0).
         $themes = array_diff(array_keys(\core_component::get_plugin_list('theme')), [$PAGE->theme->name]);
         $other = reset($themes);
+        if ($other === false) {
+            return;
+        }
         $PAGE = new \moodle_page();
         $PAGE->force_theme($other);
         $othername = preg_replace('/[^a-z0-9_]/', '', $other);
