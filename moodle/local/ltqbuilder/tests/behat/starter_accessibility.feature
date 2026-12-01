@@ -32,12 +32,12 @@ Feature: Accessibility of the starter sites
     And I navigate to "Appearance > Starter sites" in site administration
     And the page should meet accessibility standards
     When I click on "Preview" "button" in the "SS02 School" "list_item"
-    Then "Preview: School" "dialog" should be visible
-    And I click on "Course page" "button" in the "Preview: School" "dialog"
+    Then "Preview: School" "dialogue" should be visible
+    And I click on "Course page" "button" in the "Preview: School" "dialogue"
     And the "aria-pressed" attribute of "Course page" "button" should contain "true"
-    And I click on "Dark" "button" in the "Preview: School" "dialog"
+    And I click on "Dark" "button" in the "Preview: School" "dialogue"
     And the "aria-pressed" attribute of "Dark" "button" should contain "true"
     And the page should meet accessibility standards
     And I press the escape key
-    And "Preview: School" "dialog" should not exist
+    And "Preview: School" "dialogue" should not exist
     And the focused element is "Preview" "button" in the "SS02 School" "list_item"
