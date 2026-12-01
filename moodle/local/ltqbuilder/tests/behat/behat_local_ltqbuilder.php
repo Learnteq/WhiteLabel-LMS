@@ -243,6 +243,24 @@ class behat_local_ltqbuilder extends behat_base {
     }
 
     /**
+     * Rest the pointer on the structure heading and wait until no CSS transition runs, so that an accessibility
+     * check measures the final colours and not an intermediate frame of a hover transition.
+     *
+     * @Given /^the ltq builder editor is at rest$/
+     */
+    public function the_ltq_builder_editor_is_at_rest(): void {
+        $heading = $this->find('css', '#ltq-editor-structure-heading');
+        $heading->mouseOver();
+        $script = 'return document.getAnimations().filter((a) => a instanceof CSSTransition && a.playState === "running").length;';
+        $this->spin(function () use ($script): bool {
+            return (int) $this->evaluate_script($script) === 0;
+        }, [], behat_base::get_reduced_timeout(), new \Behat\Mink\Exception\ExpectationException(
+            'A CSS transition of the editor is still running.',
+            $this->getSession()
+        ));
+    }
+
+    /**
      * Check the announcement in the live region of the editor.
      *
      * @Then /^the ltq builder editor should announce "(?P<text_string>(?:[^"]|\\")*)"$/

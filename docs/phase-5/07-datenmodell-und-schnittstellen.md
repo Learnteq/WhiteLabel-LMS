@@ -191,7 +191,7 @@ erDiagram
 ```
 
 - Eindeutiger Schlüssel `local_ltqconsole_flag (feature, contextid)` nach ADR-0013. Index auf `feature` für die Auflösung je Schlüssel (Gesamtarchitektur, Abschnitt 7.3).
-- `tool_ltqpresets_change.oldvalue` und `newvalue` enthalten nie Werte von Passwort-Einstellungen oder Einträgen der Sperrliste (US-E14-007 AK1); stattdessen steht dort der feste Text `[geschützt]`. Die Preset-Datei selbst liegt im Dateibereich `tool_ltqpresets/run` mit `itemid = run.id` und läuft nach 90 Tagen ab [E].
+- `tool_ltqpresets_change.oldvalue` und `newvalue` enthalten nie Werte von Passwort-Einstellungen oder Einträgen der Sperrliste (US-E14-007 AK1); stattdessen steht dort die feste, sprachneutrale Markierung `[protected]` (angezeigt als „[geschützt]“ bzw. „[protected]“; Änderung 2026-12-01, QA-P0.1.0-023). Die Preset-Datei selbst liegt im Dateibereich `tool_ltqpresets/run` mit `itemid = run.id` und läuft nach 90 Tagen ab [E]; umgesetzt in `tool_ltqpresets` 0.1.0 mit der täglichen Aufgabe `cleanup_runs`, die nach 3 Jahren auch `userid` aus Läufen und Importen entfernt. Umsetzung 0.1.0 abweichend vom Modell oben: `action` apply oder undo, `status` applied, failed oder undone, Trockenläufe werden nicht gespeichert, importierte Presets liegen in `tool_ltqpresets_preset`.
 - Kern-Einstellungen, die ein Preset ändert, landen zusätzlich in `config_log` (F-D08). `tool_ltqpresets_change` ist die Klammer über einen Lauf, `config_log` bleibt die Kernquelle je Einstellung.
 
 ### 4.4 Builder
@@ -909,10 +909,12 @@ Spalten: crud nach Kern (`c`, `r`, `u`, `d`), edulevel `T` Lehren, `P` Teilnehme
 | `local_ltqconsole\event\approval_recorded` | c | O | `feature`, `legalbasis` | nein | feature | US-E19-015 |
 | `local_ltqconsole\event\approval_revoked` | u | O | `feature` | nein | feature | US-E19-015 |
 | `local_ltqconsole\event\package_features_changed` | u | O | `added`, `removed` (Schlüssellisten) | nein | feature | US-E22-001, US-E22-004 |
-| `tool_ltqpresets\event\preset_planned` | r | O | `runuuid`, `schemaversion`, `changecount` | nein | preset | US-E14-007 |
-| `tool_ltqpresets\event\preset_applied` | u | O | `runuuid`, `origin`, `processid`, `changecount`, `skippedcount` | nein | preset | US-E14-007, US-E14-008, US-E14-011 |
-| `tool_ltqpresets\event\preset_failed` | u | O | `runuuid`, `exitcode` | nein | preset | US-E14-008 |
-| `tool_ltqpresets\event\preset_exported` | r | O | `runuuid`, `schemaversion` | nein | preset | US-E14-007 |
+| `tool_ltqpresets\event\preset_applied` | u | O | `runuuid`, `presetid`, `presetversion`, `schemaversion`, `origin`, `processid`, `changecount`, `skippedcount` | nein | preset | US-E14-007, US-E14-008, US-E14-011 |
+| `tool_ltqpresets\event\preset_undone` | u | O | `runuuid`, `undonerunuuid`, `presetid`, `origin`, `changecount` | nein | preset | US-E14-007, US-E14-011 |
+| `tool_ltqpresets\event\preset_failed` | u | O | `runuuid`, `presetid`, `origin`, `exitcode` | nein | preset | US-E14-008 |
+| `tool_ltqpresets\event\preset_imported` | c | O | `presetid`, `presetversion`, `sha256`, `replaced` | nein | preset | US-E14-007 |
+| `tool_ltqpresets\event\preset_deleted` | d | O | `presetid`, `presetversion`, `sha256` | nein | preset | US-E14-007 |
+| `tool_ltqpresets\event\preset_exported` | r | O | `type` (configuration, preset), `presetid`, `presetversion`, `schemaversion`, `origin` | nein | preset | US-E14-007 |
 | `local_ltqbuilder\event\page_created` | c | O | `pageuuid`, `kind`, `slug` | nein | nein | US-E13-001 |
 | `local_ltqbuilder\event\revision_created` | c | O | `pageuuid`, `revisionid`, `schemaversion` | nein | nein | US-E13-007 |
 | `local_ltqbuilder\event\page_published` | u | O | `pageuuid`, `revisionid` | nein | setting | US-E13-008 |
@@ -1034,7 +1036,7 @@ Der Operator rendert `config.php` aus den Werten der Ressource `LtqInstance` (04
 | `local_ltqplatform` | `readonly` | `0` oder `1`, Nur-Lese-Modus nach Vertragsende (04, Abschnitt 5.5) | Deprovisionierung |
 | `tool_ltqmetrics` | `tokenfile` | Pfad zum Abruf-Token des Metrik-Endpunkts | OpenBao |
 
-CLI-Vertrag [E]: Jedes CLI-Skript der Suite (`tool_ltqpresets/cli/apply.php`, `cli/export.php`, `tool_ltqexport/cli/manifest.php`, `local_ltqconsole/cli/features.php`) unterstützt `--json` und schreibt dann genau ein JSON-Objekt nach `ltq-cli-result` auf stdout: `{"schemaVersion":"1.0.0","command":"...","status":"ok|error","exitCode":0,"runUuid":"...","changes":12,"skipped":0,"messages":[...]}`. Exit-Codes nach ADR-0013 (0 bis 3). Der Operator wertet nur Exit-Code und JSON aus, nie Textausgaben.
+CLI-Vertrag [E]: Jedes CLI-Skript der Suite (`tool_ltqpresets/cli/apply.php`, `cli/export.php`, `tool_ltqexport/cli/manifest.php`, `local_ltqconsole/cli/features.php`) unterstützt `--json` und schreibt dann genau ein JSON-Objekt nach `ltq-cli-result` auf stdout: `{"schemaVersion":"1.0.0","command":"...","status":"ok|error","exitCode":0,"runUuid":"...","changes":12,"skipped":0,"messages":[...]}`. Exit-Codes nach ADR-0013 (0 bis 4; Code 4 für ungültige Aufrufe seit der Änderung vom 2026-12-01). Der Operator wertet nur Exit-Code und JSON aus, nie Textausgaben.
 
 ### 8.3 S2 Paketrechte und Limits
 

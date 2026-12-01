@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "1.0.0",
+  "preset": {
+    "id": "youth-protection",
+    "name": "Youth protection",
+    "description": "Safe defaults for sites with minors: messages only within shared courses, profiles visible only after login and only to members of shared courses, of the standard profile fields only the name, e-mail addresses hidden, no guest access, no search engines, private blogs, no external backpacks and no self-registration. Custom profile fields and the profile picture are not covered; their visibility is set per field. Every setting carries its reason.",
+    "version": "1.1.0",
+    "minEngineVersion": "0.1.0",
+    "i18n": {
+      "de": {
+        "name": "Jugendschutz",
+        "description": "Sichere Voreinstellungen für Instanzen mit Minderjährigen: Nachrichten nur innerhalb gemeinsamer Kurse, Profile nur nach Anmeldung und nur für Mitglieder gemeinsamer Kurse, von den Standard-Profilfeldern nur der Name, E-Mail-Adressen verborgen, kein Gastzugang, keine Suchmaschinen, private Blogs, keine externen Backpacks und keine Selbstregistrierung. Eigene Profilfelder und das Profilbild sind nicht erfasst; ihre Sichtbarkeit wird je Feld eingestellt. Jede Einstellung nennt ihre Begründung."
+      }
+    }
+  },
+  "settings": [
+    {
+      "component": "core",
+      "name": "messagingallusers",
+      "value": "0",
+      "reason": {
+        "en": "Learners can only message people of their own courses; people outside these courses cannot be chosen as recipients (US-E19-016 AK1).",
+        "de": "Lernende können nur Personen ihrer eigenen Kurse schreiben; kursfremde Personen sind nicht als Empfänger wählbar (US-E19-016 AK1)."
+      }
+    },
+    {
+      "component": "core",
+      "name": "messagingallowemailoverride",
+      "value": "0",
+      "reason": {
+        "en": "Messages are not forwarded to e-mail addresses that differ from the account.",
+        "de": "Nachrichten werden nicht an E-Mail-Adressen außerhalb des Kontos weitergeleitet."
+      }
+    },
+    {
+      "component": "core",
+      "name": "forceloginforprofiles",
+      "value": "1",
+      "reason": {
+        "en": "Profiles are only visible after login.",
+        "de": "Profile sind nur nach Anmeldung sichtbar."
+      }
+    },
+    {
+      "component": "core",
+      "name": "forceloginforprofileimage",
+      "value": "1",
+      "reason": {
+        "en": "Profile pictures are only delivered after login.",
+        "de": "Profilbilder werden nur nach Anmeldung ausgeliefert."
+      }
+    },
+    {
+      "component": "core",
+      "name": "profilesforenrolledusersonly",
+      "value": "1",
+      "reason": {
+        "en": "Profiles are only visible to people who share a course.",
+        "de": "Profile sind nur für Personen sichtbar, die einen Kurs teilen."
+      }
+    },
+    {
+      "component": "core",
+      "name": "hiddenuserfields",
+      "value": "city,country,description,email,firstaccess,groups,lastaccess,lastip,moodlenetprofile,mycourses,suspended,timezone",
+      "reason": {
+        "en": "Apart from the name no standard profile field of the core is shown to people without special rights (US-E19-016 AK4). Fields that a Moodle version does not offer are left out. Custom profile fields and the profile picture are set per field.",
+        "de": "Außer dem Namen wird Personen ohne besondere Rechte kein Standard-Profilfeld des Kerns angezeigt (US-E19-016 AK4). Felder, die eine Moodle-Version nicht anbietet, werden ausgelassen. Eigene Profilfelder und das Profilbild werden je Feld eingestellt."
+      }
+    },
+    {
+      "component": "core",
+      "name": "defaultpreference_maildisplay",
+      "value": "0",
+      "reason": {
+        "en": "New accounts hide their e-mail address from everyone.",
+        "de": "Neue Konten verbergen ihre E-Mail-Adresse vor allen."
+      }
+    },
+    {
+      "component": "core",
+      "name": "enablegravatar",
+      "value": "0",
+      "reason": {
+        "en": "No profile pictures from an external service.",
+        "de": "Keine Profilbilder von einem externen Dienst."
+      }
+    },
+    {
+      "component": "core",
+      "name": "opentowebcrawlers",
+      "value": "0",
+      "reason": {
+        "en": "Search engines do not index the site.",
+        "de": "Suchmaschinen indexieren die Instanz nicht."
+      }
+    },
+    {
+      "component": "core",
+      "name": "autologinguests",
+      "value": "0",
+      "reason": {
+        "en": "Visitors are not logged in as guests automatically.",
+        "de": "Besucher werden nicht automatisch als Gast angemeldet."
+      }
+    },
+    {
+      "component": "core",
+      "name": "guestloginbutton",
+      "value": "0",
+      "reason": {
+        "en": "The login page offers no guest access.",
+        "de": "Die Anmeldeseite bietet keinen Gastzugang an."
+      }
+    },
+    {
+      "component": "core",
+      "name": "bloglevel",
+      "value": "1",
+      "reason": {
+        "en": "Blog entries are only visible to their authors, so minors do not publish them by accident.",
+        "de": "Blogeinträge sind nur für ihre Verfasser sichtbar, damit Minderjährige sie nicht versehentlich veröffentlichen."
+      }
+    },
+    {
+      "component": "core",
+      "name": "badges_allowexternalbackpack",
+      "value": "0",
+      "reason": {
+        "en": "Badges cannot be shared to external backpacks.",
+        "de": "Badges lassen sich nicht an externe Backpacks weitergeben."
+      }
+    },
+    {
+      "component": "core",
+      "name": "agedigitalconsentverification",
+      "value": "1",
+      "reason": {
+        "en": "If self-registration is switched on later, the age of digital consent is checked (Art. 8 GDPR).",
+        "de": "Wird die Selbstregistrierung später eingeschaltet, wird das Alter der digitalen Einwilligung geprüft (Art. 8 DSGVO)."
+      }
+    },
+    {
+      "component": "core",
+      "name": "registerauth",
+      "value": "",
+      "reason": {
+        "en": "Accounts are created by the school, not by self-registration.",
+        "de": "Konten legt die Schule an, nicht die Selbstregistrierung."
+      }
+    }
+  ]
+}

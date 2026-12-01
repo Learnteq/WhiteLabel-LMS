@@ -61,6 +61,12 @@ jobs:
           - { plugin: local/ltqbuilder, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb }
           - { plugin: local/ltqbuilder, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
           - { plugin: local/ltqbuilder, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb }
+          - { plugin: admin/tool/ltqpresets, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: admin/tool/ltqpresets, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb }
+          - { plugin: admin/tool/ltqpresets, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: admin/tool/ltqpresets, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb }
+          - { plugin: admin/tool/ltqpresets, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: admin/tool/ltqpresets, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb }
     name: ${{ matrix.plugin }} | ${{ matrix.moodle-branch }} | PHP ${{ matrix.php }} | ${{ matrix.database }}
     steps:
       - name: Quelltext auschecken
@@ -85,11 +91,17 @@ jobs:
           echo "NVM_DIR=$HOME/.nvm" >> $GITHUB_ENV
 
       - name: Zusatz-Plugins bereitstellen
-        # local/ltqbuilder läuft auf PostgreSQL mit theme_ltq und local_ltqconsole, auf MariaDB allein
-        # (Nachweis: ohne harte Abhängigkeit installierbar).
+        # local/ltqbuilder und admin/tool/ltqpresets laufen auf PostgreSQL mit theme_ltq und local_ltqconsole (Hell und
+        # Dunkel mit theme_ltq, Theme-Abschnitt der Presets), auf MariaDB allein (Nachweis: ohne harte Abhängigkeit
+        # installierbar).
+        # Der Zielordner heißt <typ>_<name>; für Pfade unter admin/tool ergibt das tool_<name>. moodle-plugin-ci
+        # liest die Komponente aus version.php und installiert jedes Plugin an seinen Platz (admin/tool/<name>).
         run: |
           mkdir -p extra
-          for p in ${{ matrix.extra }}; do cp -r "plugin/moodle/$p" "extra/$(basename "$(dirname "$p")")_$(basename "$p")"; done
+          for p in ${{ matrix.extra }}; do
+            test -f "plugin/moodle/$p/version.php" || { echo "Zusatz-Plugin $p fehlt"; exit 1; }
+            cp -r "plugin/moodle/$p" "extra/$(basename "$(dirname "$p")")_$(basename "$p")"
+          done
           ls extra
       - name: Moodle und Plugin installieren
         run: |
