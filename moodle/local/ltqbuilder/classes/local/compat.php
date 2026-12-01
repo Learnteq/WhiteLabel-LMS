@@ -119,7 +119,12 @@ final class compat {
      * @return bool
      */
     public static function has_theme_brand_colour(): bool {
-        return self::detect('themebrandcolour', fn() => class_exists('\\theme_ltq\\admin\\setting_brandcolour'));
+        return self::detect('themebrandcolour', function (): bool {
+            global $CFG;
+            // The setting extends a class of adminlib; without it the autoloader fails with a fatal error.
+            require_once($CFG->libdir . '/adminlib.php');
+            return class_exists('\\theme_ltq\\admin\\setting_brandcolour');
+        });
     }
 
     /**

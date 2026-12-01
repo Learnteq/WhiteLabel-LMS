@@ -365,6 +365,7 @@
 
 .ltq-testimonial-quote {
     margin: 0;
+    color: inherit;
     padding-inline-start: var(--ltq-space-4, 1rem);
     border-inline-start: 4px solid var(--ltq-color-border-strong, currentcolor);
     font-size: 1.25rem;
