@@ -1062,22 +1062,40 @@ Beispiel `limits` nach Schema `ltq-limits` 1.0:
 
 Endpunkt `admin/tool/ltqmetrics/metrics.php` (bzw. unter `public/` ab 5.1), Abruf nur mit Bearer-Token und nur aus dem Monitoring-Namespace (NetworkPolicy). Werte werden von einem geplanten Task berechnet und im MUC gehalten; der Abruf fragt die Datenbank nicht ab [E].
 
+Änderung 2026-12-01 (Umsetzung in `tool_ltqmetrics` 0.1.0, nach Review Runde 2):
+
+- **Aktualität:** Jeder Sammler hat eine eigene Zwischenspeicherdauer (15 bis 300 Sekunden, aktive Konten eine Stunde). Ist ein Wert abgelaufen, weil der Cron steht, erhebt der Abruf ihn neu, damit der Endpunkt den Stillstand meldet und die KEDA-Skalierung nicht vom Cron abhängt.
+- **Abrufweg:** Der Kern leitet Anfragen, deren Host nicht zu `wwwroot` passt, vor dem Plugin um (303). Prometheus fragt deshalb einen internen Listener des Web-Pods auf einem eigenen Metrik-Port (9180) ab, der nur den Endpunkt bedient, den Host von `wwwroot` setzt und die Server-Variable `LTQMETRICS_LISTENER=1` übergibt. Die NetworkPolicy öffnet nur diesen Port für den Monitoring-Namespace; der öffentliche Server-Block sperrt den Pfad; mit `listeneronly` beantwortet das Plugin nur Anfragen über den Listener.
+- **Token:** je Instanz aus OpenBao (`tokenfile`), bis zu zwei Zeilen für die Rotation (aktuelles und nächstes Token).
+- **Reihenfolge der Antworten:** 404 (aus, kein Token, nicht über den Listener), 403 (Erlaubnisliste), 401 (Token), erst danach 405 und 503.
+- Die vollständige Liste mit Labels und Kardinalität steht im README des Plugins. Die Tabelle unten zeigt den umgesetzten Stand; Ergänzungen gegenüber der ursprünglichen Tabelle sind mit „neu“ markiert.
+
 | Metrik | Typ | Labels | Bedeutung | Stories |
 |---|---|---|---|---|
-| `ltq_build_info` | gauge (1) | `moodle_release`, `suite_version`, `php_version`, `db_type` | Versionsmatrix | US-E23-006 |
-| `ltq_plugin_info` | gauge (1) | `component`, `version` | Inventar je Plugin | US-E23-006, US-E29-002 |
+| `ltq_build_info` | gauge (1) | `moodle_version`, `moodle_release`, `moodle_branch`, `php_version`, `db_type`, `db_version`, `theme`, `suite_version` | Versionsmatrix (Labels ergänzt) | US-E23-006 |
+| `ltq_plugin_info` | gauge (1) | `component`, `version`, `release`, `source` (`suite`, `addon`) | Inventar je Plugin: Plugins der Suite und alle Plugins, die keine Standard-Plugins des Kerns sind; höchstens 200 (`release` und `source` ergänzt) | US-E23-006, US-E29-002 |
+| `ltq_plugin_info_truncated` | gauge | keine | Plugins jenseits der Grenze (neu) | US-E23-006 |
 | `ltq_users_accounts` | gauge | `state` (`active`, `suspended`) | Konten | US-E22-002, US-E22-008 |
-| `ltq_users_active` | gauge | `window` (`1d`, `30d`) | aktive Nutzer | US-E22-008 |
+| `ltq_users_active` | gauge | `window` (`1d`, `7d`, `30d`) | aktive Nutzer, Fenster ab voller Stunde, einmal je Stunde erhoben, Werte unter 5 als 0 (`7d` ergänzt) | US-E22-008 |
 | `ltq_courses` | gauge | `visible` | Kurse | US-E22-002 |
-| `ltq_cron_last_success_timestamp_seconds` | gauge | keine | letzter erfolgreicher Cron-Lauf | US-E23-001 |
-| `ltq_adhoc_queue_length` | gauge | `component` | wartende Ad-hoc-Tasks | US-E23-010 |
+| `ltq_cron_last_start_timestamp_seconds` | gauge | keine | letzter Start des Crons (neu) | US-E23-001 |
+| `ltq_cron_last_success_timestamp_seconds` | gauge | keine | letzter erfolgreicher Abschluss einer geplanten Aufgabe | US-E23-001 |
+| `ltq_cron_last_success_age_seconds` | gauge | keine | Alter dieses Abschlusses, -1 wenn nie (neu) | US-E23-001 |
+| `ltq_scheduled_task_failures` | gauge | keine | geplante Aufgaben mit Fehler im letzten Lauf (neu) | US-E23-001 |
+| `ltq_task_failures` | gauge | `component` | dasselbe je Komponente (geplante Aufgaben) | US-E23-001 |
+| `ltq_adhoc_queue_length` | gauge | keine | wartende Ad-hoc-Tasks gesamt (Label `component` in eigene Familie verschoben) | US-E23-010 |
+| `ltq_adhoc_queue_length_by_component` | gauge | `component` | wartende Ad-hoc-Tasks je Komponente, höchstens 50 (neu) | US-E23-010 |
 | `ltq_adhoc_oldest_age_seconds` | gauge | keine | Alter der ältesten Aufgabe | US-E23-010 |
-| `ltq_task_failures` | gauge | `component` | Tasks mit Fehlerzähler größer 0 | US-E23-001 |
-| `ltq_feature_enabled` | gauge | `feature` | Instanzwert der Flags | US-E22-001 |
-| `ltq_limit_usage_ratio` | gauge | `limit` | Auslastung je Limit | US-E22-002 |
-| `ltq_exam_reserved_participants` | gauge | `window_start` (Stunde) | angemeldete Prüfungsteilnehmende der nächsten 7 Tage | US-E23-014 |
+| `ltq_adhoc_failed`, `ltq_adhoc_running`, `ltq_adhoc_scheduled` | gauge | keine | fehlgeschlagene, laufende, später geplante Ad-hoc-Tasks (neu) | US-E23-010 |
+| `ltq_maintenance_mode` | gauge | `mode` (`web`, `cli`) | Wartungsmodus (neu) | US-E23-001 |
+| `ltq_upgrade_pending` | gauge | keine | Code neuer als Datenbank (neu) | US-E23-006 |
+| `ltq_feature_enabled` | gauge | `feature` | Instanzwert der Flags (nur mit `local_ltqconsole`) | US-E22-001 |
+| `ltq_limit_usage_ratio` | gauge | `limit` | Auslastung je Limit, nur von `local_ltqplatform` über den Hook `metrics_collection` | US-E22-002 |
+| `ltq_exam_reserved_participants` | gauge | `window_start` (Stunde) | angemeldete Prüfungsteilnehmende der nächsten 7 Tage, nur von `local_ltqplatform` über den Hook | US-E23-014 |
+| `ltq_metrics_collector_up`, `ltq_metrics_collector_duration_seconds`, `ltq_metrics_collected_timestamp_seconds`, `ltq_metrics_rejected_samples` | gauge | `collector` | Zustand der Sammler des Endpunkts (neu) | US-E23-001 |
+| `ltq_metrics_auth_failures_total` | counter | `reason` (`address`, `token`) | abgewiesene Abrufe (neu) | US-E23-001 |
 
-Labels enthalten nie Namen, E-Mail-Adressen, Nutzer-IDs, Kurs- oder Testnamen (US-E23-001 AK4, 05 Abschnitt 9.4).
+Labels enthalten nie Namen, E-Mail-Adressen, Nutzer-IDs, Kurs- oder Testnamen (US-E23-001 AK4, 05 Abschnitt 9.4). Der Hook `metrics_collection` weist Label-Namen ab, die auf Personen oder einzelne Datensätze zeigen, auch als Teil längerer Namen, sowie Label-Werte mit Leerraum, `@`, IP-Adressen oder numerischen Kennungen.
 
 ### 8.5 S4 Kapazitäts-API
 

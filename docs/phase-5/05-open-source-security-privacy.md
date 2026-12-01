@@ -587,7 +587,7 @@ flowchart LR
 | M7 | D | Lastspitze einer Instanz verdrängt andere | 3 x 2 | Quoten, LimitRanges, HPA, Reservepool für Prüfungen (ADR-0009, US-E23-010, US-E23-014) | mittel |
 | M8 | E | Operator-Konto mit Cluster-Admin-Rechten wird missbraucht | 1 x 3 | Rollen je Namespace, nur benötigte Ressourcen, Break-Glass mit Vier-Augen-Prinzip und Protokoll | niedrig |
 | M9 | R | Unklar, wer in einer Instanz administrative Eingriffe vorgenommen hat | 2 x 2 | Kubernetes-Audit-Log, Git-Historie, persönliche Konten, Security-Log in der Instanz | niedrig |
-| M10 | I | `tool_ltqmetrics` von außen erreichbar | 2 x 2 | nur intern, Token, NetworkPolicy auf den Metrik-Port, keine Personendaten | niedrig |
+| M10 | I | `tool_ltqmetrics` von außen erreichbar | 2 x 2 | nur intern über einen eigenen Metrik-Port des Web-Pods (interner Listener, Einstellung `listeneronly`), Sperre des Pfads im öffentlichen Server-Block, NetworkPolicy auf den Metrik-Port, Token je Instanz, keine Personendaten (aktive Konten stündlich, ab fünf Konten); Stand 2026-12-01, README von `tool_ltqmetrics` | niedrig |
 | M11 | T | Gemeinsamer Mail-Relay versendet im Namen fremder Kunden | 2 x 2 | Absender je Instanz festgelegt, DKIM je Domain (US-E24-005) | niedrig |
 | M12 | I | Geteilter BigBlueButton-Pool liefert Aufzeichnungen an fremde Instanz | 1 x 3 | Geheimnis je Instanz (A-5.S11), Aufzeichnungen je Instanz im eigenen Bucket | mittel (bis Spike) |
 | M13 | E | Kunden-Admin installiert Code über Plugin-Upload | 2 x 3 | `disableupdateautodeploy` [F], schreibgeschütztes Code-Dateisystem (A-5.S03) | niedrig |

@@ -67,6 +67,12 @@ jobs:
           - { plugin: admin/tool/ltqpresets, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb }
           - { plugin: admin/tool/ltqpresets, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
           - { plugin: admin/tool/ltqpresets, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb }
+          - { plugin: admin/tool/ltqmetrics, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: admin/tool/ltqmetrics, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb }
+          - { plugin: admin/tool/ltqmetrics, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: admin/tool/ltqmetrics, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb }
+          - { plugin: admin/tool/ltqmetrics, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: admin/tool/ltqmetrics, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb }
     name: ${{ matrix.plugin }} | ${{ matrix.moodle-branch }} | PHP ${{ matrix.php }} | ${{ matrix.database }}
     steps:
       - name: Quelltext auschecken
@@ -91,9 +97,9 @@ jobs:
           echo "NVM_DIR=$HOME/.nvm" >> $GITHUB_ENV
 
       - name: Zusatz-Plugins bereitstellen
-        # local/ltqbuilder und admin/tool/ltqpresets laufen auf PostgreSQL mit theme_ltq und local_ltqconsole (Hell und
-        # Dunkel mit theme_ltq, Theme-Abschnitt der Presets), auf MariaDB allein (Nachweis: ohne harte Abhängigkeit
-        # installierbar).
+        # local/ltqbuilder, admin/tool/ltqpresets und admin/tool/ltqmetrics laufen auf PostgreSQL mit theme_ltq und
+        # local_ltqconsole (Hell und Dunkel mit theme_ltq, Theme-Abschnitt der Presets, Flag-Metrik), auf MariaDB allein
+        # (Nachweis: ohne harte Abhängigkeit installierbar, Metriken ohne Konsole).
         # Der Zielordner heißt <typ>_<name>; für Pfade unter admin/tool ergibt das tool_<name>. moodle-plugin-ci
         # liest die Komponente aus version.php und installiert jedes Plugin an seinen Platz (admin/tool/<name>).
         run: |
