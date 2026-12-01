@@ -107,6 +107,11 @@ final class external_test extends \externallib_advanced_testcase {
         $this->assertSame('head', $hero['category']);
         $this->assertSame('object', json_decode($hero['schema'], true)['type']);
         $this->assertContains('R06', $hero['rules']);
+        $this->assertSame([], $hero['provides']);
+        $login = $result['types'][array_search('loginform', $names)];
+        $this->assertSame(['loginform'], $login['provides'], 'The editor keeps the mandatory login block (R10).');
+        $faq = $result['types'][array_search('faq', $names)];
+        $this->assertSame(get_string('prop:faq/items', 'local_ltqbuilder'), json_decode($faq['labels'], true)['prop:items']);
     }
 
     public function test_get_page(): void {
@@ -316,7 +321,7 @@ final class external_test extends \externallib_advanced_testcase {
         global $CFG;
         $functions = [];
         require($CFG->dirroot . '/local/ltqbuilder/db/services.php');
-        $this->assertCount(9, $functions);
+        $this->assertCount(12, $functions);
         foreach ($functions as $name => $function) {
             $this->assertTrue($function['ajax'], $name);
             $this->assertStringStartsWith('local/ltqbuilder:', $function['capabilities']);

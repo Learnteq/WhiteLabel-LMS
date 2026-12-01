@@ -41,16 +41,32 @@ final class preview_token {
      * @param int $revisionid Revision id.
      * @param int $userid User who asked for the preview.
      * @param int|null $now Current time.
+     * @param string $draft Key of an unsaved document stored by preview_document, empty to show the revision.
+     * @param string $viewas Viewer the preview shows the page for: empty or guest, loggedin, or role:shortname.
      * @return string
      */
-    public static function create(int $pageid, int $revisionid, int $userid, ?int $now = null): string {
-        $payload = self::encode(json_encode([
+    public static function create(
+        int $pageid,
+        int $revisionid,
+        int $userid,
+        ?int $now = null,
+        string $draft = '',
+        string $viewas = ''
+    ): string {
+        $data = [
             'p' => $pageid,
             'r' => $revisionid,
             'u' => $userid,
             'e' => ($now ?? time()) + self::LIFETIME,
             'n' => random_string(8),
-        ]));
+        ];
+        if ($draft !== '') {
+            $data['d'] = $draft;
+        }
+        if ($viewas !== '' && $viewas !== 'guest') {
+            $data['v'] = $viewas;
+        }
+        $payload = self::encode(json_encode($data));
         return $payload . '.' . self::sign($payload);
     }
 
@@ -59,7 +75,8 @@ final class preview_token {
      *
      * @param string $token Token.
      * @param int|null $now Current time.
-     * @return array|null Keys page, revision, user, expires; null if the token is invalid or expired.
+     * @return array|null Keys page, revision, user, expires, and only if set draft (key of an unsaved document) and
+     *     viewas (loggedin or role:shortname); null if the token is invalid or expired.
      */
     public static function verify(string $token, ?int $now = null): ?array {
         if (!preg_match('/^([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/', $token, $m)) {
@@ -75,8 +92,15 @@ final class preview_token {
         if ((int) $data['e'] < ($now ?? time())) {
             return null;
         }
-        return ['page' => (int) $data['p'], 'revision' => (int) $data['r'], 'user' => (int) $data['u'],
+        $payload = ['page' => (int) $data['p'], 'revision' => (int) $data['r'], 'user' => (int) $data['u'],
             'expires' => (int) $data['e']];
+        if (isset($data['d']) && is_string($data['d'])) {
+            $payload['draft'] = $data['d'];
+        }
+        if (isset($data['v']) && is_string($data['v'])) {
+            $payload['viewas'] = $data['v'];
+        }
+        return $payload;
     }
 
     /**

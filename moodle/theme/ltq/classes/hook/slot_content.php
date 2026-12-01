@@ -39,8 +39,15 @@ final class slot_content {
     /** @var string Slot on the site front page, above the core front page content. */
     public const FRONTPAGE = 'frontpage';
 
-    /** @var string Slot on the login page, prepared for a later increment. */
+    /** @var string Slot on the login page; the output of the core (login form) is placed at CORE_MARKER. */
     public const LOGIN = 'login';
+
+    /**
+     * @var string Marker in the content of the slot login where the theme places the output of the core: the login
+     *     form with identity providers and messages. The core form is never replaced. Without the marker the content
+     *     is placed before the output of the core.
+     */
+    public const CORE_MARKER = '<!--ltq-slot:core-->';
 
     /** @var string[] Known slot names. */
     public const SLOTS = [self::FRONTPAGE, self::LOGIN];

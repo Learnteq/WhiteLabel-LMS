@@ -116,7 +116,7 @@ Ergebnis QA [F]: `07-builder.html` und `07-builder-vorschau.html` je 10 Läufe, 
 | Editor | Eigenbau auf der reaktiven Bibliothek des Kerns (`core/reactive`, ab 5.0), sortierbare Listen, modale Formulare; Budget 80 KB initial |
 | Rechte | `local/ltqbuilder:edit`, `:publish`, `:managetemplates`; ohne `:publish` kein Button und Webservice-Abweisung |
 | Revisionen | unveränderlich, Wiederherstellen erzeugt neue Revision, Ereignis im Log; Aufbewahrung 50, veröffentlichte 90 Tage |
-| Neue Blocktypen | Hook `local_ltqbuilder\hook\block_types`; der Builder kennt keine optionalen Pakete (ADR-0004, ADR-0016) |
+| Neue Blocktypen | Hook `local_ltqbuilder\hook\block_registration`; der Builder kennt keine optionalen Pakete (ADR-0004, ADR-0016) |
 | Kern-Templates | keine Overrides T01 bis T22 im Editor; die Startseite selbst nutzt T01 (Kopfleiste), T03 (Fuß), T18 (Kurskarten im Block B06) |
 | ab 5.3 | Primärnavigation der Startseite rendert der Kern in React; Gestaltung über Tokens und `primary_extend` (OP-5.FP01). React-Renderables werden für den Editor erst für 6.0 neu bewertet (ADR-0015, Alternative b) |
 

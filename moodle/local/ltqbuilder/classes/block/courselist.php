@@ -162,7 +162,10 @@ class courselist extends base {
     public function export_for_template(\stdClass $props, render_context $context): array {
         [$level, $itemlevel] = self::levels($props);
         $items = [];
-        foreach (self::visible_courses($props) as $course) {
+        if ($context->sample !== null) {
+            $items = $context->sample->courses($props);
+        }
+        foreach ($context->sample !== null ? [] : self::visible_courses($props) as $course) {
             $coursecontext = \context_course::instance($course->id);
             $summary = '';
             if (!empty($props->showsummary) && trim((string) $course->summary) !== '') {

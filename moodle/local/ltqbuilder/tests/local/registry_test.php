@@ -48,7 +48,10 @@ final class registry_test extends \advanced_testcase {
     public function test_builder_types_without_other_plugins(): void {
         $this->use_hooks(null);
         $names = array_keys(registry::get_types());
-        $this->assertEqualsCanonicalizing(['hero', 'heading', 'text', 'image', 'button', 'cardgrid', 'courselist'], $names);
+        $this->assertEqualsCanonicalizing([
+            'hero', 'heading', 'text', 'image', 'button', 'cardgrid', 'courselist',
+            'imagetext', 'categorytiles', 'faq', 'testimonial', 'stats', 'video', 'events', 'logos', 'contact', 'loginform',
+        ], $names, 'The 16 block types of the MVP plus the heading block (Phase 5 section 6).');
         $this->assertSame('hero', $names[0], 'Types are sorted by category, head first.');
         foreach (registry::get_types() as $type) {
             $this->assertSame('local_ltqbuilder', $type->get_component());
@@ -82,7 +85,7 @@ final class registry_test extends \advanced_testcase {
 
     public function test_failing_callback_keeps_other_types(): void {
         $this->use_hooks('hooks_broken.php');
-        $this->assertCount(8, registry::get_types());
+        $this->assertCount(18, registry::get_types());
         $this->assertDebuggingCalled();
         $this->assertNotNull(registry::get('hero'));
     }

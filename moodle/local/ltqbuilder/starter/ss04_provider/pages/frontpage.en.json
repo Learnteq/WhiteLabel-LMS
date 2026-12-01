@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "title": "Training that moves you forward",
+    "description": "Front page of the starter site course provider",
+    "lang": "en",
+    "headingStart": 2,
+    "provenance": "starter"
+  },
+  "sections": [
+    {
+      "id": "a4f390ac-350e-490e-ae91-a80be18674d0",
+      "label": "Campaign",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "none",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "48038171-e486-408f-9093-360c1179c3b3",
+              "type": "hero",
+              "version": 1,
+              "props": {
+                "heading": "Summer academy 2027: book your place now",
+                "text": "Compact courses in project management, office skills and communication, online and on site.",
+                "image": {
+                  "file": "ss04-provider-hero.png",
+                  "decorative": true
+                },
+                "overlay": "surface",
+                "actions": [
+                  {
+                    "label": "View all courses",
+                    "url": "/course/index.php",
+                    "variant": "primary"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2be01d57-bc79-4efd-9e8c-330ead7462b5",
+      "label": "Courses by topic",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "3aeff977-29da-4c95-bc44-fb87b3475b6a",
+              "type": "courselist",
+              "version": 1,
+              "props": {
+                "heading": "Courses by topic",
+                "level": 2,
+                "source": "category",
+                "categoryid": "@category:topics",
+                "recursive": true,
+                "limit": 6,
+                "showsummary": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a7b1853d-c2f6-4dc8-8e1c-5f08568571bb",
+      "label": "Dates and voices",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface-alt",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 6,
+          "blocks": [
+            {
+              "id": "34f27b6f-0ecb-42f7-8c6c-33d0e582c99f",
+              "type": "events",
+              "version": 1,
+              "props": {
+                "heading": "Next dates",
+                "level": 2,
+                "source": "site",
+                "days": 60,
+                "limit": 4
+              }
+            }
+          ]
+        },
+        {
+          "span": 6,
+          "blocks": [
+            {
+              "id": "7731ab32-f813-4bd8-a429-d29541b822ca",
+              "type": "testimonial",
+              "version": 1,
+              "props": {
+                "quote": "The course was practical, and I used what I learnt in my project the next day.",
+                "name": "Sam Example",
+                "role": "Participant, project management basics"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5e3ad6b5-e90c-4ab4-9332-0e03f3802ac8",
+      "label": "Quality",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "6319aab4-3f95-4bf7-bb3d-c36285f47e38",
+              "type": "logos",
+              "version": 1,
+              "props": {
+                "heading": "Certified quality",
+                "level": 2,
+                "items": [
+                  {
+                    "image": {
+                      "file": "ss04-provider-seal-quality.png",
+                      "decorative": false,
+                      "alt": "Example quality seal"
+                    }
+                  },
+                  {
+                    "image": {
+                      "file": "ss04-provider-seal-education.png",
+                      "decorative": false,
+                      "alt": "Example training seal"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2010d34d-6e41-4c6f-8227-316716de3258",
+      "label": "Registration",
+      "landmark": true,
+      "layout": "narrow",
+      "background": "brand",
+      "spacing": "l",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "ba044c74-fb7b-4fb4-bf2d-500c7b540190",
+              "type": "heading",
+              "version": 1,
+              "props": {
+                "text": "Ready for the next step?",
+                "level": 2
+              }
+            },
+            {
+              "id": "9cd5649b-fcf5-464d-9552-6f6d60b88c1b",
+              "type": "button",
+              "version": 2,
+              "props": {
+                "label": "Register now and book a course",
+                "url": "/login/signup.php",
+                "variant": "secondary"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -13,13 +13,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+
 /**
  * Host side of the builder preview (ADR-0015 decisions 7 and 8, requirement N5).
  *
  * The preview runs in an iframe with sandbox="allow-scripts" and without allow-same-origin, so its document has an
  * opaque origin and messages from it arrive with the origin "null". A message is accepted only if it comes from the
- * window of this iframe and carries the token of the preview address. The host sets the height of the iframe with
- * its height attribute and passes the colour mode of the page to the preview.
+ * window of this iframe and carries the token of the current preview address. The host sets the height of the
+ * iframe with its height attribute and passes colour mode, writing direction and the selected block to the preview.
  *
  * @module     local_ltqbuilder/preview_host
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -54,40 +55,66 @@ const hostMode = () => (document.documentElement.getAttribute('data-bs-theme') =
  * Connect one preview iframe.
  *
  * @param {HTMLIFrameElement} frame The iframe.
+ * @param {Object} [options] Keys mode, dir, selected (initial values) and onSelect, onReady (callbacks).
+ * @returns {Object} Controller with set(values) to change mode, dir or selected.
  */
-const connect = (frame) => {
-    const token = tokenOf(frame);
-    if (!token) {
-        return;
-    }
+export const connect = (frame, options = {}) => {
+    const values = {mode: options.mode || hostMode(), dir: options.dir || '', selected: options.selected || ''};
     const send = (message) => {
-        // The target origin must be "*" because the sandboxed document has an opaque origin.
-        frame.contentWindow.postMessage(Object.assign({token: token}, message), '*');
+        const token = tokenOf(frame);
+        if (token && frame.contentWindow) {
+            // The target origin must be "*" because the sandboxed document has an opaque origin.
+            frame.contentWindow.postMessage(Object.assign({token: token}, message), '*');
+        }
+    };
+    const sendAll = () => {
+        send({type: PREFIX + 'mode', mode: values.mode});
+        if (values.dir) {
+            send({type: PREFIX + 'dir', dir: values.dir});
+        }
+        if (values.selected) {
+            send({type: PREFIX + 'select', id: values.selected});
+        }
     };
     window.addEventListener('message', (event) => {
         if (event.source !== frame.contentWindow || event.origin !== 'null') {
             return;
         }
         const data = event.data;
-        if (!data || typeof data !== 'object' || data.token !== token || typeof data.type !== 'string') {
+        const token = tokenOf(frame);
+        if (!data || typeof data !== 'object' || !token || data.token !== token || typeof data.type !== 'string') {
             return;
         }
         if (data.type === PREFIX + 'ready') {
-            send({type: PREFIX + 'mode', mode: hostMode()});
+            sendAll();
+            if (options.onReady) {
+                options.onReady();
+            }
         }
         if ((data.type === PREFIX + 'ready' || data.type === PREFIX + 'height') && Number.isFinite(data.height)) {
             frame.height = String(Math.min(Math.max(Math.round(data.height), 200), 20000));
         }
+        if (data.type === PREFIX + 'select' && typeof data.id === 'string' && options.onSelect) {
+            options.onSelect(data.id);
+        }
     });
-    const observer = new MutationObserver(() => send({type: PREFIX + 'mode', mode: hostMode()}));
-    observer.observe(document.documentElement, {attributes: true, attributeFilter: ['data-bs-theme']});
+    return {
+        set: (changes) => {
+            Object.assign(values, changes);
+            sendAll();
+        },
+    };
 };
 
 /**
- * Initialise all preview iframes that match a selector.
+ * Initialise all preview iframes that match a selector; they follow the colour mode of the host page.
  *
  * @param {string} selector CSS selector of the iframes.
  */
 export const init = (selector) => {
-    document.querySelectorAll(selector).forEach((frame) => connect(frame));
+    document.querySelectorAll(selector).forEach((frame) => {
+        const preview = connect(frame);
+        const observer = new MutationObserver(() => preview.set({mode: hostMode()}));
+        observer.observe(document.documentElement, {attributes: true, attributeFilter: ['data-bs-theme']});
+    });
 };

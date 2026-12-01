@@ -37,7 +37,8 @@
     * revisionid Checked revision, sent with the publication.
     * actionurl Form target.
     * sesskey Session key.
-    * editurl Address of the document editor, empty without permission.
+    * editorurl Address of the visual editor.
+    * editurl Address of the JSON editing (expert view), empty without permission.
     * revisionsurl Address of the revisions.
     * previewurl Address of the preview, empty if none.
     * previewtitle Title of the preview iframe.
@@ -58,6 +59,7 @@
         "revisionid": 12,
         "actionurl": "https://example.org/local/ltqbuilder/view.php?id=1",
         "sesskey": "abc123",
+        "editorurl": "https://example.org/local/ltqbuilder/editor.php?id=1",
         "editurl": "https://example.org/local/ltqbuilder/edit.php?id=1",
         "revisionsurl": "https://example.org/local/ltqbuilder/revisions.php?id=1",
         "previewurl": "https://example.org/local/ltqbuilder/preview.php?token=abc",
@@ -68,6 +70,7 @@
     <p><strong>{{#str}}status, local_ltqbuilder{{/str}}:</strong> <span id="ltq-page-status">{{status}}</span>{{#published}} <span class="ltq-published">{{published}}</span>{{/published}}</p>
     {{#locked}}<p class="alert alert-info" id="ltq-lock-notice">{{locked}}</p>{{/locked}}
     <ul class="list-inline">
+        <li class="list-inline-item"><a href="{{editorurl}}" class="btn btn-primary">{{#str}}openeditor, local_ltqbuilder{{/str}}</a></li>
         {{#editurl}}<li class="list-inline-item"><a href="{{editurl}}">{{#str}}editdocument, local_ltqbuilder{{/str}}</a></li>{{/editurl}}
         <li class="list-inline-item"><a href="{{revisionsurl}}">{{#str}}revisions, local_ltqbuilder{{/str}}</a></li>
     </ul>

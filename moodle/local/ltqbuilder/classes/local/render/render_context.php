@@ -17,6 +17,7 @@
 namespace local_ltqbuilder\local\render;
 
 use local_ltqbuilder\local\media;
+use local_ltqbuilder\local\starter\sample;
 
 /**
  * Values a block type needs while it exports its template context.
@@ -35,6 +36,8 @@ final class render_context {
      * @param string $lang Language of the page.
      * @param media $media Media of the page.
      * @param bool $preview Whether the page is rendered as preview of an unpublished revision.
+     * @param sample|null $sample Example data of a starter site package; data blocks then show it instead of the data
+     *     of the site (preview of a starter site before installation, US-E12-011).
      */
     public function __construct(
         /** @var \context Context of the page. */
@@ -49,6 +52,8 @@ final class render_context {
         public readonly media $media,
         /** @var bool Whether this is a preview. */
         public readonly bool $preview = false,
+        /** @var sample|null Example data of a starter site package. */
+        public readonly ?sample $sample = null,
     ) {
     }
 }

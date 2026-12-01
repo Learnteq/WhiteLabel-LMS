@@ -28,7 +28,7 @@ theme/ltq/
     admin/                            Einstellungen mit Prüfung (Markenfarbe, Logo-Alternativtext, SCSS)
     form/colourmode_form.php          Seite „Darstellung“ in den Einstellungen der Person
     output/core_renderer.php          der eine Renderer des Themes, gibt die Slots aus
-    hook/slot_content.php             Hook für Slots (frontpage wirksam, login vorbereitet)
+    hook/slot_content.php             Hook für Slots (frontpage und login)
     api/palette.php                   öffentlicher Lesezugriff auf die Farb-Tokens inklusive Markenfarbe
     privacy/provider.php              Nutzerpräferenz Farbmodus
   cli/build_tokens.php                übernimmt die Design-Tokens und erzeugt scss/ltq/_tokens.scss und _bridge-mds.scss
@@ -111,7 +111,7 @@ Das Theme stellt Slots über den eigenen Hook `\theme_ltq\hook\slot_content` ber
 | Slot | Ort | Stand |
 |---|---|---|
 | `frontpage` | Hauptbereich der Startseite (`pagelayout` `frontpage`), vor der Kernausgabe, im Element mit `role="main"` | wirksam ab 0.1.1, genutzt von `local_ltqbuilder` |
-| `login` | Login-Seite | vorbereitet (Konstante und Hook-Wert), wird noch nicht ausgelöst |
+| `login` | Login-Seite (nur Seitentyp `login-index`; Registrierung, Passwort vergessen, MFA und andere Seiten mit dem Layout `login` bleiben unverändert) | ab 0.1.2: Inhalt um die Kernausgabe herum, das Kern-Formular erscheint unverändert an `slot_content::CORE_MARKER`, ohne Marke vor der Kernausgabe |
 
 Ohne Rückruf oder ohne Inhalt bleibt die Kernausgabe unverändert. Ein fehlerhafter Rückruf leert nur den Slot und erzeugt eine Debug-Meldung. Die Ausgabe erfolgt im Renderer (`core_renderer::main_content()`), kein Kern-Template wird dafür überschrieben; der Vertragstest prüft, dass der Kern den Hauptbereich weiter als `<div role="main">` liefert.
 

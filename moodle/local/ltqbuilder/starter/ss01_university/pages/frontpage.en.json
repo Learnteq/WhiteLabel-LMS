@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "title": "University learning platform",
+    "description": "Front page of the starter site university",
+    "lang": "en",
+    "headingStart": 2,
+    "provenance": "starter"
+  },
+  "sections": [
+    {
+      "id": "3bae1192-cc09-4fd5-b5e1-6d56a2effae8",
+      "label": "Welcome",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "10b4e74f-2272-4ea2-946e-6816dde145e2",
+              "type": "hero",
+              "version": 1,
+              "props": {
+                "heading": "University learning platform",
+                "text": "Winter semester 2026/27: the introduction days start in two weeks. Find your courses, dates and help here.",
+                "tone": "brand-subtle",
+                "actions": [
+                  {
+                    "label": "Open the course catalogue",
+                    "url": "/course/index.php",
+                    "variant": "primary"
+                  },
+                  {
+                    "label": "Go to my courses",
+                    "url": "/my/courses.php",
+                    "variant": "secondary"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ae240d86-bd7d-4845-8fd5-03135fd5205d",
+      "label": "Faculties",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "94f2ef57-6440-4019-ae51-1181517bdbb1",
+              "type": "categorytiles",
+              "version": 1,
+              "props": {
+                "heading": "Faculties",
+                "level": 2,
+                "source": "children",
+                "parentid": "@category:faculties",
+                "showcount": true,
+                "showdescription": true,
+                "columns": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "84f16714-c7d5-4651-b58b-96450a80afa9",
+      "label": "Dates and start of studies",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 6,
+          "blocks": [
+            {
+              "id": "c90d234c-3f7f-4ae2-a6c1-299f4454a296",
+              "type": "events",
+              "version": 1,
+              "props": {
+                "heading": "Dates",
+                "level": 2,
+                "source": "site",
+                "days": 60,
+                "limit": 5
+              }
+            }
+          ]
+        },
+        {
+          "span": 6,
+          "blocks": [
+            {
+              "id": "b0b7ec95-b068-4724-909b-63df2b231bc4",
+              "type": "faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions about the start of your studies",
+                "level": 2,
+                "openfirst": true,
+                "items": [
+                  {
+                    "question": "How do I log in?",
+                    "answer": "Log in with your university account. You receive the access data with your enrolment."
+                  },
+                  {
+                    "question": "Where do I find my courses?",
+                    "answer": "My courses lists every course you are enrolled in. You find further courses in the course catalogue."
+                  },
+                  {
+                    "question": "How do I enrol in a course?",
+                    "answer": "Open the course in the course catalogue and choose Enrol me. Some courses need an enrolment key from the teacher."
+                  },
+                  {
+                    "question": "Who helps with technical questions?",
+                    "answer": "The student service helps by e-mail and telephone.\n\nYou find the contact details at the end of this page."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c956eacb-1a9e-4ec3-beb2-bb6208c1c500",
+      "label": "Study digitally",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface-alt",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "60d0e2b6-c7c3-4071-b81d-288d741e3ec1",
+              "type": "imagetext",
+              "version": 1,
+              "props": {
+                "heading": "Study digitally",
+                "level": 2,
+                "html": "<p>Scripts, exercise sheets and recordings are in one place. You hand in assignments and receive feedback in the course.</p><ul><li>Material available at any time</li><li>Submissions with confirmation of receipt</li><li>Dates in your personal calendar</li></ul>",
+                "image": {
+                  "file": "ss01-university-illustration.png",
+                  "decorative": false,
+                  "alt": "Bookshelf in the colours of the university"
+                },
+                "imageside": "end",
+                "ratio": "auto"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "34fc5337-cba8-4b76-8feb-a02aa4fea0bf",
+      "label": "Contact",
+      "landmark": true,
+      "layout": "narrow",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "8b6b7735-205f-44ea-853f-0d2f461883bf",
+              "type": "contact",
+              "version": 1,
+              "props": {
+                "heading": "Student service",
+                "level": 2,
+                "name": "Student service",
+                "address": "Main building, room 0.12\nExample street 1\n12345 Example town",
+                "phone": "+49 30 1234567",
+                "email": "service@hochschule.example",
+                "hours": "Monday to Friday, 9 am to 4 pm"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

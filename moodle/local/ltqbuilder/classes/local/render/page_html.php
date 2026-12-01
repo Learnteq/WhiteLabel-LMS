@@ -23,6 +23,7 @@ use local_ltqbuilder\local\page_manager;
 use local_ltqbuilder\local\registry;
 use local_ltqbuilder\local\richtext;
 use local_ltqbuilder\local\schema\validator;
+use local_ltqbuilder\local\starter\sample;
 use local_ltqbuilder\persistent\page;
 use local_ltqbuilder\persistent\revision;
 
@@ -78,26 +79,82 @@ final class page_html {
      * @param page $page Page.
      * @param revision $revision Revision.
      * @param string|null $previewtoken Token of a preview; previews are never cached.
+     * @param array|null $viewer Viewer of a preview (keys loggedin and roles, see preview_document::viewer()), null for
+     *     the current person.
      * @return string HTML.
      */
-    public static function render(page $page, revision $revision, ?string $previewtoken = null): string {
+    public static function render(page $page, revision $revision, ?string $previewtoken = null, ?array $viewer = null): string {
         try {
             $doc = page_manager::load_document($revision);
         } catch (\Throwable $e) {
             debugging('Builder page ' . $page->get('id') . ' could not be read: ' . $e->getMessage(), DEBUG_DEVELOPER);
             return '';
         }
-        $variant = self::variant($doc, $page->get_context());
+        $roles = $viewer !== null ? self::named_roles($doc, $viewer['roles']) : self::viewer_roles($doc, $page->get_context());
+        $variant = self::variant_of($viewer !== null ? !empty($viewer['loggedin']) : isloggedin() && !isguestuser(), $roles);
         $cache = \cache::make('local_ltqbuilder', 'rendered');
         $key = self::cache_key($page, $revision, current_language(), $variant);
         $entry = $previewtoken === null ? $cache->get($key) : false;
         if ($entry === false) {
-            $entry = self::render_static($page, $doc, $variant, $previewtoken, self::unchecked_blocks($revision));
+            $entry = self::render_static($page, $doc, $variant, $roles, $previewtoken, self::unchecked_blocks($revision));
             if ($previewtoken === null) {
                 $cache->set($key, $entry);
             }
         }
         return self::complete($page, $doc, $entry, $previewtoken);
+    }
+
+    /**
+     * Render an unsaved document of the editor for the preview (US-E13-010 AK1). Never cached.
+     *
+     * @param page $page Page.
+     * @param \stdClass $doc Prepared document (validated and cleaned).
+     * @param string $previewtoken Token of the preview.
+     * @param array $viewer Viewer with keys loggedin and roles.
+     * @return string HTML.
+     */
+    public static function render_document(page $page, \stdClass $doc, string $previewtoken, array $viewer): string {
+        try {
+            $doc = document::copy($doc);
+            document::migrate($doc);
+        } catch (\Throwable $e) {
+            return '';
+        }
+        $roles = self::named_roles($doc, $viewer['roles'] ?? []);
+        $variant = self::variant_of(!empty($viewer['loggedin']), $roles);
+        $entry = self::render_static($page, $doc, $variant, $roles, $previewtoken);
+        return self::complete($page, $doc, $entry, $previewtoken);
+    }
+
+    /**
+     * Render a document of a starter site package for the preview before installation (US-E12-011).
+     *
+     * Media come from the package and data blocks show the example data of the package, so nothing of the site is
+     * read or created. All blocks are rendered as for a guest; block modules are not loaded.
+     *
+     * @param \stdClass $doc Document with preview ids, validated.
+     * @param media $media Media of the package.
+     * @param sample $sample Example data of the package.
+     * @return string HTML.
+     */
+    public static function render_package(\stdClass $doc, media $media, sample $sample): string {
+        $doc = document::copy($doc);
+        document::migrate($doc);
+        $context = new render_context(
+            \context_system::instance(),
+            0,
+            (int) ($doc->meta->headingStart ?? 1),
+            (string) $doc->meta->lang,
+            $media,
+            true,
+            $sample,
+        );
+        $entry = self::render_sections($doc, $context, document::uuid(), 'g', [], []);
+        $replace = [];
+        foreach ($entry['dynamic'] as $placeholder => $json) {
+            $replace[$placeholder] = self::guard(self::render_block(json_decode($json), $context));
+        }
+        return strtr($entry['html'], $replace);
     }
 
     /**
@@ -148,9 +205,38 @@ final class page_html {
      * @return string Short alphanumeric key.
      */
     public static function variant(\stdClass $doc, \context $context): string {
-        $audience = isloggedin() && !isguestuser() ? 'u' : 'g';
-        $roles = self::viewer_roles($doc, $context);
+        return self::variant_of(isloggedin() && !isguestuser(), self::viewer_roles($doc, $context));
+    }
+
+    /**
+     * Visibility variant of an audience and roles.
+     *
+     * @param bool $loggedin Whether the viewer is logged in.
+     * @param string[] $roles Roles named in the document that the viewer has, sorted.
+     * @return string
+     */
+    private static function variant_of(bool $loggedin, array $roles): string {
+        $audience = $loggedin ? 'u' : 'g';
         return $roles ? $audience . substr(sha1(implode(',', $roles)), 0, 8) : $audience;
+    }
+
+    /**
+     * Roles of a preview viewer that the document names.
+     *
+     * @param \stdClass $doc Document.
+     * @param string[] $roles Short names.
+     * @return string[]
+     */
+    private static function named_roles(\stdClass $doc, array $roles): array {
+        $named = [];
+        foreach (document::blocks($doc) as $entry) {
+            foreach ($entry['block']->visibility->roles ?? [] as $role) {
+                $named[$role] = true;
+            }
+        }
+        $result = array_values(array_filter($roles, fn($role) => isset($named[$role])));
+        sort($result);
+        return $result;
     }
 
     /**
@@ -214,6 +300,7 @@ final class page_html {
      * @param page $page Page.
      * @param \stdClass $doc Document.
      * @param string $variant Visibility variant.
+     * @param string[] $roles Roles of the viewer named in the document.
      * @param string|null $previewtoken Preview token.
      * @param array $unchecked Ids of blocks the checks of the revision did not cover, as keys.
      * @return array Keys html, dynamic (placeholder => block JSON), amd (list of module and element id).
@@ -222,12 +309,34 @@ final class page_html {
         page $page,
         \stdClass $doc,
         string $variant,
+        array $roles,
         ?string $previewtoken,
         array $unchecked = []
     ): array {
-        global $OUTPUT;
         $context = self::render_context($page, $doc, $previewtoken);
-        $roles = self::viewer_roles($doc, $page->get_context());
+        return self::render_sections($doc, $context, (string) $page->get('uuid'), $variant, $roles, $unchecked);
+    }
+
+    /**
+     * Render the sections of a document. Dynamic blocks become placeholders.
+     *
+     * @param \stdClass $doc Document.
+     * @param render_context $context Render context.
+     * @param string $uuid Portable id of the page.
+     * @param string $variant Visibility variant.
+     * @param string[] $roles Roles of the viewer named in the document.
+     * @param array $unchecked Ids of blocks the checks of the revision did not cover, as keys.
+     * @return array Keys html, dynamic (placeholder => block JSON), amd (list of module and element id).
+     */
+    private static function render_sections(
+        \stdClass $doc,
+        render_context $context,
+        string $uuid,
+        string $variant,
+        array $roles,
+        array $unchecked
+    ): array {
+        global $OUTPUT;
         $dynamic = [];
         $amd = [];
         $sections = [];
@@ -269,7 +378,7 @@ final class page_html {
             ]);
         }
         $html = $OUTPUT->render_from_template('local_ltqbuilder/page', [
-            'uuid' => $page->get('uuid'),
+            'uuid' => $uuid,
             'lang' => str_replace('_', '-', (string) $doc->meta->lang),
             'sectionshtml' => implode("\n", $sections),
         ]);

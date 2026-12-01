@@ -36,7 +36,7 @@ use local_ltqbuilder\local\document\document;
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-final class media {
+class media {
     /** @var string Working area of the editor. */
     public const FILEAREA = 'media';
 
@@ -94,6 +94,35 @@ final class media {
     }
 
     /**
+     * Files of the working area for the media selection of the editor, sorted by name.
+     *
+     * @return array[] Entries with filename, size, mimetype, width, height, contenthash and url (working area).
+     */
+    public function list_working(): array {
+        $files = get_file_storage()->get_area_files(
+            $this->context->id,
+            'local_ltqbuilder',
+            self::FILEAREA,
+            $this->pageid,
+            'filename',
+            false
+        );
+        $result = [];
+        foreach ($files as $file) {
+            $url = \moodle_url::make_pluginfile_url(
+                $this->context->id,
+                'local_ltqbuilder',
+                self::FILEAREA,
+                $this->pageid,
+                $file->get_filepath(),
+                $file->get_filename()
+            );
+            $result[] = ['filename' => $file->get_filename(), 'url' => $url->out(false)] + self::facts($file);
+        }
+        return $result;
+    }
+
+    /**
      * Address of the immutable copy of a file.
      *
      * @param string $filename File name.
@@ -116,7 +145,8 @@ final class media {
     }
 
     /**
-     * Stamp the image references of a document with the content hash of the files in the working area and store
+     * Stamp the file references of a document (images, videos, caption files) with the content hash of the files in the
+     * working area and store
      * immutable copies. References to files that are missing in the working area keep their hash only if the copy
      * exists (restored or unchanged documents); otherwise the hash is removed and the checks report the file as
      * missing.
@@ -131,7 +161,7 @@ final class media {
             if ($type === null || $entry['block']->version !== $type->get_version()) {
                 continue;
             }
-            foreach ($type->get_images($entry['block']->props) as $image) {
+            foreach ($type->get_files($entry['block']->props) as $image) {
                 $reference = self::resolve($entry['block']->props, (string) $image['field']);
                 if (!$reference instanceof \stdClass || !isset($reference->file)) {
                     continue;

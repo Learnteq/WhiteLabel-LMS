@@ -43,6 +43,32 @@ final class slot_fixture {
     }
 
     /**
+     * Fill the login slot around the output of the core, like the login block of the builder.
+     *
+     * @param slot_content $hook The hook.
+     * @return void
+     */
+    public static function fill_login(slot_content $hook): void {
+        self::$seen[] = $hook->slot;
+        if ($hook->slot === slot_content::LOGIN) {
+            $hook->add_content('<section aria-label="Welcome"><p>Before the form</p><div class="block">' . slot_content::CORE_MARKER
+                . '</div><p>After the form</p></section>', 'local_ltqfixture');
+        }
+    }
+
+    /**
+     * Fill the login slot without the marker.
+     *
+     * @param slot_content $hook The hook.
+     * @return void
+     */
+    public static function fill_login_plain(slot_content $hook): void {
+        if ($hook->slot === slot_content::LOGIN) {
+            $hook->add_content('<p>Notice</p>', 'local_ltqfixture');
+        }
+    }
+
+    /**
      * Add a fragment with a higher priority.
      *
      * @param slot_content $hook The hook.

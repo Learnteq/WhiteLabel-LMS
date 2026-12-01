@@ -22,7 +22,8 @@ namespace local_ltqbuilder\local\schema;
  * Instances are decoded with json_decode() without the associative flag, so objects are stdClass and arrays are
  * lists. Supported keywords: type, enum, const, required, properties, additionalProperties, items, minItems,
  * maxItems, uniqueItems, minLength, maxLength, pattern, minimum, maximum, format (uuid), $ref to local $defs.
- * Annotations ($schema, $id, $comment, title, description, default, examples) are ignored. Any other keyword
+ * Annotations ($schema, $id, $comment, title, description, default, examples, contentMediaType) are ignored; the
+ * editor reads contentMediaType to offer files of a media type. Any other keyword
  * is rejected as a coding error, so a schema can never rely on a keyword that is silently not checked.
  *
  * @package    local_ltqbuilder
@@ -37,7 +38,8 @@ final class validator {
     ];
 
     /** @var string[] Keywords that carry no assertion. */
-    private const ANNOTATIONS = ['$schema', '$id', '$comment', 'title', 'description', 'default', 'examples'];
+    private const ANNOTATIONS = ['$schema', '$id', '$comment', 'title', 'description', 'default', 'examples',
+        'contentMediaType'];
 
     /** @var string Pattern of a UUID (any version, lower or upper case); D keeps $ from matching before a final newline. */
     public const UUID_PATTERN = '/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/D';

@@ -1,0 +1,61 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqbuilder/block/logos
+
+    Block logo bar: logos as a static list, each with the name of the organisation as alternative text.
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * heading Optional heading of the block.
+    * level Level of the heading.
+    * hasitems Whether logos are listed.
+    * items List of logos with image (url, alt, width, height, hasdimensions and link, the optional target). The link
+      is rendered only together with the image, so it always has the alternative text as name.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "heading": "Our partners",
+        "level": 2,
+        "hasitems": true,
+        "items": [
+            {"image": {"url": "https://example.org/partner.png", "alt": "Example foundation", "width": 240, "height": 96,
+                "hasdimensions": true, "link": "https://example.org/"}
+            }
+        ]
+    }
+}}
+{{#hasitems}}
+<div class="ltq-logos">
+    {{#heading}}<h{{level}} class="ltq-block-heading">{{heading}}</h{{level}}>{{/heading}}
+    <ul class="ltq-logos-list">
+        {{#items}}
+        <li class="ltq-logo">
+            {{#image}}{{#link}}<a class="ltq-logo-link" href="{{link}}">{{/link}}<img class="ltq-logo-img" src="{{url}}" alt="{{alt}}"{{#hasdimensions}} width="{{width}}" height="{{height}}"{{/hasdimensions}} loading="lazy" decoding="async">{{#link}}</a>{{/link}}{{/image}}
+        </li>
+        {{/items}}
+    </ul>
+</div>
+{{/hasitems}}

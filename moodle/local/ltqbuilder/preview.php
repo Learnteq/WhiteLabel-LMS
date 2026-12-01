@@ -34,6 +34,8 @@ require_once(__DIR__ . '/../../config.php');
 
 use local_ltqbuilder\local\feature;
 use local_ltqbuilder\local\page_manager;
+use local_ltqbuilder\local\preview_document;
+use local_ltqbuilder\local\preview_fonts;
 use local_ltqbuilder\local\preview_token;
 use local_ltqbuilder\local\render\page_html;
 use local_ltqbuilder\persistent\page;
@@ -44,7 +46,13 @@ $page = $payload ? page::get_record(['id' => $payload['page']]) : null;
 if (!$payload || !$page || !preview_token::authorise($payload, $page) || !feature::enabled($page->get_context())) {
     throw new moodle_exception('previewexpired', 'local_ltqbuilder');
 }
-$revision = page_manager::get_revision($page, $payload['revision']);
+// An unsaved document of the editor (live preview) or a revision.
+$draft = isset($payload['draft']) ? preview_document::load($payload) : null;
+if (isset($payload['draft']) && $draft === null) {
+    throw new moodle_exception('previewexpired', 'local_ltqbuilder');
+}
+$revision = $draft === null ? page_manager::get_revision($page, $payload['revision']) : null;
+$viewer = preview_document::viewer($payload);
 
 $PAGE->set_context($page->get_context());
 $PAGE->set_url(new moodle_url('/local/ltqbuilder/preview.php'));
@@ -52,15 +60,24 @@ $PAGE->set_pagelayout('embedded');
 $PAGE->set_title(get_string('previewtitle', 'local_ltqbuilder', \local_ltqbuilder\output\admin::page_title_html($page)));
 $PAGE->add_body_class('ltq-preview');
 $PAGE->requires->js_call_amd('local_ltqbuilder/preview_frame', 'init', [$token]);
+// Fonts of the theme through the font endpoint of the plugin: the sandboxed document cannot load them from the
+// font script of the core because of CORS (OP-7.B01). The style sheet follows the style sheets of the theme.
+if (preview_fonts::has_fonts($PAGE->theme)) {
+    $PAGE->requires->css(preview_fonts::css_url($token));
+}
 
 if (!headers_sent()) {
-    header("Content-Security-Policy: frame-ancestors 'self'");
-    header('X-Robots-Tag: noindex, nofollow');
-    header('Referrer-Policy: no-referrer');
+    foreach (preview_document::http_headers() as $line) {
+        header($line);
+    }
 }
 
 echo $OUTPUT->header();
 echo html_writer::start_tag('main', ['class' => 'ltq-preview-main']);
-echo page_html::render($page, $revision, $token);
+if ($draft !== null) {
+    echo page_html::render_document($page, $draft, $token, $viewer);
+} else {
+    echo page_html::render($page, $revision, $token, $viewer);
+}
 echo html_writer::end_tag('main');
 echo $OUTPUT->footer();

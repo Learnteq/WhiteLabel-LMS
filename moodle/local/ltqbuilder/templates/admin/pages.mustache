@@ -17,7 +17,8 @@
 {{!
     @template local_ltqbuilder/admin/pages
 
-    List of builder pages with status and actions, and the form to create the front page from the template.
+    List of builder pages with status and actions, the forms to create the front page and the login page from
+    their templates, and links to the import of pages and to the starter sites.
 
     Classes required for JS:
     * none
@@ -27,8 +28,12 @@
 
     Context variables required for this template:
     * haspages Whether pages exist.
-    * pages List with id, title, kind, lang, status, statusclass, modified, viewurl, revisionsurl, editurl, canmanage.
+    * pages List with id, title, kind, lang, status, statusclass, modified, viewurl, revisionsurl, editurl, exporturl,
+      canmanage.
     * cancreate Whether the front page can be created.
+    * cancreatelogin Whether the login page can be created.
+    * importurl Address of the import, empty without the right to manage pages.
+    * startersurl Address of the starter sites, empty without the right to manage them.
     * createurl Form target.
     * sesskey Session key.
 
@@ -42,9 +47,13 @@
             {"id": 1, "title": "Home", "kind": "Front page", "lang": "All languages", "status": "Published",
                 "statusclass": "success", "modified": "1 December 2026, 10:12", "viewurl": "https://example.org/local/ltqbuilder/view.php?id=1",
                 "revisionsurl": "https://example.org/local/ltqbuilder/revisions.php?id=1",
-                "editurl": "https://example.org/local/ltqbuilder/edit.php?id=1", "canmanage": true}
+                "editurl": "https://example.org/local/ltqbuilder/edit.php?id=1",
+                "exporturl": "https://example.org/local/ltqbuilder/export.php?id=1", "canmanage": true}
         ],
         "cancreate": false,
+        "cancreatelogin": true,
+        "importurl": "https://example.org/local/ltqbuilder/import.php",
+        "startersurl": "https://example.org/local/ltqbuilder/starters.php",
         "createurl": "https://example.org/local/ltqbuilder/index.php",
         "sesskey": "abc123"
     }
@@ -77,6 +86,7 @@
                         <li class="list-inline-item"><a href="{{viewurl}}">{{#str}}checkandpublish, local_ltqbuilder{{/str}}<span class="visually-hidden">: {{title}}</span></a></li>
                         <li class="list-inline-item"><a href="{{revisionsurl}}">{{#str}}revisions, local_ltqbuilder{{/str}}<span class="visually-hidden">: {{title}}</span></a></li>
                         {{#canmanage}}<li class="list-inline-item"><a href="{{editurl}}">{{#str}}editdocument, local_ltqbuilder{{/str}}<span class="visually-hidden">: {{title}}</span></a></li>{{/canmanage}}
+                        <li class="list-inline-item"><a href="{{exporturl}}">{{#str}}export, local_ltqbuilder{{/str}}<span class="visually-hidden">: {{title}}</span></a></li>
                     </ul>
                 </td>
             </tr>
@@ -87,11 +97,22 @@
     {{^haspages}}
     <p>{{#str}}nopages, local_ltqbuilder{{/str}}</p>
     {{/haspages}}
+    <div class="ltq-builder-admin-actions mt-3">
     {{#cancreate}}
-    <form method="post" action="{{createurl}}" class="mt-3">
+    <form method="post" action="{{createurl}}">
         <input type="hidden" name="sesskey" value="{{sesskey}}">
         <input type="hidden" name="action" value="createfrontpage">
         <button type="submit" class="btn btn-primary">{{#str}}createfrontpage, local_ltqbuilder{{/str}}</button>
     </form>
     {{/cancreate}}
+    {{#cancreatelogin}}
+    <form method="post" action="{{createurl}}">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="action" value="createloginpage">
+        <button type="submit" class="btn btn-secondary">{{#str}}createloginpage, local_ltqbuilder{{/str}}</button>
+    </form>
+    {{/cancreatelogin}}
+    {{#importurl}}<a class="btn btn-secondary" href="{{importurl}}">{{#str}}importpage, local_ltqbuilder{{/str}}</a>{{/importurl}}
+    {{#startersurl}}<a class="btn btn-secondary" href="{{startersurl}}">{{#str}}starters, local_ltqbuilder{{/str}}</a>{{/startersurl}}
+    </div>
 </div>
