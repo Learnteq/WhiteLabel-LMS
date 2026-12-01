@@ -71,7 +71,8 @@ final class brand {
      * Compute the brand layer for a primary colour.
      *
      * @param string $primary Brand colour as #rgb or #rrggbb.
-     * @return array Keys: input, anchorstep, steps, adjustments, fails, ok, conformant (hex per mode), css.
+     * @return array Keys: input, anchorstep, steps, adjustments, fails, ok, conformant (hex per mode), css, set (token set
+     *     with the brand values).
      * @throws \InvalidArgumentException If the colour is not a valid hex colour.
      */
     public function compute(string $primary): array {
@@ -171,6 +172,7 @@ final class brand {
             'ok' => !$fails,
             'conformant' => $conformant,
             'css' => $fails ? '' : $this->css($set, $scale['steps'], $overrides),
+            'set' => $set,
         ];
     }
 

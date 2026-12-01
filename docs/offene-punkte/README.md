@@ -1,6 +1,6 @@
 # Register offener Punkte
 
-Stand: 2026-11-23 · Wird nach jeder Phase fortgeschrieben.
+Stand: 2026-12-01 · Wird nach jeder Phase fortgeschrieben.
 
 Status: **erledigt** · **in Arbeit** · **vorbereitet** (Unterlagen fertig, Durchführung durch Menschen) · **Entscheidung Auftraggeber** · **blockiert** (Quelle oder Freigabe fehlt)
 
@@ -35,7 +35,7 @@ Status: **erledigt** · **in Arbeit** · **vorbereitet** (Unterlagen fertig, Dur
 | OP-1.04 | Rechtseinstufungen juristisch prüfen | Fragenkatalog: `op-1.04-rechtspruefung-briefing.md` (Stand 2026-11-15, mit OP-5.FP02, OP-5.K05 und OP-5.QA-03); Prüfung durch Kanzlei bzw. Datenschutzbeauftragte nach Beauftragung | vorbereitet |
 | OP-1.05 | KI und Analytics des Moodle-Kerns je Version verifizieren | `op-1.05-kern-ki-und-analytics.md`; ADR-0006/0008 verifiziert; US-E19-014 um AK4 (report_aiusage ab 5.3) und AK5 (Provider-Instanzen überwachen) ergänzt | erledigt (Test auf laufender Instanz in Phase 7) |
 | OP-1.06 | Kandidaten-Plugins aus Stories bewerten | Phase 2 | erledigt |
-| OP-2.02 | Builder-Architektur | ADR-0015 (vorgeschlagen) | erledigt |
+| OP-2.02 | Builder-Architektur | ADR-0015 (angenommen nach Spike OP-5.T02) | erledigt |
 | OP-2.03 | Maintainer kontaktieren | Entwürfe für 8 Plugins: `op-2.03-maintainer-kontakte.md`; vor Versand klären: Absenderkonto (F1), Freigabe der Personentage (F2), mod_attendance erst nach A11y-Audit (F6) | vorbereitet, Versand nach Freigabe |
 | OP-2.04 | Barrierefreiheitsprüfung der B-Plugins (axe, NVDA, VoiceOver) | Phase 7 auf laufender Testinstanz | geplant für Phase 7 |
 | OP-2.05 | Sicherheitshistorie der B-Plugins | `op-2.05-sicherheitshistorie.md`: 42 Repositories geprüft; Auflagen für mod_customcert (über 10 Advisories 2026, u. a. CVE-2026-30884 kritisch), logstore_xapi, auth_saml2; neue Story US-E29-017 (Advisory-Monitoring, Mindestversionen) | erledigt bis auf MSA-Abgleich (moodle.org gesperrt) |
@@ -78,6 +78,13 @@ Status: **erledigt** · **in Arbeit** · **vorbereitet** (Unterlagen fertig, Dur
 | A-OE-02 | Token-Fluss über `tool_mobile` für `ltq_apps` ohne Kernänderung | `op-5-annahmen-kern.md` Abschnitt 1.2: bestätigt mit Bedingung, App-Nutzende brauchen `moodle/webservice:createtoken` im Systemkontext, übrige Dienste auf `restrictedusers` | offen (Sicherheitsprüfung im Spike R2, RS-06) |
 | A-OE-03 | Kern ohne ausgehende Webhooks | `op-5-annahmen-kern.md` Abschnitt 1.3: bestätigt; Webhooks in `local_ltqapps` bleiben nötig | erledigt |
 | A-OE-10 | Push nur über Plattformdienste, ohne Inhalt | `op-5-annahmen-kern.md` Abschnitt 1.5: Kern sendet ab Werk Nachrichtentext, Betreff und Absendername im Klartext; ohne Inhalt nur mit `encryptnotifications` oder eigenem Ausgabekanal | offen (Datenschutzprüfung R-DS-03 mit US-E04-007) |
+| OP-5.T02 | Spike Editor-Basis (GrapesJS gegen Eigenbau), Vorschau ohne `allow-same-origin` mit Vorschau-Token | [`phase-7/spike-op-5-t02-editor-basis.md`](../phase-7/spike-op-5-t02-editor-basis.md): Eigenbau bestätigt (Lizenz passt, aber Canvas braucht dieselbe Herkunft, schreibt Styles, HTML- und CSS-Modell, keine Tastatur-Alternative); Bausteine des Kerns in 5.1 bis 5.3 belegt; sandboxed Vorschau mit Token funktioniert (A-5.P06 bestätigt); ADR-0015 angenommen | erledigt (manueller Test mit NVDA und VoiceOver folgt mit dem Editor in Inkrement 4) |
+| OP-7.B01 | Schriften und ES-Module in der sandboxed Vorschau: Webfonts und ES-Module des Kerns (ab 5.3) laden wegen CORS nicht in einem Dokument mit Herkunft `null`; Vorschau weicht in der Schrift von der Live-Seite ab (US-E13-010 AK2) | Spike OP-5.T02, Abschnitt 5, Punkt 3: Empfehlung Schriften über einen Endpunkt des Plugins mit `Access-Control-Allow-Origin: null`, Alternativen eigene Vorschau-Herkunft oder Ersatzschrift | offen (Entscheidung im Editor-Entwurf, Inkrement 4) |
+| OP-7.B02 | Restliche MVP-Blocktypen: B04 Bild mit Text, B07 Kategorie-Kacheln (Quelle Kategorien), B09 FAQ, B10 Testimonial, B11 Kennzahlen, B12 Video, B13 Termine, B14 Logoleiste, B15 Kontakt, B16 Login-Formular; Inkrement 3 liefert Kopfbereich, Überschrift, Text, Bild, Schaltfläche oder Link, Kachelraster, Kurskarten sowie Spalten und Container als Abschnitt mit bis zu 4 Spalten | `local_ltqbuilder` README, Abschnitt Blocktypen; Prüfregeln R05, R07 und R10 sind bereits generisch umgesetzt und mit Testblöcken belegt | geplant für Inkrement 4 |
+| OP-7.B03 | Visueller Editor (Struktur, Eigenschaften, Bibliothek, Vorschau-Leiste, Vergleichsansicht der Revisionen) auf Basis der Webservices aus Inkrement 3; bis dahin JSON-Bearbeitung nur mit `local/ltqbuilder:managepages` | ADR-0015 Entscheidung 7, Screen 07 | geplant für Inkrement 4 |
+| OP-7.B04 | Router für Landingpages `/p/{slug}` (Annahme A1) und SCSS-Staging (A2) waren im ADR-Spike vorgesehen, gehören nicht zum kompakten Spike OP-5.T02 | Phase 5, Theme und Builder, Abschnitt 10 | offen (vor US-E13-003, R1.5) |
+| OP-7.B05 | Name des Registrierungshooks: Phase 5 (Abschnitt 6) und Screen 07 nennen `local_ltqbuilder\hook\block_types`, umgesetzt ist `local_ltqbuilder\hook\block_registration` (Auftrag Inkrement 3, analog `local_ltqconsole\hook\feature_registration`) | Dokumente bei der nächsten Fortschreibung angleichen | offen (Doku) |
+| OP-7.B06 | CI-Lauf für `local_ltqbuilder` 0.1.0 und `theme_ltq` 0.1.1: JavaScript-Szenarien (`@javascript @accessibility` in Hell und Dunkel, 2 Szenarien) und Matrix 5.1 und 5.2 laufen nur in der CI, lokal kein WebDriver und nur 5.3 | [QA-Bericht `local_ltqbuilder` 0.1.0](../qa/berichte/local_ltqbuilder-0.1.0-qa-bericht.md), Abschnitt 7 | offen (nächster CI-Lauf, vor Freigabe der Vorabversion) |
 | OP-6.02 bis OP-6.06 | Technische Punkte aus dem Design-System (Kern-Templates je Zweig, MDS-Brücke, Speicherung Farbmodus, dunkler Hochkontrast, Icon-Sprite) | `phase-6/01-design-system.md` Abschnitt 16 | geplant für Phase 7 (theme_ltq) |
 
 ## Blockierte Punkte: benötigte Freigaben

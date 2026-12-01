@@ -2,7 +2,7 @@
 
 Boost-Child-Theme der Plugin-Suite. Es bringt die Design-Tokens des Design-Systems als CSS Custom Properties in Moodle, verbindet sie mit Bootstrap und dem Moodle Design System, prüft die Markenfarbe auf Kontrast, liefert hellen und dunklen Modus nach US-E12-003 und ersetzt nur wenige, dokumentierte Kern-Templates (ADR-0014).
 
-Stand: Version 0.1.0 (Inkrement 2, Grundgerüst), Reifegrad Alpha.
+Stand: Version 0.1.1 (Inkrement 3, Slot-Hook für den Builder), Reifegrad Alpha.
 
 ## Voraussetzungen und Installation
 
@@ -27,7 +27,9 @@ theme/ltq/
     local/tokens/                     Token-Modell, Farbfunktionen, Generator, Markenschicht
     admin/                            Einstellungen mit Prüfung (Markenfarbe, Logo-Alternativtext, SCSS)
     form/colourmode_form.php          Seite „Darstellung“ in den Einstellungen der Person
-    output/core_renderer.php          der eine Renderer des Themes
+    output/core_renderer.php          der eine Renderer des Themes, gibt die Slots aus
+    hook/slot_content.php             Hook für Slots (frontpage wirksam, login vorbereitet)
+    api/palette.php                   öffentlicher Lesezugriff auf die Farb-Tokens inklusive Markenfarbe
     privacy/provider.php              Nutzerpräferenz Farbmodus
   cli/build_tokens.php                übernimmt die Design-Tokens und erzeugt scss/ltq/_tokens.scss und _bridge-mds.scss
   cli/record_template_contracts.php   hält die Kontextvariablen der Kern-Templates je Zweig fest
@@ -101,6 +103,19 @@ Schichten: Ist der Kern-Farbmodus vorhanden und eingeschaltet (5.3, `theme_boost
 Das Modul `theme_ltq/colourmode` wird auf jeder Seite initialisiert, auch wenn der Kopfleisten-Umschalter ausgeblendet ist, damit die Präferenz angemeldeter Personen ins Cookie gespiegelt wird und die Login-Seite nach dem Abmelden den gewählten Modus zeigt.
 
 Startskript und CSP ab 5.3: Nutzt das Theme den Kern-Farbmodus, setzt der Kern für „System“ ein Inline-Skript in den Kopf, und das Theme fügt kein eigenes hinzu. Ohne Inline-Skript (CSP, ADR-0014 Nr. 6) wird der Kern-Callback `theme_boost\hook_listener::before_standard_head_html_generation_listener` über `$CFG->hooks_callback_overrides` abgeschaltet; das Theme erkennt das (Feature Detection in `compat::core_start_script_active()`) und bindet dann sein statisches Startskript ein. CSP-Konformität ab 5.3 setzt diese Konfiguration voraus.
+
+## Slots für andere Plugins (ADR-0015 Entscheidung 1)
+
+Das Theme stellt Slots über den eigenen Hook `\theme_ltq\hook\slot_content` bereit. Ein Plugin registriert einen Rückruf in `db/hooks.php`, prüft selbst Rechte und Feature-Flag und fügt fertig gerendertes, maskiertes HTML mit `add_content($html, $component, $priority)` hinzu. Das Theme kennt die Plugins nicht.
+
+| Slot | Ort | Stand |
+|---|---|---|
+| `frontpage` | Hauptbereich der Startseite (`pagelayout` `frontpage`), vor der Kernausgabe, im Element mit `role="main"` | wirksam ab 0.1.1, genutzt von `local_ltqbuilder` |
+| `login` | Login-Seite | vorbereitet (Konstante und Hook-Wert), wird noch nicht ausgelöst |
+
+Ohne Rückruf oder ohne Inhalt bleibt die Kernausgabe unverändert. Ein fehlerhafter Rückruf leert nur den Slot und erzeugt eine Debug-Meldung. Die Ausgabe erfolgt im Renderer (`core_renderer::main_content()`), kein Kern-Template wird dafür überschrieben; der Vertragstest prüft, dass der Kern den Hauptbereich weiter als `<div role="main">` liefert.
+
+`\theme_ltq\api\palette::colour($token, $mode)` liefert den Hex-Wert eines Farb-Tokens in Hell oder Dunkel einschließlich der Markenfarbe, zum Beispiel für die Kontrastprüfung des Builders.
 
 ## Kompatibilitätsschicht
 

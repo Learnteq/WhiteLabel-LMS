@@ -18,7 +18,7 @@ Format: Kontext, Entscheidung, Alternativen, Konsequenzen, Status. Nummerierung 
 | [0012](0012-versionsstrategie.md) | Versionsstrategie für Moodle 5.0 bis 5.3 und Vorbereitung auf 6.0 | angenommen | 5 |
 | [0013](0013-feature-flags-und-presets.md) | Feature-Flag- und Preset-Mechanismus der Suite | angenommen | 5 |
 | [0014](0014-theme-und-token-architektur.md) | Theme- und Token-Architektur | vorgeschlagen | 5 |
-| [0015](0015-builder-architektur.md) | Builder-Architektur | vorgeschlagen | 5 |
+| [0015](0015-builder-architektur.md) | Builder-Architektur | angenommen | 5 |
 | [0016](0016-neutrale-erweiterungspunkte.md) | Neutrale Erweiterungspunkte des Kerns für optionale Pakete | vorgeschlagen | 5 |
 | [0017](0017-ki-paket-architektur.md) | Architektur des KI-Pakets | vorgeschlagen | 5 |
 | [0018](0018-mandantenstrategie.md) | Mandantenstrategie: eine Instanz je Kunde in eigener Zelle | angenommen | 5 |

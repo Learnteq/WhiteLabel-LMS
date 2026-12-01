@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ltq:builder:page:1.0.0",
+  "$comment": "SPDX-License-Identifier: GPL-3.0-or-later OR CC0-1.0. Copyright 2026 Learnteq UG (haftungsbeschränkt). Format ltq-page, see ADR-0015 and ADR-0024.",
+  "title": "Builder page",
+  "description": "Page document of local_ltqbuilder. Block properties are validated against the schema of the block type in the version given by the block.",
+  "type": "object",
+  "required": ["schemaVersion", "meta", "sections"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$"},
+    "meta": {
+      "type": "object",
+      "required": ["title", "lang"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "description": {"type": "string", "maxLength": 300},
+        "lang": {"type": "string", "pattern": "^[a-z]{2,3}(_[a-z]+)*$"},
+        "headingStart": {"enum": [1, 2]},
+        "provenance": {"type": "string", "maxLength": 50}
+      }
+    },
+    "sections": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {"$ref": "#/$defs/section"}
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "required": ["id", "layout", "columns"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "format": "uuid"},
+        "label": {"type": "string", "maxLength": 120, "description": "Accessible name, required when landmark is true"},
+        "landmark": {"type": "boolean"},
+        "layout": {"enum": ["full", "contained", "narrow"]},
+        "background": {"enum": ["surface", "surface-alt", "brand", "brand-subtle"]},
+        "spacing": {"enum": ["none", "s", "m", "l"]},
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {"$ref": "#/$defs/column"}
+        }
+      }
+    },
+    "column": {
+      "type": "object",
+      "required": ["span", "blocks"],
+      "additionalProperties": false,
+      "properties": {
+        "span": {"type": "integer", "minimum": 1, "maximum": 12},
+        "blocks": {"type": "array", "maxItems": 40, "items": {"$ref": "#/$defs/block"}}
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": ["id", "type", "version", "props"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "format": "uuid"},
+        "type": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 100},
+        "version": {"type": "integer", "minimum": 1},
+        "props": {"type": "object", "description": "Validated against the schema of the block type in exactly this version"},
+        "lang": {"type": "string", "pattern": "^[a-z]{2,3}(_[a-z]+)*$", "description": "Language of the block if it differs from the page"},
+        "visibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "audience": {"enum": ["all", "guests", "loggedin"]},
+            "roles": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9_]+$", "maxLength": 100}},
+            "langs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z]{2,3}(_[a-z]+)*$"}}
+          }
+        }
+      }
+    }
+  }
+}
