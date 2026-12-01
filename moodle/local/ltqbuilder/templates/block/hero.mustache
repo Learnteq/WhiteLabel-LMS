@@ -37,6 +37,9 @@
     * hasactions Whether actions are shown.
     * actions List of actions with label, url, variant.
 
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
     Example context (json):
     {
         "heading": "Learn with us",
@@ -49,9 +52,6 @@
         "hasactions": true,
         "actions": [{"label": "Browse courses", "url": "https://example.org/course/", "variant": "primary"}]
     }
-
-    @copyright  2026 Learnteq UG (haftungsbeschränkt)
-    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 }}
 <div class="ltq-hero{{^hasimage}} ltq-bg-{{tone}}{{/hasimage}}{{#hasimage}} ltq-hero-image ltq-hero-overlay-{{overlay}}{{/hasimage}}">
     {{#image}}

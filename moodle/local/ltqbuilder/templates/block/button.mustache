@@ -33,6 +33,9 @@
     * newwindow Whether the target opens in a new window.
     * align start or center.
 
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
     Example context (json):
     {
         "label": "Register now",
@@ -42,9 +45,6 @@
         "newwindow": true,
         "align": "center"
     }
-
-    @copyright  2026 Learnteq UG (haftungsbeschränkt)
-    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 }}
 <p class="ltq-action ltq-align-{{align}}">
     <a class="{{^islink}}btn ltq-btn ltq-btn-{{variant}}{{/islink}}{{#islink}}ltq-link{{/islink}}" href="{{url}}"{{#newwindow}} target="_blank" rel="noopener"{{/newwindow}}>{{label}}{{#newwindow}}<span class="visually-hidden"> {{#str}}opensinnewwindow, local_ltqbuilder{{/str}}</span>{{/newwindow}}</a>

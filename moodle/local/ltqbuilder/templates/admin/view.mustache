@@ -42,6 +42,9 @@
     * previewurl Address of the preview, empty if none.
     * previewtitle Title of the preview iframe.
 
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
     Example context (json):
     {
         "title": "Home",
@@ -60,9 +63,6 @@
         "previewurl": "https://example.org/local/ltqbuilder/preview.php?token=abc",
         "previewtitle": "Preview of the page Home"
     }
-
-    @copyright  2026 Learnteq UG (haftungsbeschränkt)
-    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 }}
 <div class="ltq-builder-admin ltq-builder-view">
     <p><strong>{{#str}}status, local_ltqbuilder{{/str}}:</strong> <span id="ltq-page-status">{{status}}</span>{{#published}} <span class="ltq-published">{{published}}</span>{{/published}}</p>

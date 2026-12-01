@@ -29,14 +29,14 @@
     * heading Summary text.
     * errors List with path and message.
 
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
     Example context (json):
     {
         "heading": "The document was not saved: 1 error.",
         "errors": [{"path": "/meta/title", "message": "The property title is required."}]
     }
-
-    @copyright  2026 Learnteq UG (haftungsbeschränkt)
-    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 }}
 <div class="alert alert-danger" role="alert" id="ltq-document-errors" tabindex="-1">
     <p class="mb-1"><strong>{{heading}}</strong></p>
