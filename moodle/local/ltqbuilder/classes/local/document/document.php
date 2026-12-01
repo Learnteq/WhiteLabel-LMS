@@ -316,4 +316,41 @@ final class document {
             ],
         ]));
     }
+
+    /**
+     * Login page with a welcome text and the mandatory login block (US-E13-006, rule R10), the template for new
+     * login pages. The login form of the core provides the first-level heading, so the page starts at level 2.
+     *
+     * @param string $welcome Welcome text.
+     * @param string $lang Language.
+     * @return \stdClass
+     */
+    public static function empty_loginpage(string $welcome, string $lang): \stdClass {
+        return self::decode(self::encode((object) [
+            'schemaVersion' => self::SCHEMA_VERSION,
+            'meta' => (object) ['title' => 'Login', 'lang' => $lang, 'headingStart' => 2],
+            'sections' => [
+                (object) [
+                    'id' => self::uuid(),
+                    'layout' => 'contained',
+                    'background' => 'surface',
+                    'spacing' => 'none',
+                    'columns' => [
+                        (object) [
+                            'span' => 12,
+                            'blocks' => [
+                                (object) [
+                                    'id' => self::uuid(),
+                                    'type' => 'text',
+                                    'version' => 1,
+                                    'props' => (object) ['html' => '<p>' . s($welcome) . '</p>'],
+                                ],
+                                (object) ['id' => self::uuid(), 'type' => 'loginform', 'version' => 1, 'props' => new \stdClass()],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ]));
+    }
 }

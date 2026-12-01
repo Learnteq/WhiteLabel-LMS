@@ -41,7 +41,7 @@ $functions = [
     ],
     'local_ltqbuilder_acquire_lock' => [
         'classname' => \local_ltqbuilder\external\acquire_lock::class,
-        'description' => 'Acquire or extend the edit lock of a page.',
+        'description' => 'Acquire or extend the edit lock of a page, or take it over with local/ltqbuilder:managepages.',
         'type' => 'write',
         'ajax' => true,
         'capabilities' => 'local/ltqbuilder:edit',
@@ -62,7 +62,7 @@ $functions = [
     ],
     'local_ltqbuilder_check_page' => [
         'classname' => \local_ltqbuilder\external\check_page::class,
-        'description' => 'Run the accessibility checks on the latest revision of a page.',
+        'description' => 'Run the accessibility checks on the latest revision or on an unsaved document of the editor.',
         'type' => 'read',
         'ajax' => true,
         'capabilities' => 'local/ltqbuilder:edit',
@@ -83,7 +83,28 @@ $functions = [
     ],
     'local_ltqbuilder_get_preview_url' => [
         'classname' => \local_ltqbuilder\external\get_preview_url::class,
-        'description' => 'Create a short-lived preview address for a revision, bound to page, revision and user.',
+        'description' => 'Create a short-lived preview address for a revision or an unsaved document, bound to page and user.',
+        'type' => 'read',
+        'ajax' => true,
+        'capabilities' => 'local/ltqbuilder:edit',
+    ],
+    'local_ltqbuilder_get_revisions' => [
+        'classname' => \local_ltqbuilder\external\get_revisions::class,
+        'description' => 'List the revisions of a page with time, person and status.',
+        'type' => 'read',
+        'ajax' => true,
+        'capabilities' => 'local/ltqbuilder:edit',
+    ],
+    'local_ltqbuilder_compare_revisions' => [
+        'classname' => \local_ltqbuilder\external\compare_revisions::class,
+        'description' => 'Compare two revisions of a page on block level.',
+        'type' => 'read',
+        'ajax' => true,
+        'capabilities' => 'local/ltqbuilder:edit',
+    ],
+    'local_ltqbuilder_get_media' => [
+        'classname' => \local_ltqbuilder\external\get_media::class,
+        'description' => 'List the files of the working area of a page for the media selection.',
         'type' => 'read',
         'ajax' => true,
         'capabilities' => 'local/ltqbuilder:edit',

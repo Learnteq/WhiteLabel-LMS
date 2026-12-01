@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "title": "Sommerakademie",
+    "description": "Landingpage der Sommerakademie",
+    "lang": "de",
+    "headingStart": 2,
+    "provenance": "starter"
+  },
+  "sections": [
+    {
+      "id": "4c112d4a-8bab-4aa2-885e-f22d3211b916",
+      "label": "Sommerakademie",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "36146a92-afc0-41cf-a081-a8e2977dc501",
+              "type": "hero",
+              "version": 1,
+              "props": {
+                "heading": "Sommerakademie 2027",
+                "text": "Zwei Wochen, drei Themen, ein Ziel: neue Kompetenzen für Ihren Berufsalltag.",
+                "tone": "brand-subtle",
+                "actions": [
+                  {
+                    "label": "Jetzt registrieren und Kurs buchen",
+                    "url": "/login/signup.php",
+                    "variant": "primary"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3d0751e0-65ac-4b9c-924b-8e58ea7fd57a",
+      "label": "Programm",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "09993448-931d-4931-ba94-b9da29b6f5b6",
+              "type": "imagetext",
+              "version": 1,
+              "props": {
+                "heading": "Das Programm",
+                "level": 2,
+                "html": "<p>Wählen Sie bis zu drei Kurse aus unserem Sommerprogramm. Alle Kurse enden mit einem Zertifikat.</p>",
+                "image": {
+                  "file": "ss04-provider-illustration.png",
+                  "decorative": false,
+                  "alt": "Weg mit Stationen als Symbol für Weiterbildung"
+                },
+                "imageside": "start",
+                "ratio": "auto"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c5092524-b8f8-4b59-aa4b-4b4ef1af5dd7",
+      "label": "Fragen zur Sommerakademie",
+      "landmark": true,
+      "layout": "narrow",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "a73e1a02-328d-40db-b0f8-fd302fe0c243",
+              "type": "faq",
+              "version": 1,
+              "props": {
+                "heading": "Fragen zur Sommerakademie",
+                "level": 2,
+                "items": [
+                  {
+                    "question": "Wann beginnt die Sommerakademie?",
+                    "answer": "Die Sommerakademie beginnt Anfang Juli. Die genauen Termine stehen im Kalender."
+                  },
+                  {
+                    "question": "Kann ich online teilnehmen?",
+                    "answer": "Ja, jeder Kurs wird online und vor Ort angeboten."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

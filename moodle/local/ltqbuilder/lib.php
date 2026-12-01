@@ -61,9 +61,16 @@ function local_ltqbuilder_pluginfile($course, $cm, $context, $filearea, $args, $
         if ($token !== '') {
             $payload = \local_ltqbuilder\local\preview_token::verify($token);
             if (\local_ltqbuilder\local\preview_token::authorise($payload, $page)) {
-                $revision = \local_ltqbuilder\persistent\revision::get_record(['id' => $payload['revision'], 'pageid' => $pageid]);
-                $allowed = $revision
-                    && in_array($key, \local_ltqbuilder\local\render\page_html::referenced_files($revision), true);
+                if (isset($payload['draft'])) {
+                    // Live preview of an unsaved document: only copies the document references.
+                    $draft = \local_ltqbuilder\local\preview_document::load($payload);
+                    $allowed = $draft !== null && in_array($key, \local_ltqbuilder\local\media::references($draft), true);
+                } else {
+                    $revision = \local_ltqbuilder\persistent\revision::get_record(['id' => $payload['revision'],
+                        'pageid' => $pageid]);
+                    $allowed = $revision
+                        && in_array($key, \local_ltqbuilder\local\render\page_html::referenced_files($revision), true);
+                }
             }
         } else if ($caneditnow) {
             $allowed = true;

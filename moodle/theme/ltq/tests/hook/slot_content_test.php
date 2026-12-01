@@ -52,12 +52,15 @@ final class slot_content_test extends \advanced_testcase {
      * Renderer of theme_ltq for a page with the given layout.
      *
      * @param string $layout Page layout.
+     * @param string|null $pagetype Page type, by default login-index for the layout login and site-index otherwise.
      * @return core_renderer
      */
-    private function renderer(string $layout): core_renderer {
+    private function renderer(string $layout, ?string $pagetype = null): core_renderer {
+        $pagetype = $pagetype ?? ($layout === 'login' ? 'login-index' : 'site-index');
         $page = new \moodle_page();
         $page->set_context(\context_system::instance());
-        $page->set_url('/index.php');
+        $page->set_url('/' . str_replace('-', '/', $pagetype) . '.php');
+        $page->set_pagetype($pagetype);
         $page->set_pagelayout($layout);
         $page->force_theme('ltq');
         $renderer = $page->get_renderer('core', null, RENDERER_TARGET_GENERAL);
@@ -101,9 +104,63 @@ final class slot_content_test extends \advanced_testcase {
         $this->assertSame([slot_content::FRONTPAGE], slot_fixture::$seen);
     }
 
+    public function test_login_slot_surrounds_the_core_output(): void {
+        $this->use_hooks('slot_hooks_login.php');
+        $main = $this->renderer('login')->main_content();
+        $this->assertSame([slot_content::LOGIN], slot_fixture::$seen);
+        $this->assertStringStartsWith('<div role="main"><div class="ltq-slot ltq-slot-login" data-ltq-slot="login">', $main);
+        $this->assertStringEndsWith('</p></section></div></div>', $main);
+        $this->assertStringNotContainsString(slot_content::CORE_MARKER, $main);
+        // The login form of the core is rendered unchanged at the place of the marker.
+        $token = strpos($main, '[MAIN CONTENT GOES HERE');
+        $this->assertNotFalse($token);
+        $this->assertLessThan($token, strpos($main, 'Before the form'));
+        $this->assertGreaterThan($token, strpos($main, 'After the form'));
+        $this->assertSame(1, substr_count($main, '[MAIN CONTENT GOES HERE'));
+    }
+
+    public function test_login_slot_without_marker_comes_first(): void {
+        $this->use_hooks('slot_hooks_login_plain.php');
+        $main = $this->renderer('login')->main_content();
+        $this->assertStringStartsWith(
+            '<div role="main"><div class="ltq-slot ltq-slot-login" data-ltq-slot="login"><p>Notice</p></div>',
+            $main
+        );
+        $this->assertStringContainsString('[MAIN CONTENT GOES HERE', $main);
+        $this->use_hooks(null);
+        $main = $this->renderer('login')->main_content();
+        $this->assertStringNotContainsString('ltq-slot', $main, 'Without content the core stays.');
+    }
+
+    /**
+     * Other core pages with the layout login (sign-up, forgotten password, MFA, age check, OAuth 2) keep the core
+     * output: the login page of the builder belongs to the login page only (QA-B0.2.0-005).
+     */
+    public function test_login_slot_only_on_the_login_page(): void {
+        $this->use_hooks(null);
+        $plain = [];
+        foreach (['login-signup', 'login-forgot_password'] as $pagetype) {
+            $plain[$pagetype] = $this->renderer('login', $pagetype)->main_content();
+        }
+        $this->use_hooks('slot_hooks_login.php');
+        foreach (
+            ['login-signup', 'login-forgot_password', 'admin-tool-mfa-auth', 'login-verify_age_location',
+                'login-digital_minor', 'auth-oauth2-login'] as $pagetype
+        ) {
+            $main = $this->renderer('login', $pagetype)->main_content();
+            $this->assertStringNotContainsString('ltq-slot', $main, $pagetype);
+            $this->assertStringNotContainsString('Before the form', $main, $pagetype);
+            if (isset($plain[$pagetype])) {
+                $this->assertSame($plain[$pagetype], $main, $pagetype . ' keeps the core output.');
+            }
+        }
+        $this->assertSame([], slot_fixture::$seen, 'The hook is not dispatched.');
+        $this->assertStringContainsString('Before the form', $this->renderer('login')->main_content());
+    }
+
     public function test_other_layouts_do_not_dispatch(): void {
         $this->use_hooks('slot_hooks.php');
-        foreach (['standard', 'mydashboard', 'login', 'course'] as $layout) {
+        foreach (['standard', 'mydashboard', 'course'] as $layout) {
             $main = $this->renderer($layout)->main_content();
             $this->assertStringNotContainsString('Fixture content', $main, $layout);
         }

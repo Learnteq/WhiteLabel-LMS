@@ -37,20 +37,32 @@ class acquire_lock extends base {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'pageid' => new external_value(PARAM_INT, 'Page id'),
+            'takeover' => new external_value(
+                PARAM_BOOL,
+                'Take over the lock of another person; requires local/ltqbuilder:managepages',
+                VALUE_DEFAULT,
+                false
+            ),
         ]);
     }
 
     /**
      * Acquire or extend the lock.
      *
+     * Errors: locked (another person holds the lock), featuredisabled.
+     *
      * @param int $pageid Page id.
+     * @param bool $takeover Take over the lock of another person.
      * @return array
      */
-    public static function execute(int $pageid): array {
+    public static function execute(int $pageid, bool $takeover = false): array {
         global $USER;
-        $params = self::validate_parameters(self::execute_parameters(), ['pageid' => $pageid]);
+        $params = self::validate_parameters(self::execute_parameters(), ['pageid' => $pageid, 'takeover' => $takeover]);
         $page = self::require_page($params['pageid'], 'local/ltqbuilder:edit');
-        $lock = page_manager::acquire_lock($page, (int) $USER->id);
+        if ($params['takeover']) {
+            require_capability('local/ltqbuilder:managepages', $page->get_context());
+        }
+        $lock = page_manager::acquire_lock($page, (int) $USER->id, null, (bool) $params['takeover']);
         return ['timeexpires' => (int) $lock->get('timeexpires')];
     }
 

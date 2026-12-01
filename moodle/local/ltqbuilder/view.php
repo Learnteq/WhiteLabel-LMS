@@ -100,6 +100,7 @@ echo $OUTPUT->render_from_template('local_ltqbuilder/admin/view', [
     'revisionid' => $draft ? (int) $draft->get('id') : 0,
     'actionurl' => $url->out(false),
     'sesskey' => sesskey(),
+    'editorurl' => (new moodle_url('/local/ltqbuilder/editor.php', ['id' => $id]))->out(false),
     'editurl' => has_capability('local/ltqbuilder:managepages', $context)
         ? (new moodle_url('/local/ltqbuilder/edit.php', ['id' => $id]))->out(false) : '',
     'revisionsurl' => (new moodle_url('/local/ltqbuilder/revisions.php', ['id' => $id]))->out(false),

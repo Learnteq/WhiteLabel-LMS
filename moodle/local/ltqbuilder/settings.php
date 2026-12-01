@@ -36,6 +36,15 @@ if ($hassiteconfig || has_capability('local/ltqbuilder:edit', context_system::in
     ));
 }
 
+if ($hassiteconfig || has_capability('local/ltqbuilder:managetemplates', context_system::instance())) {
+    $ADMIN->add('appearance', new admin_externalpage(
+        'local_ltqbuilder_starters',
+        new lang_string('starters', 'local_ltqbuilder'),
+        new moodle_url('/local/ltqbuilder/starters.php'),
+        'local/ltqbuilder:managetemplates',
+    ));
+}
+
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_ltqbuilder', new lang_string('pluginname', 'local_ltqbuilder'));
     if (\local_ltqbuilder\local\compat::has_console()) {

@@ -94,7 +94,7 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         $items = provider::get_metadata(new collection('local_ltqbuilder'))->get_collection();
         $names = array_map(fn($item) => $item->get_name(), $items);
         $this->assertEqualsCanonicalizing(['local_ltqbuilder_page', 'local_ltqbuilder_revision', 'local_ltqbuilder_lock',
-            'local_ltqbuilder_starter', 'core_files'], $names);
+            'local_ltqbuilder_starter', 'core_files', 'core_cache'], $names);
         foreach ($items as $item) {
             foreach (array_keys($item->get_privacy_fields() ?? []) as $field) {
                 $this->assertTrue(get_string_manager()->string_exists($item->get_privacy_fields()[$field], 'local_ltqbuilder'));

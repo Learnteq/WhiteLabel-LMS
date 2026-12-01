@@ -80,6 +80,7 @@ class provider implements
             'installedat' => 'privacy:metadata:starter:installedat',
         ], 'privacy:metadata:starter');
         $collection->add_subsystem_link('core_files', [], 'privacy:metadata:core_files');
+        $collection->add_subsystem_link('core_cache', [], 'privacy:metadata:core_cache');
         return $collection;
     }
 

@@ -151,25 +151,46 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
-     * Main region of the page. On the site front page the slot "frontpage" comes first, the core front page
-     * content follows below it. Without content in the slot the core output stays unchanged.
+     * Main region of the page.
+     *
+     * On the site front page the slot "frontpage" comes first, the core front page content follows below it. On the
+     * login page (page type login-index; other pages with the layout login, such as sign-up, forgotten password or
+     * MFA, stay unchanged) the slot "login" surrounds the output of the core: the content of the slot is placed around
+     * {@see slot_content::CORE_MARKER}, where the login form of the core appears unchanged; without the marker the
+     * content of the slot comes first. Without content in the slot the core output stays unchanged.
      *
      * @return string HTML fragment.
      */
     public function main_content() {
         $main = parent::main_content();
-        if ($this->page->pagelayout !== 'frontpage') {
+        $slotname = match ($this->page->pagelayout) {
+            'frontpage' => slot_content::FRONTPAGE,
+            'login' => $this->page->pagetype === 'login-index' ? slot_content::LOGIN : null,
+            default => null,
+        };
+        if ($slotname === null) {
             return $main;
         }
-        $slot = $this->ltq_slot(slot_content::FRONTPAGE);
+        $slot = $this->ltq_slot($slotname);
         $opening = '<div role="main">';
-        if ($slot === '' || !str_starts_with($main, $opening)) {
+        $closing = '</div>';
+        if ($slot === '' || !str_starts_with($main, $opening) || !str_ends_with($main, $closing)) {
             return $main;
         }
-        $wrapped = \html_writer::div($slot, 'ltq-slot ltq-slot-' . slot_content::FRONTPAGE, [
-            'data-ltq-slot' => slot_content::FRONTPAGE,
-        ]);
-        return $opening . $wrapped . substr($main, strlen($opening));
+        $core = substr($main, strlen($opening), -strlen($closing));
+        $position = strpos($slot, slot_content::CORE_MARKER);
+        if ($slotname === slot_content::LOGIN && $position !== false) {
+            $inner = substr($slot, 0, $position) . $core . str_replace(
+                slot_content::CORE_MARKER,
+                '',
+                substr($slot, $position + strlen(slot_content::CORE_MARKER))
+            );
+            $attributes = ['data-ltq-slot' => $slotname];
+            return $opening . \html_writer::div($inner, 'ltq-slot ltq-slot-' . $slotname, $attributes) . $closing;
+        }
+        $slot = str_replace(slot_content::CORE_MARKER, '', $slot);
+        $wrapped = \html_writer::div($slot, 'ltq-slot ltq-slot-' . $slotname, ['data-ltq-slot' => $slotname]);
+        return $opening . $wrapped . $core . $closing;
     }
 
     /**

@@ -27,7 +27,7 @@ class page extends \core\persistent {
     /** @var string Table name. */
     public const TABLE = 'local_ltqbuilder_page';
 
-    /** @var string[] Kinds of pages. Only frontpage is rendered in this release, login is prepared. */
+    /** @var string[] Kinds of pages. The slots frontpage and login are rendered in this release. */
     public const KINDS = ['frontpage', 'landing', 'login', 'dashboard', 'coursehome'];
 
     /** @var string[] Visibility of the page. */

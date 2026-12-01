@@ -17,9 +17,12 @@
 namespace local_ltqbuilder\external;
 
 use core_external\external_function_parameters;
+use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
 use local_ltqbuilder\local\page_manager;
+use local_ltqbuilder\local\preview_document;
+use local_ltqbuilder\local\preview_token;
 
 /**
  * Web service local_ltqbuilder_get_preview_url: create a short-lived preview address for a revision, bound to page,
@@ -39,30 +42,70 @@ class get_preview_url extends base {
         return new external_function_parameters([
             'pageid' => new external_value(PARAM_INT, 'Page id'),
             'revisionid' => new external_value(PARAM_INT, 'Revision, 0 for the latest', VALUE_DEFAULT, 0),
+            'document' => new external_value(
+                PARAM_RAW,
+                'Unsaved JSON document of the editor to preview instead of the revision (live preview), empty for none',
+                VALUE_DEFAULT,
+                ''
+            ),
+            'viewas' => new external_value(
+                PARAM_RAW,
+                'Viewer the preview shows the page for: guest, loggedin or role:shortname (US-E13-010 AK3)',
+                VALUE_DEFAULT,
+                'guest'
+            ),
         ]);
     }
 
     /**
      * Create the preview address.
      *
+     * Errors: documentinvalid (with the first error) for an unsaved document, invalidrevision, featuredisabled.
+     *
      * @param int $pageid Page id.
      * @param int $revisionid Revision id or 0.
+     * @param string $document Unsaved document or empty.
+     * @param string $viewas Viewer.
      * @return array
      */
-    public static function execute(int $pageid, int $revisionid = 0): array {
+    public static function execute(int $pageid, int $revisionid = 0, string $document = '', string $viewas = 'guest'): array {
         global $USER;
-        $params = self::validate_parameters(self::execute_parameters(), ['pageid' => $pageid, 'revisionid' => $revisionid]);
+        $params = self::validate_parameters(self::execute_parameters(), [
+            'pageid' => $pageid,
+            'revisionid' => $revisionid,
+            'document' => $document,
+            'viewas' => $viewas,
+        ]);
         $page = self::require_page($params['pageid'], 'local/ltqbuilder:edit');
+        if (!preg_match(preview_document::VIEWAS_PATTERN, $params['viewas'])) {
+            throw new \invalid_parameter_exception('viewas');
+        }
         $revision = $params['revisionid']
             ? page_manager::get_revision($page, $params['revisionid'])
             : page_manager::get_draft($page);
         if ($revision === null) {
             throw new \moodle_exception('invalidrevision', 'local_ltqbuilder');
         }
-        $token = \local_ltqbuilder\local\preview_token::create((int) $page->get('id'), (int) $revision->get('id'), (int) $USER->id);
+        $draft = '';
+        if ($params['document'] !== '') {
+            // Throws documentinvalid like saving does.
+            $doc = page_manager::prepare($params['document'], $page->get_context());
+            $draft = preview_document::store($page, (int) $USER->id, $doc);
+        } else {
+            $doc = page_manager::load_document($revision);
+        }
+        $token = preview_token::create(
+            (int) $page->get('id'),
+            (int) $revision->get('id'),
+            (int) $USER->id,
+            null,
+            $draft,
+            $params['viewas']
+        );
         return [
-            'url' => \local_ltqbuilder\local\preview_token::url($token)->out(false),
-            'expires' => time() + \local_ltqbuilder\local\preview_token::LIFETIME,
+            'url' => preview_token::url($token)->out(false),
+            'expires' => time() + preview_token::LIFETIME,
+            'viewers' => preview_document::viewers($doc),
         ];
     }
 
@@ -75,6 +118,10 @@ class get_preview_url extends base {
         return new external_single_structure([
             'url' => new external_value(PARAM_URL, 'Preview address for an iframe with the sandbox value allow-scripts'),
             'expires' => new external_value(PARAM_INT, 'Expiry of the address'),
+            'viewers' => new external_multiple_structure(new external_single_structure([
+                'value' => new external_value(PARAM_RAW, 'guest, loggedin or role:shortname'),
+                'name' => new external_value(PARAM_TEXT, 'Localised name'),
+            ]), 'Viewers the preview can show the page for'),
         ]);
     }
 }

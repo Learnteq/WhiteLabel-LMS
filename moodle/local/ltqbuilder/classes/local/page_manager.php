@@ -17,6 +17,7 @@
 namespace local_ltqbuilder\local;
 
 use local_ltqbuilder\event\page_created;
+use local_ltqbuilder\event\page_deleted;
 use local_ltqbuilder\event\page_published;
 use local_ltqbuilder\event\revision_created;
 use local_ltqbuilder\event\revision_restored;
@@ -24,6 +25,7 @@ use local_ltqbuilder\local\checks\checker;
 use local_ltqbuilder\local\checks\result;
 use local_ltqbuilder\local\document\document;
 use local_ltqbuilder\local\document\invalid_document_exception;
+use local_ltqbuilder\local\starter\installer;
 use local_ltqbuilder\persistent\lock;
 use local_ltqbuilder\persistent\page;
 use local_ltqbuilder\persistent\revision;
@@ -402,6 +404,79 @@ final class page_manager {
     }
 
     /**
+     * Withdraw the publication of a page: the published revision is archived and the slot shows the output of the
+     * core again. Revisions stay.
+     *
+     * @param page $page Page.
+     * @param int $userid Person who withdraws.
+     * @return void
+     * @throws \moodle_exception locked
+     */
+    public static function withdraw(page $page, int $userid): void {
+        $changed = self::critical($page, function () use ($page, $userid): bool {
+            global $DB;
+            $holder = self::get_lock($page);
+            if ($holder !== null && (int) $holder->get('userid') !== $userid) {
+                throw self::locked_exception($holder);
+            }
+            $published = self::get_published($page);
+            if ($published === null) {
+                return false;
+            }
+            $transaction = $DB->start_delegated_transaction();
+            $published->set('status', revision::ARCHIVED);
+            $published->update();
+            $page->set('publishedrevid', null);
+            $page->update();
+            $transaction->allow_commit();
+            return true;
+        });
+        if ($changed) {
+            \cache_helper::purge_by_event('local_ltqbuilder_pages_changed');
+        }
+    }
+
+    /**
+     * Delete a page with its revisions, lock and media.
+     *
+     * @param page $page Page.
+     * @param int $userid Person who deletes.
+     * @return void
+     * @throws \moodle_exception locked
+     */
+    public static function delete_page(page $page, int $userid): void {
+        $context = $page->get_context();
+        $id = (int) $page->get('id');
+        $uuid = (string) $page->get('uuid');
+        $kind = (string) $page->get('kind');
+        $slug = (string) $page->get('slug');
+        self::critical($page, function () use ($page, $userid, $id): void {
+            global $DB;
+            $holder = self::get_lock($page);
+            if ($holder !== null && (int) $holder->get('userid') !== $userid) {
+                throw self::locked_exception($holder);
+            }
+            $transaction = $DB->start_delegated_transaction();
+            $DB->delete_records(lock::TABLE, ['pageid' => $id]);
+            $page->set('publishedrevid', null);
+            $page->set('draftrevid', null);
+            $page->update();
+            $DB->delete_records(revision::TABLE, ['pageid' => $id]);
+            $page->delete();
+            $transaction->allow_commit();
+        });
+        $fs = get_file_storage();
+        $fs->delete_area_files($context->id, 'local_ltqbuilder', media::FILEAREA, $id);
+        $fs->delete_area_files($context->id, 'local_ltqbuilder', media::REVISIONAREA, $id);
+        \cache_helper::purge_by_event('local_ltqbuilder_pages_changed');
+        page_deleted::create([
+            'context' => $context,
+            'objectid' => $id,
+            'other' => ['pageuuid' => $uuid, 'kind' => $kind, 'slug' => $slug],
+        ])->trigger();
+    }
+
+    /**
      * Restore a revision as a new draft revision. No revision is overwritten (US-E13-007 AK3).
      *
      * @param page $page Page.
@@ -550,8 +625,9 @@ final class page_manager {
     /**
      * Remove old revisions (US-E13-007 AK4): the newest KEEP_REVISIONS stay, the published and the latest revision
      * stay, and revisions that were published during the last KEEP_PUBLISHED_DAYS days stay. The time of a
-     * revision's last status change (publication or archiving) counts; reading a page never changes it. Copies of
-     * media that no remaining revision references are removed as well.
+     * revision's last status change (publication or archiving) counts; reading a page never changes it. Revisions
+     * that the removal of the installed starter site restores stay as well. Copies of media that no remaining revision
+     * references are removed as well.
      *
      * @param page $page Page.
      * @param int|null $now Current time.
@@ -573,6 +649,7 @@ final class page_manager {
         global $DB;
         $limit = $now - self::KEEP_PUBLISHED_DAYS * DAYSECS;
         $keep = array_filter([(int) $page->get('publishedrevid'), (int) $page->get('draftrevid')]);
+        $keep = array_merge($keep, installer::kept_revisions((int) $page->get('id')));
         $records = $DB->get_records(revision::TABLE, ['pageid' => $page->get('id')], 'id DESC', 'id, status, timemodified');
         $delete = [];
         $position = 0;
@@ -623,12 +700,14 @@ final class page_manager {
      * @param page $page Page.
      * @param int $userid Person.
      * @param int|null $now Current time.
+     * @param bool $takeover Take over an active lock of another person. Callers check the right to do so
+     *     (local/ltqbuilder:managepages); unsaved changes of the other person are not saved.
      * @return lock
-     * @throws \moodle_exception locked if another person holds an active lock.
+     * @throws \moodle_exception locked if another person holds an active lock and $takeover is false.
      */
-    public static function acquire_lock(page $page, int $userid, ?int $now = null): lock {
+    public static function acquire_lock(page $page, int $userid, ?int $now = null, bool $takeover = false): lock {
         $now = $now ?? time();
-        return self::critical($page, fn(): lock => self::acquire_lock_locked($page, $userid, $now));
+        return self::critical($page, fn(): lock => self::acquire_lock_locked($page, $userid, $now, $takeover));
     }
 
     /**
@@ -637,12 +716,13 @@ final class page_manager {
      * @param page $page Page.
      * @param int $userid Person.
      * @param int $now Current time.
+     * @param bool $takeover Take over an active lock of another person.
      * @return lock
      * @throws \moodle_exception locked if another person holds an active lock.
      */
-    private static function acquire_lock_locked(page $page, int $userid, int $now): lock {
+    private static function acquire_lock_locked(page $page, int $userid, int $now, bool $takeover = false): lock {
         $lock = lock::get_record(['pageid' => $page->get('id')]);
-        if ($lock && $lock->is_active($now) && (int) $lock->get('userid') !== $userid) {
+        if (!$takeover && $lock && $lock->is_active($now) && (int) $lock->get('userid') !== $userid) {
             throw self::locked_exception($lock);
         }
         if (!$lock) {
@@ -653,7 +733,7 @@ final class page_manager {
             } catch (\dml_write_exception $e) {
                 // A parallel request created the lock first.
                 $lock = lock::get_record(['pageid' => $page->get('id')]);
-                if (!$lock || ((int) $lock->get('userid') !== $userid && $lock->is_active($now))) {
+                if (!$lock || (!$takeover && (int) $lock->get('userid') !== $userid && $lock->is_active($now))) {
                     throw $lock ? self::locked_exception($lock) : $e;
                 }
             }

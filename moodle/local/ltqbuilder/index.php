@@ -15,7 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * List of builder pages and creation of the front page from the template (US-E13-001).
+ * List of builder pages, creation of the front page and the login page from their templates (US-E13-001,
+ * US-E13-006).
  *
  * @package    local_ltqbuilder
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -59,12 +60,33 @@ if ($action === 'createfrontpage') {
         );
     }
     redirect($url);
+} else if ($action === 'createloginpage') {
+    require_sesskey();
+    require_capability('local/ltqbuilder:managepages', $context);
+    if (page_manager::find_page($context, 'login', '') === null) {
+        $page = page_manager::create_page(
+            $context,
+            'login',
+            '',
+            document::empty_loginpage(get_string('loginpage_welcome', 'local_ltqbuilder'), current_language()),
+            (int) $USER->id
+        );
+        redirect(
+            new moodle_url('/local/ltqbuilder/view.php', ['id' => $page->get('id')]),
+            get_string('pagecreated', 'local_ltqbuilder'),
+            null,
+            \core\output\notification::NOTIFY_SUCCESS
+        );
+    }
+    redirect($url);
 }
 
 $pages = [];
 $hasfrontpage = false;
+$hasloginpage = false;
 foreach (page::get_records(['contextid' => $context->id], 'kind, lang') as $page) {
     $hasfrontpage = $hasfrontpage || $page->get('kind') === 'frontpage';
+    $hasloginpage = $hasloginpage || $page->get('kind') === 'login';
     [$status, $statusclass] = admin::page_status($page);
     $id = $page->get('id');
     $pages[] = [
@@ -78,6 +100,7 @@ foreach (page::get_records(['contextid' => $context->id], 'kind, lang') as $page
         'viewurl' => (new moodle_url('/local/ltqbuilder/view.php', ['id' => $id]))->out(false),
         'revisionsurl' => (new moodle_url('/local/ltqbuilder/revisions.php', ['id' => $id]))->out(false),
         'editurl' => (new moodle_url('/local/ltqbuilder/edit.php', ['id' => $id]))->out(false),
+        'exporturl' => (new moodle_url('/local/ltqbuilder/export.php', ['id' => $id]))->out(false),
         'canmanage' => $canmanage,
     ];
 }
@@ -88,6 +111,10 @@ echo $OUTPUT->render_from_template('local_ltqbuilder/admin/pages', [
     'haspages' => $pages !== [],
     'pages' => $pages,
     'cancreate' => $canmanage && !$hasfrontpage,
+    'cancreatelogin' => $canmanage && !$hasloginpage,
+    'importurl' => $canmanage ? (new moodle_url('/local/ltqbuilder/import.php'))->out(false) : '',
+    'startersurl' => has_capability('local/ltqbuilder:managetemplates', $context)
+        ? (new moodle_url('/local/ltqbuilder/starters.php'))->out(false) : '',
     'createurl' => $url->out(false),
     'sesskey' => sesskey(),
 ]);

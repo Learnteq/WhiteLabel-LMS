@@ -74,13 +74,7 @@ foreach ($list as $index => $revision) {
     } else if ($revision->get('restoredfrom')) {
         $origin = get_string('restoredfrom', 'local_ltqbuilder', $revision->get('restoredfrom'));
     }
-    if (isset($users[$userid])) {
-        $person = fullname($users[$userid]);
-    } else if ($userid === revision::USER_SYSTEM) {
-        $person = get_string('system', 'local_ltqbuilder');
-    } else {
-        $person = get_string('removedperson', 'local_ltqbuilder');
-    }
+    $person = admin::revision_person($userid, $users);
     $rows[] = [
         'id' => $revision->get('id'),
         'number' => $revision->get('id'),

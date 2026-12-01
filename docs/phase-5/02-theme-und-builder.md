@@ -626,7 +626,7 @@ Zusätzlich prüft die CI jede veröffentlichte Builder-Seite der Starter-Sites 
 | B23 | Badges und Zertifikate | Daten | R2 | Quelle | Bild mit Alternativtext aus Badge-Namen; Aussteller als Text | nein |
 | B24 | Neuigkeiten | Daten | R2 | Quelle (Website-Ankündigungen) | Artikel mit Überschriftenebene nach R03; Datum mit `time` | nein |
 
-Registrierung neuer Blocktypen [E]: Andere Plugins der Suite registrieren Blöcke über einen Hook des Builders (`local_ltqbuilder\hook\block_types`). Dashboard-Blöcke aus E02 und E10 kommen so in den Builder (US-E13-004). Der Hook ist neutral. Das KI-Paket kann darüber eigene Beiträge registrieren, der Builder kennt es nicht (ADR-0004, Testpflicht mit Test-Plugin ohne KI nach US-E28-008).
+Registrierung neuer Blocktypen [E]: Andere Plugins der Suite registrieren Blöcke über einen Hook des Builders (`local_ltqbuilder\hook\block_registration`). Dashboard-Blöcke aus E02 und E10 kommen so in den Builder (US-E13-004). Der Hook ist neutral. Das KI-Paket kann darüber eigene Beiträge registrieren, der Builder kennt es nicht (ADR-0004, Testpflicht mit Test-Plugin ohne KI nach US-E28-008).
 
 ## 7 Starter-Sites
 

@@ -17,9 +17,11 @@
 namespace local_ltqbuilder\external;
 
 use core_external\external_function_parameters;
+use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
 use local_ltqbuilder\local\page_manager;
+use local_ltqbuilder\local\preview_document;
 
 /**
  * Web service local_ltqbuilder_get_page: load a page with its latest document, status and lock.
@@ -53,19 +55,27 @@ class get_page extends base {
         $draft = page_manager::get_draft($page);
         $lock = page_manager::get_lock($page);
         $context = $page->get_context();
+        $doc = $draft ? page_manager::load_document($draft) : null;
+        $other = $lock && (int) $lock->get('userid') !== (int) $USER->id;
+        $holder = $other ? \core_user::get_user((int) $lock->get('userid')) : null;
         return [
             'id' => (int) $page->get('id'),
             'uuid' => $page->get('uuid'),
             'kind' => $page->get('kind'),
             'lang' => $page->get('lang'),
             'visibility' => $page->get('visibility'),
-            'document' => $draft ? \local_ltqbuilder\local\document\document::encode(page_manager::load_document($draft)) : '',
+            'document' => $doc ? \local_ltqbuilder\local\document\document::encode($doc) : '',
             'revision' => self::export_revision($draft),
             'publishedrevisionid' => (int) $page->get('publishedrevid'),
-            'lockedby' => $lock && (int) $lock->get('userid') !== (int) $USER->id ? (int) $lock->get('userid') : 0,
+            'lockedby' => $other ? (int) $lock->get('userid') : 0,
             'lockexpires' => $lock ? (int) $lock->get('timeexpires') : 0,
+            'lockedbyname' => $other && $holder ? fullname($holder) : '',
+            'locksince' => $other ? (int) $lock->get('timeacquired') : 0,
             'canpublish' => has_capability('local/ltqbuilder:publish', $context),
             'canmanage' => has_capability('local/ltqbuilder:managepages', $context),
+            'title' => $doc ? (string) $doc->meta->title : '',
+            'contextid' => (int) $context->id,
+            'viewers' => preview_document::viewers($doc ?? (object) ['sections' => []]),
         ];
     }
 
@@ -87,7 +97,15 @@ class get_page extends base {
             'lockedby' => new external_value(PARAM_INT, 'User who holds the lock, 0 if free or held by the caller'),
             'lockexpires' => new external_value(PARAM_INT, 'Expiry of the lock, 0 if none'),
             'canpublish' => new external_value(PARAM_BOOL, 'Whether the caller may publish'),
-            'canmanage' => new external_value(PARAM_BOOL, 'Whether the caller may manage pages'),
+            'canmanage' => new external_value(PARAM_BOOL, 'Whether the caller may manage pages and take over locks'),
+            'lockedbyname' => new external_value(PARAM_TEXT, 'Name of the person who holds the lock, empty if free or the caller'),
+            'locksince' => new external_value(PARAM_INT, 'Time the other person acquired the lock, 0 if none'),
+            'title' => new external_value(PARAM_TEXT, 'Title of the page from the document'),
+            'contextid' => new external_value(PARAM_INT, 'Context of the page'),
+            'viewers' => new external_multiple_structure(new external_single_structure([
+                'value' => new external_value(PARAM_RAW, 'guest, loggedin or role:shortname'),
+                'name' => new external_value(PARAM_TEXT, 'Localised name'),
+            ]), 'Viewers the preview can show the page for'),
         ]);
     }
 }

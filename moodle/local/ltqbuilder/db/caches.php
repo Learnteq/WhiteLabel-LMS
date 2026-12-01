@@ -33,4 +33,18 @@ $definitions = [
         'simpledata' => false,
         'invalidationevents' => ['local_ltqbuilder_pages_changed'],
     ],
+    // Unsaved documents of the editor for the live preview, bound to page and person, for the lifetime of a preview
+    // token (US-E13-010 AK1).
+    'previewdocs' => [
+        'mode' => cache_store::MODE_APPLICATION,
+        'simplekeys' => true,
+        'simpledata' => true,
+        'ttl' => 900,
+    ],
+    // Font faces of a theme for the preview, per theme and theme revision (OP-7.B01).
+    'fontfaces' => [
+        'mode' => cache_store::MODE_APPLICATION,
+        'simplekeys' => true,
+        'simpledata' => false,
+    ],
 ];

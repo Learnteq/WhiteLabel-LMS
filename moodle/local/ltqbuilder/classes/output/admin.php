@@ -37,16 +37,22 @@ final class admin {
      * @param \moodle_url $url Address of the page.
      * @param page|null $page Builder page shown, null for the list.
      * @param string $capability Capability required in the context of the page.
+     * @param string $section Admin page of the navigation.
      * @return bool False if the feature is off; a notice was printed and the caller must stop.
      */
-    public static function setup(\moodle_url $url, ?page $page, string $capability = 'local/ltqbuilder:edit'): bool {
+    public static function setup(
+        \moodle_url $url,
+        ?page $page,
+        string $capability = 'local/ltqbuilder:edit',
+        string $section = 'local_ltqbuilder_pages'
+    ): bool {
         global $PAGE, $OUTPUT, $CFG;
         require_once($CFG->libdir . '/adminlib.php');
         $context = $page ? $page->get_context() : \context_system::instance();
         require_login();
         require_capability('local/ltqbuilder:edit', $context);
         require_capability($capability, $context);
-        admin_externalpage_setup('local_ltqbuilder_pages', '', null, $url, ['pagelayout' => 'admin']);
+        admin_externalpage_setup($section, '', null, $url, ['pagelayout' => 'admin']);
         $PAGE->set_url($url);
         if ($page !== null) {
             $title = self::page_title_html($page);
@@ -209,5 +215,95 @@ final class admin {
             }
         }
         return $parts ? implode(', ', $parts) : get_string('diff:none', 'local_ltqbuilder');
+    }
+
+    /**
+     * Name of the author of a revision.
+     *
+     * @param int $userid Author id, revision::USER_SYSTEM or revision::USER_REMOVED.
+     * @param \stdClass[] $users User records by id.
+     * @return string
+     */
+    public static function revision_person(int $userid, array $users): string {
+        if (isset($users[$userid])) {
+            return fullname($users[$userid]);
+        }
+        if ($userid === revision::USER_SYSTEM) {
+            return get_string('system', 'local_ltqbuilder');
+        }
+        return get_string('removedperson', 'local_ltqbuilder');
+    }
+
+    /**
+     * Localised name of a field that page_manager::diff() reports, such as props.heading or position.
+     *
+     * @param string $field Field.
+     * @param string $component Component of the block type.
+     * @return string
+     */
+    public static function field_label(string $field, string $component = 'local_ltqbuilder'): string {
+        $manager = get_string_manager();
+        if (str_starts_with($field, 'props.')) {
+            $name = substr($field, 6);
+            foreach (array_unique([$component, 'local_ltqbuilder']) as $source) {
+                if ($manager->string_exists('prop:' . $name, $source)) {
+                    return get_string('prop:' . $name, $source);
+                }
+            }
+            return $name;
+        }
+        return $manager->string_exists('field:' . $field, 'local_ltqbuilder') ? get_string('field:' . $field, 'local_ltqbuilder')
+            : $field;
+    }
+
+    /**
+     * Template context of a starter site package: what the installation creates and which features it needs.
+     *
+     * @param \local_ltqbuilder\local\starter\package $package Package.
+     * @return array
+     */
+    public static function starter_context(\local_ltqbuilder\local\starter\package $package): array {
+        $text = [\local_ltqbuilder\local\starter\package::class, 'text'];
+        $manifest = $package->manifest;
+        $names = [];
+        foreach ($manifest->categories as $category) {
+            $names[$category->key] = $text($category->name);
+        }
+        $categories = [];
+        foreach ($manifest->categories as $category) {
+            $categories[] = [
+                'name' => $names[$category->key],
+                'parent' => isset($category->parent) ? $names[$category->parent] : '',
+            ];
+        }
+        $pages = [];
+        foreach ($manifest->pages as $page) {
+            $pages[] = ['kind' => get_string('kind:' . $page->kind, 'local_ltqbuilder'), 'slug' => $page->slug ?? ''];
+        }
+        return [
+            'key' => $package->get_key(),
+            'number' => $manifest->number ?? '',
+            'title' => $text($manifest->title),
+            'version' => $package->get_version(),
+            'description' => $text($manifest->description),
+            'audience' => $text($manifest->audience ?? null),
+            'character' => $text($manifest->tokens->character ?? null),
+            'brandcolour' => $manifest->tokens->brandColour,
+            'license' => get_string(
+                'starterlicense_' . str_replace(['-', '.'], '', strtolower($manifest->license->content)),
+                'local_ltqbuilder'
+            ),
+            'flags' => array_map(fn($flag) => ['title' => $text($flag->title)], $manifest->flags ?? []),
+            'hasflags' => !empty($manifest->flags),
+            'categories' => $categories,
+            'courses' => array_map(
+                fn($course) => ['name' => $text($course->fullname), 'category' => $names[$course->category]],
+                $manifest->courses
+            ),
+            'events' => count($manifest->events ?? []),
+            'pages' => $pages,
+            'menu' => array_map(fn($item) => ['label' => $text($item->label)], $manifest->menu ?? []),
+            'hasmenu' => !empty($manifest->menu),
+        ];
     }
 }

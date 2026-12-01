@@ -67,6 +67,11 @@ class text extends base {
     }
 
     #[\Override]
+    public function get_richtext_fields(): array {
+        return ['html'];
+    }
+
+    #[\Override]
     public function sanitise(\stdClass $props, \context $context): \stdClass {
         $props->html = richtext::clean((string) $props->html);
         return $props;

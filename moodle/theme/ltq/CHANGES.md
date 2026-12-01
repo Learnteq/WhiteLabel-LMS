@@ -1,5 +1,22 @@
 # Änderungen theme_ltq
 
+## 0.1.2 (2026-12-02, Alpha)
+
+Inkrement 4: Login-Slot für den Builder.
+
+### Neu
+
+- Slot `login` wird auf der Login-Seite ausgegeben: Inhalt des Slots um die Kernausgabe herum, die Kernausgabe (Formular, Identitätsanbieter, Meldungen) erscheint unverändert an der Marke `slot_content::CORE_MARKER`; ohne Marke steht der Slot vor der Kernausgabe, ohne Inhalt bleibt die Login-Seite unverändert. Kein weiteres Template-Override.
+- Tests für den Login-Slot mit und ohne Marke.
+
+### Behoben
+
+- `.btn-outline-danger` und `blockquote` aus Tokens: Boost 5.1 und 5.2 kompilieren beide Farben statisch, im Dunkelmodus lag der Kontrast unter 4,5:1 (CI von Inkrement 4).
+
+### Behoben nach dem Review
+
+- Der Slot `login` erscheint nur auf der Login-Seite (Seitentyp `login-index`); Registrierung, Passwort vergessen, MFA, Altersprüfung und OAuth 2 mit dem Layout `login` bleiben unverändert (QA-B0.2.0-005).
+
 ## 0.1.1 (2026-12-01, Alpha)
 
 Inkrement 3: Slot für den Builder.

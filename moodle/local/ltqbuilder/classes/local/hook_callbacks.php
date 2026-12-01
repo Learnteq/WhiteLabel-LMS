@@ -43,29 +43,65 @@ final class hook_callbacks {
         $hook->add_block_type(new block\button());
         $hook->add_block_type(new block\cardgrid());
         $hook->add_block_type(new block\courselist());
+        $hook->add_block_type(new block\imagetext());
+        $hook->add_block_type(new block\categorytiles());
+        $hook->add_block_type(new block\faq());
+        $hook->add_block_type(new block\testimonial());
+        $hook->add_block_type(new block\stats());
+        $hook->add_block_type(new block\video());
+        $hook->add_block_type(new block\events());
+        $hook->add_block_type(new block\logos());
+        $hook->add_block_type(new block\contact());
+        $hook->add_block_type(new block\loginform());
     }
 
     /**
-     * Fill the front page slot of theme_ltq with the published front page (ADR-0015 decision 1).
+     * On the login page, remove the copies of unsaved editor documents from the browser (local_ltqbuilder/local/editor/
+     * backup), so nothing stays in the browser after a logout on a shared computer.
      *
-     * Only the slot frontpage is served in this release. Without a published page, with the feature switched off
-     * or for visitors who may not see the page, nothing is added and the theme shows the core front page.
+     * @param \core\hook\output\before_footer_html_generation $hook The hook.
+     * @return void
+     */
+    public static function before_footer(\core\hook\output\before_footer_html_generation $hook): void {
+        global $PAGE;
+        if ($PAGE->pagetype !== 'login-index') {
+            return;
+        }
+        $PAGE->requires->js_call_amd('local_ltqbuilder/local/editor/backup', 'init');
+    }
+
+    /**
+     * Fill the slots frontpage and login of theme_ltq with the published page of that kind (ADR-0015 decision 1).
+     *
+     * Without a published page, with the feature switched off or for visitors who may not see the page, nothing is
+     * added and the theme shows the output of the core. On the login page the login block marks where the theme puts
+     * the output of the core (login form, identity providers, messages); the core form is never replaced.
      *
      * @param \theme_ltq\hook\slot_content $hook The hook.
      * @return void
      */
     public static function slot_content(\theme_ltq\hook\slot_content $hook): void {
-        if ($hook->slot !== 'frontpage') {
+        if (!in_array($hook->slot, ['frontpage', 'login'], true)) {
             return;
         }
         $context = \context_system::instance();
         if (!feature::enabled($context)) {
             return;
         }
-        $html = page_html::render_published('frontpage', $context);
-        if ($html !== '') {
-            $hook->add_content($html, 'local_ltqbuilder');
+        $html = page_html::render_published($hook->slot, $context);
+        if ($html === '') {
+            return;
         }
+        if ($hook->slot === 'login') {
+            $marker = compat::slot_core_marker();
+            if ($marker === null || !str_contains($html, block\loginform::MARKER)) {
+                // Without the login block the output of the core could end up in the wrong place: leave the slot empty.
+                return;
+            }
+            $html = preg_replace('/' . preg_quote(block\loginform::MARKER, '/') . '/', $marker, $html, 1);
+            $html = str_replace(block\loginform::MARKER, '', $html);
+        }
+        $hook->add_content($html, 'local_ltqbuilder');
     }
 
     /**

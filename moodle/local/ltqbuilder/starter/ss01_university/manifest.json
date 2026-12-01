@@ -1,0 +1,257 @@
+{
+  "format": "ltq-starter",
+  "schemaVersion": "1.0.0",
+  "key": "ss01_university",
+  "version": "1.0.0",
+  "number": "SS01",
+  "title": {
+    "en": "University",
+    "de": "Hochschule"
+  },
+  "description": {
+    "en": "Front page with semester notice, faculties as tiles, events, questions about the start of studies and the contact of the service point.",
+    "de": "Startseite mit Semesterhinweis, Fakultäten als Kacheln, Terminen, Fragen zum Studienstart und Kontakt der Servicestelle."
+  },
+  "audience": {
+    "en": "Students, teaching staff and administrators",
+    "de": "Studierende, Lehrende und Administration"
+  },
+  "license": {
+    "content": "CC0-1.0",
+    "media": "CC0-1.0",
+    "file": "LICENSE.md",
+    "attribution": "Learnteq UG (haftungsbeschränkt)"
+  },
+  "tokens": {
+    "brandColour": "#1d4f91",
+    "character": {
+      "en": "Factual, high density of information",
+      "de": "Sachlich, hohe Informationsdichte"
+    },
+    "names": [
+      "color.action.primary",
+      "color.surface.selected",
+      "color.text.link"
+    ]
+  },
+  "flags": [
+    {
+      "key": "sso_saml2",
+      "title": {
+        "en": "Single sign-on assistant (SAML2)",
+        "de": "SSO-Assistent (SAML2)"
+      }
+    },
+    {
+      "key": "grading_presets",
+      "title": {
+        "en": "Grading presets",
+        "de": "Bewertungs-Presets"
+      }
+    },
+    {
+      "key": "bigbluebutton",
+      "title": {
+        "en": "BigBlueButton",
+        "de": "BigBlueButton"
+      }
+    },
+    {
+      "key": "course_templates",
+      "title": {
+        "en": "Course templates",
+        "de": "Kursvorlagen"
+      }
+    }
+  ],
+  "menu": [
+    {
+      "label": {
+        "en": "Course catalogue",
+        "de": "Vorlesungsverzeichnis"
+      },
+      "url": "/course/index.php"
+    },
+    {
+      "label": {
+        "en": "Calendar",
+        "de": "Kalender"
+      },
+      "url": "/calendar/view.php?view=upcoming"
+    }
+  ],
+  "categories": [
+    {
+      "key": "faculties",
+      "name": {
+        "en": "Faculties",
+        "de": "Fakultäten"
+      },
+      "description": {
+        "en": "Courses of the faculties.",
+        "de": "Lehrveranstaltungen der Fakultäten."
+      }
+    },
+    {
+      "key": "fac_engineering",
+      "name": {
+        "en": "Faculty of Engineering",
+        "de": "Fakultät für Ingenieurwissenschaften"
+      },
+      "parent": "faculties",
+      "description": {
+        "en": "Lectures, exercises and laboratory courses.",
+        "de": "Vorlesungen, Übungen und Laborpraktika."
+      }
+    },
+    {
+      "key": "fac_economics",
+      "name": {
+        "en": "Faculty of Economics",
+        "de": "Fakultät für Wirtschaftswissenschaften"
+      },
+      "parent": "faculties",
+      "description": {
+        "en": "Courses in business administration and economics.",
+        "de": "Lehrveranstaltungen in BWL und VWL."
+      }
+    },
+    {
+      "key": "fac_social",
+      "name": {
+        "en": "Faculty of Social Sciences",
+        "de": "Fakultät für Sozialwissenschaften"
+      },
+      "parent": "faculties",
+      "description": {
+        "en": "Seminars and lectures of the social sciences.",
+        "de": "Seminare und Vorlesungen der Sozialwissenschaften."
+      }
+    },
+    {
+      "key": "central",
+      "name": {
+        "en": "Central institutions",
+        "de": "Zentrale Einrichtungen"
+      },
+      "description": {
+        "en": "Offers for all students.",
+        "de": "Angebote für alle Studierenden."
+      }
+    },
+    {
+      "key": "language_centre",
+      "name": {
+        "en": "Language centre",
+        "de": "Sprachenzentrum"
+      },
+      "parent": "central",
+      "description": {
+        "en": "Language courses for all levels.",
+        "de": "Sprachkurse auf allen Niveaus."
+      }
+    },
+    {
+      "key": "library",
+      "name": {
+        "en": "University library",
+        "de": "Universitätsbibliothek"
+      },
+      "parent": "central",
+      "description": {
+        "en": "Courses on research and academic writing.",
+        "de": "Kurse zu Recherche und wissenschaftlichem Arbeiten."
+      }
+    }
+  ],
+  "courses": [
+    {
+      "key": "academic_writing",
+      "category": "library",
+      "fullname": {
+        "en": "Introduction to academic work",
+        "de": "Einführung wissenschaftliches Arbeiten"
+      },
+      "shortname": "SS01-WISSARB",
+      "summary": {
+        "en": "Example course: research, citing and structuring a term paper.",
+        "de": "Beispielkurs: Recherche, Zitieren und Aufbau einer Hausarbeit."
+      }
+    },
+    {
+      "key": "lecture",
+      "category": "fac_engineering",
+      "fullname": {
+        "en": "Lecture with exercises",
+        "de": "Vorlesung mit Übungsbetrieb"
+      },
+      "shortname": "SS01-VLUEB",
+      "summary": {
+        "en": "Example course: weekly lecture with exercise sheets and tutorials.",
+        "de": "Beispielkurs: wöchentliche Vorlesung mit Übungsblättern und Tutorien."
+      }
+    }
+  ],
+  "events": [
+    {
+      "key": "intro_days",
+      "name": {
+        "en": "Introduction days for first-year students",
+        "de": "Einführungstage für Erstsemester"
+      },
+      "days": 14,
+      "time": "09:00",
+      "minutes": 480,
+      "location": {
+        "en": "Main building",
+        "de": "Hauptgebäude"
+      }
+    },
+    {
+      "key": "library_tour",
+      "name": {
+        "en": "Guided tour of the library",
+        "de": "Führung durch die Bibliothek"
+      },
+      "days": 16,
+      "time": "14:00",
+      "minutes": 60,
+      "location": {
+        "en": "University library",
+        "de": "Universitätsbibliothek"
+      }
+    },
+    {
+      "key": "abroad_info",
+      "name": {
+        "en": "Information on a semester abroad",
+        "de": "Infoveranstaltung Auslandssemester"
+      },
+      "days": 21,
+      "time": "16:00",
+      "minutes": 90,
+      "location": {
+        "en": "Online",
+        "de": "Online"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "key": "frontpage",
+      "kind": "frontpage",
+      "files": {
+        "en": "pages/frontpage.en.json",
+        "de": "pages/frontpage.de.json"
+      }
+    }
+  ],
+  "media": [
+    {
+      "file": "ss01-university-illustration.png",
+      "license": "CC0-1.0",
+      "author": "Learnteq UG (haftungsbeschränkt), eigene Grafik",
+      "description": "Bücherregal in den Farben der Hochschule"
+    }
+  ]
+}

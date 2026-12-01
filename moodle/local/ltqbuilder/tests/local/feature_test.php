@@ -101,7 +101,7 @@ final class feature_test extends \advanced_testcase {
 
         $login = new \theme_ltq\hook\slot_content('login', new \moodle_page());
         hook_callbacks::slot_content($login);
-        $this->assertFalse($login->has_content(), 'The login slot is prepared but not served yet.');
+        $this->assertFalse($login->has_content(), 'Without a published login page the core login page stays.');
 
         feature::set_enabled(false);
         $this->reset_registers();
@@ -124,6 +124,62 @@ final class feature_test extends \advanced_testcase {
         $main = $page->get_renderer('core', null, RENDERER_TARGET_GENERAL)->main_content();
         $this->assertStringStartsWith('<div role="main"><div class="ltq-slot ltq-slot-frontpage"', $main);
         $this->assertStringContainsString('data-ltq-page=', $main);
+    }
+
+    public function test_login_slot_places_the_core_form_at_the_login_block(): void {
+        if (!class_exists('\theme_ltq\output\core_renderer') || compat::slot_core_marker() === null) {
+            $this->markTestSkipped('theme_ltq with the login slot is not installed.');
+        }
+        $this->enable_builder();
+        $admin = (int) get_admin()->id;
+        $doc = \local_ltqbuilder\local\document\document::empty_loginpage('Welcome to the academy', 'en');
+        $page = page_manager::create_page(\context_system::instance(), 'login', '', $doc, $admin);
+        page_manager::publish($page, $admin);
+
+        $hook = new \theme_ltq\hook\slot_content('login', new \moodle_page());
+        hook_callbacks::slot_content($hook);
+        $html = $hook->get_content();
+        $this->assertStringContainsString('Welcome to the academy', $html);
+        $this->assertSame(1, substr_count($html, \theme_ltq\hook\slot_content::CORE_MARKER));
+        $this->assertStringNotContainsString(\local_ltqbuilder\block\loginform::MARKER, $html);
+
+        $moodlepage = new \moodle_page();
+        $moodlepage->set_context(\context_system::instance());
+        $moodlepage->set_url('/login/index.php');
+        $moodlepage->set_pagelayout('login');
+        $moodlepage->force_theme('ltq');
+        $main = $moodlepage->get_renderer('core', null, RENDERER_TARGET_GENERAL)->main_content();
+        $this->assertStringStartsWith('<div role="main"><div class="ltq-slot ltq-slot-login"', $main);
+        $token = strpos($main, '[MAIN CONTENT GOES HERE');
+        $this->assertGreaterThan(strpos($main, 'Welcome to the academy'), $token, 'The core login form follows the welcome text.');
+        $this->assertLessThan($token, strpos($main, 'ltq-block-loginform'), 'The core form sits inside the login block.');
+
+        feature::set_enabled(false);
+        $this->reset_registers();
+        $hook = new \theme_ltq\hook\slot_content('login', new \moodle_page());
+        hook_callbacks::slot_content($hook);
+        $this->assertFalse($hook->has_content(), 'Switched off: the core login page stays.');
+    }
+
+    /**
+     * The login page removes the copies of unsaved editor documents from the browser; other pages do not load the
+     * module (QA-B0.2.0-006).
+     */
+    public function test_login_page_removes_browser_copies(): void {
+        global $PAGE;
+        $callbacks = \core\di::get(\core\hook\manager::class)->get_callbacks_for_hook(
+            \core\hook\output\before_footer_html_generation::class
+        );
+        $this->assertContains(hook_callbacks::class . '::before_footer', array_column($callbacks, 'callback'));
+        foreach (['login-index' => true, 'login-signup' => false, 'site-index' => false] as $pagetype => $expected) {
+            $PAGE = new \moodle_page();
+            $PAGE->set_context(\context_system::instance());
+            $PAGE->set_url('/' . str_replace('-', '/', $pagetype) . '.php');
+            $PAGE->set_pagetype($pagetype);
+            hook_callbacks::before_footer(new \core\hook\output\before_footer_html_generation($PAGE->get_renderer('core')));
+            $code = $PAGE->requires->get_end_code();
+            $this->assertSame($expected, str_contains($code, 'local_ltqbuilder/local/editor/backup'), $pagetype);
+        }
     }
 
     public function test_theme_palette_detection(): void {

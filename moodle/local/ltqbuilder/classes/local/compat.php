@@ -98,4 +98,112 @@ final class compat {
         }
         return \theme_ltq\api\palette::colour($token, $mode);
     }
+
+    /**
+     * Marker by which theme_ltq places the output of the core inside the content of a slot, or null if the theme
+     * cannot wrap the output of the core (theme missing or older than the login slot).
+     *
+     * @return string|null
+     */
+    public static function slot_core_marker(): ?string {
+        $constant = '\\theme_ltq\\hook\\slot_content::CORE_MARKER';
+        if (!self::detect('slotcoremarker', fn() => class_exists('\\theme_ltq\\hook\\slot_content') && defined($constant))) {
+            return null;
+        }
+        return defined($constant) ? (string) constant($constant) : null;
+    }
+
+    /**
+     * Whether theme_ltq offers its brand colour setting, which a starter site sets (token set, US-E12-007).
+     *
+     * @return bool
+     */
+    public static function has_theme_brand_colour(): bool {
+        return self::detect('themebrandcolour', function (): bool {
+            global $CFG;
+            // The setting extends a class of adminlib; without it the autoloader fails with a fatal error.
+            require_once($CFG->libdir . '/adminlib.php');
+            return class_exists('\\theme_ltq\\admin\\setting_brandcolour');
+        });
+    }
+
+    /**
+     * Current brand colour of theme_ltq, empty if none is set or the theme is missing.
+     *
+     * @return string
+     */
+    public static function get_theme_brand_colour(): string {
+        if (!self::has_theme_brand_colour()) {
+            return '';
+        }
+        return (string) get_config('theme_ltq', 'brandcolour');
+    }
+
+    /**
+     * Set the brand colour of theme_ltq through its admin setting, which checks the contrast and normalises the
+     * value. Theme caches are reset so the new tokens apply.
+     *
+     * @param string $colour Colour as #rrggbb, empty for the colour of the design system.
+     * @return bool True if the colour was stored.
+     */
+    public static function set_theme_brand_colour(string $colour): bool {
+        global $CFG;
+        if (!self::has_theme_brand_colour()) {
+            return false;
+        }
+        require_once($CFG->libdir . '/adminlib.php');
+        $setting = new \theme_ltq\admin\setting_brandcolour('theme_ltq/brandcolour', '', '', '');
+        if ($setting->write_setting($colour) !== '') {
+            return false;
+        }
+        theme_reset_all_caches();
+        return true;
+    }
+
+    /**
+     * Options of the rich text editor of the site for text fields that the editor creates in the browser.
+     *
+     * TinyMCE, the default editor of the core, can be set up for any text area with the options it would get through
+     * the editor API (texteditor::use_editor()). Other editors or a plain text preference leave rich text fields as
+     * text areas with HTML; the server cleans the text in both cases.
+     *
+     * @param \context $context Context of the page.
+     * @return array|null Options for editor_tiny/editor setupForTarget(), null if TinyMCE is not the editor.
+     */
+    public static function richtext_options(\context $context): ?array {
+        global $CFG, $PAGE;
+        $usable = self::detect('tiny', function (): bool {
+            global $CFG;
+            require_once($CFG->libdir . '/editorlib.php');
+            if (!class_exists('\\editor_tiny\\editor') || !class_exists('\\editor_tiny\\manager')) {
+                return false;
+            }
+            if (!method_exists('\\editor_tiny\\manager', 'get_plugin_configuration')) {
+                return false;
+            }
+            return editors_get_preferred_editor(FORMAT_HTML) instanceof \editor_tiny\editor;
+        });
+        if (!$usable) {
+            return null;
+        }
+        require_once($CFG->libdir . '/editorlib.php');
+        $editor = editors_get_preferred_editor(FORMAT_HTML);
+        $siteconfig = get_config('editor_tiny');
+        $options = ['context' => $context, 'maxfiles' => 0, 'noclean' => false, 'trusttext' => false];
+        return [
+            'css' => $PAGE->theme->editor_css_url()->out(false),
+            'context' => $context->id,
+            'filepicker' => new \stdClass(),
+            'draftitemid' => 0,
+            'currentLanguage' => current_language(),
+            'branding' => property_exists($siteconfig, 'branding') ? !empty($siteconfig->branding) : true,
+            'language' => [
+                'currentlang' => current_language(),
+                'installed' => get_string_manager()->get_list_of_translations(true),
+                'available' => get_string_manager()->get_list_of_languages(),
+            ],
+            'placeholderSelectors' => [],
+            'plugins' => (new \editor_tiny\manager())->get_plugin_configuration($context, $options, [], $editor),
+        ];
+    }
 }

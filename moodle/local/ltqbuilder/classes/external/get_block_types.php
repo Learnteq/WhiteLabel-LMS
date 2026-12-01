@@ -65,6 +65,12 @@ class get_block_types extends base {
                 'dynamic' => $type->is_dynamic(),
                 'rules' => $type->get_rules(),
                 'schema' => json_encode($type->get_props_schema()),
+                'labels' => json_encode(
+                    self::labels($type->get_props_schema(), $type->get_component(), $type->get_name()),
+                    JSON_FORCE_OBJECT
+                ),
+                'richtext' => $type->get_richtext_fields(),
+                'provides' => $type->provides(),
             ];
         }
         return ['types' => $types];
@@ -88,7 +94,55 @@ class get_block_types extends base {
                 'dynamic' => new external_value(PARAM_BOOL, 'Whether the block is rendered per request'),
                 'rules' => new external_multiple_structure(new external_value(PARAM_ALPHANUMEXT, 'Rule')),
                 'schema' => new external_value(PARAM_RAW, 'JSON Schema of the properties'),
+                'labels' => new external_value(PARAM_RAW, 'JSON object with localised names of properties (prop:name) and values '
+                    . '(value:value)'),
+                'richtext' => new external_multiple_structure(new external_value(PARAM_ALPHANUMEXT, 'Property with rich text')),
+                'provides' => new external_multiple_structure(new external_value(
+                    PARAM_ALPHANUMEXT,
+                    'Function the block provides for page checks, for example loginform (mandatory login block)'
+                )),
             ])),
         ]);
+    }
+
+    /**
+     * Localised names of the properties and enumeration values of a schema, from the providing component or from
+     * local_ltqbuilder. A string with the type name, such as prop:faq/items, wins over the general one, such as
+     * prop:items. Names without string keep the property name or value.
+     *
+     * @param array $schema Schema of the properties.
+     * @param string $component Providing component.
+     * @param string $type Type name, empty for general strings only.
+     * @return array Keys prop:name and value:value.
+     */
+    public static function labels(array $schema, string $component, string $type = ''): array {
+        $labels = [];
+        $manager = get_string_manager();
+        $lookup = function (string $key, string $fallback) use ($manager, $component, $type): string {
+            [$prefix, $name] = explode(':', $key, 2);
+            $keys = $type !== '' ? [$prefix . ':' . $type . '/' . $name, $key] : [$key];
+            foreach ($keys as $candidate) {
+                foreach (array_unique([$component, 'local_ltqbuilder']) as $source) {
+                    if (clean_param($candidate, PARAM_STRINGID) === $candidate && $manager->string_exists($candidate, $source)) {
+                        return get_string($candidate, $source);
+                    }
+                }
+            }
+            return $fallback;
+        };
+        $walk = function (array $node) use (&$walk, &$labels, $lookup): void {
+            foreach ($node['properties'] ?? [] as $name => $child) {
+                $labels['prop:' . $name] = $lookup('prop:' . $name, (string) $name);
+                $walk($child);
+            }
+            if (isset($node['items']) && is_array($node['items'])) {
+                $walk($node['items']);
+            }
+            foreach ($node['enum'] ?? [] as $value) {
+                $labels['value:' . $value] = $lookup('value:' . $value, (string) $value);
+            }
+        };
+        $walk($schema);
+        return $labels;
     }
 }

@@ -34,6 +34,10 @@ $callbacks = [
         'priority' => 1000,
     ],
     [
+        'hook' => \core\hook\output\before_footer_html_generation::class,
+        'callback' => [\local_ltqbuilder\local\hook_callbacks::class, 'before_footer'],
+    ],
+    [
         'hook' => \theme_ltq\hook\slot_content::class,
         'callback' => [\local_ltqbuilder\local\hook_callbacks::class, 'slot_content'],
     ],

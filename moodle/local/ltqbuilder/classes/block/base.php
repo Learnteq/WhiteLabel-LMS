@@ -135,6 +135,16 @@ abstract class base {
     }
 
     /**
+     * Properties that hold rich text. The editor edits them with the rich text editor of the site; the text is cleaned
+     * on saving and on rendering.
+     *
+     * @return string[] Property names on the top level of the properties.
+     */
+    public function get_richtext_fields(): array {
+        return [];
+    }
+
+    /**
      * Whether the block shows data that depends on the viewer. Dynamic blocks are rendered per request with a
      * capability check and never stored in the cache of the page.
      *
@@ -227,6 +237,17 @@ abstract class base {
     }
 
     /**
+     * File references the block shows: objects with the properties file and contenthash, such as images, videos and
+     * caption files. Saving stamps every reference with the content hash of the file and stores an immutable copy.
+     *
+     * @param \stdClass $props Properties.
+     * @return array[] Entries with key field (JSON pointer of the reference object, empty for the properties).
+     */
+    public function get_files(\stdClass $props): array {
+        return array_map(fn(array $image): array => ['field' => (string) $image['field']], $this->get_images($props));
+    }
+
+    /**
      * Links the block renders.
      *
      * @param \stdClass $props Properties.
@@ -309,6 +330,90 @@ abstract class base {
                 'contenthash' => ['type' => 'string', 'pattern' => '^[0-9a-f]{40}$',
                     'description' => 'SHA-1 of the file content, stamped on saving; selects the immutable copy'],
             ],
+        ];
+    }
+
+    /**
+     * Schema properties of a file reference that is no image, for example a video or a caption file. The editor offers
+     * the files of the page whose media type matches.
+     *
+     * @param string $mediatype Media type or range, for example video/* or text/vtt.
+     * @return array Properties file and contenthash.
+     */
+    protected static function file_properties(string $mediatype): array {
+        return [
+            'file' => ['type' => 'string', 'minLength' => 1, 'maxLength' => 255, 'pattern' => '^[^/\\\\]+$',
+                'contentMediaType' => $mediatype, 'description' => 'File name in the file area media of the page'],
+            'contenthash' => ['type' => 'string', 'pattern' => '^[0-9a-f]{40}$',
+                'description' => 'SHA-1 of the file content, stamped on saving; selects the immutable copy'],
+        ];
+    }
+
+    /**
+     * Schema properties of an optional block heading and its level.
+     *
+     * @return array Properties heading and level.
+     */
+    protected static function heading_properties(): array {
+        return [
+            'heading' => ['type' => 'string', 'maxLength' => 120],
+            'level' => ['type' => 'integer', 'minimum' => 2, 'maximum' => 5],
+        ];
+    }
+
+    /**
+     * Levels of the optional block heading and of the item titles below it.
+     *
+     * @param \stdClass $props Properties with heading and level.
+     * @return int[] Level of the heading and level of the items.
+     */
+    protected static function heading_levels(\stdClass $props): array {
+        $level = (int) ($props->level ?? 2);
+        return [$level, self::has_heading($props) ? min($level + 1, 6) : $level];
+    }
+
+    /**
+     * Whether the optional block heading is filled.
+     *
+     * @param \stdClass $props Properties.
+     * @return bool
+     */
+    protected static function has_heading(\stdClass $props): bool {
+        return trim((string) ($props->heading ?? '')) !== '';
+    }
+
+    /**
+     * Heading entry of the optional block heading for the checks.
+     *
+     * @param \stdClass $props Properties.
+     * @return array[] One entry or none.
+     */
+    protected static function block_heading(\stdClass $props): array {
+        if (!self::has_heading($props)) {
+            return [];
+        }
+        return [['field' => '/level', 'level' => self::heading_levels($props)[0], 'text' => (string) $props->heading]];
+    }
+
+    /**
+     * Template context of a file reference that is no image.
+     *
+     * @param \stdClass|null $reference Reference with file and contenthash, or null.
+     * @param render_context $context Render context.
+     * @return array|null Context with url and mimetype, or null if there is no immutable copy.
+     */
+    protected static function export_file(?\stdClass $reference, render_context $context): ?array {
+        if ($reference === null || !isset($reference->file)) {
+            return null;
+        }
+        $hash = isset($reference->contenthash) && is_string($reference->contenthash) ? $reference->contenthash : null;
+        $file = $context->media->get((string) $reference->file, $hash);
+        if ($file === null) {
+            return null;
+        }
+        return [
+            'url' => $context->media->url((string) $reference->file, $file['contenthash']),
+            'mimetype' => $file['mimetype'],
         ];
     }
 

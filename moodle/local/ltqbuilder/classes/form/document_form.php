@@ -37,6 +37,12 @@ class document_form extends \moodleform {
     /** @var array[] Errors of the last validation, each with path and message. */
     public array $documenterrors = [];
 
+    /** @var string[] File types of the media of a page: images, videos of block B12 and their WebVTT captions. */
+    public const MEDIA_TYPES = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.avif', '.mp4', '.webm', '.vtt'];
+
+    /** @var int Maximum size of one media file in bytes. Images have the smaller budgets of rule R11. */
+    public const MEDIA_MAXBYTES = 50 * 1024 * 1024;
+
     /**
      * Options of the media file manager.
      *
@@ -46,8 +52,8 @@ class document_form extends \moodleform {
         return [
             'subdirs' => 0,
             'maxfiles' => 50,
-            'maxbytes' => 2 * 1024 * 1024,
-            'accepted_types' => ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.avif'],
+            'maxbytes' => self::MEDIA_MAXBYTES,
+            'accepted_types' => self::MEDIA_TYPES,
         ];
     }
 

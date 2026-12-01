@@ -89,6 +89,24 @@
     --bs-btn-active-border-color: var(--ltq-color-border-strong);
 }
 
+.btn-outline-danger,
+[data-bs-theme] .btn-outline-danger {
+    --bs-btn-color: var(--ltq-color-feedback-danger-text);
+    --bs-btn-border-color: var(--ltq-color-action-danger-bg);
+    --bs-btn-hover-color: var(--ltq-color-action-danger-fg);
+    --bs-btn-hover-bg: var(--ltq-color-action-danger-bg);
+    --bs-btn-hover-border-color: var(--ltq-color-action-danger-bg);
+    --bs-btn-active-color: var(--ltq-color-action-danger-fg);
+    --bs-btn-active-bg: var(--ltq-color-action-danger-bg-active);
+    --bs-btn-active-border-color: var(--ltq-color-action-danger-bg-active);
+}
+
+/* Boost 5.1 and 5.2 compile the quotation colour statically (gray-700), unreadable in the dark mode. */
+blockquote {
+    color: var(--ltq-color-text-muted);
+    border-color: var(--ltq-color-border-strong);
+}
+
 .btn-danger,
 [data-bs-theme] .btn-danger {
     --bs-btn-color: var(--ltq-color-action-danger-fg);
