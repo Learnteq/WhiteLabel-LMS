@@ -1,0 +1,106 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqplatform/limits
+
+    Usage of the package limits of the instance with the reached warning levels. Works without JavaScript.
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * hasrows Whether limits are shown.
+    * rows List of name, value, max, percent and level.
+    * errors List of texts about problems in the setting.
+    * calculated Time of the last calculation as text, empty if none.
+    * pending Whether a recalculation is queued.
+    * portalurl Address of the customer portal, empty if none.
+    * canrefresh, refreshurl, sesskey Form to calculate again.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "hasrows": true,
+        "rows": [
+            {"name": "Accounts", "value": "400", "max": "500", "percent": "80", "level": "80 % reached"},
+            {"name": "Courses", "value": "12", "max": "200", "percent": "6", "level": "None"}
+        ],
+        "errors": [],
+        "calculated": "1 March 2027, 8:00",
+        "pending": false,
+        "portalurl": "https://portal.example.org/",
+        "canrefresh": true,
+        "refreshurl": "https://example.org/local/ltqplatform/limits.php",
+        "sesskey": "abc123"
+    }
+}}
+<div class="local-ltqplatform-limits">
+    {{#errors}}
+    <div class="alert alert-danger">{{.}}</div>
+    {{/errors}}
+    {{#hasrows}}
+    <div class="table-responsive" role="region" tabindex="0" aria-labelledby="local-ltqplatform-limits-caption">
+        <table class="table generaltable">
+            <caption id="local-ltqplatform-limits-caption">{{#str}} limits_caption, local_ltqplatform {{/str}}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}} limits_limit, local_ltqplatform {{/str}}</th>
+                    <th scope="col" class="text-end">{{#str}} limits_value, local_ltqplatform {{/str}}</th>
+                    <th scope="col" class="text-end">{{#str}} limits_max, local_ltqplatform {{/str}}</th>
+                    <th scope="col" class="text-end">{{#str}} limits_percent, local_ltqplatform {{/str}}</th>
+                    <th scope="col">{{#str}} limits_level, local_ltqplatform {{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#rows}}
+                <tr>
+                    <th scope="row">{{name}}</th>
+                    <td class="text-end">{{value}}</td>
+                    <td class="text-end">{{max}}</td>
+                    <td class="text-end">{{percent}}</td>
+                    <td>{{level}}</td>
+                </tr>
+                {{/rows}}
+            </tbody>
+        </table>
+    </div>
+    {{/hasrows}}
+    {{^hasrows}}
+    <p>{{#str}} limits_none, local_ltqplatform {{/str}}</p>
+    {{/hasrows}}
+    {{#calculated}}
+    <p>{{#str}} limits_calculated, local_ltqplatform, {{calculated}} {{/str}}</p>
+    {{/calculated}}
+    {{#pending}}
+    <p>{{#str}} limits_pending, local_ltqplatform {{/str}}</p>
+    {{/pending}}
+    {{#portalurl}}
+    <p><a href="{{portalurl}}">{{#str}} limits_portal, local_ltqplatform {{/str}}</a></p>
+    {{/portalurl}}
+    {{#canrefresh}}
+    <form method="post" action="{{refreshurl}}">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="action" value="refresh">
+        <button type="submit" class="btn btn-secondary">{{#str}} limits_refresh, local_ltqplatform {{/str}}</button>
+    </form>
+    {{/canrefresh}}
+</div>

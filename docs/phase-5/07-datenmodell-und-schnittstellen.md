@@ -1034,6 +1034,9 @@ Der Operator rendert `config.php` aus den Werten der Ressource `LtqInstance` (04
 | `local_ltqplatform` | `capacityapiurl` | Basis-URL des Kapazitätsplaners | Plattform |
 | `local_ltqplatform` | `tokenfile` | Pfad zur eingehängten Secret-Datei mit Instanz-Token; das Token steht nie in Datenbank oder Preset | OpenBao |
 | `local_ltqplatform` | `readonly` | `0` oder `1`, Nur-Lese-Modus nach Vertragsende (04, Abschnitt 5.5) | Deprovisionierung |
+| `local_ltqplatform` | `portalurl` | HTTPS-Adresse der Paketverwaltung im Kundenportal (optional; Änderung 2026-12-01, `local_ltqplatform` 0.1.0) | Plattform |
+| `local_ltqplatform` | `notices` | Hinweise der Plattform für die Administration (Format im README von `local_ltqplatform`; Änderung 2026-12-01) | Plattform |
+| `local_ltqplatform` | `examthreshold`, `examleadhours` | Schwellwert und angezeigte Vorlaufzeit der Prüfungsanmeldung (US-E23-014; Änderung 2026-12-01) | Paketdefinition |
 | `tool_ltqmetrics` | `tokenfile` | Pfad zum Abruf-Token des Metrik-Endpunkts | OpenBao |
 
 CLI-Vertrag [E]: Jedes CLI-Skript der Suite (`tool_ltqpresets/cli/apply.php`, `cli/export.php`, `tool_ltqexport/cli/manifest.php`, `local_ltqconsole/cli/features.php`) unterstützt `--json` und schreibt dann genau ein JSON-Objekt nach `ltq-cli-result` auf stdout: `{"schemaVersion":"1.0.0","command":"...","status":"ok|error","exitCode":0,"runUuid":"...","changes":12,"skipped":0,"messages":[...]}`. Exit-Codes nach ADR-0013 (0 bis 4; Code 4 für ungültige Aufrufe seit der Änderung vom 2026-12-01). Der Operator wertet nur Exit-Code und JSON aus, nie Textausgaben.
@@ -1117,6 +1120,11 @@ Ablauf in 04, Abschnitt 8.3. Vertrag `ltq-capacity` v1 [E]:
 ```
 
 `reference` ist die `uuid` aus `local_ltqplatform_examres`; Kurs, Test und Person verlassen die Instanz nicht. Stornierung über `DELETE` auf denselben Pfad mit Reservierungs-ID. Zeitüberschreitung nach 5 Sekunden führt zum Status `unconfirmed` (04, Abschnitt 8.3).
+
+Änderung 2026-12-01 (Review von `local_ltqplatform` 0.1.0, QA-L0.1.0-003 und -004) [E]:
+
+- `local_ltqplatform` liest alle Werte aus 8.2 nur aus `forced_plugin_settings`; in der Datenbank gespeicherte Werte wirken nicht. `capacityapiurl` muss `https://` sein.
+- Stornierung über die Referenz: `DELETE /v1/instances/{instanceid}/exam-reservations?reference={uuid}` storniert eine Reservierung, die der Planer unter dieser Referenz angelegt hat, auch wenn die Antwort auf `POST` die Instanz nicht erreicht hat (Zeitüberschreitung). Antworten wie bei der Stornierung mit Reservierungs-ID: 204 storniert, 404 keine Reservierung unter der Referenz. Der Planer muss `reference` dafür eindeutig je Instanz speichern (OP-7.L02).
 
 ### 8.6 S5 Weiterleitung Sicherheitsprotokoll
 

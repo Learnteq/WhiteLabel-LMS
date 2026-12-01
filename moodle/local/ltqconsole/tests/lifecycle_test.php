@@ -94,7 +94,10 @@ final class lifecycle_test extends \advanced_testcase {
     public function test_core_removes_remaining_parts_on_uninstall(): void {
         // Tables, capabilities, cache definitions and web services are registered with the core,
         // which removes them in uninstall_plugin().
-        $this->assertTrue(\core_plugin_manager::instance()->can_uninstall_plugin('local_ltqconsole'));
+        // Plugins with a hard dependency on the console (local_ltqplatform) block the uninstallation while installed.
+        $pluginman = \core_plugin_manager::instance();
+        $dependants = $pluginman->other_plugins_that_require('local_ltqconsole');
+        $this->assertSame($dependants === [], $pluginman->can_uninstall_plugin('local_ltqconsole'));
         $definitions = \core_cache\config::instance()->get_definitions();
         $this->assertArrayHasKey('local_ltqconsole/flags', $definitions);
         $this->assertArrayHasKey('local_ltqconsole/resolved', $definitions);
