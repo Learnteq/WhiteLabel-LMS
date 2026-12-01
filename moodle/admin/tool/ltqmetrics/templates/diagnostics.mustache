@@ -1,0 +1,149 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_ltqmetrics/diagnostics
+
+    Diagnostics of the metrics endpoint: configuration, collectors, metric families and a preview of the output.
+    The page works without JavaScript; all controls are native buttons and links.
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * ready Whether the endpoint answers authorised requests.
+    * config List of label, value and problem.
+    * collectors List of name, ok, state, age, ttl, duration, rejected, error and warnings (list of texts).
+    * families List of name, type, help and series.
+    * familycount, seriescount Numbers of families and series.
+    * preview Output of the endpoint as text.
+    * refreshurl, sesskey Form to collect all values again.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "ready": false,
+        "config": [
+            {"label": "Endpoint switched on", "value": "No", "problem": true},
+            {"label": "Allowed networks", "value": "10.0.0.0/8", "problem": false}
+        ],
+        "collectors": [
+            {"name": "build", "ok": true, "state": "OK", "age": 12, "ttl": 300, "duration": "1.2", "rejected": 0, "error": "", "warnings": []}
+        ],
+        "families": [
+            {"name": "ltq_build_info", "type": "gauge", "help": "Versions; always 1.", "series": 1}
+        ],
+        "familycount": 1,
+        "seriescount": 1,
+        "preview": "# HELP ltq_build_info Versions; always 1.\n# TYPE ltq_build_info gauge\nltq_build_info{moodle_branch=\"503\"} 1\n",
+        "refreshurl": "https://example.org/admin/tool/ltqmetrics/index.php",
+        "sesskey": "abc123"
+    }
+}}
+<div class="tool-ltqmetrics-diagnostics">
+    {{^ready}}
+        <div class="alert alert-warning" role="status">{{#str}} diag_notready, tool_ltqmetrics {{/str}}</div>
+    {{/ready}}
+    {{#ready}}
+        <div class="alert alert-info" role="status">{{#str}} diag_ready, tool_ltqmetrics {{/str}}</div>
+    {{/ready}}
+
+    <h3 id="tool-ltqmetrics-config-heading">{{#str}} diag_config, tool_ltqmetrics {{/str}}</h3>
+    <div class="table-responsive" tabindex="0" role="region" aria-labelledby="tool-ltqmetrics-config-heading">
+        <table class="table table-sm generaltable" aria-labelledby="tool-ltqmetrics-config-heading">
+            <tbody>
+                {{#config}}
+                    <tr>
+                        <th scope="row">{{label}}</th>
+                        <td class="text-break">{{#problem}}<strong>{{value}}</strong>{{/problem}}{{^problem}}{{value}}{{/problem}}</td>
+                    </tr>
+                {{/config}}
+            </tbody>
+        </table>
+    </div>
+
+    <h3 id="tool-ltqmetrics-collectors-heading">{{#str}} diag_collectors, tool_ltqmetrics {{/str}}</h3>
+    <form method="post" action="{{refreshurl}}" class="mb-3">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="action" value="refresh">
+        <button type="submit" class="btn btn-secondary">{{#str}} diag_refresh, tool_ltqmetrics {{/str}}</button>
+    </form>
+    <div class="table-responsive" tabindex="0" role="region" aria-labelledby="tool-ltqmetrics-collectors-heading">
+        <table class="table table-sm generaltable" id="tool-ltqmetrics-collectors">
+            <caption>{{#str}} diag_collectors_caption, tool_ltqmetrics {{/str}}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}} diag_col_collector, tool_ltqmetrics {{/str}}</th>
+                    <th scope="col">{{#str}} diag_col_state, tool_ltqmetrics {{/str}}</th>
+                    <th scope="col">{{#str}} diag_col_age, tool_ltqmetrics {{/str}}</th>
+                    <th scope="col">{{#str}} diag_col_ttl, tool_ltqmetrics {{/str}}</th>
+                    <th scope="col">{{#str}} diag_col_duration, tool_ltqmetrics {{/str}}</th>
+                    <th scope="col">{{#str}} diag_col_rejected, tool_ltqmetrics {{/str}}</th>
+                    <th scope="col">{{#str}} diag_col_error, tool_ltqmetrics {{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#collectors}}
+                    <tr>
+                        <th scope="row"><code>{{name}}</code></th>
+                        <td>{{#ok}}{{state}}{{/ok}}{{^ok}}<strong>{{state}}</strong>{{/ok}}</td>
+                        <td>{{age}}</td>
+                        <td>{{ttl}}</td>
+                        <td>{{duration}}</td>
+                        <td>{{rejected}}</td>
+                        <td class="text-break">{{error}}{{#warnings}}<div>{{.}}</div>{{/warnings}}</td>
+                    </tr>
+                {{/collectors}}
+            </tbody>
+        </table>
+    </div>
+
+    <h3 id="tool-ltqmetrics-families-heading">{{#str}} diag_families, tool_ltqmetrics {{/str}}</h3>
+    <p>{{#str}} diag_families_summary, tool_ltqmetrics, { "families": {{familycount}}, "series": {{seriescount}} } {{/str}}</p>
+    <div class="table-responsive" tabindex="0" role="region" aria-labelledby="tool-ltqmetrics-families-heading">
+        <table class="table table-sm generaltable" id="tool-ltqmetrics-families">
+            <caption>{{#str}} diag_families_caption, tool_ltqmetrics {{/str}}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}} diag_col_name, tool_ltqmetrics {{/str}}</th>
+                    <th scope="col">{{#str}} diag_col_type, tool_ltqmetrics {{/str}}</th>
+                    <th scope="col">{{#str}} diag_col_series, tool_ltqmetrics {{/str}}</th>
+                    <th scope="col">{{#str}} diag_col_help, tool_ltqmetrics {{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#families}}
+                    <tr>
+                        <th scope="row"><code>{{name}}</code></th>
+                        <td>{{type}}</td>
+                        <td>{{series}}</td>
+                        <td>{{help}}</td>
+                    </tr>
+                {{/families}}
+            </tbody>
+        </table>
+    </div>
+
+    <h3 id="tool-ltqmetrics-preview-heading">{{#str}} diag_preview, tool_ltqmetrics {{/str}}</h3>
+    <p id="tool-ltqmetrics-preview-desc">{{#str}} diag_preview_desc, tool_ltqmetrics {{/str}}</p>
+    <pre class="tool-ltqmetrics-preview border p-2 bg-light text-dark" tabindex="0" role="region"
+        aria-labelledby="tool-ltqmetrics-preview-heading" aria-describedby="tool-ltqmetrics-preview-desc">{{preview}}</pre>
+</div>

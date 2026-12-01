@@ -120,7 +120,7 @@ Namensschema nach ADR-0011: `<plugintyp>_ltq<name>`, KI-Paket `<plugintyp>_ltqai
 | factor | `factor_ltqrecovery` | MFA-Faktor Wiederherstellungscodes (Unterplugin von `tool_mfa`) | US-E16-006 | MVP | hart: console, `tool_mfa` | factor_recoverycodes 8 |
 | local | `local_ltqenrol` | Einschreibe-Assistent über die Kern-Methoden | US-E16-005 | MVP | hart: console | local_enrolassistent 10 |
 | tool | `tool_ltqexport` | Massenexport von Kursen (Kern-Backup, asynchron) und Datenexport in offenen Formaten | US-E20-002, US-E20-003, US-E20-001 | MVP | hart: console | tool_bulkbackup 10, local_datenexport 10 = 20 |
-| tool | `tool_ltqmetrics` | Kennzahlen-Endpunkt im Prometheus-Format | US-E23-001, US-E23-006 | MVP | hart: console | tool_metrics 6 |
+| tool | `tool_ltqmetrics` | Kennzahlen-Endpunkt im Prometheus-Format | US-E23-001, US-E23-006 | MVP | weich: console (nur Flag-Metrik per Feature Detection; Monitoring muss ohne Konsole antworten, Entscheidung Inkrement 6) | tool_metrics 6 |
 | local | `local_ltqtemplates` | Kursvorlagen-Bibliothek | US-E05-001, US-E05-002 | MVP | hart: console | local_wl_coursetemplates 25 |
 | tiny | `tiny_ltqa11yhint` | Barrierefreiheitshinweis beim Speichern (Unterplugin von `editor_tiny`) | US-E05-006, US-E03-008 | MVP | hart: console, `editor_tiny` | tiny_wl_a11yhint 7 |
 | tool | `tool_ltqapidocs` | Dokumentation der Web Services und OpenAPI-Ausgabe der Suite | US-E17-011 | MVP | hart: console | tool_wsdoku 15 |
