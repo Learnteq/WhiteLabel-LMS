@@ -82,10 +82,12 @@ final class export_import_test extends \advanced_testcase {
         set_config('recaptchaprivatekey', 'privkey-1234');
         set_config('sessiontimeout', 'ghp_' . str_repeat('aB3', 12));
         $export = (new engine())->export('site-export', 'Site export');
+        // The skip messages depend on the defaults of the Moodle version, so only their content is checked.
+        $messages = implode("\n", $export['skipped']);
         foreach (['Sup3rSecret!', 'saltsaltsalt', 'privkey-1234', 'ghp_', 'smtppass', 'passwordsaltmain'] as $needle) {
             $this->assertStringNotContainsString($needle, $export['json']);
+            $this->assertStringNotContainsString($needle, $messages);
         }
-        $this->assertCount(1, $export['skipped']);
     }
 
     /**
