@@ -27,7 +27,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
-    $settings = new theme_boost_admin_settingspage_tabs('themesettingltq', get_string('configtitle', 'theme_ltq'));
+    $settings = new \theme_ltq\admin\settingspage_tabs('themesettingltq', get_string('configtitle', 'theme_ltq'));
 
     // Level 1: basics (logo, brand colour, font).
     $page = new admin_settingpage('theme_ltq_basics', get_string('settingsbasics', 'theme_ltq'));

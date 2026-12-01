@@ -26,6 +26,7 @@ namespace theme_ltq\admin;
 #[\PHPUnit\Framework\Attributes\CoversClass(setting_brandcolour::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(setting_logoalt::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(setting_customscss::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(settingspage_tabs::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\theme_ltq\local\scss::class)]
 final class settings_test extends \advanced_testcase {
     #[\Override]
@@ -267,5 +268,31 @@ final class settings_test extends \advanced_testcase {
         set_config('customscssstate', json_encode(['key' => 'k', 'error' => 'Undefined variable', 'time' => time()]), 'theme_ltq');
         $root = \admin_get_root(true, true);
         $this->assertNotEmpty($root->search('customscssfailure'));
+    }
+
+    /**
+     * After saving with an error, the tab holding the error opens; otherwise the requested or the first tab.
+     */
+    public function test_tab_with_error_opens(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $root = \admin_get_root(true, true);
+        $page = $root->locate('themesettingltq');
+        $this->assertInstanceOf(settingspage_tabs::class, $page);
+        $this->assertSame('theme_ltq_basics', $page->active_tab());
+
+        $root->errors['s_theme_ltq_customscss'] = (object) ['data' => '.x {', 'id' => 'id_s_theme_ltq_customscss', 'error' => 'e'];
+        $this->assertSame('theme_ltq_advanced', $page->active_tab());
+        $html = $page->output_html();
+        $this->assertMatchesRegularExpression('~<a href="#theme_ltq_advanced"[^>]*class="nav-link active"~', $html);
+        $this->assertMatchesRegularExpression('~class="tab-pane active" id="theme_ltq_advanced"~', $html);
+
+        $_GET['activetab'] = 'theme_ltq_colourmode';
+        try {
+            $this->assertSame('theme_ltq_colourmode', $page->active_tab());
+        } finally {
+            unset($_GET['activetab']);
+        }
+        $root->errors = [];
     }
 }
