@@ -60,6 +60,7 @@ Nicht durchlaufen, weil Inkrement und kein Release-Kandidat. Die Tore werden mit
 - Runde 1 (2026-11-30): Review durch QA. PHPUnit 84 Tests, 1626 Assertions grün; Behat ohne JavaScript 10 Szenarien, 92 Schritte grün; Dry-Run 16 Szenarien; phpcs 0/0; Stylelint, ESLint, AMD-Build ohne Befund; Vertragstests 12 Kombinationen. 17 Befunde (0 kritisch, 0 hoch, 7 mittel, 10 niedrig). Freigabe nur mit Risikoakzeptanz.
 - Runde 2 (2026-11-30): Nachtest nach Patches für QA-T0.1.0-001 bis -010 und -012 bis -017. PHPUnit-Umgebung und Behat-Site neu installiert (wegen der entfernten `db/install.php`). PHPUnit 122 Tests, 2078 Assertions grün; Behat ohne JavaScript 12 Szenarien, 119 Schritte grün; Dry-Run 20 Szenarien, 210 Schritte ohne undefinierten Schritt; phpcs moodle-extra 0/0; Grunt AMD (Build identisch), Stylelint 8 Dateien, ESLint ohne Befund; Vertragstests für 5.1, 5.2, 5.3 neu aufgenommen (18 Kombinationen); Paritätsabgleich mit dem Token-Build 70 Farben ohne Abweichung; Playwright mit axe 12 Läufe ohne Verstoß; Budgets unverändert. Offen: QA-T0.1.0-011 (zurückgestellt), JavaScript-Szenarien und Matrix in der CI.
 - Runde 3 (2026-12-01): CI-Lauf auf PR 4 mit 6 Kombinationen (5.1, 5.2, 5.3; PostgreSQL und MariaDB): alle 6 rot. 7 neue Befunde (0 kritisch, 2 hoch, 2 mittel, 3 niedrig), QA-T0.1.0-018 bis -024, alle behoben. Zweiter CI-Lauf: 5.3 bis auf 1 Szenario grün, daraus QA-T0.1.0-025 (mittel), behoben. Lokal danach: PHPUnit 126 Tests, 2094 Assertions grün; Behat ohne JavaScript 12 Szenarien, 119 Schritte grün; phpcs 0/0; Grunt AMD, ESLint, Stylelint ohne Befund; axe mit `lib/behat/axe` und den Regeln von `behat_accessibility` als Admin auf Dashboard, Kursseite, Einstellungsseite (auch mit Fehlermeldung) und Login in Hell und Dunkel: 0 Verstöße. Nachtest der Matrix in der CI.
+- Runde 3b (2026-12-01): Nachtest in der CI auf PR 4, Commit 84bc548: alle 13 Prüfungen grün (theme/ltq und local/ltqconsole je 5.1, 5.2, 5.3 mit PostgreSQL und MariaDB, dazu docs), einschließlich der 8 Szenarien mit JavaScript und der axe-Läufe in Hell und Dunkel. Zwischenläufe brachten QA-T0.1.0-025 und einen Behat-Selektor, der unter 5.1 und 5.2 die Sekundärnavigation traf; beides behoben. Gemergt als 6879bcc.
 
 ## 6 Risikoakzeptanzen
 
@@ -80,6 +81,6 @@ Keine Freigabe: Inkrement 2, kein Release. Grundlage für den späteren Freigabe
 
 ### Nächste Schritte
 
-1. Nachtest der Runde 3 in der CI mit allen 6 Kombinationen für theme/ltq.
+1. Erledigt: Nachtest der Runde 3 in der CI, alle Kombinationen grün (Runde 3b).
 2. Backlog-Ticket für QA-T0.1.0-011 zusammen mit T05.
 3. Deployment-Preset (local_ltqconsole, ADR-0014 Nr. 5) um das Einschalten des Kern-Farbmodus ab 5.3 ergänzen, damit Instanzen nach dem Upgrade auf den Kern-Modus wechseln.
