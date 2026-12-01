@@ -61,7 +61,7 @@ Feature: Brand colour with contrast check
 
   @javascript @accessibility
   Scenario: The page with a setting error meets the accessibility standards
-    Given I click on "Advanced" "link" in the ".nav-tabs" "css_element"
+    Given I click on "a[href='#theme_ltq_advanced']" "css_element"
     When I set the field "Additional SCSS" to ".ltq-broken { color: red;"
     And I press "Save changes"
     Then I should see "The SCSS was not saved because it contains an error"
