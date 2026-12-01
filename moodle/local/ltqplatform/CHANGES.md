@@ -1,0 +1,15 @@
+# Änderungen local_ltqplatform
+
+## 0.1.0 (2026-12-05, Inkrement 7, Schritt 3a)
+
+- Paketgrenzen nach `ltq-limits` 1.0 aus der erzwungenen Einstellung `limits`, Zählweisen `accounts_not_suspended`, `accounts` und `active_month`, von der Plattform gemessene Werte über `used`, Warnstufen aus `warnAt` (Standard 80 und 100 %).
+- Geplante Aufgabe `refresh_limits` (alle 10 Minuten) mit Tabelle `local_ltqplatform_limit`, Ereignis `limit_reached` und Nachricht im System und per E-Mail einmal je neu erreichter Stufe; Ad-hoc-Aufgabe `refresh_limits_now` nach einer Änderung der Einstellung; CLI `cli/refresh.php` mit `--json`.
+- Hinweis über den Hook `before_standard_top_of_body_html_generation` nur für `local/ltqplatform:viewlimits`, ohne Hinweis auf Login-, Wartungs-, Einbettungs- und Druckseiten, je Stufe ausblendbar (auch ohne JavaScript), Link zur Seite „Paketnutzung“ und zum Kundenportal (`portalurl`); je Seite nur ein Zugriff auf den Anwendungscache.
+- Prüfungsanmeldung im Testformular über die Callbacks `coursemodule_standard_elements`, `coursemodule_validation` und `coursemodule_edit_post_actions`; Tabelle `local_ltqplatform_examres`; Aufruf der Kapazitäts-API `ltq-capacity` v1 mit Instanz-Token aus Datei, 5 Sekunden Zeitlimit; Stände angefragt, bestätigt, abgelehnt, nicht bestätigt, zurückgezogen; Benachrichtigung der Administration; erneutes Senden durch `sync_reservations`; Stornierung bei Änderung, Ausschalten und Löschen von Test oder Kurs; Ereignisse `exam_capacity_requested` und `exam_capacity_answered`.
+- Hinweise der Plattform aus der Einstellung `notices` mit Seite für die Administration und Lesestand als Nutzerpräferenz.
+- Plattform-Metriken `ltq_limit_usage_ratio` und `ltq_exam_reserved_participants` über den Hook von `tool_ltqmetrics` (OP-7.M03).
+- Web Services `local_ltqplatform_get_limit_status` und `local_ltqplatform_request_exam_capacity` (AJAX).
+- Feature-Flags `local_ltqplatform:limits`, `:examreservation`, `:notices` in der Steuerkonsole (harte Abhängigkeit).
+- Privacy Provider (Tabelle, externer Ort, zwei Präferenzen), Aufräumaufgabe `cleanup` nach den Fristen aus 07, Abschnitt 5.
+- Nach Review Runde 1 (QA-Bericht, 14 Befunde): Prüfungsanmeldung während der Prüfung gesperrt und nach der Prüfung speicherbar, unveränderte Werte ohne erneute Anfrage und Nachricht, Stornierung auch über die Referenz nach Anfragen ohne eindeutige Antwort, Drosselung auf eine Anfrage je Test in 30 Sekunden mit Ad-hoc-Aufgabe `send_reservation`, Stornierung bei der Deinstallation; Plattformwerte nur noch aus erzwungenen Einstellungen, Planer nur über HTTPS, Einstellungsseite nur anzeigend; Hinweis-Kennungen mit Punkt; Warnstufen mit 5 Prozentpunkten Hysterese, 7 Tagen Mindestabstand und Wiederholung nicht zugestellter Nachrichten; Nachrichten in Sprache und Zeitzone der Empfänger; Hinweis nach Dringlichkeit sortiert und ohne Skript nach drei Sekunden sichtbar; Behat-Szenarien ohne festes Datum.
+- CI-Matrix mit sechs Einträgen (PostgreSQL mit `theme_ltq`, `local_ltqconsole` und `tool_ltqmetrics`, MariaDB nur mit `local_ltqconsole`).

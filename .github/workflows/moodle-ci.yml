@@ -73,6 +73,12 @@ jobs:
           - { plugin: admin/tool/ltqmetrics, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb }
           - { plugin: admin/tool/ltqmetrics, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
           - { plugin: admin/tool/ltqmetrics, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb }
+          - { plugin: local/ltqplatform, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "theme/ltq local/ltqconsole admin/tool/ltqmetrics" }
+          - { plugin: local/ltqplatform, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqplatform, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole admin/tool/ltqmetrics" }
+          - { plugin: local/ltqplatform, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqplatform, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole admin/tool/ltqmetrics" }
+          - { plugin: local/ltqplatform, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
     name: ${{ matrix.plugin }} | ${{ matrix.moodle-branch }} | PHP ${{ matrix.php }} | ${{ matrix.database }}
     steps:
       - name: Quelltext auschecken
@@ -100,6 +106,9 @@ jobs:
         # local/ltqbuilder, admin/tool/ltqpresets und admin/tool/ltqmetrics laufen auf PostgreSQL mit theme_ltq und
         # local_ltqconsole (Hell und Dunkel mit theme_ltq, Theme-Abschnitt der Presets, Flag-Metrik), auf MariaDB allein
         # (Nachweis: ohne harte Abhängigkeit installierbar, Metriken ohne Konsole).
+        # local/ltqplatform hängt hart von local_ltqconsole ab und braucht es deshalb in allen Einträgen; auf PostgreSQL
+        # kommen theme_ltq und tool_ltqmetrics (Plattform-Metriken über den Hook) dazu, auf MariaDB nicht (Nachweis:
+        # läuft ohne tool_ltqmetrics).
         # Der Zielordner heißt <typ>_<name>; für Pfade unter admin/tool ergibt das tool_<name>. moodle-plugin-ci
         # liest die Komponente aus version.php und installiert jedes Plugin an seinen Platz (admin/tool/<name>).
         run: |

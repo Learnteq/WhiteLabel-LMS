@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/ltqplatform/db" VERSION="20261205" COMMENT="XMLDB file for Moodle local/ltqplatform"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="local_ltqplatform_examres" COMMENT="Exam dates registered with the capacity planner of the platform (US-E23-014)">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="uuid" TYPE="char" LENGTH="36" NOTNULL="true" SEQUENCE="false" COMMENT="Reference sent to the capacity planner, new for every request"/>
+        <FIELD NAME="cmid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Course module of the quiz, never sent to the platform"/>
+        <FIELD NAME="timestart" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Start of the exam"/>
+        <FIELD NAME="duration" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Duration in minutes"/>
+        <FIELD NAME="participants" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Expected number of participants, only a number"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false" COMMENT="requested, confirmed, rejected, unconfirmed or cancelled"/>
+        <FIELD NAME="remoteid" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="Reservation id of the capacity planner"/>
+        <FIELD NAME="maxallowed" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Largest number the planner could reserve"/>
+        <FIELD NAME="earliest" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Earliest start the planner could reserve"/>
+        <FIELD NAME="message" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="Reason code of the last answer (leadtime, quota, capacity, token, unreachable, invalid)"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Person who registered the date, 0 after a deletion request"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="cmid" TYPE="foreign-unique" FIELDS="cmid" REFTABLE="course_modules" REFFIELDS="id"/>
+        <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="uuid" UNIQUE="true" FIELDS="uuid"/>
+        <INDEX NAME="statustimestart" UNIQUE="false" FIELDS="status, timestart"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_ltqplatform_limit" COMMENT="Warning levels of package limits reached by the instance (US-E22-002), without personal data">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="limitkey" TYPE="char" LENGTH="32" NOTNULL="true" SEQUENCE="false" COMMENT="Key of the limit in ltq-limits, for example users, courses or storageGb"/>
+        <FIELD NAME="level" TYPE="int" LENGTH="4" NOTNULL="true" SEQUENCE="false" COMMENT="Warning level in percent, for example 80 or 100"/>
+        <FIELD NAME="value" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Usage at the last calculation"/>
+        <FIELD NAME="limitvalue" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Limit at the last calculation"/>
+        <FIELD NAME="timereached" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timenotified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timecleared" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="0 while the level is reached"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="limitkeylevel" UNIQUE="true" FIELDS="limitkey, level"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>
