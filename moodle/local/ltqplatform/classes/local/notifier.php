@@ -58,7 +58,7 @@ final class notifier {
      * Notify that the capacity planner refused an exam date or could not be reached (US-E23-014 AK2).
      *
      * @param \stdClass $reservation Record of local_ltqplatform_examres.
-     * @param \cm_info|\stdClass $cm Course module.
+     * @param object $cm Course module (cm_info or record).
      * @return bool Whether at least one message was sent.
      */
     public static function exam_problem(\stdClass $reservation, object $cm): bool {

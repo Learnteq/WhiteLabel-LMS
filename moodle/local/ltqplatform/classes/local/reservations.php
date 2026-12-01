@@ -184,7 +184,7 @@ final class reservations {
      * reservation and are sent with a new reference; within THROTTLE seconds after the last request they are stored
      * and sent by an ad-hoc task.
      *
-     * @param \cm_info|\stdClass $cm Course module with the fields id and name.
+     * @param object $cm Course module (cm_info or record) with the fields id and name.
      * @param int $timestart Start.
      * @param int $duration Duration in minutes.
      * @param int $participants Expected participants.
@@ -235,7 +235,7 @@ final class reservations {
      * Send a registration to the planner and store the answer.
      *
      * @param \stdClass $record Record.
-     * @param \cm_info|\stdClass $cm Course module with the fields id and name.
+     * @param object $cm Course module (cm_info or record) with the fields id and name.
      * @param string|null $previous Outcome of the last request; the administration is notified only about a new
      *     outcome. The stored status without one, empty for a new request.
      * @return \stdClass Updated record.
