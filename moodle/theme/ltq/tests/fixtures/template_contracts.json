@@ -1,0 +1,228 @@
+{
+    "$description": "Context variables and partials (prefix >) of the core templates overridden by theme_ltq, per branch. Recorded with cli/record_template_contracts.php. additions lists what the overrides use beyond the core template: renderer methods of theme_ltq and of the core renderer, and variables of the core layout context.",
+    "additions": {
+        "theme_boost/navbar": [
+            "output.ltq_colourmode_toggle",
+            "output.ltq_logo_alt",
+            "output.ltq_uses_react_navigation"
+        ],
+        "theme_boost/login": [
+            "leftinstructions",
+            "output.get_compact_logo_url",
+            "output.ltq_colourmode_toggle",
+            "output.ltq_logo_alt",
+            "output.main_content",
+            "output.should_display_navbar_logo",
+            "sitename"
+        ],
+        "theme_boost/footer": [],
+        "core/full_header": []
+    },
+    "templates": {
+        "core/full_header": {
+            "501": [
+                ".",
+                ">core/welcome",
+                "contextheader",
+                "courseheader",
+                "hasnavbar",
+                "headeractions",
+                "navbar",
+                "pageheadingbutton"
+            ],
+            "502": [
+                ".",
+                ">core/welcome",
+                "contextheader",
+                "courseheader",
+                "hasnavbar",
+                "headeractions",
+                "headerextras",
+                "navbar",
+                "pageheadingbutton"
+            ],
+            "503": [
+                ".",
+                ">core/welcome",
+                "contextheader",
+                "courseheader",
+                "hasnavbar",
+                "headeractions",
+                "headerextras",
+                "navbar",
+                "pageheadingbutton"
+            ]
+        },
+        "core/login_layout": {
+            "501": [],
+            "502": [
+                ">core/login_panel",
+                "output.main_content"
+            ],
+            "503": [
+                ">core/login_panel",
+                "output.main_content"
+            ]
+        },
+        "core/login_panel": {
+            "501": [],
+            "502": [
+                "leftinstructions"
+            ],
+            "503": [
+                "leftinstructions"
+            ]
+        },
+        "theme_boost/admin_setting_tabs": {
+            "501": [
+                "active",
+                "displayname",
+                "html",
+                "name",
+                "tabs"
+            ],
+            "502": [
+                "active",
+                "displayname",
+                "html",
+                "name",
+                "tabs"
+            ],
+            "503": [
+                "active",
+                "displayname",
+                "html",
+                "name",
+                "tabs"
+            ]
+        },
+        "theme_boost/footer": {
+            "501": [
+                "output.communication_link",
+                "output.communication_url",
+                "output.debug_footer_html",
+                "output.has_communication_links",
+                "output.has_popover_links",
+                "output.login_info",
+                "output.moodle_release",
+                "output.page_doc_link",
+                "output.services_support_link",
+                "output.standard_end_of_body_html",
+                "output.standard_footer_html",
+                "output.supportemail"
+            ],
+            "502": [
+                "output.communication_link",
+                "output.communication_url",
+                "output.debug_footer_html",
+                "output.has_communication_links",
+                "output.has_popover_links",
+                "output.login_info",
+                "output.moodle_release",
+                "output.page_doc_link",
+                "output.services_support_link",
+                "output.standard_end_of_body_html",
+                "output.standard_footer_html",
+                "output.supportemail",
+                "output.telemetry_traceid"
+            ],
+            "503": [
+                "output.communication_link",
+                "output.communication_url",
+                "output.debug_footer_html",
+                "output.has_communication_links",
+                "output.has_popover_links",
+                "output.login_info",
+                "output.moodle_release",
+                "output.page_doc_link",
+                "output.services_support_link",
+                "output.standard_end_of_body_html",
+                "output.standard_footer_html",
+                "output.supportemail",
+                "output.telemetry_traceid"
+            ]
+        },
+        "theme_boost/login": {
+            "501": [
+                ">core/local/toast/wrapper",
+                ">theme_boost/footer",
+                ">theme_boost/head",
+                "bodyattributes",
+                "output.main_content",
+                "output.standard_top_of_body_html"
+            ],
+            "502": [
+                ">core/local/toast/wrapper",
+                ">core/login_layout",
+                ">theme_boost/footer",
+                ">theme_boost/head",
+                "bodyattributes",
+                "output.standard_top_of_body_html"
+            ],
+            "503": [
+                ">core/local/toast/wrapper",
+                ">core/login_layout",
+                ">theme_boost/footer",
+                ">theme_boost/head",
+                "bodyattributes",
+                "output.standard_top_of_body_html"
+            ]
+        },
+        "theme_boost/navbar": {
+            "501": [
+                ">core/moremenu",
+                ">core/user_menu",
+                ">theme_boost/language_menu",
+                ">theme_boost/primary-drawer-mobile",
+                "config.homeurl",
+                "langmenu",
+                "output.edit_switch",
+                "output.get_compact_logo_url",
+                "output.navbar_plugin_output",
+                "output.page_heading_menu",
+                "output.search_box",
+                "output.should_display_navbar_logo",
+                "primarymoremenu",
+                "sitename",
+                "usermenu"
+            ],
+            "502": [
+                ".",
+                ">core/moremenu",
+                ">core/user_menu",
+                ">theme_boost/language_menu",
+                ">theme_boost/primary-drawer-mobile",
+                "config.homeurl",
+                "langmenu",
+                "output.edit_switch",
+                "output.get_compact_logo_url",
+                "output.navbar_plugin_output",
+                "output.page_heading_menu",
+                "output.search_box",
+                "output.should_display_navbar_logo",
+                "primarymoremenu",
+                "sitename",
+                "usermenu"
+            ],
+            "503": [
+                ".",
+                ">core/primarymoremenu",
+                ">core/user_menu",
+                ">theme_boost/language_menu",
+                ">theme_boost/primary-drawer-mobile",
+                "config.homeurl",
+                "langmenu",
+                "output.colour_mode_menu",
+                "output.edit_switch",
+                "output.get_compact_logo_url",
+                "output.navbar_plugin_output",
+                "output.page_heading_menu",
+                "output.search_box",
+                "output.should_display_navbar_logo",
+                "primarymoremenu",
+                "sitename",
+                "usermenu"
+            ]
+        }
+    }
+}

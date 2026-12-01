@@ -49,6 +49,12 @@ jobs:
           - { plugin: local/ltqconsole, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb }
           - { plugin: local/ltqconsole, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql }
           - { plugin: local/ltqconsole, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb }
+          - { plugin: theme/ltq, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql }
+          - { plugin: theme/ltq, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb }
+          - { plugin: theme/ltq, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql }
+          - { plugin: theme/ltq, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb }
+          - { plugin: theme/ltq, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql }
+          - { plugin: theme/ltq, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb }
     name: ${{ matrix.plugin }} | ${{ matrix.moodle-branch }} | PHP ${{ matrix.php }} | ${{ matrix.database }}
     steps:
       - name: Quelltext auschecken

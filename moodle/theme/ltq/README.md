@@ -1,0 +1,160 @@
+# theme_ltq: Theme auf Basis des Design-Systems
+
+Boost-Child-Theme der Plugin-Suite. Es bringt die Design-Tokens des Design-Systems als CSS Custom Properties in Moodle, verbindet sie mit Bootstrap und dem Moodle Design System, prüft die Markenfarbe auf Kontrast, liefert hellen und dunklen Modus nach US-E12-003 und ersetzt nur wenige, dokumentierte Kern-Templates (ADR-0014).
+
+Stand: Version 0.1.0 (Inkrement 2, Grundgerüst), Reifegrad Alpha.
+
+## Voraussetzungen und Installation
+
+- Moodle 5.1 bis 5.3 (`$plugin->requires = 2025100600`, `$plugin->supported = [501, 503]`, ADR-0029), Abhängigkeit `theme_boost`.
+- Ordner nach `public/theme/ltq` kopieren, Upgrade ausführen (`php admin/cli/upgrade.php`), danach unter Website-Administration, Darstellung, Themes „LTQ“ wählen.
+- Die Installation ändert keine Einstellungen anderer Komponenten. Den experimentellen Kern-Farbmodus ab 5.3 (`theme_boost | enablecolourmodes`) schaltet das Deployment-Preset (ADR-0014 Nr. 5) oder eine Admin-Person ein; solange er aus ist, nutzt das Theme seine eigene Farbmodus-Schicht (siehe Farbmodus).
+- Keine Kern-Änderungen. Genutzt werden nur offizielle Erweiterungspunkte: Theme-Callbacks für SCSS, Hooks (`before_html_attributes`, `before_standard_head_html_generation`, `extend_user_menu`, `after_login_completed`), Navigation-Callback für die Einstellungen, Renderer und Template-Overrides.
+
+## Aufbau
+
+```text
+theme/ltq/
+  config.php, lib.php, settings.php, version.php, colourmode.php
+  classes/
+    local/compat.php                  einzige Stelle für Versionsunterschiede (Feature Detection, ADR-0012)
+    local/colour_mode.php             Farbmodus: Präferenz, Cookie, Übernahme nach Login, Migration
+    local/hook_callbacks.php          Hooks des Themes
+    local/scss.php                    Zusammensetzung der SCSS-Callbacks (pre, main, extra, precompiled)
+    local/scss_validator.php          Validierung des zusätzlichen SCSS mit Staging-Kompilierung
+    local/svg_sanitiser.php           Bereinigung von SVG-Logos
+    local/template_contract.php       Vertragsdaten der Template-Overrides
+    local/tokens/                     Token-Modell, Farbfunktionen, Generator, Markenschicht
+    admin/                            Einstellungen mit Prüfung (Markenfarbe, Logo-Alternativtext, SCSS)
+    form/colourmode_form.php          Seite „Darstellung“ in den Einstellungen der Person
+    output/core_renderer.php          der eine Renderer des Themes
+    privacy/provider.php              Nutzerpräferenz Farbmodus
+  cli/build_tokens.php                übernimmt die Design-Tokens und erzeugt scss/ltq/_tokens.scss und _bridge-mds.scss
+  cli/record_template_contracts.php   hält die Kontextvariablen der Kern-Templates je Zweig fest
+  tokens/ltq.tokens.json              Kopie der Design-Tokens (DTCG), Quelle der Generierung
+  scss/ltq/                           Tokens (generiert), Brücken, Basis, Boost-Bindung, Komponenten, Bewegung
+  js/colourmode-boot.js               externes Startskript für „Systemeinstellung folgen“
+  amd/src/colourmode.js               Umschalter in der Kopfleiste
+  templates/                          Komponente colourmode_toggle und Overrides (siehe unten)
+  fonts/                              Inter Variable, Atkinson Hyperlegible, Lizenztexte
+  tests/                              PHPUnit, Behat, Fixture der Template-Verträge
+```
+
+## Einstellungen
+
+Website-Administration, Darstellung, Themes, LTQ. Die Einstellungen sind in Stufen gegliedert (progressive Disclosure) und über die Admin-Suche auffindbar.
+
+| Reiter | Einstellung | Wirkung |
+|---|---|---|
+| Grundlagen | Logo (SVG oder PNG) | Kopfleiste und Login; SVG wird per Erlaubnisliste bereinigt: nur Zeichenelemente, keine Skripte, Animationen, Links, Ereignis-Attribute, externen Verweise oder Stylesheets mit `@import` (US-E15-001 AK3) |
+| Grundlagen | Alternativtext des Logos | Pflicht, sobald ein Logo gesetzt ist (US-E15-001 AK4); ohne Logo gilt der Name der Website |
+| Grundlagen | Markenfarbe | Tonleiter und Markenschicht, Kontrastprüfung beim Speichern (siehe unten) |
+| Grundlagen | Schrift | Inter (Standard), Atkinson Hyperlegible, Noto Sans (von Moodle ab 5.3 bereitgestellt, auf 5.1 und 5.2 Systemschrift), Systemschrift |
+| Farbmodus | Farbmodus-Umschalter in der Kopfleiste | ein oder aus (US-E12-003 AK8); Benutzermenü und Profil bleiben |
+| Farbmodus | Standard-Farbmodus | eigene Schicht (5.1, 5.2 und 5.3 mit ausgeschaltetem Kern-Farbmodus, dann mit Hinweis); bei eingeschaltetem Kern-Farbmodus gelten die Kern-Einstellungen von Boost (Hinweis mit Link) |
+| Erweitert | Zusätzliches SCSS | nur mit dem Recht `theme/ltq:editexpertscss`; Validierung vor dem Speichern |
+
+### Markenfarbe mit Kontrastprüfung
+
+Derselbe Algorithmus wie im Token-Build des Design-Systems (`design/tools/build-tokens.mjs`):
+
+1. Nur `#rgb` oder `#rrggbb` wird angenommen. Andere Eingaben (z. B. `#12345G`, Farbnamen) werden abgelehnt, die bisherige Farbe bleibt aktiv.
+2. Aus der Farbe entsteht eine Tonleiter 50 bis 950 in OKLCH; die Eingabe ersetzt die Stufe mit der nächsten Helligkeit.
+3. Alle 92 Kontrastpaare der Tokens werden in Hell und Dunkel geprüft (4,5:1 Text, 3:1 große Schrift und Bedienelemente).
+4. Fällt ein Paar durch, wird die Markenstufe samt Hover und Aktiv auf die nächste konforme Stufe verschoben. Die Einstellung zeigt Eingabe und konforme Variante (US-E15-001 AK2), z. B. `#f06418` mit `#bf4a00` für Schaltflächen im hellen Modus.
+5. Gibt es keine konforme Stufe, wird die Farbe abgelehnt.
+
+Die Markenschicht enthält nur Custom Properties (etwa 0,5 KB gzip) und wird über den Extra-Callback angehängt. Sie kann die SCSS-Kompilierung nicht brechen.
+
+### Zusätzliches SCSS mit sicherem Rückfall (US-E12-015)
+
+- Schritt 1: Syntaxprüfung des Codes für sich, Fehler mit Zeilennummer.
+- Schritt 2: Staging-Kompilierung des ganzen Themes mit dem Code; unbekannte Variablen, Mixins oder Funktionen werden mit der Zeile im eingegebenen Code gemeldet.
+- Ungültiger Code wird nie gespeichert. Das Formular zeigt die Meldung am Feld, der eingegebene Code bleibt als Entwurf im Feld, das zuletzt gültige CSS bleibt live.
+- Schritt 3: Code, dessen CSS Farb-Tokens (`--ltq-*` vom Typ Farbe) oder die Farb-Brücken des Themes (`--bs-*`, `--mds-*`, außer Radius, Schrift, Breite, Schatten) setzt, wird abgelehnt, weil er die Kontrastprüfung der Markenfarbe umgehen würde. Direkte Farbangaben an Elementen bleiben in der Verantwortung der Person mit dem Recht `theme/ltq:editexpertscss`.
+- Laufzeit: Bei jeder Kompilierung des Themes wird das gespeicherte SCSS erneut geprüft (Ergebnis je Code, Markenfarbe, Schrift und Code-Stand zwischengespeichert in `theme_ltq | customscssstate`). Code mit Fehler, etwa nach einem Upgrade oder per `config.php` gesetzt, wird weggelassen; Theme, Tokens und Markenschicht kompilieren trotzdem. Die Ursache steht mit Zeitpunkt im Status-Check „Zusätzliches SCSS von theme_ltq“ (Berichte, Systemstatus) und auf der Einstellungsseite Erweitert.
+- Scheitert die Kompilierung trotzdem, liefert Moodle das vorkompilierte CSS: Boost plus die Partials des Themes (reines CSS) und die Markenschicht, ohne das zusätzliche SCSS (`theme_ltq_get_precompiled_css`). Die Partials verwenden deshalb nur `/* */`-Kommentare am Zeilenende.
+- Fehlermeldungen von Markenfarbe und zusätzlichem SCSS stehen in einem Element mit `role="alert"`, auf das das Feld per `aria-describedby` verweist; das Feld trägt `aria-invalid="true"` (US-E12-015 AK2).
+
+## Tokens
+
+- Quelle ist `design/tokens/ltq.tokens.json` (DTCG, drei Ebenen). Das Theme führt eine Kopie unter `tokens/`.
+- Generierung: `php public/theme/ltq/cli/build_tokens.php --source=<Pfad zu design/tokens/ltq.tokens.json> --target=<Theme-Ordner im Repository>`. Prüfung ohne Schreiben: `--check`. Die Ergebnisdateien `scss/ltq/_tokens.scss` und `scss/ltq/_bridge-mds.scss` sind eingecheckt; ein PHPUnit-Test bricht ab, wenn sie veraltet sind.
+- `_tokens.scss` enthält alle 379 Tokens als `--ltq-*` (hell auf `:root`, dunkel auf `[data-bs-theme="dark"]`), die Brücke auf Bootstrap (`--bs-*`, Grauskala, Kanalwerte `--bs-*-rgb`) und ist reines CSS.
+- `_bridge-mds.scss` bildet 83 semantische Tokens des Moodle Design Systems (`--mds-*`) auf unsere Tokens ab. Sie wird nur eingebunden, wenn der Kern mit React und Design System rendert (Feature Detection, ab 5.3). Ein Test prüft, dass jede abgebildete Variable im Kern existiert.
+- Regeln im eigenen SCSS: Farben nur aus Tokens, nur logische Eigenschaften (RTL), Bewegung nur mit Motion-Tokens; bei `prefers-reduced-motion: reduce` dauern Übergänge und Animationen höchstens 0,01 s.
+
+## Farbmodus (US-E12-003)
+
+| AK | Umsetzung |
+|---|---|
+| AK1 kein Aufblitzen | Server rendert `data-bs-theme` und `data-colourmode`; „Systemeinstellung folgen“ löst das externe, synchrone Startskript `js/colourmode-boot.js` (0,9 KB gzip) vor dem ersten Rendern auf. Kein Inline-Skript im Eigencode. |
+| AK2 geräteübergreifend | Nutzerpräferenz: `theme_boost_colourmode` (Kern), wenn der Kern-Farbmodus vorhanden und eingeschaltet ist (5.3), sonst `theme_ltq_colourmode` |
+| AK4 Tastatur, Name, Zustand | `button` „Dunkelmodus“ mit `aria-pressed`, sichtbarer Fokus aus Tokens |
+| AK5 1 Klick ohne Neuladen | Umschalter in der Kopfleiste, Speicherung per Web Service `core_user_set_user_preferences` |
+| AK6 drei Wahlorte, ein Zustand | Kopfleiste, Benutzermenü („Farbmodus: Hell / Dunkel / Systemeinstellung folgen“) und Einstellungen, Seite „Darstellung“; alle lesen dieselbe Präferenz. Ab 5.3 ersetzt der Umschalter das Kern-Menü, es gibt keinen zweiten Modus. |
+| AK7 nicht angemeldet | Umschalter auch auf der Login-Seite; Cookie mit dem Namen der Präferenz, 1 Jahr, SameSite=Lax, technisch notwendig. Nach dem Login wird der Wert nur übernommen, wenn noch keine Präferenz existiert. |
+| AK8 ausblendbar | Einstellung „Farbmodus-Umschalter in der Kopfleiste“ |
+
+Schichten: Ist der Kern-Farbmodus vorhanden und eingeschaltet (5.3, `theme_boost | enablecolourmodes`), nutzt das Theme ihn. Ist er vorhanden, aber aus (etwa direkt nach einem Upgrade von 5.2 auf 5.3), läuft die eigene Schicht weiter; der Kern rendert dann keinen Modus, es gibt also keinen Konflikt. Die Einstellungsseite und der Status-Check „Farbmodus von theme_ltq“ weisen darauf hin und verlinken die Kern-Einstellung. Sobald der Kern-Farbmodus eingeschaltet ist, wird eine vorhandene `theme_ltq_colourmode` je Person einmalig nach `theme_boost_colourmode` übernommen und gelöscht (beim Login und beim ersten Lesen).
+
+Das Modul `theme_ltq/colourmode` wird auf jeder Seite initialisiert, auch wenn der Kopfleisten-Umschalter ausgeblendet ist, damit die Präferenz angemeldeter Personen ins Cookie gespiegelt wird und die Login-Seite nach dem Abmelden den gewählten Modus zeigt.
+
+Startskript und CSP ab 5.3: Nutzt das Theme den Kern-Farbmodus, setzt der Kern für „System“ ein Inline-Skript in den Kopf, und das Theme fügt kein eigenes hinzu. Ohne Inline-Skript (CSP, ADR-0014 Nr. 6) wird der Kern-Callback `theme_boost\hook_listener::before_standard_head_html_generation_listener` über `$CFG->hooks_callback_overrides` abgeschaltet; das Theme erkennt das (Feature Detection in `compat::core_start_script_active()`) und bindet dann sein statisches Startskript ein. CSP-Konformität ab 5.3 setzt diese Konfiguration voraus.
+
+## Kompatibilitätsschicht
+
+`\theme_ltq\local\compat` ist die einzige Stelle mit Versionsweichen. Geprüft wird nur mit `class_exists`, `interface_exists` und `method_exists`, nie mit Versionsnummern.
+
+| Merkmal | Erkennung | Verhalten | Rückfall |
+|---|---|---|---|
+| Kern-Farbmodus (5.3) | `class_exists('\theme_boost\colour_mode')`, Dunkel-Regeln von Boost | keine eigene Dunkel-Palette | Dunkel-Palette `scss/ltq/_boost-dark.scss` |
+| Kern-Farbmodus in Gebrauch | vorhanden und `\theme_boost\colour_mode::is_enabled()` | Kern-Präferenz, Kern-Cookie, Kern-Einstellungen | eigene Schicht mit `theme_ltq_colourmode` |
+| Startskript des Kerns | Kern-Farbmodus in Gebrauch und Listener von Boost nicht abgeschaltet (`hook\manager::get_callbacks_for_hook()`) | kein eigenes Startskript | `js/colourmode-boot.js` |
+| React und Design System (5.3) | `interface_exists('\core\output\react_component_renderable')` | MDS-Brücke, Navbar bindet `core/primarymoremenu` ein | nur Bootstrap-Brücke, `core/moremenu` |
+| Benutzermenü-Einträge (5.3) | `method_exists('\core_user\hook\extend_user_menu', 'add_menu_item')` | Menüobjekte `user_action_menu\link` | `add_navitem()` mit Objekt |
+
+## Template-Overrides
+
+| Nr. | Template | Änderung |
+|---|---|---|
+| T01 | `theme_boost/navbar` | Logo mit Alternativtext, Farbmodus-Umschalter statt Kern-Menü, Navigation je Zweig |
+| T03 | `theme_boost/footer` | Farben aus Tokens, Kommunikationsraum als Link statt Inline-Klick-Handler |
+| T04 | `theme_boost/login` | Markenleiste mit Umschalter ohne Anmeldung, Markenfläche aus Tokens statt Hintergrundbild |
+| T11 | `core/full_header` | Seitenkopf des Design-Systems, gleiche Regionen und Datenattribute |
+
+Vertragstests (`tests/template_contract_test.php`): Das Kern-Template muss auf dem laufenden Zweig existieren und genau einem der festgehaltenen Sätze aus Kontextvariablen und Partials entsprechen (`tests/fixtures/template_contracts.json`, Zweige 501, 502, 503). Jede Variable des Overrides muss vom Kern-Template eines Zweigs kommen oder als Ergänzung des Themes dokumentiert sein; Ergänzungen sind Methoden des Renderers. Beobachtet werden auch die Partials `core/login_layout` und `core/login_panel` von Boost (ab 5.2), die der Login-Override ersetzt. Alle beobachteten Templates müssen zum selben festgehaltenen Zweig passen; der Zweig wird aus den Templates selbst bestimmt, nicht aus Versionsnummern (ADR-0012). Ändert der Kern ein Template, schlägt der Test an. Nach der Prüfung des Overrides wird der neue Stand festgehalten:
+
+```text
+php public/theme/ltq/cli/record_template_contracts.php --label=503 --root=<public-Verzeichnis des Zweigs> --fixture=<tests/fixtures/template_contracts.json>
+```
+
+React-Navigation ab 5.3 (OP-5.FP01): Primär- und Sekundärnavigation rendert der Kern ab 5.3 mit React (`core/nav/PrimaryNav`). Sie werden nicht per Override geändert, sondern folgen dem Theme nur über die Tokens und die MDS-Brücke. Der Navbar-Override bindet die Kern-Partials unverändert ein.
+
+## Schriften
+
+Inter Variable (latin 47 KB, latin-ext 83 KB nur bei Bedarf über `unicode-range`) und Atkinson Hyperlegible 400 und 700, alle SIL OFL 1.1, lokal unter `fonts/` mit Lizenztexten und `thirdpartylibs.xml`. Es gibt keine externen Schrift-Hosts. Eingebunden werden sie über `[[font:theme|datei]]`, also über `theme/font.php`.
+
+## Tests
+
+- PHPUnit: `vendor/bin/phpunit --testsuite theme_ltq_testsuite` (Farbfunktionen, Markenfarbe und Korrektur, Token-Generierung vollständig und deterministisch, SCSS-Validierung mit Rückfall, Farbmodus-Präferenz und Cookie, Kompatibilitätsschicht, Hooks, Renderer, Einstellungen, Privacy Provider, SVG-Bereinigung, Vertragstests).
+- Behat ohne JavaScript: Theme-Auswahl, Einstellungen über die Admin-Suche, Markenfarbe abgelehnt und korrigiert, Fehlermeldung mit `role="alert"` und `aria-describedby`, ungültiges SCSS und SCSS mit Farb-Tokens nicht gespeichert, Farbmodus über Benutzermenü und Einstellungen, Umschalter ohne Anmeldung, Umschalter ausgeblendet.
+- Behat mit JavaScript (`@javascript`, nur in der CI): Umschalter per Tastatur, gleicher Zustand in Kopfleiste und Profil, Login-Seite ohne Anmeldung mit Übernahme nach dem Login, Wahl im Benutzermenü bei ausgeblendetem Umschalter bleibt nach dem Abmelden, axe auf Dashboard, Kursseite und Login in Hell und Dunkel sowie auf der Einstellungsseite mit Fehlermeldung.
+
+## Budgets (Stand 0.1.0, Moodle 5.3)
+
+| Asset | gemessen | Budget |
+|---|---|---|
+| Theme-CSS zusätzlich zu Boost | 7,2 KB gzip | 60 KB |
+| Markenschicht | 0,5 KB gzip | 4 KB |
+| Theme-JavaScript initial (Startskript und Umschalter) | 2,2 KB gzip | 40 KB |
+| Startskript `colourmode-boot.js` | 0,9 KB gzip | 1 KB |
+| Webfonts | 1 Familie, 1 variable Datei (47 KB) im Normalfall | 2 Familien, 4 Schnitte |
+
+## Bekannte Einschränkungen
+
+- Hochkontrast (US-E12-013) ist in den Tokens vorhanden, im Theme aber noch nicht wählbar (R2).
+- Die Dunkel-Palette für 5.1 und 5.2 (`_boost-dark.scss`) ist lokal nur auf 5.3 gebaut worden; die Prüfung auf 5.1 und 5.2 läuft in der CI.
+- Weitere Overrides aus der Liste T01 bis T22 (u. a. T05 Loginformular, T06, T10 Benutzermenü, Kursformat) und die eigenen Layouts mit Slots folgen in späteren Inkrementen.
+- Die Staging-Kompilierung hat keine eigene Zeitgrenze von 30 s (US-E12-015 AK3); sie nutzt die Zeitgrenze von Moodle. Ein Konfigurationsprotokoll für gescheiterte Kompilierungen folgt mit US-E14-011.
+- Die Logo-Bereinigung entfernt aktive Inhalte, prüft aber keine Größenbudgets.

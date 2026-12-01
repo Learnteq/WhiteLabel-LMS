@@ -1,0 +1,115 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+// Base: typography, focus, skip links, colour mode switch.
+//
+// @package    theme_ltq
+// @copyright  2026 Learnteq UG (haftungsbeschränkt)
+// @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Plain CSS syntax on purpose: the partials also serve as precompiled fallback (US-E12-015 AK4).
+// Rules: colours only from tokens, logical properties only (RTL), motion only with motion tokens.
+
+html {
+    background-color: var(--ltq-color-surface-page);
+}
+
+body {
+    font-family: var(--ltq-font-family-body);
+    font-size: var(--ltq-font-size-body);
+    line-height: var(--ltq-font-line-height-body);
+    color: var(--ltq-color-text-default);
+    background-color: var(--ltq-color-surface-page);
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+    font-family: var(--ltq-font-family-heading);
+    font-weight: var(--ltq-font-weight-heading);
+    letter-spacing: var(--ltq-font-letter-spacing-heading);
+    color: var(--ltq-color-text-heading);
+    text-wrap: balance; /* stylelint-disable-line csstree/validator */
+}
+
+p {
+    text-wrap: pretty; /* stylelint-disable-line csstree/validator */
+}
+
+a {
+    text-underline-offset: 0.15em;
+}
+
+// Links within running text are underlined, so they do not depend on colour alone (WCAG 1.4.1).
+p a:not(.btn):not(.nav-link):not(.dropdown-item),
+.logininfo a,
+.footer-section a,
+.text_to_html a {
+    text-decoration: underline;
+}
+
+// Focus always visible, 2 px plus 2 px offset (WCAG 2.4.7, 2.4.13).
+:focus-visible {
+    outline: var(--ltq-border-focus-width) solid var(--ltq-color-focus-ring);
+    outline-offset: var(--ltq-border-focus-offset);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline-offset: 1px;
+}
+
+// Skip links of the core (sr-only-focusable) in the colours of the design system.
+.sr-only-focusable:focus,
+.visually-hidden-focusable:focus {
+    z-index: var(--ltq-z-skiplink);
+    padding-block: var(--ltq-space-xs);
+    padding-inline: var(--ltq-space-md);
+    border-radius: var(--ltq-radius-control);
+    background-color: var(--ltq-color-surface-inverse);
+    color: var(--ltq-color-text-inverse);
+}
+
+mark,
+.mark {
+    background-color: var(--ltq-color-mark-bg);
+    color: var(--ltq-color-mark-fg);
+}
+
+// No transitions while the colour mode changes, so colours do not visibly fade.
+.ltq-theme-switching *,
+.ltq-theme-switching *::before,
+.ltq-theme-switching *::after {
+    transition: none !important; /* stylelint-disable-line declaration-no-important */
+}
+
+// Windows contrast themes (forced colours).
+@media (forced-colors: active) {
+    :focus-visible {
+        outline-color: Highlight;
+    }
+}
