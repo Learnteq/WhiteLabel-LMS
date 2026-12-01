@@ -48,14 +48,16 @@
     }
 }}
 {{#video}}
-<figure class="ltq-video">
-    <video class="ltq-video-player" controls preload="metadata" playsinline aria-labelledby="{{id}}"{{#poster}} poster="{{url}}"{{/poster}}>
-        <source src="{{url}}" type="{{mimetype}}">
-        {{#tracks}}
-        <track kind="captions" src="{{url}}" srclang="{{srclang}}" label="{{label}}"{{#default}} default{{/default}}>
-        {{/tracks}}
-    </video>
-    <figcaption class="ltq-video-caption" id="{{id}}">{{title}}</figcaption>
+<div class="ltq-video">
+    <figure class="ltq-video-figure">
+        <video class="ltq-video-player" controls preload="metadata" playsinline aria-labelledby="{{id}}"{{#poster}} poster="{{url}}"{{/poster}}>
+            <source src="{{url}}" type="{{mimetype}}">
+            {{#tracks}}
+            <track kind="captions" src="{{url}}" srclang="{{srclang}}" label="{{label}}"{{#default}} default{{/default}}>
+            {{/tracks}}
+        </video>
+        <figcaption class="ltq-video-caption" id="{{id}}">{{title}}</figcaption>
+    </figure>
     {{#transcript}}<p class="ltq-video-transcript"><a href="{{transcript}}">{{#str}}videotranscript, local_ltqbuilder, {{title}}{{/str}}</a></p>{{/transcript}}
-</figure>
+</div>
 {{/video}}

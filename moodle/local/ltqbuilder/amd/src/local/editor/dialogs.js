@@ -108,7 +108,7 @@ export const library = (controller) => {
         if (tile && modal) {
             const id = controller.insert(tile.dataset.type);
             modal.getRoot().on(ModalEvents.hidden, () => controller.focusTree(id));
-            modal.hide();
+            modal.destroy();
         }
     });
     status.textContent = str('editor:libraryfound', types.length);
@@ -147,7 +147,7 @@ export const moveTo = (controller, id) => {
         if (button && modal) {
             controller.moveTo(id, parseInt(button.dataset.s, 10), parseInt(button.dataset.c, 10));
             modal.getRoot().on(ModalEvents.hidden, () => controller.focusTree(id));
-            modal.hide();
+            modal.destroy();
         }
     });
     return open(str('editor:moveto'), body).then((created) => {
@@ -170,9 +170,9 @@ export const confirmPublish = (title) => new Promise((resolve) => {
         {footer: el('div', {className: 'd-flex gap-2'}, [cancel, ok])}).then((modal) => {
         ok.addEventListener('click', () => {
             confirmed = true;
-            modal.hide();
+            modal.destroy();
         });
-        cancel.addEventListener('click', () => modal.hide());
+        cancel.addEventListener('click', () => modal.destroy());
         modal.getRoot().on(ModalEvents.shown, () => ok.focus());
         modal.getRoot().on(ModalEvents.hidden, () => resolve(confirmed));
         return modal;
@@ -245,7 +245,7 @@ export const revisions = async(controller) => {
     if (restore) {
         restore.addEventListener('click', async() => {
             if (await controller.restoreRevision(parseInt(fromselect.value, 10))) {
-                modal.hide();
+                modal.destroy();
             }
         });
     }

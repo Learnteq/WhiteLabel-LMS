@@ -412,7 +412,8 @@
     font-variant-numeric: tabular-nums;
 }
 
-.ltq-video {
+.ltq-video,
+.ltq-video-figure {
     margin: 0;
 }
 

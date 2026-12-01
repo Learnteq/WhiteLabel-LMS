@@ -1335,9 +1335,23 @@ class Editor {
      * @returns {Promise}
      */
     async publish() {
-        const pending = new Pending('local_ltqbuilder/editor:publish');
+        let pending = new Pending('local_ltqbuilder/editor:publish');
+        const waiting = {
+            // The confirmation waits for the person, not for the code: no pending work while it is open.
+            release: () => {
+                if (pending) {
+                    pending.resolve();
+                    pending = null;
+                }
+            },
+            hold: () => {
+                if (!pending) {
+                    pending = new Pending('local_ltqbuilder/editor:publish');
+                }
+            },
+        };
         try {
-            await this.publishSteps();
+            await this.publishSteps(waiting);
         } catch (error) {
             const code = errorCode(error);
             if (code === 'publishblocked' || code === 'conflict' || code === 'locked') {
@@ -1347,15 +1361,16 @@ class Editor {
                 Notification.exception(error);
             }
         }
-        pending.resolve();
+        waiting.release();
     }
 
     /**
      * Steps of the publication: save, check, confirm, publish.
      *
+     * @param {Object} waiting Functions release and hold of the pending work while the confirmation is open.
      * @returns {Promise<boolean>} Whether the page was published.
      */
-    async publishSteps() {
+    async publishSteps(waiting) {
         if (this.state().editor.readonly || !this.page.canpublish) {
             return false;
         }
@@ -1377,7 +1392,10 @@ class Editor {
             this.fix(first.blockid, first.pointer);
             return false;
         }
-        const confirmed = await Dialogs.confirmPublish(this.getDocument().meta.title || '');
+        const confirmation = Dialogs.confirmPublish(this.getDocument().meta.title || '');
+        waiting.release();
+        const confirmed = await confirmation;
+        waiting.hold();
         if (!confirmed) {
             return false;
         }

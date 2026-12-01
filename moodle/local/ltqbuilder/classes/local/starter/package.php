@@ -24,8 +24,8 @@ use local_ltqbuilder\local\schema\validator;
  *
  * A package is a folder starter/<key>/ with manifest.json following the schema ltq-starter, the page documents,
  * the media and a license file. Page documents refer to categories and courses of the package with references
- * such as "@category:faculties" where the schema expects an id; resolve() replaces them with ids of the site or of
- * the preview.
+ * such as "category:faculties" (written with a leading at sign) where the schema expects an id; resolve() replaces
+ * them with ids of the site or of the preview.
  *
  * @package    local_ltqbuilder
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
