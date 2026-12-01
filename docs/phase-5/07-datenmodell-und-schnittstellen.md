@@ -950,7 +950,7 @@ Spalten: crud nach Kern (`c`, `r`, `u`, `d`), edulevel `T` Lehren, `P` Teilnehme
 | `tool_ltqexport\event\export_started` | c | O | `jobuuid`, `kind`, `itemcount` | nein | export | US-E20-002, US-E20-003 |
 | `tool_ltqexport\event\export_completed` | u | O | `jobuuid`, `status`, `filecount`, `sha256` | nein | export | US-E20-002, US-E20-003 |
 | `tool_ltqexport\event\export_downloaded` | r | O | `jobuuid` | nein | export | US-E20-003, US-E19-010 |
-| `local_ltqcontent\event\metadata_updated` | u | T | `component`, `itemtype`, `provenance` | nein | nein | US-E28-005 |
+| `local_ltqcontent\event\metadata_updated` | u | T | `component`, `itemtype`, `provenance`, `previousprovenance` | nein | nein | US-E28-005 |
 | `local_ltqcontent\event\content_retrieved` | r | O | `function`, `serviceid`, `itemcount` | nein | nein | US-E28-003 |
 | `local_ltqcontent\event\fieldprofile_updated` | u | O | `shortname` | nein | setting | US-E28-004 |
 | `local_ltqxapi\event\lrs_confirmed` | c | O | `endpointhost`, `location`, `identifiable` | nein | setting | US-E28-007 |
