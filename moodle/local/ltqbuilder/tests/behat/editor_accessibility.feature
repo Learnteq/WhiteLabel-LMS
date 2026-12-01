@@ -24,6 +24,7 @@ Feature: Accessibility of the visual editor of the page builder
     Then the page should meet accessibility standards
     And I click on "Skipped level" "text" in the "#ltq-editor-tree" "css_element"
     And I should see "skips a level" in the "#ltq-editor-form" "css_element"
+    And the ltq builder editor is at rest
     And the page should meet accessibility standards
     And I click on "Insert block" "button"
     And the page should meet accessibility standards
@@ -36,8 +37,10 @@ Feature: Accessibility of the visual editor of the page builder
     Then the page should meet accessibility standards
     And I click on "Skipped level" "text" in the "#ltq-editor-tree" "css_element"
     And I should see "skips a level" in the "#ltq-editor-form" "css_element"
+    And the ltq builder editor is at rest
     And the page should meet accessibility standards
     And I click on "Check" "button" in the "[role='tablist']" "css_element"
+    And the ltq builder editor is at rest
     And the page should meet accessibility standards
     And I click on "Insert block" "button"
     And the page should meet accessibility standards
