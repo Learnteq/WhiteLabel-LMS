@@ -1,0 +1,83 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqbuilder/admin/check_result
+
+    Result of the accessibility checks: summary as status, errors and warnings with rule, block and field,
+    passed rules.
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * errorcount Number of errors.
+    * warningcount Number of warnings.
+    * summary Summary text.
+    * haserrors Whether errors are open.
+    * errors List of findings with rule, message, location, pointer.
+    * haswarnings Whether warnings exist.
+    * warnings List of findings.
+    * passed Passed rules as text.
+
+    Example context (json):
+    {
+        "errorcount": 1,
+        "warningcount": 1,
+        "summary": "1 error, 1 warning",
+        "haserrors": true,
+        "errors": [{"rule": "R01", "message": "The image has no alternative text.", "location": "Section 1, block 2 (Image)",
+            "pointer": "/sections/0/columns/0/blocks/1/props/alt"}],
+        "haswarnings": true,
+        "warnings": [{"rule": "R08", "message": "The language is not installed.", "location": "Page", "pointer": "/meta/lang"}],
+        "passed": "R02, R03, R04"
+    }
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+}}
+<div class="ltq-check" id="ltq-check-result">
+    <h3 class="h4">{{#str}}checkresult, local_ltqbuilder{{/str}}</h3>
+    <p role="status" id="ltq-check-summary">{{summary}}</p>
+    {{#haserrors}}
+    <h4 class="h5">{{#str}}errors, local_ltqbuilder{{/str}}</h4>
+    <ul class="ltq-findings" id="ltq-check-errors">
+        {{#errors}}
+        <li class="ltq-finding ltq-finding-error">
+            <span class="ltq-status ltq-status-danger">{{#str}}severity:error, local_ltqbuilder{{/str}} {{rule}}</span>
+            {{message}} <span class="ltq-finding-location">{{location}}</span>
+            <code class="ltq-finding-pointer">{{pointer}}</code>
+        </li>
+        {{/errors}}
+    </ul>
+    {{/haserrors}}
+    {{#haswarnings}}
+    <h4 class="h5">{{#str}}warnings, local_ltqbuilder{{/str}}</h4>
+    <ul class="ltq-findings" id="ltq-check-warnings">
+        {{#warnings}}
+        <li class="ltq-finding ltq-finding-warning">
+            <span class="ltq-status ltq-status-warning">{{#str}}severity:warning, local_ltqbuilder{{/str}} {{rule}}</span>
+            {{message}} <span class="ltq-finding-location">{{location}}</span>
+            <code class="ltq-finding-pointer">{{pointer}}</code>
+        </li>
+        {{/warnings}}
+    </ul>
+    {{/haswarnings}}
+    <p class="ltq-check-passed">{{#str}}passedrules, local_ltqbuilder, {{passed}}{{/str}}</p>
+</div>

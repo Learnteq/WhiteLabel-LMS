@@ -16,13 +16,15 @@
 
 namespace theme_ltq\output;
 
+use theme_ltq\hook\slot_content;
 use theme_ltq\local\colour_mode;
 use theme_ltq\local\compat;
 
 /**
  * The one renderer of theme_ltq (ADR-0014 decision 1).
  *
- * Provides the context for the template overrides: colour mode toggle, logo and its alternative text.
+ * Provides the context for the template overrides: colour mode toggle, logo and its alternative text. Fills the
+ * slots of the theme through the hook {@see slot_content} (ADR-0015 decision 1).
  *
  * @package    theme_ltq
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -146,5 +148,47 @@ class core_renderer extends \theme_boost\output\core_renderer {
      */
     public function get_compact_logo_url($maxwidth = 300, $maxheight = 300) {
         return $this->ltq_logo_url() ?? parent::get_compact_logo_url($maxwidth, $maxheight);
+    }
+
+    /**
+     * Main region of the page. On the site front page the slot "frontpage" comes first, the core front page
+     * content follows below it. Without content in the slot the core output stays unchanged.
+     *
+     * @return string HTML fragment.
+     */
+    public function main_content() {
+        $main = parent::main_content();
+        if ($this->page->pagelayout !== 'frontpage') {
+            return $main;
+        }
+        $slot = $this->ltq_slot(slot_content::FRONTPAGE);
+        $opening = '<div role="main">';
+        if ($slot === '' || !str_starts_with($main, $opening)) {
+            return $main;
+        }
+        $wrapped = \html_writer::div($slot, 'ltq-slot ltq-slot-' . slot_content::FRONTPAGE, [
+            'data-ltq-slot' => slot_content::FRONTPAGE,
+        ]);
+        return $opening . $wrapped . substr($main, strlen($opening));
+    }
+
+    /**
+     * Content of a slot, collected through the hook {@see slot_content}.
+     *
+     * A failing callback must not break the page: the error is reported as debugging message and the slot stays
+     * empty, so the core output is shown.
+     *
+     * @param string $slot Slot name.
+     * @return string HTML, or an empty string.
+     */
+    public function ltq_slot(string $slot): string {
+        $hook = new slot_content($slot, $this->page);
+        try {
+            \core\di::get(\core\hook\manager::class)->dispatch($hook);
+        } catch (\Throwable $e) {
+            debugging('Slot ' . $slot . ' could not be filled: ' . $e->getMessage(), DEBUG_DEVELOPER);
+            return '';
+        }
+        return $hook->get_content();
     }
 }

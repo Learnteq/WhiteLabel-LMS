@@ -1,5 +1,15 @@
 # Änderungen theme_ltq
 
+## 0.1.1 (2026-12-01, Alpha)
+
+Inkrement 3: Slot für den Builder.
+
+### Neu
+
+- Hook `\theme_ltq\hook\slot_content` mit den Slots `frontpage` (wirksam) und `login` (vorbereitet); der Renderer gibt den Slot `frontpage` im Hauptbereich der Startseite vor der Kernausgabe aus, ohne Inhalt bleibt die Kernausgabe unverändert, ein fehlerhafter Rückruf leert nur den Slot.
+- Öffentliche Klasse `\theme_ltq\api\palette` für den Lesezugriff auf Farb-Tokens in Hell und Dunkel einschließlich Markenfarbe; `brand::compute()` liefert zusätzlich den Token-Satz.
+- Tests für Slot mit und ohne Rückruf, Reihenfolge, Fehlergrenze und Palette.
+
 ## 0.1.0 (2026-11-30, Alpha)
 
 Inkrement 2: Grundgerüst des Themes.

@@ -55,6 +55,12 @@ jobs:
           - { plugin: theme/ltq, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb }
           - { plugin: theme/ltq, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql }
           - { plugin: theme/ltq, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb }
+          - { plugin: local/ltqbuilder, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: local/ltqbuilder, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb }
+          - { plugin: local/ltqbuilder, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: local/ltqbuilder, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb }
+          - { plugin: local/ltqbuilder, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: local/ltqbuilder, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb }
     name: ${{ matrix.plugin }} | ${{ matrix.moodle-branch }} | PHP ${{ matrix.php }} | ${{ matrix.database }}
     steps:
       - name: Quelltext auschecken
@@ -78,8 +84,17 @@ jobs:
           sudo locale-gen en_AU.UTF-8
           echo "NVM_DIR=$HOME/.nvm" >> $GITHUB_ENV
 
+      - name: Zusatz-Plugins bereitstellen
+        # local/ltqbuilder läuft auf PostgreSQL mit theme_ltq und local_ltqconsole, auf MariaDB allein
+        # (Nachweis: ohne harte Abhängigkeit installierbar).
+        run: |
+          mkdir -p extra
+          for p in ${{ matrix.extra }}; do cp -r "plugin/moodle/$p" "extra/$(basename "$(dirname "$p")")_$(basename "$p")"; done
+          ls extra
       - name: Moodle und Plugin installieren
-        run: moodle-plugin-ci install --plugin ./plugin/moodle/${{ matrix.plugin }} --db-host=127.0.0.1
+        run: |
+          if [ -n "$(ls -A extra)" ]; then EXTRA="--extra-plugins=./extra"; else EXTRA=""; fi
+          moodle-plugin-ci install --plugin ./plugin/moodle/${{ matrix.plugin }} --db-host=127.0.0.1 $EXTRA
         env:
           DB: ${{ matrix.database }}
           MOODLE_BRANCH: ${{ matrix.moodle-branch }}

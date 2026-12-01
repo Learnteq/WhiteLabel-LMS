@@ -1,0 +1,90 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqbuilder/admin/view
+
+    Page overview: status, lock, check result, publication and preview.
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * data-ltq-preview Preview iframe, initialised by local_ltqbuilder/preview_host.
+
+    Context variables required for this template:
+    * title Page title.
+    * status Status text.
+    * published Text about the published revision, or empty.
+    * locked Text about a lock of another person, or empty.
+    * checkhtml Rendered check result.
+    * haserrors Whether errors block publication.
+    * blockedmessage Text why publication is blocked.
+    * canpublish Whether the person may publish.
+    * revisionid Checked revision, sent with the publication.
+    * actionurl Form target.
+    * sesskey Session key.
+    * editurl Address of the document editor, empty without permission.
+    * revisionsurl Address of the revisions.
+    * previewurl Address of the preview, empty if none.
+    * previewtitle Title of the preview iframe.
+
+    Example context (json):
+    {
+        "title": "Home",
+        "status": "Draft",
+        "published": "",
+        "locked": "",
+        "checkhtml": "<p role=\"status\">No errors.</p>",
+        "haserrors": true,
+        "blockedmessage": "Publishing is blocked: 1 error.",
+        "canpublish": true,
+        "revisionid": 12,
+        "actionurl": "https://example.org/local/ltqbuilder/view.php?id=1",
+        "sesskey": "abc123",
+        "editurl": "https://example.org/local/ltqbuilder/edit.php?id=1",
+        "revisionsurl": "https://example.org/local/ltqbuilder/revisions.php?id=1",
+        "previewurl": "https://example.org/local/ltqbuilder/preview.php?token=abc",
+        "previewtitle": "Preview of the page Home"
+    }
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+}}
+<div class="ltq-builder-admin ltq-builder-view">
+    <p><strong>{{#str}}status, local_ltqbuilder{{/str}}:</strong> <span id="ltq-page-status">{{status}}</span>{{#published}} <span class="ltq-published">{{published}}</span>{{/published}}</p>
+    {{#locked}}<p class="alert alert-info" id="ltq-lock-notice">{{locked}}</p>{{/locked}}
+    <ul class="list-inline">
+        {{#editurl}}<li class="list-inline-item"><a href="{{editurl}}">{{#str}}editdocument, local_ltqbuilder{{/str}}</a></li>{{/editurl}}
+        <li class="list-inline-item"><a href="{{revisionsurl}}">{{#str}}revisions, local_ltqbuilder{{/str}}</a></li>
+    </ul>
+    {{#haserrors}}
+    <div class="alert alert-danger" role="alert" id="ltq-publish-blocked">{{blockedmessage}}</div>
+    {{/haserrors}}
+    <form method="post" action="{{actionurl}}" class="d-flex flex-wrap gap-2 mb-3">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <button type="submit" name="action" value="check" class="btn btn-secondary">{{#str}}runchecks, local_ltqbuilder{{/str}}</button>
+        {{#canpublish}}
+        <input type="hidden" name="revisionid" value="{{revisionid}}">
+        <button type="submit" name="action" value="publish" class="btn btn-primary" id="ltq-publish"{{#haserrors}} aria-disabled="true" aria-describedby="ltq-publish-blocked"{{/haserrors}}>{{#str}}publish, local_ltqbuilder{{/str}}</button>
+        {{/canpublish}}
+    </form>
+    {{{checkhtml}}}
+    {{#previewurl}}
+    <h3 class="h4 mt-4">{{#str}}preview, local_ltqbuilder{{/str}}</h3>
+    <iframe class="ltq-preview-frame" src="{{previewurl}}" title="{{previewtitle}}" sandbox="allow-scripts" data-ltq-preview loading="lazy"></iframe>
+    {{/previewurl}}
+</div>
