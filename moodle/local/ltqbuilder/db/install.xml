@@ -10,8 +10,8 @@
         <FIELD NAME="uuid" TYPE="char" LENGTH="36" NOTNULL="true" SEQUENCE="false" COMMENT="Portable identifier, RFC 9562 version 4"/>
         <FIELD NAME="contextid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="System, category or course context"/>
         <FIELD NAME="kind" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false" COMMENT="frontpage, landing, login, dashboard or coursehome"/>
-        <FIELD NAME="slug" TYPE="char" LENGTH="100" NOTNULL="true" DEFAULT="" SEQUENCE="false" COMMENT="Path of a landing page, empty for slot pages"/>
-        <FIELD NAME="lang" TYPE="char" LENGTH="30" NOTNULL="true" DEFAULT="" SEQUENCE="false" COMMENT="Language code, empty for all languages"/>
+        <FIELD NAME="slug" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="Path of a landing page, empty for slot pages"/>
+        <FIELD NAME="lang" TYPE="char" LENGTH="30" NOTNULL="true" SEQUENCE="false" COMMENT="Language code, empty for all languages"/>
         <FIELD NAME="visibility" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="public" SEQUENCE="false" COMMENT="public, loggedin or role"/>
         <FIELD NAME="publishedrevid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Published revision, empty if none"/>
         <FIELD NAME="draftrevid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Latest revision"/>
