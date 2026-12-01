@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "preset": {
+    "id": "self-registration-consent",
+    "name": "Self-registration with consent",
+    "description": "Self-registration by e-mail with confirmation, consent through the policies tool of the core and safe password and e-mail rules. The preset sets no policy texts: the site administration creates the policies in the policies tool before the self-registration is opened. Optional consents are never ticked in advance.",
+    "version": "1.0.0",
+    "minEngineVersion": "0.1.0",
+    "i18n": {
+      "de": {
+        "name": "Selbstregistrierung mit Einwilligungen",
+        "description": "Selbstregistrierung per E-Mail mit Bestätigung, Einwilligung über das Richtlinienwerkzeug des Kerns und sichere Regeln für Passwort und E-Mail. Das Preset setzt keine Richtlinientexte: Die Administration legt die Richtlinien im Richtlinienwerkzeug an, bevor die Selbstregistrierung geöffnet wird. Optionale Einwilligungen sind nie vorab angehakt."
+      }
+    }
+  },
+  "plugins": [
+    {
+      "component": "auth_email",
+      "enabled": true,
+      "reason": {
+        "en": "The e-mail based self-registration of the core sends a confirmation link (double opt-in).",
+        "de": "Die E-Mail-basierte Selbstregistrierung des Kerns sendet einen Bestätigungslink (Double-Opt-in)."
+      }
+    }
+  ],
+  "settings": [
+    {
+      "component": "core",
+      "name": "registerauth",
+      "value": "email",
+      "reason": {
+        "en": "The registration form of the core is offered on the login page.",
+        "de": "Das Registrierungsformular des Kerns wird auf der Anmeldeseite angeboten."
+      }
+    },
+    {
+      "component": "core",
+      "name": "sitepolicyhandler",
+      "value": "tool_policy",
+      "reason": {
+        "en": "Every mandatory policy must be accepted on its own; optional consents are not ticked in advance (US-E01-004 AK2).",
+        "de": "Jeder Pflichtrichtlinie muss einzeln zugestimmt werden; optionale Einwilligungen sind nicht vorab angehakt (US-E01-004 AK2)."
+      }
+    },
+    {
+      "component": "auth_email",
+      "name": "recaptcha",
+      "value": "0",
+      "reason": {
+        "en": "No reCAPTCHA, because it loads scripts from an external service.",
+        "de": "Kein reCAPTCHA, weil es Skripte von einem externen Dienst lädt."
+      }
+    },
+    {
+      "component": "core",
+      "name": "passwordpolicy",
+      "value": "1",
+      "reason": {
+        "en": "New passwords follow the password policy.",
+        "de": "Neue Passwörter folgen der Passwortrichtlinie."
+      }
+    },
+    {
+      "component": "core",
+      "name": "allowaccountssameemail",
+      "value": "0",
+      "reason": {
+        "en": "One e-mail address cannot register several accounts.",
+        "de": "Eine E-Mail-Adresse kann nicht mehrere Konten registrieren."
+      }
+    },
+    {
+      "component": "core",
+      "name": "emailchangeconfirmation",
+      "value": "1",
+      "reason": {
+        "en": "A changed e-mail address must be confirmed.",
+        "de": "Eine geänderte E-Mail-Adresse muss bestätigt werden."
+      }
+    },
+    {
+      "component": "core",
+      "name": "verifychangedemail",
+      "value": "1",
+      "reason": {
+        "en": "Changed e-mail addresses are checked against the allowed domains.",
+        "de": "Geänderte E-Mail-Adressen werden gegen die erlaubten Domains geprüft."
+      }
+    }
+  ]
+}

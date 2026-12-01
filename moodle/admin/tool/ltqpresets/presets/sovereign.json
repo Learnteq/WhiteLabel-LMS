@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0.0",
+  "preset": {
+    "id": "sovereign",
+    "name": "Sovereign",
+    "description": "Data minimising defaults without connections to external services when pages are loaded: no Gravatar, no update checks, no external backpacks, no external video players, no MathJax from a CDN, no premium plugins of the editor from the cloud of the vendor, no push service, no prediction models and no AI functions of the core. The retention of the logs is not changed; it belongs to the retention concept of the operator.",
+    "version": "1.1.0",
+    "minEngineVersion": "0.1.0",
+    "i18n": {
+      "de": {
+        "name": "Souverän",
+        "description": "Datensparsame Voreinstellungen ohne Verbindungen zu externen Diensten beim Seitenaufruf: kein Gravatar, keine Update-Abfragen, keine externen Backpacks, keine externen Videoplayer, kein MathJax aus einem CDN, keine Premium-Plugins des Editors aus der Cloud des Herstellers, kein Push-Dienst, keine Prognosemodelle und keine KI-Funktionen des Kerns. Die Aufbewahrung der Logs ändert das Preset nicht; sie gehört zum Löschkonzept des Betriebs."
+      }
+    }
+  },
+  "settings": [
+    {
+      "component": "core",
+      "name": "enablegravatar",
+      "value": "0",
+      "reason": {
+        "en": "Gravatar loads profile pictures from an external server and transfers the IP address of every visitor.",
+        "de": "Gravatar lädt Profilbilder von einem externen Server und überträgt dabei die IP-Adresse jeder Person."
+      }
+    },
+    {
+      "component": "core",
+      "name": "updateautocheck",
+      "value": "0",
+      "reason": {
+        "en": "No update checks against external servers; updates are rolled out by the operator.",
+        "de": "Keine Update-Abfragen an externe Server; Updates rollt der Betrieb aus."
+      }
+    },
+    {
+      "component": "core",
+      "name": "enableanalytics",
+      "value": "0",
+      "reason": {
+        "en": "Prediction models stay off (ADR-0008).",
+        "de": "Prognosemodelle bleiben aus (ADR-0008)."
+      }
+    },
+    {
+      "component": "core",
+      "name": "badges_allowexternalbackpack",
+      "value": "0",
+      "reason": {
+        "en": "No connection to external badge backpacks.",
+        "de": "Keine Verbindung zu externen Badge-Backpacks."
+      }
+    },
+    {
+      "component": "media_videojs",
+      "name": "youtube",
+      "value": "0",
+      "reason": {
+        "en": "The Video.js player does not load the YouTube player from external servers.",
+        "de": "Der Video.js-Player lädt den YouTube-Player nicht von externen Servern."
+      }
+    }
+  ],
+  "plugins": [
+    {
+      "component": "media_youtube",
+      "enabled": false,
+      "reason": {
+        "en": "Links to YouTube stay links and are not embedded with an external player.",
+        "de": "Links zu YouTube bleiben Links und werden nicht mit einem externen Player eingebettet."
+      }
+    },
+    {
+      "component": "media_vimeo",
+      "enabled": false,
+      "reason": {
+        "en": "Links to Vimeo stay links and are not embedded with an external player.",
+        "de": "Links zu Vimeo bleiben Links und werden nicht mit einem externen Player eingebettet."
+      }
+    },
+    {
+      "component": "filter_mathjaxloader",
+      "enabled": false,
+      "reason": {
+        "en": "The core loads MathJax from cdn.jsdelivr.net. The filter stays off until the operator provides a local copy and sets its address in config.php.",
+        "de": "Der Kern lädt MathJax von cdn.jsdelivr.net. Der Filter bleibt aus, bis der Betrieb eine lokale Kopie bereitstellt und ihre Adresse in config.php setzt."
+      }
+    },
+    {
+      "component": "tiny_premium",
+      "enabled": false,
+      "reason": {
+        "en": "The premium plugins of the editor load their scripts from cdn.tiny.cloud and stay off.",
+        "de": "Die Premium-Plugins des Editors laden ihre Skripte von cdn.tiny.cloud und bleiben aus."
+      }
+    },
+    {
+      "component": "message_airnotifier",
+      "enabled": false,
+      "reason": {
+        "en": "Push notifications of the app run through messages.moodle.net and stay off (OP-5.SP-07).",
+        "de": "Push-Mitteilungen der App laufen über messages.moodle.net und bleiben aus (OP-5.SP-07)."
+      }
+    },
+    {
+      "component": "aiplacement_editor",
+      "enabled": false,
+      "reason": {
+        "en": "AI functions of the core stay off (ADR-0006).",
+        "de": "KI-Funktionen des Kerns bleiben aus (ADR-0006)."
+      }
+    },
+    {
+      "component": "aiplacement_courseassist",
+      "enabled": false,
+      "reason": {
+        "en": "AI functions of the core stay off (ADR-0006).",
+        "de": "KI-Funktionen des Kerns bleiben aus (ADR-0006)."
+      }
+    }
+  ]
+}
