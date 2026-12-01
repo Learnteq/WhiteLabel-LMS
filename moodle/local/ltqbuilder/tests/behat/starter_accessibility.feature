@@ -36,7 +36,7 @@ Feature: Accessibility of the starter sites
     And I click on "Course page" "button" in the "Preview: School" "dialogue"
     And the "aria-pressed" attribute of "Course page" "button" should contain "true"
     And I click on "Dark" "button" in the "Preview: School" "dialogue"
-    And the "aria-pressed" attribute of "Dark" "button" should contain "true"
+    And the "aria-pressed" attribute of ".modal-content button[data-value='dark']" "css_element" should contain "true"
     And the page should meet accessibility standards
     And I press the escape key
     And "Preview: School" "dialogue" should not exist
