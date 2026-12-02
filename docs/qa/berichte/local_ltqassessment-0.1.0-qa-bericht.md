@@ -3,11 +3,11 @@
 - Release: `local_ltqassessment` 0.1.0 (Version 2026120800, MATURITY_ALPHA, `requires` 2025100600, `supported` [501, 503]) · Art: Inkrement 10, Schritt 3b (Lernen und Lehren, Must), kein Release · Datum: 2026-12-02
 - Umfang: `moodle/local/ltqassessment` (neu), CI-Workflow `.github/workflows/moodle-ci.yml` (sechs Einträge für `local/ltqassessment`, alle mit `local/ltqconsole`, PostgreSQL zusätzlich mit `theme/ltq`), Phase 5 Dokument 07 (eigene Zeile mit Speicherorten), Phase 7, Register offener Punkte, Screenshots `design/screenshots/assessment-*.png`; Stories US-E06-003 (Rastervorlagen), US-E06-005 (Selbsttest), US-E06-008 (anonyme Prüfungsabgabe), US-E06-015 (Notenschema-Assistent); abgegrenzt R2: US-E06-006, US-E06-013
 - Testumgebung: Moodle 5.3.1 (Build 20261112), PHP 8.3.6, PostgreSQL 17.12, PHPUnit 11.5.56, Behat ohne JavaScript (kein lokaler WebDriver), phpcs mit Standard moodle-extra, Abgleich der PHPDoc-Zeilen mit den Signaturen über ein Hilfsskript (der PHPDoc-Prüfer der CI ist lokal nicht verfügbar), Playwright mit Chromium und axe-core aus `lib/behat/axe` mit den Tags von `behat_accessibility`; Entwicklungs-Site mit Boost und `theme_ltq` (Nutzer-Theme), Hell und Dunkel, 1280 und 320 Pixel; Kern-Quellen der Zweige 5.1 bis 5.3 aus dem Kern-Repository
-- Verantwortlich: Entwicklung (Erstlauf Runde 1), zwei unabhängige Reviews (Security, Datenschutz und Leistung mit Nachstellung in PHPUnit-Proben; Funktion, Testqualität, Barrierefreiheit und Doku mit Playwright), Entwicklung (Reparatur und Nachtest Runde 2), CI-Matrix (offen, OP-7.A01), Produktleitung (Freigabe, Risikoakzeptanz)
+- Verantwortlich: Entwicklung (Erstlauf Runde 1), zwei unabhängige Reviews (Security, Datenschutz und Leistung mit Nachstellung in PHPUnit-Proben; Funktion, Testqualität, Barrierefreiheit und Doku mit Playwright), Entwicklung (Reparatur und Nachtest Runde 2), CI-Matrix (Runde 3, PR 12), Produktleitung (Freigabe, Risikoakzeptanz)
 
 ## 1 Zusammenfassung
 
-Freigabe: nein (Inkrement, kein Release); Merge erst nach grünem CI-Lauf (OP-7.A01); Alpha erst nach Risikoakzeptanz OP-7.A02 (wie bei `local_ltqplatform`, OP-7.L03) · Offene Befunde: kritisch 0, hoch 0, mittel 1 (QA-A0.1.0-005, Abweichung von US-E06-005 AK1, Risikoakzeptanz ausstehend), niedrig 0 · Runde 1: 16 Befunde zu diesem Plugin aus zwei Reviews (Security 6, Funktion 8 und 2 gemeinsame), nach Zusammenführen der Duplikate (S-005 mit F-006) 15 (1 hoch, 4 mittel, 10 niedrig) · Runde 2: 14 behoben, 1 mit dokumentierter AK-Abweichung offen
+Freigabe: Merge erfolgt (PR 12, CI-Lauf grün, OP-7.A01 erledigt); Inkrement, kein Release; Alpha erst nach Risikoakzeptanz OP-7.A02 und erledigtem OP-7.F04 (wie bei `local_ltqplatform`, OP-7.L03) · Runde 3 (CI): ohne neuen Befund, 67 von 67 CI-Prüfungen grün im ersten Lauf in PR 12 (Commit 9439b24) · Offene Befunde: kritisch 0, hoch 0, mittel 1 (QA-A0.1.0-005, Abweichung von US-E06-005 AK1, Risikoakzeptanz ausstehend), niedrig 0 · Runde 1: 16 Befunde zu diesem Plugin aus zwei Reviews (Security 6, Funktion 8 und 2 gemeinsame), nach Zusammenführen der Duplikate (S-005 mit F-006) 15 (1 hoch, 4 mittel, 10 niedrig) · Runde 2: 14 behoben, 1 mit dokumentierter AK-Abweichung offen
 
 Die wichtigsten Reparaturen:
 
@@ -20,14 +20,15 @@ Kennzahlen Runde 1 zu Runde 2: PHPUnit `local_ltqassessment` 32 zu 38 Tests (251
 
 ## 2 Ergebnisse je Testart (Q-REL-00)
 
-Stand Runde 2. Kennzahlen der Runde 1 in Klammern.
+Stand Runde 3. Kennzahlen der Runde 1 in Klammern; Runde 3 ist der CI-Lauf von PR 12.
 
 | Testart | Umfang | Ergebnis | Kennzahlen | Protokoll |
 |---|---|---|---|---|
 | Unit | Notenbuchstaben (auch knapp unter einer Grenze), Prüfregeln mit Kategorienamen, unverändertes Bewertungsbuch bei Fehlern, gewichtete Kategorien gegen die Berechnung des Kerns, Rechenweg, betroffene Teilnehmende, Gewicht 0 beim Anwenden, Rücknahme mit und ohne `manageletters`, Speicherort der Stände (20 Kurse, Löschen des Kurses), bestanden/nicht bestanden, Presets (Speichern, Formular, Anwenden, Rastervorlage, Gewicht 0, Rechte des Kerns), Ereignisse, Privacy, Lebenszyklus | grün | 38 Tests, 314 Assertions (32, 251) | `vendor/bin/phpunit --testsuite local_ltqassessment_testsuite` |
 | Integration | Web Service `local_ltqassessment_apply_gradescheme` (Vorschau, Schreiben, Rechte, fremde Positionen, Flag), Regression aller Plugins der Suite | grün | siehe Abschnitt 2.3 | `--testsuite` je Plugin |
-| End-to-End | Behat ohne JavaScript (`presets.feature`, `gradescheme.feature`); mit JavaScript nur in der CI (`accessibility.feature`); Playwright auf der Entwicklungs-Site; Deinstallation und Installation | grün lokal; CI offen (OP-7.A01) | beide Plugins 16 Szenarien, 308 Schritte (16, 308); Dry-Run 24 Szenarien, 421 Schritte, 0 undefiniert | `vendor/bin/behat --tags="@local_ltqfeedback,@local_ltqassessment&&~@javascript"`, `--dry-run` |
+| End-to-End | Behat ohne JavaScript (`presets.feature`, `gradescheme.feature`); mit JavaScript nur in der CI (`accessibility.feature`); Playwright auf der Entwicklungs-Site; Deinstallation und Installation | grün (ohne JavaScript lokal, mit JavaScript in CI PR 12, Matrix 5.1 bis 5.3) | beide Plugins 16 Szenarien, 308 Schritte (16, 308); Dry-Run 24 Szenarien, 421 Schritte, 0 undefiniert | `vendor/bin/behat --tags="@local_ltqfeedback,@local_ltqassessment&&~@javascript"`, `--dry-run` |
 | Statische Prüfung | phpcs moodle-extra; Abgleich `@param` mit Signatur; Sprachdateien; Suche nach Gedankenstrichen und Namen von Assistenzsystemen; `docs/tools/check_all.py` | grün | phpcs 0/0; 0 Abweichungen; 152 Schlüssel je Sprache (148), sortiert, gleich; 0 Treffer | Hilfsskripte |
+| Statische Prüfung (CI) | moodle-plugin-ci in allen Einträgen der Matrix (Moodle 5.1 bis 5.3, PostgreSQL mit `theme_ltq` und `local_ltqconsole`, MariaDB mit `local_ltqconsole`), je sechs Einträge für beide Plugins | grün | 67 von 67 CI-Prüfungen grün im ersten Lauf in PR 12 (Commit 9439b24) | `.github/workflows/moodle-ci.yml` |
 | Performance | Abfragen von Bewertungsbuch und Vorschau bei 5 und 30 Positionen, Presets im Formular | grün | unverändert zu Runde 1 (Leistungstest in der Suite grün); Stand zum Rückgängigmachen nicht mehr im Konfigurations-Cache | `LOCAL_LTQASSESSMENT_PERF=1` |
 | Sicherheit und Barrierefreiheit | Nachstellungen des Reviews als Tests (Raster ohne `managegradingforms`, Gewicht 0 ohne `grade:manage`, Rücknahme ohne `manageletters`); `sesskey` für „Neu beginnen“; Beschriftung der Gewichte maskiert; axe | grün | axe 84 Läufe für dieses Plugin, 0 Verstöße | `design/screenshots/assessment-*.png` |
 
@@ -96,7 +97,7 @@ Runde 1: Erstlauf der Entwicklung ohne eigenen Befund. Zwei unabhängige Reviews
 
 - Runde 1 (2026-12-02): Erstlauf der Entwicklung, danach zwei unabhängige Reviews mit 15 Befunden zu diesem Plugin.
 - Runde 2 (2026-12-02): Reparatur aller Befunde außer der AK-Abweichung QA-A0.1.0-005, mit Regressionstests für alle Befunde der Stufen hoch und mittel; Nachtest: PHPUnit beider Plugins und Regression, Behat ohne JavaScript, Dry-Run, phpcs, Abgleich der PHPDoc-Zeilen, axe per Playwright in drei Theme-Varianten und zwei Breiten, Screenshots, Deinstallation und frische Installation auf der Entwicklungs-Site, `docs/tools/check_all.py`, Suche nach Gedankenstrichen und Namen von Assistenzsystemen in allen neuen und geänderten Dateien (0 Treffer). Kern-APIs der Reparatur (`moodle/grade:managegradingforms`, `moodle/grade:manage`, `moodle/grade:manageletters`, `force_current_language()`, File API, `grade_category::get_default_aggregation_coefficient_values()` als Beleg für Gewicht 1 unter gewichtetem Mittelwert) in 5.1, 5.2 und 5.3 nachgesehen.
-- Runde 3 (CI): offen (OP-7.A01).
+- Runde 3 (CI, 2026-12-02, PR 12): alle Prüfungen der Matrix einschließlich der JavaScript-Szenarien in `accessibility.feature` grün: 67 von 67 CI-Prüfungen im ersten Lauf in PR 12 (Commit 9439b24); ohne neuen Befund. OP-7.A01 erledigt.
 
 ## 6 Risikoakzeptanzen
 
@@ -104,11 +105,11 @@ QA-A0.1.0-005 (US-E06-005 AK1, Eintrag „Selbsttest“ in der Aktivitätsauswah
 
 ## 7 Freigabe
 
-Keine Freigabe: Inkrement 10, kein Release. Merge-Bedingung: grüner CI-Lauf mit allen sechs Einträgen einschließlich der JavaScript-Szenarien (OP-7.A01). Die Vorabversion (Alpha) ist aus QA-Sicht erst mit der Risikoakzeptanz der Produktleitung zu QA-A0.1.0-005 (OP-7.A02) und nach der Prüfung mit Screenreader (OP-7.F04) möglich, wie bei `local_ltqplatform` (OP-7.L03).
+Keine Freigabe: Inkrement 10, kein Release. Der CI-Lauf ist grün (Runde 3: 67 von 67 CI-Prüfungen grün im ersten Lauf in PR 12, Commit 9439b24, ohne neuen Befund, OP-7.A01 erledigt), der Merge ist erfolgt (PR 12). Die Vorabversion (Alpha) ist aus QA-Sicht erst mit der Risikoakzeptanz der Produktleitung zu QA-A0.1.0-005 (OP-7.A02) und nach der Prüfung mit Screenreader (OP-7.F04) möglich, wie bei `local_ltqplatform` (OP-7.L03).
 
 Offene Punkte:
 
-- OP-7.A01: CI-Lauf (JavaScript-Szenarien, Matrix 5.1 bis 5.3, MariaDB).
+- OP-7.A01: erledigt (CI-Lauf mit den JavaScript-Szenarien und der Matrix 5.1 bis 5.3 grün in PR 12, 67 von 67 Prüfungen im ersten Lauf, Commit 9439b24, ohne neuen Befund).
 - OP-7.A02: Risikoakzeptanz Selbsttest in der Aktivitätsauswahl (QA-A0.1.0-005).
 - OP-7.A03: Abweichungen von Screen 06 (Dialog, `aria-invalid`).
 - OP-7.F04: Prüfung mit Screenreader von Hand (gemeinsam mit Inkrement 9 und `local_ltqfeedback`).
