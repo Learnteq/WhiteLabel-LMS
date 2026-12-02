@@ -85,6 +85,18 @@ jobs:
           - { plugin: local/ltqcontent, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
           - { plugin: local/ltqcontent, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
           - { plugin: local/ltqcontent, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: blocks/ltqnext, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: blocks/ltqnext, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: blocks/ltqnext, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: blocks/ltqnext, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: blocks/ltqnext, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: blocks/ltqnext, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: blocks/ltqgrading, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: blocks/ltqgrading, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: blocks/ltqgrading, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: blocks/ltqgrading, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: blocks/ltqgrading, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: blocks/ltqgrading, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
     name: ${{ matrix.plugin }} | ${{ matrix.moodle-branch }} | PHP ${{ matrix.php }} | ${{ matrix.database }}
     steps:
       - name: Quelltext auschecken
@@ -118,6 +130,12 @@ jobs:
         # local/ltqcontent hängt hart von local_ltqconsole ab (Feature-Schlüssel, dokumentierte Ereignisse) und braucht es
         # in allen Einträgen; auf PostgreSQL kommt theme_ltq dazu (Anzeige mit Design-Tokens hell und dunkel), auf MariaDB
         # nicht (Nachweis: Anzeige und Formulare mit Boost).
+        # blocks/ltqnext hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen; auf
+        # PostgreSQL kommt theme_ltq dazu (Block hell und dunkel mit Design-Tokens), auf MariaDB nicht (Nachweis: Block mit
+        # Boost, die Szenarien mit theme_ltq werden dort übersprungen).
+        # blocks/ltqgrading hängt ebenso hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen;
+        # auf PostgreSQL kommt theme_ltq dazu (Block hell und dunkel mit Design-Tokens), auf MariaDB nicht (Nachweis mit
+        # Boost; die Szenarien mit theme_ltq werden dort übersprungen, die Abfragen der Quellen laufen auf beiden Datenbanken).
         # Der Zielordner heißt <typ>_<name>; für Pfade unter admin/tool ergibt das tool_<name>. moodle-plugin-ci
         # liest die Komponente aus version.php und installiert jedes Plugin an seinen Platz (admin/tool/<name>).
         run: |

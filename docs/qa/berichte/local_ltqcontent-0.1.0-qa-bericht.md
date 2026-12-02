@@ -3,11 +3,11 @@
 - Release: `local_ltqcontent` 0.1.0 (Version 2026120600, MATURITY_ALPHA, `requires` 2025100600, `supported` [501, 503]) · Art: Inkrement 8, Schritt 3a (neutrale Erweiterungspunkte EP-06 bis EP-09: Inhalts-API, Feldprofile, Metadaten und Herkunft des Inhalts, Kompetenzkennungen), kein Release · Datum: 2026-12-01
 - Umfang: `moodle/local/ltqcontent` (neu), CI-Workflow `.github/workflows/moodle-ci.yml` (sechs Einträge für `local/ltqcontent`), Dokument 07 Abschnitt 7.2 (Ereignis `metadata_updated`), Phase 7, Register offener Punkte, Nachtrag im QA-Bericht `local_ltqplatform` 0.1.0, Screenshots `design/screenshots/content-*.png`; Stories US-E28-003, US-E28-004, US-E28-005, US-E28-006
 - Testumgebung: Moodle 5.3.1 (Build 20261112), PHP 8.3.6, PostgreSQL 17.12, PHPUnit 11.5.56, Behat ohne JavaScript (kein lokaler WebDriver), phpcs mit Standard moodle-extra, PHPDoc-Prüfer `local_moodlecheck` über ein Hilfsskript ohne Installation, Playwright mit Chromium und axe-core aus `lib/behat/axe` mit den Tags von `behat_accessibility`; Entwicklungs-Site mit Boost und `theme_ltq` (über das Kurs-Theme), Hell und Dunkel (Farbmodus des Kerns), 1280 und 320 Pixel; Kern-Quellen der Zweige 5.1 bis 5.3 aus dem Kern-Repository
-- Verantwortlich: Entwicklung (Erstlauf Runde 1), zwei unabhängige Reviews (Security-Review mit Nachstellung in der Laufzeitkopie, QA-Review mit Playwright), Entwicklung (Reparatur und Nachtest Runde 2), Produktleitung (Freigabe)
+- Verantwortlich: Entwicklung (Erstlauf Runde 1), zwei unabhängige Reviews (Security-Review mit Nachstellung in der Laufzeitkopie, QA-Review mit Playwright), Entwicklung (Reparatur und Nachtest Runde 2), CI-Matrix (Runde 3), Produktleitung (Freigabe)
 
 ## 1 Zusammenfassung
 
-Freigabe: nein (Inkrement, kein Release; CI-Lauf mit JavaScript-Szenarien und Matrix 5.1 bis 5.3 steht aus, OP-7.C01) · Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 0 · Runde 1: 18 Befunde aus zwei Reviews (9 Security, 9 QA), nach Zusammenführen der Duplikate 17 (0 kritisch, 0 hoch, 5 mittel, 12 niedrig), alle in Runde 2 behoben; zwei Teilaspekte als offene Punkte (OP-7.C04, OP-7.C05)
+Freigabe: Merge erfolgt (PR 10, CI-Lauf grün, OP-7.C01 erledigt); Inkrement, kein Release · Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 0 · Runde 3 (CI): 43 von 43 CI-Prüfungen grün in PR 10 (Commit 0d95864), keine neuen Befunde · Runde 1: 18 Befunde aus zwei Reviews (9 Security, 9 QA), nach Zusammenführen der Duplikate 17 (0 kritisch, 0 hoch, 5 mittel, 12 niedrig), alle in Runde 2 behoben; zwei Teilaspekte als offene Punkte (OP-7.C04, OP-7.C05)
 
 Die mittleren Befunde sind behoben:
 
@@ -23,14 +23,15 @@ Entscheidung zur Abhängigkeit (geprüft, von beiden Reviews bestätigt): `local
 
 ## 2 Ergebnisse je Testart (Q-REL-00)
 
-Stand Runde 2. Kennzahlen der Runde 1 in Klammern.
+Stand Runde 3. Kennzahlen der Runde 1 in Klammern; Runde 3 ist der CI-Lauf von PR 10.
 
 | Testart | Umfang | Ergebnis | Kennzahlen | Protokoll |
 |---|---|---|---|---|
 | Unit | Metadaten-API (setzen, lesen, Validierung, Löschen, Ereignis mit vorheriger Herkunft), Herkunft und Hook, Feldprofile (Reihenfolge, „fail closed“, Standardprofil behält Kennzeichnung, Auswahl der Dienstnutzer), Anzeige (Liste, Einzahl), Privacy (Zuordnung bleibt, Export der Zuordnung), Berichtsquelle mit den Belastungstests des Kerns | grün | 98 Tests, 943 Assertions (82, 863) | `vendor/bin/phpunit --testsuite local_ltqcontent_testsuite` |
 | Integration | Kurs- und Aktivitätsformular über Hooks und Callbacks des Kerns (auch unbekannte Rolle und Lizenz), Web Services (Rechte, verborgene Abschnitte und Aktivitäten, Zugangsvoraussetzung, Reihenfolge mit Unterabschnitt, Dienst ohne Profil, Größengrenzen, Klartext, Aufgabenbeschreibung), Backup und Restore (präparierte Sicherung, Ersetzen nur mit Recht, Duplizieren über `cmactions` bzw. 5.1-Funktion), Deinstallation mit Flags; Regression Konsole, Plattform, Metriken, Presets, Theme, Builder | grün | `local_ltqconsole` 81/447, `local_ltqplatform` 98/511, `tool_ltqmetrics` 48/545 (1 übersprungen), `tool_ltqpresets` 93/1.002, `theme_ltq` 139/2.172, `local_ltqbuilder` 210/1.349 | `--testsuite local_ltqconsole_testsuite`, `local_ltqplatform_testsuite`, `tool_ltqmetrics_testsuite`, `tool_ltqpresets_testsuite`, `theme_ltq_testsuite`, `local_ltqbuilder_testsuite` |
-| End-to-End | Behat ohne JavaScript: Kurs- und Aktivitätsformular, Anzeige, Feldprofile; mit JavaScript (CI): `accessibility.feature`; Playwright auf der Entwicklungs-Site: Anzeige, Formularabschnitte, Feldprofile; frische Deinstallation und Installation | grün ohne JavaScript, JavaScript in CI (OP-7.C01) | 12 Szenarien, 128 Schritte (12, 128); Dry-Run 16 Szenarien, 169 Schritte, 0 undefiniert | `vendor/bin/behat --tags="@local_ltqcontent&&~@javascript"`, `--dry-run` |
+| End-to-End | Behat ohne JavaScript: Kurs- und Aktivitätsformular, Anzeige, Feldprofile; mit JavaScript (CI): `accessibility.feature`; Playwright auf der Entwicklungs-Site: Anzeige, Formularabschnitte, Feldprofile; frische Deinstallation und Installation | grün (ohne JavaScript lokal, mit JavaScript in CI PR 10, Matrix 5.1 bis 5.3) | 12 Szenarien, 128 Schritte (12, 128); Dry-Run 16 Szenarien, 169 Schritte, 0 undefiniert | `vendor/bin/behat --tags="@local_ltqcontent&&~@javascript"`, `--dry-run` |
 | Statische Prüfung | phpcs moodle-extra, PHPDoc-Prüfer `local_moodlecheck`, Abgleich `@param` mit Signatur (Typ, Name, keine generischen Typen, `@return`), Mustache: Kopf vor „Example context (json):“, gültiges JSON und HTML des gerenderten Beispiels | grün | phpcs 0/0, PHPDoc 0, 308 Funktionen 0 Abweichungen | `phpcs --standard=moodle-extra`, Hilfsskripte |
+| Statische Prüfung (CI) | phpcs, PHPDoc-Prüfer (`moodle-plugin-ci phpdoc`), Mustache- und Grunt-Lint, Sprach- und Versionsprüfungen der Matrix 5.1 bis 5.3 mit PostgreSQL und MariaDB, Behat mit JavaScript | grün, ohne Befund | 43 von 43 CI-Prüfungen (Commit 0d95864) | CI PR 10 |
 | Performance | Gesamtbudget je Antwort (2.000.000 Zeichen Text), Höchstlänge 1.000 bis 100.000, `cmids` höchstens 500, keine Aufbereitung von Texten nach erschöpftem Budget | grün | Grenzen in PHPUnit (`test_content_text`, `test_content_text_too_many_cmids`) und Einstellungsprüfung (999 und 100.001 abgelehnt) | PHPUnit, Entwicklungs-Site |
 | Sicherheit und Barrierefreiheit | Wiederholung der Nachstellungen aus den Reviews (S-001, S-002, S-004, S-005, F-001, F-002) als Tests; axe mit WCAG 2.2 A und AA, Section 508, ARIA, Orientierung | grün | axe 40 Läufe, 0 Verstöße im Plugin; waagerechtes Scrollen bei 320 Pixel 0 | `design/screenshots/content-*.png` |
 
@@ -86,6 +87,7 @@ Runde 1: Erstlauf der Entwicklung ohne eigenen Befund. Zwei unabhängige Reviews
 - Runde 1 (2026-12-01): Erstlauf der Entwicklung, ohne eigenen Befund (PHPUnit 82/863, Behat 12/128, axe 0 Verstöße).
 - Review (2026-12-01): zwei unabhängige Reviews, 18 Befunde (Security 3 mittel, 6 niedrig; QA 2 mittel, 7 niedrig), zusammengeführt 17.
 - Runde 2 (2026-12-01): Reparatur aller 17 Befunde mit Regressionstests bzw. Dokumentation, vollständiger Nachtest: PHPUnit Plugin und Regression, Behat ohne JavaScript und Dry-Run, phpcs, PHPDoc-Prüfer und Abgleich jeder `@param`-Zeile mit der Signatur, axe per Playwright in vier Darstellungen und zwei Breiten, frische Deinstallation und Installation, `check_all.py`, Suche nach Gedankenstrichen und Namen von Assistenzsystemen in neuen und geänderten Dateien (0 Treffer). Kern-APIs der Reparatur in 5.1, 5.2 und 5.3 geprüft: `section_info::is_delegated()`, `cm_info::get_delegated_section_info()`, `MOODLE_OFFICIAL_MOBILE_SERVICE`, `cmactions::duplicate()` ab 5.2 (in 5.1 `duplicate_module()`, nur im Test). Ausgangszustand der Entwicklungs-Site danach wiederhergestellt.
+- Runde 3, CI (2026-12-01, PR 10): Matrix Moodle 5.1 bis 5.3 mit PostgreSQL (mit `theme_ltq` und `local_ltqconsole`) und MariaDB (nur mit `local_ltqconsole`) einschließlich der JavaScript-Szenarien in `accessibility.feature`. Keine neuen Befunde. Abschluss: 43 von 43 CI-Prüfungen grün in PR 10 (Commit 0d95864); OP-7.C01 erledigt.
 
 ## 6 Risikoakzeptanzen
 
@@ -93,11 +95,11 @@ Keine: Es gibt keinen offenen mittleren Befund. Zur Kenntnis der Produktleitung:
 
 ## 7 Freigabe
 
-Keine Freigabe: Inkrement 8, kein Release. Vor dem Merge steht der CI-Lauf mit den JavaScript-Szenarien in `accessibility.feature` und der Matrix 5.1 bis 5.3 aus (OP-7.C01).
+Keine Freigabe: Inkrement 8, kein Release. Der CI-Lauf ist grün (Runde 3, 43 von 43 Prüfungen in PR 10, Commit 0d95864, ohne Befund, OP-7.C01 erledigt), der Merge ist erfolgt (PR 10). Die übrigen offenen Punkte betreffen Architektur, Dokumentation und Entscheidungen außerhalb des Plugins (OP-7.C02 bis OP-7.C05).
 
 ### Offene Punkte
 
-- OP-7.C01: CI-Lauf mit JavaScript-Szenarien und Matrix 5.1 bis 5.3 (Review und Nachtest abgeschlossen).
+- OP-7.C01: erledigt (CI-Lauf mit den JavaScript-Szenarien und der Matrix 5.1 bis 5.3 grün in PR 10, 43 von 43 Prüfungen, Runde 3).
 - OP-7.C02: Anzeige über EP-01, sobald `theme_ltq` die Ausgaberegionen bietet.
 - OP-7.C03: Eigentum des Dienstes `ltq_integration`.
 - OP-7.C04: Abgleich von 07 mit dem Datenmodell (`usermodified`, Zuordnung an Dienstnutzer, Spalten von `local_ltqcontent_profile`).

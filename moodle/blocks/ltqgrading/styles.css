@@ -1,0 +1,103 @@
+/**
+ * Styles of block_ltqgrading: summary and list of activities with open grading on the dashboard.
+ *
+ * Colours come from the design tokens of theme_ltq where present (light and dark mode). In Boost the colour
+ * variables of Bootstrap apply; the static values are the last fallback. All text pairs have a contrast of at least
+ * 4.5:1. Numbers, dates and the hint on hidden activities are text; colour and weight only add emphasis. Links are
+ * at least 44 pixels high.
+ *
+ * @copyright  2026 Learnteq UG (haftungsbeschränkt)
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+.block-ltqgrading {
+    color: var(--ltq-color-text-default, var(--bs-body-color, #1d2125));
+    overflow-wrap: anywhere;
+}
+
+.block-ltqgrading-summary {
+    margin: 0 0 0.5rem;
+    color: var(--ltq-color-text-heading, var(--bs-emphasis-color, #1d2125));
+    font-weight: 600;
+}
+
+.block-ltqgrading-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.block-ltqgrading-entry {
+    border-top: 1px solid var(--ltq-color-border-subtle, var(--bs-border-color, #dee2e6));
+}
+
+.block-ltqgrading-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 0;
+}
+
+.block-ltqgrading-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+}
+
+.block-ltqgrading-name {
+    font-weight: 600;
+}
+
+.block-ltqgrading-count {
+    flex: none;
+    color: var(--ltq-color-text-heading, var(--bs-emphasis-color, #1d2125));
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.block-ltqgrading-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    color: var(--ltq-color-text-muted, var(--bs-secondary-color, #5c636a));
+    font-size: 0.875rem;
+}
+
+.block-ltqgrading-hidden {
+    font-style: italic;
+}
+
+.block-ltqgrading-more {
+    border-top: 1px solid var(--ltq-color-border-subtle, var(--bs-border-color, #dee2e6));
+}
+
+.block-ltqgrading-moresummary {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--ltq-color-text-link, var(--bs-link-color, #0f6cbf));
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.block-ltqgrading-moresummary:hover {
+    text-decoration: underline;
+}
+
+.block-ltqgrading-empty > p {
+    margin: 0.5rem 0 0;
+}
+
+.block-ltqgrading-emptytitle {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+@media (max-width: 575.98px) {
+    .block-ltqgrading-head {
+        flex-direction: column;
+    }
+}
