@@ -27,7 +27,7 @@ Feature: Accessibility of the check in the editor
     And I should see "Possible issues found: 2" in the ".modal-dialog" "css_element"
     And the ".modal-dialog" "css_element" should meet accessibility standards
     And I click on "Close" "button" in the ".modal-dialog" "css_element"
-    And I wait until ".modal-backdrop" "css_element" does not exist
+    And I wait until ".modal-backdrop.show" "css_element" does not exist
     And I change the viewport size to "320x800"
     And I click on "Show issues" "button" in the "[data-editorid='id_page']" "css_element"
     And I should see "Possible issues found: 2" in the ".modal-dialog" "css_element"
