@@ -1,0 +1,72 @@
+/**
+ * Styles of tiny_ltqa11yhint: status line below the editor and the result list of the dialog.
+ *
+ * Colours come from the design tokens of theme_ltq where present (light and dark mode). In Boost the colour
+ * variables of Bootstrap apply; the static values are the last fallback. The status line is a note and not an error:
+ * it uses the warning colours with a border and a text, never colour alone. Buttons are at least 24 pixels high
+ * (WCAG 2.2, success criterion 2.5.8). Without issues the line takes no space.
+ *
+ * @copyright  2026 Learnteq UG (haftungsbeschränkt)
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+.tiny-ltqa11yhint-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    margin-top: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--ltq-color-feedback-warning-border, var(--bs-warning-border-subtle, #8a6d00));
+    border-radius: 0.25rem;
+    background-color: var(--ltq-color-feedback-warning-bg, var(--bs-warning-bg-subtle, #fff8e1));
+    color: var(--ltq-color-feedback-warning-text, var(--bs-warning-text-emphasis, #5c4300));
+    font-size: 0.875rem;
+}
+
+.tiny-ltqa11yhint-status.tiny-ltqa11yhint-status-empty {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.tiny-ltqa11yhint-status .tiny-ltqa11yhint-status-button {
+    min-height: 1.75rem;
+    padding: 0.125rem 0.25rem;
+    color: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.tiny-ltqa11yhint-status .tiny-ltqa11yhint-status-button:focus-visible {
+    outline: 3px solid var(--ltq-color-focus-ring, var(--bs-primary, #0f6cbf));
+    outline-offset: 2px;
+}
+
+.tiny-ltqa11yhint-results .tiny-ltqa11yhint-list {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.tiny-ltqa11yhint-results .tiny-ltqa11yhint-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--ltq-color-border-subtle, var(--bs-border-color, #dee2e6));
+}
+
+.tiny-ltqa11yhint-results .tiny-ltqa11yhint-item q {
+    overflow-wrap: anywhere;
+}
+
+.tiny-ltqa11yhint-results .tiny-ltqa11yhint-summary {
+    font-weight: 600;
+}
+
+/* Check boxes of the rule setting: the core admin page renders them with 13 pixels in Boost of 5.1. Each check box
+   gets a target of 24 pixels (WCAG 2.2, success criterion 2.5.8). */
+input[type="checkbox"][id^="id_s_tiny_ltqa11yhint_rules_"] {
+    width: 1.5rem;
+    height: 1.5rem;
+    vertical-align: middle;
+}

@@ -1,0 +1,61 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqsso/test_result
+
+    Result of the connection test, on the page (after a test without JavaScript) and in the dialogue of the module
+    local_ltqsso/connection_test. A failed test uses role alert, every other result role status. The result never
+    contains a secret.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "ok": true,
+        "severity": "success",
+        "code": "clientok",
+        "title": "Connection successful",
+        "message": "The provider answered and knows the client.",
+        "hasdetails": true,
+        "details": [
+            {"label": "Issuer", "value": "https://idp.example.org"},
+            {"label": "Mapped claims named by the provider", "value": "4 of 5: email, given_name, family_name, preferred_username"}
+        ],
+        "haswarnings": false,
+        "warnings": []
+    }
+}}
+<div class="local-ltqsso-result alert alert-{{severity}}" role="{{#ok}}status{{/ok}}{{^ok}}alert{{/ok}}" data-local-ltqsso-result="{{code}}">
+    <p class="local-ltqsso-result-title"><strong>{{title}}</strong></p>
+    <p>{{message}}</p>
+    {{#hasdetails}}
+    <dl class="local-ltqsso-details">
+        {{#details}}
+        <dt>{{label}}</dt>
+        <dd>{{value}}</dd>
+        {{/details}}
+    </dl>
+    {{/hasdetails}}
+    {{#haswarnings}}
+    <ul class="local-ltqsso-warnings">
+        {{#warnings}}
+        <li>{{text}}</li>
+        {{/warnings}}
+    </ul>
+    {{/haswarnings}}
+</div>

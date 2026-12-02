@@ -121,6 +121,18 @@ jobs:
           - { plugin: local/ltqtemplates, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
           - { plugin: local/ltqtemplates, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
           - { plugin: local/ltqtemplates, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: lib/editor/tiny/plugins/ltqa11yhint, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: lib/editor/tiny/plugins/ltqa11yhint, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: lib/editor/tiny/plugins/ltqa11yhint, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: lib/editor/tiny/plugins/ltqa11yhint, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: lib/editor/tiny/plugins/ltqa11yhint, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: lib/editor/tiny/plugins/ltqa11yhint, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqsso, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: local/ltqsso, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqsso, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: local/ltqsso, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqsso, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: local/ltqsso, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
     name: ${{ matrix.plugin }} | ${{ matrix.moodle-branch }} | PHP ${{ matrix.php }} | ${{ matrix.database }}
     steps:
       - name: Quelltext auschecken
@@ -165,6 +177,15 @@ jobs:
         # hell und dunkel mit Design-Tokens), auf MariaDB nicht (Nachweis mit Boost; die Szenarien mit theme_ltq werden dort
         # übersprungen, die Abfragen auf Bewertungsbuch, Aufgaben, Testversuche, Vorlagen und Sicherungen laufen auf beiden
         # Datenbanken).
+        # lib/editor/tiny/plugins/ltqa11yhint (tiny_ltqa11yhint, Unterplugin des Editors) hängt hart von local_ltqconsole ab
+        # (Feature-Schlüssel) und braucht es in allen Einträgen; auf PostgreSQL kommt theme_ltq dazu (Ergebnisdialog und
+        # Statuszeile hell und dunkel mit Design-Tokens), auf MariaDB nicht (Nachweis mit Boost; die Szenarien mit theme_ltq
+        # werden dort übersprungen). moodle-plugin-ci installiert es nach der Komponente aus version.php unter
+        # lib/editor/tiny/plugins/ltqa11yhint.
+        # local/ltqsso hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen; auf
+        # PostgreSQL kommt theme_ltq dazu (Assistent und Ergebnisdialog hell und dunkel), auf MariaDB nicht. auth_saml2 ist
+        # ein Drittplugin und eine weiche Abhängigkeit: es wird nirgends installiert, die Tests simulieren es per Feature
+        # Detection.
         # Der Zielordner heißt <typ>_<name>; für Pfade unter admin/tool ergibt das tool_<name>. moodle-plugin-ci
         # liest die Komponente aus version.php und installiert jedes Plugin an seinen Platz (admin/tool/<name>).
         run: |
