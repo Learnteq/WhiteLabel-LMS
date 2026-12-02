@@ -316,7 +316,8 @@ final class installer {
             case 'choice':
                 return [
                     'option' => (array) $extra,
-                    'display' => 1,
+                    // Horizontal: the label text separates the radio buttons, so the targets keep enough space (WCAG 2.5.8).
+                    'display' => 0,
                     'allowupdate' => 1,
                     'showresults' => 0,
                     'publish' => 0,
