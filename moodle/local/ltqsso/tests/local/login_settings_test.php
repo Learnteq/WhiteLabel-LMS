@@ -152,12 +152,14 @@ final class login_settings_test extends sso_testcase {
      * The emergency page renders the login form of the core although the core hides it.
      */
     public function test_emergency_login_form(): void {
-        global $PAGE;
+        global $OUTPUT, $PAGE;
         set_config('showloginform', 0);
         $PAGE->set_url(login_settings::emergency_url());
         $PAGE->set_context(\context_system::instance());
-        $form = new \local_ltqsso\output\emergency_login(get_enabled_auth_plugins(), '');
+        // As on the page, the core login renderable needs the initialised renderer (in 5.1 and 5.2 strictly).
         $renderer = $PAGE->get_renderer('core');
+        $OUTPUT = $renderer;
+        $form = new \local_ltqsso\output\emergency_login(get_enabled_auth_plugins(), '');
         $data = $form->export_for_template($renderer);
         $this->assertTrue($data->showloginform);
         $this->assertObjectHasProperty('logintoken', $data);

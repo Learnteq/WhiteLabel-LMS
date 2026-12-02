@@ -50,9 +50,10 @@ if (!login_settings::emergency_enabled()) {
     throw new moodle_exception('emergencydisabled', 'local_ltqsso');
 }
 
+echo $OUTPUT->header();
+
+// The core login renderable needs the initialised page renderer, so it is built after the header (as in login/index.php).
 $form = new \local_ltqsso\output\emergency_login(get_enabled_auth_plugins(), '');
 $form->set_info(get_string('emergencyinfo', 'local_ltqsso'));
-
-echo $OUTPUT->header();
 echo $OUTPUT->render($form);
 echo $OUTPUT->footer();

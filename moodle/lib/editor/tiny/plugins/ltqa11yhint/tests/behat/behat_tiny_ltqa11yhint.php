@@ -79,7 +79,9 @@ class behat_tiny_ltqa11yhint extends behat_base {
     public function i_press_the_ltq_a11yhint_shortcut(string $id): void {
         behat_base::require_javascript_in_session($this->getSession());
         $this->execute_script('window.tinymce.get(' . json_encode($id) . ').focus();');
-        behat_base::type_keys($this->getSession(), [behat_keys::CONTROL, behat_keys::SHIFT, behat_keys::F9, behat_keys::NULL_KEY]);
+        // The WebDriver null key (U+E000) releases the modifiers. It is written as a literal, because the constant has
+        // different names in the WebDriver library of 5.1 and of 5.3.
+        behat_base::type_keys($this->getSession(), [behat_keys::CONTROL, behat_keys::SHIFT, behat_keys::F9, "\u{E000}"]);
         $this->wait_for_pending_js();
     }
 

@@ -62,3 +62,11 @@
 .tiny-ltqa11yhint-results .tiny-ltqa11yhint-summary {
     font-weight: 600;
 }
+
+/* Check boxes of the rule setting: the core admin page renders them with 13 pixels in Boost of 5.1. Each check box
+   gets a target of 24 pixels (WCAG 2.2, success criterion 2.5.8). */
+input[type="checkbox"][id^="id_s_tiny_ltqa11yhint_rules_"] {
+    width: 1.5rem;
+    height: 1.5rem;
+    vertical-align: middle;
+}
