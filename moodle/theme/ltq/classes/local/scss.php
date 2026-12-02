@@ -53,7 +53,7 @@ final class scss {
         if (!compat::has_core_colour_mode()) {
             $partials[] = 'boost-dark';
         }
-        return array_merge($partials, ['base', 'boost', 'components', 'motion']);
+        return array_merge($partials, ['base', 'boost', 'status', 'components', 'motion']);
     }
 
     /**

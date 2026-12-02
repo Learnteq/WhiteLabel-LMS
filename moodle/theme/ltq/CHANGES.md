@@ -1,5 +1,31 @@
 # Änderungen theme_ltq
 
+## 0.1.3 (2026-12-02, Alpha)
+
+Behebung OP-7.T03: Kontrast der Status-, Badge- und Feedbackfarben des Kerns im Dunkelmodus.
+
+### Behoben
+
+- Ursache: Boost und die Plugin-Stylesheets des Kerns schreiben Status- und Ergebnisfarben als feste Werte zur Build-Zeit (`$success` #357a32 und `$danger` #ca3120 in `theme/boost/scss/moodle/modules.scss`, `color: black` und helle Flächen in `mod/assign/styles.css`, `mod/quiz/styles.css` und `grade/report/user/styles.css`, weißer Text von `.badge` und `.text-bg-*`, weiße Hover-Schrift der Subtle-Schaltflächen). Sie folgen weder `data-bs-theme` noch der Token-Brücke; im Dunkelmodus des Themes lagen „Erledigt“ bei 3,5:1 und „Nicht bewertet“ bei 1,1:1.
+- Neues Partial `scss/ltq/_status.scss` (alle Zweige, Dunkelmodus): Bedingungen des automatischen Abschlusses (5.2, 5.3) und Abschlussstatus im Kursindex, Abgabe- und Bewertungsstatus sowie Bewertungstabelle von `mod_assign`, bewerteter Versuch in `mod_quiz`, bestanden und nicht bestanden, Nutzerbericht der Bewertungen und Textlinks in Hinweisen (5.3) an Feedback- und Flächen-Tokens gebunden. In beiden Modi: die Hervorhebung im Testbericht (`#page-mod-quiz-report .highlight`, auch hell nur 3,8:1, wie in Boost) und Schaltflächen in Hinweisen.
+- Schaltflächen in Hinweisen (QA-TH0.1.3-003): Die Linkregel des Kerns (`.alert-<farbe> a`) übersteuert die Schriftfarbe von `.btn`. Die Linkregel des Themes gilt nur noch für Textlinks (`a:not(.btn)`), Schaltflächen in Hinweisen nutzen wieder ihre eigenen Variablen (dunkel vorher 1,4:1, beim Hover 1,0:1; hell vorher 3,4:1 bzw. 1,6:1 für eine Primärschaltfläche in einem Info- bzw. Warnhinweis, jetzt 4,9:1).
+- `_boost.scss`: Badges und `.text-bg-*` in Primär, Erfolg, Gefahr, Warnung und Info mit Solid- und On-Solid-Token (auch die Abschluss-Badges von 5.1; vorher 2,2:1 bis 2,5:1 im Dunkelmodus, Warnung ohne Textklasse 2,4:1 auch hell), Umriss-Schaltflächen Erfolg, Warnung und Info aus Feedback-Tokens, aktuelle Seite im Kursindex aus den Primär-Tokens (verborgene geöffnete Aktivität vorher 1,2:1 hell und 2,0:1 dunkel).
+- Abschlussknöpfe im Hover und Fokus (QA-TH0.1.3-001): Die Subtle-Schaltflächen des Kerns („Erledigt“ ist `.btn-subtle-success`, „Als erledigt markieren“ und „Zu erledigen“ sind `.btn-subtle-body`) folgen im Dunkelmodus beim Hover und bei `:focus-visible` den Solid- und On-Solid-Tokens bzw. den neutralen Aktions-Tokens, ebenso Primär, Sekundär, Gefahr, Warnung und Info. Vorher „Erledigt“ 2,2:1 (alle Zweige) und „Als erledigt markieren“ 2,5:1 (5.1, 5.2), jetzt 8,3:1 und 11,4:1.
+- `_boost-dark.scss` (5.1, 5.2): Aktivitätskopf mit Abschluss, Daten und Beschreibung, in 5.1 `.activity-header` selbst und in 5.2 `.activity-details` (QA-TH0.1.3-002, 5.1 vorher 1,05:1), verborgene Aktivität auf der Kursseite (feste helle Fläche, Symbol und Badges mit `mix-blend-mode: multiply`, auch beim Hover im Bearbeitungsmodus), Fragenkästen, Testauswertung und feste Spalten in `mod_quiz` aus Tokens; Abschluss-Badges von 5.1 ohne `mix-blend-mode: multiply`, das Text und Fläche auf dunkler Seite fast schwarz machte.
+- Die Werte der Tokens bleiben unverändert: Die Paare erreichen 4,5:1 (Text) bzw. 3:1 (Symbole), es fehlte die Bindung der Kern-Selektoren.
+
+### Abwägungen im hellen Modus
+
+- Warnung (QA-TH0.1.3-008): `.text-bg-warning` und `.badge.bg-warning.text-dark` behalten hell die dunklere Schrift des Kerns (8,7:1 und 6,7:1); nur `.badge.bg-warning` ohne Textklasse nimmt hell die On-Solid-Farbe (vorher 2,4:1, jetzt 6,1:1). Im Dunkelmodus gilt für alle drei die On-Solid-Farbe (7,6:1).
+- Schaltflächen in Hinweisen zeigen hell wieder ihre eigenen Farben statt der Linkfarbe des Hinweises. Dadurch sinkt der Kontrast einer Umriss-Schaltfläche Gefahr in einem Info-Hinweis von 15,7:1 auf 8,6:1 und einer Sekundärschaltfläche von 16,8:1 auf 16,7:1; beide bleiben über 7:1. Bewusste Abwägung: Die Linkfarbe des Hinweises machte Primärschaltflächen unlesbar (3,4:1 und 1,6:1).
+
+### Tests
+
+- PHPUnit `tests/local/status_contrast_test.php`: Kontrast aller verwendeten Token-Paare im Dunkelmodus (und in beiden Modi für Badges, Umriss-Schaltflächen, Schaltflächen in Hinweisen und Kursindex) aus `_tokens.scss`, darunter Hover der Subtle-Schaltflächen, Aktivitätskopf 5.1 und verborgene Aktivität; Bindung der Kern-Selektoren an diese Tokens; Partial in allen Zweigen; Rücksetzen der Feature Detection in `tearDown()`.
+- PHPUnit `tests/local/status_cascade_test.php` (neu, QA-TH0.1.3-004): kompiliert das Theme mit Boost des laufenden Zweigs und den Stylesheets von `mod_assign`, `mod_quiz` und Nutzerbericht und prüft, dass jede Bindung die Kaskade (Wichtigkeit, Spezifität, Reihenfolge) gegen die Regeln des Kerns für dieselbe Eigenschaft gewinnt; die CI-Matrix führt das auf 5.1, 5.2 und 5.3 aus.
+- Behat `@javascript @accessibility` `tests/behat/status_colours.feature`: Lernende mit erledigtem Abschluss und eingereichter Aufgabe, axe auf Abschlussbedingungen und Abgabestatus sowie auf den manuellen Abschlussknopf „Erledigt“ im Hover, in Hell und Dunkel.
+- `local_ltqtemplates`: Die Szenarien der Startvorlagen-Kurse in `tests/behat/accessibility.feature` laufen zusätzlich in `theme_ltq` hell und dunkel (vorher nur Boost, Vermerk im QA-Bericht `local_ltqtemplates` 0.1.0).
+
 ## 0.1.2 (2026-12-02, Alpha)
 
 Inkrement 4: Login-Slot für den Builder.

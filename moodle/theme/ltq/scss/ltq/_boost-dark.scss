@@ -187,3 +187,75 @@
 [data-bs-theme="dark"] .login-container .divider {
     background-color: var(--ltq-color-border-default);
 }
+
+/* The link rule above outranks the current page item of the course index, whose text has to follow its fill
+   (_boost.scss, OP-7.T03). The id of the course index (course/format/templates/local/courseindex/courseindex.mustache,
+   5.1 to 5.3) outranks it in turn. */
+[data-bs-theme="dark"] #course-index .courseindex-item.pageitem a {
+    color: var(--ltq-color-action-primary-fg);
+}
+
+/* Status and result areas that Boost 5.1 and 5.2 compile with fixed light fills (OP-7.T03). 5.3 carries its own
+   dark values for them. Activity header with completion, dates and description (scss/moodle/modules.scss, $gray-100):
+   in 5.1 the header itself (lib/templates/activity_header.mustache has no .activity-details there, QA-TH0.1.3-002),
+   in 5.2 its .activity-details. */
+[data-bs-theme="dark"] .path-mod .activity-header:not(:empty),
+[data-bs-theme="dark"] .path-mod .activity-details:not(:empty) {
+    background-color: var(--ltq-color-surface-sunken);
+}
+
+/* Hidden activity on the course page (scss/moodle/course.scss, 5.1 and 5.2): fixed $gray-100 card, and icon and
+   badges blended with multiply, here and on the hovered or selected card in editing mode, which takes them to near
+   black on a dark card. 5.3 has a dark fill and blends with screen. */
+[data-bs-theme="dark"] .activity-item.hiddenactivity {
+    background-color: var(--ltq-color-surface-sunken);
+}
+
+[data-bs-theme="dark"] .activity-item.hiddenactivity .badge,
+[data-bs-theme="dark"] .editing .activity-item:hover:not(:has(.activity:hover)) .badge,
+[data-bs-theme="dark"] .editing .activity-item.selected .badge {
+    mix-blend-mode: normal;
+}
+
+[data-bs-theme="dark"] .activity-item.hiddenactivity .activityiconcontainer,
+[data-bs-theme="dark"] .editing .activity-item:hover:not(:has(.activity:hover)) .activityiconcontainer,
+[data-bs-theme="dark"] .editing .activity-item.selected .activityiconcontainer {
+    mix-blend-mode: screen;
+}
+
+/* Question state and boxes of the question, in quiz attempts and reviews (scss/moodle/question.scss). */
+[data-bs-theme="dark"] .que .info {
+    color: var(--ltq-color-text-default);
+    border-color: var(--ltq-color-border-default);
+    background-color: var(--ltq-color-surface-sunken);
+}
+
+[data-bs-theme="dark"] .que .formulation {
+    color: var(--ltq-color-text-default);
+    border-color: var(--ltq-color-feedback-info-border);
+    background-color: var(--ltq-color-feedback-info-bg);
+}
+
+[data-bs-theme="dark"] .que .outcome {
+    color: var(--ltq-color-text-default);
+    border-color: var(--ltq-color-feedback-warning-border);
+    background-color: var(--ltq-color-feedback-warning-bg);
+}
+
+[data-bs-theme="dark"] .que .comment {
+    color: var(--ltq-color-text-default);
+    border-color: var(--ltq-color-feedback-success-border);
+    background-color: var(--ltq-color-feedback-success-bg);
+}
+
+/* Review summary and sticky columns of mod_quiz (mod/quiz/styles.css, #f0f0f0, #fafafa and #fff in 5.1 and 5.2). */
+[data-bs-theme="dark"] table.quizreviewsummary th.cell {
+    background-color: var(--ltq-table-header-bg);
+}
+
+[data-bs-theme="dark"] table.quizreviewsummary td.cell,
+[data-bs-theme="dark"] body.path-mod-quiz table tbody tr > td.sticky-column,
+[data-bs-theme="dark"] body.path-mod-quiz table thead tr > th.sticky-column,
+[data-bs-theme="dark"] body.path-mod-quiz table tbody tr:not(.gradedattempt):hover td.sticky-column {
+    background-color: var(--ltq-color-surface-default);
+}
