@@ -661,7 +661,7 @@ Der Aufwand für N2 bis N10 ist in den Schätzungen von Builder, Presets und Kon
 | `local_ltqcompliance` | P2, P5 | Zuweisungen, Fristen, Erinnerungen, Nachweise | Nachweise nach Kundenregel (z. B. Arbeitsschutz), Standard 3 Jahre nach Ablauf |
 | `local_ltqpdfua` | P0 | keine eigene Speicherung (Bibliothek) [A] | |
 | `local_ltqcalendar` | P2 | Abo-Token je Nutzer | bis Zurücksetzen oder Kontolöschung |
-| `local_ltqfeedback` | P0 | keine (Sicht auf Kerndaten) | |
+| `local_ltqfeedback` | P1 | Zeitpunkt des letzten Besuchs als Nutzerpräferenz `local_ltqfeedback_lastseen` für die Markierung „Neu“ (US-E06-007 AK2); sonst Sicht auf Kerndaten; Export und Löschung im Nutzerkontext | bis Kontolöschung |
 | `local_ltqassessment` | P0 | keine | |
 | `local_ltqexam` | P2 | Sitzungsschutzereignisse, Speicherbestätigungen, keine Verhaltensdaten | bis Ende der Einsichtsfrist der Prüfung, Standard 1 Jahr |
 | `local_ltqreports` | P2, P5 | Empfängerregeln, Exportprotokoll | Exportprotokoll 3 Jahre |
