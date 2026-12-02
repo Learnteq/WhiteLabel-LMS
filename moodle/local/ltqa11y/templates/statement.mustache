@@ -1,0 +1,226 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqa11y/statement
+
+    Accessibility statement (US-E18-005 AK1): optional links to easy language and sign language, scope, optional
+    description of the service (BFSG), state of compliance, content that is not accessible with reason and
+    alternative, preparation, feedback mechanism with contact and enforcement procedure with the optional market
+    surveillance authority. The heading of level 1 is
+    the heading of the page. Values marked as HTML are escaped plain text with line breaks or strings of the plugin.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "lang": "en",
+        "preview": false,
+        "previewtext": "Preview of version 2.",
+        "intro": "Example Academy is committed to making its website accessible.",
+        "scope": "This statement applies to https://example.org/.",
+        "conformance": "This website is partially compliant with EN 301 549.",
+        "haslimitations": true,
+        "limitations": [
+            {"id": "local-ltqa11y-limitation-1", "title": "Course index", "description": "Hidden activities have a low contrast.",
+             "reason": "Not compliant", "alternative": "Use the course page.", "hasalternative": true}
+        ],
+        "prepared": "This statement was prepared on 1 December 2026 by self-assessment.",
+        "methoddetails": "",
+        "reviewed": "",
+        "version": "Version 2 of 2 December 2026",
+        "feedbackintro": "Tell us about barriers.",
+        "feedbackemail": "accessibility@example.org",
+        "feedbackphone": "",
+        "feedbackpostaladdress": "",
+        "responsetime": "We answer within one month.",
+        "reportformurl": "https://example.org/local/ltqa11y/report.php",
+        "enforcementheading": "Conciliation procedure",
+        "enforcementintro": "If you are not satisfied with our answer, you can apply for conciliation.",
+        "enforcementbody": "Conciliation body",
+        "enforcementurl": "https://www.schlichtungsstelle-bgg.de",
+        "enforcementemail": "",
+        "enforcementphone": "",
+        "enforcementpostaladdress": "",
+        "enforcementdetails": "",
+        "hasservice": true,
+        "servicedescription": "Online courses for adult learners.",
+        "servicecompliance": "The service follows EN 301 549.",
+        "marketsurveillance": "Market surveillance authority",
+        "marketsurveillanceurl": "https://example.org/authority",
+        "marketsurveillanceaddress": "",
+        "hasformats": true,
+        "easyreadurl": "https://example.org/easy",
+        "signlanguageurl": "https://example.org/sign",
+        "additional": "",
+        "jsonurl": "https://example.org/local/ltqa11y/statement.php?format=json",
+        "str": {
+            "scopeheading": "Scope", "conformanceheading": "State of compliance",
+            "limitationsheading": "Content that is not accessible", "nolimitations": "None known.",
+            "reasonlabel": "Reason", "alternativelabel": "Accessible alternative",
+            "preparedheading": "Preparation of this statement", "feedbackheading": "Feedback and contact",
+            "emaillabel": "E-mail", "phonelabel": "Phone", "postallabel": "Postal address",
+            "responselabel": "Response time", "reportlink": "Report a barrier", "websitelabel": "Website",
+            "additionalheading": "Further information", "jsonlink": "Statement in machine-readable form (JSON)",
+            "serviceheading": "Description of the service", "servicecompliancelabel": "How the service meets the requirements",
+            "marketsurveillancelabel": "Market surveillance authority", "formatsheading": "Easy language and sign language",
+            "easyreadlink": "Statement in easy language", "signlanguagelink": "Statement in German sign language"
+        }
+    }
+}}
+<div class="local-ltqa11y-statement" lang="{{lang}}">
+    {{#preview}}
+    <div class="alert alert-info" role="status">{{previewtext}}</div>
+    {{/preview}}
+    <p>{{{intro}}}</p>
+
+    {{#hasformats}}
+    <section aria-labelledby="local-ltqa11y-formats">
+        <h2 id="local-ltqa11y-formats">{{str.formatsheading}}</h2>
+        <ul>
+            {{#easyreadurl}}<li><a href="{{easyreadurl}}">{{str.easyreadlink}}</a></li>{{/easyreadurl}}
+            {{#signlanguageurl}}<li><a href="{{signlanguageurl}}">{{str.signlanguagelink}}</a></li>{{/signlanguageurl}}
+        </ul>
+    </section>
+    {{/hasformats}}
+
+    <section aria-labelledby="local-ltqa11y-scope">
+        <h2 id="local-ltqa11y-scope">{{str.scopeheading}}</h2>
+        <p>{{{scope}}}</p>
+    </section>
+
+    {{#hasservice}}
+    <section aria-labelledby="local-ltqa11y-service">
+        <h2 id="local-ltqa11y-service">{{str.serviceheading}}</h2>
+        {{#servicedescription}}<p>{{{servicedescription}}}</p>{{/servicedescription}}
+        {{#servicecompliance}}
+        <h3 id="local-ltqa11y-servicecompliance">{{str.servicecompliancelabel}}</h3>
+        <p>{{{servicecompliance}}}</p>
+        {{/servicecompliance}}
+    </section>
+    {{/hasservice}}
+
+    <section aria-labelledby="local-ltqa11y-conformance">
+        <h2 id="local-ltqa11y-conformance">{{str.conformanceheading}}</h2>
+        <p>{{{conformance}}}</p>
+    </section>
+
+    <section aria-labelledby="local-ltqa11y-limitations">
+        <h2 id="local-ltqa11y-limitations">{{str.limitationsheading}}</h2>
+        {{#haslimitations}}
+        {{#limitations}}
+        <section class="local-ltqa11y-limitation" aria-labelledby="{{id}}">
+            <h3 id="{{id}}">{{title}}</h3>
+            <p>{{{description}}}</p>
+            <dl class="local-ltqa11y-dl">
+                <dt>{{str.reasonlabel}}</dt>
+                <dd>{{reason}}</dd>
+                {{#hasalternative}}
+                <dt>{{str.alternativelabel}}</dt>
+                <dd>{{{alternative}}}</dd>
+                {{/hasalternative}}
+            </dl>
+        </section>
+        {{/limitations}}
+        {{/haslimitations}}
+        {{^haslimitations}}
+        <p>{{str.nolimitations}}</p>
+        {{/haslimitations}}
+    </section>
+
+    <section aria-labelledby="local-ltqa11y-prepared">
+        <h2 id="local-ltqa11y-prepared">{{str.preparedheading}}</h2>
+        <p>{{{prepared}}}</p>
+        {{#methoddetails}}<p>{{{methoddetails}}}</p>{{/methoddetails}}
+        {{#reviewed}}<p>{{reviewed}}</p>{{/reviewed}}
+        <p>{{version}}</p>
+    </section>
+
+    <section aria-labelledby="local-ltqa11y-feedback">
+        <h2 id="local-ltqa11y-feedback">{{str.feedbackheading}}</h2>
+        <p>{{feedbackintro}}</p>
+        <dl class="local-ltqa11y-dl">
+            {{#feedbackemail}}
+            <dt>{{str.emaillabel}}</dt>
+            <dd><a href="mailto:{{feedbackemail}}">{{feedbackemail}}</a></dd>
+            {{/feedbackemail}}
+            {{#feedbackphone}}
+            <dt>{{str.phonelabel}}</dt>
+            <dd>{{feedbackphone}}</dd>
+            {{/feedbackphone}}
+            {{#feedbackpostaladdress}}
+            <dt>{{str.postallabel}}</dt>
+            <dd>{{{feedbackpostaladdress}}}</dd>
+            {{/feedbackpostaladdress}}
+            {{#responsetime}}
+            <dt>{{str.responselabel}}</dt>
+            <dd>{{{responsetime}}}</dd>
+            {{/responsetime}}
+        </dl>
+        {{#reportformurl}}
+        <p><a href="{{reportformurl}}">{{str.reportlink}}</a></p>
+        {{/reportformurl}}
+    </section>
+
+    <section aria-labelledby="local-ltqa11y-enforcement">
+        <h2 id="local-ltqa11y-enforcement">{{enforcementheading}}</h2>
+        <p>{{enforcementintro}}</p>
+        <p>{{enforcementbody}}</p>
+        <dl class="local-ltqa11y-dl">
+            {{#enforcementurl}}
+            <dt>{{str.websitelabel}}</dt>
+            <dd><a href="{{enforcementurl}}">{{enforcementurl}}</a></dd>
+            {{/enforcementurl}}
+            {{#enforcementemail}}
+            <dt>{{str.emaillabel}}</dt>
+            <dd><a href="mailto:{{enforcementemail}}">{{enforcementemail}}</a></dd>
+            {{/enforcementemail}}
+            {{#enforcementphone}}
+            <dt>{{str.phonelabel}}</dt>
+            <dd>{{enforcementphone}}</dd>
+            {{/enforcementphone}}
+            {{#enforcementpostaladdress}}
+            <dt>{{str.postallabel}}</dt>
+            <dd>{{{enforcementpostaladdress}}}</dd>
+            {{/enforcementpostaladdress}}
+        </dl>
+        {{#enforcementdetails}}<p>{{{enforcementdetails}}}</p>{{/enforcementdetails}}
+        {{#marketsurveillance}}
+        <h3 id="local-ltqa11y-marketsurveillance">{{str.marketsurveillancelabel}}</h3>
+        <p>{{marketsurveillance}}</p>
+        <dl class="local-ltqa11y-dl">
+            {{#marketsurveillanceurl}}
+            <dt>{{str.websitelabel}}</dt>
+            <dd><a href="{{marketsurveillanceurl}}">{{marketsurveillanceurl}}</a></dd>
+            {{/marketsurveillanceurl}}
+            {{#marketsurveillanceaddress}}
+            <dt>{{str.postallabel}}</dt>
+            <dd>{{{marketsurveillanceaddress}}}</dd>
+            {{/marketsurveillanceaddress}}
+        </dl>
+        {{/marketsurveillance}}
+    </section>
+
+    {{#additional}}
+    <section aria-labelledby="local-ltqa11y-additional">
+        <h2 id="local-ltqa11y-additional">{{str.additionalheading}}</h2>
+        <p>{{{additional}}}</p>
+    </section>
+    {{/additional}}
+
+    <p><a href="{{jsonurl}}">{{str.jsonlink}}</a></p>
+</div>

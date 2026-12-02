@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'tiny_ltqa11yhint';
-$plugin->version = 2026121000;
+$plugin->version = 2026121001;
 $plugin->requires = 2025100600;
 $plugin->supported = [501, 503];
 $plugin->maturity = MATURITY_ALPHA;
-$plugin->release = '0.1.0';
+$plugin->release = '0.1.1';
 $plugin->dependencies = [
     'editor_tiny' => 2025100600,
     'local_ltqconsole' => 2026113001,

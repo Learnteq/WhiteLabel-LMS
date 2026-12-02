@@ -664,6 +664,7 @@ erDiagram
     text content "JSON ltq-a11y-statement 1.x"
     int usermodified FK
     int timecreated
+    int timemodified
     int timepublished
   }
   local_ltqa11y_report {
@@ -674,11 +675,13 @@ erDiagram
     text description
     char contactname "optional"
     char contactemail "optional"
+    char lang "Sprache des Formulars, für Antworten"
     int userid FK "0 bei anonymer Meldung"
     char status "new, inprogress, resolved, rejected"
     text resolution
     int usermodified FK
     int timecreated
+    int timemodified
     int timeresolved
   }
   local_ltqterms_owned {
@@ -762,7 +765,7 @@ Jede Zeile wird im Privacy Provider der Komponente mit `add_database_table()` de
 | `local_ltqexam_quiz` | `usermodified` | Prüfungseinstellung | P2 | ja | 0 setzen | solange Aktivität besteht |
 | `local_ltqexam_log` | `userid`, `kind`, `timecreated` | Nachweis Sitzungsschutz | P2 | ja | Zeile löschen | 1 Jahr |
 | `local_ltqa11y_statement` | `usermodified` | Verantwortung für Erklärung | P2 | ja | 0 setzen | solange gültig |
-| `local_ltqa11y_report` | `userid`, `contactname`, `contactemail`, `description` | Barrieremeldung (US-E18-006) | P2 | ja | Kontaktdaten löschen, Meldung anonym behalten | 2 Jahre nach Erledigung |
+| `local_ltqa11y_report` | `userid`, `contactname`, `contactemail`, `description`, `lang`, `pagetype`, `url` | Barrieremeldung (US-E18-006) | P2 | ja | erledigte eigene Meldungen löschen; offene: Kontoverknüpfung, Kontaktdaten und Beschreibung (mittelbar Gesundheitsdaten) löschen, Seite und Status anonym behalten; Zuordnung über die E-Mail-Adresse nur für Meldungen ohne Konto und bestätigte Konten | 2 Jahre nach Erledigung; nie erledigte Meldungen 2 Jahre nach Eingang |
 | `local_ltqterms_owned`, `local_ltqterms_mail` | `usermodified` (nur `mail`) | Texte je Mandant | P0 bzw. P2 | ja (`mail`) | 0 setzen | solange gültig |
 
 Dateibereiche (P3 über `add_subsystem_link('core_files')`): `tool_ltqpresets/run`, `local_ltqbuilder/media`, `local_ltqtemplates/version`, `local_ltqtemplates/preview`, `tool_ltqexport/export`, `local_ltqaudit/export`. Externe Ziele (P4 über `add_external_location_link()`): `local_ltqxapi` (LRS mit `pseudonym`, Verb, Objekt, Zeit), `local_ltqplatform` (Kapazitätsplaner mit Zeitfenster und Anzahl, ohne Personenbezug, daher nur als Hinweis deklariert), `local_ltqaudit` (Weiterleitung des Sicherheitsprotokolls an das zentrale Logging der Plattform, Abschnitt 8.6).
@@ -846,7 +849,7 @@ Typ `r` lesend, `w` schreibend. Capabilities ohne Quellenangabe sind Vorschläge
 | `local_ltqplatform_request_exam_capacity` | w | `local/ltqplatform:reserveexam` (Modul) | A | US-E23-014 |
 | `local_ltqcalendar_reset_token` | w | `local/ltqcalendar:subscribe` (System, eigener Nutzer) | A | US-E09-003 |
 | `local_ltqexam_extend_session` | w | `mod/quiz:attempt` (Kern) im laufenden Versuch | A | US-E06-016 |
-| `local_ltqa11y_submit_report` | w | keine; `loginrequired` falsch, Ratenbegrenzung (A-5.D07) | A | US-E18-006 |
+| `local_ltqa11y_submit_report` | w | keine; `loginrequired` falsch, Einmal-Token, Ratenbegrenzung je Netzwerk (A-5.D07) | A | US-E18-006 |
 | `local_ltqa11y_update_report` | w | `local/ltqa11y:managereports` | A | US-E18-006 |
 | `local_ltqxapi_confirm_lrs` | w | `local/ltqxapi:manage` (System) | A | US-E28-007 |
 
@@ -1230,7 +1233,7 @@ Register der öffentlichen Formate [E]. Alle Schemata im Dialekt JSON Schema 202
 | `ltq-dataset-users`, `-enrolments`, `-grades`, `-completions`, `-certificates` | 1.0.0 | `tool_ltqexport` | Datensätze der Portabilität | dieses Dokument, 9.2 |
 | `ltq-compliance-export` | 1.0.0 | `local_ltqcompliance` | Regeln, Zuweisungen, Historie | dieses Dokument, 4.5 |
 | `ltq-compliance-escalation` | 1.0.0 | `local_ltqcompliance` | Eskalationsstufen im Regelfeld | dieses Dokument, 4.5 |
-| `ltq-a11y-statement` | 1.0.0 | `local_ltqa11y` | Inhalt der Barrierefreiheitserklärung | dieses Dokument, 4.10 |
+| `ltq-a11y-statement` | 1.1.0 | `local_ltqa11y` | Inhalt der Barrierefreiheitserklärung; 1.1.0 ergänzt optional `service` (§ 14 mit Anlage 3 BFSG), Marktüberwachungsbehörde in `enforcement` und `formats` (§ 4 BITV 2.0), 1.0.0 bleibt lesbar | dieses Dokument, 4.10 |
 | `ltq-events` | 1.0.0 | `local_ltqconsole` | Event-Katalog | dieses Dokument, 7.1 |
 | `ltq-seclog` | 1.0.0 | `local_ltqaudit` | weitergeleitete Sicherheitseinträge | dieses Dokument, 8.6 |
 | `ltq-limits` | 1.0.0 | `local_ltqplatform` | Paketlimits | dieses Dokument, 8.3 |
