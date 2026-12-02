@@ -313,10 +313,10 @@ final class statement_test extends a11y_testcase {
         $all = ['mfa' => true, 'component:theme_ltq' => true, 'component:mod_choice' => true,
             'core:authentication' => true, 'core:importmap' => true];
 
-        // Boost on the release with the multi-factor finding: error message, course index; choice only before 5.2.
-        $this->assertSame(['tool_mfa', 'core_courseformat'], $this->builtin_components($all + ['theme' => 'boost']));
+        // Boost on the release with the multi-factor finding: course index, error message; choice only before 5.2.
+        $this->assertSame(['core_courseformat', 'tool_mfa'], $this->builtin_components($all + ['theme' => 'boost']));
         $this->assertSame(
-            ['mod_choice', 'core_courseformat'],
+            ['core_courseformat', 'mod_choice'],
             $this->builtin_components(['core:authentication' => false, 'core:importmap' => false, 'theme' => 'boost'] + $all)
         );
         $this->assertSame(

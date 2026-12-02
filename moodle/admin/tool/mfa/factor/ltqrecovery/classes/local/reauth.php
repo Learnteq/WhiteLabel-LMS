@@ -99,7 +99,7 @@ final class reauth {
      * @param string $password Entered password.
      * @return bool
      */
-    public static function check_password(\stdClass $user, #[\SensitiveParameter] string $password): bool {
+    public static function check_password(\stdClass $user, string $password): bool {
         global $DB, $SESSION;
         if (self::is_blocked() || self::get_method($user) !== self::METHOD_PASSWORD) {
             return false;

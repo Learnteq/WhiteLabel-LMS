@@ -39,7 +39,9 @@ final class limitations {
      */
     private static function builtin_entries(): array {
         $boost = compat::site_theme() === 'boost';
+        // The course index comes first: it applies to every Boost site in 5.1 to 5.3, so the order does not depend on the version.
         return [
+            ['key' => 'courseindex', 'component' => 'core_courseformat', 'active' => $boost],
             [
                 'key' => 'mfaerror',
                 'component' => 'tool_mfa',
@@ -50,7 +52,6 @@ final class limitations {
                 'component' => 'mod_choice',
                 'active' => $boost && compat::component_installed('mod_choice') && !compat::core_has_import_map(),
             ],
-            ['key' => 'courseindex', 'component' => 'core_courseformat', 'active' => $boost],
             [
                 'key' => 'ltqdarkalert',
                 'component' => 'theme_ltq',
