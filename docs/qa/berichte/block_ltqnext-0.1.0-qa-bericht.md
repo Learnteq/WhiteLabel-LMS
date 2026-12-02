@@ -3,11 +3,11 @@
 - Release: `block_ltqnext` 0.1.0 (Version 2026120700, MATURITY_ALPHA, `requires` 2025100600, `supported` [501, 503]) · Art: Inkrement 9, Schritt 3b (Lernen und Lehren, Must), kein Release · Datum: 2026-12-02
 - Umfang: `moodle/blocks/ltqnext` (neu), CI-Workflow `.github/workflows/moodle-ci.yml` (sechs Einträge für `blocks/ltqnext`), Phase 7, Register offener Punkte, Screenshots `design/screenshots/next-*.png`; Stories US-E02-001 („Als Nächstes“ auf dem Dashboard) und US-E03-001 (Kursstart mit „Weiter lernen“)
 - Testumgebung: Moodle 5.3.1 (Build 20261112), PHP 8.3.6, PostgreSQL 17.12, PHPUnit 11.5.56, Behat ohne JavaScript (kein lokaler WebDriver), phpcs mit Standard moodle-extra, Abgleich der PHPDoc-Zeilen mit den Signaturen über ein Hilfsskript (der PHPDoc-Prüfer der CI ist lokal nicht verfügbar), Playwright mit Chromium und axe-core aus `lib/behat/axe` mit den Tags von `behat_accessibility`; Entwicklungs-Site mit Boost und `theme_ltq` (Nutzer-Theme), Hell und Dunkel (Farbmodus des Kerns), 1280 und 320 Pixel; Kern-Quellen der Zweige 5.1 bis 5.3 aus dem Kern-Repository
-- Verantwortlich: Entwicklung (Erstlauf Runde 1), zwei unabhängige Reviews (Security, Datenschutz und Leistung mit Nachstellung in PHPUnit-Proben; Funktion, Testqualität, Barrierefreiheit und Doku mit Playwright), Entwicklung (Reparatur und Nachtest Runde 2), CI-Matrix (folgt, OP-7.N01), Produktleitung (Freigabe, Risikoakzeptanz)
+- Verantwortlich: Entwicklung (Erstlauf Runde 1), zwei unabhängige Reviews (Security, Datenschutz und Leistung mit Nachstellung in PHPUnit-Proben; Funktion, Testqualität, Barrierefreiheit und Doku mit Playwright), Entwicklung (Reparatur und Nachtest Runde 2), CI-Matrix (Runde 3, PR 11), Produktleitung (Freigabe, Risikoakzeptanz)
 
 ## 1 Zusammenfassung
 
-Freigabe: nein (Inkrement, kein Release; CI-Lauf und Risikoakzeptanz ausstehend) · Offene Befunde: kritisch 0, hoch 0, mittel 1 (QA-N0.1.0-005, Abweichung von US-E03-001 AK1, Risikoakzeptanz ausstehend), niedrig 0 · Runde 1: 13 Befunde zu diesem Plugin aus zwei Reviews (Security 5 einschließlich eines gemeinsamen, Funktion 6, dazu 2 gemeinsame aus dem Funktionsreview von `block_ltqgrading`), nach Zusammenführen der Duplikate 11 (1 hoch, 6 mittel, 4 niedrig); Runde 2: ein weiterer Befund aus dem eigenen Nachtest (mittel); 11 von 12 behoben, einer mit berichtigter Dokumentation und offener AK-Abweichung
+Freigabe: Merge erfolgt (PR 11, CI-Lauf grün, OP-7.N01 erledigt); Inkrement, kein Release; Alpha erst nach Risikoakzeptanz OP-7.N02 · Offene Befunde: kritisch 0, hoch 0, mittel 1 (QA-N0.1.0-005, Abweichung von US-E03-001 AK1, Risikoakzeptanz ausstehend), niedrig 0 · Runde 3 (CI): 55 von 55 CI-Prüfungen grün in PR 11 (Commit 6c213dc), kein Befund zu diesem Plugin · Runde 1: 13 Befunde zu diesem Plugin aus zwei Reviews (Security 5 einschließlich eines gemeinsamen, Funktion 6, dazu 2 gemeinsame aus dem Funktionsreview von `block_ltqgrading`), nach Zusammenführen der Duplikate 11 (1 hoch, 6 mittel, 4 niedrig); Runde 2: ein weiterer Befund aus dem eigenen Nachtest (mittel); 11 von 12 behoben, einer mit berichtigter Dokumentation und offener AK-Abweichung
 
 Die wichtigsten Reparaturen:
 
@@ -22,14 +22,15 @@ Kennzahlen Runde 1 zu Runde 2: PHPUnit `block_ltqnext` 56 zu 67 Tests (203 zu 24
 
 ## 2 Ergebnisse je Testart (Q-REL-00)
 
-Stand Runde 2. Kennzahlen der Runde 1 in Klammern.
+Stand Runde 3. Kennzahlen der Runde 1 in Klammern; Runde 3 ist der CI-Lauf von PR 11.
 
 | Testart | Umfang | Ergebnis | Kennzahlen | Protokoll |
 |---|---|---|---|---|
 | Unit | Ermittlung (Fristen, Kursreihenfolge, Abschluss, Sichtbarkeit, Gruppen, Rechte, Weitermachen, Kursstart, Kurse ohne Abschluss, Zustände `nolearning` und `empty`, Quelle `next`, Flag je Kurs und Kursbereich, verworfene Ereignisse, Erkennung von Bedingungen auf Personenlisten, letzte Besuche je Person), Cache (Hook, Ereignisse, Stempel bei Override, gelöschter Gruppe und Rollendefinition, Gäste ohne Cache, Höchstalter), Ausgabe, Privacy, Lebenszyklus | grün | 67 Tests, 249 Assertions (56, 203) | `vendor/bin/phpunit --testsuite block_ltqnext_testsuite` |
 | Integration | Web Service (eigene Daten, Paginierung 50/500, Gäste abgewiesen, Flag je Kurs), Regression aller Plugins der Suite | grün | `block_ltqgrading` 37/185, `local_ltqconsole` 81/447, `local_ltqcontent` 98/943, `local_ltqplatform` 98/511, `tool_ltqmetrics` 48/549 (1 übersprungen), `tool_ltqpresets` 93/1.002, `theme_ltq` 139/2.172, `local_ltqbuilder` 210/1.349 | `--testsuite` je Plugin |
-| End-to-End | Behat ohne JavaScript: Dashboard, Kursseite; mit JavaScript (CI): `accessibility.feature` mit neuem Szenario Boost dunkel mit nächster Frist; Playwright auf der Entwicklungs-Site; Deinstallation und Installation | grün ohne JavaScript; mit JavaScript folgt in CI (OP-7.N01) | 9 Szenarien, 106 Schritte (9, 106); Dry-Run beider Blöcke 25 Szenarien, 373 Schritte, 0 undefiniert (24, 361) | `vendor/bin/behat --tags="@block_ltqnext&&~@javascript"`, `--dry-run` |
+| End-to-End | Behat ohne JavaScript: Dashboard, Kursseite; mit JavaScript (CI): `accessibility.feature` mit neuem Szenario Boost dunkel mit nächster Frist; Playwright auf der Entwicklungs-Site; Deinstallation und Installation | grün (ohne JavaScript lokal, mit JavaScript in CI PR 11, Matrix 5.1 bis 5.3) | 9 Szenarien, 106 Schritte (9, 106); Dry-Run beider Blöcke 25 Szenarien, 373 Schritte, 0 undefiniert (24, 361) | `vendor/bin/behat --tags="@block_ltqnext&&~@javascript"`, `--dry-run` |
 | Statische Prüfung | phpcs moodle-extra; Abgleich `@param` mit Signatur (Typ, Name, keine generischen Typen, `@return`, kein @-Wort im Text, jede Funktion mit PHPDoc); Sprachdateien; Suche nach Gedankenstrichen und Namen von Assistenzsystemen | grün | phpcs 0/0; 323 Funktionen, 277 `@param`, 0 Abweichungen; 39 Schlüssel je Sprache; 0 Treffer | Hilfsskripte, `docs/tools/check_all.py` |
+| Statische Prüfung (CI) | moodle-plugin-ci in allen Einträgen der Matrix (Moodle 5.1 bis 5.3, PostgreSQL mit `theme_ltq` und `local_ltqconsole`, MariaDB mit `local_ltqconsole`), je sechs Einträge für beide Blöcke | grün | 55 von 55 CI-Prüfungen in PR 11 (Commit 6c213dc) | `.github/workflows/moodle-ci.yml` |
 | Performance | Abfragen je Dashboard-Aufbau bei 5 und 50 Kursen mit Lernpfad; letzte Besuche mit großem Log | grün | ohne Block-Cache 219 zu 219 Abfragen (114,6 zu 325,9 ms), nach einem Aktivitätsaufruf 5 zu 5, mit Cache 1 zu 1; letzte Besuche: 1 Abfrage bei 20.000 fremden Log-Zeilen (Test); Probe 20.000 eigene und 400.000 fremde Zeilen in 20 Kursen: 22 ms, ein Kurs 1,9 ms, Bitmap Index Scan auf `user-module` | `BLOCK_LTQNEXT_PERF=1`, Probe mit EXPLAIN ANALYZE (Abschnitt 2.3) |
 | Sicherheit und Barrierefreiheit | Nachstellungen der Reviews als Tests (Flag je Kurs, Override, gelöschte Gruppe, Gast im Kurs mit Gastzugang); axe mit WCAG 2.2 A und AA, Section 508, ARIA, Orientierung; Tastatur | grün | axe 32 Läufe, 0 Verstöße (vor QA-N0.1.0-012: 2 in Boost dunkel); Enter und Leertaste schalten `aria-expanded`, Fokus bleibt | `design/screenshots/next-*.png` |
 
@@ -83,7 +84,7 @@ Eine Gegenprobe mit zurückgenommenen Änderungen war nicht möglich, weil der S
 - Runde 1 (2026-12-01): Erstlauf der Entwicklung, ohne eigenen Befund (PHPUnit 56/203, Behat 9/106, axe 0 Verstöße).
 - Review (2026-12-01): zwei unabhängige Reviews mit Nachstellungen in PHPUnit-Proben und Playwright, zu diesem Plugin 13 Befunde einschließlich der gemeinsamen, zusammengeführt 11 (1 hoch, 6 mittel, 4 niedrig).
 - Runde 2 (2026-12-02): Reparatur aller 11 Befunde mit Regressionstests bzw. Dokumentation, vollständiger Nachtest: PHPUnit beider Blöcke und Regression, Behat ohne JavaScript und Dry-Run, phpcs, Abgleich jeder `@param`-Zeile mit der Signatur, axe per Playwright in vier Darstellungen und zwei Breiten (dabei QA-N0.1.0-012 gefunden und behoben), Deinstallation und Installation, `check_all.py`, Suche nach Gedankenstrichen und Namen von Assistenzsystemen in neuen und geänderten Dateien (0 Treffer). Kern-APIs der Reparatur in 5.1, 5.2 und 5.3 geprüft: Ereignisse `capability_assigned`, `capability_unassigned`, `group_deleted`, `grouping_group_assigned`, `grouping_group_unassigned` (vorhanden; `role_capabilities_updated` in allen drei Zweigen veraltet), `core_availability\tree::get_all_children()`, `tree_node::is_applied_to_user_lists()` (Gruppe, Gruppierung, Profilfeld), `get_action_events_by_timesort()` mit `aftereventid`, `theme_boost\colour_mode` nur in 5.3 (Feature Detection in `compat.php`), `user-module`-Index des Standard-Log-Stores. Ausgangszustand der Entwicklungs-Site danach wiederhergestellt.
-- Runde 3 (CI): folgt mit dem Pull Request (OP-7.N01).
+- Runde 3 (CI, 2026-12-02, PR 11): Matrix Moodle 5.1 bis 5.3 mit PostgreSQL (mit `theme_ltq` und `local_ltqconsole`) und MariaDB (nur mit `local_ltqconsole`) einschließlich der JavaScript-Szenarien in `accessibility.feature`. Kein Befund zu diesem Plugin; die roten Läufe der ersten Commits betrafen nur `block_ltqgrading` (QA-G0.1.0-009). Abschluss: 55 von 55 CI-Prüfungen grün in PR 11 (Commit 6c213dc); OP-7.N01 erledigt.
 
 ## 6 Risikoakzeptanzen
 
@@ -91,11 +92,11 @@ Ausstehend für QA-N0.1.0-005 (US-E03-001 AK1, Must, MVP): „Weiter lernen“ m
 
 ## 7 Freigabe
 
-Keine Freigabe: Inkrement 9, kein Release. Voraussetzung für den Merge: CI-Lauf mit den JavaScript-Szenarien und der Matrix 5.1 bis 5.3 (OP-7.N01). Die Vorabversion (Alpha) ist aus QA-Sicht erst mit der Entscheidung der Produktleitung zu QA-N0.1.0-005 (OP-7.N02) möglich (Risikoakzeptanz nach `qa-prozess.md`, wie bei OP-7.L03).
+Keine Freigabe: Inkrement 9, kein Release. Der CI-Lauf ist grün (Runde 3, 55 von 55 Prüfungen in PR 11, Commit 6c213dc, ohne Befund zu diesem Plugin, OP-7.N01 erledigt), der Merge ist erfolgt (PR 11). Die Vorabversion (Alpha) ist aus QA-Sicht erst mit der Entscheidung der Produktleitung zu QA-N0.1.0-005 (OP-7.N02) möglich (Risikoakzeptanz nach `qa-prozess.md`, wie bei OP-7.L03).
 
 ### Offene Punkte
 
-- OP-7.N01: CI-Lauf `block_ltqnext` 0.1.0 (JavaScript-Szenarien, Matrix 5.1 und 5.2, MariaDB, Screenreader von Hand).
+- OP-7.N01: erledigt (CI-Lauf mit den JavaScript-Szenarien und der Matrix 5.1 bis 5.3 grün in PR 11, 55 von 55 Prüfungen, Commit 6c213dc, Runde 3). Die im Umfang des Punkts genannte Prüfung mit Screenreader von Hand ist nicht durchgeführt und von der CI nicht abgedeckt; sie ist nach OP-7.F04 verschoben (Nachtrag Inkrement 10, Befund QA-F0.1.0-007 aus dem Review von Inkrement 10) und vor Freigabe der Vorabversion nachzuholen.
 - OP-7.N02: Kurs-Header, Risikoakzeptanz für die Abweichung von US-E03-001 AK1 ausstehend.
 - OP-7.N03: verschoben nach OP-7.G02 (Forum in 1 Klick betrifft `block_ltqgrading`).
 - OP-7.N04: Leistung bei Voraussetzungen auf Gruppen, Gruppierungen oder Profilfelder; Nachweis der letzten Besuche mit einer Million Log-Zeilen und auf MariaDB.

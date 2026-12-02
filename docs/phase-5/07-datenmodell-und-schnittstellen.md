@@ -88,8 +88,10 @@ Privacy-Muster nach 05, Abschnitt 9.1. Phase-2-Einträge nach Gesamtarchitektur,
 | `local_ltqa11y` | `local_ltqa11y_statement`, `local_ltqa11y_report` | keine | P2 | local_wl_a11ystatement |
 | `local_ltqterms` | `local_ltqterms_owned`, `local_ltqterms_mail` | `tool_customlang` | P0 | neu (Gesamtarchitektur) |
 | `theme_ltq`, `block_ltqnext`, `tiny_ltqa11yhint` | keine | Nutzerpräferenzen | P1 | Theme-Einträge, block_alsnaechstes, tiny_wl_a11yhint |
+| `local_ltqfeedback` | keine | Kerndaten lesend; Nutzerpräferenz `local_ltqfeedback_lastseen` (Zeitpunkt des letzten Besuchs, Markierung „Neu“ nach US-E06-007 AK2) | P1 | local_meinfeedback |
 | `factor_ltqrecovery` | keine | `tool_mfa` (F-D17) | P2 über Kern (A-5.D04) | factor_recoverycodes |
-| `block_ltqgrading`, `local_ltqfeedback`, `local_ltqassessment`, `local_ltqpaths`, `local_ltqsso`, `local_ltqenrol`, `local_ltqteamview`, `report_ltqprogress`, `tool_ltqmetrics`, `tool_ltqapidocs`, `local_ltqpdfua` | keine | Kerndaten lesend, Konfiguration in `config_plugins` | P0 (`local_ltqteamview` P0, P3) | jeweilige Einträge |
+| `local_ltqassessment` | keine | Bewertungsbuch, Notenbuchstaben und Advanced Grading schreibend über Kern-APIs; Presets in `config_plugins`; Stand zum Rückgängigmachen des Notenschemas als Datei im Kurskontext (File API, Bereich `snapshot`, ohne Noten und Person) | P0 | local_assessmentpresets, local_notenschema |
+| `block_ltqgrading`, `local_ltqpaths`, `local_ltqsso`, `local_ltqenrol`, `local_ltqteamview`, `report_ltqprogress`, `tool_ltqmetrics`, `tool_ltqapidocs`, `local_ltqpdfua` | keine | Kerndaten lesend, Konfiguration in `config_plugins` | P0 (`local_ltqteamview` P0, P3) | jeweilige Einträge |
 
 Abweichung zu 05, Abschnitt 9.3: `local_ltqcontent` bleibt P0 nur, weil Metadaten keine `usermodified`-Spalte tragen und der Abruf der Inhalts-API über ein Ereignis im Kernlog protokolliert wird (P3). `local_ltqreports` speichert keine Empfängerregeln mehr selbst, sondern nutzt die Zielgruppen des Report Builders [E]; das Exportprotokoll bleibt P2, P5.
 
