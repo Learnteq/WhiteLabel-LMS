@@ -27,8 +27,10 @@ Feature: Accessibility of the check in the editor
     And I should see "Possible issues found: 2" in the ".modal-dialog" "css_element"
     And the ".modal-dialog" "css_element" should meet accessibility standards
     And I click on "Close" "button" in the ".modal-dialog" "css_element"
-    And I wait until ".modal-backdrop.show" "css_element" does not exist
     And I change the viewport size to "320x800"
+    And I am on the "Page 1" "page activity editing" page
+    And I set the field "Page content" to "<h2>Intro</h2><h4>Skipped level</h4><p><img src='https://example.org/photo.png'></p>"
+    And I should see "Accessibility: possible issues in this text: 2" in the "[data-editorid='id_page']" "css_element"
     And I click on "Show issues" "button" in the "[data-editorid='id_page']" "css_element"
     And I should see "Possible issues found: 2" in the ".modal-dialog" "css_element"
     And the ".modal-dialog" "css_element" should meet accessibility standards
