@@ -88,8 +88,7 @@ class behat_block_ltqgrading extends behat_base {
     /**
      * Check whether the list of further activities is open or closed.
      *
-     * The open attribute of the details element is read, because browsers differ in what they report as visible
-     * inside a closed details element.
+     * The open attribute of the details element is read in addition to the visibility of the entries.
      *
      * @Then /^the further activities of the ltq grading block are (?P<state_string>open|closed)$/
      * @param string $state Open or closed.
