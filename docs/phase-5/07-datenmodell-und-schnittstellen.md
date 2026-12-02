@@ -525,16 +525,19 @@ erDiagram
     int timestarted
     int timefinished
     int timeexpires
+    int timedownloaded
   }
   tool_ltqexport_item {
     int id PK
     int jobid FK
     char itemtype "course, dataset"
     int itemid
-    char status "done, skipped, failed"
+    char status "queued, running, done, skipped, failed"
     char message
     char filename
     char sha256
+    int filesize
+    text plugins "JSON"
     int timefinished
   }
   local_ltqplatform_examres {
@@ -567,7 +570,7 @@ erDiagram
 ```
 
 - Berichtsvorlagen sind JSON-Dateien im Code von `local_ltqreports`; ein erzeugter Bericht ist ein normaler Report-Builder-Bericht (US-E10-001 AK2). `origin` merkt sich nur die Herkunft für spätere Vorlagenupdates.
-- `tool_ltqexport_item` macht Fortschritt und übersprungene Elemente je Kurs sichtbar (US-E20-002 AK1, AK3). Exportdateien liegen 7 Tage im Bereich `tool_ltqexport/export` (05, Abschnitt 9.5).
+- `tool_ltqexport_item` macht Fortschritt und übersprungene Elemente je Kurs sichtbar (US-E20-002 AK1, AK3). Exportdateien liegen 7 Tage im Bereich `tool_ltqexport/export` (05, Abschnitt 9.5). Änderung 2026-12-02 (`tool_ltqexport` 0.1.0): `timedownloaded` hält den ersten vollständigen Download fest (Ablauf nach einmaligem Download, US-E20-001 AK3); `filesize` und `plugins` (Plugins außerhalb der Standarddistribution je Kurs, deren Elemente eine Website ohne sie beim Wiederherstellen überspringt) speisen Statusseite und Manifest; der Elementstatus kennt zusätzlich `queued` und `running`. `params` enthält Auswahl, Nutzerdaten, Kontext und Kategorien des Auftrags sowie nach dem Packen Name, Größe und SHA-256 des Pakets.
 - `local_ltqplatform_examres` enthält den Kursmodulbezug nur in der Instanz. An den Kapazitätsplaner gehen `uuid`, Zeitfenster und Anzahl (Abschnitt 8.5). Eindeutig `limit (limitkey, level)`.
 
 ### 4.9 Inhalte, Metadaten und xAPI
@@ -1204,6 +1207,8 @@ Jeder Export von `tool_ltqexport` und der Vollexport tragen ein Manifest nach `l
 ```
 
 Exportpakete mit Personenbezug werden nur über `pluginfile` mit Capability-Prüfung oder, beim Vollexport, verschlüsselt im Portal ausgeliefert (US-E20-001 AK1).
+
+Änderung 2026-12-02 (`tool_ltqexport` 0.1.0, Review Runde 1), kompatibel innerhalb von 1.0.0: Jedes Manifest trägt `"$schema"` (bis OP-5.DA-02 relativ `ltq-export-manifest/1.0.0/schema.json`). Im Kursexport (`kind` `coursebackup`) nennt `source.plugins` nur die zusätzlichen Plugins der exportierten Kurse, ohne genaue PHP- und Datenbankversion; `phpVersion` und `databaseVersion` stehen nur im Manifest des Instanzteils. `files[]` hat je Kurssicherung `userData` (tatsächlich enthaltene Nutzerdaten nach den Prüfungen des Kerns), `personalData` ist wahr, sobald eine Datei Nutzerdaten enthält; `skipped[]` hat `reasonCodes` (stabile Schlüssel) neben dem englischen `reason`.
 
 ### 9.4 Rundlauftests
 

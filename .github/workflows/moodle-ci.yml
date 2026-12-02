@@ -145,6 +145,18 @@ jobs:
           - { plugin: local/ltqa11y, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
           - { plugin: local/ltqa11y, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
           - { plugin: local/ltqa11y, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: admin/tool/ltqexport, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: admin/tool/ltqexport, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: admin/tool/ltqexport, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: admin/tool/ltqexport, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: admin/tool/ltqexport, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: admin/tool/ltqexport, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: admin/tool/ltqapidocs, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: admin/tool/ltqapidocs, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: admin/tool/ltqapidocs, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: admin/tool/ltqapidocs, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: admin/tool/ltqapidocs, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole admin/tool/ltqexport admin/tool/ltqmetrics blocks/ltqgrading blocks/ltqnext local/ltqa11y local/ltqassessment local/ltqbuilder local/ltqcontent local/ltqexam local/ltqfeedback local/ltqplatform local/ltqsso local/ltqtemplates" }
+          - { plugin: admin/tool/ltqapidocs, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
     name: ${{ matrix.plugin }} | ${{ matrix.moodle-branch }} | PHP ${{ matrix.php }} | ${{ matrix.database }}
     steps:
       - name: Quelltext auschecken
@@ -206,6 +218,15 @@ jobs:
         # local/ltqa11y hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen; auf
         # PostgreSQL kommt theme_ltq dazu (Erklärung, Meldeformular und Liste hell und dunkel), auf MariaDB nicht
         # (Nachweis mit Boost; die Szenarien mit theme_ltq werden dort übersprungen).
+        # admin/tool/ltqexport hängt hart von local_ltqconsole ab (Feature-Schlüssel, dokumentierte Ereignisse) und braucht
+        # es in allen Einträgen; auf PostgreSQL kommt theme_ltq dazu (Start- und Statusseite hell und dunkel), auf MariaDB
+        # nicht (Nachweis mit Boost; die Szenarien mit theme_ltq werden dort übersprungen, Sicherung und Wiederherstellung
+        # der Kurse laufen auf beiden Datenbanken).
+        # admin/tool/ltqapidocs hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen;
+        # auf PostgreSQL kommt theme_ltq dazu (Dokumentationsseite hell und dunkel), auf MariaDB nicht (Nachweis mit
+        # Boost). Der PHPUnit-Test „0 undokumentierte Funktionen“ prüft alle in einem Eintrag installierten Funktionen
+        # der Suite (US-E17-011 AK1). Der Eintrag MOODLE_503_STABLE mit PostgreSQL installiert dafür alle Plugins der
+        # Suite mit Web Services als Zusatz-Plugins (Integrationslauf), damit AK1 für die ganze Suite in der CI gilt.
         # Der Zielordner heißt <typ>_<name>; für Pfade unter admin/tool ergibt das tool_<name>. moodle-plugin-ci
         # liest die Komponente aus version.php und installiert jedes Plugin an seinen Platz (admin/tool/<name>).
         run: |
