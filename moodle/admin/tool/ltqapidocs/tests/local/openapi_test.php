@@ -141,21 +141,6 @@ final class openapi_test extends \advanced_testcase {
         $this->assertTrue($operation['x-ltq-login-required']);
         $this->assertSame([], $operation['x-ltq-services']);
 
-        compat::override_for_testing([
-            'release:tool_ltqexport' => '9.9.9',
-            'componentfeature:tool_ltqexport' => 'tool_ltqexport:sub',
-            'personaldata:tool_ltqexport' => true,
-        ]);
-        $functions = catalogue::functions(catalogue::records('tool_ltqexport'));
-        $this->assertNotEmpty($functions);
-        foreach ($functions as $function) {
-            $this->assertSame('9.9.9', $function->since);
-            // The functions of tool_ltqexport declare their key (ltqfeature): it wins over the key of the component.
-            $this->assertSame('tool_ltqexport', $function->feature);
-            $this->assertTrue($function->featuredeclared);
-            $this->assertTrue($function->personaldata);
-            $this->assertNotContains(describer::HINT_FEATURE, array_column($function->hints, 'code'));
-        }
         $records = [tool_ltqapidocs_fixture_record('tool_ltqapidocs_fixture_bare', undocumented_function::class)];
         compat::override_for_testing(['componentfeature:tool_ltqapidocs' => 'tool_ltqapidocs:sub']);
         [$bare] = catalogue::functions($records);
@@ -163,11 +148,32 @@ final class openapi_test extends \advanced_testcase {
         $this->assertFalse($bare->featuredeclared);
         $this->assertContains(['code' => describer::HINT_FEATURE, 'path' => 'tool_ltqapidocs:sub'], $bare->hints);
         compat::override_for_testing(null);
-        $this->assertSame('tool_ltqexport', compat::component_feature('tool_ltqexport'));
-        $this->assertTrue(compat::component_personal_data('tool_ltqexport'));
         $this->assertFalse(compat::component_personal_data('tool_ltqapidocs'));
         $this->assertNull(compat::component_personal_data('tool_doesnotexist'));
         $this->assertNull(compat::component_feature('local_ltqconsole'));
+
+        // A second plugin of the suite with declared keys: only where it is installed (the CI entry with 5.3 and
+        // PostgreSQL installs all plugins of the suite; the other entries only this plugin).
+        if (\core_component::get_component_directory('tool_ltqexport') !== null) {
+            compat::override_for_testing([
+                'release:tool_ltqexport' => '9.9.9',
+                'componentfeature:tool_ltqexport' => 'tool_ltqexport:sub',
+                'personaldata:tool_ltqexport' => true,
+            ]);
+            $functions = catalogue::functions(catalogue::records('tool_ltqexport'));
+            $this->assertNotEmpty($functions);
+            foreach ($functions as $function) {
+                $this->assertSame('9.9.9', $function->since);
+                // The functions of tool_ltqexport declare their key (ltqfeature): it wins over the key of the component.
+                $this->assertSame('tool_ltqexport', $function->feature);
+                $this->assertTrue($function->featuredeclared);
+                $this->assertTrue($function->personaldata);
+                $this->assertNotContains(describer::HINT_FEATURE, array_column($function->hints, 'code'));
+            }
+            compat::override_for_testing(null);
+            $this->assertSame('tool_ltqexport', compat::component_feature('tool_ltqexport'));
+            $this->assertTrue(compat::component_personal_data('tool_ltqexport'));
+        }
     }
 
     /**
