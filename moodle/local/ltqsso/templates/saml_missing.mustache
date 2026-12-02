@@ -1,0 +1,42 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqsso/saml_missing
+
+    Hint when the third party plugin auth_saml2 is not installed: what it is for, how to install it and the way to
+    OpenID Connect. The assistant shows no form and causes no error.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "pluginsurl": "https://example.org/admin/tool/installaddon/index.php",
+        "backurl": "https://example.org/local/ltqsso/index.php?step=provider"
+    }
+}}
+<div class="local-ltqsso-samlmissing alert alert-info" role="note" aria-labelledby="local-ltqsso-samlmissing-title">
+    <p id="local-ltqsso-samlmissing-title"><strong>{{#str}}saml2missing_title, local_ltqsso{{/str}}</strong></p>
+    <p>{{#str}}saml2missing_intro, local_ltqsso{{/str}}</p>
+    <ol>
+        <li>{{#str}}saml2missing_step1, local_ltqsso{{/str}}</li>
+        <li>{{#str}}saml2missing_step2, local_ltqsso{{/str}}</li>
+        <li>{{#str}}saml2missing_step3, local_ltqsso{{/str}}</li>
+    </ol>
+    <p>{{#str}}saml2missing_oidc, local_ltqsso{{/str}}</p>
+    <p><a class="btn btn-secondary" href="{{backurl}}">{{#str}}saml2missing_back, local_ltqsso{{/str}}</a></p>
+</div>

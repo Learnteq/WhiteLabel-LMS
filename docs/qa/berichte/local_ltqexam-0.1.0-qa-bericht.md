@@ -3,11 +3,11 @@
 - Release: `local_ltqexam` 0.1.0 (Version 2026120900, MATURITY_ALPHA, `requires` 2025100600, `supported` [501, 503]) · Art: Inkrement 11, Schritt 3b (Lernen und Lehren, Must), kein Release · Datum: 2026-12-02
 - Umfang: `moodle/local/ltqexam` (neu), CI-Workflow `.github/workflows/moodle-ci.yml` (sechs Einträge für `local/ltqexam`, alle mit `local/ltqconsole`, PostgreSQL zusätzlich mit `theme/ltq`), Phase 7, Register offener Punkte, Screenshots `design/screenshots/exam-*.png`; Story US-E06-016 (Prüfungsmodus mit Sitzungsschutz und sichtbarer Speicherung); abgegrenzt: Proctoring und Verhaltensdaten (ADR-0007, Vision `oekosystem.md`)
 - Testumgebung: Moodle 5.3.1 (Build 20261112), PHP 8.3.6, PostgreSQL 17.12, PHPUnit 11.5.56, Behat ohne JavaScript (kein lokaler WebDriver), phpcs mit Standard moodle-extra, Abgleich der PHPDoc-Zeilen mit den Signaturen über ein Hilfsskript (der PHPDoc-Prüfer der CI ist lokal nicht verfügbar), Moodle-Grunt für `amd/build`, Playwright mit Chromium und axe-core aus `lib/behat/axe` mit den Tags von `behat_accessibility`; Entwicklungs-Site mit Boost und `theme_ltq`, Hell und Dunkel, 1280 und 320 Pixel; Kern-Quellen der Zweige 5.1 bis 5.3 aus dem Kern-Repository
-- Verantwortlich: Entwicklung (Erstlauf Runde 1), zwei unabhängige Reviews (Security, Datenschutz und Leistung mit temporären Proben; Funktion, Testqualität, Barrierefreiheit und Doku mit Playwright), Entwicklung (Reparatur und Nachtest Runde 2), CI-Matrix (Runde 3, ausstehend), Produktleitung (Freigabe, Risikoakzeptanz)
+- Verantwortlich: Entwicklung (Erstlauf Runde 1), zwei unabhängige Reviews (Security, Datenschutz und Leistung mit temporären Proben; Funktion, Testqualität, Barrierefreiheit und Doku mit Playwright), Entwicklung (Reparatur und Nachtest Runde 2), CI-Matrix (Runde 3, PR 13), Produktleitung (Freigabe, Risikoakzeptanz)
 
 ## 1 Zusammenfassung
 
-Freigabe: nein (Inkrement, kein Release); Merge erst nach grüner CI (OP-7.E01); Alpha erst nach Risikoakzeptanz der offenen mittleren Abweichung QA-E0.1.0-002 (OP-7.E02) · Offene Befunde: kritisch 0, hoch 0, mittel 1 (QA-E0.1.0-002, Abweichung von US-E06-016 AK4, Risikoakzeptanz ausstehend), niedrig 1 (QA-E0.1.0-010, zurückgestellt) · Runde 1: 12 Befunde zu diesem Plugin aus zwei Reviews (Security 5, Funktion 6, davon einer gemeinsam mit `local_ltqtemplates`; dazu der gemeinsame Doku-Befund zu den Verweisen im README), nach Zusammenführen 12 (0 hoch, 2 mittel, 10 niedrig) · Runde 2: 10 behoben, 1 mit dokumentierter AK-Abweichung offen, 1 begründet zurückgestellt
+Freigabe: Merge erfolgt (PR 13, CI-Lauf grün, OP-7.E01 erledigt); Inkrement, kein Release; Alpha erst nach Risikoakzeptanz der offenen mittleren Abweichung QA-E0.1.0-002 (OP-7.E02) · Runde 3 (CI): ohne neuen Befund zu diesem Plugin, 79 von 79 CI-Prüfungen grün in PR 13 nach 3 CI-Runden (Commit 1a258e8); die Befunde der CI-Runden betrafen `local_ltqtemplates` (QA-T0.1.0-013 bis -015) · Offene Befunde: kritisch 0, hoch 0, mittel 1 (QA-E0.1.0-002, Abweichung von US-E06-016 AK4, Risikoakzeptanz ausstehend), niedrig 1 (QA-E0.1.0-010, zurückgestellt) · Runde 1: 12 Befunde zu diesem Plugin aus zwei Reviews (Security 5, Funktion 6, davon einer gemeinsam mit `local_ltqtemplates`; dazu der gemeinsame Doku-Befund zu den Verweisen im README), nach Zusammenführen 12 (0 hoch, 2 mittel, 10 niedrig) · Runde 2: 10 behoben, 1 mit dokumentierter AK-Abweichung offen, 1 begründet zurückgestellt
 
 Die wichtigsten Reparaturen:
 
@@ -21,15 +21,15 @@ Kennzahlen Runde 1 zu Runde 2: PHPUnit `local_ltqexam` 39 zu 43 Tests (196 zu 36
 
 ## 2 Ergebnisse je Testart (Q-REL-00)
 
-Stand Runde 2. Kennzahlen der Runde 1 in Klammern.
+Stand Runde 3. Kennzahlen der Runde 1 in Klammern; Runde 3 ist der CI-Lauf von PR 13.
 
 | Testart | Umfang | Ergebnis | Kennzahlen | Protokoll |
 |---|---|---|---|---|
 | Unit | Sitzungsschutz (Schutzfenster, Testschluss, Minuten, Versuche ohne Ende, Warnung, fremde Versuche, Status, Flag, Rechte und Kontext, Vorschau), Begrenzung wiederholter Verlängerungen (50 Aufrufe: 1 Berührung, 1 Eintrag, 1 Ereignis), Lücke im Protokoll bei kurzem Timeout, Warnung nur bei bald endender Sitzung, Höchstwert des Schutzfensters, Ereignis, Formular, Ausgabe-Hooks, Privacy, Aufgabe, Lebenszyklus, Leistung | grün | 43 Tests, 365 Assertions (39, 196) | `vendor/bin/phpunit --testsuite local_ltqexam_testsuite` |
 | Integration | Web Service `local_ltqexam_extend_session` (eigener Versuch, Definition, ungültige Eingaben, fremde und unbekannte Versuche mit derselben Meldung, Flag), Regression aller Plugins der Suite | grün | siehe Abschnitt 2.3 | `--testsuite` je Plugin |
-| End-to-End | Behat ohne JavaScript (`exam_mode.feature`, Schritte zu Schaltflächen auf `region-main` eingeschränkt); mit JavaScript nur in der CI (`accessibility.feature`, Timeout 300 Sekunden, Warnung nach dem Verlängern verborgen); Playwright auf der Entwicklungs-Site; Deinstallation und frische Installation | grün (ohne JavaScript lokal; mit JavaScript ausstehend, OP-7.E01) | beide Plugins 14 Szenarien, 226 Schritte (13, 207); Dry-Run 29 Szenarien, 403 Schritte, 0 undefiniert | `vendor/bin/behat --tags="@local_ltqexam&&~@javascript"`, `--dry-run` |
+| End-to-End | Behat ohne JavaScript (`exam_mode.feature`, Schritte zu Schaltflächen auf `region-main` eingeschränkt); mit JavaScript nur in der CI (`accessibility.feature`, Timeout 300 Sekunden, Warnung nach dem Verlängern verborgen); Playwright auf der Entwicklungs-Site; Deinstallation und frische Installation | grün (ohne JavaScript lokal, mit JavaScript in CI PR 13, Matrix 5.1 bis 5.3) | beide Plugins 14 Szenarien, 226 Schritte (13, 207); Dry-Run 29 Szenarien, 403 Schritte, 0 undefiniert | `vendor/bin/behat --tags="@local_ltqexam&&~@javascript"`, `--dry-run` |
 | Statische Prüfung | phpcs moodle-extra; Abgleich `@param` mit Signatur; fehlendes PHPDoc, `@` im Fließtext, generische Typen; Sprachdateien; Suche nach Gedankenstrichen und Namen von Assistenzsystemen; `docs/tools/check_all.py`; `amd/build` mit Moodle-Grunt (ESLint ohne Befund) | grün | phpcs 0/0; 0 Abweichungen; 52 Schlüssel je Sprache (52; `notownattempt` entfernt, `sessionactive` neu), sortiert, gleich; 0 Treffer | Hilfsskripte, `npx grunt amd` |
-| Statische Prüfung (CI) | moodle-plugin-ci in sechs Einträgen (5.1 bis 5.3, PostgreSQL mit `theme/ltq` und `local/ltqconsole`, MariaDB mit `local/ltqconsole`) | ausstehend | Matrix geprüft: sechs Einträge, alle mit `local/ltqconsole` | `.github/workflows/moodle-ci.yml`, OP-7.E01 |
+| Statische Prüfung (CI) | moodle-plugin-ci in sechs Einträgen (5.1 bis 5.3, PostgreSQL mit `theme/ltq` und `local/ltqconsole`, MariaDB mit `local/ltqconsole`) | grün | 79 von 79 CI-Prüfungen grün in PR 13 nach 3 CI-Runden (Commit 1a258e8); sechs Einträge, alle mit `local/ltqconsole` | `.github/workflows/moodle-ci.yml` |
 | Performance | Abfragen von Statuskasten und Web Service bei 2 und 40 Versuchen und Protokolleinträgen; andere Seiten | grün | andere Seiten 0 Abfragen; Statuskasten 6, Ermitteln des Versuchs 4 gegenüber 9 für das volle Versuchsobjekt (vorher 14 zusätzliche); Web Service 10 bei warmen Caches (Review: 28 je Aufruf) | `performance_test` |
 | Sicherheit und Barrierefreiheit | Nachstellung der Angriffe (51 Verlängerungen, Warnungen mit großer Restzeit, fremde und unbekannte Versuchs-IDs); Regressionstests scheitern nachweislich gegen den alten Code (Probe in der Installationskopie); axe | grün | Angriff: 51 `notneeded`, 5 Warnungen ohne Eintrag, 0 neue Einträge und Ereignisse; axe 18 Läufe, 0 Verstöße | `design/screenshots/exam-*.png` |
 
@@ -97,7 +97,7 @@ Runde 1: Erstlauf der Entwicklung ohne eigenen Befund. Zwei unabhängige Reviews
 
 - Runde 1 (2026-12-02): Erstlauf der Entwicklung, danach zwei unabhängige Reviews mit 12 Befunden zu diesem Plugin (Kennzahlen der Reviews: PHPUnit 39 Tests, 196 Assertions; Behat beider Plugins 13 Szenarien, 207 Schritte; Dry-Run 28 Szenarien, 383 Schritte; phpcs 0/0).
 - Runde 2 (2026-12-02): Reparatur aller Befunde außer der AK-Abweichung QA-E0.1.0-002 und dem Rest von QA-E0.1.0-010, mit Regressionstests für alle Befunde der Stufen hoch und mittel; die Regressionstests der Sicherheitsbefunde scheitern in der Installationskopie gegen den alten Code (4 von 4 Tests rot) und sind mit dem Patch grün. Nachtest: PHPUnit beider Plugins und jede Regressions-Suite einzeln, Behat ohne JavaScript, Dry-Run, phpcs, Abgleich der PHPDoc-Zeilen, `amd/build` mit Moodle-Grunt, axe per Playwright in drei Theme-Varianten und zwei Breiten, Screenshots, Zeitlogik und Angriffe auf der Entwicklungs-Site, Deinstallation und frische Installation, `docs/tools/check_all.py`, Suche nach Gedankenstrichen und Namen von Assistenzsystemen in allen neuen und geänderten Dateien (0 Treffer). Kern-APIs der Reparatur (`\core\session\manager::time_remaining()`, `touch_session()`, `mod_quiz\quiz_settings::create()`, `get_access_manager()`, `access_manager::get_end_time()`) in 5.1, 5.2 und 5.3 nachgesehen.
-- Runde 3 (CI): ausstehend (OP-7.E01).
+- Runde 3 (CI, 2026-12-02, PR 13): alle Prüfungen der Matrix einschließlich der JavaScript-Szenarien in `accessibility.feature` grün: 79 von 79 CI-Prüfungen grün in PR 13 nach 3 CI-Runden (Commit 1a258e8). Die Läufe 1 und 2 waren nur wegen `local_ltqtemplates` rot (QA-T0.1.0-013 bis -015); zu diesem Plugin kein neuer Befund. OP-7.E01 erledigt.
 
 ## 6 Risikoakzeptanzen
 
@@ -105,9 +105,9 @@ QA-E0.1.0-002 (US-E06-016 AK4): Abweichung der Stufe mittel ohne Datenrisiko üb
 
 ## 7 Freigabe
 
-Keine Freigabe: Inkrement 11, kein Release. Merge-Bedingung ist ein grüner CI-Lauf der Matrix einschließlich der JavaScript-Szenarien (OP-7.E01). Die Vorabversion (Alpha) ist aus QA-Sicht erst mit der Risikoakzeptanz der Produktleitung zu QA-E0.1.0-002 (OP-7.E02) möglich.
+Keine Freigabe: Inkrement 11, kein Release. Der CI-Lauf ist grün (Runde 3: 79 von 79 CI-Prüfungen grün in PR 13 nach 3 CI-Runden (Commit 1a258e8), ohne neuen Befund zu diesem Plugin, OP-7.E01 erledigt), der Merge ist erfolgt (PR 13). Die Vorabversion (Alpha) ist aus QA-Sicht erst mit der Risikoakzeptanz der Produktleitung zu QA-E0.1.0-002 (OP-7.E02) möglich.
 
 Offene Punkte:
 
-- OP-7.E01: CI-Lauf mit den JavaScript-Szenarien und der Matrix 5.1 bis 5.3.
+- OP-7.E01: erledigt (CI-Lauf mit den JavaScript-Szenarien und der Matrix 5.1 bis 5.3 grün in PR 13, 79 von 79 Prüfungen nach 3 CI-Runden, Commit 1a258e8).
 - OP-7.E02: Risikoakzeptanz der Abweichung von US-E06-016 AK4 und Angleichung von 05 und 07.

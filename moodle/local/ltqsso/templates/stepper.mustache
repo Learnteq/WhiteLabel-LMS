@@ -1,0 +1,50 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqsso/stepper
+
+    Steps of the assistant as an ordered list. The current step has aria-current="step"; every step names its state
+    as text. Reached steps are links.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "progress": "Step 2 of 4: Connection",
+        "steps": [
+            {"number": 1, "name": "Provider", "current": false, "done": true, "state": "done", "url": "https://example.org/local/ltqsso/index.php?step=provider"},
+            {"number": 2, "name": "Connection", "current": true, "done": false, "state": "current step", "url": ""},
+            {"number": 3, "name": "Login page", "current": false, "done": false, "state": "open", "url": ""},
+            {"number": 4, "name": "Summary", "current": false, "done": false, "state": "open", "url": ""}
+        ]
+    }
+}}
+<nav class="local-ltqsso-stepper" aria-label="{{#str}}stepperlabel, local_ltqsso{{/str}}">
+    <p class="local-ltqsso-progress">{{progress}}</p>
+    <ol class="local-ltqsso-steps">
+        {{#steps}}
+        <li class="local-ltqsso-step{{#current}} local-ltqsso-step-current{{/current}}{{#done}} local-ltqsso-step-done{{/done}}"{{#current}} aria-current="step"{{/current}}>
+            {{#url}}<a href="{{url}}" class="local-ltqsso-steplink">{{/url}}{{^url}}<span class="local-ltqsso-steplink">{{/url}}
+                <span class="local-ltqsso-stepnumber" aria-hidden="true">{{number}}</span>
+                <span class="local-ltqsso-stepname">{{name}}</span>
+                <span class="sr-only visually-hidden">({{state}})</span>
+            {{#url}}</a>{{/url}}{{^url}}</span>{{/url}}
+        </li>
+        {{/steps}}
+    </ol>
+</nav>
