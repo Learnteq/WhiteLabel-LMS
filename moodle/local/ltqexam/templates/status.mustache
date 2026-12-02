@@ -1,0 +1,63 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqexam/status
+
+    Save status and session protection on the attempt and summary pages of a quiz in exam mode (US-E06-016).
+
+    The save status is a polite live region: "Saved at hh:mm" and "Not saved: connection lost" are announced without
+    moving the focus. The session line names the end of the protection window. The session warning has its own alert
+    with the button "Extend session" in the tab order; it stays hidden until the session is about to end. Without
+    JavaScript the box shows the exam mode, the saving interval and the protection window as text. The texts for the
+    browser are data attributes, so that they are available without a connection.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "id": "local-ltqexam-status",
+        "savetext": "Exam mode: your answers are saved automatically every 60 seconds.",
+        "sessiontext": "Your session is kept during the attempt until 11:40, also without changing the page.",
+        "attemptid": 12,
+        "attemptpage": true,
+        "autosave": true,
+        "saveinterval": 60,
+        "protecteduntil": 1796637600,
+        "servertime": 1796630400,
+        "warnseconds": 300,
+        "timezone": "Europe/Berlin",
+        "strings": [
+            {"name": "savedat", "text": "Saved at %TIME%"},
+            {"name": "notsaved", "text": "Not saved: connection lost"}
+        ]
+    }
+}}
+<section id="{{id}}" class="local-ltqexam" aria-labelledby="{{id}}-title"
+    data-attemptid="{{attemptid}}" data-attemptpage="{{#attemptpage}}1{{/attemptpage}}{{^attemptpage}}0{{/attemptpage}}"
+    data-autosave="{{#autosave}}1{{/autosave}}{{^autosave}}0{{/autosave}}" data-saveinterval="{{saveinterval}}"
+    data-protecteduntil="{{protecteduntil}}" data-servertime="{{servertime}}" data-warnseconds="{{warnseconds}}"
+    data-timezone="{{timezone}}"
+    {{#strings}}data-str-{{name}}="{{text}}" {{/strings}}>
+    <p class="local-ltqexam-title" id="{{id}}-title">{{#str}} exammode, local_ltqexam {{/str}}</p>
+    <p class="local-ltqexam-save" data-region="save" data-state="idle" role="status" aria-live="polite" aria-atomic="true">{{savetext}}</p>
+    <p class="local-ltqexam-session" data-region="session" aria-live="polite" aria-atomic="true">{{sessiontext}}</p>
+    <div class="local-ltqexam-warning" data-region="warning" hidden>
+        <p class="local-ltqexam-warningtext" data-region="warningtext" role="alert"></p>
+        <button type="button" class="btn btn-primary local-ltqexam-extend" data-action="extend">{{#str}} extendsession, local_ltqexam {{/str}}</button>
+    </div>
+</section>
