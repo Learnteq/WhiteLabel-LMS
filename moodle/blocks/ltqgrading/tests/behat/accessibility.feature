@@ -53,13 +53,14 @@ Feature: Accessibility of the block To grade
   Scenario: Further activities open with the keyboard
     Given I log in as "teacher1"
     And I am on homepage
-    And "Task 6" "link" should not be visible
+    And the further activities of the ltq grading block are closed
     When I set the focus on the ".block-ltqgrading-moresummary" "css_element"
     And I press the enter key
-    Then "Task 6" "link" should be visible
+    Then the further activities of the ltq grading block are open
+    And "Task 6" "link" should be visible
     And the "To grade" "block" should meet accessibility standards
     And I press the space key
-    And "Task 6" "link" should not be visible
+    And the further activities of the ltq grading block are closed
 
   Scenario Outline: The block meets the standards with theme_ltq in <mode> mode
     Given the ltq grading site uses the ltq theme in "<mode>" mode for "teacher1"

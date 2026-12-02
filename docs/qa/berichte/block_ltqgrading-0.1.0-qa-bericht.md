@@ -68,13 +68,14 @@ Eine Gegenprobe mit zurückgenommenen Änderungen war nicht möglich, weil der S
 | QA-G0.1.0-006 (F-003) | Funktion | niedrig | `classes/local/source/assign.php` | Teamabgaben zählten weiter, wenn alle Mitglieder ausgetragen oder gesperrt waren | behoben | Teamzweig verlangt ein Mitglied der Gruppe mit aktiver Einschreibung, nicht gesperrt und ohne Bewertungsrolle; für das Standardteam (Gruppe 0) eine solche Person ohne Gruppe im Kurs. Test `finder_test::test_team_without_active_members` | grün |
 | QA-G0.1.0-007 (F-004, gemeinsam mit QA-N0.1.0-S-005) | Konvention | niedrig | `classes/external/get_items.php` / 07 Abschnitt 6.3, ADR-0024 | `perpage` Standard 20 und höchstens 50 statt 50 und 500 | behoben | `PERPAGE_DEFAULT` 50, `MAX_PERPAGE` 500, README. Test `get_items_test::test_invalid_parameters` (500 zulässig, 501 abgelehnt) | grün |
 | QA-G0.1.0-008 (F-005, gemeinsam) | Doku | niedrig | `docs/offene-punkte/README.md` | Stand des Registers nicht fortgeschrieben; beim Forum (damals OP-7.N03) fehlte, dass es eine AK-Abweichung der Stufe mittel mit nötiger Risikoakzeptanz ist | behoben | Stand 2026-12-02; Forum als OP-7.G02 „offen (Risikoakzeptanz der Produktleitung für die Abweichung von US-E02-006 AK2 ausstehend)“; OP-7.N03 verweist darauf; Punkte je Plugin als OP-7.G01 ff. | Durchsicht |
+| QA-G0.1.0-009 (CI) | Testqualität | niedrig | `tests/behat/accessibility.feature`, `tests/behat/behat_block_ltqgrading.php` | Sichtbarkeitsprüfung im geschlossenen `details`-Element im Chrome der CI unzuverlässig, Szenario rot in 4 Einträgen der Matrix | behoben | Eigener Schritt prüft das Attribut `open`; Sichtbarkeit nur im geöffneten Zustand | Runde 3 (CI) |
 
 ## 5 Runden
 
 - Runde 1 (2026-12-01): Erstlauf der Entwicklung, ohne eigenen Befund (PHPUnit 33/163, Behat 7/132, axe 0 Verstöße).
 - Review (2026-12-01): zwei unabhängige Reviews mit Nachstellungen in PHPUnit-Proben und Playwright, zu diesem Plugin 9 Befunde einschließlich der gemeinsamen, zusammengeführt 8 (1 mittel, 7 niedrig).
 - Runde 2 (2026-12-02): Reparatur von 6 Befunden mit Regressionstests bzw. Dokumentation, einer teilweise (Rest OP-7.G03), einer begründet zurückgestellt (OP-7.G04); vollständiger Nachtest wie bei `block_ltqnext` (PHPUnit beider Blöcke und Regression, Behat ohne JavaScript und Dry-Run, phpcs, Abgleich jeder `@param`-Zeile, axe per Playwright, Deinstallation und Installation, `check_all.py`, Suche nach Gedankenstrichen und Namen von Assistenzsystemen: 0 Treffer). Kern-APIs der Reparatur in 5.1, 5.2 und 5.3 geprüft: Ereignisse `capability_assigned`, `capability_unassigned`, `group_deleted`, `grouping_group_assigned`, `grouping_group_unassigned`, `user_updated`; `enrol_get_all_users_courses()`; `\core\user::update_user()` nur in 5.3 (`user_update_user()` dort veraltet, Feature Detection in `compat.php`, nur in Tests); Spalte `assign.grade` (negativ bei Skala). Ausgangszustand der Entwicklungs-Site danach wiederhergestellt.
-- Runde 3 (CI): folgt mit dem Pull Request (OP-7.G01).
+- Runde 3 (CI, 2026-12-02, PR 11, Commit 801bbec): Szenario „Further activities open with the keyboard“ in `accessibility.feature` in vier Einträgen der Matrix rot (5.1 und 5.2, PostgreSQL und MariaDB): Der Schritt `"Task 6" "link" should not be visible` meldete den Link im geschlossenen `details`-Element als sichtbar. Der Chrome der CI wertet die Sichtbarkeit von Inhalten geschlossener `details`-Elemente anders aus; der Block selbst war richtig (Liste geschlossen, axe ohne Verstoß). Befund QA-G0.1.0-009 (Testqualität, niedrig): behoben mit dem Schritt `the further activities of the ltq grading block are open|closed`, der das Attribut `open` liest; die Sichtbarkeit wird nur noch im geöffneten Zustand geprüft. Dry-Run ohne undefinierten Schritt, phpcs ohne Befund. Abschluss mit dem nächsten CI-Lauf.
 
 ## 6 Risikoakzeptanzen
 
@@ -82,7 +83,7 @@ Kein offener mittlerer Befund aus den Reviews. Ausstehend ist die Risikoakzeptan
 
 ## 7 Freigabe
 
-Keine Freigabe: Inkrement 9, kein Release. Voraussetzungen für den Merge: CI-Lauf mit den JavaScript-Szenarien und der Matrix 5.1 bis 5.3 (OP-7.G01) und Entscheidung der Produktleitung zu OP-7.G02.
+Keine Freigabe: Inkrement 9, kein Release. Voraussetzung für den Merge: CI-Lauf mit den JavaScript-Szenarien und der Matrix 5.1 bis 5.3 (OP-7.G01). Die Vorabversion (Alpha) ist aus QA-Sicht erst mit der Entscheidung der Produktleitung zu OP-7.G02 möglich (Risikoakzeptanz nach `qa-prozess.md`, wie bei OP-7.L03).
 
 ### Offene Punkte
 

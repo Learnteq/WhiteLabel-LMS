@@ -84,4 +84,27 @@ class behat_block_ltqgrading extends behat_base {
         $user = \core_user::get_user_by_username($username, '*', null, MUST_EXIST);
         \theme_ltq\local\colour_mode::set_user_mode($mode, (int) $user->id);
     }
+
+    /**
+     * Check whether the list of further activities is open or closed.
+     *
+     * The open attribute of the details element is read, because browsers differ in what they report as visible
+     * inside a closed details element.
+     *
+     * @Then /^the further activities of the ltq grading block are (?P<state_string>open|closed)$/
+     * @param string $state Open or closed.
+     */
+    public function the_further_activities_of_the_ltq_grading_block_are(string $state): void {
+        $expected = $state === 'open';
+        $this->wait_for_pending_js();
+        $actual = (bool) $this->evaluate_script(
+            "(function() { var d = document.querySelector('.block-ltqgrading-more'); return d !== null && d.open === true; })()"
+        );
+        if ($actual !== $expected) {
+            throw new \Behat\Mink\Exception\ExpectationException(
+                "The further activities are not {$state}.",
+                $this->getSession()
+            );
+        }
+    }
 }

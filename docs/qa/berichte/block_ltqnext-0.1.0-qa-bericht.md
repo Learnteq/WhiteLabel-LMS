@@ -91,7 +91,7 @@ Ausstehend für QA-N0.1.0-005 (US-E03-001 AK1, Must, MVP): „Weiter lernen“ m
 
 ## 7 Freigabe
 
-Keine Freigabe: Inkrement 9, kein Release. Voraussetzungen für den Merge: CI-Lauf mit den JavaScript-Szenarien und der Matrix 5.1 bis 5.3 (OP-7.N01) und Entscheidung der Produktleitung zu QA-N0.1.0-005 (OP-7.N02).
+Keine Freigabe: Inkrement 9, kein Release. Voraussetzung für den Merge: CI-Lauf mit den JavaScript-Szenarien und der Matrix 5.1 bis 5.3 (OP-7.N01). Die Vorabversion (Alpha) ist aus QA-Sicht erst mit der Entscheidung der Produktleitung zu QA-N0.1.0-005 (OP-7.N02) möglich (Risikoakzeptanz nach `qa-prozess.md`, wie bei OP-7.L03).
 
 ### Offene Punkte
 
