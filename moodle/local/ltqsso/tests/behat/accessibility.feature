@@ -20,8 +20,9 @@ Feature: Accessibility of the single sign-on assistant
     When I click on "Test connection" "button" in the "region-main" "region"
     Then I should see "Connection failed" in the "Result of the connection test" "dialogue"
     And the "Result of the connection test" "dialogue" should meet accessibility standards with "wcag131, wcag143, wcag412" extra tests
-    And I should see "Connection failed" in the "#local-ltqsso-result" "css_element"
     And I click on "Close" "button" in the "Result of the connection test" "dialogue"
+    And I wait until ".modal-backdrop" "css_element" does not exist
+    And I should see "Connection failed" in the "#local-ltqsso-result" "css_element"
     And I change the viewport size to "320x800"
     And the "region-main" "region" should meet accessibility standards with "wcag131, wcag143, wcag412" extra tests
 
