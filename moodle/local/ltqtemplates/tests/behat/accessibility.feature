@@ -11,6 +11,7 @@ Feature: Accessibility of course templates
     And the following "users" exist:
       | username | firstname | lastname | email                |
       | creator1 | Clara     | Creator  | creator1@example.com |
+      | learner1 | Lena      | Learner  | learner1@example.com |
     And the following "role assigns" exist:
       | user     | role          | contextlevel | reference |
       | creator1 | coursecreator | Category     | CATA      |
@@ -49,10 +50,9 @@ Feature: Accessibility of course templates
       | light |
       | dark  |
 
-  Scenario Outline: A course created from the starter template "<template>" meets the standards on the course page and in all activities
+  Scenario Outline: A course created from the starter template "<template>" meets the standards for learners on the course page and in all visible activities
     Given a course "From <template>" is created from ltq template "<template>" in category "CATA"
-    When I log in as "admin"
-    Then the ltq course "From <template>" and all its activities should meet accessibility standards
+    Then the ltq course "From <template>" and its activities meet accessibility standards for "learner1"
 
     Examples:
       | template                |

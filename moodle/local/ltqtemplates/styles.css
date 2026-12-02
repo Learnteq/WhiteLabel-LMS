@@ -5,22 +5,21 @@
  * Colours come from the design tokens of theme_ltq where present (light and dark mode). In Boost the colour
  * variables of Bootstrap apply; the static values are the last fallback. The chosen card has a border and a
  * background, the focus ring follows the focused radio button; the state is never shown by colour alone because the
- * radio button stays visible. The cards wrap into one column down to 320 pixels.
+ * radio button stays visible. The cards grow from a base width of 16rem and wrap into one column down to 320 pixels.
  *
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 #fgroup_id_templategroup fieldset > .d-flex.flex-wrap {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
     gap: 0.75rem;
-    align-items: stretch !important;
 }
 
 #fgroup_id_templategroup label.form-check-inline,
 #fgroup_id_templategroup .form-check-inline {
     position: relative;
+    flex: 1 1 16rem;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
