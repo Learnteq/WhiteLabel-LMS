@@ -63,10 +63,9 @@ Feature: Accessibility of course templates
       | Blended learning        |
 
   Scenario Outline: A course created from the starter template "<template>" meets the standards with theme_ltq in <mode> mode
-    Given the ltq templates site uses the ltq theme in "<mode>" mode for "admin"
+    Given the ltq templates site uses the ltq theme in "<mode>" mode for "learner1"
     And a course "From <template>" is created from ltq template "<template>" in category "CATA"
-    When I log in as "admin"
-    Then the ltq course "From <template>" and all its activities should meet accessibility standards
+    Then the ltq course "From <template>" and its activities meet accessibility standards for "learner1"
 
     Examples:
       | template                | mode  |
