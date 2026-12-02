@@ -1,0 +1,81 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqa11y/reports
+
+    List of the reports of barriers for the persons responsible, with a filter by status (US-E18-006). The table has
+    a caption and column headers; on narrow screens it scrolls inside its container, which is reachable with the
+    keyboard.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "actionurl": "https://example.org/local/ltqa11y/reports.php",
+        "filters": [
+            {"value": "open", "label": "Open", "selected": true},
+            {"value": "", "label": "All", "selected": false}
+        ],
+        "hasreports": true,
+        "reports": [
+            {"reference": "A11Y-7K3Q-X9MZ", "url": "https://example.org/local/ltqa11y/manage.php?id=1",
+             "created": "2 December 2026, 10:15", "page": "https://example.org/my/", "status": "New",
+             "statuskey": "new", "contact": "Yes"}
+        ],
+        "total": 1
+    }
+}}
+<form method="get" action="{{actionurl}}" class="local-ltqa11y-filter">
+    <label for="local-ltqa11y-status">{{#str}}filterstatus, local_ltqa11y{{/str}}</label>
+    <select id="local-ltqa11y-status" name="status" class="form-select custom-select">
+        {{#filters}}
+        <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+        {{/filters}}
+    </select>
+    <button type="submit" class="btn btn-secondary">{{#str}}filter, local_ltqa11y{{/str}}</button>
+</form>
+{{#hasreports}}
+<div class="local-ltqa11y-tablewrap" tabindex="0" role="region" aria-labelledby="local-ltqa11y-caption">
+    <table class="table generaltable local-ltqa11y-reports">
+        <caption id="local-ltqa11y-caption">{{#str}}reportscaption, local_ltqa11y, {{total}}{{/str}}</caption>
+        <thead>
+            <tr>
+                <th scope="col">{{#str}}reference, local_ltqa11y{{/str}}</th>
+                <th scope="col">{{#str}}received, local_ltqa11y{{/str}}</th>
+                <th scope="col">{{#str}}reportpage, local_ltqa11y{{/str}}</th>
+                <th scope="col">{{#str}}status, local_ltqa11y{{/str}}</th>
+                <th scope="col">{{#str}}contactgiven, local_ltqa11y{{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#reports}}
+            <tr>
+                <th scope="row"><a href="{{url}}">{{reference}}</a></th>
+                <td>{{created}}</td>
+                <td class="local-ltqa11y-break">{{page}}</td>
+                <td><span class="local-ltqa11y-status local-ltqa11y-status-{{statuskey}}">{{status}}</span></td>
+                <td>{{contact}}</td>
+            </tr>
+            {{/reports}}
+        </tbody>
+    </table>
+</div>
+{{/hasreports}}
+{{^hasreports}}
+<p>{{#str}}noreports, local_ltqa11y{{/str}}</p>
+{{/hasreports}}

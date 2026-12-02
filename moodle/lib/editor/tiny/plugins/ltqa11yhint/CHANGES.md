@@ -1,5 +1,12 @@
 # Änderungen tiny_ltqa11yhint
 
+## 0.1.1 (unveröffentlicht)
+
+Version 2026121001, MATURITY_ALPHA, Robustheit nach der CI-Runde von Inkrement 12 (PR 15).
+
+- Ergebnisdialog: synchrone Sperre gegen doppeltes Öffnen. Ein zweiter Aufruf (zum Beispiel Menü und Schaltfläche oder Tastenkürzel kurz nacheinander), solange der erste Dialog noch vorbereitet wird, öffnet keinen zweiten Dialog mehr; die Sperre wird auch bei einem Fehler wieder gelöst. `amd/build` neu erzeugt.
+- Keine Änderung an Datenbank, Strings, Rechten oder Einstellungen; alle Tests unverändert.
+
 ## 0.1.0 (unveröffentlicht)
 
 - Barrierefreiheitsprüfung beim Schreiben als Unterplugin von `editor_tiny` (US-E05-006 AK2, AK3; US-E03-008 AK3): Befehl „Barrierefreiheit prüfen“ im Menü Werkzeuge, in der Werkzeugleiste (Bereich „content“) und mit Strg+Umschalt+F9 (macOS: Cmd+Umschalt+F9).

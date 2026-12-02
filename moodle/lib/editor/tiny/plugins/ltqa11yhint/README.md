@@ -2,7 +2,7 @@
 
 Unterplugin des Editors TinyMCE (`editor_tiny`) für Moodle 5.1 bis 5.3. Es prüft den Text im Editor auf häufige Barrieren, listet sie mit Fundstelle und Behebungshinweis und erinnert beim Schreiben und nach dem Speichern daran, ohne das Speichern zu blockieren (US-E05-006, US-E03-008 AK3; Gesamtarchitektur Zeile `tiny_ltqa11yhint`, Herkunft Phase 2 `neu:tiny_wl_a11yhint`).
 
-Version 0.1.0 (2026121000), Reife ALPHA, Lizenz GPL-3.0-or-later.
+Version 0.1.1 (2026121001), Reife ALPHA, Lizenz GPL-3.0-or-later.
 
 ## Voraussetzungen und Installation
 

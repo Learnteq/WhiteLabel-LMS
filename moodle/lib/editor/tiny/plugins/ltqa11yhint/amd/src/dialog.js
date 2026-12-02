@@ -39,6 +39,9 @@ import {hasCoreChecker, isSaveHintEnabled} from './options';
 /** @type {Modal|null} The open dialog, at most one per page. */
 let openModal = null;
 
+/** @type {boolean} True while a dialog is being prepared, so that a second call (menu and button) opens no second one. */
+let opening = false;
+
 /**
  * Check the content of an editor and show the result dialog.
  *
@@ -46,9 +49,10 @@ let openModal = null;
  * @returns {Promise<void>}
  */
 export const showDialog = async(editor) => {
-    if (openModal) {
+    if (openModal || opening) {
         return;
     }
+    opening = true;
     const pending = new Pending('tiny_ltqa11yhint/dialog:show');
     try {
         clearMarks(editor);
@@ -112,6 +116,7 @@ export const showDialog = async(editor) => {
         openModal = null;
         throw error;
     } finally {
+        opening = false;
         pending.resolve();
     }
 };

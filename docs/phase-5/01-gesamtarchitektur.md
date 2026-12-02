@@ -294,8 +294,8 @@ Alle Klassen existieren in den Zweigen MOODLE_500_STABLE bis MOODLE_503_STABLE u
 |---|---|---|---|
 | `core\hook\output\before_standard_head_html_generation` | public/lib/classes/hook/output/ | 5.0 | `theme_ltq`: Preload lokaler Fonts; `local_ltqbuilder`: strukturierte Daten der Landingpages |
 | `core\hook\output\before_standard_top_of_body_html_generation` | ebenda | 5.0 | `local_ltqplatform`: Limit-Warnstufen für Admins (US-E22-002) |
-| `core\hook\output\before_footer_html_generation` | ebenda | 5.0 | `local_ltqexam`: Speicherstatus-Live-Region im Prüfungsmodus |
-| `core\hook\output\before_standard_footer_html_generation` | ebenda | 5.0 | `local_ltqa11y`: Link zu Erklärung und Meldeformular (US-E18-005, US-E18-006) |
+| `core\hook\output\before_footer_html_generation` | ebenda | 5.0 | `local_ltqexam`: Speicherstatus-Live-Region im Prüfungsmodus; `local_ltqa11y`: sichtbarer Link zu Erklärung und Meldeformular am Ende des Inhalts (US-E18-005 AK3, US-E18-006; Nachtrag Inkrement 13: statt `before_standard_footer_html_generation`, weil Boost und `theme_ltq` den Standard-Fußbereich nur als Popover zeigen) |
+| `core\hook\output\before_standard_footer_html_generation` | ebenda | 5.0 | derzeit nicht genutzt (bis Inkrement 13 `local_ltqa11y`) |
 | `core\hook\output\after_standard_main_region_html_generation` | ebenda | 5.0 | `theme_ltq`: Auslöser für den Theme-Slot „nach Hauptbereich“ |
 | `core\hook\output\before_html_attributes` | ebenda | 5.0 | `theme_ltq`: `data-bs-theme` auf 5.0 bis 5.2 (ADR-0012) |
 | `core\hook\output\before_http_headers` | ebenda | 5.0 | `local_ltqexam`: `Cache-Control: no-store` für Prüfungsseiten |
