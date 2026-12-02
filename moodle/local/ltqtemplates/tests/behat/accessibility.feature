@@ -61,3 +61,22 @@ Feature: Accessibility of course templates
       | Mandatory training      |
       | School subject          |
       | Blended learning        |
+
+  Scenario Outline: A course created from the starter template "<template>" meets the standards with theme_ltq in <mode> mode
+    Given the ltq templates site uses the ltq theme in "<mode>" mode for "admin"
+    And a course "From <template>" is created from ltq template "<template>" in category "CATA"
+    When I log in as "admin"
+    Then the ltq course "From <template>" and all its activities should meet accessibility standards
+
+    Examples:
+      | template                | mode  |
+      | Seminar with term paper | light |
+      | Self-paced course       | light |
+      | Mandatory training      | light |
+      | School subject          | light |
+      | Blended learning        | light |
+      | Seminar with term paper | dark  |
+      | Self-paced course       | dark  |
+      | Mandatory training      | dark  |
+      | School subject          | dark  |
+      | Blended learning        | dark  |

@@ -42,7 +42,7 @@ Testdaten: Kategorie A mit einer Kurserstellerin, ein Quellkurs mit einer Manage
 | Als Vorlage veröffentlichen (Managerin nur im Kurs: keine Kategorieauswahl, Hinweis, Status nur „Entwurf“) | 0 Verstöße | 0 Verstöße, 0 Pixel (Screenshot `templates-publish-*`) |
 | Vorlagenbibliothek (Administration) | 0 Verstöße | 0 Verstöße, 0 Pixel (Screenshot `templates-library-*`) |
 
-Zusammen 36 Läufe, 0 Verstöße. Die Prüfung der Kursseiten und Aktivitäten der aus den Startvorlagen erzeugten Kurse (Runde 1: 116 Seiten, 0 Verstöße in Boost und `theme_ltq` hell; `theme_ltq` dunkel siehe OP-7.T03) ist durch die Reparatur nur insofern berührt, als Tests und Feedbacks jetzt für Lernende verborgen sind; die Seiten selbst sind unverändert.
+Zusammen 36 Läufe, 0 Verstöße. Die Prüfung der Kursseiten und Aktivitäten der aus den Startvorlagen erzeugten Kurse (Runde 1: 116 Seiten, 0 Verstöße in Boost und `theme_ltq` hell; `theme_ltq` dunkel siehe OP-7.T03) ist durch die Reparatur nur insofern berührt, als Tests und Feedbacks jetzt für Lernende verborgen sind; die Seiten selbst sind unverändert. Nachtrag 2026-12-02: OP-7.T03 ist mit `theme_ltq` 0.1.3 erledigt; die Kurse der Startvorlagen wurden dafür in `theme_ltq` dunkel geprüft, und die Behat-Szenarien der Startvorlagen-Kurse in `accessibility.feature` laufen seitdem zusätzlich in `theme_ltq` hell und dunkel ([QA-Bericht `theme_ltq`, Abschnitt 8](theme_ltq-0.1.0-qa-bericht.md#8-release-013-fehlerbehebung-op-7t03)).
 
 ### 2.2 Deinstallation und Installation (Entwicklungs-Site)
 
@@ -109,7 +109,7 @@ Offene Punkte:
 
 - OP-7.T01: CI-Lauf mit den JavaScript-Szenarien und der Matrix 5.1 bis 5.3.
 - OP-7.T02: Usability-Test zu US-E05-001 AK3 (vorbereitet).
-- OP-7.T03: Kontrast von Abschlussstatus und „Nicht bewertet“ in `theme_ltq` dunkel.
+- OP-7.T03: Kontrast von Abschlussstatus und „Nicht bewertet“ in `theme_ltq` dunkel. Nachtrag 2026-12-02: erledigt mit `theme_ltq` 0.1.3.
 - OP-7.T04: Abgleich von 07, Abschnitt 4.7 (Ergänzungen, 0 statt Pseudonym, Aufbewahrung der Versionen).
 - OP-7.T05: Screen 05 (Leerzustand der Kursseite, Herkunftsangabe).
 - OP-7.T06: Beispielfragen in Startvorlagen.

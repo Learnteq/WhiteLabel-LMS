@@ -101,6 +101,52 @@
     --bs-btn-active-border-color: var(--ltq-color-action-danger-bg-active);
 }
 
+/* Boost compiles the outline variants of success, warning and info from $success and from $warning-outline and
+   $info-outline (preset default.scss, 5.1 to 5.3): 3.5:1 to 4.0:1 on the dark page in 5.1 and 5.2, 4.4:1 on the light
+   page of the theme. They follow the feedback tokens like the danger variant above. */
+
+.btn-outline-success,
+[data-bs-theme] .btn-outline-success {
+    --bs-btn-color: var(--ltq-color-feedback-success-text);
+    --bs-btn-border-color: var(--ltq-color-feedback-success-icon);
+    --bs-btn-hover-color: var(--ltq-color-feedback-success-on-solid);
+    --bs-btn-hover-bg: var(--ltq-color-feedback-success-solid);
+    --bs-btn-hover-border-color: var(--ltq-color-feedback-success-solid);
+    --bs-btn-active-color: var(--ltq-color-feedback-success-on-solid);
+    --bs-btn-active-bg: var(--ltq-color-feedback-success-solid);
+    --bs-btn-active-border-color: var(--ltq-color-feedback-success-solid);
+    --bs-btn-disabled-color: var(--ltq-color-feedback-success-text);
+    --bs-btn-disabled-border-color: var(--ltq-color-feedback-success-icon);
+}
+
+.btn-outline-warning,
+[data-bs-theme] .btn-outline-warning {
+    --bs-btn-color: var(--ltq-color-feedback-warning-text);
+    --bs-btn-border-color: var(--ltq-color-feedback-warning-icon);
+    --bs-btn-hover-color: var(--ltq-color-feedback-warning-on-solid);
+    --bs-btn-hover-bg: var(--ltq-color-feedback-warning-solid);
+    --bs-btn-hover-border-color: var(--ltq-color-feedback-warning-solid);
+    --bs-btn-active-color: var(--ltq-color-feedback-warning-on-solid);
+    --bs-btn-active-bg: var(--ltq-color-feedback-warning-solid);
+    --bs-btn-active-border-color: var(--ltq-color-feedback-warning-solid);
+    --bs-btn-disabled-color: var(--ltq-color-feedback-warning-text);
+    --bs-btn-disabled-border-color: var(--ltq-color-feedback-warning-icon);
+}
+
+.btn-outline-info,
+[data-bs-theme] .btn-outline-info {
+    --bs-btn-color: var(--ltq-color-feedback-info-text);
+    --bs-btn-border-color: var(--ltq-color-feedback-info-icon);
+    --bs-btn-hover-color: var(--ltq-color-feedback-info-on-solid);
+    --bs-btn-hover-bg: var(--ltq-color-feedback-info-solid);
+    --bs-btn-hover-border-color: var(--ltq-color-feedback-info-solid);
+    --bs-btn-active-color: var(--ltq-color-feedback-info-on-solid);
+    --bs-btn-active-bg: var(--ltq-color-feedback-info-solid);
+    --bs-btn-active-border-color: var(--ltq-color-feedback-info-solid);
+    --bs-btn-disabled-color: var(--ltq-color-feedback-info-text);
+    --bs-btn-disabled-border-color: var(--ltq-color-feedback-info-icon);
+}
+
 /* Boost 5.1 and 5.2 compile the quotation colour statically (gray-700), unreadable in the dark mode. */
 blockquote {
     color: var(--ltq-color-text-muted);
@@ -243,4 +289,113 @@ blockquote {
 /* .text-dark keeps the light palette value in dark mode (filepicker file types, among others). */
 [data-bs-theme="dark"] .text-dark {
     color: var(--ltq-color-text-default) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+/* Badges and text-bg utilities on the theme colours (OP-7.T03). The fill follows --bs-<colour>-rgb, which the token
+   bridge points at the solid colour of the mode, but Bootstrap compiles their text as fixed white (.badge,
+   .text-bg-*): 2.2:1 to 2.5:1 on the light solids of the dark mode, and 2.4:1 on the warning fill in both modes. The
+   5.1 completion conditions are such badges. Fill and text take the solid and on-solid tokens of the same colour.
+   !important because the utilities they correct (.bg-*, .text-bg-*, .text-white, .text-dark) are !important. */
+
+.badge.bg-primary,
+.text-bg-primary {
+    background-color: var(--ltq-color-action-primary-bg) !important; /* stylelint-disable-line declaration-no-important */
+    color: var(--ltq-color-action-primary-fg) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+.badge.bg-success,
+.text-bg-success {
+    background-color: var(--ltq-color-feedback-success-solid) !important; /* stylelint-disable-line declaration-no-important */
+    color: var(--ltq-color-feedback-success-on-solid) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+.badge.bg-danger,
+.text-bg-danger {
+    background-color: var(--ltq-color-feedback-danger-solid) !important; /* stylelint-disable-line declaration-no-important */
+    color: var(--ltq-color-feedback-danger-on-solid) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+/* Warning: the fill follows the token in both modes. The light mode keeps the black text of .text-bg-warning (8.7:1)
+   and of .text-dark (6.7:1), which are darker than the on-solid token (6.1:1); only the white text of a bare
+   .badge.bg-warning (2.4:1) takes the token there (QA-TH0.1.3-008). */
+.badge.bg-warning,
+.text-bg-warning {
+    background-color: var(--ltq-color-feedback-warning-solid) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+.badge.bg-warning:not(.text-dark):not(.text-black):not(.text-body),
+[data-bs-theme="dark"] .badge.bg-warning,
+[data-bs-theme="dark"] .text-bg-warning {
+    color: var(--ltq-color-feedback-warning-on-solid) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+.badge.bg-info,
+.text-bg-info {
+    background-color: var(--ltq-color-feedback-info-solid) !important; /* stylelint-disable-line declaration-no-important */
+    color: var(--ltq-color-feedback-info-on-solid) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+/* Current page in the course index (theme/boost/scss/moodle/courseindex.scss, 5.1 to 5.3). Boost compiles the fill
+   from $primary, and its rule for a hidden (dimmed) item outranks the white text of the current item: 1.2:1 in the
+   light and 2.0:1 in the dark mode of the theme for a hidden activity that is open. Fill and text follow the primary
+   action tokens, in all states. */
+.courseindex .courseindex-item.pageitem,
+.courseindex .courseindex-item.pageitem:hover,
+.courseindex .courseindex-item.pageitem:focus {
+    background-color: var(--ltq-color-action-primary-bg);
+    color: var(--ltq-color-action-primary-fg);
+}
+
+.courseindex .courseindex-item.pageitem:hover,
+.courseindex .courseindex-item.pageitem:focus {
+    background-color: var(--ltq-color-action-primary-bg-hover);
+}
+
+.courseindex .courseindex-item.pageitem a,
+.courseindex .courseindex-item.pageitem .courseindex-link,
+.courseindex .courseindex-item.pageitem .courseindex-chevron,
+.courseindex .courseindex-item.pageitem:hover .courseindex-link,
+.courseindex .courseindex-item.pageitem:hover .courseindex-chevron,
+.courseindex .courseindex-item.pageitem:focus .courseindex-link,
+.courseindex .courseindex-item.pageitem:focus .courseindex-chevron {
+    color: var(--ltq-color-action-primary-fg);
+}
+
+/* Subtle buttons (theme/boost/scss/moodle/buttons.scss, 5.1 to 5.3), among them the completion buttons of the core:
+   "Done" is .btn-subtle-success, "Mark as done" and "To do" are .btn-subtle-body (course/templates/
+   completion_manual.mustache and course/format/classes/output/local/content/cm/completion.php). Boost compiles their
+   hover text (also used for :focus-visible) at build time from the light palette: white on the light solids of the
+   dark mode, 2.2:1 for "Done" and 2.5:1 for "Mark as done" in 5.1 and 5.2 (QA-TH0.1.3-001). In the dark mode the hover
+   follows the solid and on-solid tokens of the colour, and the neutral action tokens for body and secondary. The
+   light mode keeps the values of the core (5.9:1 for "Done"). Normal and active states take the emphasis and subtle
+   colours, which the token bridge already serves. */
+[data-bs-theme="dark"] .btn-subtle-primary {
+    --bs-btn-hover-color: var(--ltq-color-action-primary-fg);
+    --bs-btn-hover-bg: var(--ltq-color-action-primary-bg);
+}
+
+[data-bs-theme="dark"] .btn-subtle-success {
+    --bs-btn-hover-color: var(--ltq-color-feedback-success-on-solid);
+    --bs-btn-hover-bg: var(--ltq-color-feedback-success-solid);
+}
+
+[data-bs-theme="dark"] .btn-subtle-danger {
+    --bs-btn-hover-color: var(--ltq-color-feedback-danger-on-solid);
+    --bs-btn-hover-bg: var(--ltq-color-feedback-danger-solid);
+}
+
+[data-bs-theme="dark"] .btn-subtle-warning {
+    --bs-btn-hover-color: var(--ltq-color-feedback-warning-on-solid);
+    --bs-btn-hover-bg: var(--ltq-color-feedback-warning-solid);
+}
+
+[data-bs-theme="dark"] .btn-subtle-info {
+    --bs-btn-hover-color: var(--ltq-color-feedback-info-on-solid);
+    --bs-btn-hover-bg: var(--ltq-color-feedback-info-solid);
+}
+
+[data-bs-theme="dark"] .btn-subtle-secondary,
+[data-bs-theme="dark"] .btn-subtle-body {
+    --bs-btn-hover-color: var(--ltq-color-action-secondary-fg);
+    --bs-btn-hover-bg: var(--ltq-color-action-secondary-bg-hover);
 }
