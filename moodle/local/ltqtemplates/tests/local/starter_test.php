@@ -79,6 +79,23 @@ final class starter_test extends templates_testcase {
     }
 
     /**
+     * Choice activities of the starter templates use the horizontal layout, so the label text keeps the radio buttons
+     * apart (WCAG 2.5.8; finding QA-T0.1.0-015).
+     */
+    public function test_choices_are_horizontal(): void {
+        global $DB;
+        $templates = installer::install('en');
+        $choices = 0;
+        foreach ($templates as $template) {
+            foreach ($DB->get_records('choice', ['course' => (int) $template->sourcecourseid]) as $choice) {
+                $this->assertSame(0, (int) $choice->display, $choice->name);
+                $choices++;
+            }
+        }
+        $this->assertGreaterThan(0, $choices);
+    }
+
+    /**
      * Every starter template has the sections and activities of its definition, with learning goals in every section
      * summary, a formative check and a feedback activity; texts contain no images and no headings.
      */

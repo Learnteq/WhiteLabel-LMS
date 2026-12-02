@@ -203,18 +203,30 @@ class behat_local_ltqtemplates extends behat_base {
     }
 
     /**
-     * Visit the course page and every activity of a course and check the accessibility of each page with the
-     * standards of the core (axe). Only with JavaScript.
+     * Enrol a person as student, log in as this person and run axe on the course page and on every activity the
+     * person can open. Hidden activities, for example the starter quizzes without questions, are not part of the
+     * check because learners do not see them.
      *
-     * @Then /^the ltq course "(?P<fullname>[^"]*)" and all its activities should meet accessibility standards$/
+     * @Then /^the ltq course "(?P<fullname>[^"]*)" and its activities meet accessibility standards for "(?P<username>[^"]*)"$/
      * @param string $fullname Full name of the course.
+     * @param string $username User name of the learner.
      */
-    public function the_ltq_course_and_all_its_activities_should_meet_accessibility_standards(string $fullname): void {
-        global $DB;
+    public function the_ltq_course_and_all_its_activities_should_meet_accessibility_standards_for(
+        string $fullname,
+        string $username
+    ): void {
+        global $DB, $CFG;
+        require_once($CFG->libdir . '/enrollib.php');
         $course = $DB->get_record('course', ['fullname' => $fullname], '*', MUST_EXIST);
+        $user = $DB->get_record('user', ['username' => $username], '*', MUST_EXIST);
+        $studentrole = $DB->get_field('role', 'id', ['shortname' => 'student'], MUST_EXIST);
+        if (!enrol_try_internal_enrol($course->id, $user->id, $studentrole)) {
+            throw new ExpectationException("The person {$username} could not be enrolled.", $this->getSession());
+        }
+        $this->execute('behat_auth::i_log_in_as', [$username]);
         $urls = [new moodle_url('/course/view.php', ['id' => $course->id])];
-        foreach (get_fast_modinfo($course)->get_cms() as $cm) {
-            if ($cm->url) {
+        foreach (get_fast_modinfo($course, $user->id)->get_cms() as $cm) {
+            if ($cm->uservisible && $cm->url) {
                 $urls[] = $cm->url;
             }
         }
