@@ -1,4 +1,4 @@
-@tool @tool_mfa @factor_ltqrecovery @javascript @accessibility
+@tool @tool_mfa @factor @factor_ltqrecovery @javascript @accessibility
 Feature: Accessibility of the recovery codes
   In order to use recovery codes with assistive technology and the keyboard
   As a person with multi-factor authentication
@@ -27,15 +27,15 @@ Feature: Accessibility of the recovery codes
 
   Scenario: Sign-in with a code, page of the codes and display meet the standards
     Given I log in as "learner"
-    And I click on "Use a recovery code" "button" in the ".tool-mfa-verify-container" "css_element"
+    And I click on "Use a recovery code" "button" in the "region-main" "region"
     # The error message of the core form field is not checked with axe: its colour on the dark sign-in page of Moodle 5.3
     # is a finding of the core and the same for every factor.
-    And the ".tool-mfa-verify-container" "css_element" should meet accessibility standards with "wcag131, wcag143, wcag412" extra tests
+    And the "region-main" "region" should meet accessibility standards with "wcag131, wcag143, wcag412" extra tests
     And I set the field "Recovery code" to "AAAA-BBBB-CCCC"
-    And I click on "Verify code" "button" in the ".tool-mfa-verify-container" "css_element"
-    And I should see "This recovery code is not valid or has already been used." in the ".tool-mfa-verify-container" "css_element"
+    And I click on "Verify code" "button" in the "region-main" "region"
+    And I should see "This recovery code is not valid or has already been used." in the "region-main" "region"
     And I set the field "Recovery code" to "7KQM-2WXR-H9TD"
-    And I click on "Verify code" "button" in the ".tool-mfa-verify-container" "css_element"
+    And I click on "Verify code" "button" in the "region-main" "region"
     When I am on the "factor_ltqrecovery > Codes" page
     Then the "region-main" "region" should meet accessibility standards with "wcag131, wcag143, wcag412" extra tests
     And I set the field "Your current password" to "learner"
@@ -56,10 +56,10 @@ Feature: Accessibility of the recovery codes
   Scenario Outline: Sign-in and page of the codes meet the standards with theme_ltq in <mode> mode
     Given the ltq recovery site uses the ltq theme in "<mode>" mode for "learner"
     And I log in as "learner"
-    And I click on "Use a recovery code" "button" in the ".tool-mfa-verify-container" "css_element"
-    And the ".tool-mfa-verify-container" "css_element" should meet accessibility standards with "wcag131, wcag143, wcag412" extra tests
+    And I click on "Use a recovery code" "button" in the "region-main" "region"
+    And the "region-main" "region" should meet accessibility standards with "wcag131, wcag143, wcag412" extra tests
     And I set the field "Recovery code" to "7KQM-2WXR-H9TD"
-    And I click on "Verify code" "button" in the ".tool-mfa-verify-container" "css_element"
+    And I click on "Verify code" "button" in the "region-main" "region"
     When I am on the "factor_ltqrecovery > Codes" page
     Then the "region-main" "region" should meet accessibility standards with "wcag131, wcag143, wcag412" extra tests
     And I set the field "Your current password" to "learner"

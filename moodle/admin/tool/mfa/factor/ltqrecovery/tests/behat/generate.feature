@@ -1,4 +1,4 @@
-@tool @tool_mfa @factor_ltqrecovery
+@tool @tool_mfa @factor @factor_ltqrecovery
 Feature: Generate recovery codes
   In order to have a way back into my account
   As a person with multi-factor authentication
@@ -27,9 +27,9 @@ Feature: Generate recovery codes
 
   Scenario: New codes need the password, appear once and replace the old codes
     Given I log in as "learner"
-    And I click on "Use a recovery code" "button" in the ".tool-mfa-verify-container" "css_element"
+    And I click on "Use a recovery code" "button" in the "region-main" "region"
     And I set the field "Recovery code" to "7KQM-2WXR-H9TD"
-    And I click on "Verify code" "button" in the ".tool-mfa-verify-container" "css_element"
+    And I click on "Verify code" "button" in the "region-main" "region"
     And I follow "Preferences" in the user menu
     And I click on "Multi-factor authentication preferences" "link" in the "region-main" "region"
     And I should see "1 of 2 recovery codes left." in the "#factor-card-ltqrecovery" "css_element"
@@ -50,12 +50,12 @@ Feature: Generate recovery codes
     And I should see "10 of 10 recovery codes left." in the "#factor-card-ltqrecovery" "css_element"
     And I log out
     And I log in as "learner"
-    And I click on "Use a recovery code" "button" in the ".tool-mfa-verify-container" "css_element"
+    And I click on "Use a recovery code" "button" in the "region-main" "region"
     And I set the field "Recovery code" to "C4NP-8ZGB-V3YE"
-    And I click on "Verify code" "button" in the ".tool-mfa-verify-container" "css_element"
-    And I should see "This recovery code is not valid or has already been used." in the ".tool-mfa-verify-container" "css_element"
+    And I click on "Verify code" "button" in the "region-main" "region"
+    And I should see "This recovery code is not valid or has already been used." in the "region-main" "region"
     And I set the field "Recovery code" to the remembered ltq recovery code
-    And I click on "Verify code" "button" in the ".tool-mfa-verify-container" "css_element"
+    And I click on "Verify code" "button" in the "region-main" "region"
     And I am on the "factor_ltqrecovery > Codes" page
     And I should see "9 of 10" in the ".factor-ltqrecovery-status" "css_element"
 
@@ -73,9 +73,9 @@ Feature: Generate recovery codes
 
   Scenario: The page of the codes shows a notice when the feature key is off
     Given I log in as "learner"
-    And I click on "Use a recovery code" "button" in the ".tool-mfa-verify-container" "css_element"
+    And I click on "Use a recovery code" "button" in the "region-main" "region"
     And I set the field "Recovery code" to "7KQM-2WXR-H9TD"
-    And I click on "Verify code" "button" in the ".tool-mfa-verify-container" "css_element"
+    And I click on "Verify code" "button" in the "region-main" "region"
     And the ltq recovery feature is switched off
     When I am on the "factor_ltqrecovery > Codes" page
     Then I should see "Recovery codes are not available on this site." in the "region-main" "region"
