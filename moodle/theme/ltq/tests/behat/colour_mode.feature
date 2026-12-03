@@ -28,7 +28,7 @@ Feature: Light and dark colour mode
     Given the ltq colour mode of "student1" is "dark"
     And I log in as "student1"
     And I follow "Preferences" in the user menu
-    When I follow "Appearance"
+    When I click on "Appearance" "link" in the "region-main" "region"
     Then the field "Dark" matches value "1"
     And I set the field "Follow system setting" in the "#fgroup_id_colourmodegroup" "css_element" to "1"
     And I click on "Save changes" "button" in the "region-main" "region"
@@ -74,13 +74,13 @@ Feature: Light and dark colour mode
     Given the ltq colour mode of "student1" is "light"
     And I log in as "student1"
     And I follow "Preferences" in the user menu
-    And I follow "Appearance"
+    And I click on "Appearance" "link" in the "region-main" "region"
     When I set the field "Dark" to "1"
     And I click on "Save changes" "button" in the "region-main" "region"
     Then the "aria-pressed" attribute of "Dark mode" "button" should contain "true"
     And the page should be shown in the ltq colour mode "dark"
     And I click on "Dark mode" "button"
-    And I follow "Appearance"
+    And I reload the page
     And the field "Light" matches value "1"
 
   @javascript

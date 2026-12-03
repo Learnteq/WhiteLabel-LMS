@@ -70,8 +70,9 @@ Feature: Accessibility of the assignment, the course editor and the appearance d
 
   Scenario Outline: The activity chooser of the course editor shows one line of description and meets the standards in <mode> mode
     Given the ltq colour mode of "teacher1" is "<mode>"
-    And I am on the "Course 1" course page logged in as teacher1
-    And I turn editing mode on
+    And I log in as "teacher1"
+    And I am on "Course 1" course homepage with editing mode on
+    And the field "Edit mode" matches value "1"
     When I open the activity chooser
     Then "//div[@data-region='chooser-option-container'][@data-internal='assign']//div[@data-region='ltq-chooser-description'][normalize-space(.) != '']" "xpath_element" should exist
     And the page should meet accessibility standards with "wcag143" extra tests
@@ -82,8 +83,9 @@ Feature: Accessibility of the assignment, the course editor and the appearance d
       | dark  |
 
   Scenario: Moving an activity is announced with section and position
-    Given I am on the "Course 1" course page logged in as teacher1
-    And I turn editing mode on
+    Given I log in as "teacher1"
+    And I am on "Course 1" course homepage with editing mode on
+    And the field "Edit mode" matches value "1"
     When I move "Notes" activity to section "2"
     Then "//div[@data-region='ltq-course-editor-live'][contains(., 'Notes moved to')][contains(., 'position 1')]" "xpath_element" should exist
 

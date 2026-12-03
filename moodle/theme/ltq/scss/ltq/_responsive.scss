@@ -179,6 +179,16 @@ body .tox:not(.tox-tinymce-inline) .tox-menubar {
     overflow-x: auto;
 }
 
+/* A container with overflow is the scroll container of sticky descendants. The grading table of mod_assign keeps its
+   header row sticky with top: $navbar-height (in 5.1 to 5.3); inside the region of the theme that offset moved the
+   header row 60 px down over the first submission and its action menu (CI round 1 of 0.3.0). The region only scrolls
+   horizontally, so the header row is not sticky there, as for the grader report. */
+.ltq-table-region thead tr,
+.path-mod-assign .gradingtable .ltq-table-region thead tr,
+.path-mod-assign .gradingtable [data-ltq-table-region] thead tr {
+    position: static;
+}
+
 [data-ltq-table-region="set"]:focus-visible {
     outline: var(--ltq-border-focus-width) solid var(--ltq-color-focus-ring);
     outline-offset: 2px;

@@ -105,8 +105,20 @@ final class compat {
      * @return bool
      */
     public static function uses_core_colour_mode(): bool {
-        return self::has_core_colour_mode()
+        return self::has_core_colour_mode() && self::core_colour_mode_class_exists()
             && self::detect('corecolourmodeenabled', fn() => \theme_boost\colour_mode::is_enabled());
+    }
+
+    /**
+     * Whether the class of the core colour mode can be called.
+     *
+     * The detection of has_core_colour_mode() can be overridden in tests; the class itself only exists from 5.3. Every
+     * call into \theme_boost\colour_mode is guarded by this check, so 5.1 and 5.2 never reach a missing class.
+     *
+     * @return bool
+     */
+    private static function core_colour_mode_class_exists(): bool {
+        return class_exists('\theme_boost\colour_mode');
     }
 
     /**
@@ -185,7 +197,7 @@ final class compat {
      */
     public static function colour_cookie_attributes(): string {
         global $CFG;
-        if (self::has_core_colour_mode()) {
+        if (self::has_core_colour_mode() && self::core_colour_mode_class_exists()) {
             return \theme_boost\colour_mode::get_cookie_attributes();
         }
         $attributes = ['Max-Age=' . YEARSECS, 'Path=' . ($CFG->sessioncookiepath ?? '/'), 'SameSite=Lax'];

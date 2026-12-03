@@ -21,6 +21,14 @@ Inkrement 16: Theme-Overrides der Phase 2, Paket 2 (08 Schritt 3b): `neu:theme_b
 - Benutzermenü: ein Eintrag „Darstellung“ statt „Farbmodus: Hell / Dunkel / Systemeinstellung folgen“; Behat `colour_mode.feature` entsprechend umgestellt. Strings `usermenuitem` und `usermenuitemselected` entfernt.
 - Version 2026121400, Release 0.3.0; `requires` und `supported` unverändert.
 
+### Korrekturen aus der CI (QA-Bericht 0.3.0, CI-Runde 1)
+
+- Bewertungstabelle der Aufgabe: Im scrollenden Bereich des Themes (`.ltq-table-region`) verschob die klebende Kopfzeile des Kerns (`top: $navbar-height`) sich um 60 px über die erste Abgabe und verdeckte deren Aktionsmenü; dort klebt sie nicht mehr (5.1 bis 5.3, QA-TH0.3.0-022).
+- Farbmodus: `compat` ruft `\theme_boost\colour_mode` nur auf, wenn die Klasse existiert, auch bei Überschreibung der Erkennung in Tests (5.1, 5.2, QA-TH0.3.0-023).
+- Dunkelmodus 5.1 und 5.2: Aktivitätsdaten, „Block hinzufügen“ (`.btn-add-content`) mit Hover und Fokus, Hinweis zur Höchstzahl der Abschnitte, Abschlussdialog, Aktionsmenü und Titel verborgener Blöcke sowie kleine Texte der zuletzt besuchten Elemente an Tokens gebunden (QA-TH0.3.0-024, -025, -028).
+- Aktivitätsauswahl: Link einer Kachel mindestens 24 px hoch, auch in 5.1 (QA-TH0.3.0-026).
+- Behat: „Appearance“ auf der Einstellungsseite im Hauptbereich angeklickt; Bearbeitungsmodus über den Kernschritt mit `editmode.php` und Prüfung des Schalters (QA-TH0.3.0-021, -027).
+
 ### Korrekturen aus den Reviews (QA-Bericht 0.3.0, Runde 2)
 
 - Bewertungsfortschritt: „bewertet“ folgt der Bedingung des Kernfilters `graded` (Bewertung neuer als die letzte Abgabe, unabhängig vom Status), ein bewerteter Entwurf und eine Bewertung ohne Abgabe zählen mit; Zahl am Link und Zeilen der gefilterten Tabelle stimmen überein (QA-TH0.3.0-001).

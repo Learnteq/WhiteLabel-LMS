@@ -314,3 +314,42 @@
 [data-bs-theme="dark"] .course-content .editcompletion a:hover {
     background-color: var(--ltq-color-surface-hover);
 }
+
+/* Activity dates on the course page and in the activity header (CI round 1 of 0.3.0): Boost 5.1 and 5.2 compile the
+   text with the static $gray-700 (course.scss .activity-dates, modules.scss .activity-dates .date-item in 5.2), which
+   gave 2.25:1 on the dark page. */
+[data-bs-theme="dark"] .activity-item .activity-dates,
+[data-bs-theme="dark"] .activity-dates > div,
+[data-bs-theme="dark"] .path-mod .activity-dates .date-item,
+[data-bs-theme="dark"] .activity-dates .date-item-label {
+    color: var(--ltq-color-text-muted);
+}
+
+/* "Add a block" and the other dashed add buttons (buttons.scss .btn-add-content, 5.1 and 5.2): static $primary on the
+   dark surface (3.39:1), and on hover or focus the light $primary-light-background. */
+[data-bs-theme="dark"] .btn-add-content {
+    border-color: var(--ltq-color-border-strong);
+    color: var(--ltq-color-text-link);
+}
+
+[data-bs-theme="dark"] .btn-add-content:hover,
+[data-bs-theme="dark"] .btn-add-content:focus {
+    border-color: var(--ltq-color-text-link);
+    background-color: var(--ltq-color-surface-hover) !important; /* stylelint-disable-line declaration-no-important */
+    color: var(--ltq-color-text-link-hover);
+}
+
+/* Course editor and dashboard blocks (packages 2c and 2d), further static colours of Boost 5.1 and 5.2 on dark
+   surfaces: the alert at the maximum number of sections ($gray-600, course.scss), the completion dialog of an activity
+   for teachers ($gray-700, course.scss), the actions menu of a block in editing mode ($body-color, blocks.scss), the
+   title of a hidden block ($text-muted) and the small texts of the timeline ($body-color, blocks.scss). */
+[data-bs-theme="dark"] .max-section-alert,
+[data-bs-theme="dark"] .block.invisibleblock .card-title {
+    color: var(--ltq-color-text-muted);
+}
+
+[data-bs-theme="dark"] .activity-item .activity-completion .completion-dialog,
+[data-bs-theme="dark"] .block .block-controls .dropdown-toggle,
+[data-bs-theme="dark"] .block_recentlyaccesseditems a.card small {
+    color: var(--ltq-color-text-default);
+}

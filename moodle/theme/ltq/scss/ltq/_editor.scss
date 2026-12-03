@@ -51,6 +51,14 @@
     display: none;
 }
 
+/* The link of a tile is an inline box around the name; on 5.1 (class pb-1 of the core template) it was 22.5 px high,
+   below the minimum target size of axe 4.10.3 (CI round 1 of 0.3.0). As a block it is at least 24 px high on every
+   branch; the stretched link of the core still makes the whole tile clickable. */
+.modchoosercontent .optionscontainer .option .optioninfo {
+    display: block;
+    min-block-size: var(--ltq-size-target-min);
+}
+
 .modchoosercontent .optionscontainer .option .optionaction,
 .modchoosernav .nav-link {
     min-inline-size: var(--ltq-size-target-min);

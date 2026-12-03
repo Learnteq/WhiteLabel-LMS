@@ -114,4 +114,46 @@ final class package2_styles_test extends \advanced_testcase {
         $this->assertMatchesRegularExpression('/> \.optionicon \{\s*flex-shrink: 0;/', $editor);
         $this->assertDoesNotMatchRegularExpression('/info-container"\] > div \{/', $editor);
     }
+
+    /**
+     * Findings of CI round 1 of 0.3.0: the sticky header row of the grading table is not sticky inside the scrolling
+     * region of the theme, the link of a chooser tile is at least 24 px high, and the activity dates, the dashed add
+     * buttons and further static colours of Boost 5.1 and 5.2 are bound to tokens in the dark mode.
+     */
+    public function test_ci_round_1(): void {
+        global $CFG;
+        $responsive = self::partial('responsive');
+        $this->assertMatchesRegularExpression(
+            '/\.path-mod-assign \.gradingtable \.ltq-table-region thead tr,\s*'
+                . '\.path-mod-assign \.gradingtable \[data-ltq-table-region\] thead tr \{\s*position: static;/',
+            $responsive
+        );
+        // The rule of the core it answers; it exists on 5.1 to 5.3.
+        $modules = file_get_contents($CFG->dirroot . '/theme/boost/scss/moodle/modules.scss');
+        $this->assertMatchesRegularExpression(
+            '/\.path-mod-assign \.gradingtable thead tr \{\s*position: sticky;\s*top: \$navbar-height;/',
+            $modules
+        );
+        $editor = self::partial('editor');
+        $this->assertMatchesRegularExpression(
+            '/\.option \.optioninfo \{\s*display: block;\s*min-block-size: var\(--ltq-size-target-min\);/',
+            $editor
+        );
+        $boostdark = self::partial('boost-dark');
+        foreach (
+            [
+                '[data-bs-theme="dark"] .activity-dates > div',
+                '[data-bs-theme="dark"] .path-mod .activity-dates .date-item',
+                '[data-bs-theme="dark"] .activity-dates .date-item-label',
+                '[data-bs-theme="dark"] .btn-add-content {',
+                '[data-bs-theme="dark"] .btn-add-content:focus',
+                '[data-bs-theme="dark"] .max-section-alert',
+                '[data-bs-theme="dark"] .activity-item .activity-completion .completion-dialog',
+                '[data-bs-theme="dark"] .block .block-controls .dropdown-toggle',
+                '[data-bs-theme="dark"] .block_recentlyaccesseditems a.card small',
+            ] as $selector
+        ) {
+            $this->assertStringContainsString($selector, $boostdark);
+        }
+    }
 }
