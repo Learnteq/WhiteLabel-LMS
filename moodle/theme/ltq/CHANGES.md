@@ -29,6 +29,10 @@ Inkrement 16: Theme-Overrides der Phase 2, Paket 2 (08 Schritt 3b): `neu:theme_b
 - Aktivitätsauswahl: Link einer Kachel mindestens 24 px hoch, auch in 5.1 (QA-TH0.3.0-026).
 - Behat: „Appearance“ auf der Einstellungsseite im Hauptbereich angeklickt; Bearbeitungsmodus über den Kernschritt mit `editmode.php` und Prüfung des Schalters (QA-TH0.3.0-021, -027).
 
+### Korrekturen aus der CI (QA-Bericht 0.3.0, CI-Runde 2)
+
+- Autovervollständigung: Override T25 `core/form_autocomplete_input` ohne das Attribut `list` am Feld mit Vorschlägen (zeigt im Kern auf eine `ul`, keine `datalist`, und macht `role="combobox"` ungültig, axe `aria-allowed-role` in der Personenwahl der Bewertungsansicht, alle Zweige) und mit `aria-controls` auf die Vorschlagsliste (ARIA 1.2, bei geöffneter Liste axe `aria-required-attr`). Verhalten unverändert, `core/form-autocomplete` liest `list` nicht. Vertrag mit `OVERRIDES` und `CHECKSUM_OVERRIDES` um T25 ergänzt, Kern-Template 501, 502 und 503 gleich (QA-TH0.3.0-029).
+
 ### Korrekturen aus den Reviews (QA-Bericht 0.3.0, Runde 2)
 
 - Bewertungsfortschritt: „bewertet“ folgt der Bedingung des Kernfilters `graded` (Bewertung neuer als die letzte Abgabe, unabhängig vom Status), ein bewerteter Entwurf und eine Bewertung ohne Abgabe zählen mit; Zahl am Link und Zeilen der gefilterten Tabelle stimmen überein (QA-TH0.3.0-001).
@@ -46,7 +50,7 @@ Inkrement 16: Theme-Overrides der Phase 2, Paket 2 (08 Schritt 3b): `neu:theme_b
 
 ### Tests
 
-- PHPUnit: `assign_progress_test`, `assign_status_test`, `appearance_test`, `primary_navigation_test`, `package2_styles_test`, Erweiterungen in `hook_callbacks_test`, `core_renderer_test`, `provider_test` und `template_contract_test` (Prüfsummen, Pfade für `mod_assign`).
+- PHPUnit: `assign_progress_test`, `assign_status_test`, `appearance_test`, `primary_navigation_test`, `package2_styles_test`, Erweiterungen in `hook_callbacks_test`, `core_renderer_test`, `provider_test` und `template_contract_test` (Prüfsummen, Pfade für `mod_assign`; CI-Runde 2: `test_autocomplete_input_without_list` für T25).
 - Behat ohne JavaScript: `assign.feature`, `appearance.feature`, `primary_navigation.feature`; mit JavaScript und axe (CI): `package2_accessibility.feature`.
 
 ### Zurückgestellt (je eigenes Inkrement)

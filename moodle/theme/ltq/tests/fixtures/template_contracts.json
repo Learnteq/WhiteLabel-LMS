@@ -107,6 +107,38 @@
                 "showcoursecategory"
             ]
         },
+        "core/form_autocomplete_input": {
+            "501": [
+                "downArrowId",
+                "inputId",
+                "multiple",
+                "placeholder",
+                "selectionId",
+                "showSuggestions",
+                "suggestionsId",
+                "tags"
+            ],
+            "502": [
+                "downArrowId",
+                "inputId",
+                "multiple",
+                "placeholder",
+                "selectionId",
+                "showSuggestions",
+                "suggestionsId",
+                "tags"
+            ],
+            "503": [
+                "downArrowId",
+                "inputId",
+                "multiple",
+                "placeholder",
+                "selectionId",
+                "showSuggestions",
+                "suggestionsId",
+                "tags"
+            ]
+        },
         "core/full_header": {
             "501": [
                 ".",
@@ -1173,6 +1205,11 @@
         }
     },
     "checksums": {
+        "core/form_autocomplete_input": {
+            "501": "a7562752617b75d47c859a2c34742f06ed38367d",
+            "502": "a7562752617b75d47c859a2c34742f06ed38367d",
+            "503": "a7562752617b75d47c859a2c34742f06ed38367d"
+        },
         "core_courseformat/local/activitychooser/item": {
             "501": "621d8fdff358009efb849f8a724f537a1b042595",
             "502": "0210b4281fdd13618b77ec0733287a5e15f2e8eb",

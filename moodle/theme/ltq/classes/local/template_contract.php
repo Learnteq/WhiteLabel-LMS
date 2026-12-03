@@ -49,6 +49,7 @@ final class template_contract {
             'templates/core_courseformat/local/linearnavigation/footer_content.mustache',
         'mod_assign/grading_actions' => 'templates/mod_assign/grading_actions.mustache',
         'core_courseformat/local/activitychooser/item' => 'templates/core_courseformat/local/activitychooser/item.mustache',
+        'core/form_autocomplete_input' => 'templates/core/form_autocomplete_input.mustache',
     ];
 
     /**
@@ -111,11 +112,12 @@ final class template_contract {
     /**
      * @var string[] Overrides that copy their core template almost completely. Besides the context variables, the
      * checksum (SHA-1) of the core template is recorded per branch, so any change of the core, also of classes,
-     * attributes or JavaScript, is noticed (packages 2a and 2c).
+     * attributes or JavaScript, is noticed (packages 2a and 2c, T25 from CI round 2).
      */
     public const CHECKSUM_OVERRIDES = [
         'mod_assign/grading_actions',
         'core_courseformat/local/activitychooser/item',
+        'core/form_autocomplete_input',
     ];
 
     /** @var array<string, string> Directories of core subsystems below the web root, where they differ from lib. */

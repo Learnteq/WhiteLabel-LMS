@@ -237,6 +237,10 @@ final class template_contract_test extends \advanced_testcase {
         $this->assertSame('/x/theme/boost/templates/navbar.mustache', template_contract::core_file('theme_boost/navbar', '/x'));
         $this->assertSame('/x/lib/templates/skip_links.mustache', template_contract::core_file('core/skip_links', '/x'));
         $this->assertSame(
+            '/x/lib/templates/form_autocomplete_input.mustache',
+            template_contract::core_file('core/form_autocomplete_input', '/x')
+        );
+        $this->assertSame(
             '/x/mod/assign/templates/grading_actions.mustache',
             template_contract::core_file('mod_assign/grading_actions', '/x')
         );
@@ -278,5 +282,54 @@ final class template_contract_test extends \advanced_testcase {
         $this->assertSame($actions['501'], $actions['502']);
         $this->assertNotSame($actions['502'], $actions['503']);
         $this->assertCount(3, array_unique($fixture['checksums']['core_courseformat/local/activitychooser/item']));
+        // Autocomplete input (T25): the same core template on all branches.
+        $this->assertCount(1, array_unique($fixture['checksums']['core/form_autocomplete_input']));
+    }
+
+    /**
+     * The input of an autocomplete with suggestions keeps the combobox of the core without the attribute list, which
+     * points to a ul and makes role="combobox" an invalid role for axe (aria-allowed-role, QA-TH0.3.0-029), and
+     * names the suggestions list in aria-controls (required by ARIA 1.2 while expanded). Apart from these two lines
+     * the override is the core template.
+     */
+    public function test_autocomplete_input_without_list(): void {
+        global $CFG;
+        $this->resetAfterTest();
+        $context = [
+            'showSuggestions' => true,
+            'inputId' => 'form_autocomplete_input-1',
+            'suggestionsId' => 'form_autocomplete_suggestions-1',
+            'selectionId' => 'form_autocomplete_selection-1',
+            'downArrowId' => 'form_autocomplete_downarrow-1',
+            'placeholder' => 'Change user',
+        ];
+        // The template finder resolves overrides of the theme of the site.
+        $CFG->theme = 'ltq';
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $page->set_context(\context_system::instance());
+        $page->force_theme('ltq');
+        $ltq = $page->get_renderer('core')->render_from_template('core/form_autocomplete_input', $context);
+        $this->assertStringNotContainsString(' list=', $ltq);
+        $this->assertStringContainsString('role="combobox"', $ltq);
+        $this->assertStringContainsString('aria-expanded="false"', $ltq);
+        $this->assertStringContainsString('aria-autocomplete="list"', $ltq);
+        $this->assertStringContainsString('aria-controls="form_autocomplete_suggestions-1"', $ltq);
+        $this->assertStringContainsString('aria-owns="form_autocomplete_suggestions-1 form_autocomplete_selection-1"', $ltq);
+        $this->assertStringContainsString('id="form_autocomplete_downarrow-1"', $ltq);
+
+        // Below the comments, the override is the core template without the line with list and with aria-controls.
+        $body = fn(string $file): string => strstr(file_get_contents($file), '{{#showSuggestions}}');
+        $core = $body(template_contract::core_file('core/form_autocomplete_input'));
+        $this->assertStringContainsString('}} list="{{suggestionsId}}"{{!', $core);
+        $owns = "    }} aria-owns=\"{{suggestionsId}} {{selectionId}}\"{{!\n";
+        $this->assertSame(
+            str_replace(
+                ["    }} list=\"{{suggestionsId}}\"{{!\n", $owns],
+                ['', "    }} aria-controls=\"{{suggestionsId}}\"{{!\n" . $owns],
+                $core
+            ),
+            $body(dirname(__DIR__) . '/' . template_contract::OVERRIDES['core/form_autocomplete_input'])
+        );
     }
 }
