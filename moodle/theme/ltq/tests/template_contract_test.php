@@ -236,5 +236,100 @@ final class template_contract_test extends \advanced_testcase {
         );
         $this->assertSame('/x/theme/boost/templates/navbar.mustache', template_contract::core_file('theme_boost/navbar', '/x'));
         $this->assertSame('/x/lib/templates/skip_links.mustache', template_contract::core_file('core/skip_links', '/x'));
+        $this->assertSame(
+            '/x/lib/templates/form_autocomplete_input.mustache',
+            template_contract::core_file('core/form_autocomplete_input', '/x')
+        );
+        $this->assertSame(
+            '/x/mod/assign/templates/grading_actions.mustache',
+            template_contract::core_file('mod_assign/grading_actions', '/x')
+        );
+        $this->assertSame(
+            '/x/course/format/templates/local/activitychooser/item.mustache',
+            template_contract::core_file('core_courseformat/local/activitychooser/item', '/x')
+        );
+        $this->assertSame(
+            \core_component::get_component_directory('mod_assign') . '/templates/grading_actions.mustache',
+            template_contract::core_file('mod_assign/grading_actions')
+        );
+    }
+
+    /**
+     * Overrides that copy their core template are watched by checksum: the core template of the running site matches
+     * the recorded checksum of one branch, the same branch as the contracts (AK-P2a-6, AK-P2c-6).
+     */
+    public function test_checksums(): void {
+        $fixture = self::fixture();
+        $branches = null;
+        foreach (template_contract::watched() as $template) {
+            $matches = self::matching_branches($template);
+            $branches = $branches === null ? $matches : array_values(array_intersect($branches, $matches));
+        }
+        foreach (template_contract::CHECKSUM_OVERRIDES as $template) {
+            $this->assertArrayHasKey($template, template_contract::OVERRIDES);
+            $recorded = $fixture['checksums'][$template] ?? [];
+            $this->assertSame(
+                array_map('strval', array_keys($fixture['templates'][$template])),
+                array_map('strval', array_keys($recorded))
+            );
+            $current = template_contract::checksum(template_contract::core_file($template));
+            $matching = array_map('strval', array_keys($recorded, $current, true));
+            $this->assertNotEmpty($matching, "Core template {$template} has changed; review the override and record it again.");
+            $this->assertNotEmpty(array_intersect($matching, $branches), $template);
+        }
+        // Grading actions: 5.1 and 5.2 are the same, 5.3 differs; the chooser item differs on every branch.
+        $actions = $fixture['checksums']['mod_assign/grading_actions'];
+        $this->assertSame($actions['501'], $actions['502']);
+        $this->assertNotSame($actions['502'], $actions['503']);
+        $this->assertCount(3, array_unique($fixture['checksums']['core_courseformat/local/activitychooser/item']));
+        // Autocomplete input (T25): the same core template on all branches.
+        $this->assertCount(1, array_unique($fixture['checksums']['core/form_autocomplete_input']));
+    }
+
+    /**
+     * The input of an autocomplete with suggestions keeps the combobox of the core without the attribute list, which
+     * points to a ul and makes role="combobox" an invalid role for axe (aria-allowed-role, QA-TH0.3.0-029), and
+     * names the suggestions list in aria-controls (required by ARIA 1.2 while expanded). Apart from these two lines
+     * the override is the core template.
+     */
+    public function test_autocomplete_input_without_list(): void {
+        global $CFG;
+        $this->resetAfterTest();
+        $context = [
+            'showSuggestions' => true,
+            'inputId' => 'form_autocomplete_input-1',
+            'suggestionsId' => 'form_autocomplete_suggestions-1',
+            'selectionId' => 'form_autocomplete_selection-1',
+            'downArrowId' => 'form_autocomplete_downarrow-1',
+            'placeholder' => 'Change user',
+        ];
+        // The template finder resolves overrides of the theme of the site.
+        $CFG->theme = 'ltq';
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $page->set_context(\context_system::instance());
+        $page->force_theme('ltq');
+        $ltq = $page->get_renderer('core')->render_from_template('core/form_autocomplete_input', $context);
+        $this->assertStringNotContainsString(' list=', $ltq);
+        $this->assertStringContainsString('role="combobox"', $ltq);
+        $this->assertStringContainsString('aria-expanded="false"', $ltq);
+        $this->assertStringContainsString('aria-autocomplete="list"', $ltq);
+        $this->assertStringContainsString('aria-controls="form_autocomplete_suggestions-1"', $ltq);
+        $this->assertStringContainsString('aria-owns="form_autocomplete_suggestions-1 form_autocomplete_selection-1"', $ltq);
+        $this->assertStringContainsString('id="form_autocomplete_downarrow-1"', $ltq);
+
+        // Below the comments, the override is the core template without the line with list and with aria-controls.
+        $body = fn(string $file): string => strstr(file_get_contents($file), '{{#showSuggestions}}');
+        $core = $body(template_contract::core_file('core/form_autocomplete_input'));
+        $this->assertStringContainsString('}} list="{{suggestionsId}}"{{!', $core);
+        $owns = "    }} aria-owns=\"{{suggestionsId}} {{selectionId}}\"{{!\n";
+        $this->assertSame(
+            str_replace(
+                ["    }} list=\"{{suggestionsId}}\"{{!\n", $owns],
+                ['', "    }} aria-controls=\"{{suggestionsId}}\"{{!\n" . $owns],
+                $core
+            ),
+            $body(dirname(__DIR__) . '/' . template_contract::OVERRIDES['core/form_autocomplete_input'])
+        );
     }
 }

@@ -22,7 +22,8 @@
  * where scripts of the core move the starting point of the keyboard focus on load (activity pages with the course
  * index). A click or tap anywhere on the page, or a fragment in the address (#anchor), sets the starting point of the
  * browser instead, as in Boost (QA-TH0.2.0-009). The mobile navigation drawer of Boost closes with Escape and
- * returns the focus to the button that opened it (US-E02-004).
+ * returns the focus to the button that opened it (US-E02-004). The entry of the primary navigation that links to the
+ * current page is marked with aria-current="page" instead of the generic value "true" of the core (US-E02-004 AK3).
  *
  * @module     theme_ltq/navigation
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -35,6 +36,7 @@ const SELECTORS = {
     SKIPLINK: 'a[data-ltq-skip="maincontent"]',
     HEADINGS: ['#region-main h1', '#page-header h1', '[role="main"] h1', 'h1'],
     PRIMARYDRAWER: '#theme_boost-drawers-primary',
+    CURRENT: '.primary-navigation [aria-current="true"], #theme_boost-drawers-primary [aria-current="true"]',
 };
 
 /** @var {boolean} Whether the listeners are registered. */
@@ -117,6 +119,18 @@ const handleEscape = (e) => {
 };
 
 /**
+ * Mark the active entry of the primary navigation as current page when it links to the path of this page.
+ */
+const markCurrentPage = () => {
+    const here = window.location.pathname;
+    document.querySelectorAll(SELECTORS.CURRENT).forEach((link) => {
+        if (link.href && new URL(link.href, window.location.href).pathname === here) {
+            link.setAttribute('aria-current', 'page');
+        }
+    });
+};
+
+/**
  * Register the listeners once per page.
  */
 export const init = () => {
@@ -135,4 +149,5 @@ export const init = () => {
     document.addEventListener('click', handleSkipLink);
     document.addEventListener('keydown', handleFirstTab);
     document.addEventListener('keydown', handleEscape);
+    markCurrentPage();
 };

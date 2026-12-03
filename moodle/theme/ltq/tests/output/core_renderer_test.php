@@ -416,4 +416,66 @@ final class core_renderer_test extends \advanced_testcase {
         $this->assertSame(1, substr_count($code, "require(['theme_ltq/navigation']"));
         $this->assertSame(1, substr_count($code, "require(['theme_ltq/table_region']"));
     }
+
+    /**
+     * On the main page of an assignment the status of the learner comes first in the main region; on other pages the
+     * main region of the core stays unchanged (packages 2a and 2b).
+     */
+    public function test_main_content_assign(): void {
+        $course = $this->getDataGenerator()->create_course();
+        $student = $this->getDataGenerator()->create_and_enrol($course, 'student');
+        $instance = $this->getDataGenerator()->create_module('assign', [
+            'course' => $course->id,
+            'assignsubmission_onlinetext_enabled' => 1,
+        ]);
+        $cm = get_coursemodule_from_instance('assign', $instance->id);
+        $this->setUser($student);
+        $page = new \moodle_page();
+        $page->set_cm($cm, $course);
+        $page->set_pagetype('mod-assign-view');
+        $page->set_url('/mod/assign/view.php', ['id' => $cm->id]);
+        $page->force_theme('ltq');
+        $renderer = $page->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+        $main = $renderer->main_content();
+        $this->assertMatchesRegularExpression('~^<div role="main">\s*<section class="ltq-assign-status~', $main);
+        $this->assertStringContainsString('data-state="none"', $main);
+
+        $this->assertStringNotContainsString('ltq-assign', $this->renderer()->main_content());
+
+        // An \Error of an area does not break the page: the output of the core stays (QA-TH0.3.0-008).
+        $failing = new class ($page, RENDERER_TARGET_GENERAL) extends core_renderer {
+            /**
+             * Areas that fail with an error.
+             *
+             * @return array
+             */
+            public function ltq_assign_exporters(): array {
+                return ['theme_ltq/assign_submission_status' => function (): array {
+                    throw new \Error('Failure of the API');
+                }];
+            }
+        };
+        $core = $failing->main_content();
+        $this->assertDebuggingCalled();
+        $this->assertStringNotContainsString('ltq-assign', $core);
+        $this->assertStringStartsWith('<div role="main">', $core);
+    }
+
+    /**
+     * The course editor module runs only on the course page in edit mode (package 2c).
+     */
+    public function test_course_editor_module(): void {
+        global $USER;
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $page = new \moodle_page();
+        $page->set_course($course);
+        $page->set_pagetype('course-view-topics');
+        $page->set_url('/course/view.php', ['id' => $course->id]);
+        $page->force_theme('ltq');
+        $USER->editing = 1;
+        $page->get_renderer('core', null, RENDERER_TARGET_GENERAL)->standard_head_html();
+        $this->assertStringContainsString('theme_ltq/course_editor', $page->requires->get_end_code());
+        $this->assertStringContainsString('theme_ltq/appearance', $page->requires->get_end_code());
+    }
 }

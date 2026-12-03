@@ -65,5 +65,10 @@ foreach (\theme_ltq\local\template_contract::record($options['root']) as $templa
     ksort($data['templates'][$template]);
 }
 ksort($data['templates']);
+foreach (\theme_ltq\local\template_contract::record_checksums($options['root']) as $template => $checksum) {
+    $data['checksums'][$template][$options['label']] = $checksum;
+    ksort($data['checksums'][$template]);
+}
+ksort($data['checksums']);
 file_put_contents($fixture, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
 cli_writeln('Recorded branch ' . $options['label'] . ' in ' . $fixture);

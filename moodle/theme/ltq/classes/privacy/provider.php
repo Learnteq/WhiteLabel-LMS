@@ -18,6 +18,7 @@ namespace theme_ltq\privacy;
 
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\writer;
+use theme_ltq\local\appearance;
 use theme_ltq\local\colour_mode;
 use theme_ltq\local\compat;
 
@@ -44,15 +45,34 @@ class provider implements
      */
     public static function get_metadata(collection $collection): collection {
         $collection->add_user_preference(compat::OWN_COLOUR_PREFERENCE, 'privacy:metadata:preference:colourmode');
+        $collection->add_user_preference(appearance::PREF_FONTSCALE, 'privacy:metadata:preference:fontscale');
+        $collection->add_user_preference(appearance::PREF_READABLEFONT, 'privacy:metadata:preference:readablefont');
+        $collection->add_user_preference(appearance::PREF_MOTION, 'privacy:metadata:preference:motion');
         return $collection;
     }
 
     /**
-     * Export the colour mode preference of the theme.
+     * Export the preferences of the theme: text size, font, motion and the colour mode of the own layer.
      *
      * @param int $userid The user id.
      */
     public static function export_user_preferences(int $userid) {
+        $keys = [
+            appearance::PREF_FONTSCALE => 'fontscale',
+            appearance::PREF_READABLEFONT => 'readablefont',
+            appearance::PREF_MOTION => 'motion',
+        ];
+        foreach ($keys as $preference => $key) {
+            $value = get_user_preferences($preference, null, $userid);
+            if (appearance::is_valid($preference, $value)) {
+                writer::export_user_preference(
+                    'theme_ltq',
+                    $preference,
+                    $value,
+                    get_string('privacy:preference:' . $key, 'theme_ltq', appearance::label($preference, $value))
+                );
+            }
+        }
         $mode = get_user_preferences(compat::OWN_COLOUR_PREFERENCE, null, $userid);
         if (!colour_mode::is_valid($mode)) {
             return;

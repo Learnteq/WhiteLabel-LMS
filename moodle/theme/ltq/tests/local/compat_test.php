@@ -148,6 +148,23 @@ final class compat_test extends \advanced_testcase {
     }
 
     /**
+     * A test override of the core colour mode never calls into the class of the core where it does not exist (5.1 and
+     * 5.2, CI round 1 of 0.3.0): the core mode is only in use when the class exists, on every branch.
+     */
+    public function test_core_colour_mode_needs_the_class(): void {
+        $this->resetAfterTest();
+        compat::override_for_testing(['corecolourmode' => true]);
+        $exists = class_exists('\theme_boost\colour_mode');
+        $expected = $exists && \theme_boost\colour_mode::is_enabled();
+        $this->assertSame($expected, compat::uses_core_colour_mode());
+        $preference = $expected ? \theme_boost\colour_mode::PREFERENCE : compat::OWN_COLOUR_PREFERENCE;
+        $this->assertSame($preference, compat::colour_preference());
+        $this->assertStringContainsString('SameSite=Lax', compat::colour_cookie_attributes());
+        compat::override_for_testing(['corecolourmode' => true, 'corecolourmodeenabled' => true]);
+        $this->assertSame($exists, compat::uses_core_colour_mode());
+    }
+
+    /**
      * User menu links work with both forms of the hook.
      */
     public function test_add_user_menu_link(): void {

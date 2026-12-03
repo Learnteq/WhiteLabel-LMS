@@ -29,6 +29,9 @@
     * The logo carries the configured alternative text (US-E15-001 AK4).
     * From 5.3 the primary navigation is rendered by React (core/primarymoremenu); it is styled through tokens only
       and not overridden (OP-5.FP01). Before 5.3 core/moremenu is included.
+    * The flat primary navigation (US-E02-004, package 2e) needs no change here: the entries come from the hook
+      core\hook\navigation\primary_extend (setting flatprimarynav), and with at most five entries neither
+      core/moremenu nor the React navigation from 5.3 creates a "More" menu.
 
     Context variables: as in the core template (see tests/fixtures/template_contracts.json), plus the renderer
     methods output.ltq_colourmode_toggle, output.ltq_logo_alt and output.ltq_uses_react_navigation.

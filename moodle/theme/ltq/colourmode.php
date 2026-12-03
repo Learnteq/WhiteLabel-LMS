@@ -15,9 +15,10 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Appearance page of the user preferences: choose light, dark or follow the system setting (US-E12-003 AK6).
+ * Appearance page of the user preferences: text size, colour mode, font and motion (US-E01-008, US-E12-003 AK6).
  *
- * Called with mode and sesskey (from the user menu) it stores the choice and returns to the previous page.
+ * Called with mode and sesskey it stores the colour mode and returns to the previous page. The entry Appearance of
+ * the user menu leads here without JavaScript; with JavaScript it opens the dialog of theme_ltq/appearance.
  *
  * @package    theme_ltq
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -26,6 +27,7 @@
 
 require(__DIR__ . '/../../config.php');
 
+use theme_ltq\local\appearance;
 use theme_ltq\local\colour_mode;
 
 require_login(null, false);
@@ -44,14 +46,14 @@ $PAGE->set_pagelayout('admin');
 $PAGE->set_title(get_string('appearance', 'theme_ltq'));
 $PAGE->set_heading(fullname($USER));
 
-if (!colour_mode::is_enabled()) {
-    throw new \moodle_exception('colourmodesdisabled', 'theme_ltq');
-}
 
 $preferencesurl = new moodle_url('/user/preferences.php');
 
 // Choice from the user menu: one click, protected by the session key.
 if ($mode !== '') {
+    if (!colour_mode::is_enabled()) {
+        throw new \moodle_exception('colourmodesdisabled', 'theme_ltq');
+    }
     colour_mode::store_choice($mode);
     redirect(colour_mode::return_url($returnurl, $url));
 }
@@ -60,13 +62,24 @@ $PAGE->navbar->add(get_string('preferences'), $preferencesurl);
 $PAGE->navbar->add(get_string('appearance', 'theme_ltq'), $url);
 
 $form = new \theme_ltq\form\colourmode_form($url);
-$form->set_data(['colourmode' => colour_mode::get_user_mode() ?? \theme_ltq\local\compat::colour_site_default()]);
+$current = appearance::get();
+$form->set_data([
+    'colourmode' => colour_mode::get_user_mode() ?? \theme_ltq\local\compat::colour_site_default(),
+    'fontscale' => $current[appearance::PREF_FONTSCALE],
+    'readablefont' => $current[appearance::PREF_READABLEFONT],
+    'motion' => $current[appearance::PREF_MOTION],
+]);
 
 if ($form->is_cancelled()) {
     redirect($preferencesurl);
 } else if ($data = $form->get_data()) {
-    colour_mode::set_user_mode($data->colourmode);
-    redirect($url, get_string('colourmodesaved', 'theme_ltq'), null, \core\output\notification::NOTIFY_SUCCESS);
+    if (colour_mode::is_enabled()) {
+        colour_mode::set_user_mode($data->colourmode);
+    }
+    appearance::set(appearance::PREF_FONTSCALE, $data->fontscale);
+    appearance::set(appearance::PREF_READABLEFONT, $data->readablefont);
+    appearance::set(appearance::PREF_MOTION, $data->motion);
+    redirect($url, get_string('appearance:saved', 'theme_ltq'), null, \core\output\notification::NOTIFY_SUCCESS);
 }
 
 echo $OUTPUT->header();

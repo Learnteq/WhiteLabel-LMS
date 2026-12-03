@@ -16,6 +16,7 @@
 
 namespace theme_ltq\local;
 
+use core\hook\navigation\primary_extend;
 use core\hook\output\before_html_attributes;
 use core\hook\output\before_standard_head_html_generation;
 use core_user\hook\after_login_completed;
@@ -30,7 +31,7 @@ use core_user\hook\extend_user_menu;
  */
 final class hook_callbacks {
     /**
-     * Render the colour mode on the html element (own layer).
+     * Render the personal appearance (text size, font, motion) and the colour mode (own layer) on the html element.
      *
      * When the core colour mode is in use (5.3, switched on), the core listener of Boost sets the same attributes
      * from the core preference instead.
@@ -38,7 +39,13 @@ final class hook_callbacks {
      * @param before_html_attributes $hook The hook.
      */
     public static function before_html_attributes(before_html_attributes $hook): void {
-        if (compat::uses_core_colour_mode() || !colour_mode::applies_to_page() || !colour_mode::is_enabled()) {
+        if (!colour_mode::applies_to_page()) {
+            return;
+        }
+        foreach (appearance::html_attributes() as $name => $value) {
+            $hook->add_attribute($name, $value);
+        }
+        if (compat::uses_core_colour_mode() || !colour_mode::is_enabled()) {
             return;
         }
         $mode = colour_mode::get_current_mode();
@@ -68,29 +75,21 @@ final class hook_callbacks {
     }
 
     /**
-     * Add the colour mode choice to the user menu (US-E12-003 AK6): light, dark and follow the system.
+     * Add the entry "Appearance" to the user menu (US-E01-008 AK1, US-E12-003 AK6).
+     *
+     * Without JavaScript it leads to the page Appearance; with JavaScript the module theme_ltq/appearance opens a
+     * dialog with text size, colour mode, font and motion, each changed with one click. Guests see no entry.
      *
      * @param extend_user_menu $hook The hook.
      */
     public static function extend_user_menu(extend_user_menu $hook): void {
         global $PAGE;
-        if (!colour_mode::applies_to_page() || !colour_mode::is_enabled() || !colour_mode::can_store_preference()) {
+        if (!colour_mode::applies_to_page() || !colour_mode::can_store_preference()) {
             return;
         }
-        $current = colour_mode::get_user_mode() ?? compat::colour_site_default();
         $return = $PAGE->has_set_url() ? $PAGE->url->out_as_local_url(false) : '/my/';
-        foreach (colour_mode::MODES as $mode) {
-            $url = new \moodle_url('/theme/ltq/colourmode.php', [
-                'mode' => $mode,
-                'sesskey' => sesskey(),
-                'returnurl' => $return,
-            ]);
-            $label = get_string('colourmode:' . $mode, 'theme_ltq');
-            $title = $mode === $current
-                ? get_string('usermenuitemselected', 'theme_ltq', $label)
-                : get_string('usermenuitem', 'theme_ltq', $label);
-            compat::add_user_menu_link($hook, $url, $title);
-        }
+        $url = new \moodle_url('/theme/ltq/colourmode.php', ['returnurl' => $return]);
+        compat::add_user_menu_link($hook, $url, get_string('appearance', 'theme_ltq'));
     }
 
     /**
@@ -105,5 +104,22 @@ final class hook_callbacks {
             return;
         }
         colour_mode::adopt_browser_mode((int) $USER->id);
+    }
+
+    /**
+     * Flat primary navigation (US-E02-004 AK1, package 2e).
+     *
+     * For people who are logged in: one entry "Start" for the home page of the person (Dashboard or site home), "My
+     * courses", "Calendar", "Messages" (when messaging is on) and "Help" (theme setting helpurl, else the documentation
+     * of the site), Site administration only for people who may see it. The custom menu items of the core stay. With
+     * the setting flatprimarynav switched off or on other themes the navigation of the core stays unchanged.
+     *
+     * @param primary_extend $hook The hook.
+     */
+    public static function primary_extend(primary_extend $hook): void {
+        if (!colour_mode::applies_to_page() || !primary_navigation::is_enabled()) {
+            return;
+        }
+        primary_navigation::flatten($hook->get_primaryview());
     }
 }

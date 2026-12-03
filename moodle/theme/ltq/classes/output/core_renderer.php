@@ -18,6 +18,8 @@ namespace theme_ltq\output;
 
 use theme_ltq\api\palette;
 use theme_ltq\hook\slot_content;
+use theme_ltq\local\assign_progress;
+use theme_ltq\local\assign_status;
 use theme_ltq\local\colour_mode;
 use theme_ltq\local\compat;
 use theme_ltq\local\course_header;
@@ -82,7 +84,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
 
     /**
      * Initialise the modules for skip links, the mobile navigation and wide tables once per page (US-E02-009 AK1,
-     * US-E02-004, US-E04-001 AK4).
+     * US-E02-004, US-E04-001 AK4), the appearance dialog for people who are logged in (US-E01-008) and the course
+     * editor of the theme in edit mode (package 2c).
      */
     protected function ltq_init_a11y_js(): void {
         if ($this->a11yjs) {
@@ -91,6 +94,15 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $this->a11yjs = true;
         $this->page->requires->js_call_amd('theme_ltq/navigation', 'init');
         $this->page->requires->js_call_amd('theme_ltq/table_region', 'init');
+        if (colour_mode::can_store_preference()) {
+            $this->page->requires->js_call_amd('theme_ltq/appearance', 'init', [
+                colour_mode::is_enabled(),
+                (new \moodle_url('/theme/ltq/colourmode.php'))->out(false),
+            ]);
+        }
+        if (str_starts_with($this->page->pagetype, 'course-view-') && $this->page->user_is_editing()) {
+            $this->page->requires->js_call_amd('theme_ltq/course_editor', 'init');
+        }
     }
 
     /**
@@ -373,11 +385,18 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * MFA, stay unchanged) the slot "login" surrounds the output of the core: the content of the slot is placed around
      * {@see slot_content::CORE_MARKER}, where the login form of the core appears unchanged; without the marker the
      * content of the slot comes first. Without content in the slot the core output stays unchanged.
+     * On the main page of an assignment the grading progress (people who grade) and the submission status
+     * (learners) come first, above the output of the core (packages 2a and 2b, decision on OP-7.T12).
      *
      * @return string HTML fragment.
      */
     public function main_content() {
         $main = parent::main_content();
+        $assign = $this->ltq_assign_areas();
+        $opening = '<div role="main">';
+        if ($assign !== '' && str_starts_with($main, $opening)) {
+            return $opening . $assign . substr($main, strlen($opening));
+        }
         $slotname = match ($this->page->pagelayout) {
             'frontpage' => slot_content::FRONTPAGE,
             'login' => $this->page->pagetype === 'login-index' ? slot_content::LOGIN : null,
@@ -406,6 +425,45 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $slot = str_replace(slot_content::CORE_MARKER, '', $slot);
         $wrapped = \html_writer::div($slot, 'ltq-slot ltq-slot-' . $slotname, ['data-ltq-slot' => $slotname]);
         return $opening . $wrapped . $core . $closing;
+    }
+
+    /**
+     * Grading progress and submission status on the main page of an assignment (US-E06-009, US-E06-017).
+     *
+     * A failure must not break the page of the core: any error, also an \Error or a TypeError of the API of
+     * mod_assign in another branch, is reported as debugging message and nothing is added (QA-TH0.3.0-008).
+     *
+     * @return string HTML, or an empty string.
+     */
+    public function ltq_assign_areas(): string {
+        if (!assign_progress::is_assign_view($this->page)) {
+            return '';
+        }
+        $html = '';
+        try {
+            foreach ($this->ltq_assign_exporters() as $template => $exporter) {
+                $context = $exporter($this->page);
+                if ($context !== null) {
+                    $html .= $this->render_from_template($template, $context);
+                }
+            }
+        } catch (\Throwable $e) {
+            debugging('The areas of the assignment could not be shown: ' . $e->getMessage(), DEBUG_DEVELOPER);
+            return '';
+        }
+        return $html;
+    }
+
+    /**
+     * Areas of the main page of an assignment: template name and the callable that exports its context.
+     *
+     * @return array Callables taking the page and returning the context or null, keyed by template name.
+     */
+    public function ltq_assign_exporters(): array {
+        return [
+            'theme_ltq/assign_grading_progress' => [assign_progress::class, 'export'],
+            'theme_ltq/assign_submission_status' => [assign_status::class, 'export'],
+        ];
     }
 
     /**

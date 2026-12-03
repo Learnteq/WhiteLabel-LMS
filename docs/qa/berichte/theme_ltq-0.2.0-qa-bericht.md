@@ -1,13 +1,13 @@
 # QA-Bericht theme_ltq 0.2.0
 
-- Release: `theme_ltq` 0.2.0 (Version 2026121300, MATURITY_ALPHA, `requires` 2025100600, `supported` [501, 503], Abhängigkeit `theme_boost`) · Art: Inkrement 15, Schritt 3b (Theme-Overrides, Paket 1), kein Release · Datum: 2026-12-03
+- Release: `theme_ltq` 0.2.0 (Version 2026121300, MATURITY_ALPHA, `requires` 2025100600, `supported` [501, 503], Abhängigkeit `theme_boost`) · Art: Inkrement 15, Schritt 3b (Theme-Overrides, Paket 1), kein Release · Datum: 2026-12-03 · Merge erfolgt: PR 18, 100 von 100 CI-Prüfungen nach 3 CI-Runden, Commit bc6c72e
 - Umfang: `moodle/theme/ltq` (Overrides nach 02: T15 `core_courseformat/local/content/cm/completion`, T16 `core_courseformat/local/content/cm/availability`, T17 `core_course/activity_navigation`, T07 `core/skip_links`, T19 `block_myoverview/view-cards`, ab 5.3 `core_courseformat/local/linearnavigation/footer_content` als Ergänzung zu T17 (Runde 2), geändert T11 `core/full_header`; Renderer-Methoden im vorhandenen `core_renderer`; Partials `_course.scss`, `_responsive.scss`; AMD-Module `navigation`, `table_region`, `course_header`; Vertragsdaten 501, 502, 503), README von `block_ltqnext` (Übergangshinweis), CI-Workflow (Zusatz-Plugins `blocks/ltqnext local/ltqconsole` für die PostgreSQL-Einträge von `theme/ltq`), Phase 7, Register offener Punkte; Stories US-E03-001, US-E03-002, US-E03-003, US-E03-007, US-E03-009, US-E02-003, US-E02-009, US-E04-001, US-E04-002
 - Testumgebung: Moodle 5.3.1 (Build 20261112), PHP 8.3.6, PostgreSQL 17, PHPUnit 11.5, Behat ohne JavaScript (kein lokaler WebDriver), phpcs moodle-extra, Abgleich der PHPDoc-Zeilen mit den Signaturen über ein Hilfsskript, ESLint und Stylelint mit der Kern-Konfiguration, Playwright mit Chromium und axe-core 4.13.0 (Kern 5.3) und 4.10.3 (Kern 5.1) mit den Tags aus `behat_accessibility`, Entwicklungs-Site auf `localhost:8053` mit allen Plugins der Suite; Kern-Templates der Zweige aus `origin/MOODLE_501_STABLE` (cd8c1924d5f), `origin/MOODLE_502_STABLE` (1ba79d27395) und `origin/MOODLE_503_STABLE` (5fdb0b5b1ab)
 - Verantwortlich: Entwicklung (Runde 1, Reparatur und Nachtest Runde 2), zwei unabhängige Reviews (Review S: Clean Core, Kompatibilität, Sicherheit und Leistung; Review F: Funktion, Barrierefreiheit, Design und Doku), CI-Matrix (OP-7.V01), Produktleitung (Freigabe, Risikoakzeptanz, Entscheidung OP-7.V13)
 
 ## 1 Zusammenfassung
 
-Freigabe: nein (Inkrement, kein Release). Merge-Bedingung: grüne CI (OP-7.V01, ersetzt OP-7.T10). Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 1 (QA-TH0.2.0-010, Entscheidung der Produktleitung, OP-7.V13). Abweichungen von Abnahmekriterien: US-E03-007 AK1 Wortlaut (OP-7.T11, niedrig); US-E02-009 AK2 Titelmuster „Seite | Kurs | Website“, Moodle setzt „Kurs: Kursname | Website“ bzw. „Kurs: Aktivität | Website“ (Kernverhalten, OP-7.V14, niedrig, QA-TH0.2.0-012); zurückgestellt US-E04-001 AK3 (LCP, nur in der CI messbar, OP-7.V03).
+Freigabe: nein (Inkrement, kein Release). Merge erfolgt mit PR 18 nach grüner CI (OP-7.V01 erledigt, 100 von 100 CI-Prüfungen nach 3 CI-Runden, Commit bc6c72e). Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 1 (QA-TH0.2.0-010, Entscheidung der Produktleitung, OP-7.V13). Abweichungen von Abnahmekriterien: US-E03-007 AK1 Wortlaut (OP-7.T11, niedrig); US-E02-009 AK2 Titelmuster „Seite | Kurs | Website“, Moodle setzt „Kurs: Kursname | Website“ bzw. „Kurs: Aktivität | Website“ (Kernverhalten, OP-7.V14, niedrig, QA-TH0.2.0-012); zurückgestellt US-E04-001 AK3 (LCP, nur in der CI messbar, OP-7.V03).
 
 - Runde 1 (Entwicklung, 2026-12-03): Umsetzung von Paket 1 (33 PT) und Erstlauf aller lokalen Prüfungen, ohne offene Befunde. Während der Entwicklung behobene Punkte sind in Abschnitt 4 als Entwicklungsbefunde ohne Schwere festgehalten (E-01 bis E-10).
 - Runde 2 (Reviews und Reparatur, 2026-12-03): zwei unabhängige Reviews mit 19 Befunden (Review S 9, Review F 10, dazu die Messmethode des CSS-Budgets aus der Zusammenfassung von Review S); das Duplikat zu den Schaltern (S-001 und F-002) ist zusammengeführt, die Messmethode als eigener Befund geführt: QA-TH0.2.0-001 bis -019, 3 mittel, 16 niedrig. 17 behoben, jeweils mit Regressionstest bzw. Nachtest; QA-TH0.2.0-010 (Abhängigkeit zu `local_ltqconsole`) als Entscheidung und QA-TH0.2.0-012 (Titelmuster) als AK-Abweichung im Register.
@@ -23,6 +23,7 @@ Kennzahlen Runde 2: PHPUnit `theme_ltq` 348 Tests, 3138 Assertions (Runde 1: 337
 | End-to-End | Behat ohne JavaScript; Dry-Run; JavaScript-Szenarien nur in der CI; Playwright auf der Entwicklungs-Site | grün | Runde 2: Behat 23 Szenarien, 239 Schritte (Runde 1: 231); Dry-Run 43 Szenarien, 504 Schritte, 0 undefiniert (Runde 1: 40, 463); Playwright siehe 2.1 | lokal |
 | Performance | Budgets, Abfragen | grün | Runde 2 mit dokumentierter Messmethode (README, Budgets): Theme-CSS zusätzlich zu Boost 13,8 KB gzip -9 des kompilierten Stylesheets (Budget 60 KB; die 9,8 KB aus Runde 1 waren anders gemessen, QA-TH0.2.0-019), Kompilierzeit etwa 3,4 s wie Boost; JavaScript initial 5,9 KB gzip (Budget 40 KB), `course_header` 1,2 KB; Abfragen laut Review S unabhängig von der Zahl der Aktivitäten (Kurs-Header kalt 21, warm 5; Aktivitätsnavigation 3; Kursfarben 0); LCP nicht gemessen (US-E04-001 AK3 zurückgestellt, OP-7.V03) | lokal |
 | Sicherheit | Review des Codes, Ausgaben escaped | grün | Namen mit `format_string()` und Escaping im Template, Gründe der Voraussetzungen über `\core_availability\info::format_info()` des Kerns; keine neue Speicherung, Präferenz des Kerns | lokal |
+| CI | Matrix von PR 18 (alle Einträge der Suite, `theme/ltq` mit sechs Einträgen) | grün | 100 von 100 Prüfungen nach 3 CI-Runden (deacb6e, 133da4f, bc6c72e), siehe Abschnitt 5 | GitHub Actions, PR 18 |
 | Statische Prüfung | phpcs moodle-extra, PHPDoc-Abgleich, ESLint, Stylelint, HTML der Beispielkontexte, `amd/build` | grün | Runde 2: phpcs 0 Fehler, 0 Warnungen; 352 Funktionen des Plugins gegen die Signaturen ohne Abweichung (Array-Schreibweise `Typ[]` für `array`); ESLint ohne Befund; Stylelint ohne Befund; 13 Templates mit Beispielkontext gerendert, wohlgeformt; `amd/build` mit `grunt amd` erzeugt, `sourcesContent` gleich den Quellen | lokal |
 
 ### 2.1 Playwright auf der Entwicklungs-Site
@@ -83,7 +84,7 @@ Werte: die ersten acht Zeichen der MD5-Summe. Kern-APIs in allen drei Zweigen ge
 
 ## 3 Release-Tore Q-REL-01 bis Q-REL-11
 
-Nicht bewertet: Inkrement, kein Release. Für die Tore der Barrierefreiheit liegen die Nachweise aus Abschnitt 2.1 vor; die JavaScript-Szenarien laufen in der CI (OP-7.V01).
+Nicht bewertet: Inkrement, kein Release. Für die Tore der Barrierefreiheit liegen die Nachweise aus Abschnitt 2.1 vor; die JavaScript-Szenarien sind in der CI von PR 18 grün gelaufen (OP-7.V01 erledigt).
 
 ## 4 Befunde
 
@@ -123,7 +124,10 @@ Nicht bewertet: Inkrement, kein Release. Für die Tore der Barrierefreiheit lieg
 
 - Runde 1 (2026-12-03): Entwicklung und Erstlauf (PHPUnit, Regression aller Suiten einzeln, Behat ohne JavaScript, Dry-Run, phpcs, PHPDoc-Abgleich, ESLint, Stylelint, Beispielkontexte, Vertragsaufzeichnung 501 bis 503, Playwright mit axe 4.13.0 und 4.10.3), ohne offene Befunde.
 - Runde 2 (2026-12-03): zwei unabhängige Reviews mit 19 Befunden, zusammengeführt zu QA-TH0.2.0-001 bis -019 (3 mittel, 16 niedrig); 17 behoben, QA-TH0.2.0-010 als Entscheidung (OP-7.V13) und QA-TH0.2.0-012 als AK-Abweichung (OP-7.V14) im Register. Nachtest vollständig: PHPUnit `theme_ltq` und jede Regressions-Suite einzeln, Behat ohne JavaScript und Dry-Run, phpcs, PHPDoc-Abgleich, ESLint mit `grunt amd`, Stylelint, Beispielkontexte, Vertragsaufzeichnung 501 bis 503, Playwright mit axe 4.13.0 und 4.10.3 in drei Varianten und zwei Breiten (204 Läufe), gezielte Nachweise je Befund, 12 Screenshots, `docs/tools/check_all.py`, Suche nach Gedankenstrichen und Namen von Assistenzsystemen. Entwicklungs-Site danach wieder mit Boost, Testdaten entfernt.
-- CI-Lauf: ausstehend (OP-7.V01, ersetzt OP-7.T10); Merge erst nach grüner CI.
+- CI-Runde 1 (Commit deacb6e): Verfügbarkeitsfeld `.availabilityinfo` im Dunkelmodus von Boost 5.1 und 5.2 mit dem statischen `$gray-200` aus `course.scss` (Kontrast 1,06:1, axe `color-contrast` in `course_page_accessibility.feature`, dunkel). Fix: Regel in `_boost-dark.scss` mit `--ltq-color-surface-sunken` und `--ltq-color-text-default`.
+- CI-Runde 2 (Commit 133da4f): Kurskarten unter „Meine Kurse“ in 5.1 und 5.2 im Dunkelmodus: `span.categoryname` 1,03:1 und `.progress-text` 3,45:1, statische Grautöne aus `blocks.scss` (`.block .block-cards`). Fix: Regel in `_boost-dark.scss` mit Text-Tokens.
+- CI-Runde 3 (Commit bc6c72e): 100 von 100 grün nach einem Neustart von `tool_ltqapidocs` 5.3 PostgreSQL (Node.js-Installation des Runners fehlgeschlagen, ohne Bezug zu `theme_ltq`). OP-7.V01 erledigt, gemergt mit PR 18.
+- Lehre für Paket 2: Jede Kern-Fläche, die in 5.1 und 5.2 statische SCSS-Farben nutzt, braucht eine Regel in `_boost-dark.scss`; das Kern-SCSS ist je Zweig zu prüfen (lokal läuft nur 5.3, wo der Kern-Farbmodus diese Flächen selbst abdeckt). Umgesetzt in Inkrement 16 (`theme_ltq` 0.3.0) für Aktivitätsauswahl und Kurseditor.
 
 ## 6 Risikoakzeptanzen
 
@@ -134,6 +138,6 @@ Nicht bewertet: Inkrement, kein Release. Für die Tore der Barrierefreiheit lieg
 
 ## 7 Freigabe
 
-Keine Freigabe: Inkrement 15, kein Release. Reviews, Reparatur und Nachtest (Runde 2) sind abgeschlossen; Merge erst nach grüner CI (OP-7.V01). Zurückgestellte Pakete (77 PT) als nächste Pakete im Register (OP-7.V02 bis OP-7.V12), siehe CHANGES.md 0.2.0.
+Keine Freigabe: Inkrement 15, kein Release. Reviews, Reparatur und Nachtest (Runde 2) sind abgeschlossen; Merge erfolgt (PR 18, 100 von 100 CI-Prüfungen nach 3 CI-Runden, Commit bc6c72e, OP-7.V01 erledigt). Zurückgestellte Pakete (77 PT) als nächste Pakete im Register (OP-7.V02 bis OP-7.V12), siehe CHANGES.md 0.2.0.
 
 Offene Punkte: OP-7.T11 bis OP-7.T14 und OP-7.V01 bis OP-7.V14 im [Register offener Punkte](../../offene-punkte/README.md); OP-7.T10 ist durch OP-7.V01 ersetzt.

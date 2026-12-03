@@ -38,6 +38,10 @@ $callbacks = [
         'callback' => [\theme_ltq\local\hook_callbacks::class, 'extend_user_menu'],
     ],
     [
+        'hook' => \core\hook\navigation\primary_extend::class,
+        'callback' => [\theme_ltq\local\hook_callbacks::class, 'primary_extend'],
+    ],
+    [
         'hook' => \core_user\hook\after_login_completed::class,
         'callback' => [\theme_ltq\local\hook_callbacks::class, 'after_login_completed'],
     ],

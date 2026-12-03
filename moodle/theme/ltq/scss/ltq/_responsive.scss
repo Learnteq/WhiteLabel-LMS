@@ -179,7 +179,99 @@ body .tox:not(.tox-tinymce-inline) .tox-menubar {
     overflow-x: auto;
 }
 
+/* A container with overflow is the scroll container of sticky descendants. The grading table of mod_assign keeps its
+   header row sticky with top: $navbar-height (in 5.1 to 5.3); inside the region of the theme that offset moved the
+   header row 60 px down over the first submission and its action menu (CI round 1 of 0.3.0). The region only scrolls
+   horizontally, so the header row is not sticky there, as for the grader report. */
+.ltq-table-region thead tr,
+.path-mod-assign .gradingtable .ltq-table-region thead tr,
+.path-mod-assign .gradingtable [data-ltq-table-region] thead tr {
+    position: static;
+}
+
 [data-ltq-table-region="set"]:focus-visible {
     outline: var(--ltq-border-focus-width) solid var(--ltq-color-focus-ring);
     outline-offset: 2px;
+}
+
+/* Participants and notification preferences at 320 px (theme_ltq 0.3.0, package 2f, OP-7.V03; US-E04-001 AK1,
+   US-E04-002 AK1). The letters of the initials filter get the minimum target size and wrap; the hidden tooltip of the
+   notification preferences (white-space: nowrap, absolute) no longer widens the page while it is hidden. */
+.initialbar .page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--ltq-size-target-min);
+    min-block-size: var(--ltq-size-target-min);
+}
+
+.initialbar .pagination {
+    flex-wrap: wrap;
+    row-gap: var(--ltq-space-3xs);
+}
+
+/* Bootstrap overlaps neighbouring page links by the border width; without the overlap each letter keeps 24 px. */
+.initialbar .page-item:not(:first-child) .page-link {
+    margin-inline-start: 0;
+}
+
+#page-course-view-participants #region-main .userlist form > div,
+#page-course-view-participants #region-main [data-region="unified-filters"] .filter-group,
+#page-course-view-participants #region-main .d-flex.flex-wrap {
+    flex-wrap: wrap;
+    gap: var(--ltq-space-xs);
+}
+
+#page-course-view-participants #region-main .form-select {
+    max-inline-size: 100%;
+}
+
+/* "With selected users..." below the table: the select keeps the width of its longest option (322 px); its start
+   margin is a utility class of the core. */
+#page-course-view-participants #region-main .userlist .buttons .d-flex {
+    max-inline-size: 100%;
+}
+
+#page-course-view-participants #region-main #formactionid {
+    max-inline-size: calc(100% - var(--ltq-space-xs));
+}
+
+.hover-tooltip-container:not(:hover):not(:focus-within) .hover-tooltip {
+    display: none;
+}
+
+@media (max-width: 575.98px) {
+    .hover-tooltip-container .hover-tooltip {
+        max-inline-size: calc(100vw - 2 * var(--ltq-space-md));
+        white-space: normal;
+    }
+}
+
+/* Buttons and texts of the dashboard blocks (sorting and filter menus of the timeline and the course overview, dates
+   and the action of an event in the timeline) keep their text on one line or indented in the core; with 150 % text
+   size at 320 px they widened the page (package 2d, US-E01-008 AK1). They wrap now. */
+@media (max-width: 575.98px) {
+    .block .dropdown-toggle,
+    .block_myoverview .dropdown-toggle {
+        max-inline-size: 100%;
+        white-space: normal;
+        text-align: start;
+    }
+
+    .block_timeline .event-name-container small,
+    .block_timeline small.mb-0 {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .block .timeline-action-button,
+    .block .event-action {
+        flex-wrap: wrap;
+        max-inline-size: 100%;
+    }
+
+    /* Boost indents the action of an event by 5.55em, which grows with the text size. */
+    .block_timeline .event-action {
+        padding-inline-start: 0;
+    }
 }
