@@ -109,7 +109,7 @@ final class hook_callbacks_test extends \advanced_testcase {
         $this->assertStringContainsString('/theme/ltq/js/colourmode-boot.js', $head->get_output());
         $menu = new \core_user\hook\extend_user_menu();
         hook_callbacks::extend_user_menu($menu);
-        $this->assertCount(3, compat::user_menu_takes_items() ? $menu->get_menu_items() : $menu->get_navitems());
+        $this->assertCount(1, compat::user_menu_takes_items() ? $menu->get_menu_items() : $menu->get_navitems());
     }
 
     /**
@@ -159,27 +159,43 @@ final class hook_callbacks_test extends \advanced_testcase {
     }
 
     /**
-     * The user menu offers light, dark and follow the system, the chosen one marked (AK6).
+     * The user menu offers one entry "Appearance" that leads to the page Appearance (US-E01-008 AK1, US-E12-003 AK6).
      */
     public function test_user_menu_items(): void {
         global $PAGE;
         compat::override_for_testing(['corecolourmode' => false]);
         $user = $this->getDataGenerator()->create_user();
         $this->setUser($user);
-        set_user_preference(compat::OWN_COLOUR_PREFERENCE, 'dark');
         $hook = new \core_user\hook\extend_user_menu();
         hook_callbacks::extend_user_menu($hook);
         $items = compat::user_menu_takes_items() ? $hook->get_menu_items() : $hook->get_navitems();
-        $this->assertCount(3, $items);
-        $selected = get_string('usermenuitemselected', 'theme_ltq', get_string('colourmode:dark', 'theme_ltq'));
-        $titles = [];
-        foreach ($items as $item) {
-            $exported = compat::user_menu_takes_items() ? (object) $item->export_for_template($PAGE->get_renderer('core')) : $item;
-            $titles[] = $exported->title;
-            $this->assertStringContainsString('/theme/ltq/colourmode.php', (string) $exported->url);
-            $this->assertStringContainsString('sesskey=', (string) $exported->url);
+        $this->assertCount(1, $items);
+        $item = reset($items);
+        $exported = compat::user_menu_takes_items() ? (object) $item->export_for_template($PAGE->get_renderer('core')) : $item;
+        $this->assertSame(get_string('appearance', 'theme_ltq'), $exported->title);
+        $this->assertStringContainsString('/theme/ltq/colourmode.php', (string) $exported->url);
+        $this->assertStringNotContainsString('sesskey=', (string) $exported->url);
+    }
+
+    /**
+     * The personal appearance is rendered on the html element, also when the core colour mode is in use.
+     */
+    public function test_appearance_attributes(): void {
+        global $PAGE;
+        $user = $this->getDataGenerator()->create_user();
+        $this->setUser($user);
+        appearance::set(appearance::PREF_FONTSCALE, '150');
+        appearance::set(appearance::PREF_READABLEFONT, '1');
+        appearance::set(appearance::PREF_MOTION, 'reduce');
+        foreach ([false, true] as $core) {
+            compat::override_for_testing(['corecolourmode' => $core]);
+            $hook = new before_html_attributes($PAGE->get_renderer('core'));
+            hook_callbacks::before_html_attributes($hook);
+            $attributes = $hook->get_attributes();
+            $this->assertSame('150', $attributes['data-ltq-fontscale']);
+            $this->assertSame('readable', $attributes['data-ltq-font']);
+            $this->assertSame('reduce', $attributes['data-ltq-motion']);
         }
-        $this->assertContains($selected, $titles);
     }
 
     /**

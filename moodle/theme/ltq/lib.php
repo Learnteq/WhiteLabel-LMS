@@ -90,12 +90,13 @@ function theme_ltq_pluginfile($course, $cm, $context, $filearea, $args, $forcedo
  * User preferences of the theme.
  *
  * theme_ltq_colourmode is the colour mode of the theme's own layer (Moodle 5.1 and 5.2). From 5.3 the core
- * preference theme_boost_colourmode is used instead.
+ * preference theme_boost_colourmode is used instead. Text size, font and motion are the personal appearance
+ * (\theme_ltq\local\appearance).
  *
  * @return array[]
  */
 function theme_ltq_user_preferences(): array {
-    return [
+    return \theme_ltq\local\appearance::user_preferences() + [
         \theme_ltq\local\compat::OWN_COLOUR_PREFERENCE => [
             'type' => PARAM_ALPHA,
             'null' => NULL_NOT_ALLOWED,
@@ -107,7 +108,8 @@ function theme_ltq_user_preferences(): array {
 }
 
 /**
- * Add the appearance page (colour mode) to the preferences of the current user (US-E12-003 AK6).
+ * Add the appearance page (text size, colour mode, font, motion) to the preferences of the current user
+ * (US-E12-003 AK6, US-E01-008).
  *
  * @param navigation_node $navigation The user settings node.
  * @param stdClass $user The user.
@@ -119,7 +121,7 @@ function theme_ltq_extend_navigation_user_settings($navigation, $user, $usercont
     global $USER;
     if (
         empty($navigation) || (int) $user->id !== (int) $USER->id || isguestuser()
-            || !\theme_ltq\local\colour_mode::applies_to_page() || !\theme_ltq\local\colour_mode::is_enabled()
+            || !\theme_ltq\local\colour_mode::applies_to_page()
     ) {
         return;
     }

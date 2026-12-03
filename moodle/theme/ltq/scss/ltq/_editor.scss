@@ -1,0 +1,124 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+// Course editor (theme_ltq 0.3.0, package 2c): activity chooser with one line of description per tile
+// (US-E05-003 AK2), titles edited in place with the error at the field (US-E05-004 AK3), drag handle, drop line and
+// "Move" of the core with target sizes and visible focus (US-E05-005). Badge "Hidden from students" from tokens.
+// Only logical properties. The fixed colours of the activity chooser in Boost 5.1 and 5.2 are bound in
+// _boost-dark.scss; the hover and selected colours below apply on all branches (5.3 uses fixed grey and the light
+// primary background as well).
+//
+// @package    theme_ltq
+// @copyright  2026 Learnteq UG (haftungsbeschränkt)
+// @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+/* Activity chooser (override core_courseformat/local/activitychooser/item). */
+.modchoosercontent .ltq-chooser-description {
+    overflow: hidden;
+    margin-block-start: var(--ltq-space-3xs);
+    color: var(--ltq-color-text-muted);
+    font-size: var(--ltq-font-size-small);
+    line-height: var(--ltq-font-line-height-body);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* The single line of description must not widen the grid columns of the chooser. Only the text column may
+   shrink; the icon keeps its size, so it never covers the name (QA-TH0.3.0-003). */
+.modchoosercontent .optionscontainer .option,
+.modchoosercontent [data-region="chooser-option-info-container"],
+.modchoosercontent [data-region="chooser-option-info-container"] > div:not(.optionicon) {
+    min-inline-size: 0;
+}
+
+.modchoosercontent [data-region="chooser-option-info-container"] > .optionicon {
+    flex-shrink: 0;
+}
+
+.modchoosercontent .ltq-chooser-description:empty {
+    display: none;
+}
+
+.modchoosercontent .optionscontainer .option .optionaction,
+.modchoosernav .nav-link {
+    min-inline-size: var(--ltq-size-target-min);
+    min-block-size: var(--ltq-size-target-min);
+}
+
+.modchoosercontent .optionscontainer .option:not(.selected):hover {
+    background-color: var(--ltq-color-surface-hover);
+}
+
+.modchoosercontent .optionscontainer .option.selected {
+    border-color: var(--ltq-color-border-selected);
+    background-color: var(--ltq-color-surface-selected);
+}
+
+.modchoosercontent .optionscontainer .option:focus-visible {
+    outline: var(--ltq-border-focus-width) solid var(--ltq-color-focus-ring);
+    outline-offset: var(--ltq-border-focus-offset);
+}
+
+/* Titles edited in place: the error of the theme stays at the field. */
+.inplaceeditable .ltq-inplace-error {
+    display: block;
+    margin-block-end: var(--ltq-space-3xs);
+    color: var(--ltq-color-feedback-danger-text);
+    font-size: var(--ltq-font-size-small);
+    font-weight: var(--ltq-font-weight-medium);
+}
+
+.inplaceeditable input[aria-invalid="true"] {
+    border-color: var(--ltq-color-field-invalid);
+}
+
+/* Edit controls of the course page: pencil, eye, drag handle and the action menu. */
+.editing .inplaceeditable .quickediticon,
+.editing .inplaceeditable [data-inplaceeditablelink],
+.editing .course-content .dragicon,
+.editing .course-content [data-drag-type] .dragicon,
+.editing .course-content .action-menu .dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--ltq-size-target-min);
+    min-block-size: var(--ltq-size-target-min);
+}
+
+.editing .course-content .dragicon:focus-visible,
+.editing .course-content [data-inplaceeditablelink]:focus-visible {
+    outline: var(--ltq-border-focus-width) solid var(--ltq-color-focus-ring);
+    outline-offset: var(--ltq-border-focus-offset);
+}
+
+/* Drop line while dragging. */
+.editing .course-content .drop-up,
+.editing .course-content .drop-down {
+    border-color: var(--ltq-color-border-selected);
+}
+
+/* Badge "Hidden from students" (core_courseformat/local/content/cm/visibility). */
+.editing .course-content .badge.bg-secondary,
+.course-content .activity-item .badge.bg-secondary {
+    background-color: var(--ltq-badge-neutral-bg);
+    color: var(--ltq-badge-neutral-fg);
+}
+
+/* Dialog "Move" of the core (core_courseformat/local/content/movecm and movesection). */
+.modal .collapse-list-item,
+.modal [data-for="cmlink"],
+.modal [data-for="sectionlink"] {
+    min-block-size: var(--ltq-size-target-min);
+}

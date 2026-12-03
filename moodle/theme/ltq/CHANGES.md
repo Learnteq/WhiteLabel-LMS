@@ -1,5 +1,53 @@
 # Änderungen theme_ltq
 
+## 0.3.0 (2026-12-03, Alpha)
+
+Inkrement 16: Theme-Overrides der Phase 2, Paket 2 (08 Schritt 3b): `neu:theme_bewertungsansicht` (2a), `neu:theme_abgabestatus` (2b, Entscheidung zu OP-7.T12), `neu:theme_kurseditor` (2c), `neu:theme_wl_darstellungsmenue` (2d), Rest `neu:theme_overrides_kurs_dashboard` (2e) und Theme-Anteil von Rest `neu:theme_responsive` (2f), zusammen 35 PT.
+
+### Neu
+
+- Bewertungsfortschritt (US-E06-009 AK1, Paket 2a): Personen mit `mod/assign:grade` sehen auf der Hauptseite der Aufgabe über der Zusammenfassung des Kerns „x von y bewertet, z verspätet, n ohne Abgabe“ als Text und Balken, mit Links auf die Bewertungstabelle mit den Kernfiltern (`status=requiregrading`, `graded`, `notsubmitted`). Zählung nach den Filtern des Kerns, „verspätet“ nach der Frist der Person (Override und Verlängerung). Klasse `local/assign_progress.php`, Template `theme_ltq/assign_grading_progress`.
+- Bewertungsansicht (US-E06-001 AK2, AK3): Override T23 `mod_assign/grading_actions` mit „Speichern und nächste“ als erster Primäraktion nach dem Formular, „Benachrichtigen“ nach den Knöpfen; ab 1200 x 700 px Dokument und Bewertung nebeneinander, getrennt scrollend; feste Farben des Kerns (Filter-Popover, Umschalter, Linien, Ziehleiste) an Tokens gebunden; Links im Kopf unterstrichen (axe 4.10.3 `link-in-text-block`).
+- Abgabestatus (US-E06-017 AK1 bis AK4, Paket 2b): Region „<Aktivität>: <Status>“ über der Statustabelle des Kerns für Lernende mit Entwurf, Abgabe, Frist abgelaufen, Wiederöffnung und Bewertung, Datum und Uhrzeit der Abgabe in Sprache und Zeitzone der Person, Dateinamen, nächster Schritt und „Jetzt einreichen“ (48 px, GET auf die Bestätigung des Kerns). Kein Renderer-Override von `mod_assign`: Ausgabe über `core_renderer::main_content()` (Entscheidung zu OP-7.T12, Ergänzung in 02 Abschnitt 3.4). Klasse `local/assign_status.php`, Template `theme_ltq/assign_submission_status`.
+- Kurseditor (US-E05-003 AK2, US-E05-004 AK3, US-E05-005 AK1, Paket 2c): Override T24 `core_courseformat/local/activitychooser/item` mit einer Zeile Beschreibung je Kachel; Modul `theme_ltq/course_editor`: Titel bleibt nach einem Fehler beim Speichern mit der Eingabe offen, Fehler am Feld und in einer höflichen Live-Region; Ansage der neuen Position nach Ziehen oder „Verschieben nach“ und des Fehlschlags; Aktivitätslisten im Dialog „Verschieben nach“ mit Rolle `group`. Partial `_editor.scss` (Zielgrößen 24 px, Hover und Auswahl der Kacheln, Badge „Verborgen“).
+- Darstellung (US-E01-008 AK1 bis AK3, US-E18-008 AK1, US-E12-004 AK1, Paket 2d): Eintrag „Darstellung“ im Benutzermenü statt der drei Farbmodus-Einträge; mit JavaScript nicht modaler Dialog (Template `theme_ltq/appearance_menu`, Modul `theme_ltq/appearance`) mit Schriftgröße 100/125/150 %, Farbmodus, Schrift (Atkinson Hyperlegible) und Bewegung, je 1 Klick ohne Neuladen; Seite „Darstellung“ mit denselben Feldern. Neue Nutzerpräferenzen `theme_ltq_fontscale`, `theme_ltq_readablefont`, `theme_ltq_motion` (Privacy Provider), Attribute am `html`-Element, Tokens in `_base.scss` und `_motion.scss`, Dialog in `_appearance.scss`.
+- Primärnavigation (US-E02-004 AK1, AK3, Paket 2e): Hook `primary_extend` mit „Start“, „Meine Kurse“, „Kalender“, „Mitteilungen“, „Hilfe“, Website-Administration nur für Berechtigte; Einstellungen `flatprimarynav` (Standard an) und `helpurl`; `aria-current="page"` für den aktiven Eintrag der Seite (Modul `navigation`).
+- Responsive (OP-7.V03, Paket 2f): Teilnehmende mit Initialen ohne Überlappung (24 px) und Auswahl unter der Tabelle auf Bildschirmbreite, versteckter Tooltip der Benachrichtigungseinstellungen ohne Breitenbeitrag; Dashboard-Blöcke (Zeitleiste, Kursübersicht) brechen bei 150 % und 320 px um.
+
+### Geändert
+
+- Vertrag: `OVERRIDES` mit T23 und T24, `USED_PARTIALS` mit Bewertungsansicht (`grading_app`, `grading_panel`, `grading_navigation`, `review_panel`), Einreichungsweg (`user_submission_actionmenu`), Aktivitätsauswahl (`activitychooser`, `modchoosercontainer`, `tabcontent`, `search`, `favourites`, `help`), Dialogen „Verschieben nach“ (`movecm`, `movesection`), `cm/visibility`, `core/inplace_editable`, `core/user_menu`, `core/moremenu` und `theme_boost/primary-drawer-mobile`; neu `CHECKSUM_OVERRIDES` mit Prüfsumme je Zweig für T23 und T24. Verträge 501, 502 und 503 neu aufgezeichnet, bisherige Sätze unverändert.
+- `_boost-dark.scss` (5.1, 5.2): Tabs der Aktivitätsauswahl (statische Textfarbe des Kerns), verborgene und verwaiste Abschnitte, Ziel „Hierher verschieben“ und Abschlusslink im Bearbeitungsmodus an Tokens gebunden.
+- Benutzermenü: ein Eintrag „Darstellung“ statt „Farbmodus: Hell / Dunkel / Systemeinstellung folgen“; Behat `colour_mode.feature` entsprechend umgestellt. Strings `usermenuitem` und `usermenuitemselected` entfernt.
+- Version 2026121400, Release 0.3.0; `requires` und `supported` unverändert.
+
+### Korrekturen aus den Reviews (QA-Bericht 0.3.0, Runde 2)
+
+- Bewertungsfortschritt: „bewertet“ folgt der Bedingung des Kernfilters `graded` (Bewertung neuer als die letzte Abgabe, unabhängig vom Status), ein bewerteter Entwurf und eine Bewertung ohne Abgabe zählen mit; Zahl am Link und Zeilen der gefilterten Tabelle stimmen überein (QA-TH0.3.0-001).
+- Bewertungsfortschritt: Fristen aller Personen mit fester Zahl von Abfragen (Overrides der Aufgabe, Gruppenmitgliedschaften und relative Kursdaten je einmal), keine Abfragen mehr je Person (QA-TH0.3.0-002).
+- Aktivitätsauswahl: Das Symbol einer Kachel schrumpft nicht mehr und überdeckt den Namen nicht (QA-TH0.3.0-003).
+- Kurseditor: Nur Titel von Abschnitten und Aktivitäten werden nach einem Fehler wieder geöffnet; öffnet sich das Feld nicht innerhalb von 2 s, erscheint die Meldung des Kerns (QA-TH0.3.0-005). Die Beobachtung der Dialoge läuft höchstens einmal je Bildaufbau und nur in Dialogen des Kerns (QA-TH0.3.0-006).
+- Abgabestatus: Aktivitätsname nur einmal escaped (QA-TH0.3.0-007); Datum mit führender Null (TT.MM.JJJJ, QA-TH0.3.0-012); Überschrift h2 unter dem h1 der Aktivität, Entwurf im Ton Warnung (QA-TH0.3.0-013).
+- Renderer: Fehler der Statusbereiche (`\Throwable`, auch `TypeError` aus einer anderen API von `mod_assign`) werden als Debugging-Meldung berichtet, die Seite des Kerns bleibt (QA-TH0.3.0-008).
+- Behat: Schritte zu Schaltflächen auf den eigenen Bereich eingeschränkt (QA-TH0.3.0-009); Primärnavigation mit „Meine Kurse“, höchstens fünf Einträgen und ohne „Mehr“-Menü (QA-TH0.3.0-015).
+- CI: Die MariaDB-Einträge von `theme/ltq` laufen mit `local/ltqconsole` wie im Auftrag; `version.php` bleibt ohne harte Abhängigkeit (QA-TH0.3.0-010, OP-7.V13).
+- Darstellung: Option „Systemeinstellung folgen“ für Bewegung (QA-TH0.3.0-011); der Dialog steht im DOM direkt nach dem Benutzermenü, Escape schließt ihn auch nach dem Verlassen (QA-TH0.3.0-014).
+- Hilfe: Eintrag nur mit `helpurl` oder einer bewusst gesetzten Dokumentation der Website, nicht mehr mit `https://docs.moodle.org` (QA-TH0.3.0-016).
+- Upstream-Vermerke: T24 mit den richtigen Unterschieden je Zweig (QA-TH0.3.0-017), T01 mit dem Bezug zu US-E02-004 (QA-TH0.3.0-019).
+- PHPUnit für die Eingangsbestätigung des Kerns nach dem Einreichen (QA-TH0.3.0-020).
+
+### Tests
+
+- PHPUnit: `assign_progress_test`, `assign_status_test`, `appearance_test`, `primary_navigation_test`, `package2_styles_test`, Erweiterungen in `hook_callbacks_test`, `core_renderer_test`, `provider_test` und `template_contract_test` (Prüfsummen, Pfade für `mod_assign`).
+- Behat ohne JavaScript: `assign.feature`, `appearance.feature`, `primary_navigation.feature`; mit JavaScript und axe (CI): `package2_accessibility.feature`.
+
+### Zurückgestellt (je eigenes Inkrement)
+
+- US-E06-017 AK1 auf Kursseite und Fristenübersicht (mit `block_ltqnext`, OP-7.V04), Filter „verspätet“ (Kern, OP-7.V15), Wortlaut der Kern-Statustabelle (Preset, OP-7.V16), US-E06-010 (R2).
+- US-E02-002 AK1 bis AK3 (Fristen und Dashboard, `block_timeline` ab 5.3 React, Dashboard-Layout R2), T12 `core/activity_header`, T13 `section`, T14 Aktivitätskarte.
+- US-E04-001 AK3 LCP (`neu:wl_a11y_ci`), US-E12-004 AK2 und AK3.
+- R1.5: `neu:theme_kommunikation_overrides` (OP-7.V09), `neu:theme_fortschritt` (OP-7.V05), `neu:theme_lernpfad` (OP-7.V10), `neu:theme_appstil` (OP-7.V11), `neu:theme_diagramme_a11y` (OP-7.V12).
+
 ## 0.2.0 (2026-12-03, Alpha)
 
 Inkrement 15: Theme-Overrides der Phase 2, Paket 1 (08 Schritt 3b): Teile von `neu:theme_overrides_kurs_dashboard` und `neu:theme_responsive`, zusammen 33 PT.

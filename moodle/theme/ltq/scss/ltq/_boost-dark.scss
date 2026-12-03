@@ -278,3 +278,39 @@
 [data-bs-theme="dark"] .block .block-cards .progress-text {
     color: var(--ltq-color-text-muted);
 }
+
+/* Activity chooser (theme_ltq 0.3.0, package 2c): Boost 5.1 and 5.2 compile the tabs with the static body colour
+   ($body-color for links and the active pill, modchooser.scss), the hover of tiles and tabs with $gray-100 and the
+   selected tile with $primary-light-background; on the dark dialog the tabs were dark on dark. */
+[data-bs-theme="dark"] .modchoosernav {
+    --bs-nav-pills-link-active-bg: var(--ltq-color-text-default);
+    --bs-nav-pills-link-active-color: var(--ltq-color-surface-page);
+}
+
+[data-bs-theme="dark"] .modchoosernav .nav-link {
+    --bs-nav-link-color: var(--ltq-color-text-default);
+    --bs-nav-link-hover-color: var(--ltq-color-text-default);
+}
+
+[data-bs-theme="dark"] .modchoosernav .nav-link:not(.active):hover {
+    background-color: var(--ltq-color-surface-hover);
+}
+
+/* Course editor (package 2c): hidden and orphaned sections ($gray-100), the target of "Move here" ($gray-800) and the
+   completion link of activities ($gray-700, hover $gray-200) are static in course.scss of Boost 5.1 and 5.2. */
+[data-bs-theme="dark"] .course-content .section.hidden .section-item,
+[data-bs-theme="dark"] .course-content .section.orphaned .section-item {
+    background-color: var(--ltq-color-surface-sunken);
+}
+
+[data-bs-theme="dark"] .section li.movehere a {
+    border-color: var(--ltq-color-border-strong);
+}
+
+[data-bs-theme="dark"] .course-content .editcompletion a {
+    color: var(--ltq-color-text-muted);
+}
+
+[data-bs-theme="dark"] .course-content .editcompletion a:hover {
+    background-color: var(--ltq-color-surface-hover);
+}

@@ -113,3 +113,22 @@ mark,
         outline-color: Highlight;
     }
 }
+
+/* Personal appearance (theme_ltq 0.3.0, package 2d, US-E01-008, US-E18-008 AK1): text size, easier to read font
+   and reduced motion, chosen in the dialog or on the page Appearance and rendered as attributes of the html element
+   by the hook before_html_attributes. The text size scales the root font size, so all sizes in rem follow. */
+:root[data-ltq-fontscale="125"] {
+    font-size: 125%;
+}
+
+:root[data-ltq-fontscale="150"] {
+    font-size: 150%;
+}
+
+:root[data-ltq-font="readable"] {
+    --ltq-font-family-body: var(--ltq-g-font-family-readable);
+    --ltq-font-family-heading: var(--ltq-g-font-family-readable);
+    --bs-body-font-family: var(--ltq-g-font-family-readable);
+    --bs-font-sans-serif: var(--ltq-g-font-family-readable);
+}
+

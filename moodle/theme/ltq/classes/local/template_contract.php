@@ -47,6 +47,8 @@ final class template_contract {
         'block_myoverview/view-cards' => 'templates/block_myoverview/view-cards.mustache',
         'core_courseformat/local/linearnavigation/footer_content' =>
             'templates/core_courseformat/local/linearnavigation/footer_content.mustache',
+        'mod_assign/grading_actions' => 'templates/mod_assign/grading_actions.mustache',
+        'core_courseformat/local/activitychooser/item' => 'templates/core_courseformat/local/activitychooser/item.mustache',
     ];
 
     /**
@@ -72,6 +74,10 @@ final class template_contract {
      * below the web root. They are watched like the overridden templates, so a change of the core around an override
      * is noticed; they may be missing on a branch (core_courseformat/local/content/cm/restricted exists from 5.2).
      * block_myoverview/progress-bar is replaced by a copy in the override of block_myoverview/view-cards.
+     * From 0.3.0 also the templates that the styles and modules of packages 2a to 2e build on: the grader of
+     * mod_assign (SCSS on its data-region attributes), the way to submit of mod_assign (target of "Submit now"), the
+     * activity chooser, the dialogs "Move", the badge "Hidden from students", titles edited in place (module
+     * theme_ltq/course_editor), the user menu (entry "Appearance") and the primary navigation (hook primary_extend).
      */
     public const USED_PARTIALS = [
         'core_course/completion_manual' => 'course/templates/completion_manual.mustache',
@@ -79,6 +85,37 @@ final class template_contract {
         'core_courseformat/local/content/cm/restricted' => 'course/format/templates/local/content/cm/restricted.mustache',
         'core_course/coursecards' => 'course/templates/coursecards.mustache',
         'block_myoverview/progress-bar' => 'blocks/myoverview/templates/progress-bar.mustache',
+        'mod_assign/grading_app' => 'mod/assign/templates/grading_app.mustache',
+        'mod_assign/grading_panel' => 'mod/assign/templates/grading_panel.mustache',
+        'mod_assign/grading_navigation' => 'mod/assign/templates/grading_navigation.mustache',
+        'mod_assign/review_panel' => 'mod/assign/templates/review_panel.mustache',
+        'mod_assign/user_submission_actionmenu' => 'mod/assign/templates/user_submission_actionmenu.mustache',
+        'core_courseformat/activitychooser' => 'course/format/templates/activitychooser.mustache',
+        'core_courseformat/local/activitychooser/modchoosercontainer' =>
+            'course/format/templates/local/activitychooser/modchoosercontainer.mustache',
+        'core_courseformat/local/activitychooser/tabcontent' =>
+            'course/format/templates/local/activitychooser/tabcontent.mustache',
+        'core_courseformat/local/activitychooser/search' => 'course/format/templates/local/activitychooser/search.mustache',
+        'core_courseformat/local/activitychooser/favourites' =>
+            'course/format/templates/local/activitychooser/favourites.mustache',
+        'core_courseformat/local/activitychooser/help' => 'course/format/templates/local/activitychooser/help.mustache',
+        'core_courseformat/local/content/movecm' => 'course/format/templates/local/content/movecm.mustache',
+        'core_courseformat/local/content/movesection' => 'course/format/templates/local/content/movesection.mustache',
+        'core_courseformat/local/content/cm/visibility' => 'course/format/templates/local/content/cm/visibility.mustache',
+        'core/inplace_editable' => 'lib/templates/inplace_editable.mustache',
+        'core/user_menu' => 'lib/templates/user_menu.mustache',
+        'core/moremenu' => 'lib/templates/moremenu.mustache',
+        'theme_boost/primary-drawer-mobile' => 'theme/boost/templates/primary-drawer-mobile.mustache',
+    ];
+
+    /**
+     * @var string[] Overrides that copy their core template almost completely. Besides the context variables, the
+     * checksum (SHA-1) of the core template is recorded per branch, so any change of the core, also of classes,
+     * attributes or JavaScript, is noticed (packages 2a and 2c).
+     */
+    public const CHECKSUM_OVERRIDES = [
+        'mod_assign/grading_actions',
+        'core_courseformat/local/activitychooser/item',
     ];
 
     /** @var array<string, string> Directories of core subsystems below the web root, where they differ from lib. */
@@ -186,6 +223,30 @@ final class template_contract {
         foreach (self::watched() as $template) {
             $file = self::core_file($template, $root);
             $records[$template] = is_readable($file) ? self::extract(file_get_contents($file)) : [];
+        }
+        return $records;
+    }
+
+    /**
+     * Checksum of a core template file.
+     *
+     * @param string $file File.
+     * @return string SHA-1 of the content, or an empty string when the file is missing.
+     */
+    public static function checksum(string $file): string {
+        return is_readable($file) ? sha1(file_get_contents($file)) : '';
+    }
+
+    /**
+     * Record the checksums of the overrides in CHECKSUM_OVERRIDES from a core code base.
+     *
+     * @param string $root Root of the web code (public directory) of that branch.
+     * @return array Template => checksum.
+     */
+    public static function record_checksums(string $root): array {
+        $records = [];
+        foreach (self::CHECKSUM_OVERRIDES as $template) {
+            $records[$template] = self::checksum(self::core_file($template, $root));
         }
         return $records;
     }

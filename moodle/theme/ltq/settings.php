@@ -122,6 +122,23 @@ if ($ADMIN->fulltree) {
     }
     $settings->add($page);
 
+    // Level 2: navigation (US-E02-004 AK1).
+    $page = new admin_settingpage('theme_ltq_navigation', get_string('settingsnavigation', 'theme_ltq'));
+    $page->add(new admin_setting_configcheckbox(
+        'theme_ltq/flatprimarynav',
+        get_string('flatprimarynav', 'theme_ltq'),
+        get_string('flatprimarynav_desc', 'theme_ltq'),
+        1
+    ));
+    $page->add(new admin_setting_configtext(
+        'theme_ltq/helpurl',
+        get_string('helpurl', 'theme_ltq'),
+        get_string('helpurl_desc', 'theme_ltq'),
+        '',
+        PARAM_URL
+    ));
+    $settings->add($page);
+
     // Level 4: additional SCSS for experts, only with the capability (US-E12-015).
     if (has_capability('theme/ltq:editexpertscss', context_system::instance())) {
         $page = new admin_settingpage('theme_ltq_advanced', get_string('settingsadvanced', 'theme_ltq'));

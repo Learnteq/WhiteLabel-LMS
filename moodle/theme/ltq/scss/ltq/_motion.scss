@@ -33,3 +33,15 @@
         scroll-behavior: auto !important; /* stylelint-disable-line declaration-no-important */
     }
 }
+
+/* Personal choice "Reduce motion" (package 2d, US-E12-004 AK1): the same durations as for the system setting. The two
+   :not() with ids raise the specificity above the rules of Boost and the core without !important. */
+:root[data-ltq-motion="reduce"]:not(#ltq-motion-a):not(#ltq-motion-b) *,
+:root[data-ltq-motion="reduce"]:not(#ltq-motion-a):not(#ltq-motion-b) *::before,
+:root[data-ltq-motion="reduce"]:not(#ltq-motion-a):not(#ltq-motion-b) *::after {
+    animation-duration: 0.01s; /* stylelint-disable-line time-min-milliseconds */
+    animation-iteration-count: 1;
+    transition-duration: 0.01s; /* stylelint-disable-line time-min-milliseconds */
+    scroll-behavior: auto;
+}
+

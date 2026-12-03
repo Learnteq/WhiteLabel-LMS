@@ -236,5 +236,47 @@ final class template_contract_test extends \advanced_testcase {
         );
         $this->assertSame('/x/theme/boost/templates/navbar.mustache', template_contract::core_file('theme_boost/navbar', '/x'));
         $this->assertSame('/x/lib/templates/skip_links.mustache', template_contract::core_file('core/skip_links', '/x'));
+        $this->assertSame(
+            '/x/mod/assign/templates/grading_actions.mustache',
+            template_contract::core_file('mod_assign/grading_actions', '/x')
+        );
+        $this->assertSame(
+            '/x/course/format/templates/local/activitychooser/item.mustache',
+            template_contract::core_file('core_courseformat/local/activitychooser/item', '/x')
+        );
+        $this->assertSame(
+            \core_component::get_component_directory('mod_assign') . '/templates/grading_actions.mustache',
+            template_contract::core_file('mod_assign/grading_actions')
+        );
+    }
+
+    /**
+     * Overrides that copy their core template are watched by checksum: the core template of the running site matches
+     * the recorded checksum of one branch, the same branch as the contracts (AK-P2a-6, AK-P2c-6).
+     */
+    public function test_checksums(): void {
+        $fixture = self::fixture();
+        $branches = null;
+        foreach (template_contract::watched() as $template) {
+            $matches = self::matching_branches($template);
+            $branches = $branches === null ? $matches : array_values(array_intersect($branches, $matches));
+        }
+        foreach (template_contract::CHECKSUM_OVERRIDES as $template) {
+            $this->assertArrayHasKey($template, template_contract::OVERRIDES);
+            $recorded = $fixture['checksums'][$template] ?? [];
+            $this->assertSame(
+                array_map('strval', array_keys($fixture['templates'][$template])),
+                array_map('strval', array_keys($recorded))
+            );
+            $current = template_contract::checksum(template_contract::core_file($template));
+            $matching = array_map('strval', array_keys($recorded, $current, true));
+            $this->assertNotEmpty($matching, "Core template {$template} has changed; review the override and record it again.");
+            $this->assertNotEmpty(array_intersect($matching, $branches), $template);
+        }
+        // Grading actions: 5.1 and 5.2 are the same, 5.3 differs; the chooser item differs on every branch.
+        $actions = $fixture['checksums']['mod_assign/grading_actions'];
+        $this->assertSame($actions['501'], $actions['502']);
+        $this->assertNotSame($actions['502'], $actions['503']);
+        $this->assertCount(3, array_unique($fixture['checksums']['core_courseformat/local/activitychooser/item']));
     }
 }

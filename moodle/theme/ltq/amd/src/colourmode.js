@@ -136,3 +136,15 @@ export const init = (preference, cookieattributes, canstore) => {
     darkQuery().addEventListener('change', sync);
     sync();
 };
+
+/**
+ * Apply and store a colour mode chosen elsewhere on the page, for example in the appearance dialog.
+ *
+ * @param {String} mode light, dark or auto.
+ */
+export const setMode = (mode) => {
+    if (!config || !Object.values(MODES).includes(mode)) {
+        return;
+    }
+    apply(mode);
+};

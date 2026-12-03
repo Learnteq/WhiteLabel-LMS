@@ -19,6 +19,7 @@ namespace theme_ltq\privacy;
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\writer;
 use core_privacy\tests\provider_testcase;
+use theme_ltq\local\appearance;
 use theme_ltq\local\compat;
 
 /**
@@ -31,14 +32,43 @@ use theme_ltq\local\compat;
 #[\PHPUnit\Framework\Attributes\CoversClass(provider::class)]
 final class provider_test extends provider_testcase {
     /**
-     * The colour mode preference is described.
+     * The colour mode and the appearance preferences are described.
      */
     public function test_get_metadata(): void {
         $collection = provider::get_metadata(new collection('theme_ltq'));
         $items = $collection->get_collection();
-        $this->assertCount(1, $items);
-        $this->assertSame(compat::OWN_COLOUR_PREFERENCE, $items[0]->get_name());
+        $this->assertCount(4, $items);
+        $names = array_map(fn($item) => $item->get_name(), $items);
+        $this->assertSame(
+            [compat::OWN_COLOUR_PREFERENCE, appearance::PREF_FONTSCALE, appearance::PREF_READABLEFONT, appearance::PREF_MOTION],
+            $names
+        );
         $this->assertSame('privacy:metadata:preference:colourmode', $items[0]->get_summary());
+    }
+
+    /**
+     * The appearance preferences are exported with readable values (US-E01-008 AK3).
+     */
+    public function test_export_appearance(): void {
+        $this->resetAfterTest();
+        $user = $this->getDataGenerator()->create_user();
+        appearance::set(appearance::PREF_FONTSCALE, '125', (int) $user->id);
+        appearance::set(appearance::PREF_READABLEFONT, '1', (int) $user->id);
+        appearance::set(appearance::PREF_MOTION, 'reduce', (int) $user->id);
+
+        provider::export_user_preferences((int) $user->id);
+        $prefs = writer::with_context(\context_system::instance())->get_user_preferences('theme_ltq');
+        $this->assertSame('125', $prefs->{appearance::PREF_FONTSCALE}->value);
+        $this->assertSame(
+            get_string('privacy:preference:fontscale', 'theme_ltq', '125'),
+            $prefs->{appearance::PREF_FONTSCALE}->description
+        );
+        $this->assertSame('1', $prefs->{appearance::PREF_READABLEFONT}->value);
+        $this->assertSame('reduce', $prefs->{appearance::PREF_MOTION}->value);
+        $this->assertSame(
+            get_string('privacy:preference:motion', 'theme_ltq', get_string('appearance:motion:reduce', 'theme_ltq')),
+            $prefs->{appearance::PREF_MOTION}->description
+        );
     }
 
     /**
