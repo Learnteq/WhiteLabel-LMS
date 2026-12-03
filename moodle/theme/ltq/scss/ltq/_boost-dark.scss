@@ -267,3 +267,14 @@
     background-color: var(--ltq-color-surface-sunken);
     color: var(--ltq-color-text-default);
 }
+
+/* Course cards of "My courses" and the dashboard: Boost 5.1 and 5.2 compile category name, links and progress text with
+   static greys (blocks.scss, .block .block-cards), which stay dark on the dark card. */
+[data-bs-theme="dark"] .block .block-cards span.categoryname,
+[data-bs-theme="dark"] .block .block-cards .btn-link {
+    color: var(--ltq-color-text-default);
+}
+
+[data-bs-theme="dark"] .block .block-cards .progress-text {
+    color: var(--ltq-color-text-muted);
+}
