@@ -49,11 +49,11 @@ jobs:
           - { plugin: local/ltqconsole, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb }
           - { plugin: local/ltqconsole, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql }
           - { plugin: local/ltqconsole, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb }
-          - { plugin: theme/ltq, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql }
+          - { plugin: theme/ltq, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "blocks/ltqnext local/ltqconsole" }
           - { plugin: theme/ltq, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb }
-          - { plugin: theme/ltq, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql }
+          - { plugin: theme/ltq, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "blocks/ltqnext local/ltqconsole" }
           - { plugin: theme/ltq, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb }
-          - { plugin: theme/ltq, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql }
+          - { plugin: theme/ltq, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "blocks/ltqnext local/ltqconsole" }
           - { plugin: theme/ltq, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb }
           - { plugin: local/ltqbuilder, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "theme/ltq local/ltqconsole" }
           - { plugin: local/ltqbuilder, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb }
@@ -181,6 +181,10 @@ jobs:
           echo "NVM_DIR=$HOME/.nvm" >> $GITHUB_ENV
 
       - name: Zusatz-Plugins bereitstellen
+        # theme/ltq hängt von keinem Suite-Plugin ab (local_ltqconsole und block_ltqnext sind weich). Auf PostgreSQL
+        # kommen blocks/ltqnext und dessen harte Abhängigkeit local/ltqconsole dazu, damit der Kurs-Header mit Fortschritt
+        # und „Weiter lernen“ (US-E03-001) geprüft wird; auf MariaDB nicht (Nachweis: Kurs-Header wie Boost, die Szenarien
+        # und Tests mit Kurs-Header werden dort übersprungen).
         # local/ltqbuilder, admin/tool/ltqpresets und admin/tool/ltqmetrics laufen auf PostgreSQL mit theme_ltq und
         # local_ltqconsole (Hell und Dunkel mit theme_ltq, Theme-Abschnitt der Presets, Flag-Metrik), auf MariaDB allein
         # (Nachweis: ohne harte Abhängigkeit installierbar, Metriken ohne Konsole).

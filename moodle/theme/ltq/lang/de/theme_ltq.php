@@ -24,6 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['activitynav:locked'] = 'Nächste Aktivität gesperrt:';
+$string['activitynav:next'] = 'Weiter:';
+$string['activitynav:previous'] = 'Zurück:';
 $string['appearance'] = 'Darstellung';
 $string['brandcolour'] = 'Markenfarbe';
 $string['brandcolour_desc'] = 'Hauptfarbe Ihrer Organisation als #rrggbb. Das Theme leitet daraus eine vollständige Tonleiter ab und prüft alle Text- und Bedienelementfarben in Hell und Dunkel gegen WCAG 2.2 AA (4,5:1 für Text, 3:1 für Bedienelemente). Erreicht eine Farbe diese Werte nicht, wird sie auf die nächste konforme Stufe verschoben; beide Werte werden angezeigt. Leer lassen für die Standardfarbe.';
@@ -51,6 +54,11 @@ $string['corecolourmode'] = 'Farbmodi von Moodle';
 $string['corecolourmode_desc'] = 'Diese Moodle-Version bringt eigene Farbmodi mit. Das Theme nutzt sie, damit es nur einen Farbmodus und eine Präferenz gibt. Farbmodi schalten Sie in den <a href="{$a}">Boost-Einstellungen</a> (Reiter Erweiterte Einstellungen) ein oder aus und wählen dort den Standardmodus.';
 $string['corecolourmodeoff'] = 'Farbmodi von Moodle sind ausgeschaltet';
 $string['corecolourmodeoff_desc'] = 'Diese Moodle-Version bringt eigene Farbmodi mit, sie sind aber ausgeschaltet. Das Theme nutzt deshalb seine eigene Farbmodus-Schicht mit den Einstellungen auf dieser Seite. Um den Farbmodus an Moodle zu übergeben, schalten Sie die Farbmodi in den <a href="{$a}">Boost-Einstellungen</a> (Reiter Erweiterte Einstellungen) ein; bereits gewählte Präferenzen werden übernommen.';
+$string['courseheader:continue'] = 'Weiter lernen';
+$string['courseheader:count'] = '{$a->completed} von {$a->total} Aktivitäten abgeschlossen';
+$string['courseheader:percent'] = '{$a} %';
+$string['courseheader:progress'] = 'Kursfortschritt:';
+$string['courseheader:start'] = 'Kurs starten';
 $string['customscss'] = 'Zusätzliches SCSS';
 $string['customscss_desc'] = 'SCSS, das nach dem Theme eingefügt wird. Es wird vor dem Speichern geprüft: zuerst für sich, dann zusammen mit dem ganzen Theme in einem Staging-Lauf. Code mit Fehlern wird nicht gespeichert und nie live geschaltet; das zuletzt gültige CSS bleibt aktiv. Nutzen Sie die Tokens (var(--ltq-...)) statt fester Farben.';
 $string['customscssinvalid'] = 'Das SCSS wurde nicht gespeichert, weil es einen Fehler enthält. Das zuletzt gültige CSS bleibt aktiv. Details: {$a}';
@@ -66,6 +74,7 @@ $string['fontfamily'] = 'Schrift';
 $string['fontfamily_desc'] = 'Schrift für Text und Überschriften. Alle Schriften werden von dieser Website ausgeliefert; es wird kein externer Schriftdienst genutzt.';
 $string['headertoggle'] = 'Farbmodus-Umschalter in der Kopfleiste';
 $string['headertoggle_desc'] = 'Zeigt in der Kopfleiste und auf der Login-Seite eine Schaltfläche, die mit einem Klick zwischen hellem und dunklem Modus wechselt. Ist sie ausgeblendet, können Personen den Farbmodus weiterhin im Benutzermenü und in ihren Einstellungen wählen.';
+$string['locked'] = 'Gesperrt';
 $string['logo'] = 'Logo';
 $string['logo_desc'] = 'SVG oder PNG, angezeigt in der Kopfleiste und auf der Login-Seite. Aus SVG-Dateien werden Skripte und externe Verweise entfernt.';
 $string['logoalt'] = 'Alternativtext des Logos';
@@ -80,6 +89,8 @@ $string['settingsadvanced'] = 'Erweitert';
 $string['settingsbasics'] = 'Grundlagen';
 $string['settingsbasics_desc'] = 'Logo, Markenfarbe und Schrift. Änderungen gelten für alle Seiten, die Login-Seite und beide Farbmodi.';
 $string['settingscolourmode'] = 'Farbmodus';
+$string['tableregion'] = 'Scrollbare Tabelle: {$a}';
+$string['tableregion:default'] = 'Scrollbare Tabelle';
 $string['tokenerror'] = 'Fehler in den Design-Tokens.';
 $string['tokenfileinvalid'] = 'Die Token-Datei {$a} kann nicht gelesen werden.';
 $string['usermenuitem'] = 'Farbmodus: {$a}';

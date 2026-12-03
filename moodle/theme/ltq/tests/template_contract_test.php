@@ -90,13 +90,14 @@ final class template_contract_test extends \advanced_testcase {
     /**
      * The core template exists and matches a recorded branch.
      *
-     * Overridden templates must exist; replaced partials may be missing where they are recorded as missing.
+     * Overridden templates must exist, except overrides of templates that exist only from a later branch; replaced
+     * partials may be missing where they are recorded as missing.
      *
      * @param string $template Watched template.
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('watched_provider')]
     public function test_core_template_matches_contract(string $template): void {
-        if (isset(template_contract::OVERRIDES[$template])) {
+        if (isset(template_contract::OVERRIDES[$template]) && !template_contract::may_be_missing($template)) {
             $file = template_contract::core_file($template);
             $this->assertFileExists($file, "Core template {$template} is missing; the override {$template} must be reviewed.");
         }
@@ -189,5 +190,51 @@ final class template_contract_test extends \advanced_testcase {
             ['.', '>core/x', 'a', 'b.c'],
             template_contract::extract("{{! {{ignored}} }}{{#a}}{{{.}}}{{/a}}{{> core/x }}{{b.c}}{{#str}}k, c{{/str}}")
         );
+        $this->assertSame(
+            ['$block', '$core/y', '<core/z', 'v'],
+            template_contract::extract("{{< core/z }}{{\$block}}{{v}}{{/block}}{{\$ core/y }}{{/ core/y }}{{/ core/z }}")
+        );
+    }
+
+    /**
+     * Every override names its core template, the branches and the reason (upstream note), and keeps the licence
+     * before the example context, as the template linter of the CI requires.
+     *
+     * @param string $template Overridden template.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('override_provider')]
+    public function test_override_has_upstream_note(string $template): void {
+        $source = file_get_contents(dirname(__DIR__) . '/' . template_contract::OVERRIDES[$template]);
+        $this->assertStringContainsString('@template ' . $template, $source);
+        $this->assertMatchesRegularExpression('~Upstream: public/\S+\.mustache, MOODLE_50[123]_STABLE~', $source);
+        $this->assertMatchesRegularExpression('~\n\s*Reason: \S~', $source);
+        $copyright = strpos($source, '@copyright  2026 Learnteq UG (haftungsbeschränkt)');
+        $license = strpos($source, '@license');
+        $example = strpos($source, 'Example context (json):');
+        $this->assertNotFalse($copyright);
+        $this->assertNotFalse($example);
+        $this->assertLessThan($example, $copyright);
+        $this->assertLessThan($example, $license);
+    }
+
+    /**
+     * Templates around an override may be missing on a branch where they are recorded as missing.
+     */
+    public function test_may_be_missing(): void {
+        $this->assertTrue(template_contract::may_be_missing('core_courseformat/local/content/cm/restricted'));
+        $this->assertTrue(template_contract::may_be_missing('core/login_panel'));
+        $this->assertFalse(template_contract::may_be_missing('core/full_header'));
+        $this->assertTrue(template_contract::may_be_missing('core_courseformat/local/linearnavigation/footer_content'));
+        $this->assertFalse(template_contract::may_be_missing('core_course/activity_navigation'));
+        $this->assertSame(
+            '/x/course/format/templates/local/content/cm/completion.mustache',
+            template_contract::core_file('core_courseformat/local/content/cm/completion', '/x')
+        );
+        $this->assertSame(
+            '/x/blocks/myoverview/templates/view-cards.mustache',
+            template_contract::core_file('block_myoverview/view-cards', '/x')
+        );
+        $this->assertSame('/x/theme/boost/templates/navbar.mustache', template_contract::core_file('theme_boost/navbar', '/x'));
+        $this->assertSame('/x/lib/templates/skip_links.mustache', template_contract::core_file('core/skip_links', '/x'));
     }
 }

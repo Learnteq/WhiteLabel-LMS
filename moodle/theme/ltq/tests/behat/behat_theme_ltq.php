@@ -75,4 +75,40 @@ class behat_theme_ltq extends behat_base {
             );
         }
     }
+
+    /**
+     * Skip the scenario when block_ltqnext, the source of the course header, is not installed (soft dependency).
+     *
+     * @Given /^the ltq course header source is available$/
+     */
+    public function the_ltq_course_header_source_is_available(): void {
+        if (!class_exists('\block_ltqnext\local\store')) {
+            throw new \Moodle\BehatExtension\Exception\SkippedException('block_ltqnext is not installed.');
+        }
+    }
+
+    /**
+     * Check the target size of an element: its box is at least the given number of pixels wide and high (JavaScript
+     * only, US-E03-009 AK3, US-E04-002 AK3).
+     *
+     * @Then /^the "(?P<element>(?:[^"]|\\")*)" "(?P<selector>[^"]*)" should be at least (?P<size>\d+) pixels wide and high$/
+     * @param string $element Element.
+     * @param string $selectortype Selector type.
+     * @param string $size Minimum width and height in pixels.
+     */
+    public function the_element_should_be_at_least_pixels_wide_and_high(string $element, string $selectortype, string $size): void {
+        $this->require_javascript();
+        $node = $this->get_selected_node($selectortype, $element);
+        $xpath = json_encode($node->getXpath());
+        $script = "return (function() { const node = document.evaluate({$xpath}, document, null, " .
+            "XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue; const box = node.getBoundingClientRect(); " .
+            "return [box.width, box.height]; })();";
+        [$width, $height] = $this->evaluate_script($script);
+        if ($width < (int) $size || $height < (int) $size) {
+            throw new \Behat\Mink\Exception\ExpectationException(
+                "{$element} is {$width} x {$height} pixels, expected at least {$size} x {$size}",
+                $this->getSession()
+            );
+        }
+    }
 }

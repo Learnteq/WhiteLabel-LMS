@@ -58,7 +58,7 @@ $fixture = $options['fixture'] !== '' ? $options['fixture'] : \theme_ltq\local\t
 $data = is_readable($fixture) ? json_decode(file_get_contents($fixture), true) : [];
 $data = is_array($data) ? $data : [];
 foreach (\theme_ltq\local\template_contract::record($options['root']) as $template => $variables) {
-    if (!$variables && !isset(\theme_ltq\local\template_contract::REPLACED_PARTIALS[$template])) {
+    if (!$variables && !\theme_ltq\local\template_contract::may_be_missing($template)) {
         cli_problem("Missing in {$options['root']}: {$template}");
     }
     $data['templates'][$template][$options['label']] = $variables;
