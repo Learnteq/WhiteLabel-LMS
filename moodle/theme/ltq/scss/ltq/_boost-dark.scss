@@ -259,3 +259,11 @@
 [data-bs-theme="dark"] body.path-mod-quiz table tbody tr:not(.gradedattempt):hover td.sticky-column {
     background-color: var(--ltq-color-surface-default);
 }
+
+/* Availability information of activities and sections: Boost 5.1 and 5.2 compile the background as a static grey
+   (course.scss, .availabilityinfo with $gray-200), which stays light in the dark palette. */
+[data-bs-theme="dark"] .course-content .availabilityinfo,
+[data-bs-theme="dark"] .activity-availability .availabilityinfo {
+    background-color: var(--ltq-color-surface-sunken);
+    color: var(--ltq-color-text-default);
+}
