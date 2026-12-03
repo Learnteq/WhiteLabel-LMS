@@ -16,15 +16,20 @@
 
 namespace theme_ltq\output;
 
+use theme_ltq\api\palette;
 use theme_ltq\hook\slot_content;
 use theme_ltq\local\colour_mode;
 use theme_ltq\local\compat;
+use theme_ltq\local\course_header;
+use theme_ltq\local\course_sections;
 
 /**
  * The one renderer of theme_ltq (ADR-0014 decision 1).
  *
- * Provides the context for the template overrides: colour mode toggle, logo and its alternative text. Fills the
- * slots of the theme through the hook {@see slot_content} (ADR-0015 decision 1).
+ * Provides the context for the template overrides: colour mode toggle, logo and its alternative text, course header,
+ * activity navigation and the colour of generated course images. Fills the slots of the theme through the hook
+ * {@see slot_content} (ADR-0015 decision 1). Methods of the core renderer are overridden only where a template
+ * override needs data the core does not provide (02, section 3.4).
  *
  * @package    theme_ltq
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -33,6 +38,12 @@ use theme_ltq\local\compat;
 class core_renderer extends \theme_boost\output\core_renderer {
     /** @var bool Whether the colour mode module has been initialised on this page. */
     private bool $colourmodejs = false;
+
+    /** @var bool Whether the navigation and table modules have been initialised on this page. */
+    private bool $a11yjs = false;
+
+    /** @var bool Whether the activity navigation of the theme is shown on this page. */
+    private bool $ltqactivitynavigation = false;
 
     /**
      * One click toggle between light and dark mode (US-E12-003 AK4, AK5, AK7, AK8).
@@ -65,7 +76,211 @@ class core_renderer extends \theme_boost\output\core_renderer {
         if (colour_mode::is_enabled()) {
             $this->ltq_init_colourmode_js();
         }
+        $this->ltq_init_a11y_js();
         return parent::standard_head_html();
+    }
+
+    /**
+     * Initialise the modules for skip links, the mobile navigation and wide tables once per page (US-E02-009 AK1,
+     * US-E02-004, US-E04-001 AK4).
+     */
+    protected function ltq_init_a11y_js(): void {
+        if ($this->a11yjs) {
+            return;
+        }
+        $this->a11yjs = true;
+        $this->page->requires->js_call_amd('theme_ltq/navigation', 'init');
+        $this->page->requires->js_call_amd('theme_ltq/table_region', 'init');
+    }
+
+    /**
+     * Header of the page. On the course page of learners, the initial state of the sections is set before the
+     * sections are rendered (US-E03-002 AK1).
+     *
+     * @return string HTML.
+     */
+    public function header() {
+        try {
+            course_sections::init_preference($this->page);
+        } catch (\moodle_exception $e) {
+            debugging('The initial state of the sections could not be set: ' . $e->getMessage(), DEBUG_DEVELOPER);
+        }
+        return parent::header();
+    }
+
+    /**
+     * Course header of the core plus progress and "Continue learning" of the course (US-E03-001).
+     *
+     * The core passes this output to core/full_header as courseheader; the override of the theme shows it below the
+     * title. Without block_ltqnext, with its feature switched off or for people without a learner role the output
+     * of the core stays unchanged.
+     *
+     * @return string HTML.
+     */
+    public function course_header() {
+        return parent::course_header() . $this->ltq_course_header();
+    }
+
+    /**
+     * Progress and "Continue learning" of the current course for learners (US-E03-001 AK1 to AK3).
+     *
+     * @return string HTML, or an empty string.
+     */
+    public function ltq_course_header(): string {
+        $context = course_header::export($this->page);
+        if ($context === null) {
+            return '';
+        }
+        $this->page->requires->js_call_amd('theme_ltq/course_header', 'init');
+        return $this->render_from_template('theme_ltq/course_header', $context);
+    }
+
+    /**
+     * Navigation between activities with visible labels and the reason of a locked next activity (US-E03-009).
+     *
+     * The choice of the core is kept: activities the person can open, not in stealth mode, with a URL and of a type
+     * shown on the course page. Unlike Boost, the navigation is also shown with the course index, because the
+     * course index is hidden on small screens and in a closed drawer. The next activity that is locked (shown on the
+     * course page with availability information) is named with its reason; the link goes to the next activity that
+     * is available.
+     *
+     * @return string HTML, or an empty string.
+     */
+    public function activity_navigation() {
+        $context = $this->page->context;
+        if (
+            ($this->page->pagelayout !== 'incourse' && $this->page->pagelayout !== 'frametop')
+            || $context->contextlevel != CONTEXT_MODULE || !$this->page->cm || $this->page->cm->is_stealth()
+        ) {
+            return '';
+        }
+        $data = $this->ltq_activity_navigation_data($this->page->cm);
+        if ($data === null) {
+            return '';
+        }
+        $this->ltqactivitynavigation = true;
+        return $this->render_from_template('core_course/activity_navigation', $data);
+    }
+
+    /**
+     * Sticky footer of the linear navigation of the core (from 5.3, QA-TH0.2.0-003).
+     *
+     * The core renders core_courseformat\output\local\linearnavigation\footer_content through this method of the
+     * renderer when it exists (renderer_base::render()); on 5.1 and 5.2 the class does not exist and the method is not
+     * called. When the page shows the activity navigation of the theme, the override of the template leaves out
+     * "Previous" and "Next" of the core, so there is one navigation with the names of the activities; the completion
+     * control of the core and "Back to course" stay. Otherwise the output of the core stays unchanged.
+     *
+     * @param \core\output\named_templatable $footer Content of the footer.
+     * @return string HTML.
+     */
+    protected function render_local__linearnavigation__footer_content(\core\output\named_templatable $footer): string {
+        $data = (array) $footer->export_for_template($this);
+        if ($this->ltqactivitynavigation) {
+            $data['ltqactivitynavigation'] = true;
+            $data['ltqcourseurl'] = course_get_url($this->page->course)->out(false);
+        }
+        return $this->render_from_template($footer->get_template_name($this), $data);
+    }
+
+    /**
+     * Whether the activity navigation of the theme has been rendered on this page.
+     *
+     * @return bool
+     */
+    public function ltq_has_activity_navigation(): bool {
+        return $this->ltqactivitynavigation;
+    }
+
+    /**
+     * Context of the activity navigation for an activity.
+     *
+     * @param \core_course\cm_info $current Activity of the page.
+     * @return array|null Context for core_course/activity_navigation, null when there is nothing to show.
+     */
+    public function ltq_activity_navigation_data(\core_course\cm_info $current): ?array {
+        $course = $current->get_course();
+        $available = [];
+        $lockedafter = [];
+        $position = null;
+        foreach (get_fast_modinfo($course->id)->get_cms() as $module) {
+            if ($module->is_stealth() || empty($module->url) || !$module->is_of_type_that_can_display()) {
+                continue;
+            }
+            if ($module->uservisible) {
+                if ($module->id == $current->id) {
+                    $position = count($available);
+                }
+                $available[] = $module;
+            } else if (
+                $position !== null && $module->is_visible_on_course_page() && !empty($module->availableinfo)
+                && count($available) === $position + 1
+            ) {
+                // Locked activities between the current one and the next available one.
+                $lockedafter[] = $module;
+            }
+        }
+        if ($position === null || (count($available) <= 1 && !$lockedafter)) {
+            return null;
+        }
+        $prev = $available[$position - 1] ?? null;
+        $next = $available[$position + 1] ?? null;
+
+        $activitylist = [];
+        foreach ($available as $module) {
+            if ($module->id == $current->id) {
+                continue;
+            }
+            $url = new \moodle_url($module->url, ['forceview' => 1]);
+            $activitylist[$url->out(false)] = $this->ltq_activity_name($module, true);
+        }
+        $renderable = new \core_course\output\activity_navigation($prev, $next, $activitylist);
+        $data = (array) $renderable->export_for_template($this);
+
+        $ltq = ['prev' => null, 'next' => null, 'locked' => null];
+        foreach (['prev' => $prev, 'next' => $next] as $key => $module) {
+            if ($module) {
+                $ltq[$key] = [
+                    'url' => (new \moodle_url($module->url, ['forceview' => 1]))->out(false),
+                    'name' => $this->ltq_activity_name($module, false),
+                ];
+            }
+        }
+        if ($lockedafter) {
+            $locked = reset($lockedafter);
+            $ltq['locked'] = [
+                'name' => $this->ltq_activity_name($locked, false),
+                'reason' => \core_availability\info::format_info($locked->availableinfo, $course),
+            ];
+        }
+        $data['ltq'] = $ltq;
+        return $data;
+    }
+
+    /**
+     * Name of an activity as plain text, with the note "(hidden)" for activities hidden from students as in the core.
+     *
+     * @param \core_course\cm_info $module Activity.
+     * @param bool $escaped Whether the name is escaped for HTML (for the activity selector of the core).
+     * @return string
+     */
+    protected function ltq_activity_name(\core_course\cm_info $module, bool $escaped): string {
+        $name = format_string($module->name, true, ['context' => $module->context, 'escape' => $escaped]);
+        if (!$module->visible) {
+            $name .= ' ' . get_string('hiddenwithbrackets');
+        }
+        return $name;
+    }
+
+    /**
+     * Colour of the pattern of courses without an image: the primary colour of the theme, including the brand colour
+     * (US-E02-003 AK3). Falls back to the course colours of the core.
+     *
+     * @param int $id Course id.
+     * @return string Hex colour.
+     */
+    public function get_generated_color_for_id($id) {
+        return palette::colour('ltq-color-action-primary-bg', 'light') ?? parent::get_generated_color_for_id($id);
     }
 
     /**

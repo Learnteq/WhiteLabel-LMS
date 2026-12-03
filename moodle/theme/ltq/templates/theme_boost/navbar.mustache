@@ -19,6 +19,10 @@
 
     Override T01 of theme_ltq: top bar with logo, primary navigation and the one click colour mode toggle.
 
+    Upstream: public/theme/boost/templates/navbar.mustache, MOODLE_501_STABLE, MOODLE_502_STABLE and
+    MOODLE_503_STABLE (different on each branch; the override follows them by feature detection).
+    Reason: one colour mode toggle for everybody and the logo with its alternative text of the theme.
+
     Differences to the core template:
     * The colour mode menu of the core (5.3) is replaced by the one click toggle of the theme, so there is one
       toggle only (US-E12-003 AK5, US-E12-010 AK6). The toggle is also shown when nobody is logged in.

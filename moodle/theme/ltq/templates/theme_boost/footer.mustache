@@ -19,6 +19,10 @@
 
     Override T03 of theme_ltq: page footer.
 
+    Upstream: public/theme/boost/templates/footer.mustache, MOODLE_501_STABLE, MOODLE_502_STABLE and
+    MOODLE_503_STABLE (different on each branch).
+    Reason: colours from tokens in light and dark mode and no inline script.
+
     Differences to the core template:
     * Colours come from tokens (no bg-white, no bg-dark), so the footer follows light and dark mode.
     * The communication room is a link instead of a button with an inline click handler (no inline script).

@@ -19,8 +19,15 @@
 
     Override T11 of theme_ltq: page header with breadcrumbs, title and actions.
 
+    Upstream: public/lib/templates/full_header.mustache, MOODLE_501_STABLE (without headerextras), MOODLE_502_STABLE
+    and MOODLE_503_STABLE (identical).
+    Reason: layout of the design system and a row for the course header below the title, where the progress and
+    "Continue learning" of the course are shown (US-E03-001, theme_ltq\output\core_renderer::course_header()).
+
     Differences to the core template:
     * Layout and spacing of the design system (class ltq-page-header), logical properties only (RTL).
+    * The course header (courseheader, id course-header) has its own row below the title instead of a place next
+      to the breadcrumbs; it is left out when it is empty.
     * Same regions and data attributes as the core template, so core JavaScript keeps working.
 
     Context variables: as in the core template (see tests/fixtures/template_contracts.json).
@@ -51,9 +58,6 @@
             <div class="ms-auto d-flex">
                 {{{pageheadingbutton}}}
             </div>
-            <div id="course-header">
-                {{{courseheader}}}
-            </div>
         </div>
         <div class="ltq-page-header__row">
             <div class="ltq-page-header__titles me-auto d-flex flex-column">
@@ -72,6 +76,11 @@
                 {{/headeractions}}
             </div>
         </div>
+        {{#courseheader}}
+        <div id="course-header" class="ltq-page-header__course">
+            {{{courseheader}}}
+        </div>
+        {{/courseheader}}
         <div class="header-extras-container ms-auto" data-region="header-extras-container">
             {{#headerextras}}
             <div class="header-extra ms-2">{{{.}}}</div>

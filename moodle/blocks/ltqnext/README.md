@@ -40,12 +40,13 @@ Stand: Version 0.1.0, Reifegrad Alpha.
 
 ## Kursseite und Kurs-Header
 
-US-E03-001 AK1 (Must, MVP) verlangt Fortschritt und „Weiter lernen“ im Kurs-Header. Screen 03, Abschnitt 9, ordnet den Kurs-Header (T11 `core/full_header` über `theme_ltq\output\core_renderer`) dem MVP zu; nur der Slot `coursehome` oberhalb der Abschnitte ist R2. `theme_ltq` bietet bisher nur die Slots `frontpage` und `login` und keine Erweiterung des Kurs-Headers. In Version 0.1.0 erscheint „Weiter lernen“ deshalb als Block in der Blockleiste der Kursseite. Das ist eine Abweichung von AK1; die Risikoakzeptanz der Produktleitung steht aus (OP-7.N02). Die Umsetzung im Kurs-Header erfolgt in `theme_ltq`: `\block_ltqnext\local\store::course($course)` liefert dieselben Daten, das Template `block_ltqnext/main` die Darstellung.
+US-E03-001 AK1 (Must, MVP) verlangt Fortschritt und „Weiter lernen“ im Kurs-Header. Screen 03, Abschnitt 9, ordnet den Kurs-Header (T11 `core/full_header` über `theme_ltq\output\core_renderer`) dem MVP zu; nur der Slot `coursehome` oberhalb der Abschnitte ist R2. Seit `theme_ltq` 0.2.0 (Inkrement 15, OP-7.N02 erledigt) zeigt das Theme Fortschritt und „Weiter lernen“ bzw. „Kurs starten“ im Kurs-Header für Lernende; die Daten kommen aus `\block_ltqnext\local\store::course($course)`, also dieselben wie im Block, die Darstellung aus dem Template `theme_ltq/course_header`. Das Theme prüft dabei das Feature `block_ltqnext` und ob der Block aktiviert ist; der Block muss dafür nicht im Kurs stehen.
 
-Übergang bis dahin:
+Mit Boost oder einem anderen Theme bleibt der Block der Weg zu „Weiter lernen“ auf der Kursseite:
 
-- Der Block muss in jedem Kurs vorhanden sein. Für neue Kurse über die Standardblöcke des Kerns, z. B. in `config.php`: `$CFG->defaultblocks_override = 'ltqnext';` (gilt für alle Kursformate und ersetzt die übrigen Standardblöcke; die Liste vor dem Doppelpunkt gilt für die Region `side-pre`, die Blockleiste von Boost); für bestehende Kurse über das Hinzufügen des Blocks in der Kursvorlage oder je Kurs.
-- In Boost ist die Blockleiste beim ersten Aufruf geschlossen; der Block ist dann erst nach dem Öffnen sichtbar. `theme_ltq` und Boost merken sich den Zustand je Person (Kern-Präferenz `drawer-open-block`).
+- Der Block muss dann in jedem Kurs vorhanden sein. Für neue Kurse über die Standardblöcke des Kerns, z. B. in `config.php`: `$CFG->defaultblocks_override = 'ltqnext';` (gilt für alle Kursformate und ersetzt die übrigen Standardblöcke; die Liste vor dem Doppelpunkt gilt für die Region `side-pre`, die Blockleiste von Boost); für bestehende Kurse über das Hinzufügen des Blocks in der Kursvorlage oder je Kurs.
+- In Boost ist die Blockleiste beim ersten Aufruf geschlossen; der Block ist dann erst nach dem Öffnen sichtbar. Boost merkt sich den Zustand je Person (Kern-Präferenz `drawer-open-block`).
+- Mit `theme_ltq` ist der Block auf der Kursseite nicht mehr nötig; steht er dort, zeigt er zusätzlich die weiteren offenen Aktivitäten und die nächste Frist.
 
 ## Web Service
 
@@ -89,7 +90,7 @@ Schlüssel `block_ltqnext` (ADR-0013), ab Werk an, schaltbar auf Instanz-, Kursb
 ## Abgrenzungen
 
 - App-Unterstützung über `db/mobile.php` folgt mit US-E04-011 (R1.5); der Web Service ist dafür vorbereitet.
-- Kurs-Header: Abweichung von US-E03-001 AK1 in 0.1.0, Risikoakzeptanz ausstehend (OP-7.N02, siehe oben); Slot `coursehome` ist R2.
+- Kurs-Header: umgesetzt in `theme_ltq` 0.2.0 (OP-7.N02 erledigt, siehe oben); mit Boost bleibt es beim Block. Slot `coursehome` ist R2.
 - Status „Entwurf, noch nicht eingereicht“ (US-E06-017) liefert das Theme; der Block zeigt den nächsten Schritt aus dem Kalender (z. B. „Abgabe hinzufügen“).
 - Lehrende erhalten keine Einträge; offene Bewertungen zeigt `block_ltqgrading` (US-E02-006).
 

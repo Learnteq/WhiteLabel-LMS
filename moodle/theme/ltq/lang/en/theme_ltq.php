@@ -24,6 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['activitynav:locked'] = 'Next activity locked:';
+$string['activitynav:next'] = 'Next:';
+$string['activitynav:previous'] = 'Previous:';
 $string['appearance'] = 'Appearance';
 $string['brandcolour'] = 'Brand colour';
 $string['brandcolour_desc'] = 'Primary colour of your organisation as #rrggbb. The theme derives a full tone scale from it and checks every text and control colour in light and dark mode against WCAG 2.2 AA (4.5:1 for text, 3:1 for controls). A colour that does not reach these values is moved to the nearest conformant step; both values are shown. Leave empty for the default colour.';
@@ -51,6 +54,11 @@ $string['corecolourmode'] = 'Colour modes of Moodle';
 $string['corecolourmode_desc'] = 'This Moodle version has its own colour modes. The theme uses them, so there is only one colour mode and one preference. Switch colour modes on or off and choose the default mode in the <a href="{$a}">Boost settings</a> (tab Advanced settings).';
 $string['corecolourmodeoff'] = 'Colour modes of Moodle are switched off';
 $string['corecolourmodeoff_desc'] = 'This Moodle version brings its own colour modes, but they are switched off. The theme therefore uses its own colour mode layer with the settings on this page. To hand the colour mode over to Moodle, switch colour modes on in the <a href="{$a}">Boost settings</a> (tab Advanced settings); preferences already chosen are taken over.';
+$string['courseheader:continue'] = 'Continue learning';
+$string['courseheader:count'] = '{$a->completed} of {$a->total} activities completed';
+$string['courseheader:percent'] = '{$a}%';
+$string['courseheader:progress'] = 'Course progress:';
+$string['courseheader:start'] = 'Start course';
 $string['customscss'] = 'Additional SCSS';
 $string['customscss_desc'] = 'SCSS added after the theme. It is checked before saving: first on its own, then together with the whole theme in a staging run. Code with errors is not saved and never goes live; the last valid CSS stays active. Use the tokens (var(--ltq-...)) instead of fixed colours.';
 $string['customscssinvalid'] = 'The SCSS was not saved because it contains an error. The last valid CSS stays active. Details: {$a}';
@@ -66,6 +74,7 @@ $string['fontfamily'] = 'Font';
 $string['fontfamily_desc'] = 'Font for text and headings. All fonts are delivered from this site; no external font service is used.';
 $string['headertoggle'] = 'Colour mode toggle in the header';
 $string['headertoggle_desc'] = 'Shows a button in the header and on the login page that switches between light and dark mode with one click. When it is hidden, people can still choose the colour mode in the user menu and in their preferences.';
+$string['locked'] = 'Locked';
 $string['logo'] = 'Logo';
 $string['logo_desc'] = 'SVG or PNG, shown in the header and on the login page. Scripts and external references are removed from SVG files.';
 $string['logoalt'] = 'Alternative text of the logo';
@@ -80,6 +89,8 @@ $string['settingsadvanced'] = 'Advanced';
 $string['settingsbasics'] = 'Basics';
 $string['settingsbasics_desc'] = 'Logo, brand colour and font. Changes apply to all pages, the login page and both colour modes.';
 $string['settingscolourmode'] = 'Colour mode';
+$string['tableregion'] = 'Scrollable table: {$a}';
+$string['tableregion:default'] = 'Scrollable table';
 $string['tokenerror'] = 'Error in the design tokens.';
 $string['tokenfileinvalid'] = 'The token file {$a} cannot be read.';
 $string['usermenuitem'] = 'Colour mode: {$a}';

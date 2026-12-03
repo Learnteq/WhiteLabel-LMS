@@ -1,5 +1,55 @@
 # Änderungen theme_ltq
 
+## 0.2.0 (2026-12-03, Alpha)
+
+Inkrement 15: Theme-Overrides der Phase 2, Paket 1 (08 Schritt 3b): Teile von `neu:theme_overrides_kurs_dashboard` und `neu:theme_responsive`, zusammen 33 PT.
+
+### Neu
+
+- Kurs-Header (US-E03-001 AK1 bis AK3, OP-7.N02): Fortschritt in Prozent, Anzahl und Balken sowie „Weiter lernen“ bzw. „Kurs starten“ unter dem Titel der Kursseite, mit denselben Daten wie `block_ltqnext` (`\block_ltqnext\local\store::course()`). Nur für Lernende; ohne Abschlussverfolgung ohne Fortschritt und ohne leeres Element; ohne `block_ltqnext` oder mit ausgeschaltetem Feature ist der Kopf der von Boost. Der Fortschritt folgt dem manuellen Abschluss ohne Neuladen (Modul `course_header`).
+- Abschlussbedingungen als Text (US-E03-003): Override T15 `core_courseformat/local/content/cm/completion`; Lernende sehen jede automatische Bedingung mit Status „Done:“, „To do:“ oder „Failed:“ als Liste statt im Dropdown. Der manuelle Abschlussknopf bleibt Kern (zugänglicher Name mit Aktivitätsname und Status).
+- Gesperrte Aktivitäten (US-E03-007): Override T16 `core_courseformat/local/content/cm/availability` mit der Kennzeichnung „Gesperrt“ vor den Voraussetzungen des Kerns (Links und Daten in Sprache und Zeitzone der Person).
+- Aktivitätsnavigation (US-E03-009): Override T17 `core_course/activity_navigation` und Methode `activity_navigation()` des vorhandenen Renderers: „Zurück: Name“ und „Weiter: Name“, Ziele 44 x 44 px, die gesperrte nächste Aktivität mit Grund, Link auf die nächste verfügbare; auch neben dem Kursindex.
+- Abschnitte (US-E03-002): Erstzustand für Lernende über die Kern-Präferenz (`contentcollapsed`), nur der aktuelle bzw. erste offene Abschnitt aufgeklappt; Abschnittsköpfe mit Zielgröße und sichtbarem Fokus.
+- Sprunglinks (US-E02-009): Override T07 `core/skip_links`, Fokusstil aus Tokens, der Link führt den Fokus auf die Hauptüberschrift; der erste Tab erreicht immer den Sprunglink (Modul `navigation`).
+- Kursübersicht (US-E02-003): Override T19 `block_myoverview/view-cards` mit Fortschritt als Zahl und Balken; Kurse ohne Bild erhalten das Muster in der Primärfarbe des Themes (`get_generated_color_for_id()`).
+- Responsive (US-E04-001 AK1, AK2, AK4; US-E04-002 AK1 bis AK3): Partial `_responsive.scss` (Reflow bei 320 px und 200 % Schrift, Datumsangaben im Aktivitätskopf, tertiäre Navigation, Bilder, Tabellen), Zielgrößen 24 px für Kontrollkästchen, Symbolschaltflächen, Kursindex und Abschlussknöpfe, 44 px für primäre Aktionen nach der Liste `classes/local/primary_actions.php`, Mobilmenü mit 44 px hohen Einträgen und Escape; Modul `table_region` für breite Tabellen in einem beschrifteten, per Tastatur fokussierbaren Bereich (Bewertungsübersicht im Container `.gradeparent`).
+- Referenzseiten (docs/qa/referenzseiten.md, Lernende und Lehrende): Kopf von Kalender-Terminen und Bewertungsbereich der Aufgabe im Dunkelmodus an Tokens gebunden, abgeblendete Aktivitäten im Kursindex (5.1, 5.2 mit festen Farben) an `--ltq-color-text-muted`, Menüleiste von TinyMCE unter 480 px mit Umbruch, Zeilen der tertiären Navigation ohne negativen Rand, Hilfesymbole und Kontrollkästchen der Bewertungsansicht mit 24 px.
+- Partial `_course.scss` für Kurs-Header, Abschlussliste, Kennzeichnung „Gesperrt“, Aktivitätsnavigation, Abschnittsköpfe, Kurskarten und Sprunglinks, nur Tokens und logische Eigenschaften.
+- Upstream-Vermerk (Kern-Datei, Zweige, Grund) in allen Overrides, auch in T01, T03, T04, T11 und `admin_setting_tabs` (dort fehlten `@copyright` und `@license`, ergänzt).
+
+### Geändert
+
+- `core/full_header` (T11): Kurs-Header (`courseheader`) in eigener Zeile unter dem Titel statt neben den Brotkrumen; ohne Inhalt entfällt der Container.
+- Vertragsdaten: `template_contract` erkennt Eltern-Templates (`<`) und Blöcke (`$`), ordnet Kern-Subsysteme (`core_course`, `core_courseformat`) und Plugin-Typen (`block`) ihren Verzeichnissen zu und beobachtet zusätzlich die Kern-Templates um die Overrides (`USED_PARTIALS`); die Verträge der Zweige 501, 502 und 503 sind neu aufgezeichnet, die bisherigen Sätze unverändert.
+- Version 2026121300, Release 0.2.0; `requires` und `supported` unverändert.
+
+### Korrekturen aus den Reviews (QA-Bericht 0.2.0, Runde 2)
+
+- Schalter (`form-switch`) behalten ihre Form: 48 x 24 px statt quadratischer 24 px (QA-TH0.2.0-001).
+- `table_region` prüft Tabellen nach dem Sortieren, Filtern und Blättern dynamischer Kern-Tabellen erneut (Ereignis `tableContentRefreshed`, Beobachtung des Hauptbereichs); Name aus der nächsten Überschrift vor der Tabelle, laufende Nummer bei gleichen Namen (QA-TH0.2.0-002, -016).
+- Ab 5.3: Override `core_courseformat/local/linearnavigation/footer_content` und Renderer-Methode `render_local__linearnavigation__footer_content()`; neben der Aktivitätsnavigation des Themes zeigt die Fußleiste des Kerns nur Abschlussknopf und „Back to course“ (QA-TH0.2.0-003).
+- Abschlussliste fällt auf das Dropdown des Kerns zurück, wenn der Kern keine Bedingungen liefert (QA-TH0.2.0-006).
+- Kurs-Header: Live-Aktualisierung nur für Aktivitäten, die `block_ltqnext` zählt (`data-cmids`), Fortschritt als höfliche Live-Region, „Weiter lernen“ 48 px, englischer String „{$a}%“ (QA-TH0.2.0-008, -017).
+- Erster Tab: Klick oder Fragment in der Adresse setzt den Startpunkt wie in Boost (QA-TH0.2.0-009).
+- Aktivitätsnavigation unter 576 px mit Abstand zum Kursindex-Umschalter und zur Fußleiste (QA-TH0.2.0-018).
+- Override-Nummern nach 02 (T07, T15, T16, T17, T19); Vertrag beobachtet `block_myoverview/progress-bar` (QA-TH0.2.0-005, -011).
+
+### Tests
+
+- PHPUnit: Kurs-Header mit und ohne `block_ltqnext` (übersprungen ohne Block), Erstzustand der Abschnitte, primäre Aktionen, Aktivitätsnavigation (normal, gesperrt, Ende, leer), Kursbild-Farbe und Kontrast, Module je Seite, Upstream-Vermerk und Pfade im Vertragstest.
+- PHPUnit nach den Reviews: Schalter-Regel, Zusatzschlüssel der Overrides aus den Exportern des Kerns (`override_context_test`), Renderer mit `block_ltqnext`, Fußleiste der linearen Navigation (5.3), mitgezählte Aktivitäten des Kurs-Headers.
+- Behat ohne JavaScript `course_page.feature`, mit JavaScript und axe `course_page_accessibility.feature` (Hell, Dunkel, 320 px, Tastatur, Mobilmenü, Zielgrößen 320 und 360 px, Kurskarten mit Suche, Tabellenbereich nach dem Sortieren, Abschnittszustand nach neuer Anmeldung).
+
+### Zurückgestellt (je eigenes Inkrement, 77 PT)
+
+Im Register als nächste Pakete OP-7.V02 bis OP-7.V12.
+
+- Rest `neu:theme_overrides_kurs_dashboard` (4 PT): US-E02-004 flache Primärnavigation (ab 5.3 React, nur über `primary_extend` und Tokens, mit T01, T09, T10), US-E02-002 AK3 Dashboard mobil (braucht `layout_dashboard`), T14 Aktivitätskarte (US-E03-011, R2).
+- Rest `neu:theme_responsive` (3 PT): US-E04-001 AK3 LCP mit Lighthouse in der CI (`neu:wl_a11y_ci`).
+- `neu:theme_abgabestatus` (6 PT): Statusanzeige der Aufgabe ist `html_table` ohne Template; braucht eine Architekturentscheidung (Ausnahme für den Renderer von `mod_assign` oder Sprachanpassung per Preset).
+- `neu:theme_fortschritt` (8 PT, R1.5), `neu:theme_bewertungsansicht` (8 PT), `neu:theme_kurseditor` (8 PT), `neu:theme_wl_darstellungsmenue` (8 PT), `neu:theme_kommunikation_overrides` (16 PT, R1.5), `neu:theme_lernpfad` (7 PT, R1.5), `neu:theme_appstil` (5 PT, R1.5), `neu:theme_diagramme_a11y` (4 PT, R1.5).
+
 ## 0.1.3 (2026-12-02, Alpha)
 
 Behebung OP-7.T03: Kontrast der Status-, Badge- und Feedbackfarben des Kerns im Dunkelmodus.
