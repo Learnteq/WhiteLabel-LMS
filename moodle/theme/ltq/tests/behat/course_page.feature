@@ -35,7 +35,7 @@ Feature: Course page and activity pages of the LTQ theme for learners
     When I am on the "Course 1" course page logged in as student1
     Then I should see "To do:" in the "First page" "activity"
     And I should see "View" in the "First page" "activity"
-    And "Mark Second page as done" "button" should exist in the "Second page" "activity"
+    And the manual completion button of "Second page" is displayed as "Mark as done"
     And ".ltq-completion__list" "css_element" should not exist in the "Second page" "activity"
 
   Scenario: Teachers keep the completion dialog of the core
