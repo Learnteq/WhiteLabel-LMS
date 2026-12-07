@@ -1,0 +1,103 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqcompliance/team
+
+    Team compliance status for line managers (US-E11-006 AK1 and AK4): a data table with the trainings as column
+    headers and the persons as row headers; every cell names person, training and state as text with an icon. The
+    quota of the team is shown only from the minimum group size on. Persons with open trainings can be reminded.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "hasmembers": true,
+        "hascolumns": true,
+        "showquota": true,
+        "quota": 75,
+        "size": 8,
+        "mingroupsize": 5,
+        "actionurl": "https://example.org/local/ltqcompliance/team.php",
+        "sesskey": "abc123",
+        "columns": [{"name": "Hazardous substances"}],
+        "rows": [
+            {"userid": 3, "name": "Sam Student", "canremind": true,
+             "cells": [{"assigned": true, "person": "Sam Student", "training": "Hazardous substances",
+                        "status": "overdue", "statuslabel": "Overdue", "icon": "i/warning", "due": "31 March 2027",
+                        "isoverdue": true}]}
+        ]
+    }
+}}
+{{#hasmembers}}
+{{#showquota}}
+<p class="local-ltqcompliance-quota">{{#str}}teamquota, local_ltqcompliance, {{quota}}{{/str}}</p>
+{{/showquota}}
+{{^showquota}}
+<p class="local-ltqcompliance-quota">{{#str}}teamquotasuppressed, local_ltqcompliance, {{mingroupsize}}{{/str}}</p>
+{{/showquota}}
+{{#hascolumns}}
+<form method="post" action="{{actionurl}}" class="local-ltqcompliance-remindall">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <input type="hidden" name="action" value="remind">
+    <button type="submit" class="btn btn-secondary">{{#str}}remindall, local_ltqcompliance{{/str}}</button>
+</form>
+<div class="local-ltqcompliance-tablewrap" tabindex="0" role="region" aria-labelledby="local-ltqcompliance-team-caption">
+    <table class="table generaltable local-ltqcompliance-team">
+        <caption id="local-ltqcompliance-team-caption">{{#str}}teamcaption, local_ltqcompliance, {{size}}{{/str}}</caption>
+        <thead>
+            <tr>
+                <th scope="col">{{#str}}person, local_ltqcompliance{{/str}}</th>
+                {{#columns}}
+                <th scope="col">{{name}}</th>
+                {{/columns}}
+                <th scope="col">{{#str}}actions{{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#rows}}
+            <tr>
+                <th scope="row">{{name}}</th>
+                {{#cells}}
+                <td>
+                    {{#assigned}}
+                    <span class="local-ltqcompliance-status local-ltqcompliance-status-{{status}}">{{#pix}}{{icon}}, core{{/pix}}{{statuslabel}}</span>
+                    {{#due}}<span class="local-ltqcompliance-due">{{#str}}duedateshort, local_ltqcompliance, {{due}}{{/str}}</span>{{/due}}
+                    {{/assigned}}
+                    {{^assigned}}<span class="local-ltqcompliance-none">{{#str}}notassigned, local_ltqcompliance{{/str}}</span>{{/assigned}}
+                </td>
+                {{/cells}}
+                <td>
+                    {{#canremind}}
+                    <form method="post" action="{{actionurl}}">
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        <input type="hidden" name="action" value="remind">
+                        <input type="hidden" name="userid" value="{{userid}}">
+                        <button type="submit" class="btn btn-link local-ltqcompliance-action">{{#str}}remindperson, local_ltqcompliance, {{name}}{{/str}}</button>
+                    </form>
+                    {{/canremind}}
+                </td>
+            </tr>
+            {{/rows}}
+        </tbody>
+    </table>
+</div>
+{{/hascolumns}}
+{{^hascolumns}}
+<p>{{#str}}noteamtrainings, local_ltqcompliance{{/str}}</p>
+{{/hascolumns}}
+{{/hasmembers}}
