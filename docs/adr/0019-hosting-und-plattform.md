@@ -48,3 +48,12 @@
   - Die Unterauftragsverarbeiterliste (US-E19-017) nennt Rechenzentrums- und Infrastrukturanbieter, Anbieter der Statusseite, Zahlungsanbieter und gegebenenfalls die CA.
   - Selbsthosting (US-E20-006) und Betreiberwechsel (US-E20-005) nutzen denselben Stack; Kunden können jede Komponente durch eine gleichwertige ersetzen.
   - Wird OP-4.05 anders entschieden (z. B. ein Anbieter mit eigenem Kubernetes-Angebot), bleiben Entscheidungen 1, 3 und 5 gültig; nur Speicher und Knoten-Provisionierung ändern sich.
+
+## Nachtrag: Pilot- und Testumgebung
+
+Stand: 2026-12-07. Der Status dieses ADR bleibt unverändert, OP-4.05 bleibt offen.
+
+- Für den Pilotbetrieb mit echten Testpersonen und für Installationstests (Neuinstallation, Upgrade 5.1 auf 5.3, Plugin-Installation) liegt eine eigene Entscheidungsvorlage vor: [Hosting für Pilot und Installationstests](../phase-7/pilot-hosting.md).
+- Empfehlung dort: Pilot über das Start-up-Programm von IONOS Cloud (Stufe SPARK, Rechenzentren in Deutschland), Ausweichoption OVHcloud Startup Program (Stufe START, Region DE1); Installationstests außerhalb der Startup-Programme auf Hetzner Cloud in Deutschland. Über F6S ist kein Vorteil belegt.
+- Die Kriterien aus Entscheidung 2 und 3 gelten auch für den Pilot. Der Pilot betreibt PostgreSQL mit CloudNativePG und Valkey im Cluster wie in Entscheidung 5; eine verwaltete Datenbank des Anbieters wäre eine dokumentierte Ausnahme nach Alternative b.
+- Die Entscheidung des Auftraggebers zur Pilotumgebung steht im Register als OP-7.U01; sie präjudiziert OP-4.05 nicht.

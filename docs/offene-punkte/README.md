@@ -1,6 +1,6 @@
 # Register offener Punkte
 
-Stand: 2026-12-03 · Wird nach jeder Phase fortgeschrieben.
+Stand: 2026-12-07 · Wird nach jeder Phase fortgeschrieben.
 
 Status: **erledigt** · **in Arbeit** · **vorbereitet** (Unterlagen fertig, Durchführung durch Menschen) · **Entscheidung Auftraggeber** · **blockiert** (Quelle oder Freigabe fehlt)
 
@@ -25,6 +25,7 @@ Status: **erledigt** · **in Arbeit** · **vorbereitet** (Unterlagen fertig, Dur
 | OP-5.MA-04 | Ende der Pflege von 5.0 und zweite Wartungslinie: 5.0 ohne Sicherheitsfixes seit 5. Oktober 2026, 5.3 ist LTS bis 1. Oktober 2029. Empfehlung: keine zweite Wartungslinie vor dem ersten Release, Zielmatrix 5.3 LTS plus 6.x; berührt R-VK-01 | `op-5-produktentscheide.md` Abschnitt 5, Frage F2 | erledigt: Entscheidung Auftraggeber 2026-11-30, ADR-0029 |
 | A-OE-09 | `communication_matrix` ist in 5.0 bis 5.3 Alpha, hinter einem experimentellen Schalter und an Synapse gebunden (Annahme widerlegt): Alpha-Komponente zulassen oder Rückfallweg für A07 (eigenständiger Dienst ohne automatische Kursräume) | `op-5-annahmen-kern.md` Abschnitt 1.4, `vision/oekosystem.md` Abschnitt 10 | erledigt: Entscheidung Auftraggeber 2026-11-30, ADR-0029 |
 | OE-06 bis OE-09 | Geschäftsmodell je App und Provision, Öffnung des App-Verzeichnisses für Dritte, EUDI-Wallet (nach Rechtsprüfung), Matrix-Server je Zelle oder Partner | `vision/oekosystem.md` | Entscheidung Auftraggeber |
+| OP-7.U01 | Hosting für Pilot mit echten Testpersonen und für Installationstests (Neuinstallation, Upgrade 5.1 auf 5.3, Plugin-Installation) bis zur Entscheidung OP-4.05: Empfehlung Pilot über das Start-up-Programm von IONOS Cloud (SPARK, bis 5.000 EUR für 12 Monate, RZ Frankfurt und Berlin), Ausweichoption OVHcloud Startup Program (START, bis 10.000 EUR für 12 Monate, Region DE1), Installationstests auf Hetzner Cloud (FSN1 oder NBG1) außerhalb der Programme; über F6S kein Vorteil belegt. Offen: Reihenfolge der Anbieter, Budget für Installationstests, parallele Bewerbung bei STACKIT, verwaltete Datenbank als Ausnahme, Budget und Exit nach Ablauf des Guthabens, Antragstellung durch den Auftraggeber | [`phase-7/pilot-hosting.md`](../phase-7/pilot-hosting.md), ADR-0019 Nachtrag „Pilot- und Testumgebung“ | Entscheidung Auftraggeber (Antrag und Konten legt der Auftraggeber selbst an; Programmbedingungen vor dem Antrag auf den Anbieterseiten prüfen) |
 
 ## Fachliche Punkte
 
