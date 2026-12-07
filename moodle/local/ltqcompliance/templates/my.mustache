@@ -1,0 +1,82 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqcompliance/my
+
+    Own mandatory trainings of a learner with state as text and icon, deadline and validity (US-E11-002 AK1,
+    US-E11-003). A list instead of a table, so that it works at 320 pixels without scrolling sideways. Earlier
+    completions are shown as evidence in a details element.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "hasitems": true,
+        "items": [
+            {"id": 1, "training": "Hazardous substances", "course": "Hazardous substances",
+             "courseurl": "https://example.org/course/view.php?id=2", "status": "overdue", "statuslabel": "Overdue",
+             "icon": "i/warning", "due": "31 March 2027", "validuntil": "", "isoverdue": true,
+             "hasevidence": true,
+             "evidence": [{"text": "Cycle 1: completed on 15 January 2026, valid until 15 January 2027"}]}
+        ]
+    }
+}}
+{{#hasitems}}
+<ul class="local-ltqcompliance-my list-unstyled">
+    {{#items}}
+    <li class="local-ltqcompliance-item local-ltqcompliance-status-{{status}}" id="local-ltqcompliance-item-{{id}}">
+        <h2 class="h5 local-ltqcompliance-item-title"><a href="{{courseurl}}">{{training}}</a></h2>
+        <dl class="local-ltqcompliance-facts">
+            <div>
+                <dt>{{#str}}status, local_ltqcompliance{{/str}}</dt>
+                <dd><span class="local-ltqcompliance-status">{{#pix}}{{icon}}, core{{/pix}}{{statuslabel}}</span></dd>
+            </div>
+            {{#due}}
+            <div>
+                <dt>{{#str}}due, local_ltqcompliance{{/str}}</dt>
+                <dd>{{due}}</dd>
+            </div>
+            {{/due}}
+            {{#validuntil}}
+            <div>
+                <dt>{{#str}}validuntil, local_ltqcompliance{{/str}}</dt>
+                <dd>{{validuntil}}</dd>
+            </div>
+            {{/validuntil}}
+            <div>
+                <dt>{{#str}}course{{/str}}</dt>
+                <dd>{{course}}</dd>
+            </div>
+        </dl>
+        {{#hasevidence}}
+        <details class="local-ltqcompliance-evidence">
+            <summary>{{#str}}evidence, local_ltqcompliance{{/str}}</summary>
+            <ul>
+                {{#evidence}}
+                <li>{{text}}</li>
+                {{/evidence}}
+            </ul>
+        </details>
+        {{/hasevidence}}
+    </li>
+    {{/items}}
+</ul>
+{{/hasitems}}
+{{^hasitems}}
+<p>{{#str}}nomytrainings, local_ltqcompliance{{/str}}</p>
+{{/hasitems}}

@@ -1,0 +1,85 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqcompliance/matrix
+
+    Compliance matrix for the education management (US-E11-008): share of valid evidence and number of overdue
+    persons per organisational unit and training on a key date. Cells of groups below the minimum group size show
+    only the note "< n" (US-E10-004).
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "actionurl": "https://example.org/local/ltqcompliance/matrix.php",
+        "asofvalue": "2026-12-31",
+        "asof": "31 December 2026",
+        "exporturl": "https://example.org/local/ltqcompliance/matrix.php?asof=2026-12-31&export=csv",
+        "hasrows": true,
+        "mingroupsize": 5,
+        "columns": [{"name": "Hazardous substances"}],
+        "rows": [
+            {"unit": "Laboratory", "cells": [{"unit": "Laboratory", "training": "Hazardous substances", "percent": 80,
+             "overdue": 1, "persons": 5}]},
+            {"unit": "Sales", "cells": [{"unit": "Sales", "training": "Hazardous substances", "suppressed": true,
+             "text": "< 5"}]}
+        ]
+    }
+}}
+<form method="get" action="{{actionurl}}" class="local-ltqcompliance-filter">
+    <label for="local-ltqcompliance-asof">{{#str}}asof, local_ltqcompliance{{/str}}</label>
+    <input type="date" id="local-ltqcompliance-asof" name="asof" value="{{asofvalue}}" class="form-control" required>
+    <button type="submit" class="btn btn-secondary">{{#str}}show, local_ltqcompliance{{/str}}</button>
+</form>
+{{#hasrows}}
+<p><a class="btn btn-secondary" href="{{exporturl}}">{{#str}}exportcsv, local_ltqcompliance{{/str}}</a></p>
+<div class="local-ltqcompliance-tablewrap" tabindex="0" role="region" aria-labelledby="local-ltqcompliance-matrix-caption">
+    <table class="table generaltable local-ltqcompliance-matrix">
+        <caption id="local-ltqcompliance-matrix-caption">{{#str}}matrixcaption, local_ltqcompliance, {{asof}}{{/str}}</caption>
+        <thead>
+            <tr>
+                <th scope="col">{{#str}}orgunit, local_ltqcompliance{{/str}}</th>
+                {{#columns}}
+                <th scope="col">{{name}}</th>
+                {{/columns}}
+            </tr>
+        </thead>
+        <tbody>
+            {{#rows}}
+            <tr>
+                <th scope="row">{{unit}}</th>
+                {{#cells}}
+                <td>
+                    {{#empty}}<span class="local-ltqcompliance-none">{{#str}}notassigned, local_ltqcompliance{{/str}}</span>{{/empty}}
+                    {{#suppressed}}<span>{{text}}</span>{{/suppressed}}
+                    {{#persons}}
+                    <span class="local-ltqcompliance-percent">{{#str}}percentvalid, local_ltqcompliance, {{percent}}{{/str}}</span>
+                    <span class="local-ltqcompliance-overdue">{{#str}}overduecount, local_ltqcompliance, {{overdue}}{{/str}}</span>
+                    {{/persons}}
+                </td>
+                {{/cells}}
+            </tr>
+            {{/rows}}
+        </tbody>
+    </table>
+</div>
+<p class="local-ltqcompliance-hint">{{#str}}matrixhint, local_ltqcompliance, {{mingroupsize}}{{/str}}</p>
+{{/hasrows}}
+{{^hasrows}}
+<p>{{#str}}nomatrix, local_ltqcompliance{{/str}}</p>
+{{/hasrows}}
