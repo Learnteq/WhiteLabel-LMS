@@ -4,7 +4,7 @@
 
 Regeln:
 - keine Halbgeviert- oder Geviertstriche
-- keine Verweise auf Werkzeuge oder Assistenzsysteme, mit denen Inhalte erstellt wurden
+- keine Verweise auf Erstellungswerkzeuge
 - keine lokalen Arbeitspfade
 Fachliche Moodle-Komponentennamen (z. B. aiprovider_*) sind zulässig.
 """

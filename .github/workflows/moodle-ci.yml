@@ -163,6 +163,12 @@ jobs:
           - { plugin: local/ltqcompliance, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
           - { plugin: local/ltqcompliance, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
           - { plugin: local/ltqcompliance, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqaudit, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: local/ltqaudit, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqaudit, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: local/ltqaudit, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqaudit, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: local/ltqaudit, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
     name: ${{ matrix.plugin }} | ${{ matrix.moodle-branch }} | PHP ${{ matrix.php }} | ${{ matrix.database }}
     steps:
       - name: Quelltext auschecken
@@ -244,6 +250,11 @@ jobs:
         # dunkel), auf MariaDB nicht (Nachweis mit Boost; die Szenarien mit theme_ltq werden dort übersprungen, Regelabfragen,
         # Einschreibung, Kursabschluss und Erinnerungen laufen auf beiden Datenbanken). Die weichen Abhängigkeiten
         # local_ltqpdfua, local_ltqteamview und tool_dynamic_cohorts werden nirgends installiert (Feature Detection).
+        # local/ltqaudit hängt hart von local_ltqconsole ab (Feature-Schlüssel, Bereinigung bei der Deinstallation) und
+        # braucht es in allen Einträgen; auf PostgreSQL kommt theme_ltq dazu (Sicherheitsprotokoll hell und dunkel), auf
+        # MariaDB nicht (Nachweis mit Boost; die Szenarien mit theme_ltq werden dort übersprungen, Erfassung, Filter,
+        # CSV-Download mit eigenem Protokolleintrag und Löschlauf in Blöcken laufen auf beiden Datenbanken). Ereignisse anderer Suite-Plugins (Presets, Export,
+        # Wiederherstellungscodes, SSO) stehen nur im Katalog und brauchen die Plugins nicht (Feature Detection).
         run: |
           mkdir -p extra
           for p in ${{ matrix.extra }}; do
