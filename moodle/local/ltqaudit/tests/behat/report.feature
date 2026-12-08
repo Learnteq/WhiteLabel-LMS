@@ -55,8 +55,9 @@ Feature: Security log
 
   Scenario: A manager without the capability does not find the log among the reports
     Given I log in as "manager1"
-    When I navigate to "Reports" in site administration
-    Then I should not see "Security log" in the "region-main" "region"
+    When I visit "/admin/category.php?category=reports"
+    Then I should see "Logs" in the "region-main" "region"
+    And I should not see "Security log" in the "region-main" "region"
 
   Scenario: The administrator changes the retention and the change is logged
     Given I log in as "admin"

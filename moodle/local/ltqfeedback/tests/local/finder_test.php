@@ -370,7 +370,7 @@ final class finder_test extends feedback_testcase {
             $this->getDataGenerator()->enrol_user($student->id, $course->id, 'student');
         }
         $this->getDataGenerator()->enrol_user($student->id, $ended->id, 'student', 'manual', 0, self::NOW - WEEKSECS);
-        $DB->set_field('user_enrolments', 'timeend', time() - DAYSECS, ['userid' => $student->id,
+        $DB->set_field('user_enrolments', 'timeend', self::NOW - DAYSECS, ['userid' => $student->id,
             'enrolid' => $DB->get_field('enrol', 'id', ['courseid' => $ended->id, 'enrol' => 'manual'])]);
         foreach ([$ended, $hiddencourse, $nogrades, $prohibited, $switchedoff, $active] as $course) {
             $item = $this->create_manual_item($course, 'Item ' . $course->fullname);

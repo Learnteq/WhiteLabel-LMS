@@ -159,9 +159,10 @@ final class visibility_test extends teamview_testcase {
         $this->assertFalse($context['nomanager']);
         $this->assertTrue($context['uncertain']);
 
+        // Without overrides, so the check sees whether local_ltqcompliance is really installed.
+        compat::override_for_testing(null);
         if (compat::component_installed(compat::COMPLIANCE)) {
             // The real source profile of local_ltqcompliance 0.1.0.
-            compat::override_for_testing(null);
             $this->create_profile_field('compliancemanager');
             $boss2 = $generator->create_user(['username' => 'paula']);
             profile_save_custom_fields((int) $member->id, ['compliancemanager' => 'paula']);

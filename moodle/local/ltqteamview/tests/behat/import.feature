@@ -15,7 +15,7 @@ Feature: Import of line managers
   Scenario: The check writes nothing, the import adds valid rows and reports faulty rows
     Given I log in as "admin"
     And I am on the "local_ltqteamview > Import" page
-    And I upload "local/ltqteamview/tests/fixtures/import.csv" file to "CSV file" filemanager
+    And I upload "local/ltqteamview/tests/fixtures/import.csv" file to "" filemanager
     And I set the field "Delimiter" to "semicolon"
     When I press "Check without import"
     Then I should see "Result of the check (nothing written)" in the "region-main" "region"
@@ -25,7 +25,7 @@ Feature: Import of line managers
     And "//table[contains(@class, 'local-ltqteamview-errors')]//tr[td[normalize-space(.)='X-404']]/th[normalize-space(.)='4']" "xpath_element" should exist
     And I should see "Person and line manager are the same account" in the "region-main" "region"
     And I am on the "local_ltqteamview > Import" page
-    And I upload "local/ltqteamview/tests/fixtures/import.csv" file to "CSV file" filemanager
+    And I upload "local/ltqteamview/tests/fixtures/import.csv" file to "" filemanager
     And I set the field "Delimiter" to "semicolon"
     And I press "Import"
     And I should see "Result of the import" in the "region-main" "region"
