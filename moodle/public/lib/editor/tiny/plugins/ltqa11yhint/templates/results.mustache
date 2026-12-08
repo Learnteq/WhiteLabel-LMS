@@ -1,0 +1,69 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tiny_ltqa11yhint/results
+
+    Body of the result dialog of the accessibility check (US-E05-006 AK2). Every finding names the rule, the details,
+    the location and how to fix it, and has a button that jumps to the location in the editor; its accessible name
+    starts with the visible text and adds the rule, so that the buttons can be told apart in a list. The live region
+    "summary" is filled after the dialog is shown, so that screen readers announce the number of findings.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "hasfindings": true,
+        "findings": [
+            {
+                "index": 0,
+                "title": "Skipped heading level",
+                "detail": "A heading of level 4 follows a heading of level 2.",
+                "excerpt": "Results",
+                "fix": "Use the next level below the previous heading."
+            }
+        ],
+        "savehint": true,
+        "autohint": true,
+        "corechecker": true
+    }
+}}
+<div class="tiny-ltqa11yhint-results">
+    <p class="tiny-ltqa11yhint-summary" data-region="summary" role="status"></p>
+    {{#hasfindings}}
+    <ol class="tiny-ltqa11yhint-list">
+        {{#findings}}
+        <li class="tiny-ltqa11yhint-item">
+            <h3 class="h6 mb-1" id="tiny-ltqa11yhint-{{uniqid}}-{{index}}">{{title}}</h3>
+            <p class="mb-1">{{detail}}</p>
+            {{#excerpt}}
+            <p class="mb-1"><span class="fw-bold">{{#str}}location, tiny_ltqa11yhint{{/str}}:</span> <q>{{excerpt}}</q></p>
+            {{/excerpt}}
+            <p class="mb-2">{{fix}}</p>
+            <button type="button" class="btn btn-secondary" data-action="goto" data-index="{{index}}" aria-label="{{#str}}goto_label, tiny_ltqa11yhint, {{title}}{{/str}}">{{#str}}goto, tiny_ltqa11yhint{{/str}}</button>
+        </li>
+        {{/findings}}
+    </ol>
+    {{/hasfindings}}
+    <p class="tiny-ltqa11yhint-limits">{{#str}}limits, tiny_ltqa11yhint{{/str}}{{#corechecker}} {{#str}}corechecker, tiny_ltqa11yhint{{/str}}{{/corechecker}}</p>
+    {{#savehint}}
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="tiny-ltqa11yhint-{{uniqid}}-autohint" data-action="autohint" {{#autohint}}checked{{/autohint}}>
+        <label class="form-check-label" for="tiny-ltqa11yhint-{{uniqid}}-autohint">{{#str}}autohint, tiny_ltqa11yhint{{/str}}</label>
+    </div>
+    {{/savehint}}
+</div>

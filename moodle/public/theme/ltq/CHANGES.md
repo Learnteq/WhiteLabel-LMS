@@ -1,0 +1,202 @@
+# Änderungen theme_ltq
+
+## 0.3.0 (2026-12-03, Alpha)
+
+Inkrement 16: Theme-Overrides der Phase 2, Paket 2 (08 Schritt 3b): `neu:theme_bewertungsansicht` (2a), `neu:theme_abgabestatus` (2b, Entscheidung zu OP-7.T12), `neu:theme_kurseditor` (2c), `neu:theme_wl_darstellungsmenue` (2d), Rest `neu:theme_overrides_kurs_dashboard` (2e) und Theme-Anteil von Rest `neu:theme_responsive` (2f), zusammen 35 PT.
+
+### Neu
+
+- Bewertungsfortschritt (US-E06-009 AK1, Paket 2a): Personen mit `mod/assign:grade` sehen auf der Hauptseite der Aufgabe über der Zusammenfassung des Kerns „x von y bewertet, z verspätet, n ohne Abgabe“ als Text und Balken, mit Links auf die Bewertungstabelle mit den Kernfiltern (`status=requiregrading`, `graded`, `notsubmitted`). Zählung nach den Filtern des Kerns, „verspätet“ nach der Frist der Person (Override und Verlängerung). Klasse `local/assign_progress.php`, Template `theme_ltq/assign_grading_progress`.
+- Bewertungsansicht (US-E06-001 AK2, AK3): Override T23 `mod_assign/grading_actions` mit „Speichern und nächste“ als erster Primäraktion nach dem Formular, „Benachrichtigen“ nach den Knöpfen; ab 1200 x 700 px Dokument und Bewertung nebeneinander, getrennt scrollend; feste Farben des Kerns (Filter-Popover, Umschalter, Linien, Ziehleiste) an Tokens gebunden; Links im Kopf unterstrichen (axe 4.10.3 `link-in-text-block`).
+- Abgabestatus (US-E06-017 AK1 bis AK4, Paket 2b): Region „<Aktivität>: <Status>“ über der Statustabelle des Kerns für Lernende mit Entwurf, Abgabe, Frist abgelaufen, Wiederöffnung und Bewertung, Datum und Uhrzeit der Abgabe in Sprache und Zeitzone der Person, Dateinamen, nächster Schritt und „Jetzt einreichen“ (48 px, GET auf die Bestätigung des Kerns). Kein Renderer-Override von `mod_assign`: Ausgabe über `core_renderer::main_content()` (Entscheidung zu OP-7.T12, Ergänzung in 02 Abschnitt 3.4). Klasse `local/assign_status.php`, Template `theme_ltq/assign_submission_status`.
+- Kurseditor (US-E05-003 AK2, US-E05-004 AK3, US-E05-005 AK1, Paket 2c): Override T24 `core_courseformat/local/activitychooser/item` mit einer Zeile Beschreibung je Kachel; Modul `theme_ltq/course_editor`: Titel bleibt nach einem Fehler beim Speichern mit der Eingabe offen, Fehler am Feld und in einer höflichen Live-Region; Ansage der neuen Position nach Ziehen oder „Verschieben nach“ und des Fehlschlags; Aktivitätslisten im Dialog „Verschieben nach“ mit Rolle `group`. Partial `_editor.scss` (Zielgrößen 24 px, Hover und Auswahl der Kacheln, Badge „Verborgen“).
+- Darstellung (US-E01-008 AK1 bis AK3, US-E18-008 AK1, US-E12-004 AK1, Paket 2d): Eintrag „Darstellung“ im Benutzermenü statt der drei Farbmodus-Einträge; mit JavaScript nicht modaler Dialog (Template `theme_ltq/appearance_menu`, Modul `theme_ltq/appearance`) mit Schriftgröße 100/125/150 %, Farbmodus, Schrift (Atkinson Hyperlegible) und Bewegung, je 1 Klick ohne Neuladen; Seite „Darstellung“ mit denselben Feldern. Neue Nutzerpräferenzen `theme_ltq_fontscale`, `theme_ltq_readablefont`, `theme_ltq_motion` (Privacy Provider), Attribute am `html`-Element, Tokens in `_base.scss` und `_motion.scss`, Dialog in `_appearance.scss`.
+- Primärnavigation (US-E02-004 AK1, AK3, Paket 2e): Hook `primary_extend` mit „Start“, „Meine Kurse“, „Kalender“, „Mitteilungen“, „Hilfe“, Website-Administration nur für Berechtigte; Einstellungen `flatprimarynav` (Standard an) und `helpurl`; `aria-current="page"` für den aktiven Eintrag der Seite (Modul `navigation`).
+- Responsive (OP-7.V03, Paket 2f): Teilnehmende mit Initialen ohne Überlappung (24 px) und Auswahl unter der Tabelle auf Bildschirmbreite, versteckter Tooltip der Benachrichtigungseinstellungen ohne Breitenbeitrag; Dashboard-Blöcke (Zeitleiste, Kursübersicht) brechen bei 150 % und 320 px um.
+
+### Geändert
+
+- Vertrag: `OVERRIDES` mit T23 und T24, `USED_PARTIALS` mit Bewertungsansicht (`grading_app`, `grading_panel`, `grading_navigation`, `review_panel`), Einreichungsweg (`user_submission_actionmenu`), Aktivitätsauswahl (`activitychooser`, `modchoosercontainer`, `tabcontent`, `search`, `favourites`, `help`), Dialogen „Verschieben nach“ (`movecm`, `movesection`), `cm/visibility`, `core/inplace_editable`, `core/user_menu`, `core/moremenu` und `theme_boost/primary-drawer-mobile`; neu `CHECKSUM_OVERRIDES` mit Prüfsumme je Zweig für T23 und T24. Verträge 501, 502 und 503 neu aufgezeichnet, bisherige Sätze unverändert.
+- `_boost-dark.scss` (5.1, 5.2): Tabs der Aktivitätsauswahl (statische Textfarbe des Kerns), verborgene und verwaiste Abschnitte, Ziel „Hierher verschieben“ und Abschlusslink im Bearbeitungsmodus an Tokens gebunden.
+- Benutzermenü: ein Eintrag „Darstellung“ statt „Farbmodus: Hell / Dunkel / Systemeinstellung folgen“; Behat `colour_mode.feature` entsprechend umgestellt. Strings `usermenuitem` und `usermenuitemselected` entfernt.
+- Version 2026121400, Release 0.3.0; `requires` und `supported` unverändert.
+
+### Korrekturen aus der CI (QA-Bericht 0.3.0, CI-Runde 1)
+
+- Bewertungstabelle der Aufgabe: Im scrollenden Bereich des Themes (`.ltq-table-region`) verschob die klebende Kopfzeile des Kerns (`top: $navbar-height`) sich um 60 px über die erste Abgabe und verdeckte deren Aktionsmenü; dort klebt sie nicht mehr (5.1 bis 5.3, QA-TH0.3.0-022).
+- Farbmodus: `compat` ruft `\theme_boost\colour_mode` nur auf, wenn die Klasse existiert, auch bei Überschreibung der Erkennung in Tests (5.1, 5.2, QA-TH0.3.0-023).
+- Dunkelmodus 5.1 und 5.2: Aktivitätsdaten, „Block hinzufügen“ (`.btn-add-content`) mit Hover und Fokus, Hinweis zur Höchstzahl der Abschnitte, Abschlussdialog, Aktionsmenü und Titel verborgener Blöcke sowie kleine Texte der zuletzt besuchten Elemente an Tokens gebunden (QA-TH0.3.0-024, -025, -028).
+- Aktivitätsauswahl: Link einer Kachel mindestens 24 px hoch, auch in 5.1 (QA-TH0.3.0-026).
+- Behat: „Appearance“ auf der Einstellungsseite im Hauptbereich angeklickt; Bearbeitungsmodus über den Kernschritt mit `editmode.php` und Prüfung des Schalters (QA-TH0.3.0-021, -027).
+
+### Korrekturen aus der CI (QA-Bericht 0.3.0, CI-Runde 2)
+
+- Autovervollständigung: Override T25 `core/form_autocomplete_input` ohne das Attribut `list` am Feld mit Vorschlägen (zeigt im Kern auf eine `ul`, keine `datalist`, und macht `role="combobox"` ungültig, axe `aria-allowed-role` in der Personenwahl der Bewertungsansicht, alle Zweige) und mit `aria-controls` auf die Vorschlagsliste (ARIA 1.2, bei geöffneter Liste axe `aria-required-attr`). Verhalten unverändert, `core/form-autocomplete` liest `list` nicht. Vertrag mit `OVERRIDES` und `CHECKSUM_OVERRIDES` um T25 ergänzt, Kern-Template 501, 502 und 503 gleich (QA-TH0.3.0-029).
+
+### Korrekturen aus den Reviews (QA-Bericht 0.3.0, Runde 2)
+
+- Bewertungsfortschritt: „bewertet“ folgt der Bedingung des Kernfilters `graded` (Bewertung neuer als die letzte Abgabe, unabhängig vom Status), ein bewerteter Entwurf und eine Bewertung ohne Abgabe zählen mit; Zahl am Link und Zeilen der gefilterten Tabelle stimmen überein (QA-TH0.3.0-001).
+- Bewertungsfortschritt: Fristen aller Personen mit fester Zahl von Abfragen (Overrides der Aufgabe, Gruppenmitgliedschaften und relative Kursdaten je einmal), keine Abfragen mehr je Person (QA-TH0.3.0-002).
+- Aktivitätsauswahl: Das Symbol einer Kachel schrumpft nicht mehr und überdeckt den Namen nicht (QA-TH0.3.0-003).
+- Kurseditor: Nur Titel von Abschnitten und Aktivitäten werden nach einem Fehler wieder geöffnet; öffnet sich das Feld nicht innerhalb von 2 s, erscheint die Meldung des Kerns (QA-TH0.3.0-005). Die Beobachtung der Dialoge läuft höchstens einmal je Bildaufbau und nur in Dialogen des Kerns (QA-TH0.3.0-006).
+- Abgabestatus: Aktivitätsname nur einmal escaped (QA-TH0.3.0-007); Datum mit führender Null (TT.MM.JJJJ, QA-TH0.3.0-012); Überschrift h2 unter dem h1 der Aktivität, Entwurf im Ton Warnung (QA-TH0.3.0-013).
+- Renderer: Fehler der Statusbereiche (`\Throwable`, auch `TypeError` aus einer anderen API von `mod_assign`) werden als Debugging-Meldung berichtet, die Seite des Kerns bleibt (QA-TH0.3.0-008).
+- Behat: Schritte zu Schaltflächen auf den eigenen Bereich eingeschränkt (QA-TH0.3.0-009); Primärnavigation mit „Meine Kurse“, höchstens fünf Einträgen und ohne „Mehr“-Menü (QA-TH0.3.0-015).
+- CI: Die MariaDB-Einträge von `theme/ltq` laufen mit `local/ltqconsole` wie im Auftrag; `version.php` bleibt ohne harte Abhängigkeit (QA-TH0.3.0-010, OP-7.V13).
+- Darstellung: Option „Systemeinstellung folgen“ für Bewegung (QA-TH0.3.0-011); der Dialog steht im DOM direkt nach dem Benutzermenü, Escape schließt ihn auch nach dem Verlassen (QA-TH0.3.0-014).
+- Hilfe: Eintrag nur mit `helpurl` oder einer bewusst gesetzten Dokumentation der Website, nicht mehr mit `https://docs.moodle.org` (QA-TH0.3.0-016).
+- Upstream-Vermerke: T24 mit den richtigen Unterschieden je Zweig (QA-TH0.3.0-017), T01 mit dem Bezug zu US-E02-004 (QA-TH0.3.0-019).
+- PHPUnit für die Eingangsbestätigung des Kerns nach dem Einreichen (QA-TH0.3.0-020).
+
+### Tests
+
+- PHPUnit: `assign_progress_test`, `assign_status_test`, `appearance_test`, `primary_navigation_test`, `package2_styles_test`, Erweiterungen in `hook_callbacks_test`, `core_renderer_test`, `provider_test` und `template_contract_test` (Prüfsummen, Pfade für `mod_assign`; CI-Runde 2: `test_autocomplete_input_without_list` für T25).
+- Behat ohne JavaScript: `assign.feature`, `appearance.feature`, `primary_navigation.feature`; mit JavaScript und axe (CI): `package2_accessibility.feature`.
+
+### Zurückgestellt (je eigenes Inkrement)
+
+- US-E06-017 AK1 auf Kursseite und Fristenübersicht (mit `block_ltqnext`, OP-7.V04), Filter „verspätet“ (Kern, OP-7.V15), Wortlaut der Kern-Statustabelle (Preset, OP-7.V16), US-E06-010 (R2).
+- US-E02-002 AK1 bis AK3 (Fristen und Dashboard, `block_timeline` ab 5.3 React, Dashboard-Layout R2), T12 `core/activity_header`, T13 `section`, T14 Aktivitätskarte.
+- US-E04-001 AK3 LCP (`neu:wl_a11y_ci`), US-E12-004 AK2 und AK3.
+- R1.5: `neu:theme_kommunikation_overrides` (OP-7.V09), `neu:theme_fortschritt` (OP-7.V05), `neu:theme_lernpfad` (OP-7.V10), `neu:theme_appstil` (OP-7.V11), `neu:theme_diagramme_a11y` (OP-7.V12).
+
+## 0.2.0 (2026-12-03, Alpha)
+
+Inkrement 15: Theme-Overrides der Phase 2, Paket 1 (08 Schritt 3b): Teile von `neu:theme_overrides_kurs_dashboard` und `neu:theme_responsive`, zusammen 33 PT.
+
+### Neu
+
+- Kurs-Header (US-E03-001 AK1 bis AK3, OP-7.N02): Fortschritt in Prozent, Anzahl und Balken sowie „Weiter lernen“ bzw. „Kurs starten“ unter dem Titel der Kursseite, mit denselben Daten wie `block_ltqnext` (`\block_ltqnext\local\store::course()`). Nur für Lernende; ohne Abschlussverfolgung ohne Fortschritt und ohne leeres Element; ohne `block_ltqnext` oder mit ausgeschaltetem Feature ist der Kopf der von Boost. Der Fortschritt folgt dem manuellen Abschluss ohne Neuladen (Modul `course_header`).
+- Abschlussbedingungen als Text (US-E03-003): Override T15 `core_courseformat/local/content/cm/completion`; Lernende sehen jede automatische Bedingung mit Status „Done:“, „To do:“ oder „Failed:“ als Liste statt im Dropdown. Der manuelle Abschlussknopf bleibt Kern (zugänglicher Name mit Aktivitätsname und Status).
+- Gesperrte Aktivitäten (US-E03-007): Override T16 `core_courseformat/local/content/cm/availability` mit der Kennzeichnung „Gesperrt“ vor den Voraussetzungen des Kerns (Links und Daten in Sprache und Zeitzone der Person).
+- Aktivitätsnavigation (US-E03-009): Override T17 `core_course/activity_navigation` und Methode `activity_navigation()` des vorhandenen Renderers: „Zurück: Name“ und „Weiter: Name“, Ziele 44 x 44 px, die gesperrte nächste Aktivität mit Grund, Link auf die nächste verfügbare; auch neben dem Kursindex.
+- Abschnitte (US-E03-002): Erstzustand für Lernende über die Kern-Präferenz (`contentcollapsed`), nur der aktuelle bzw. erste offene Abschnitt aufgeklappt; Abschnittsköpfe mit Zielgröße und sichtbarem Fokus.
+- Sprunglinks (US-E02-009): Override T07 `core/skip_links`, Fokusstil aus Tokens, der Link führt den Fokus auf die Hauptüberschrift; der erste Tab erreicht immer den Sprunglink (Modul `navigation`).
+- Kursübersicht (US-E02-003): Override T19 `block_myoverview/view-cards` mit Fortschritt als Zahl und Balken; Kurse ohne Bild erhalten das Muster in der Primärfarbe des Themes (`get_generated_color_for_id()`).
+- Responsive (US-E04-001 AK1, AK2, AK4; US-E04-002 AK1 bis AK3): Partial `_responsive.scss` (Reflow bei 320 px und 200 % Schrift, Datumsangaben im Aktivitätskopf, tertiäre Navigation, Bilder, Tabellen), Zielgrößen 24 px für Kontrollkästchen, Symbolschaltflächen, Kursindex und Abschlussknöpfe, 44 px für primäre Aktionen nach der Liste `classes/local/primary_actions.php`, Mobilmenü mit 44 px hohen Einträgen und Escape; Modul `table_region` für breite Tabellen in einem beschrifteten, per Tastatur fokussierbaren Bereich (Bewertungsübersicht im Container `.gradeparent`).
+- Referenzseiten (docs/qa/referenzseiten.md, Lernende und Lehrende): Kopf von Kalender-Terminen und Bewertungsbereich der Aufgabe im Dunkelmodus an Tokens gebunden, abgeblendete Aktivitäten im Kursindex (5.1, 5.2 mit festen Farben) an `--ltq-color-text-muted`, Menüleiste von TinyMCE unter 480 px mit Umbruch, Zeilen der tertiären Navigation ohne negativen Rand, Hilfesymbole und Kontrollkästchen der Bewertungsansicht mit 24 px.
+- Partial `_course.scss` für Kurs-Header, Abschlussliste, Kennzeichnung „Gesperrt“, Aktivitätsnavigation, Abschnittsköpfe, Kurskarten und Sprunglinks, nur Tokens und logische Eigenschaften.
+- Upstream-Vermerk (Kern-Datei, Zweige, Grund) in allen Overrides, auch in T01, T03, T04, T11 und `admin_setting_tabs` (dort fehlten `@copyright` und `@license`, ergänzt).
+
+### Geändert
+
+- `core/full_header` (T11): Kurs-Header (`courseheader`) in eigener Zeile unter dem Titel statt neben den Brotkrumen; ohne Inhalt entfällt der Container.
+- Vertragsdaten: `template_contract` erkennt Eltern-Templates (`<`) und Blöcke (`$`), ordnet Kern-Subsysteme (`core_course`, `core_courseformat`) und Plugin-Typen (`block`) ihren Verzeichnissen zu und beobachtet zusätzlich die Kern-Templates um die Overrides (`USED_PARTIALS`); die Verträge der Zweige 501, 502 und 503 sind neu aufgezeichnet, die bisherigen Sätze unverändert.
+- Version 2026121300, Release 0.2.0; `requires` und `supported` unverändert.
+
+### Korrekturen aus den Reviews (QA-Bericht 0.2.0, Runde 2)
+
+- Schalter (`form-switch`) behalten ihre Form: 48 x 24 px statt quadratischer 24 px (QA-TH0.2.0-001).
+- `table_region` prüft Tabellen nach dem Sortieren, Filtern und Blättern dynamischer Kern-Tabellen erneut (Ereignis `tableContentRefreshed`, Beobachtung des Hauptbereichs); Name aus der nächsten Überschrift vor der Tabelle, laufende Nummer bei gleichen Namen (QA-TH0.2.0-002, -016).
+- Ab 5.3: Override `core_courseformat/local/linearnavigation/footer_content` und Renderer-Methode `render_local__linearnavigation__footer_content()`; neben der Aktivitätsnavigation des Themes zeigt die Fußleiste des Kerns nur Abschlussknopf und „Back to course“ (QA-TH0.2.0-003).
+- Abschlussliste fällt auf das Dropdown des Kerns zurück, wenn der Kern keine Bedingungen liefert (QA-TH0.2.0-006).
+- Kurs-Header: Live-Aktualisierung nur für Aktivitäten, die `block_ltqnext` zählt (`data-cmids`), Fortschritt als höfliche Live-Region, „Weiter lernen“ 48 px, englischer String „{$a}%“ (QA-TH0.2.0-008, -017).
+- Erster Tab: Klick oder Fragment in der Adresse setzt den Startpunkt wie in Boost (QA-TH0.2.0-009).
+- Aktivitätsnavigation unter 576 px mit Abstand zum Kursindex-Umschalter und zur Fußleiste (QA-TH0.2.0-018).
+- Override-Nummern nach 02 (T07, T15, T16, T17, T19); Vertrag beobachtet `block_myoverview/progress-bar` (QA-TH0.2.0-005, -011).
+
+### Tests
+
+- PHPUnit: Kurs-Header mit und ohne `block_ltqnext` (übersprungen ohne Block), Erstzustand der Abschnitte, primäre Aktionen, Aktivitätsnavigation (normal, gesperrt, Ende, leer), Kursbild-Farbe und Kontrast, Module je Seite, Upstream-Vermerk und Pfade im Vertragstest.
+- PHPUnit nach den Reviews: Schalter-Regel, Zusatzschlüssel der Overrides aus den Exportern des Kerns (`override_context_test`), Renderer mit `block_ltqnext`, Fußleiste der linearen Navigation (5.3), mitgezählte Aktivitäten des Kurs-Headers.
+- Behat ohne JavaScript `course_page.feature`, mit JavaScript und axe `course_page_accessibility.feature` (Hell, Dunkel, 320 px, Tastatur, Mobilmenü, Zielgrößen 320 und 360 px, Kurskarten mit Suche, Tabellenbereich nach dem Sortieren, Abschnittszustand nach neuer Anmeldung).
+
+### Zurückgestellt (je eigenes Inkrement, 77 PT)
+
+Im Register als nächste Pakete OP-7.V02 bis OP-7.V12.
+
+- Rest `neu:theme_overrides_kurs_dashboard` (4 PT): US-E02-004 flache Primärnavigation (ab 5.3 React, nur über `primary_extend` und Tokens, mit T01, T09, T10), US-E02-002 AK3 Dashboard mobil (braucht `layout_dashboard`), T14 Aktivitätskarte (US-E03-011, R2).
+- Rest `neu:theme_responsive` (3 PT): US-E04-001 AK3 LCP mit Lighthouse in der CI (`neu:wl_a11y_ci`).
+- `neu:theme_abgabestatus` (6 PT): Statusanzeige der Aufgabe ist `html_table` ohne Template; braucht eine Architekturentscheidung (Ausnahme für den Renderer von `mod_assign` oder Sprachanpassung per Preset).
+- `neu:theme_fortschritt` (8 PT, R1.5), `neu:theme_bewertungsansicht` (8 PT), `neu:theme_kurseditor` (8 PT), `neu:theme_wl_darstellungsmenue` (8 PT), `neu:theme_kommunikation_overrides` (16 PT, R1.5), `neu:theme_lernpfad` (7 PT, R1.5), `neu:theme_appstil` (5 PT, R1.5), `neu:theme_diagramme_a11y` (4 PT, R1.5).
+
+## 0.1.3 (2026-12-02, Alpha)
+
+Behebung OP-7.T03: Kontrast der Status-, Badge- und Feedbackfarben des Kerns im Dunkelmodus.
+
+### Behoben
+
+- Ursache: Boost und die Plugin-Stylesheets des Kerns schreiben Status- und Ergebnisfarben als feste Werte zur Build-Zeit (`$success` #357a32 und `$danger` #ca3120 in `theme/boost/scss/moodle/modules.scss`, `color: black` und helle Flächen in `mod/assign/styles.css`, `mod/quiz/styles.css` und `grade/report/user/styles.css`, weißer Text von `.badge` und `.text-bg-*`, weiße Hover-Schrift der Subtle-Schaltflächen). Sie folgen weder `data-bs-theme` noch der Token-Brücke; im Dunkelmodus des Themes lagen „Erledigt“ bei 3,5:1 und „Nicht bewertet“ bei 1,1:1.
+- Neues Partial `scss/ltq/_status.scss` (alle Zweige, Dunkelmodus): Bedingungen des automatischen Abschlusses (5.2, 5.3) und Abschlussstatus im Kursindex, Abgabe- und Bewertungsstatus sowie Bewertungstabelle von `mod_assign`, bewerteter Versuch in `mod_quiz`, bestanden und nicht bestanden, Nutzerbericht der Bewertungen und Textlinks in Hinweisen (5.3) an Feedback- und Flächen-Tokens gebunden. In beiden Modi: die Hervorhebung im Testbericht (`#page-mod-quiz-report .highlight`, auch hell nur 3,8:1, wie in Boost) und Schaltflächen in Hinweisen.
+- Schaltflächen in Hinweisen (QA-TH0.1.3-003): Die Linkregel des Kerns (`.alert-<farbe> a`) übersteuert die Schriftfarbe von `.btn`. Die Linkregel des Themes gilt nur noch für Textlinks (`a:not(.btn)`), Schaltflächen in Hinweisen nutzen wieder ihre eigenen Variablen (dunkel vorher 1,4:1, beim Hover 1,0:1; hell vorher 3,4:1 bzw. 1,6:1 für eine Primärschaltfläche in einem Info- bzw. Warnhinweis, jetzt 4,9:1).
+- `_boost.scss`: Badges und `.text-bg-*` in Primär, Erfolg, Gefahr, Warnung und Info mit Solid- und On-Solid-Token (auch die Abschluss-Badges von 5.1; vorher 2,2:1 bis 2,5:1 im Dunkelmodus, Warnung ohne Textklasse 2,4:1 auch hell), Umriss-Schaltflächen Erfolg, Warnung und Info aus Feedback-Tokens, aktuelle Seite im Kursindex aus den Primär-Tokens (verborgene geöffnete Aktivität vorher 1,2:1 hell und 2,0:1 dunkel).
+- Abschlussknöpfe im Hover und Fokus (QA-TH0.1.3-001): Die Subtle-Schaltflächen des Kerns („Erledigt“ ist `.btn-subtle-success`, „Als erledigt markieren“ und „Zu erledigen“ sind `.btn-subtle-body`) folgen im Dunkelmodus beim Hover und bei `:focus-visible` den Solid- und On-Solid-Tokens bzw. den neutralen Aktions-Tokens, ebenso Primär, Sekundär, Gefahr, Warnung und Info. Vorher „Erledigt“ 2,2:1 (alle Zweige) und „Als erledigt markieren“ 2,5:1 (5.1, 5.2), jetzt 8,3:1 und 11,4:1.
+- `_boost-dark.scss` (5.1, 5.2): Aktivitätskopf mit Abschluss, Daten und Beschreibung, in 5.1 `.activity-header` selbst und in 5.2 `.activity-details` (QA-TH0.1.3-002, 5.1 vorher 1,05:1), verborgene Aktivität auf der Kursseite (feste helle Fläche, Symbol und Badges mit `mix-blend-mode: multiply`, auch beim Hover im Bearbeitungsmodus), Fragenkästen, Testauswertung und feste Spalten in `mod_quiz` aus Tokens; Abschluss-Badges von 5.1 ohne `mix-blend-mode: multiply`, das Text und Fläche auf dunkler Seite fast schwarz machte.
+- Die Werte der Tokens bleiben unverändert: Die Paare erreichen 4,5:1 (Text) bzw. 3:1 (Symbole), es fehlte die Bindung der Kern-Selektoren.
+
+### Abwägungen im hellen Modus
+
+- Warnung (QA-TH0.1.3-008): `.text-bg-warning` und `.badge.bg-warning.text-dark` behalten hell die dunklere Schrift des Kerns (8,7:1 und 6,7:1); nur `.badge.bg-warning` ohne Textklasse nimmt hell die On-Solid-Farbe (vorher 2,4:1, jetzt 6,1:1). Im Dunkelmodus gilt für alle drei die On-Solid-Farbe (7,6:1).
+- Schaltflächen in Hinweisen zeigen hell wieder ihre eigenen Farben statt der Linkfarbe des Hinweises. Dadurch sinkt der Kontrast einer Umriss-Schaltfläche Gefahr in einem Info-Hinweis von 15,7:1 auf 8,6:1 und einer Sekundärschaltfläche von 16,8:1 auf 16,7:1; beide bleiben über 7:1. Bewusste Abwägung: Die Linkfarbe des Hinweises machte Primärschaltflächen unlesbar (3,4:1 und 1,6:1).
+
+### Tests
+
+- PHPUnit `tests/local/status_contrast_test.php`: Kontrast aller verwendeten Token-Paare im Dunkelmodus (und in beiden Modi für Badges, Umriss-Schaltflächen, Schaltflächen in Hinweisen und Kursindex) aus `_tokens.scss`, darunter Hover der Subtle-Schaltflächen, Aktivitätskopf 5.1 und verborgene Aktivität; Bindung der Kern-Selektoren an diese Tokens; Partial in allen Zweigen; Rücksetzen der Feature Detection in `tearDown()`.
+- PHPUnit `tests/local/status_cascade_test.php` (neu, QA-TH0.1.3-004): kompiliert das Theme mit Boost des laufenden Zweigs und den Stylesheets von `mod_assign`, `mod_quiz` und Nutzerbericht und prüft, dass jede Bindung die Kaskade (Wichtigkeit, Spezifität, Reihenfolge) gegen die Regeln des Kerns für dieselbe Eigenschaft gewinnt; die CI-Matrix führt das auf 5.1, 5.2 und 5.3 aus.
+- Behat `@javascript @accessibility` `tests/behat/status_colours.feature`: Lernende mit erledigtem Abschluss und eingereichter Aufgabe, axe auf Abschlussbedingungen und Abgabestatus sowie auf den manuellen Abschlussknopf „Erledigt“ im Hover, in Hell und Dunkel.
+- `local_ltqtemplates`: Die Szenarien der Startvorlagen-Kurse in `tests/behat/accessibility.feature` laufen zusätzlich in `theme_ltq` hell und dunkel (vorher nur Boost, Vermerk im QA-Bericht `local_ltqtemplates` 0.1.0).
+
+## 0.1.2 (2026-12-02, Alpha)
+
+Inkrement 4: Login-Slot für den Builder.
+
+### Neu
+
+- Slot `login` wird auf der Login-Seite ausgegeben: Inhalt des Slots um die Kernausgabe herum, die Kernausgabe (Formular, Identitätsanbieter, Meldungen) erscheint unverändert an der Marke `slot_content::CORE_MARKER`; ohne Marke steht der Slot vor der Kernausgabe, ohne Inhalt bleibt die Login-Seite unverändert. Kein weiteres Template-Override.
+- Tests für den Login-Slot mit und ohne Marke.
+
+### Behoben
+
+- `.btn-outline-danger` und `blockquote` aus Tokens: Boost 5.1 und 5.2 kompilieren beide Farben statisch, im Dunkelmodus lag der Kontrast unter 4,5:1 (CI von Inkrement 4).
+
+### Behoben nach dem Review
+
+- Der Slot `login` erscheint nur auf der Login-Seite (Seitentyp `login-index`); Registrierung, Passwort vergessen, MFA, Altersprüfung und OAuth 2 mit dem Layout `login` bleiben unverändert (QA-B0.2.0-005).
+
+## 0.1.1 (2026-12-01, Alpha)
+
+Inkrement 3: Slot für den Builder.
+
+### Neu
+
+- Hook `\theme_ltq\hook\slot_content` mit den Slots `frontpage` (wirksam) und `login` (vorbereitet); der Renderer gibt den Slot `frontpage` im Hauptbereich der Startseite vor der Kernausgabe aus, ohne Inhalt bleibt die Kernausgabe unverändert, ein fehlerhafter Rückruf leert nur den Slot.
+- Öffentliche Klasse `\theme_ltq\api\palette` für den Lesezugriff auf Farb-Tokens in Hell und Dunkel einschließlich Markenfarbe; `brand::compute()` liefert zusätzlich den Token-Satz.
+- Tests für Slot mit und ohne Rückruf, Reihenfolge, Fehlergrenze und Palette.
+
+## 0.1.0 (2026-11-30, Alpha)
+
+Inkrement 2: Grundgerüst des Themes.
+
+### Neu
+
+- Boost-Child `theme_ltq` mit SCSS-Callbacks (pre, main, extra, precompiled), einem Renderer und Einstellungen in Stufen (Grundlagen, Farbmodus, Erweitert), über die Admin-Suche auffindbar.
+- Design-Tokens als CSS Custom Properties `--ltq-*` (global, semantisch hell und dunkel, Komponente), generiert mit `cli/build_tokens.php` aus der DTCG-Datei des Design-Systems; Brücke auf Bootstrap (`--bs-*`, Grauskala, Kanalwerte) und ab 5.3 auf das Moodle Design System (`--mds-*`) per Feature Detection.
+- Markenfarbe mit Kontrastprüfung beim Speichern: ungültige Werte werden abgelehnt, nicht konforme Farben auf die nächste konforme Stufe korrigiert, Eingabe und Variante werden angezeigt (US-E15-001 AK2).
+- Zusätzliches SCSS mit Syntaxprüfung und Staging-Kompilierung; ungültiger Code wird nie live geschaltet, vorkompiliertes CSS als Rückfall (US-E12-015).
+- Farbmodus nach US-E12-003: Kern-Farbmodus ab 5.3, eigene Schicht für 5.1 und 5.2; externes Startskript ohne Aufblitzen; Umschalter in Kopfleiste (1 Klick, auch auf der Login-Seite ohne Anmeldung), Benutzermenü und Einstellungsseite „Darstellung“; Kopfleisten-Umschalter abschaltbar; Übernahme der Wahl nach dem Login nur ohne vorhandene Präferenz; einmalige Migration der eigenen Präferenz nach einem Upgrade auf 5.3.
+- Kompatibilitätsschicht `\theme_ltq\local\compat` (Kern-Farbmodus, React und Design System, Benutzermenü-Einträge).
+- Template-Overrides T01 `theme_boost/navbar`, T03 `theme_boost/footer`, T04 `theme_boost/login`, T11 `core/full_header` und `theme_boost/admin_setting_tabs` (Reiter mit `role="presentation"`, `aria-controls`, `aria-labelledby`) mit Vertragstests gegen die Kern-Templates der Zweige 5.1 bis 5.3.
+- Dunkelmodus auf 5.1 und 5.2 deckt alle Flächen ab, die Boost dort fest weiß kompiliert, einschließlich der Login-Seite; Button-Tokens gelten in beiden Modi.
+- Schriften Inter Variable und Atkinson Hyperlegible lokal (SIL OFL 1.1) mit Lizenztexten und `thirdpartylibs.xml`.
+- RTL ausschließlich über logische Eigenschaften, reduzierte Bewegung, unterstrichene Links im Fließtext.
+- SVG-Logos werden von Skripten und externen Verweisen bereinigt; Alternativtext ist Pflicht, sobald ein Logo gesetzt ist.
+- Privacy Provider für die Präferenz `theme_ltq_colourmode`.
+- Recht `theme/ltq:editexpertscss` für das zusätzliche SCSS.
+- PHPUnit- und Behat-Tests, CI-Einträge für Moodle 5.1, 5.2 und 5.3 mit PostgreSQL und MariaDB.
+
+### Korrekturen aus dem QA-Review (Runde 2)
+
+- Zusätzliches SCSS darf keine Farb-Tokens und Farb-Brücken (`--ltq-*`, `--bs-*`, `--mds-*`) setzen (QA-T0.1.0-001).
+- Gespeichertes zusätzliches SCSS wird bei jeder Kompilierung erneut geprüft und bei einem Fehler weggelassen; Hinweis über Status-Check und Einstellungsseite (QA-T0.1.0-002).
+- Kommentare am Zeilenende in den Partials als `/* */`, damit das vorkompilierte Ersatz-CSS gültig ist (QA-T0.1.0-003).
+- Ab 5.3 wird der Kern-Farbmodus nur genutzt, wenn er eingeschaltet ist; sonst läuft die eigene Schicht weiter, mit Hinweis und Status-Check (QA-T0.1.0-004).
+- Die Installation ändert die Konfiguration von `theme_boost` nicht mehr; `db/install.php` entfällt (QA-T0.1.0-005).
+- Keine YUI-Reset- und Basis-Stylesheets mehr (`$THEME->yuicssmodules = []`, QA-T0.1.0-006).
+- Fehlermeldungen der Einstellungen mit `role="alert"`, `aria-describedby` und `aria-invalid` (QA-T0.1.0-007), nur noch einfach maskiert (QA-T0.1.0-012).
+- SVG-Bereinigung per Erlaubnisliste (QA-T0.1.0-008).
+- Farbmodus-Modul auf jeder Seite, auch bei ausgeblendetem Umschalter (QA-T0.1.0-009).
+- Vertragstests: ersetzte Partials beobachtet, alle Templates müssen zum selben Zweig passen (QA-T0.1.0-010).
+- Alternativtext des Logos über `format_string()` (QA-T0.1.0-013).
+- Kontrastprüfung der Markenfarbe auch im Hochkontrast-Modus wie im Token-Build (QA-T0.1.0-015).
+- Kein zweites Startskript, wenn der Kern-Farbmodus sein eigenes einfügt (QA-T0.1.0-016).
+- Schriftversionen in `thirdpartylibs.xml`, Kommentar im Footer-Override, Bezeichnung der Option Noto Sans (QA-T0.1.0-017).

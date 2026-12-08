@@ -1,0 +1,133 @@
+/**
+ * This file is part of Moodle - http://moodle.org/
+ *
+ * Moodle is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Moodle is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ * Styles of tool_ltqexport: start page, status page and tables. Colours come from the tokens of theme_ltq with the
+ * variables of Boost as fallback; status is always text.
+ *
+ * @package    tool_ltqexport
+ * @copyright  2026 Learnteq UG (haftungsbeschränkt)
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+.tool-ltqexport-intro,
+.tool-ltqexport-job {
+    max-width: 60rem;
+}
+
+.tool-ltqexport-start,
+.tool-ltqexport-jobs,
+.tool-ltqexport-summary,
+.tool-ltqexport-result,
+.tool-ltqexport-items {
+    margin-bottom: 1.5rem;
+}
+
+.tool-ltqexport-tablewrap {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.tool-ltqexport-tablewrap:focus-visible {
+    outline: 2px solid var(--ltq-color-focus, var(--bs-primary, #0f6cbf));
+    outline-offset: 2px;
+}
+
+.tool-ltqexport-tablewrap caption {
+    caption-side: top;
+}
+
+.tool-ltqexport-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.tool-ltqexport-status {
+    display: inline-block;
+    padding: 0 0.5rem;
+    border: 1px solid currentcolor;
+    border-radius: 1rem;
+    white-space: nowrap;
+}
+
+.tool-ltqexport-dl {
+    display: grid;
+    grid-template-columns: minmax(8rem, max-content) 1fr;
+    gap: 0.25rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.tool-ltqexport-dl dt {
+    font-weight: 600;
+}
+
+.tool-ltqexport-dl dd {
+    margin: 0;
+}
+
+.tool-ltqexport-break {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.tool-ltqexport-progress {
+    margin-bottom: 0.75rem;
+}
+
+.tool-ltqexport-progress label {
+    display: block;
+    font-weight: 600;
+}
+
+.tool-ltqexport-progress progress {
+    width: 100%;
+    max-width: 30rem;
+    height: 1rem;
+}
+
+.tool-ltqexport-progresstext {
+    font-variant-numeric: tabular-nums;
+}
+
+.tool-ltqexport-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.tool-ltqexport-shortname {
+    font-weight: 400;
+}
+
+/* Check boxes of the export form and of the settings: Boost of 5.1 renders them with 13 pixels. Each check box gets
+   a target of 24 pixels (WCAG 2.2, success criterion 2.5.8). */
+.tool-ltqexport-form input[type="checkbox"],
+input[type="checkbox"][id^="id_s_tool_ltqexport_"] {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+}
+
+@media (max-width: 575.98px) {
+    .tool-ltqexport-dl {
+        grid-template-columns: 1fr;
+    }
+
+    .tool-ltqexport-dl dd {
+        margin-bottom: 0.5rem;
+    }
+}

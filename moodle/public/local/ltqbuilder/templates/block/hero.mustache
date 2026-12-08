@@ -1,0 +1,71 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqbuilder/block/hero
+
+    Block hero: heading on the first level of the page, short text, optional image with scrim or surface,
+    up to two actions.
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * heading Heading text.
+    * level Heading level.
+    * text Short text.
+    * hasimage Whether an image is shown.
+    * image Object with url, alt, width, height, hasdimensions.
+    * overlay scrim or surface.
+    * tone Background token without image.
+    * hasactions Whether actions are shown.
+    * actions List of actions with label, url, variant.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "heading": "Learn with us",
+        "level": 1,
+        "text": "Courses for everybody.",
+        "hasimage": true,
+        "image": {"url": "https://example.org/hero.webp", "alt": "", "width": 1280, "height": 720, "hasdimensions": true},
+        "overlay": "scrim",
+        "tone": "brand-subtle",
+        "hasactions": true,
+        "actions": [{"label": "Browse courses", "url": "https://example.org/course/", "variant": "primary"}]
+    }
+}}
+<div class="ltq-hero{{^hasimage}} ltq-bg-{{tone}}{{/hasimage}}{{#hasimage}} ltq-hero-image ltq-hero-overlay-{{overlay}}{{/hasimage}}">
+    {{#image}}
+    <img class="ltq-hero-img" src="{{url}}" alt="{{alt}}"{{#hasdimensions}} width="{{width}}" height="{{height}}"{{/hasdimensions}} decoding="async">
+    {{/image}}
+    <div class="ltq-hero-content">
+        <h{{level}} class="ltq-hero-heading">{{heading}}</h{{level}}>
+        {{#text}}<p class="ltq-hero-text">{{text}}</p>{{/text}}
+        {{#hasactions}}
+        <p class="ltq-hero-actions">
+            {{#actions}}
+            <a class="btn ltq-btn ltq-btn-{{variant}}" href="{{url}}">{{label}}</a>
+            {{/actions}}
+        </p>
+        {{/hasactions}}
+    </div>
+</div>

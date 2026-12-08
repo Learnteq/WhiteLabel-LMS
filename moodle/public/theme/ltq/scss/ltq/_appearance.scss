@@ -1,0 +1,107 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+// Dialog "Appearance" of the user menu (theme_ltq 0.3.0, package 2d, template theme_ltq/appearance_menu). Not modal,
+// below the top bar at the end side; on small screens across the width with the gutter of the page. The attributes
+// for text size, font and motion are in _base.scss and _motion.scss.
+//
+// @package    theme_ltq
+// @copyright  2026 Learnteq UG (haftungsbeschränkt)
+// @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+.ltq-appearance {
+    position: fixed;
+    z-index: var(--ltq-z-dropdown);
+    inset-block-start: calc(var(--navbar-height, 60px) + var(--ltq-space-xs));
+    inset-inline-end: var(--ltq-space-md);
+    inline-size: 20rem;
+    max-inline-size: calc(100vw - 2 * var(--ltq-space-md));
+    max-block-size: calc(100vh - var(--navbar-height, 60px) - 2 * var(--ltq-space-md));
+    overflow-y: auto;
+    padding: var(--ltq-space-md);
+    border: var(--ltq-border-width) solid var(--ltq-color-border-default);
+    border-radius: var(--ltq-radius-overlay);
+    background-color: var(--ltq-color-surface-overlay);
+    box-shadow: var(--ltq-elevation-overlay);
+    color: var(--ltq-color-text-default);
+}
+
+.ltq-appearance__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ltq-space-sm);
+    margin-block-end: var(--ltq-space-sm);
+}
+
+.ltq-appearance__title {
+    margin: 0;
+    font-size: var(--ltq-font-size-h4);
+}
+
+.ltq-appearance__close {
+    min-inline-size: var(--ltq-size-target-min);
+    min-block-size: var(--ltq-size-target-min);
+}
+
+.ltq-appearance__group {
+    margin-block-end: var(--ltq-space-sm);
+}
+
+.ltq-appearance__legend {
+    margin-block-end: var(--ltq-space-3xs);
+    font-size: var(--ltq-font-size-body);
+    font-weight: var(--ltq-font-weight-strong);
+}
+
+.ltq-appearance .form-check {
+    display: flex;
+    align-items: center;
+    gap: var(--ltq-space-xs);
+    min-block-size: var(--ltq-size-target-min);
+}
+
+.ltq-appearance .form-check-input {
+    inline-size: var(--ltq-size-target-min);
+    block-size: var(--ltq-size-target-min);
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.ltq-appearance__more {
+    display: inline-block;
+    margin-block-start: var(--ltq-space-xs);
+}
+
+/* With 125 or 150 % text size the top bar no longer fits 320 px. Below 576 px the dividers are left out and the
+   actions get a smaller inline padding (the core sets it with #usernavigation .nav-link). */
+@media (max-width: 575.98px) {
+    :root[data-ltq-fontscale="125"] #usernavigation > .divider,
+    :root[data-ltq-fontscale="150"] #usernavigation > .divider {
+        display: none;
+    }
+
+    :root[data-ltq-fontscale="125"] #usernavigation .editmode-switch-form,
+    :root[data-ltq-fontscale="150"] #usernavigation .editmode-switch-form {
+        margin-inline-start: 0;
+    }
+
+    :root[data-ltq-fontscale="125"] #usernavigation #user-menu-toggle,
+    :root[data-ltq-fontscale="150"] #usernavigation #user-menu-toggle,
+    :root[data-ltq-fontscale="125"] #usernavigation .nav-link,
+    :root[data-ltq-fontscale="150"] #usernavigation .nav-link {
+        padding-inline: var(--ltq-space-3xs);
+    }
+}

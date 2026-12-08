@@ -1,0 +1,188 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqconsole/console
+
+    Feature list of the control console for one context.
+
+    Classes required for JS:
+    * ltq-console, ltq-switch-form
+
+    Data attributes required for JS:
+    * data-ltq-confirm, data-ltq-title
+
+    Context variables required for this template:
+    * issystem, contextname, levelname, systemurl, actionurl, contextid, sesskey, canmanage
+    * features, hasfeatures, deviations, hasdeviations
+    * features[].showkey Whether the key is shown below a localised title
+
+    Example context (json):
+    {
+        "issystem": true,
+        "contextname": "System",
+        "levelname": "Instance",
+        "systemurl": "https://example.org/local/ltqconsole/index.php",
+        "actionurl": "https://example.org/local/ltqconsole/index.php",
+        "contextid": 1,
+        "sesskey": "abc",
+        "canmanage": true,
+        "hasfeatures": true,
+        "features": [{
+            "key": "local_ltqreports:aggregation",
+            "domid": "ltq-feature-local-ltqreports-aggregation",
+            "title": "Aggregation",
+            "showkey": true,
+            "description": "Aggregated reports",
+            "hasdependencies": false,
+            "dependencies": [],
+            "checked": true,
+            "statelabel": "On",
+            "isinherited": true,
+            "sourcelabel": "Default",
+            "enabled": true,
+            "effectivelabel": "Active",
+            "switchable": true,
+            "showcontrols": true,
+            "nextstate": "off",
+            "confirm": true,
+            "confirmmessage": "No data is deleted.",
+            "canreset": false,
+            "hasnotes": false,
+            "notes": []
+        }],
+        "hasdeviations": false,
+        "deviations": []
+    }
+}}
+<div class="ltq-console" data-region="ltq-console">
+    {{^issystem}}
+        <p>
+            {{#str}} levelinfo, local_ltqconsole, {"level": {{#quote}}{{levelname}}{{/quote}}, "name": {{#quote}}{{contextname}}{{/quote}}} {{/str}}
+            <a href="{{systemurl}}">{{#str}} backtoinstance, local_ltqconsole {{/str}}</a>
+        </p>
+    {{/issystem}}
+    {{#hasfeatures}}
+    <div class="table-responsive">
+        <table class="table generaltable ltq-console-table" id="ltq-console-features">
+            <caption>{{#str}} featuretablecaption, local_ltqconsole, {{levelname}} {{/str}}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}} columnfeature, local_ltqconsole {{/str}}</th>
+                    <th scope="col">{{#str}} columndependencies, local_ltqconsole {{/str}}</th>
+                    <th scope="col">{{#str}} columnlevel, local_ltqconsole {{/str}}</th>
+                    <th scope="col">{{#str}} columneffective, local_ltqconsole {{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {{#features}}
+                <tr id="{{domid}}" data-feature="{{key}}">
+                    <th scope="row">
+                        <span class="d-block" id="{{domid}}-title">{{title}}</span>
+                        {{#showkey}}<code class="small">{{key}}</code>{{/showkey}}
+                        {{#description}}<span class="d-block small text-muted">{{description}}</span>{{/description}}
+                    </th>
+                    <td>
+                        {{#hasdependencies}}
+                            <ul class="list-unstyled mb-0">
+                                {{#dependencies}}
+                                    <li>{{title}}</li>
+                                {{/dependencies}}
+                            </ul>
+                        {{/hasdependencies}}
+                        {{^hasdependencies}}{{#str}} nodependencies, local_ltqconsole {{/str}}{{/hasdependencies}}
+                    </td>
+                    <td>
+                        {{#showcontrols}}
+                        <form method="post" action="{{actionurl}}" class="ltq-switch-form d-inline-block"
+                                {{#confirm}}data-ltq-confirm="{{confirmmessage}}" data-ltq-title="{{title}}"{{/confirm}}>
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <input type="hidden" name="action" value="setstate">
+                            <input type="hidden" name="contextid" value="{{contextid}}">
+                            <input type="hidden" name="feature" value="{{key}}">
+                            <input type="hidden" name="state" value="{{nextstate}}">
+                            <input type="hidden" name="confirm" value="0">
+                            <button type="submit" id="{{domid}}-switch"
+                                    class="btn btn-sm {{#checked}}btn-success{{/checked}}{{^checked}}btn-outline-secondary{{/checked}} ltq-switch"
+                                    aria-pressed="{{#checked}}true{{/checked}}{{^checked}}false{{/checked}}"
+                                aria-labelledby="{{domid}}-title"
+                                    {{#hasnotes}}aria-describedby="{{domid}}-notes"{{/hasnotes}}
+                                    {{^switchable}}disabled{{/switchable}}>
+                                <span aria-hidden="true">{{statelabel}}</span>
+                            </button>
+                        </form>
+                        {{/showcontrols}}
+                        {{^showcontrols}}<span>{{statelabel}}</span>{{/showcontrols}}
+                        <span class="d-block small text-muted">{{sourcelabel}}</span>
+                        {{#canreset}}
+                        <form method="post" action="{{actionurl}}" class="d-inline-block">
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <input type="hidden" name="action" value="setstate">
+                            <input type="hidden" name="contextid" value="{{contextid}}">
+                            <input type="hidden" name="feature" value="{{key}}">
+                            <input type="hidden" name="state" value="inherit">
+                            <button type="submit" class="btn btn-link btn-sm p-0">
+                                {{#str}} resetstate, local_ltqconsole {{/str}}<span class="visually-hidden">: {{title}}</span>
+                            </button>
+                        </form>
+                        {{/canreset}}
+                        {{#hasnotes}}
+                            <ul class="list-unstyled small mb-0" id="{{domid}}-notes">
+                                {{#notes}}<li>{{text}}</li>{{/notes}}
+                            </ul>
+                        {{/hasnotes}}
+                    </td>
+                    <td>
+                        <span class="badge {{#enabled}}text-bg-success{{/enabled}}{{^enabled}}text-bg-secondary{{/enabled}}">{{effectivelabel}}</span>
+                    </td>
+                </tr>
+            {{/features}}
+            </tbody>
+        </table>
+    </div>
+    {{/hasfeatures}}
+    {{^hasfeatures}}
+        <p>{{#str}} nofeatures, local_ltqconsole {{/str}}</p>
+    {{/hasfeatures}}
+
+    {{#issystem}}
+    <h3 class="h4 mt-4">{{#str}} deviations, local_ltqconsole {{/str}}</h3>
+    {{#hasdeviations}}
+        <table class="table generaltable" id="ltq-console-deviations">
+            <caption class="visually-hidden">{{#str}} deviations, local_ltqconsole {{/str}}</caption>
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}} columnfeature, local_ltqconsole {{/str}}</th>
+                    <th scope="col">{{#str}} columncontext, local_ltqconsole {{/str}}</th>
+                    <th scope="col">{{#str}} columnstate, local_ltqconsole {{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {{#deviations}}
+                <tr>
+                    <td>{{title}}</td>
+                    <td><a href="{{url}}">{{contextname}}</a></td>
+                    <td>{{statelabel}}</td>
+                </tr>
+            {{/deviations}}
+            </tbody>
+        </table>
+    {{/hasdeviations}}
+    {{^hasdeviations}}
+        <p>{{#str}} nodeviations, local_ltqconsole {{/str}}</p>
+    {{/hasdeviations}}
+    {{/issystem}}
+</div>

@@ -1,0 +1,157 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_ltqexport/job
+
+    Status page of an export job (US-E20-002 AK1): status and progress as text and as native progress element, a live
+    region that the module tool_ltqexport/status updates while the job runs, the package with checksums and the status
+    of every course. Without JavaScript, reloading the page shows the current state.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "jobid": 4, "uuid": "8a1c2e9e-3f2b-4d55-9a0e-0d3a4c2b1e77", "status": "Running", "statuskey": "running",
+        "running": true, "finished": false, "progress": 40, "progresstext": "2 of 5 courses finished (40 %).",
+        "created": "Wednesday, 2 December 2026, 10:15", "finishedtime": "", "scope": "Courses of a category",
+        "userdata": false,
+        "counts": {"done": 2, "skipped": 0, "failed": 0, "waiting": 3},
+        "available": false, "downloadurl": "", "filename": "", "size": "", "packagesha256": "", "manifestsha256": "",
+        "expires": "", "expiresafterdownload": true, "expired": false, "expiredbydownload": false, "failed": false, "downloaded": "",
+        "hasitems": true,
+        "items": [
+            {"name": "Biology 1", "url": "https://example.org/course/view.php?id=2", "shortname": "BIO1",
+             "status": "Done", "statuskey": "done", "size": "1.2 MB", "notes": ""}
+        ],
+        "total": 5, "pagingbar": "", "backurl": "https://example.org/admin/tool/ltqexport/index.php"
+    }
+}}
+<div class="tool-ltqexport-job" id="tool-ltqexport-job" data-jobid="{{jobid}}" data-running="{{#running}}1{{/running}}{{^running}}0{{/running}}">
+    <section class="tool-ltqexport-summary" aria-labelledby="tool-ltqexport-summary-heading">
+        <h3 id="tool-ltqexport-summary-heading">{{#str}}jobsummary, tool_ltqexport{{/str}}</h3>
+        <dl class="tool-ltqexport-dl">
+            <dt>{{#str}}status, tool_ltqexport{{/str}}</dt>
+            <dd><span class="tool-ltqexport-status tool-ltqexport-status-{{statuskey}}" data-region="status">{{status}}</span></dd>
+            <dt>{{#str}}started, tool_ltqexport{{/str}}</dt>
+            <dd>{{created}}</dd>
+            {{#finishedtime}}
+            <dt>{{#str}}finished, tool_ltqexport{{/str}}</dt>
+            <dd>{{finishedtime}}</dd>
+            {{/finishedtime}}
+            <dt>{{#str}}scope, tool_ltqexport{{/str}}</dt>
+            <dd>{{scope}}</dd>
+            <dt>{{#str}}userdata, tool_ltqexport{{/str}}</dt>
+            <dd>{{#userdata}}{{#str}}yes{{/str}}{{/userdata}}{{^userdata}}{{#str}}no{{/str}}{{/userdata}}</dd>
+            <dt>{{#str}}jobid, tool_ltqexport{{/str}}</dt>
+            <dd class="tool-ltqexport-break">{{uuid}}</dd>
+        </dl>
+        <div class="tool-ltqexport-progress">
+            <label for="tool-ltqexport-progressbar">{{#str}}progress, tool_ltqexport{{/str}}</label>
+            <progress id="tool-ltqexport-progressbar" max="100" value="{{progress}}" data-region="progressbar">{{progress}} %</progress>
+            <p role="status" class="tool-ltqexport-progresstext" data-region="progresstext">{{progresstext}}</p>
+        </div>
+        <ul class="tool-ltqexport-counts">
+            <li data-region="count-done">{{#str}}count_done, tool_ltqexport, {{counts.done}}{{/str}}</li>
+            <li data-region="count-skipped">{{#str}}count_skipped, tool_ltqexport, {{counts.skipped}}{{/str}}</li>
+            <li data-region="count-failed">{{#str}}count_failed, tool_ltqexport, {{counts.failed}}{{/str}}</li>
+            <li data-region="count-waiting">{{#str}}count_waiting, tool_ltqexport, {{counts.waiting}}{{/str}}</li>
+        </ul>
+        {{#running}}
+        <p class="tool-ltqexport-hint">{{#str}}runninghint, tool_ltqexport{{/str}}</p>
+        <p data-region="reload" hidden><a href="#" data-action="reload">{{#str}}showresult, tool_ltqexport{{/str}}</a></p>
+        {{/running}}
+    </section>
+    {{#available}}
+    <section class="tool-ltqexport-result" aria-labelledby="tool-ltqexport-result-heading">
+        <h3 id="tool-ltqexport-result-heading">{{#str}}package, tool_ltqexport{{/str}}</h3>
+        <p><a class="btn btn-primary" href="{{downloadurl}}">{{#str}}download, tool_ltqexport{{/str}}</a></p>
+        <dl class="tool-ltqexport-dl">
+            <dt>{{#str}}filename, tool_ltqexport{{/str}}</dt>
+            <dd class="tool-ltqexport-break">{{filename}}</dd>
+            <dt>{{#str}}size, tool_ltqexport{{/str}}</dt>
+            <dd>{{size}}</dd>
+            <dt>{{#str}}packagesha256, tool_ltqexport{{/str}}</dt>
+            <dd class="tool-ltqexport-break"><code>{{packagesha256}}</code></dd>
+            <dt>{{#str}}manifestsha256, tool_ltqexport{{/str}}</dt>
+            <dd class="tool-ltqexport-break"><code>{{manifestsha256}}</code></dd>
+            <dt>{{#str}}availableuntil, tool_ltqexport{{/str}}</dt>
+            <dd>{{expires}}</dd>
+        </dl>
+        {{#expiresafterdownload}}
+        <p>{{#str}}expiresafterdownload_hint, tool_ltqexport{{/str}}</p>
+        {{/expiresafterdownload}}
+    </section>
+    {{/available}}
+    {{#expired}}
+    <section class="tool-ltqexport-result" aria-labelledby="tool-ltqexport-expired-heading">
+        <h3 id="tool-ltqexport-expired-heading">{{#str}}package, tool_ltqexport{{/str}}</h3>
+        {{#expiredbydownload}}
+        <p>{{#str}}packagedownloadedexpired, tool_ltqexport, {{downloaded}}{{/str}}</p>
+        {{/expiredbydownload}}
+        {{^expiredbydownload}}
+        <p>{{#str}}packageexpired, tool_ltqexport, {{expires}}{{/str}}</p>
+        {{#downloaded}}
+        <p>{{#str}}downloadedat, tool_ltqexport, {{downloaded}}{{/str}}</p>
+        {{/downloaded}}
+        {{/expiredbydownload}}
+    </section>
+    {{/expired}}
+    {{#failed}}
+    <section class="tool-ltqexport-result" aria-labelledby="tool-ltqexport-failed-heading">
+        <h3 id="tool-ltqexport-failed-heading">{{#str}}package, tool_ltqexport{{/str}}</h3>
+        <p>{{#str}}packagefailed, tool_ltqexport{{/str}}</p>
+    </section>
+    {{/failed}}
+    <section class="tool-ltqexport-items" aria-labelledby="tool-ltqexport-items-heading">
+        <h3 id="tool-ltqexport-items-heading">{{#str}}courses, tool_ltqexport{{/str}}</h3>
+        {{#hasitems}}
+        <div class="tool-ltqexport-tablewrap" tabindex="0" role="region" aria-labelledby="tool-ltqexport-items-caption">
+            <table class="table generaltable tool-ltqexport-itemtable">
+                <caption id="tool-ltqexport-items-caption">{{#str}}itemscaption, tool_ltqexport, {{total}}{{/str}}</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">{{#str}}course, tool_ltqexport{{/str}}</th>
+                        <th scope="col">{{#str}}status, tool_ltqexport{{/str}}</th>
+                        <th scope="col" class="tool-ltqexport-num">{{#str}}size, tool_ltqexport{{/str}}</th>
+                        <th scope="col">{{#str}}notes, tool_ltqexport{{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#items}}
+                    <tr>
+                        <th scope="row">{{#url}}<a href="{{url}}">{{{name}}}</a>{{/url}}{{^url}}{{{name}}}{{/url}}{{#shortname}} <span class="tool-ltqexport-shortname">({{shortname}})</span>{{/shortname}}</th>
+                        <td><span class="tool-ltqexport-status tool-ltqexport-status-{{statuskey}}">{{status}}</span></td>
+                        <td class="tool-ltqexport-num">{{size}}</td>
+                        <td class="tool-ltqexport-break">{{notes}}</td>
+                    </tr>
+                    {{/items}}
+                </tbody>
+            </table>
+        </div>
+        {{{pagingbar}}}
+        {{/hasitems}}
+    </section>
+    <p><a href="{{backurl}}">{{#str}}backtoexports, tool_ltqexport{{/str}}</a></p>
+</div>
+{{#running}}
+{{#js}}
+require(['tool_ltqexport/status'], function(status) {
+    status.init('#tool-ltqexport-job');
+});
+{{/js}}
+{{/running}}

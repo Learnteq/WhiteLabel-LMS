@@ -1,0 +1,142 @@
+/**
+ * Styles of local_ltqtemplates: template cards in the form "Create course from template", the hint in the form
+ * "Add a new course" and the template library.
+ *
+ * Colours come from the design tokens of theme_ltq where present (light and dark mode). In Boost the colour
+ * variables of Bootstrap apply; the static values are the last fallback. The chosen card has a border and a
+ * background, the focus ring follows the focused radio button; the state is never shown by colour alone because the
+ * radio button stays visible. The cards grow from a base width of 16rem and wrap into one column down to 320 pixels.
+ *
+ * @copyright  2026 Learnteq UG (haftungsbeschränkt)
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+#fgroup_id_templategroup fieldset > .d-flex.flex-wrap {
+    gap: 0.75rem;
+}
+
+#fgroup_id_templategroup label.form-check-inline,
+#fgroup_id_templategroup .form-check-inline {
+    position: relative;
+    flex: 1 1 16rem;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.75rem 2.5rem 0.75rem 0.75rem;
+    border: 1px solid var(--ltq-color-border-default, var(--bs-border-color, #8f959e));
+    border-radius: 0.5rem;
+    background-color: var(--ltq-color-surface-default, var(--bs-body-bg, #fff));
+    color: var(--ltq-color-text-default, var(--bs-body-color, #1d2125));
+    cursor: pointer;
+}
+
+#fgroup_id_templategroup .form-check-inline:has(input:checked) {
+    border-color: var(--ltq-color-border-selected, var(--bs-primary, #0f6cbf));
+    box-shadow: 0 0 0 1px var(--ltq-color-border-selected, var(--bs-primary, #0f6cbf));
+    background-color: var(--ltq-color-surface-selected, var(--bs-primary-bg-subtle, #e7f0f9));
+}
+
+#fgroup_id_templategroup .form-check-inline:has(input:focus-visible) {
+    outline: 3px solid var(--ltq-color-focus-ring, var(--bs-primary, #0f6cbf));
+    outline-offset: 2px;
+}
+
+#fgroup_id_templategroup .form-check-inline input[type="radio"] {
+    position: absolute;
+    top: 0.875rem;
+    right: 0.875rem;
+    margin: 0;
+}
+
+.local-ltqtemplates-card-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 0.25rem;
+}
+
+.local-ltqtemplates-card-title {
+    display: block;
+    font-weight: 600;
+    color: var(--ltq-color-text-heading, var(--bs-emphasis-color, #1d2125));
+    overflow-wrap: anywhere;
+}
+
+.local-ltqtemplates-card-desc,
+.local-ltqtemplates-card-meta {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--ltq-color-text-muted, var(--bs-secondary-color, #5c6470));
+    overflow-wrap: anywhere;
+}
+
+.local-ltqtemplates-card-meta {
+    margin-top: auto;
+    padding-top: 0.25rem;
+}
+
+.local-ltqtemplates-hint {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--ltq-color-border-subtle, var(--bs-border-color, #dee2e6));
+    border-radius: 0.5rem;
+    background-color: var(--ltq-color-surface-sunken, var(--bs-tertiary-bg, #f8f9fa));
+    color: var(--ltq-color-text-default, var(--bs-body-color, #1d2125));
+}
+
+.local-ltqtemplates-hint a {
+    color: var(--ltq-color-text-link, var(--bs-link-color, #0f6cbf));
+    text-decoration: underline;
+}
+
+.local-ltqtemplates-hint p {
+    margin-bottom: 0.5rem;
+}
+
+.local-ltqtemplates-hint-title {
+    font-weight: 600;
+}
+
+.local-ltqtemplates-hint-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+}
+
+.local-ltqtemplates-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.local-ltqtemplates-actions form {
+    margin: 0;
+}
+
+.local-ltqtemplates-actions .btn {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+.local-ltqtemplates-status {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    border: 1px solid currentColor;
+    background-color: transparent;
+    color: var(--ltq-color-text-default, var(--bs-body-color, #1d2125));
+    font-weight: 600;
+}
+
+.local-ltqtemplates-table th[scope="row"] {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}

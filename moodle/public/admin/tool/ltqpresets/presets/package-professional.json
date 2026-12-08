@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "preset": {
+    "id": "package-professional",
+    "name": "Package Professional",
+    "description": "Functions of the SaaS package Professional: page builder, mandatory training and reports with aggregation. The selection of the package is a placeholder until the package catalogue is decided. The operator restricts the package through the forced setting packagefeatures; this preset switches the included functions on and the functions of the other packages off, so that a change of package leaves nothing switched on.",
+    "version": "1.1.0",
+    "minEngineVersion": "0.1.0",
+    "i18n": {
+      "de": {
+        "name": "Paket Professional",
+        "description": "Funktionen des SaaS-Pakets Professional: Seiten-Builder, Pflichtschulungen und Berichte mit Aggregation. Der Zuschnitt ist ein Platzhalter, bis der Paketkatalog entschieden ist. Der Betrieb begrenzt das Paket über die erzwungene Einstellung packagefeatures; dieses Preset schaltet die enthaltenen Funktionen ein und die Funktionen der anderen Pakete aus, damit ein Paketwechsel nichts eingeschaltet zurücklässt."
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "component": "local_ltqconsole",
+      "optional": true
+    }
+  ],
+  "features": [
+    {
+      "key": "local_ltqbuilder",
+      "state": "on",
+      "reason": {
+        "en": "Included in the package.",
+        "de": "Im Paket enthalten."
+      }
+    },
+    {
+      "key": "local_ltqcompliance",
+      "state": "on",
+      "reason": {
+        "en": "Included in the package.",
+        "de": "Im Paket enthalten."
+      }
+    },
+    {
+      "key": "local_ltqreports",
+      "state": "on",
+      "reason": {
+        "en": "Included in the package.",
+        "de": "Im Paket enthalten."
+      }
+    },
+    {
+      "key": "local_ltqreports:aggregation",
+      "state": "on",
+      "reason": {
+        "en": "Included in the package.",
+        "de": "Im Paket enthalten."
+      }
+    }
+  ]
+}

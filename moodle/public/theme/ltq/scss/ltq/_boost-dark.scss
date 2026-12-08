@@ -1,0 +1,355 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+// Dark palette for Boost on Moodle versions without the core colour mode (5.1, 5.2). Included only there,
+// by feature detection in theme_ltq\local\compat. From 5.3 the core dark palette and the token bridge apply.
+//
+// @package    theme_ltq
+// @copyright  2026 Learnteq UG (haftungsbeschränkt)
+// @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Plain CSS syntax on purpose: the partials also serve as precompiled fallback (US-E12-015 AK4).
+// Rules: colours only from tokens, logical properties only (RTL), motion only with motion tokens.
+
+[data-bs-theme="dark"] body,
+[data-bs-theme="dark"] #page,
+[data-bs-theme="dark"] #page.drawers,
+[data-bs-theme="dark"] #topofscroll {
+    background-color: var(--ltq-color-surface-page);
+    color: var(--ltq-color-text-default);
+}
+
+[data-bs-theme="dark"] .bg-white {
+    background-color: var(--ltq-color-surface-default) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+[data-bs-theme="dark"] .bg-light,
+[data-bs-theme="dark"] .bg-gray {
+    background-color: var(--ltq-color-surface-sunken) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+[data-bs-theme="dark"] .text-dark {
+    color: var(--ltq-color-text-default) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+[data-bs-theme="dark"] .drawer,
+[data-bs-theme="dark"] .courseindex,
+[data-bs-theme="dark"] .block,
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .list-group-item,
+[data-bs-theme="dark"] .modal-content,
+[data-bs-theme="dark"] .popover,
+[data-bs-theme="dark"] .dropdown-menu {
+    background-color: var(--ltq-color-surface-default);
+    color: var(--ltq-color-text-default);
+    border-color: var(--ltq-color-border-default);
+}
+
+[data-bs-theme="dark"] .secondary-navigation,
+[data-bs-theme="dark"] .secondary-navigation .navigation {
+    background-color: var(--ltq-color-surface-page);
+    border-color: var(--ltq-color-border-default);
+}
+
+[data-bs-theme="dark"] .secondary-navigation .nav-link,
+[data-bs-theme="dark"] .moremenu .nav-link,
+[data-bs-theme="dark"] .courseindex .courseindex-link,
+[data-bs-theme="dark"] .courseindex .courseindex-section-title {
+    color: var(--ltq-color-text-default);
+}
+
+[data-bs-theme="dark"] .moremenu .nav-link.active,
+[data-bs-theme="dark"] .secondary-navigation .nav-link.active {
+    color: var(--ltq-color-text-heading);
+    border-color: var(--ltq-nav-indicator);
+}
+
+[data-bs-theme="dark"] a:not(.btn):not(.nav-link):not(.dropdown-item):not(.list-group-item):not(.page-link) {
+    color: var(--ltq-color-text-link);
+}
+
+[data-bs-theme="dark"] .text-muted,
+[data-bs-theme="dark"] .dimmed_text {
+    color: var(--ltq-color-text-muted) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+[data-bs-theme="dark"] .form-control:disabled,
+[data-bs-theme="dark"] .form-select:disabled {
+    background-color: var(--ltq-color-surface-sunken);
+    color: var(--ltq-color-text-disabled);
+}
+
+[data-bs-theme="dark"] .table,
+[data-bs-theme="dark"] .generaltable {
+    --bs-table-color: var(--ltq-color-text-default);
+    --bs-table-striped-color: var(--ltq-color-text-default);
+    --bs-table-striped-bg: var(--ltq-color-surface-sunken);
+    color: var(--ltq-color-text-default);
+}
+
+/* Boost 5.1 and 5.2 compile these backgrounds from $body-bg or $white as fixed values; they do not follow
+   data-bs-theme. List from public/theme/boost/scss/moodle/ on MOODLE_501_STABLE and MOODLE_502_STABLE. */
+[data-bs-theme="dark"] #region-main,
+[data-bs-theme="dark"] #page.drawers .main-inner,
+[data-bs-theme="dark"] .pagelayout-maintenance .page-header-headings,
+[data-bs-theme="dark"] .pagelayout-secure .page-header-headings,
+[data-bs-theme="dark"] .moodle-dialogue-base .moodle-dialogue .moodle-dialogue-bd body,
+[data-bs-theme="dark"] .moremenu .nav-tabs,
+[data-bs-theme="dark"] .modchoosernav,
+[data-bs-theme="dark"] .region_main_settings_menu_proxy,
+[data-bs-theme="dark"] .path-admin-reportbuilder.pagelayout-popup .dynamictabs .nav-tabs {
+    background-color: var(--ltq-color-surface-page) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+[data-bs-theme="dark"] #page-backup-restore .filealiasesfailures .aliaseslist,
+[data-bs-theme="dark"] .block .block-cards .course-summaryitem,
+[data-bs-theme="dark"] .btn-add-content,
+[data-bs-theme="dark"] #course-category-listings .listitem.highlight,
+[data-bs-theme="dark"] #course-category-listings.columns-3,
+[data-bs-theme="dark"] #course-category-listings.columns-3 #category-listing > div,
+[data-bs-theme="dark"] #course-category-listings.columns-3 #course-listing > div,
+[data-bs-theme="dark"] #course-category-listings.columns-3 #course-detail > div,
+[data-bs-theme="dark"] .form-autocomplete-suggestions li.suggestions-heading,
+[data-bs-theme="dark"] .form-autocomplete-downarrow .loading-icon,
+[data-bs-theme="dark"] .login-container .login-identityprovider-btn,
+[data-bs-theme="dark"] .modchooser .optionsummary,
+[data-bs-theme="dark"] #quiz-timer-wrapper #quiz-timer,
+[data-bs-theme="dark"] .path-mod-feedback #feedback_edit_form .feedback_itemlist,
+[data-bs-theme="dark"] .feedback_itemlist.sortable-list-is-dragged,
+[data-bs-theme="dark"] table.question-bank-table,
+[data-bs-theme="dark"] table.question-bank-table .header.sortable-list-is-dragged,
+[data-bs-theme="dark"] #page-mod-quiz-edit div.question div.content div.questioncontrols,
+[data-bs-theme="dark"] #page-mod-quiz-edit div.question div.content div.points,
+[data-bs-theme="dark"] #page-mod-quiz-edit div.quizpage .pagecontent .pagestatus,
+[data-bs-theme="dark"] #page-mod-quiz-edit div.editq div.question div.content,
+[data-bs-theme="dark"] .reportbuilder-sortable-list li.sortable-list-is-dragged,
+[data-bs-theme="dark"] .reportbuilder-table th.sortable-list-is-dragged,
+[data-bs-theme="dark"] .reportbuilder-conditions-list .condition.sortable-list-is-dragged,
+[data-bs-theme="dark"] #page-report-outline-index #outlinereport tbody tr,
+[data-bs-theme="dark"] .simplesearchform .collapse.show,
+[data-bs-theme="dark"] .simplesearchform .collapsing,
+[data-bs-theme="dark"] .userloggedinas .usermenu .userbutton .avatars .avatar.current .userinitials.size-35 {
+    background-color: var(--ltq-color-surface-default) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+[data-bs-theme="dark"] .course-content .divider .divider-content {
+    --ltq-divider-bg: var(--ltq-color-surface-page);
+    background: linear-gradient(transparent 40%, var(--ltq-divider-bg) 40%, var(--ltq-divider-bg) 60%, transparent 60%);
+}
+
+/* Login page of Boost 5.1 (gradient, white container) and 5.2 (fixed input and link colours). */
+[data-bs-theme="dark"] .pagelayout-login #page {
+    background: var(--ltq-color-surface-page) !important; /* stylelint-disable-line declaration-no-important */
+}
+
+[data-bs-theme="dark"] .login-container,
+[data-bs-theme="dark"] .login-container .login-form .form-control,
+[data-bs-theme="dark"] .login-container .login-form .form-control:hover,
+[data-bs-theme="dark"] .login-container .login-form .form-control:focus {
+    background-color: var(--ltq-color-surface-default);
+    color: var(--ltq-color-text-default);
+}
+
+[data-bs-theme="dark"] .login-container .login-form .toggle-sensitive-wrapper .toggle-sensitive-btn {
+    --bs-btn-bg: var(--ltq-color-surface-default);
+    --bs-btn-hover-bg: var(--ltq-color-surface-hover);
+    --bs-btn-active-bg: var(--ltq-color-surface-active);
+    --bs-btn-border-color: var(--ltq-color-border-control);
+    --bs-btn-hover-border-color: var(--ltq-color-border-control);
+    --bs-btn-active-border-color: var(--ltq-color-border-control);
+    color: var(--ltq-color-text-default);
+}
+
+[data-bs-theme="dark"] .login-container .login-separator,
+[data-bs-theme="dark"] .login-container .login-identityprovider-btn,
+[data-bs-theme="dark"] .login-container .login-cookiesnotice .btn-link {
+    color: var(--ltq-color-text-muted);
+}
+
+[data-bs-theme="dark"] .login-container .login-cookiesnotice .btn-link:hover,
+[data-bs-theme="dark"] .login-container .login-cookiesnotice .btn-link:focus {
+    color: var(--ltq-color-text-default);
+}
+
+[data-bs-theme="dark"] .login-container .divider {
+    background-color: var(--ltq-color-border-default);
+}
+
+/* The link rule above outranks the current page item of the course index, whose text has to follow its fill
+   (_boost.scss, OP-7.T03). The id of the course index (course/format/templates/local/courseindex/courseindex.mustache,
+   5.1 to 5.3) outranks it in turn. */
+[data-bs-theme="dark"] #course-index .courseindex-item.pageitem a {
+    color: var(--ltq-color-action-primary-fg);
+}
+
+/* Status and result areas that Boost 5.1 and 5.2 compile with fixed light fills (OP-7.T03). 5.3 carries its own
+   dark values for them. Activity header with completion, dates and description (scss/moodle/modules.scss, $gray-100):
+   in 5.1 the header itself (lib/templates/activity_header.mustache has no .activity-details there, QA-TH0.1.3-002),
+   in 5.2 its .activity-details. */
+[data-bs-theme="dark"] .path-mod .activity-header:not(:empty),
+[data-bs-theme="dark"] .path-mod .activity-details:not(:empty) {
+    background-color: var(--ltq-color-surface-sunken);
+}
+
+/* Hidden activity on the course page (scss/moodle/course.scss, 5.1 and 5.2): fixed $gray-100 card, and icon and
+   badges blended with multiply, here and on the hovered or selected card in editing mode, which takes them to near
+   black on a dark card. 5.3 has a dark fill and blends with screen. */
+[data-bs-theme="dark"] .activity-item.hiddenactivity {
+    background-color: var(--ltq-color-surface-sunken);
+}
+
+[data-bs-theme="dark"] .activity-item.hiddenactivity .badge,
+[data-bs-theme="dark"] .editing .activity-item:hover:not(:has(.activity:hover)) .badge,
+[data-bs-theme="dark"] .editing .activity-item.selected .badge {
+    mix-blend-mode: normal;
+}
+
+[data-bs-theme="dark"] .activity-item.hiddenactivity .activityiconcontainer,
+[data-bs-theme="dark"] .editing .activity-item:hover:not(:has(.activity:hover)) .activityiconcontainer,
+[data-bs-theme="dark"] .editing .activity-item.selected .activityiconcontainer {
+    mix-blend-mode: screen;
+}
+
+/* Question state and boxes of the question, in quiz attempts and reviews (scss/moodle/question.scss). */
+[data-bs-theme="dark"] .que .info {
+    color: var(--ltq-color-text-default);
+    border-color: var(--ltq-color-border-default);
+    background-color: var(--ltq-color-surface-sunken);
+}
+
+[data-bs-theme="dark"] .que .formulation {
+    color: var(--ltq-color-text-default);
+    border-color: var(--ltq-color-feedback-info-border);
+    background-color: var(--ltq-color-feedback-info-bg);
+}
+
+[data-bs-theme="dark"] .que .outcome {
+    color: var(--ltq-color-text-default);
+    border-color: var(--ltq-color-feedback-warning-border);
+    background-color: var(--ltq-color-feedback-warning-bg);
+}
+
+[data-bs-theme="dark"] .que .comment {
+    color: var(--ltq-color-text-default);
+    border-color: var(--ltq-color-feedback-success-border);
+    background-color: var(--ltq-color-feedback-success-bg);
+}
+
+/* Review summary and sticky columns of mod_quiz (mod/quiz/styles.css, #f0f0f0, #fafafa and #fff in 5.1 and 5.2). */
+[data-bs-theme="dark"] table.quizreviewsummary th.cell {
+    background-color: var(--ltq-table-header-bg);
+}
+
+[data-bs-theme="dark"] table.quizreviewsummary td.cell,
+[data-bs-theme="dark"] body.path-mod-quiz table tbody tr > td.sticky-column,
+[data-bs-theme="dark"] body.path-mod-quiz table thead tr > th.sticky-column,
+[data-bs-theme="dark"] body.path-mod-quiz table tbody tr:not(.gradedattempt):hover td.sticky-column {
+    background-color: var(--ltq-color-surface-default);
+}
+
+/* Availability information of activities and sections: Boost 5.1 and 5.2 compile the background as a static grey
+   (course.scss, .availabilityinfo with $gray-200), which stays light in the dark palette. */
+[data-bs-theme="dark"] .course-content .availabilityinfo,
+[data-bs-theme="dark"] .activity-availability .availabilityinfo {
+    background-color: var(--ltq-color-surface-sunken);
+    color: var(--ltq-color-text-default);
+}
+
+/* Course cards of "My courses" and the dashboard: Boost 5.1 and 5.2 compile category name, links and progress text with
+   static greys (blocks.scss, .block .block-cards), which stay dark on the dark card. */
+[data-bs-theme="dark"] .block .block-cards span.categoryname,
+[data-bs-theme="dark"] .block .block-cards .btn-link {
+    color: var(--ltq-color-text-default);
+}
+
+[data-bs-theme="dark"] .block .block-cards .progress-text {
+    color: var(--ltq-color-text-muted);
+}
+
+/* Activity chooser (theme_ltq 0.3.0, package 2c): Boost 5.1 and 5.2 compile the tabs with the static body colour
+   ($body-color for links and the active pill, modchooser.scss), the hover of tiles and tabs with $gray-100 and the
+   selected tile with $primary-light-background; on the dark dialog the tabs were dark on dark. */
+[data-bs-theme="dark"] .modchoosernav {
+    --bs-nav-pills-link-active-bg: var(--ltq-color-text-default);
+    --bs-nav-pills-link-active-color: var(--ltq-color-surface-page);
+}
+
+[data-bs-theme="dark"] .modchoosernav .nav-link {
+    --bs-nav-link-color: var(--ltq-color-text-default);
+    --bs-nav-link-hover-color: var(--ltq-color-text-default);
+}
+
+[data-bs-theme="dark"] .modchoosernav .nav-link:not(.active):hover {
+    background-color: var(--ltq-color-surface-hover);
+}
+
+/* Course editor (package 2c): hidden and orphaned sections ($gray-100), the target of "Move here" ($gray-800) and the
+   completion link of activities ($gray-700, hover $gray-200) are static in course.scss of Boost 5.1 and 5.2. */
+[data-bs-theme="dark"] .course-content .section.hidden .section-item,
+[data-bs-theme="dark"] .course-content .section.orphaned .section-item {
+    background-color: var(--ltq-color-surface-sunken);
+}
+
+[data-bs-theme="dark"] .section li.movehere a {
+    border-color: var(--ltq-color-border-strong);
+}
+
+[data-bs-theme="dark"] .course-content .editcompletion a {
+    color: var(--ltq-color-text-muted);
+}
+
+[data-bs-theme="dark"] .course-content .editcompletion a:hover {
+    background-color: var(--ltq-color-surface-hover);
+}
+
+/* Activity dates on the course page and in the activity header (CI round 1 of 0.3.0): Boost 5.1 and 5.2 compile the
+   text with the static $gray-700 (course.scss .activity-dates, modules.scss .activity-dates .date-item in 5.2), which
+   gave 2.25:1 on the dark page. */
+[data-bs-theme="dark"] .activity-item .activity-dates,
+[data-bs-theme="dark"] .activity-dates > div,
+[data-bs-theme="dark"] .path-mod .activity-dates .date-item,
+[data-bs-theme="dark"] .activity-dates .date-item-label {
+    color: var(--ltq-color-text-muted);
+}
+
+/* "Add a block" and the other dashed add buttons (buttons.scss .btn-add-content, 5.1 and 5.2): static $primary on the
+   dark surface (3.39:1), and on hover or focus the light $primary-light-background. */
+[data-bs-theme="dark"] .btn-add-content {
+    border-color: var(--ltq-color-border-strong);
+    color: var(--ltq-color-text-link);
+}
+
+[data-bs-theme="dark"] .btn-add-content:hover,
+[data-bs-theme="dark"] .btn-add-content:focus {
+    border-color: var(--ltq-color-text-link);
+    background-color: var(--ltq-color-surface-hover) !important; /* stylelint-disable-line declaration-no-important */
+    color: var(--ltq-color-text-link-hover);
+}
+
+/* Course editor and dashboard blocks (packages 2c and 2d), further static colours of Boost 5.1 and 5.2 on dark
+   surfaces: the alert at the maximum number of sections ($gray-600, course.scss), the completion dialog of an activity
+   for teachers ($gray-700, course.scss), the actions menu of a block in editing mode ($body-color, blocks.scss), the
+   title of a hidden block ($text-muted) and the small texts of the timeline ($body-color, blocks.scss). */
+[data-bs-theme="dark"] .max-section-alert,
+[data-bs-theme="dark"] .block.invisibleblock .card-title {
+    color: var(--ltq-color-text-muted);
+}
+
+[data-bs-theme="dark"] .activity-item .activity-completion .completion-dialog,
+[data-bs-theme="dark"] .block .block-controls .dropdown-toggle,
+[data-bs-theme="dark"] .block_recentlyaccesseditems a.card small {
+    color: var(--ltq-color-text-default);
+}

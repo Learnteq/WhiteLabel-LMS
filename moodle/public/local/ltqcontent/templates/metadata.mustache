@@ -1,0 +1,71 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqcontent/metadata
+
+    Metadata and origin of a course or an activity at the end of the main content. The origin is a sentence with
+    a label for screen readers; the other values form a description list.
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * headingid Id of the heading, referenced by the region.
+    * heading Heading of the box.
+    * hasitems Whether metadata values are listed.
+    * items List of values with label, lines and multiline (whether the lines form a list).
+    * hasprovenance Whether the origin is shown.
+    * provenancelabel Label of the origin for screen readers.
+    * provenance Sentence of the origin.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "headingid": "local-ltqcontent-metadata-42",
+        "heading": "About this activity",
+        "hasitems": true,
+        "items": [
+            {"label": "Learning objectives", "multiline": true,
+                "lines": ["Name the steps of hand hygiene", "Apply them at work"]},
+            {"label": "Learning time", "multiline": false, "lines": ["15 minutes"]}
+        ],
+        "hasprovenance": true,
+        "provenancelabel": "Origin of the content:",
+        "provenance": "Machine-created (method), reviewed by Teacher on 1 December 2026"
+    }
+}}
+<section class="local-ltqcontent-metadata" aria-labelledby="{{headingid}}">
+    <h2 id="{{headingid}}" class="local-ltqcontent-metadata-heading h5">{{heading}}</h2>
+    {{#hasprovenance}}
+    <p class="local-ltqcontent-provenance"><span class="visually-hidden">{{provenancelabel}} </span>{{provenance}}</p>
+    {{/hasprovenance}}
+    {{#hasitems}}
+    <dl class="local-ltqcontent-metadata-list">
+        {{#items}}
+        <div class="local-ltqcontent-metadata-item">
+            <dt>{{label}}</dt>
+            <dd>{{#multiline}}<ul class="local-ltqcontent-metadata-lines">{{#lines}}<li>{{.}}</li>{{/lines}}</ul>{{/multiline}}{{^multiline}}{{#lines}}{{.}}{{/lines}}{{/multiline}}</dd>
+        </div>
+        {{/items}}
+    </dl>
+    {{/hasitems}}
+</section>

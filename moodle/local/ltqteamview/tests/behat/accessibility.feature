@@ -75,9 +75,10 @@ Feature: Accessibility of the team view, the transparency page and the pages of 
 
   @_file_upload
   Scenario: The report of the import meets the standards
-    Given I log in as "admin"
+    Given the ltq teamview feature "relations" is switched on with fields ""
+    And I log in as "admin"
     And I am on the "local_ltqteamview > Import" page
-    And I upload "local/ltqteamview/tests/fixtures/import.csv" file to "" filemanager
+    And I upload "local/ltqteamview/tests/fixtures/import.csv" file to "CSV file" filemanager
     And I set the field "Delimiter" to "semicolon"
     When I press "Check without import"
     Then I should see "Result of the check (nothing written)" in the "region-main" "region"

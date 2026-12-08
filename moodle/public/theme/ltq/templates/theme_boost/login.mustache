@@ -1,0 +1,103 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_boost/login
+
+    Override T04 of theme_ltq: login page with brand bar, colour mode toggle without login (US-E12-003 AK7) and
+    a decorative brand panel built from tokens.
+
+    Upstream: public/theme/boost/templates/login.mustache, MOODLE_501_STABLE and MOODLE_502_STABLE/MOODLE_503_STABLE
+    (identical from 5.2), with the partials core/login_layout and core/login_panel from 5.2.
+    Reason: brand bar with the colour mode toggle before login and the brand panel from tokens.
+
+    Differences to the core template:
+    * The brand bar carries the logo or site name and the colour mode toggle.
+    * The brand panel uses the brand tokens instead of a background image; the custom login instructions of the
+      admin are shown there when set (from 5.3).
+    * The login form itself (output.main_content) is unchanged.
+
+    Context variables: as in the core template (see tests/fixtures/template_contracts.json), plus the renderer
+    methods output.ltq_colourmode_toggle and output.ltq_logo_alt.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "output": {
+            "doctype": "<!DOCTYPE html>",
+            "page_title": "Login page",
+            "favicon": "favicon.ico",
+            "main_content": "<h1>Headers keep HTML validators happy</h1>",
+            "ltq_logo_alt": "Example academy"
+        },
+        "sitename": "Example academy",
+        "leftinstructions": ""
+    }
+}}
+{{> theme_boost/head }}
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+
+<div id="page-wrapper" class="ltq-login">
+
+    {{{ output.standard_top_of_body_html }}}
+
+    <div id="page" class="mt-0 ltq-login__page">
+        <div id="page-content" class="ltq-login__grid">
+            <div class="ltq-login__main">
+                <header class="ltq-login__bar">
+                    <span class="ltq-brand">
+                        {{# output.should_display_navbar_logo }}
+                            <img src="{{output.get_compact_logo_url}}" class="ltq-brand__logo" alt="{{output.ltq_logo_alt}}">
+                        {{/ output.should_display_navbar_logo }}
+                        {{^ output.should_display_navbar_logo }}
+                            <span class="ltq-brand__name">{{{ sitename }}}</span>
+                        {{/ output.should_display_navbar_logo }}
+                    </span>
+                    {{{ output.ltq_colourmode_toggle }}}
+                </header>
+                <div id="region-main" class="ltq-login__region">
+                    <div id="region-main-box" class="login-wrapper">
+                        <div class="login-container">
+                            {{{ output.main_content }}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="ltq-login__panel d-none d-lg-flex">
+                <div class="ltq-login__panel-content">
+                    <p class="ltq-login__eyebrow">{{{ sitename }}}</p>
+                    {{#leftinstructions}}
+                        <div class="ltq-login__instructions">{{{ leftinstructions }}}</div>
+                    {{/leftinstructions}}
+                </div>
+            </aside>
+        </div>
+    </div>
+    {{> theme_boost/footer }}
+</div>
+
+</body>
+</html>
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader'], function() {
+  M.util.js_complete('theme_boost/loader');
+});
+{{/js}}

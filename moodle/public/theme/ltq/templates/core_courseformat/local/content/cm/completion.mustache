@@ -1,0 +1,142 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template core_courseformat/local/content/cm/completion
+
+    Override T15 of theme_ltq: completion conditions of an activity on the course page (US-E03-003).
+
+    Upstream: public/course/format/templates/local/content/cm/completion.mustache, MOODLE_501_STABLE,
+    MOODLE_502_STABLE and MOODLE_503_STABLE (identical on all three branches).
+    Reason: the core shows the automatic conditions only in the dropdown "To do". For people whose completion is
+    tracked, every condition is shown as a visible list with its status as text ("Done:", "To do:", "Failed:"), so
+    the status does not depend on colour or on opening a dialog.
+
+    Differences to the core template:
+    * Tracked people with automatic conditions see the list instead of the dropdown core/local/dropdown/dialog.
+    * Everybody else (teachers, people whose completion is not tracked) keeps the dropdown of the core, as do
+      tracked people when the core provides no completion details (QA-TH0.2.0-006).
+    * The manual completion button stays the partial core_course/completion_manual of the core, so the JavaScript
+      of the core (core_course/manual_completion_toggle) keeps working.
+
+    Context variables: as in the core template; completiondetails, isautomatic and their keys come from the same
+    context (core_course\output\activity_completion), see tests/fixtures/template_contracts.json.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "cmid": 123,
+        "activityname": "Course announcements",
+        "hascompletion": true,
+        "uservisible": true,
+        "istrackeduser": true,
+        "completiondialog": {
+            "buttoncontent": "To do",
+            "dialogcontent": "You must view this activity to complete it.",
+            "buttonclasses": "btn btn-sm btn-outline-secondary dropdown-toggle",
+            "classes": "completion-dropdown"
+        },
+        "isautomatic": true,
+        "showmanualcompletion": false,
+        "completiondetails": [
+            {
+                "statuscomplete": 1,
+                "description": "View"
+            },
+            {
+                "statusincomplete": 1,
+                "description": "Receive a grade"
+            }
+        ]
+    }
+}}
+{{#uservisible}}
+<div data-region="completion-info" class="ltq-completion">
+    {{#istrackeduser}}
+        {{#isautomatic}}
+            {{#completiondetails.0}}
+            <div class="ltq-completion__conditions" data-region="completionrequirements">
+                <ul class="ltq-completion__list" aria-label="{{#str}}completionrequirements, core_course, {{activityname}}{{/str}}">
+                    {{#completiondetails}}
+                        {{#statuscomplete}}
+                        <li class="ltq-completion__item ltq-completion__item--done">
+                            {{#pix}}i/checked, core{{/pix}}
+                            <span class="ltq-completion__status">{{#str}}completion_automatic:done, core_course{{/str}}</span>
+                            <span class="ltq-completion__text"{{#accessibledescription}} title="{{.}}"{{/accessibledescription}}>{{description}}</span>
+                        </li>
+                        {{/statuscomplete}}
+                        {{#statuscompletefail}}
+                        <li class="ltq-completion__item ltq-completion__item--failed">
+                            {{#pix}}e/cancel, core{{/pix}}
+                            <span class="ltq-completion__status">{{#str}}completion_automatic:failed, core_course{{/str}}</span>
+                            <span class="ltq-completion__text"{{#accessibledescription}} title="{{.}}"{{/accessibledescription}}>{{description}}</span>
+                        </li>
+                        {{/statuscompletefail}}
+                        {{#statusincomplete}}
+                        <li class="ltq-completion__item ltq-completion__item--todo">
+                            {{#pix}}i/dot, core{{/pix}}
+                            <span class="ltq-completion__status">{{#str}}completion_automatic:todo, core_course{{/str}}</span>
+                            <span class="ltq-completion__text"{{#accessibledescription}} title="{{.}}"{{/accessibledescription}}>{{description}}</span>
+                        </li>
+                        {{/statusincomplete}}
+                    {{/completiondetails}}
+                </ul>
+            </div>
+            {{/completiondetails.0}}
+            {{^completiondetails.0}}
+                {{#completiondialog}}
+                    <div
+                        data-region="completionrequirements"
+                        aria-label="{{#str}}completionrequirements, core_course, {{activityname}}{{/str}}"
+                    >
+                        {{> core/local/dropdown/dialog }}
+                    </div>
+                {{/completiondialog}}
+            {{/completiondetails.0}}
+        {{/isautomatic}}
+        {{^isautomatic}}
+            {{#completiondialog}}
+                <div
+                    data-region="completionrequirements"
+                    aria-label="{{#str}}completionrequirements, core_course, {{activityname}}{{/str}}"
+                >
+                    {{> core/local/dropdown/dialog }}
+                </div>
+            {{/completiondialog}}
+        {{/isautomatic}}
+    {{/istrackeduser}}
+    {{^istrackeduser}}
+        {{#completiondialog}}
+            <div
+                data-region="completionrequirements"
+                aria-label="{{#str}}completionrequirements, core_course, {{activityname}}{{/str}}"
+            >
+                {{> core/local/dropdown/dialog }}
+            </div>
+        {{/completiondialog}}
+    {{/istrackeduser}}
+
+    {{#showmanualcompletion}}
+        {{#istrackeduser}}
+            {{$ core_course/completion_manual }}
+                {{> core_course/completion_manual }}
+            {{/ core_course/completion_manual }}
+        {{/istrackeduser}}
+    {{/showmanualcompletion}}
+</div>
+{{/uservisible}}

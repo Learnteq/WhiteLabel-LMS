@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ltq:builder:export:1.0.0",
+  "$comment": "SPDX-License-Identifier: GPL-3.0-or-later OR CC0-1.0. Copyright 2026 Learnteq UG (haftungsbeschränkt). Manifest of a page package (ZIP with page.json, manifest.json and media/), ADR-0015 decision 10, US-E20-004.",
+  "title": "Builder page package manifest",
+  "description": "manifest.json of a page exported from local_ltqbuilder. The page document itself is page.json and follows the schema ltq-page.",
+  "type": "object",
+  "required": ["format", "formatVersion", "schemaVersion", "blockVersions", "page", "provenance", "exportedAt", "media"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "ltq-page-package"},
+    "formatVersion": {"type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$"},
+    "schemaVersion": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "blockVersions": {
+      "type": "object",
+      "description": "Version of every block type the document uses, by type name",
+      "additionalProperties": {"type": "integer", "minimum": 1}
+    },
+    "page": {
+      "type": "object",
+      "required": ["kind", "slug", "lang", "uuid"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["frontpage", "landing", "login", "dashboard", "coursehome"]},
+        "slug": {"type": "string", "pattern": "^[A-Za-z0-9_-]{0,100}$"},
+        "lang": {"type": "string", "pattern": "^([a-z]{2,3}(_[a-z]+)*)?$"},
+        "uuid": {"type": "string", "format": "uuid"},
+        "title": {"type": "string", "maxLength": 120}
+      }
+    },
+    "provenance": {"type": "string", "maxLength": 50},
+    "exportedAt": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "generator": {"type": "string", "maxLength": 100},
+    "media": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": ["file", "sha1", "size"],
+        "additionalProperties": false,
+        "properties": {
+          "file": {"type": "string", "minLength": 1, "maxLength": 255, "pattern": "^[^/\\\\]+$"},
+          "sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "size": {"type": "integer", "minimum": 0},
+          "mimetype": {"type": "string", "maxLength": 100}
+        }
+      }
+    }
+  }
+}
