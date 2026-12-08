@@ -60,3 +60,31 @@ Feature: Own mandatory trainings
     And I should not see "Otto Office" in the "region-main" "region"
     And I click on "Remind Sam Student" "button" in the "region-main" "region"
     And I should see "1 reminder(s) sent." in the "region-main" "region"
+
+  Scenario: The team compliance shows only the deadline and state that the approval names
+    Given the following "users" exist:
+      | username | firstname | lastname | email                |
+      | manager1 | Mia       | Manager  | manager1@example.com |
+    And the ltq compliance line manager of "student1" is "manager1"
+    And the ltq compliance feature "team" is approved with the fields "completionstate" and switched on
+    And I log in as "manager1"
+    When I am on the "local_ltqcompliance > Team" page
+    Then I should see "Hazardous substances instruction" in the "region-main" "region"
+    And I should see "Open" in the "region-main" "region"
+    And I should not see "30 June 2035" in the "region-main" "region"
+    And "Remind Sam Student" "button" should exist in the "region-main" "region"
+
+  Scenario: Without the state in the approval the team compliance lists the persons only
+    Given the following "users" exist:
+      | username | firstname | lastname | email                |
+      | manager1 | Mia       | Manager  | manager1@example.com |
+    And the ltq compliance line manager of "student1" is "manager1"
+    And the ltq compliance feature "team" is approved with the fields "duedate" and switched on
+    And I log in as "manager1"
+    When I am on the "local_ltqcompliance > Team" page
+    Then I should see "Sam Student" in the "region-main" "region"
+    And I should see "The approval of the team view does not include the state of the trainings." in the "region-main" "region"
+    And I should not see "Hazardous substances instruction" in the "region-main" "region"
+    And I should not see "30 June 2035" in the "region-main" "region"
+    And "Remind Sam Student" "button" should not exist in the "region-main" "region"
+    And "Remind overdue and soon due persons" "button" should not exist in the "region-main" "region"

@@ -181,7 +181,8 @@ final class lifecycle_test extends compliance_testcase {
     }
 
     /**
-     * The uninstallation removes the declarations of the control console and the queued tasks of the plugin.
+     * The uninstallation removes the declarations of the control console and the queued tasks of the plugin; no
+     * approval stays active.
      */
     public function test_uninstall_callback(): void {
         global $CFG, $DB;
@@ -191,7 +192,11 @@ final class lifecycle_test extends compliance_testcase {
         $this->assertTrue($DB->record_exists('task_adhoc', ['component' => 'local_ltqcompliance']));
         $this->assertNotEmpty(\local_ltqconsole\api\features::get_approvals(compat::FEATURE_ESCALATION));
         $this->assertTrue(xmldb_local_ltqcompliance_uninstall());
-        $this->assertSame([], \local_ltqconsole\api\features::get_approvals(compat::FEATURE_ESCALATION));
+        // From local_ltqconsole 0.1.1 on the approvals stay as evidence and are closed (OP-7.Z18); before, they were
+        // deleted. Either way no approval is active any more.
+        foreach (\local_ltqconsole\api\features::get_approvals(compat::FEATURE_ESCALATION) as $approval) {
+            $this->assertFalse($approval->is_active());
+        }
         $this->assertFalse($DB->record_exists('task_adhoc', ['component' => 'local_ltqcompliance']));
     }
 }

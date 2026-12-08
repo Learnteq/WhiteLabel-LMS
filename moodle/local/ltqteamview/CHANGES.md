@@ -1,5 +1,18 @@
 # Änderungen local_ltqteamview
 
+## 0.1.1 (unveröffentlicht)
+
+Version 2026122001, MATURITY_ALPHA, Inkrement 20 der Phase 7. Ohne Datenbankänderung und ohne Upgrade-Schritt.
+
+- Pflichtschulungen mit Status und Frist aus `\local_ltqcompliance\api::get_team_assignments()` (ab `local_ltqcompliance` 0.1.1, Feature Detection unverändert in `compat::compliance_assignments()`); mehrere Regeln in einem Kurs zeigen die dringendste (überfällig zuerst, dann die frühere Frist) statt der zuletzt gelesenen (OP-7.Z02).
+- Statusseite: „`local_ltqcompliance` nutzt dieselbe Rolle“ gilt auch, wenn Compliance an dieses Plugin delegiert (`compat::compliance_source()` = `teamview`).
+- `styles.css`: Umgehung für den Dateinamen im Dateiauswahlfeld entfernt; die Regel liegt für alle Formulare in `theme_ltq` 0.3.1 (OP-7.Z17). Boost war nicht betroffen.
+- Deinstallation: Kommentar und Test berücksichtigen, dass `local_ltqconsole` ab 0.1.1 Freigaben als Nachweis behält (OP-7.Z18); der Test prüft nur noch, dass keine Freigabe gültig bleibt.
+- Öffentliche Schnittstelle: `relations::can_view_member()`, `visible_members_of()` und `visible_managers_of()` (`@since` 0.1.1); `status::team()` und `access::can_view_member()` nutzen sie. `local_ltqcompliance` 0.1.1 delegiert an diese Methoden, damit beide Plugins dieselben Personen zeigen (QA-K0.1.1-001).
+- Transparenzseite: Die Datenart der Team-Compliance folgt dem Umfang ihrer Freigabe (Status und Frist, nur Status, nur Name), über `compat::compliance_team_fields()` per Feature Detection; neue Sprachstrings `datatype:compliancestateonly` und `datatype:compliancemembership` (QA-TV0.1.1-001).
+- Tests aus Review und Nachtest: `relations_test::test_visible_members_and_managers`, `visibility_test::test_compliance_team_follows_scope`; `status_test::test_compliance_assignments_from_installed_plugin` prüft abgelaufene Nachweise (überfällig) und die Quelle von Compliance mit festem Erwartungswert (`''`, nach Einschalten von `relations` `teamview`).
+- Tests: PHPUnit `status_test::test_most_urgent_rule_wins` und `test_compliance_assignments_from_installed_plugin` (übersprungen ohne `local_ltqcompliance` 0.1.1); Behat `teamview.feature` „With the team view in effect the entry of the team compliance is hidden and its page stays reachable“ (D10, übersprungen ohne `local_ltqcompliance`); der Schritt zur Team-Compliance erfasst die Freigabe mit „completionstate, duedate“.
+
 ## 0.1.0 (unveröffentlicht)
 
 Erste Vorabversion (Version 2026121900, MATURITY_ALPHA), Inkrement 19 der Phase 7.

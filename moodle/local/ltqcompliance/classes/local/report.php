@@ -21,7 +21,8 @@ namespace local_ltqcompliance\local;
  *
  * The state on a key date S is read from the history: validfrom <= S and (validto is empty or validto > S). Views for
  * other persons show only states, deadlines and validity, never grades, attempts or access times (US-E10-003 AK3).
- * Aggregated values of groups below the minimum group size are suppressed (US-E10-004, US-E11-008 AK2).
+ * Aggregated values of groups below the minimum group size are suppressed (US-E10-004, US-E11-008 AK2). The team
+ * matrix shows only the fields of the approval of the team view (US-E19-015 AK4).
  *
  * @package    local_ltqcompliance
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -161,7 +162,9 @@ final class report {
 
     /**
      * Team matrix of a line manager: persons by trainings with state and deadline (US-E11-006 AK1 and AK4). The
-     * quota of the team is shown only from the minimum group size on.
+     * quota of the team is shown only from the minimum group size on. Only the fields of the approval of the team
+     * view are shown (US-E19-015 AK4, compat::team_fields()): without completionstate the matrix lists the persons
+     * only, without states, quota or reminders; without duedate the deadlines are missing.
      *
      * @param int $managerid Line manager.
      * @param int $now Current time.
@@ -169,17 +172,20 @@ final class report {
      */
     public static function team_matrix(int $managerid, int $now): array {
         global $DB;
+        $fields = compat::team_fields();
+        $showstate = in_array(compat::FIELD_STATE, $fields, true);
+        $showdue = in_array(compat::FIELD_DUE, $fields, true);
         $members = team::members_of($managerid);
         $users = [];
         if ($members) {
             [$in, $params] = $DB->get_in_or_equal($members, SQL_PARAMS_NAMED);
-            $fields = \core_user\fields::for_name()->get_sql('u', false, '', '', false)->selects;
-            $users = $DB->get_records_sql("SELECT u.id, {$fields} FROM {user} u WHERE u.id {$in}", $params);
+            $namefields = \core_user\fields::for_name()->get_sql('u', false, '', '', false)->selects;
+            $users = $DB->get_records_sql("SELECT u.id, {$namefields} FROM {user} u WHERE u.id {$in}", $params);
             uasort($users, fn($a, $b) => strcmp(fullname($a), fullname($b)));
         }
         $columns = [];
         $cells = [];
-        foreach (self::current_cycles(array_keys($users)) as $asg) {
+        foreach ($showstate ? self::current_cycles(array_keys($users)) : [] as $asg) {
             $columns[(int) $asg->ruleid] = format_string($asg->rulename, true, ['context' => \context_system::instance()]);
             $cells[(int) $asg->userid][(int) $asg->ruleid] = $asg;
         }
@@ -210,16 +216,19 @@ final class report {
                     'status' => $status,
                     'statuslabel' => assignment::status_label($status, (int) $asg->cycle),
                     'icon' => assignment::status_icon($status),
-                    'due' => self::date((int) $asg->timedue),
+                    'due' => $showdue ? self::date((int) $asg->timedue) : '',
                     'isoverdue' => $status === assignment::OVERDUE,
                 ];
             }
             $rows[] = $row;
         }
         $min = team::min_group_size();
-        $showquota = count($users) >= $min && $total > 0;
+        $showquota = $showstate && count($users) >= $min && $total > 0;
         return [
             'hasmembers' => !empty($users),
+            'showstate' => $showstate,
+            'showdue' => $showdue,
+            'nostate' => !$showstate,
             'columns' => array_map(fn($name) => ['name' => $name], array_values($columns)),
             'hascolumns' => !empty($columns),
             'rows' => $rows,

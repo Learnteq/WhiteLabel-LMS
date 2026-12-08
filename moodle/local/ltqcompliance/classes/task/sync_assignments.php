@@ -17,11 +17,13 @@
 namespace local_ltqcompliance\task;
 
 use local_ltqcompliance\local\sync;
+use local_ltqcompliance\local\team;
 
 /**
  * Scheduled recalculation of all enabled rules (US-E11-001 AK1 and AK2): new and changed persons are assigned and
  * enrolled, persons outside the target group are withdrawn. Idempotent; a run that reaches the time limit continues
- * with the remaining rules in the next run.
+ * with the remaining rules in the next run. Remembered values of deleted line managers that no profile field names any
+ * longer are forgotten.
  *
  * @package    local_ltqcompliance
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -46,5 +48,6 @@ class sync_assignments extends \core\task\scheduled_task {
         $limit = (int) get_config('local_ltqcompliance', 'synctimelimit');
         $stats = sync::sync_all($limit > 0 ? $limit : 0);
         mtrace(get_string('task:sync:result', 'local_ltqcompliance', (object) $stats));
+        team::prune_retired();
     }
 }

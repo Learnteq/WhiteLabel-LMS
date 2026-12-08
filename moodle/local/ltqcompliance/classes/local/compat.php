@@ -39,6 +39,31 @@ final class compat {
     /** @var string Feature key of the team view (needs an approval, off by default). */
     public const FEATURE_TEAM = 'local_ltqcompliance:team';
 
+    /** @var string Field identifier of an approval for the completion state (US-E19-015 AK4). */
+    public const FIELD_STATE = 'completionstate';
+
+    /** @var string Field identifier of an approval for the deadline (US-E19-015 AK4). */
+    public const FIELD_DUE = 'duedate';
+
+    /** @var string[] Field identifiers the team compliance view knows, the same as in local_ltqteamview. */
+    public const FIELDS = [self::FIELD_STATE, self::FIELD_DUE];
+
+    /** @var string Component of the optional team view (weak dependency). */
+    public const TEAMVIEW = 'local_ltqteamview';
+
+    /** @var string Feature key of the team view of local_ltqteamview. */
+    public const TEAMVIEW_FEATURE = 'local_ltqteamview';
+
+    /** @var string Feature key of the derivation of line managers in local_ltqteamview. */
+    public const TEAMVIEW_RELATIONS = 'local_ltqteamview:relations';
+
+    /** @var string Public interface of local_ltqteamview for the assignment of line managers. */
+    private const RELATIONS_CLASS = 'local_ltqteamview\\api\\relations';
+
+    /** @var string[] Methods of the public interface of local_ltqteamview that the delegation needs (0.1.1 on). */
+    public const RELATIONS_METHODS = ['visible_managers_of', 'visible_members_of', 'source_safe', 'source_problem',
+        'count_assignments'];
+
     /** @var array|null Overrides for unit tests, indexed by feature name. */
     private static ?array $overrides = null;
 
@@ -124,6 +149,91 @@ final class compat {
         }
         $dir = \core_component::get_component_directory($component);
         return $dir !== null && is_dir($dir) && get_config($component, 'version') !== false;
+    }
+
+    /**
+     * Fields the team compliance view may show: the known fields that the active approval of the key
+     * local_ltqcompliance:team in the system context names in its scope (US-E19-015 AK4). Without an approval or
+     * with an empty scope nothing is visible (fail closed, the same rule as local_ltqteamview).
+     *
+     * @return string[]
+     */
+    public static function team_fields(): array {
+        if (self::has_override('teamfields')) {
+            return array_values(array_intersect(self::FIELDS, (array) self::$overrides['teamfields']));
+        }
+        $class = '\\local_ltqconsole\\api\\features';
+        if (!class_exists($class)) {
+            return [];
+        }
+        $system = (int) \context_system::instance()->id;
+        foreach ($class::get_approvals(self::FEATURE_TEAM) as $approval) {
+            if ($approval->is_active() && (int) $approval->get('contextid') === $system) {
+                $fields = method_exists($approval, 'get_visible_fields') ? $approval->get_visible_fields() : [];
+                return array_values(array_intersect(self::FIELDS, $fields));
+            }
+        }
+        return [];
+    }
+
+    /**
+     * Public interface of local_ltqteamview for the assignment of line managers, when it is the one safe source
+     * (OP-7.Z02): the plugin is installed in a version with the methods of RELATIONS_METHODS (0.1.1 on), its key
+     * relations is switched on, its source is safe (role with a locked profile field and a safe matching column, see
+     * relations::source_safe(), or the role alone without a profile field, maintained by administrators and the
+     * import, QA-K0.1.1-002) and the role has at least one assignment (QA-K0.1.1-003: no team without recipients right
+     * after switching on). Null otherwise; this plugin then uses its own source.
+     *
+     * @return string|null Class name.
+     */
+    public static function teamview_relations(): ?string {
+        if (self::has_override('teamviewrelations')) {
+            return self::$overrides['teamviewrelations'];
+        }
+        $class = self::RELATIONS_CLASS;
+        if (!self::component_installed(self::TEAMVIEW) || !class_exists($class)) {
+            return null;
+        }
+        foreach (self::RELATIONS_METHODS as $method) {
+            if (!method_exists($class, $method)) {
+                return null;
+            }
+        }
+        if (!self::key_enabled(self::TEAMVIEW_RELATIONS)) {
+            return null;
+        }
+        if (!$class::source_safe() && $class::source_problem() !== 'nofield') {
+            return null;
+        }
+        if ($class::count_assignments(true) + $class::count_assignments(false) === 0) {
+            return null;
+        }
+        return $class;
+    }
+
+    /**
+     * Whether the team view of local_ltqteamview is effective for a person: this plugin delegates the line managers to
+     * it (teamview_relations(), so that both plugins know the same team), its key is on with approval, the person may
+     * view it and has members there that the team view shows (viewmember). The entry "Team compliance" is then hidden
+     * in the primary navigation and stays reachable through the link of the team view (decision D10, OP-7.Z12,
+     * QA-K0.1.1-002).
+     *
+     * @param int $userid Person.
+     * @return bool
+     */
+    public static function teamview_effective(int $userid): bool {
+        if (self::has_override('teamvieweffective')) {
+            return (bool) self::$overrides['teamvieweffective'];
+        }
+        $class = self::teamview_relations();
+        if ($class === null || !self::key_enabled(self::TEAMVIEW_FEATURE)) {
+            return false;
+        }
+        $capability = 'local/ltqteamview:view';
+        if (!get_capability_info($capability) || !has_capability($capability, \context_system::instance(), $userid)) {
+            return false;
+        }
+        return (bool) $class::visible_members_of($userid);
     }
 
     /**

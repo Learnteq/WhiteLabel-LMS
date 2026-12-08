@@ -2,7 +2,7 @@
 
 Basis-Plugin der Plugin-Suite. Es stellt den zentralen Flag-Dienst bereit, mit dem jede Funktion der Suite pro Instanz und, wo erlaubt, pro Kategorie und Kurs geschaltet wird, ohne dass Daten gelöscht werden (ADR-0013). Personenbezogene Auswertungen für Dritte bleiben aus, bis eine dokumentierte Freigabe vorliegt (ADR-0007).
 
-Stand: Version 0.1.0 (Inkrement 1), Reifegrad Alpha.
+Stand: Version 0.1.1 (2026122003, Inkrement 20 der Phase 7), Reifegrad Alpha.
 
 ## Zweck
 
@@ -103,7 +103,8 @@ Ohne Kontext gilt die Instanzebene. Unbekannte Schlüssel liefern `false` und ei
 | `features::set_state($key, $context, true\|false\|null, $reason)` | Zustand speichern, `null` entfernt den Eintrag (erben). Rechte und `sesskey` prüft der Aufrufer. |
 | `features::get_declarations()` | Alle Deklarationen, sortiert nach Schlüssel |
 | `features::record_approval(...)`, `features::revoke_approval($id)` | Freigaben erfassen und widerrufen |
-| `\local_ltqconsole\api\lifecycle::purge('<komponente>')` | Flags und Freigaben einer Komponente entfernen, Aufruf aus `db/uninstall.php` des Fach-Plugins |
+| `\local_ltqconsole\api\lifecycle::purge('<komponente>')` | Flags einer Komponente entfernen und ihre Freigaben als Nachweis behalten (gültige werden zum Zeitpunkt des Aufrufs widerrufen und mit Ereignis `approval_revoked` protokolliert, ab 0.1.1, OP-7.Z18), Aufruf aus `db/uninstall.php` des Fach-Plugins |
+| `\local_ltqconsole\api\lifecycle::pseudonymise_revoked($now)` | Freigaben, deren Widerruf drei Jahre zurückliegt, pseudonymisieren (`usermodified` = 0, ab 0.1.1, P5); Aufruf durch die geplante Aufgabe `pseudonymise_approvals` |
 
 ### Zwischenspeicher
 
@@ -151,7 +152,7 @@ Jede schreibende Aktion prüft Capability und `sesskey`, Web Services zusätzlic
 | `local_ltqconsole_flag` | `usermodified` | `usermodified` wird 0, der Flag bleibt |
 | `local_ltqconsole_approval` | `usermodified`, `responsible` | `usermodified` wird 0; `responsible` ist eine Funktionsbezeichnung und bleibt als Nachweis |
 
-Der Export enthält die eigenen Schaltvorgänge und erfassten Freigaben je Kontext. Das Formular für Freigaben weist darauf hin, keine Namen von Personen einzutragen. Beim Löschen eines Kurses oder einer Kategorie werden deren Flag-Einträge entfernt, Freigaben bleiben als Nachweis und lassen sich weiter widerrufen. Jede Freigabe hält die sichtbaren Felder (`scope`, JSON-Liste von Feldkennungen, US-E19-015 AK2).
+Der Export enthält die eigenen Schaltvorgänge und erfassten Freigaben je Kontext. Das Formular für Freigaben weist darauf hin, keine Namen von Personen einzutragen. Beim Löschen eines Kurses oder einer Kategorie werden deren Flag-Einträge entfernt, Freigaben bleiben als Nachweis und lassen sich weiter widerrufen. Bei der Deinstallation eines Fach-Plugins gilt ab 0.1.1 dasselbe: `lifecycle::purge()` entfernt nur die Flags, die Freigaben bleiben mit Rechtsgrundlage, Dokumentverweis, Datum und Umfang erhalten, noch gültige erhalten als Widerrufsdatum den Zeitpunkt der Deinstallation; eine erneute Installation braucht eine neue Freigabe. Jeder solche Widerruf wird protokolliert: `usermodified` ist die Person, die deinstalliert (0 ohne Sitzung), und das Ereignis `approval_revoked` trägt `reason` = `uninstall` (QA-C0.1.1-001, ASVS V7, Art. 5 Abs. 2 DSGVO). Grundlage ist das Muster P5 (Aufbewahrungspflicht) in `docs/phase-5/05-open-source-security-privacy.md` Abschnitt 9.1: Freigaben sind Nachweise der Betriebsvereinbarung bzw. Rechtsgrundlage; ein Löschantrag pseudonymisiert `usermodified`, statt den Nachweis zu löschen. Die Freigabeseite zeigt Freigaben deinstallierter Plugins mit ihrem Schlüssel statt des Titels. Aufbewahrung nach `docs/phase-5/05-open-source-security-privacy.md` Abschnitt 9.3 (Zuordnung `local_ltqconsole`): Freigaben bis Widerruf plus drei Jahre, danach Pseudonym. Die geplante Aufgabe `pseudonymise_approvals` (täglich, 2 Uhr) setzt dann `usermodified` auf 0; der Nachweis selbst bleibt (QA-C0.1.1-002). Die Zuordnung in 05 ist als vorläufig gekennzeichnet; die Bestätigung von Frist und Rechtsgrundlage durch den Datenschutz steht aus (OP-7.N20-01). Jede Freigabe hält die sichtbaren Felder (`scope`, JSON-Liste von Feldkennungen, US-E19-015 AK2).
 
 ## Deinstallation
 

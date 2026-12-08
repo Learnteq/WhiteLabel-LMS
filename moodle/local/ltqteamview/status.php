@@ -54,8 +54,8 @@ $rows = [
     ['statusretired', (string) count(relations::retired_values())],
 ];
 if (compat::component_installed(compat::COMPLIANCE)) {
-    $same = get_config(compat::COMPLIANCE, 'managersource') === 'role'
-        && (int) get_config(compat::COMPLIANCE, 'managerroleid') === relations::role_id() && relations::role_id() > 0;
+    $same = compat::compliance_source() === 'teamview' || (get_config(compat::COMPLIANCE, 'managersource') === 'role'
+        && (int) get_config(compat::COMPLIANCE, 'managerroleid') === relations::role_id() && relations::role_id() > 0);
     $rows[] = ['statuscompliance', $same ? $yes : get_string('statuscompliancewarning', 'local_ltqteamview')];
 }
 foreach ($rows as [$key, $value]) {

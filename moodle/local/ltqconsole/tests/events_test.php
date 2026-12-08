@@ -140,13 +140,34 @@ final class events_test extends \advanced_testcase {
         ]);
     }
 
+    /**
+     * The optional reason of a revocation accepts only uninstall and appears in the description (QA-C0.1.1-001).
+     */
+    public function test_revocation_reason(): void {
+        $event = approval_revoked::create([
+            'context' => \context_system::instance(),
+            'objectid' => 1,
+            'other' => ['feature' => 'local_ltqfixture:reports', 'reason' => 'uninstall'],
+        ]);
+        $this->assertStringContainsString('on the uninstallation of the component', $event->get_description());
+        $this->assertSame(['uninstall'], approval_revoked::get_other_schema()['properties']['reason']['enum']);
+        $this->expectException(\coding_exception::class);
+        approval_revoked::create([
+            'context' => \context_system::instance(),
+            'objectid' => 1,
+            'other' => ['feature' => 'local_ltqfixture:reports', 'reason' => 'other'],
+        ]);
+    }
+
     public function test_documented_schema_matches_validation(): void {
         foreach ([feature_state_updated::class, approval_recorded::class, approval_revoked::class] as $class) {
             $this->assertTrue(is_subclass_of($class, \local_ltqconsole\event\documented::class));
             $schema = $class::get_other_schema();
             $this->assertSame('https://json-schema.org/draft/2020-12/schema', $schema['$schema']);
             $this->assertFalse($schema['additionalProperties']);
-            $this->assertSame(array_keys($schema['properties']), $schema['required']);
+            // Every property is required, except the optional reason of a revocation (from 0.1.1 on, QA-C0.1.1-001).
+            $optional = $class === approval_revoked::class ? ['reason'] : [];
+            $this->assertSame(array_values(array_diff(array_keys($schema['properties']), $optional)), $schema['required']);
             $info = $class::get_catalog_info();
             $this->assertSame(['personaldata' => false, 'auditcategory' => 'feature', 'since' => '0.1.0'], $info);
             $this->assertSame(

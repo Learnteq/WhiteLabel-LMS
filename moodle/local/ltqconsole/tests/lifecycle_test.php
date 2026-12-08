@@ -49,11 +49,26 @@ final class lifecycle_test extends \advanced_testcase {
         parent::tearDown();
     }
 
-    public function test_purge_removes_flags_and_approvals_of_component(): void {
+    /**
+     * purge() removes the flags of the component and keeps its approvals as evidence; a valid approval is closed at
+     * the time of the uninstallation, a revoked one keeps its date, approvals of other components stay untouched
+     * (OP-7.Z18, P5).
+     */
+    public function test_purge_removes_flags_and_keeps_approvals_of_component(): void {
         global $DB;
         $system = \context_system::instance();
         features::set_state('local_ltqfixture:reports', $system, false);
-        features::record_approval('local_ltqfixture:teamview', $system, 'Consent', 'Works council');
+        $approval = features::record_approval(
+            'local_ltqfixture:teamview',
+            $system,
+            'Consent',
+            'Works council',
+            'BV-1',
+            0,
+            ['completionstate']
+        );
+        $old = features::record_approval('local_ltqfixture:teamview', $system, 'Old consent', 'Works council');
+        $DB->set_field('local_ltqconsole_approval', 'revokedat', 1000, ['id' => $old->get('id')]);
         $DB->insert_record('local_ltqconsole_flag', (object) [
             'feature' => 'local_ltqfixtureother:thing', 'contextid' => $system->id, 'state' => 1,
             'usermodified' => 0, 'timecreated' => time(), 'timemodified' => time(),
@@ -62,15 +77,57 @@ final class lifecycle_test extends \advanced_testcase {
             'feature' => 'local_ltqfixture', 'contextid' => $system->id, 'state' => 1,
             'usermodified' => 0, 'timecreated' => time(), 'timemodified' => time(),
         ]);
+        $other = $DB->insert_record('local_ltqconsole_approval', (object) [
+            'feature' => 'local_ltqfixtureother:thing', 'contextid' => $system->id, 'legalbasis' => 'Other',
+            'responsible' => 'Works council', 'approvedat' => 1, 'usermodified' => 0, 'timecreated' => 1,
+            'timemodified' => 1,
+        ]);
         $this->assertFalse(features::enabled('local_ltqfixture:reports'));
+        $this->assertTrue(features::has_valid_approval('local_ltqfixture:teamview', $system));
 
+        $before = time();
+        // The uninstallation runs as another person than the one who recorded the approval (QA-C0.1.1-001).
+        $operator = $this->getDataGenerator()->create_user();
+        $this->setUser($operator);
+        // Two flags removed, one valid approval closed.
+        $sink = $this->redirectEvents();
         $this->assertSame(3, lifecycle::purge('local_ltqfixture'));
+        $events = array_values(array_filter(
+            $sink->get_events(),
+            fn($event) => $event instanceof \local_ltqconsole\event\approval_revoked
+        ));
+        $sink->close();
+        $this->assertCount(1, $events);
+        $this->assertSame((int) $approval->get('id'), (int) $events[0]->objectid);
+        $this->assertSame((int) $operator->id, (int) $events[0]->userid);
+        $this->assertSame((int) SYSCONTEXTID, (int) $events[0]->contextid);
+        $this->assertSame(['feature' => 'local_ltqfixture:teamview', 'reason' => 'uninstall'], $events[0]->other);
         $this->assertSame(
             ['local_ltqfixtureother:thing'],
             array_values($DB->get_fieldset_select('local_ltqconsole_flag', 'feature', '1 = 1'))
         );
-        $this->assertSame(0, $DB->count_records('local_ltqconsole_approval'));
+        $this->assertSame(3, $DB->count_records('local_ltqconsole_approval'));
+        $kept = $DB->get_record('local_ltqconsole_approval', ['id' => $approval->get('id')]);
+        $this->assertGreaterThanOrEqual($before, (int) $kept->revokedat);
+        $this->assertSame('Consent', $kept->legalbasis);
+        $this->assertSame('BV-1', $kept->documentref);
+        $this->assertSame('["completionstate"]', $kept->scope);
+        $this->assertSame((int) $operator->id, (int) $kept->usermodified);
+        $this->assertSame((int) get_admin()->id, (int) $DB->get_field(
+            'local_ltqconsole_approval',
+            'usermodified',
+            ['id' => $old->get('id')]
+        ));
+        $this->assertSame(1000, (int) $DB->get_field('local_ltqconsole_approval', 'revokedat', ['id' => $old->get('id')]));
+        $this->assertNull($DB->get_field('local_ltqconsole_approval', 'revokedat', ['id' => $other]));
+        $this->assertFalse(features::has_valid_approval('local_ltqfixture:teamview', $system));
         $this->assertTrue(features::enabled('local_ltqfixture:reports'));
+
+        // A second run finds nothing to do and logs nothing.
+        $sink = $this->redirectEvents();
+        $this->assertSame(0, lifecycle::purge('local_ltqfixture'));
+        $this->assertSame([], $sink->get_events());
+        $sink->close();
 
         $this->expectException(\coding_exception::class);
         lifecycle::purge("local_x' OR 1=1");
@@ -187,6 +244,52 @@ final class lifecycle_test extends \advanced_testcase {
         $this->assertCount(1, $events);
         $this->assertInstanceOf(\local_ltqconsole\event\approval_revoked::class, $events[0]);
         $this->assertSame((int) SYSCONTEXTID, (int) $events[0]->contextid);
+    }
+
+    /**
+     * Approvals revoked longer than three years ago lose the reference to the person (pattern P5, QA-C0.1.1-002);
+     * the evidence stays. Fixed test time, independent of the real clock.
+     */
+    public function test_pseudonymise_revoked_after_retention(): void {
+        global $DB;
+        // Only the records of this test, so that the fixed time never meets records stamped with the real clock.
+        $DB->delete_records('local_ltqconsole_approval');
+        $now = 1893456000;
+        $limit = $now - lifecycle::APPROVAL_RETENTION_YEARS * YEARSECS;
+        $user = $this->getDataGenerator()->create_user();
+        $system = \context_system::instance();
+        $ids = [];
+        foreach (['due' => $limit, 'recent' => $limit + 1, 'active' => 0] as $key => $revokedat) {
+            $ids[$key] = (int) $DB->insert_record('local_ltqconsole_approval', (object) [
+                'feature' => 'local_ltqfixture:teamview', 'contextid' => $system->id, 'legalbasis' => 'Works agreement',
+                'responsible' => 'Works council', 'documentref' => 'BV-' . $key, 'approvedat' => 1,
+                'revokedat' => $revokedat ?: null, 'usermodified' => $user->id, 'timecreated' => 1, 'timemodified' => 1,
+            ]);
+        }
+        $this->assertSame(1, lifecycle::pseudonymise_revoked($now));
+        $due = $DB->get_record('local_ltqconsole_approval', ['id' => $ids['due']]);
+        $this->assertSame(0, (int) $due->usermodified);
+        $this->assertSame('BV-due', $due->documentref);
+        $this->assertSame($limit, (int) $due->revokedat);
+        $this->assertSame((int) $user->id, (int) $DB->get_field(
+            'local_ltqconsole_approval',
+            'usermodified',
+            ['id' => $ids['recent']]
+        ));
+        $this->assertSame((int) $user->id, (int) $DB->get_field(
+            'local_ltqconsole_approval',
+            'usermodified',
+            ['id' => $ids['active']]
+        ));
+        $this->assertSame(0, lifecycle::pseudonymise_revoked($now));
+
+        // The scheduled task is registered and runs the same function.
+        $task = \core\task\manager::get_scheduled_task(\local_ltqconsole\task\pseudonymise_approvals::class);
+        $this->assertInstanceOf(\local_ltqconsole\task\pseudonymise_approvals::class, $task);
+        ob_start();
+        $task->execute();
+        ob_end_clean();
+        $this->assertSame(0, (int) $DB->get_field('local_ltqconsole_approval', 'usermodified', ['id' => $ids['due']]));
     }
 
     public function test_uninstall_removes_tables_capabilities_and_settings(): void {

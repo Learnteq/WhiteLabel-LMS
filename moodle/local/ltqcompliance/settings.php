@@ -68,6 +68,12 @@ if ($hassiteconfig) {
             new lang_string('managerheading', 'local_ltqcompliance'),
             new lang_string('managerheading_desc', 'local_ltqcompliance')
         ));
+        // Effective source and scope of the approval (QA-K0.1.1-003, QA-K0.1.1-009).
+        $settings->add(new admin_setting_description(
+            'local_ltqcompliance/effectivesource',
+            new lang_string('effectivesource', 'local_ltqcompliance'),
+            \local_ltqcompliance\local\team::settings_notice()
+        ));
         $settings->add(new admin_setting_configselect(
             'local_ltqcompliance/managersource',
             new lang_string('managersource', 'local_ltqcompliance'),

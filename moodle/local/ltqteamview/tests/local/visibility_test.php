@@ -177,6 +177,32 @@ final class visibility_test extends teamview_testcase {
     }
 
     /**
+     * The kind of data of the team compliance follows the scope of its approval (QA-TV0.1.1-001): state and deadline,
+     * the state only, or the name only; without the method of local_ltqcompliance 0.1.1 state and deadline.
+     */
+    public function test_compliance_team_follows_scope(): void {
+        $generator = $this->getDataGenerator();
+        $member = $generator->create_user();
+        $boss = $generator->create_user();
+        $overrides = ['component:' . compat::COMPLIANCE => true, compat::COMPLIANCE => true,
+            compat::COMPLIANCE . ':team' => true, compat::COMPLIANCE . ':escalation' => false,
+            'compliancemanagers' => [(int) $member->id => [(int) $boss->id]]];
+        $cases = [
+            [null, 'datatype:compliancestate'],
+            [['completionstate', 'duedate'], 'datatype:compliancestate'],
+            [['completionstate'], 'datatype:compliancestateonly'],
+            [['duedate'], 'datatype:compliancemembership'],
+            [[], 'datatype:compliancemembership'],
+        ];
+        foreach ($cases as [$fields, $key]) {
+            compat::override_for_testing($overrides + ['complianceteamfields' => $fields]);
+            $views = visibility::for_user((int) $member->id)['views'];
+            $this->assertSame(['complianceteam'], array_column($views, 'key'));
+            $this->assertSame([get_string($key, 'local_ltqteamview')], $views[0]['datatypes'], $key);
+        }
+    }
+
+    /**
      * Site administrators appear as a number, without names (regression of QA-TV0.1.0-008, Review A S-07).
      */
     public function test_site_administrators(): void {

@@ -63,6 +63,9 @@ class remind_team extends external_api {
         if (!compat::team_enabled()) {
             throw new \moodle_exception('teamdisabled', 'local_ltqcompliance');
         }
+        if (!in_array(compat::FIELD_STATE, compat::team_fields(), true)) {
+            throw new \moodle_exception('error:scopenostate', 'local_ltqcompliance');
+        }
         $count = notifier::remind_team((int) $USER->id, $params['userid'] > 0 ? $params['userid'] : null, compat::now());
         return ['sent' => $count];
     }

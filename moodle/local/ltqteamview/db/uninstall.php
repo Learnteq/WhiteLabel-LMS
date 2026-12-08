@@ -24,9 +24,10 @@
 
 /**
  * Remove what the core does not remove on its own: the derived role assignments (component local_ltqteamview), the
- * flags and approvals of the control console and the adhoc tasks of the plugin. Manual assignments of the role, the
- * role itself (decision D7) and the profile field stay; configuration, capabilities, message providers, external
- * functions, scheduled tasks and the cache definition are removed by the core.
+ * flags of the control console (from local_ltqconsole 0.1.1 on its approvals stay closed as evidence, OP-7.Z18) and
+ * the adhoc tasks of the plugin. Manual assignments of the role, the role itself (decision D7) and the profile field
+ * stay; configuration, capabilities, message providers, external functions, scheduled tasks and the cache definition
+ * are removed by the core.
  *
  * @return bool
  */

@@ -23,10 +23,10 @@
  */
 
 /**
- * Remove what the core does not remove on its own: the flags and approvals of the control console and the adhoc
- * tasks of the plugin. Tables, configuration, capabilities, message providers, external functions, scheduled tasks
- * and the cache definition are removed by the core. Enrolments in the courses of the rules belong to the courses and
- * stay; they are ordinary manual enrolments.
+ * Remove what the core does not remove on its own: the flags of the control console (from local_ltqconsole 0.1.1 on
+ * its approvals stay closed as evidence, OP-7.Z18) and the adhoc tasks of the plugin. Tables, configuration,
+ * capabilities, message providers, external functions, scheduled tasks and the cache definition are removed by the
+ * core. Enrolments in the courses of the rules belong to the courses and stay; they are ordinary manual enrolments.
  *
  * @return bool
  */

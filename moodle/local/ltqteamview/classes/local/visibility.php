@@ -60,7 +60,7 @@ final class visibility {
         $compliance = [];
         if (compat::compliance_team_enabled()) {
             $compliance[] = ['key' => 'complianceteam', 'title' => get_string('view:complianceteam', 'local_ltqteamview'),
-                'datatypes' => [get_string('datatype:compliancestate', 'local_ltqteamview')]];
+                'datatypes' => [get_string(self::compliance_datatype(), 'local_ltqteamview')]];
         }
         if (compat::compliance_escalation_enabled()) {
             $compliance[] = ['key' => 'escalation', 'title' => get_string('view:escalation', 'local_ltqteamview'),
@@ -100,6 +100,24 @@ final class visibility {
             'roles' => self::education_roles(),
             'admins' => self::site_admins(),
         ];
+    }
+
+    /**
+     * Kind of data of the team compliance of local_ltqcompliance after the scope of its approval (QA-TV0.1.1-001):
+     * state and deadline, the state only, or only the name in the list of the team. Without the scope (compliance
+     * 0.1.0) state and deadline.
+     *
+     * @return string Key of the language string.
+     */
+    private static function compliance_datatype(): string {
+        $fields = compat::compliance_team_fields();
+        if ($fields === null) {
+            return 'datatype:compliancestate';
+        }
+        if (!in_array(compat::FIELD_STATE, $fields, true)) {
+            return 'datatype:compliancemembership';
+        }
+        return in_array(compat::FIELD_DUE, $fields, true) ? 'datatype:compliancestate' : 'datatype:compliancestateonly';
     }
 
     /**

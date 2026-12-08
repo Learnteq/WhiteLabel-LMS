@@ -191,14 +191,25 @@ abstract class compliance_testcase extends \advanced_testcase {
     }
 
     /**
-     * Enable a feature key with approval in the control console (ADR-0007).
+     * Enable a feature key with approval in the control console (ADR-0007). The approval of the team view makes state
+     * and deadline visible unless stated otherwise (US-E19-015 AK4).
      *
      * @param string $key Feature key.
+     * @param string[]|null $scope Visible fields of the approval, null for the default of the key.
      * @return void
      */
-    protected function enable_with_approval(string $key): void {
+    protected function enable_with_approval(string $key, ?array $scope = null): void {
         $context = \context_system::instance();
-        \local_ltqconsole\api\features::record_approval($key, $context, 'Works agreement 2026/4', 'Works council');
+        $scope ??= $key === compat::FEATURE_TEAM ? compat::FIELDS : [];
+        \local_ltqconsole\api\features::record_approval(
+            $key,
+            $context,
+            'Works agreement 2026/4',
+            'Works council',
+            '',
+            0,
+            $scope
+        );
         \local_ltqconsole\api\features::set_state($key, $context, true);
     }
 }

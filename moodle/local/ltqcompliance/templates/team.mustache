@@ -20,6 +20,7 @@
     Team compliance status for line managers (US-E11-006 AK1 and AK4): a data table with the trainings as column
     headers and the persons as row headers; every cell names person, training and state as text with an icon. The
     quota of the team is shown only from the minimum group size on. Persons with open trainings can be reminded.
+    Only the fields of the approval are shown (US-E19-015 AK4): without the state the page lists the persons only.
 
     @copyright  2026 Learnteq UG (haftungsbeschränkt)
     @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -27,6 +28,9 @@
     Example context (json):
     {
         "hasmembers": true,
+        "showstate": true,
+        "showdue": true,
+        "nostate": false,
         "hascolumns": true,
         "showquota": true,
         "quota": 75,
@@ -44,6 +48,15 @@
     }
 }}
 {{#hasmembers}}
+{{#nostate}}
+<p>{{#str}}teamnostate, local_ltqcompliance{{/str}}</p>
+<ul class="local-ltqcompliance-members" aria-label="{{#str}}teammembers, local_ltqcompliance, {{size}}{{/str}}">
+    {{#rows}}
+    <li>{{name}}</li>
+    {{/rows}}
+</ul>
+{{/nostate}}
+{{#showstate}}
 {{#showquota}}
 <p class="local-ltqcompliance-quota">{{#str}}teamquota, local_ltqcompliance, {{quota}}{{/str}}</p>
 {{/showquota}}
@@ -100,4 +113,5 @@
 {{^hascolumns}}
 <p>{{#str}}noteamtrainings, local_ltqcompliance{{/str}}</p>
 {{/hascolumns}}
+{{/showstate}}
 {{/hasmembers}}

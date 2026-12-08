@@ -177,16 +177,44 @@ class behat_local_ltqcompliance extends behat_base {
     }
 
     /**
-     * Approve and switch on a sub-feature (team or escalation) in the control console, as the works council would.
+     * Approve and switch on a sub-feature (team or escalation) in the control console, as the works council would. The
+     * approval of the team view makes state and deadline visible (US-E19-015 AK4).
      *
      * @Given /^the ltq compliance feature "(?P<feature_string>team|escalation)" is approved and switched on$/
      * @param string $feature Sub-feature.
      * @return void
      */
     public function the_ltq_compliance_feature_is_approved(string $feature): void {
+        $this->the_ltq_compliance_feature_is_approved_with_fields(
+            $feature,
+            $feature === 'team' ? 'completionstate, duedate' : ''
+        );
+    }
+
+    /**
+     * Approve and switch on a sub-feature with the given visible fields of the approval (US-E19-015 AK4).
+     *
+     * @Given /^the ltq compliance feature "(?P<f_string>\w+)" is approved with the fields "(?P<s_string>[^"]*)" and switched on$/
+     * @param string $feature Sub-feature.
+     * @param string $fields Comma separated field identifiers, empty for none.
+     * @return void
+     */
+    public function the_ltq_compliance_feature_is_approved_with_fields(string $feature, string $fields): void {
+        if (!in_array($feature, ['team', 'escalation'], true)) {
+            throw new Exception('Unknown ltq compliance sub-feature "' . $feature . '".');
+        }
         $key = 'local_ltqcompliance:' . $feature;
         $context = \context_system::instance();
-        \local_ltqconsole\api\features::record_approval($key, $context, 'Works agreement 2026/4', 'Works council');
+        $scope = array_values(array_filter(array_map('trim', explode(',', $fields)), fn($field) => $field !== ''));
+        \local_ltqconsole\api\features::record_approval(
+            $key,
+            $context,
+            'Works agreement 2026/4',
+            'Works council',
+            '',
+            0,
+            $scope
+        );
         \local_ltqconsole\api\features::set_state($key, $context, true);
         \cache::make('local_ltqcompliance', 'navigation')->purge();
     }

@@ -16,7 +16,8 @@
 
 /**
  * Team compliance status for line managers (US-E11-006). Needs the feature key of the team view with a documented
- * approval (ADR-0007) and a team from the configured source of the line manager.
+ * approval (ADR-0007) and a team from the configured source of the line manager. Shows only the fields of the approval
+ * (US-E19-015 AK4); reminders need the field completionstate.
  *
  * @package    local_ltqcompliance
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -63,6 +64,9 @@ if (!has_capability('local/ltqcompliance:viewteam', $context) || !team::members_
 
 if ($action === 'remind') {
     require_sesskey();
+    if (!in_array(compat::FIELD_STATE, compat::team_fields(), true)) {
+        $fail(get_string('error:scopenostate', 'local_ltqcompliance'), \core\output\notification::NOTIFY_ERROR);
+    }
     try {
         $count = notifier::remind_team((int) $USER->id, $userid > 0 ? $userid : null, compat::now());
         redirect(
@@ -89,7 +93,9 @@ if ($userid > 0) {
     $matrix['rows'] = array_values(array_filter($matrix['rows'], fn($row) => $row['userid'] === $userid));
 }
 echo $OUTPUT->header();
-echo html_writer::tag('p', get_string('teamintro', 'local_ltqcompliance'));
+// The introduction names only what the approval shows (QA-K0.1.1-006).
+$intro = $matrix['nostate'] ? 'teamintronostate' : ($matrix['showdue'] ? 'teamintro' : 'teamintronodue');
+echo html_writer::tag('p', get_string($intro, 'local_ltqcompliance'));
 $teamview = compat::teamview_url();
 if ($teamview) {
     echo html_writer::tag('p', html_writer::link($teamview, get_string('teamviewplugin', 'local_ltqcompliance')));

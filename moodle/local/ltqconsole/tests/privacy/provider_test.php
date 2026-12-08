@@ -137,6 +137,35 @@ final class provider_test extends provider_testcase {
         $this->assertFalse(features::enabled('local_ltqfixture:reports'));
     }
 
+    /**
+     * Approvals of an uninstalled component stay as evidence (OP-7.Z18): the person who ran the uninstallation is
+     * recorded (QA-C0.1.1-001), the approval is exported with the date of the uninstallation to that person and a
+     * deletion request pseudonymises the reference (P5).
+     */
+    public function test_approvals_after_purge(): void {
+        global $DB;
+        $system = \context_system::instance();
+        $this->setUser($this->user2);
+        \local_ltqconsole\api\lifecycle::purge('local_ltqfixture');
+        $this->setUser();
+        $this->assertSame(0, $DB->count_records('local_ltqconsole_approval', ['usermodified' => $this->user1->id]));
+        $this->assertSame(1, $DB->count_records('local_ltqconsole_approval', ['usermodified' => $this->user2->id]));
+        $contextids = array_map('intval', provider::get_contexts_for_userid($this->user2->id)->get_contextids());
+        $this->assertContains((int) SYSCONTEXTID, $contextids);
+
+        $this->export_context_data_for_user($this->user2->id, $system, 'local_ltqconsole');
+        $data = writer::with_context($system)->get_data([get_string('privacy:path', 'local_ltqconsole')]);
+        $this->assertCount(1, $data->approvals);
+        $this->assertSame('BV-3', $data->approvals[0]->documentref);
+        $this->assertNotSame('', $data->approvals[0]->revokedat);
+
+        provider::delete_data_for_user(new approved_contextlist($this->user2, 'local_ltqconsole', [$system->id]));
+        $approval = $DB->get_record('local_ltqconsole_approval', []);
+        $this->assertSame(0, (int) $approval->usermodified);
+        $this->assertSame('Works agreement', $approval->legalbasis);
+        $this->assertNotEmpty($approval->revokedat);
+    }
+
     public function test_delete_data_for_all_users_in_context(): void {
         global $DB;
         provider::delete_data_for_all_users_in_context(\context_system::instance());

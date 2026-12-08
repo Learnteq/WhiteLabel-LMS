@@ -37,7 +37,11 @@ use local_ltqcompliance\local\rule;
  * changed. A deletion request removes the assignments with history and notifications and sets the editor fields to 0.
  * Evidence duties of the customer are handled before the approval of the request in the data registry of the core
  * (retention period and approval by the data protection officer); without a request, ended evidence is deleted after
- * the retention period (setting retention, default three years after the end).
+ * the retention period (setting retention, default three years after the end). The setting retiredvalues (from
+ * 0.1.1 on) holds the value of the matching column (user name, ID number or e-mail address) of deleted line managers
+ * with the time of deletion, only to keep an account created later from inheriting the team; the scheduled task
+ * sync_assignments removes a value as soon as no profile field names it any longer, the uninstallation removes the
+ * setting (QA-K0.1.1-007). It is configuration, not data of a person who still has an account.
  *
  * @package    local_ltqcompliance
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)

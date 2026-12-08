@@ -145,7 +145,8 @@ class behat_local_ltqteamview extends behat_base {
     }
 
     /**
-     * Approve and switch on the team function of local_ltqcompliance. The scenario is skipped without the plugin.
+     * Approve and switch on the team function of local_ltqcompliance with state and deadline as visible fields
+     * (US-E19-015 AK4). The scenario is skipped without the plugin.
      *
      * @Given /^the ltq teamview compliance team is approved and switched on$/
      * @return void
@@ -162,9 +163,13 @@ class behat_local_ltqteamview extends behat_base {
             'local_ltqcompliance:team',
             $context,
             'Works agreement 2026/4',
-            'Works council'
+            'Works council',
+            '',
+            0,
+            ['completionstate', 'duedate']
         );
         \local_ltqconsole\api\features::set_state('local_ltqcompliance:team', $context, true);
+        \cache::make('local_ltqcompliance', 'navigation')->purge();
     }
 
     /**

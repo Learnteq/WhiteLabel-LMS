@@ -97,6 +97,8 @@ final class report_test extends compliance_testcase {
         $rule = $this->create_rule((int) $course->id);
         sync::sync_rule($rule);
         $this->complete_course((int) $members[1]->id, (int) $course->id, self::START + DAYSECS);
+        // The approval of the team view makes state and deadline visible (US-E19-015 AK4).
+        compat::override_for_testing(['teamfields' => compat::FIELDS]);
         $matrix = report::team_matrix((int) $manager->id, self::START + 40 * DAYSECS);
         $this->assertSame(3, $matrix['size']);
         $this->assertFalse($matrix['showquota']);

@@ -197,8 +197,8 @@ final class compat {
 
     /**
      * Current mandatory trainings of persons from local_ltqcompliance, through its public interface
-     * api::get_team_assignments() (planned for local_ltqcompliance 0.1.1). Without that method the result is empty and
-     * the team view lists mandatory trainings as enrolments without deadline.
+     * api::get_team_assignments() (from local_ltqcompliance 0.1.1 on). Without that method (0.1.0) the result is empty
+     * and the team view lists mandatory trainings as enrolments without deadline.
      *
      * @param int[] $userids Persons.
      * @param int $now Current time.
@@ -246,6 +246,42 @@ final class compat {
             return null;
         }
         return array_map('intval', $class::managers_of($userid));
+    }
+
+    /**
+     * Fields that the team compliance of local_ltqcompliance shows (completionstate, duedate), from the scope of its
+     * approval, through \local_ltqcompliance\local\compat::team_fields() (local_ltqcompliance 0.1.1 on). Null if the
+     * plugin or the method is missing (0.1.0 shows state and deadline without a scope).
+     *
+     * @return string[]|null
+     */
+    public static function compliance_team_fields(): ?array {
+        if (self::has_override('complianceteamfields')) {
+            return self::$overrides['complianceteamfields'];
+        }
+        $class = '\\local_ltqcompliance\\local\\compat';
+        if (!self::component_installed(self::COMPLIANCE) || !method_exists($class, 'team_fields')) {
+            return null;
+        }
+        return array_values(array_map('strval', $class::team_fields()));
+    }
+
+    /**
+     * Effective source of line managers of local_ltqcompliance (\local_ltqcompliance\local\team::source()): teamview
+     * when it delegates to this plugin (local_ltqcompliance 0.1.1), profile, role or an empty string; null if the
+     * plugin or the method is missing.
+     *
+     * @return string|null
+     */
+    public static function compliance_source(): ?string {
+        if (self::has_override('compliancesource')) {
+            return self::$overrides['compliancesource'];
+        }
+        $class = '\\local_ltqcompliance\\local\\team';
+        if (!self::component_installed(self::COMPLIANCE) || !method_exists($class, 'source')) {
+            return null;
+        }
+        return (string) $class::source();
     }
 
     /**
