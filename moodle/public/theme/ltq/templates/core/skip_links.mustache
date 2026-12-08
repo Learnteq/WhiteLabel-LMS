@@ -1,0 +1,49 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template core/skip_links
+
+    Override T07 of theme_ltq: skip links at the start of every page (US-E02-009 AK1).
+
+    Upstream: public/lib/templates/skip_links.mustache, MOODLE_501_STABLE, MOODLE_502_STABLE and MOODLE_503_STABLE
+    (identical on all three branches).
+    Reason: the core link "Skip to main content" moves to an empty anchor before the content and its focus style
+    comes from Bootstrap. The links get a visible focus style from the tokens (class ltq-skip-link) and the module
+    theme_ltq/navigation moves the focus to the main heading of the page; without JavaScript the anchor of the core
+    stays the target.
+
+    Differences to the core template:
+    * Class ltq-skip-link and the data attribute data-ltq-skip with the target, same visually-hidden-focusable.
+    * The link to the main content stays the first link, as in the core.
+
+    Context variables: as in the core template (see tests/fixtures/template_contracts.json).
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "links": [
+            {"url": "maincontent", "text": "Skip to main content"}
+        ]
+    }
+}}
+<div class="ltq-skip-links">
+{{#links}}
+    <a class="visually-hidden-focusable ltq-skip-link" href="#{{url}}" data-ltq-skip="{{url}}">{{{text}}}</a>
+{{/links}}
+</div>

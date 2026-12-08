@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "title": "Mandatory training",
+    "description": "Front page of the starter site compliance academy",
+    "lang": "en",
+    "headingStart": 2,
+    "provenance": "starter"
+  },
+  "sections": [
+    {
+      "id": "b9b30658-7baa-43b0-bc05-c7a8c868807d",
+      "label": "Welcome",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "3fe0e496-fe3c-4ea6-9b6d-3f5d562cd25c",
+              "type": "hero",
+              "version": 1,
+              "props": {
+                "heading": "Mandatory training",
+                "text": "Complete your mandatory training on time. Your status and your certificates are always available.",
+                "tone": "brand-subtle",
+                "actions": [
+                  {
+                    "label": "Open training on the dashboard",
+                    "url": "/my/",
+                    "variant": "primary"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf0cadeb-c72b-42da-bb08-6849874c342f",
+      "label": "Status",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 7,
+          "blocks": [
+            {
+              "id": "3c785cae-4f7f-4088-ba4b-380c4b03c623",
+              "type": "text",
+              "version": 1,
+              "props": {
+                "html": "<h2>What does my status mean?</h2><ul><li><strong>Open:</strong> the training is assigned and not started yet.</li><li><strong>In progress:</strong> you started, the completion is missing.</li><li><strong>Done:</strong> you completed the training, the certificate is valid.</li><li><strong>Expired:</strong> the certificate is no longer valid, please repeat the training.</li></ul>"
+              }
+            }
+          ]
+        },
+        {
+          "span": 5,
+          "blocks": [
+            {
+              "id": "4737f4da-344f-4425-b57a-44af6746e1cc",
+              "type": "imagetext",
+              "version": 1,
+              "props": {
+                "html": "<p>Certificates are usually valid for one year. You receive a reminder in good time before they expire.</p>",
+                "image": {
+                  "file": "ss05-compliance-illustration.png",
+                  "decorative": false,
+                  "alt": "Shield with a tick as a symbol of fulfilled duties"
+                },
+                "imageside": "end",
+                "ratio": "auto"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f2400c56-de8a-4c6f-8171-8de946cf2e53",
+      "label": "Areas",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface-alt",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "fbeae3c5-2785-4e74-8ce0-da1042185575",
+              "type": "categorytiles",
+              "version": 1,
+              "props": {
+                "heading": "Areas",
+                "level": 2,
+                "source": "selection",
+                "categoryids": [
+                  "@category:privacy",
+                  "@category:safety",
+                  "@category:infosec"
+                ],
+                "showcount": true,
+                "showdescription": true,
+                "columns": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "da5f1ccd-9456-4bb3-8ca2-2351f163dd8c",
+      "label": "Deadlines and contact",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 6,
+          "blocks": [
+            {
+              "id": "e3f0a557-9674-4ed9-bd61-481a1b16a4d2",
+              "type": "faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions about deadlines",
+                "level": 2,
+                "items": [
+                  {
+                    "question": "When do I have to complete a mandatory training?",
+                    "answer": "The deadline is in the assignment. Usually you have four weeks."
+                  },
+                  {
+                    "question": "What happens if I miss a deadline?",
+                    "answer": "Your manager and the compliance team are informed. Please complete the training soon."
+                  },
+                  {
+                    "question": "How long is a certificate valid?",
+                    "answer": "Most certificates are valid for twelve months. The validity is on the certificate."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "span": 6,
+          "blocks": [
+            {
+              "id": "44d0ae1f-da22-4ed1-ab59-a710be2e45bb",
+              "type": "contact",
+              "version": 1,
+              "props": {
+                "heading": "Compliance contact",
+                "level": 2,
+                "name": "Compliance team",
+                "email": "compliance@unternehmen.example",
+                "phone": "+49 30 5550100",
+                "hours": "Monday to Thursday, 9 am to 3 pm"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqplatform/banner
+
+    Banner with the reached warning levels of the package limits and the number of unread notices of the platform.
+    It is added to the top of the page body; the module local_ltqplatform/banner moves it into the notification
+    area of the page. Closing works without JavaScript through a form per warning level.
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * data-region="local_ltqplatform-banners" The banner moved by the module.
+
+    Context variables required for this template:
+    * label Accessible name of the region.
+    * items List of id, alertclass, title, text, links (list of url and text) and dismiss (action, sesskey, limit,
+      returnurl, label, detail) or null.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "label": "Notices of the platform",
+        "items": [
+            {
+                "id": "local-ltqplatform-banner-users",
+                "alertclass": "alert-warning",
+                "title": "Package limit almost reached: accounts",
+                "text": "400 of 500 used (80 %).",
+                "links": [{"url": "https://example.org/local/ltqplatform/limits.php", "text": "Show usage"}],
+                "dismiss": {
+                    "action": "https://example.org/local/ltqplatform/dismiss.php",
+                    "sesskey": "abc123",
+                    "limit": "users",
+                    "returnurl": "/my/",
+                    "label": "Hide",
+                    "detail": "notice about accounts at 80 %"
+                }
+            }
+        ]
+    }
+}}
+<section class="local-ltqplatform-banners" data-region="local_ltqplatform-banners" aria-label="{{label}}">
+    {{#items}}
+    <div class="alert {{alertclass}} local-ltqplatform-banner" id="{{id}}">
+        <p class="local-ltqplatform-banner-title"><strong>{{title}}</strong></p>
+        <p class="local-ltqplatform-banner-text">{{text}}</p>
+        <div class="local-ltqplatform-banner-actions">
+            {{#links}}
+            <a href="{{url}}">{{text}}</a>
+            {{/links}}
+            {{#dismiss}}
+            <form method="post" action="{{action}}" class="local-ltqplatform-banner-dismiss">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="limit" value="{{limit}}">
+                <input type="hidden" name="returnurl" value="{{returnurl}}">
+                <button type="submit" class="btn btn-secondary btn-sm">{{label}}<span class="visually-hidden">: {{detail}}</span></button>
+            </form>
+            {{/dismiss}}
+        </div>
+    </div>
+    {{/items}}
+</section>

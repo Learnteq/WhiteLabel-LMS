@@ -1,0 +1,63 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_ltq/appearance_menu
+
+    Dialog "Appearance" opened from the user menu (US-E01-008 AK1, package 2d). It is not modal: the page stays
+    usable and shows every change at once. Each option is changed with one click and stored as user preference by
+    the module theme_ltq/appearance; Escape and the close button close the dialog and return the focus.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "dialogid": "ltq-appearance-1",
+        "moreurl": "http://example.com/theme/ltq/colourmode.php",
+        "groups": [
+            {
+                "name": "fontscale",
+                "label": "Text size",
+                "options": [
+                    {"id": "ltq-appearance-1-fontscale-100", "value": "100", "label": "100 %", "checked": true},
+                    {"id": "ltq-appearance-1-fontscale-125", "value": "125", "label": "125 %", "checked": false}
+                ]
+            }
+        ]
+    }
+}}
+<div class="ltq-appearance" data-region="ltq-appearance" role="dialog" aria-modal="false" aria-labelledby="{{dialogid}}-title" tabindex="-1">
+    <div class="ltq-appearance__head">
+        <h2 class="ltq-appearance__title" id="{{dialogid}}-title">{{#str}}appearance, theme_ltq{{/str}}</h2>
+        <button type="button" class="btn btn-icon ltq-appearance__close" data-action="ltq-appearance-close" aria-label="{{#str}}appearance:close, theme_ltq{{/str}}">
+            <span aria-hidden="true">{{#pix}}e/cancel, core{{/pix}}</span>
+        </button>
+    </div>
+    {{#groups}}
+    <fieldset class="ltq-appearance__group" data-group="{{name}}">
+        <legend class="ltq-appearance__legend">{{label}}</legend>
+        {{#options}}
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="{{dialogid}}-{{name}}" id="{{id}}" value="{{value}}" data-preference="{{name}}"{{#checked}} checked{{/checked}}>
+            <label class="form-check-label" for="{{id}}">{{label}}</label>
+        </div>
+        {{/options}}
+    </fieldset>
+    {{/groups}}
+    <p class="visually-hidden" role="status" data-region="ltq-appearance-status"></p>
+    <a class="ltq-appearance__more" href="{{moreurl}}">{{#str}}appearance:more, theme_ltq{{/str}}</a>
+</div>

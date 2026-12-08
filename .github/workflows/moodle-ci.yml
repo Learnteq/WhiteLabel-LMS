@@ -163,6 +163,18 @@ jobs:
           - { plugin: local/ltqcompliance, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
           - { plugin: local/ltqcompliance, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
           - { plugin: local/ltqcompliance, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqaudit, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: local/ltqaudit, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqaudit, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: local/ltqaudit, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqaudit, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: local/ltqaudit, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqteamview, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "theme/ltq local/ltqconsole local/ltqcompliance" }
+          - { plugin: local/ltqteamview, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqteamview, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole local/ltqcompliance" }
+          - { plugin: local/ltqteamview, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqteamview, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole local/ltqcompliance" }
+          - { plugin: local/ltqteamview, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
     name: ${{ matrix.plugin }} | ${{ matrix.moodle-branch }} | PHP ${{ matrix.php }} | ${{ matrix.database }}
     steps:
       - name: Quelltext auschecken
@@ -244,6 +256,17 @@ jobs:
         # dunkel), auf MariaDB nicht (Nachweis mit Boost; die Szenarien mit theme_ltq werden dort übersprungen, Regelabfragen,
         # Einschreibung, Kursabschluss und Erinnerungen laufen auf beiden Datenbanken). Die weichen Abhängigkeiten
         # local_ltqpdfua, local_ltqteamview und tool_dynamic_cohorts werden nirgends installiert (Feature Detection).
+        # local/ltqaudit hängt hart von local_ltqconsole ab (Feature-Schlüssel, Bereinigung bei der Deinstallation) und
+        # braucht es in allen Einträgen; auf PostgreSQL kommt theme_ltq dazu (Sicherheitsprotokoll hell und dunkel), auf
+        # MariaDB nicht (Nachweis mit Boost; die Szenarien mit theme_ltq werden dort übersprungen, Erfassung, Filter,
+        # CSV-Download mit eigenem Protokolleintrag und Löschlauf in Blöcken laufen auf beiden Datenbanken). Ereignisse anderer Suite-Plugins (Presets, Export,
+        # Wiederherstellungscodes, SSO) stehen nur im Katalog und brauchen die Plugins nicht (Feature Detection).
+        # local/ltqteamview hängt hart von local_ltqconsole ab (Feature-Schlüssel, Freigabe mit sichtbaren Feldern) und
+        # braucht es in allen Einträgen; auf PostgreSQL kommen theme_ltq (Team-Sicht, Transparenzseite, Import und
+        # Statusseite hell und dunkel) und local_ltqcompliance dazu (Vertragstest: Compliance 0.1.0 mit der Quelle
+        # „role“ nutzt die Rolle ltqlinemanager, Eskalation ohne Empfänger nach Sperrung). Auf MariaDB fehlen beide;
+        # die Szenarien und Tests mit theme_ltq oder Compliance werden dort übersprungen (Feature Detection), Ableitung,
+        # Import, Entzug und Team-Sicht laufen auf beiden Datenbanken.
         run: |
           mkdir -p extra
           for p in ${{ matrix.extra }}; do

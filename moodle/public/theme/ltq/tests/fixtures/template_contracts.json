@@ -1,0 +1,1224 @@
+{
+    "$description": "Context variables, partials (prefix >), parent templates (prefix <) and blocks (prefix $) of the core templates overridden by theme_ltq and of the core templates around them, per branch. Recorded with cli/record_template_contracts.php. additions lists what the overrides use beyond the core template: renderer methods of theme_ltq and of the core renderer, variables of the core layout context, keys of the same core context that the core template itself does not use (core_course\\output\\activity_completion for the completion, the availability data of core_courseformat, the course data of block_myoverview) and the context ltq added by theme_ltq\\output\\core_renderer::activity_navigation(), and the keys ltqactivitynavigation and ltqcourseurl added by theme_ltq\\output\\core_renderer::render_local__linearnavigation__footer_content() (from 5.3). From 0.3.0: help and summary of the activity chooser item are keys of core_course\\local\\exporters\\course_content_item_exporter (summary from 5.2) that the core template does not use; checksums lists the SHA-1 of the core templates of the overrides that copy their core template almost completely (template_contract::CHECKSUM_OVERRIDES).",
+    "additions": {
+        "theme_boost/navbar": [
+            "output.ltq_colourmode_toggle",
+            "output.ltq_logo_alt",
+            "output.ltq_uses_react_navigation"
+        ],
+        "theme_boost/login": [
+            "leftinstructions",
+            "output.get_compact_logo_url",
+            "output.ltq_colourmode_toggle",
+            "output.ltq_logo_alt",
+            "output.main_content",
+            "output.should_display_navbar_logo",
+            "sitename"
+        ],
+        "theme_boost/footer": [],
+        "core/full_header": [],
+        "core_courseformat/local/content/cm/completion": [
+            ".",
+            "accessibledescription",
+            "completiondetails",
+            "completiondetails.0",
+            "description",
+            "isautomatic",
+            "statuscomplete",
+            "statuscompletefail",
+            "statusincomplete"
+        ],
+        "core_courseformat/local/content/cm/availability": [
+            "isfullinfo"
+        ],
+        "core_course/activity_navigation": [
+            "locked",
+            "ltq",
+            "name",
+            "next",
+            "prev",
+            "reason",
+            "url"
+        ],
+        "core/skip_links": [],
+        "block_myoverview/view-cards": [
+            "progress"
+        ],
+        "core_courseformat/local/linearnavigation/footer_content": [
+            "ltqactivitynavigation",
+            "ltqcourseurl"
+        ],
+        "mod_assign/grading_actions": [],
+        "core_courseformat/local/activitychooser/item": [
+            "help",
+            "summary"
+        ]
+    },
+    "templates": {
+        "block_myoverview/progress-bar": {
+            "501": [
+                "progress"
+            ],
+            "502": [
+                "progress"
+            ],
+            "503": [
+                "progress"
+            ]
+        },
+        "block_myoverview/view-cards": {
+            "501": [
+                "$coursecategory",
+                "$coursename",
+                "$menu",
+                "$progress",
+                "<core_course/coursecards",
+                ">block_myoverview/course-action-menu",
+                ">block_myoverview/progress-bar",
+                "coursecategory",
+                "fullname",
+                "hasprogress",
+                "showcoursecategory"
+            ],
+            "502": [
+                "$coursecategory",
+                "$coursename",
+                "$menu",
+                "$progress",
+                "<core_course/coursecards",
+                ">block_myoverview/course-action-menu",
+                ">block_myoverview/progress-bar",
+                "coursecategory",
+                "fullname",
+                "hasprogress",
+                "showcoursecategory"
+            ],
+            "503": [
+                "$coursecategory",
+                "$coursename",
+                "$menu",
+                "$progress",
+                "<core_course/coursecards",
+                ">block_myoverview/course-action-menu",
+                ">block_myoverview/progress-bar",
+                "coursecategory",
+                "fullname",
+                "hasprogress",
+                "showcoursecategory"
+            ]
+        },
+        "core/form_autocomplete_input": {
+            "501": [
+                "downArrowId",
+                "inputId",
+                "multiple",
+                "placeholder",
+                "selectionId",
+                "showSuggestions",
+                "suggestionsId",
+                "tags"
+            ],
+            "502": [
+                "downArrowId",
+                "inputId",
+                "multiple",
+                "placeholder",
+                "selectionId",
+                "showSuggestions",
+                "suggestionsId",
+                "tags"
+            ],
+            "503": [
+                "downArrowId",
+                "inputId",
+                "multiple",
+                "placeholder",
+                "selectionId",
+                "showSuggestions",
+                "suggestionsId",
+                "tags"
+            ]
+        },
+        "core/full_header": {
+            "501": [
+                ".",
+                ">core/welcome",
+                "contextheader",
+                "courseheader",
+                "hasnavbar",
+                "headeractions",
+                "navbar",
+                "pageheadingbutton"
+            ],
+            "502": [
+                ".",
+                ">core/welcome",
+                "contextheader",
+                "courseheader",
+                "hasnavbar",
+                "headeractions",
+                "headerextras",
+                "navbar",
+                "pageheadingbutton"
+            ],
+            "503": [
+                ".",
+                ">core/welcome",
+                "contextheader",
+                "courseheader",
+                "hasnavbar",
+                "headeractions",
+                "headerextras",
+                "navbar",
+                "pageheadingbutton"
+            ]
+        },
+        "core/inplace_editable": {
+            "501": [
+                "component",
+                "displayvalue",
+                "edithint",
+                "editicon",
+                "editlabel",
+                "itemid",
+                "itemtype",
+                "key",
+                "linkeverything",
+                "options",
+                "title",
+                "type",
+                "value"
+            ],
+            "502": [
+                "component",
+                "displayvalue",
+                "edithint",
+                "editicon",
+                "editlabel",
+                "itemid",
+                "itemtype",
+                "key",
+                "linkeverything",
+                "options",
+                "title",
+                "type",
+                "value"
+            ],
+            "503": [
+                "component",
+                "displayvalue",
+                "edithint",
+                "editicon",
+                "editlabel",
+                "itemid",
+                "itemtype",
+                "key",
+                "linkeverything",
+                "options",
+                "title",
+                "type",
+                "value"
+            ]
+        },
+        "core/login_layout": {
+            "501": [],
+            "502": [
+                ">core/login_panel",
+                "output.main_content"
+            ],
+            "503": [
+                ">core/login_panel",
+                "output.main_content"
+            ]
+        },
+        "core/login_panel": {
+            "501": [],
+            "502": [
+                "leftinstructions"
+            ],
+            "503": [
+                "leftinstructions"
+            ]
+        },
+        "core/moremenu": {
+            "501": [
+                ">core/moremenu_children",
+                "children",
+                "isactive",
+                "istablist",
+                "moremenuid",
+                "navbarstyle",
+                "nodearray",
+                "nodecollection"
+            ],
+            "502": [
+                ">core/moremenu_children",
+                "children",
+                "isactive",
+                "istablist",
+                "moremenuid",
+                "navbarstyle",
+                "nodearray",
+                "nodecollection"
+            ],
+            "503": [
+                ">core/moremenu_children",
+                "children",
+                "isactive",
+                "istablist",
+                "moremenuid",
+                "navbarstyle",
+                "nodearray",
+                "nodecollection"
+            ]
+        },
+        "core/skip_links": {
+            "501": [
+                "links",
+                "text",
+                "url"
+            ],
+            "502": [
+                "links",
+                "text",
+                "url"
+            ],
+            "503": [
+                "links",
+                "text",
+                "url"
+            ]
+        },
+        "core/user_menu": {
+            "501": [
+                ">core/user_action_menu_items",
+                ">core/user_action_menu_submenu_items",
+                ">core/user_menu_metadata",
+                "guest",
+                "id",
+                "submenus",
+                "title",
+                "unauthenticateduser",
+                "url"
+            ],
+            "502": [
+                ">core/user_action_menu_items",
+                ">core/user_action_menu_submenu_items",
+                ">core/user_menu_metadata",
+                "guest",
+                "id",
+                "submenus",
+                "title",
+                "unauthenticateduser",
+                "url"
+            ],
+            "503": [
+                ">core/user_action_menu_items",
+                ">core/user_action_menu_submenu_items",
+                ">core/user_menu_metadata",
+                "guest",
+                "id",
+                "submenus",
+                "title",
+                "unauthenticateduser",
+                "url",
+                "userfirstname"
+            ]
+        },
+        "core_course/activity_navigation": {
+            "501": [
+                "$column1",
+                "$column2",
+                "$column3",
+                "<core/columns-1to1to1",
+                ">core/action_link",
+                ">core/url_select",
+                "activitylist",
+                "nextlink",
+                "prevlink"
+            ],
+            "502": [
+                "$column1",
+                "$column2",
+                "$column3",
+                "<core/columns-1to1to1",
+                ">core/action_link",
+                ">core/url_select",
+                "activitylist",
+                "nextlink",
+                "prevlink"
+            ],
+            "503": [
+                "$column1",
+                "$column2",
+                "$column3",
+                "<core/columns-1to1to1",
+                ">core/action_link",
+                ">core/url_select",
+                "activitylist",
+                "nextlink",
+                "prevlink"
+            ]
+        },
+        "core_course/completion_manual": {
+            "501": [
+                ".",
+                "accessibledescription",
+                "activityname",
+                "cmid",
+                "istrackeduser",
+                "normalbutton",
+                "overallcomplete",
+                "overallincomplete",
+                "withavailability"
+            ],
+            "502": [
+                ".",
+                "accessibledescription",
+                "activityname",
+                "cmid",
+                "istrackeduser",
+                "normalbutton",
+                "overallcomplete",
+                "overallincomplete",
+                "withavailability"
+            ],
+            "503": [
+                ".",
+                "accessibledescription",
+                "activityname",
+                "cmid",
+                "istrackeduser",
+                "normalbutton",
+                "overallcomplete",
+                "overallincomplete",
+                "withavailability"
+            ]
+        },
+        "core_course/coursecards": {
+            "501": [
+                "$classes",
+                ">core_course/coursecard",
+                "courses"
+            ],
+            "502": [
+                "$classes",
+                ">core_course/coursecard",
+                "courses"
+            ],
+            "503": [
+                "$classes",
+                ">core_course/coursecard",
+                "courses"
+            ]
+        },
+        "core_courseformat/activitychooser": {
+            "501": [
+                ">core_courseformat/local/activitychooser/modchoosercontainer"
+            ],
+            "502": [
+                ">core_courseformat/local/activitychooser/modchoosercontainer"
+            ],
+            "503": [
+                ">core_courseformat/local/activitychooser/modchoosercontainer"
+            ]
+        },
+        "core_courseformat/local/activitychooser/favourites": {
+            "501": [
+                ">core_courseformat/local/activitychooser/item",
+                "items",
+                "tabHelp",
+                "tabLabel"
+            ],
+            "502": [
+                ">core_courseformat/local/activitychooser/item",
+                "items",
+                "tabHelp",
+                "tabLabel"
+            ],
+            "503": [
+                ">core_courseformat/local/activitychooser/item",
+                "items",
+                "tabHelp",
+                "tabLabel"
+            ]
+        },
+        "core_courseformat/local/activitychooser/help": {
+            "501": [
+                "branded",
+                "details",
+                "haspurposes",
+                "help",
+                "icon",
+                "label",
+                "name",
+                "purpose",
+                "purposelabel",
+                "purposename",
+                "purposes",
+                "title",
+                "value"
+            ],
+            "502": [
+                "branded",
+                "details",
+                "haspurposes",
+                "help",
+                "icon",
+                "label",
+                "name",
+                "purpose",
+                "purposelabel",
+                "purposename",
+                "purposes",
+                "summary",
+                "title",
+                "value"
+            ],
+            "503": [
+                "branded",
+                "details",
+                "haspurposes",
+                "help",
+                "icon",
+                "label",
+                "name",
+                "purpose",
+                "purposelabel",
+                "purposename",
+                "purposes",
+                "summary",
+                "title",
+                "value"
+            ]
+        },
+        "core_courseformat/local/activitychooser/item": {
+            "501": [
+                "branded",
+                "componentname",
+                "favourite",
+                "icon",
+                "id",
+                "legacyitem",
+                "link",
+                "name",
+                "purpose",
+                "title"
+            ],
+            "502": [
+                "branded",
+                "componentname",
+                "favourite",
+                "icon",
+                "id",
+                "legacyitem",
+                "link",
+                "name",
+                "purpose",
+                "title"
+            ],
+            "503": [
+                "branded",
+                "componentname",
+                "disabled",
+                "disabledreason",
+                "favourite",
+                "icon",
+                "id",
+                "legacyitem",
+                "link",
+                "name",
+                "purpose",
+                "title"
+            ]
+        },
+        "core_courseformat/local/activitychooser/modchoosercontainer": {
+            "501": [
+                ">core_courseformat/local/activitychooser/search",
+                ">core_courseformat/local/activitychooser/tabcontent",
+                "active",
+                "displayed",
+                "separator",
+                "tabId",
+                "tabLabel",
+                "tabs"
+            ],
+            "502": [
+                ">core_courseformat/local/activitychooser/search",
+                ">core_courseformat/local/activitychooser/tabcontent",
+                "active",
+                "displayed",
+                "separator",
+                "tabId",
+                "tabLabel",
+                "tabs"
+            ],
+            "503": [
+                ">core_courseformat/local/activitychooser/search",
+                ">core_courseformat/local/activitychooser/tabcontent",
+                "active",
+                "displayed",
+                "separator",
+                "tabId",
+                "tabLabel",
+                "tabs"
+            ]
+        },
+        "core_courseformat/local/activitychooser/search": {
+            "501": [
+                "$label",
+                "$placeholder",
+                "<core/search_input_auto"
+            ],
+            "502": [
+                "$label",
+                "$placeholder",
+                "<core/search_input_auto"
+            ],
+            "503": [
+                "$label",
+                "$placeholder",
+                "<core/search_input_auto"
+            ]
+        },
+        "core_courseformat/local/activitychooser/tabcontent": {
+            "501": [
+                ">core_courseformat/local/activitychooser/item",
+                "hasSearchResults",
+                "items",
+                "tabHelp",
+                "tabLabel"
+            ],
+            "502": [
+                ">core_courseformat/local/activitychooser/item",
+                "hasSearchResults",
+                "items",
+                "tabHelp",
+                "tabLabel"
+            ],
+            "503": [
+                ">core_courseformat/local/activitychooser/item",
+                "hasSearchResults",
+                "items",
+                "tabHelp",
+                "tabLabel"
+            ]
+        },
+        "core_courseformat/local/content/availability": {
+            "501": [
+                "$buttonextraclasses",
+                "$collapsedcontent",
+                "$collapsedextraclasses",
+                "$expandedcontent",
+                "$expandedextraclasses",
+                "<core/showmore",
+                "editing",
+                "editurl",
+                "excerpt",
+                "text"
+            ],
+            "502": [
+                "$buttonextraclasses",
+                "$collapsedcontent",
+                "$collapsedextraclasses",
+                "$defaultstatus",
+                "$expandedcontent",
+                "$expandedextraclasses",
+                "<core/showmore",
+                "editing",
+                "editurl",
+                "excerpt",
+                "showrestrictionsexpanded",
+                "text"
+            ],
+            "503": [
+                "$buttonextraclasses",
+                "$collapsedcontent",
+                "$collapsedextraclasses",
+                "$defaultstatus",
+                "$expandedcontent",
+                "$expandedextraclasses",
+                "<core/showmore",
+                "editing",
+                "editurl",
+                "excerpt",
+                "showrestrictionsexpanded",
+                "text"
+            ]
+        },
+        "core_courseformat/local/content/cm/availability": {
+            "501": [
+                ">core_courseformat/local/content/availability",
+                "classes",
+                "hasmodavailability",
+                "info",
+                "isrestricted",
+                "text"
+            ],
+            "502": [
+                ">core_courseformat/local/content/availability",
+                "classes",
+                "hasmodavailability",
+                "info",
+                "isrestricted",
+                "text"
+            ],
+            "503": [
+                ">core_courseformat/local/content/availability",
+                "classes",
+                "hasmodavailability",
+                "info",
+                "isrestricted",
+                "text"
+            ]
+        },
+        "core_courseformat/local/content/cm/completion": {
+            "501": [
+                "$core_course/completion_manual",
+                ">core/local/dropdown/dialog",
+                ">core_course/completion_manual",
+                "activityname",
+                "completiondialog",
+                "istrackeduser",
+                "showmanualcompletion",
+                "uservisible"
+            ],
+            "502": [
+                "$core_course/completion_manual",
+                ">core/local/dropdown/dialog",
+                ">core_course/completion_manual",
+                "activityname",
+                "completiondialog",
+                "istrackeduser",
+                "showmanualcompletion",
+                "uservisible"
+            ],
+            "503": [
+                "$core_course/completion_manual",
+                ">core/local/dropdown/dialog",
+                ">core_course/completion_manual",
+                "activityname",
+                "completiondialog",
+                "istrackeduser",
+                "showmanualcompletion",
+                "uservisible"
+            ]
+        },
+        "core_courseformat/local/content/cm/restricted": {
+            "501": [],
+            "502": [
+                "$buttonextraclasses",
+                "$core_courseformat/local/content/cm/availability",
+                "$defaultstatus",
+                "<core_courseformat/local/content/cm/availability",
+                "modavailability"
+            ],
+            "503": [
+                "$buttonextraclasses",
+                "$core_courseformat/local/content/cm/availability",
+                "$defaultstatus",
+                "<core_courseformat/local/content/cm/availability",
+                "modavailability"
+            ]
+        },
+        "core_courseformat/local/content/cm/visibility": {
+            "501": [
+                "$buttonclasses",
+                "<core/local/dropdown/status",
+                "dropwdown",
+                "isInteractive",
+                "modhiddenfromstudents",
+                "modstealth"
+            ],
+            "502": [
+                "$buttonclasses",
+                "<core/local/dropdown/status",
+                "dropwdown",
+                "isInteractive",
+                "modhiddenfromstudents",
+                "modstealth"
+            ],
+            "503": [
+                "$buttonclasses",
+                "<core/local/dropdown/status",
+                "dropwdown",
+                "isInteractive",
+                "modhiddenfromstudents",
+                "modstealth"
+            ]
+        },
+        "core_courseformat/local/content/movecm": {
+            "501": [
+                ">core_courseformat/local/content/movecmsection",
+                "information",
+                "sections"
+            ],
+            "502": [
+                ">core_courseformat/local/content/movecmsection",
+                "information",
+                "sections"
+            ],
+            "503": [
+                ">core_courseformat/local/content/movecmsection",
+                "information",
+                "sections"
+            ]
+        },
+        "core_courseformat/local/content/movesection": {
+            "501": [
+                "id",
+                "information",
+                "number",
+                "sections",
+                "title"
+            ],
+            "502": [
+                "id",
+                "information",
+                "number",
+                "sections",
+                "title"
+            ],
+            "503": [
+                "id",
+                "information",
+                "number",
+                "sections",
+                "title"
+            ]
+        },
+        "core_courseformat/local/linearnavigation/footer_content": {
+            "501": [],
+            "502": [],
+            "503": [
+                ".",
+                "backtocourseurl",
+                "completion",
+                "nexturl",
+                "previousurl"
+            ]
+        },
+        "mod_assign/grading_actions": {
+            "501": [
+                ">core/help_icon",
+                "defaultsendnotifications",
+                "helpicon",
+                "showreview"
+            ],
+            "502": [
+                ">core/help_icon",
+                "defaultsendnotifications",
+                "helpicon",
+                "showreview"
+            ],
+            "503": [
+                ">core/help_icon",
+                "defaultsendnotifications",
+                "helpicon",
+                "showreview"
+            ]
+        },
+        "mod_assign/grading_app": {
+            "501": [
+                ">mod_assign/grading_actions",
+                ">mod_assign/grading_navigation",
+                ">mod_assign/grading_panel",
+                ">mod_assign/grading_save_in_progress",
+                ">mod_assign/review_panel",
+                "assignmentid",
+                "contextid",
+                "courseid",
+                "showreview",
+                "showuseridentity",
+                "userid"
+            ],
+            "502": [
+                ">mod_assign/grading_actions",
+                ">mod_assign/grading_navigation",
+                ">mod_assign/grading_panel",
+                ">mod_assign/grading_save_in_progress",
+                ">mod_assign/review_panel",
+                "assignmentid",
+                "contextid",
+                "courseid",
+                "showreview",
+                "showuseridentity",
+                "userid"
+            ],
+            "503": [
+                ">mod_assign/grading_actions",
+                ">mod_assign/grading_navigation",
+                ">mod_assign/grading_panel",
+                ">mod_assign/grading_save_in_progress",
+                ">mod_assign/review_panel",
+                "assignmentid",
+                "contextid",
+                "courseid",
+                "showreview",
+                "showuseridentity",
+                "userid"
+            ]
+        },
+        "mod_assign/grading_navigation": {
+            "501": [
+                ">mod_assign/grading_navigation_user_info",
+                ">mod_assign/grading_navigation_user_selector",
+                "actiongrading",
+                "assignmentid",
+                "caneditsettings",
+                "cmid",
+                "config.wwwroot",
+                "courseid",
+                "coursename",
+                "cutoffdate",
+                "cutoffdatestr",
+                "duedate",
+                "duedatestr",
+                "groupid",
+                "name",
+                "timeremainingstr",
+                "viewgrading"
+            ],
+            "502": [
+                ">mod_assign/grading_navigation_user_info",
+                ">mod_assign/grading_navigation_user_selector",
+                "actiongrading",
+                "assignmentid",
+                "caneditsettings",
+                "cmid",
+                "config.wwwroot",
+                "courseid",
+                "coursename",
+                "cutoffdate",
+                "cutoffdatestr",
+                "duedate",
+                "duedatestr",
+                "groupid",
+                "name",
+                "timeremainingstr",
+                "viewgrading"
+            ],
+            "503": [
+                ">mod_assign/grading_navigation_user_info",
+                ">mod_assign/grading_navigation_user_selector",
+                "actiongrading",
+                "assignmentid",
+                "caneditsettings",
+                "cmid",
+                "config.wwwroot",
+                "courseid",
+                "coursename",
+                "cutoffdate",
+                "cutoffdatestr",
+                "duedate",
+                "duedatestr",
+                "groupid",
+                "name",
+                "timeremainingstr",
+                "viewgrading"
+            ]
+        },
+        "mod_assign/grading_panel": {
+            "501": [
+                ">mod_assign/loading"
+            ],
+            "502": [
+                ">mod_assign/loading"
+            ],
+            "503": [
+                ">mod_assign/loading"
+            ]
+        },
+        "mod_assign/review_panel": {
+            "501": [
+                ">mod_assign/loading"
+            ],
+            "502": [
+                ">mod_assign/loading"
+            ],
+            "503": [
+                ">mod_assign/loading"
+            ]
+        },
+        "mod_assign/user_submission_actionmenu": {
+            "501": [
+                ">core/action_link",
+                ">core/help_icon",
+                ">core/single_button",
+                "begin",
+                "button",
+                "edit",
+                "help",
+                "previoussubmission",
+                "remove",
+                "submit"
+            ],
+            "502": [
+                ">core/action_link",
+                ">core/help_icon",
+                ">core/single_button",
+                "begin",
+                "button",
+                "edit",
+                "help",
+                "previoussubmission",
+                "remove",
+                "submit"
+            ],
+            "503": [
+                ">core/action_link",
+                ">core/help_icon",
+                ">core/single_button",
+                "begin",
+                "button",
+                "edit",
+                "help",
+                "previoussubmission",
+                "remove",
+                "submit"
+            ]
+        },
+        "theme_boost/admin_setting_tabs": {
+            "501": [
+                "active",
+                "displayname",
+                "html",
+                "name",
+                "tabs"
+            ],
+            "502": [
+                "active",
+                "displayname",
+                "html",
+                "name",
+                "tabs"
+            ],
+            "503": [
+                "active",
+                "displayname",
+                "html",
+                "name",
+                "tabs"
+            ]
+        },
+        "theme_boost/footer": {
+            "501": [
+                "output.communication_link",
+                "output.communication_url",
+                "output.debug_footer_html",
+                "output.has_communication_links",
+                "output.has_popover_links",
+                "output.login_info",
+                "output.moodle_release",
+                "output.page_doc_link",
+                "output.services_support_link",
+                "output.standard_end_of_body_html",
+                "output.standard_footer_html",
+                "output.supportemail"
+            ],
+            "502": [
+                "output.communication_link",
+                "output.communication_url",
+                "output.debug_footer_html",
+                "output.has_communication_links",
+                "output.has_popover_links",
+                "output.login_info",
+                "output.moodle_release",
+                "output.page_doc_link",
+                "output.services_support_link",
+                "output.standard_end_of_body_html",
+                "output.standard_footer_html",
+                "output.supportemail",
+                "output.telemetry_traceid"
+            ],
+            "503": [
+                "output.communication_link",
+                "output.communication_url",
+                "output.debug_footer_html",
+                "output.has_communication_links",
+                "output.has_popover_links",
+                "output.login_info",
+                "output.moodle_release",
+                "output.page_doc_link",
+                "output.services_support_link",
+                "output.standard_end_of_body_html",
+                "output.standard_footer_html",
+                "output.supportemail",
+                "output.telemetry_traceid"
+            ]
+        },
+        "theme_boost/login": {
+            "501": [
+                ">core/local/toast/wrapper",
+                ">theme_boost/footer",
+                ">theme_boost/head",
+                "bodyattributes",
+                "output.main_content",
+                "output.standard_top_of_body_html"
+            ],
+            "502": [
+                ">core/local/toast/wrapper",
+                ">core/login_layout",
+                ">theme_boost/footer",
+                ">theme_boost/head",
+                "bodyattributes",
+                "output.standard_top_of_body_html"
+            ],
+            "503": [
+                ">core/local/toast/wrapper",
+                ">core/login_layout",
+                ">theme_boost/footer",
+                ">theme_boost/head",
+                "bodyattributes",
+                "output.standard_top_of_body_html"
+            ]
+        },
+        "theme_boost/navbar": {
+            "501": [
+                ">core/moremenu",
+                ">core/user_menu",
+                ">theme_boost/language_menu",
+                ">theme_boost/primary-drawer-mobile",
+                "config.homeurl",
+                "langmenu",
+                "output.edit_switch",
+                "output.get_compact_logo_url",
+                "output.navbar_plugin_output",
+                "output.page_heading_menu",
+                "output.search_box",
+                "output.should_display_navbar_logo",
+                "primarymoremenu",
+                "sitename",
+                "usermenu"
+            ],
+            "502": [
+                ".",
+                ">core/moremenu",
+                ">core/user_menu",
+                ">theme_boost/language_menu",
+                ">theme_boost/primary-drawer-mobile",
+                "config.homeurl",
+                "langmenu",
+                "output.edit_switch",
+                "output.get_compact_logo_url",
+                "output.navbar_plugin_output",
+                "output.page_heading_menu",
+                "output.search_box",
+                "output.should_display_navbar_logo",
+                "primarymoremenu",
+                "sitename",
+                "usermenu"
+            ],
+            "503": [
+                ".",
+                ">core/primarymoremenu",
+                ">core/user_menu",
+                ">theme_boost/language_menu",
+                ">theme_boost/primary-drawer-mobile",
+                "config.homeurl",
+                "langmenu",
+                "output.colour_mode_menu",
+                "output.edit_switch",
+                "output.get_compact_logo_url",
+                "output.navbar_plugin_output",
+                "output.page_heading_menu",
+                "output.search_box",
+                "output.should_display_navbar_logo",
+                "primarymoremenu",
+                "sitename",
+                "usermenu"
+            ]
+        },
+        "theme_boost/primary-drawer-mobile": {
+            "501": [
+                "$drawerclasses",
+                "$drawercloseonresize",
+                "$drawercontent",
+                "$drawerheading",
+                "$drawerstate",
+                "$id",
+                ".",
+                "<theme_boost/drawer",
+                "children",
+                "classes",
+                "config.homeurl",
+                "divider",
+                "haschildren",
+                "isactive",
+                "isopen",
+                "mobileprimarynav",
+                "output.get_compact_logo_url",
+                "output.should_display_navbar_logo",
+                "sitename",
+                "sort",
+                "text",
+                "url"
+            ],
+            "502": [
+                "$drawerclasses",
+                "$drawercloseonresize",
+                "$drawercontent",
+                "$drawerheading",
+                "$drawerstate",
+                "$id",
+                ".",
+                "<theme_boost/drawer",
+                "children",
+                "classes",
+                "config.homeurl",
+                "divider",
+                "haschildren",
+                "isactive",
+                "isopen",
+                "mobileprimarynav",
+                "output.get_compact_logo_url",
+                "output.should_display_navbar_logo",
+                "sitename",
+                "sort",
+                "text",
+                "url"
+            ],
+            "503": [
+                "$drawerclasses",
+                "$drawercloseonresize",
+                "$drawercontent",
+                "$drawerheading",
+                "$drawerstate",
+                "$id",
+                ".",
+                "<theme_boost/drawer",
+                "children",
+                "classes",
+                "config.homeurl",
+                "divider",
+                "haschildren",
+                "isactive",
+                "isopen",
+                "mobileprimarynav",
+                "output.get_compact_logo_url",
+                "output.should_display_navbar_logo",
+                "sitename",
+                "sort",
+                "text",
+                "url"
+            ]
+        }
+    },
+    "checksums": {
+        "core/form_autocomplete_input": {
+            "501": "a7562752617b75d47c859a2c34742f06ed38367d",
+            "502": "a7562752617b75d47c859a2c34742f06ed38367d",
+            "503": "a7562752617b75d47c859a2c34742f06ed38367d"
+        },
+        "core_courseformat/local/activitychooser/item": {
+            "501": "621d8fdff358009efb849f8a724f537a1b042595",
+            "502": "0210b4281fdd13618b77ec0733287a5e15f2e8eb",
+            "503": "f877ebd91d88bf625ec72db102e344a37d627c51"
+        },
+        "mod_assign/grading_actions": {
+            "501": "84e79d99b96197562f29d1d6d2fca9e785422eb3",
+            "502": "84e79d99b96197562f29d1d6d2fca9e785422eb3",
+            "503": "0074e4d11237d4ea9c29b5532856e24220973f66"
+        }
+    }
+}

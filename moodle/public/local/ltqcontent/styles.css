@@ -1,0 +1,115 @@
+/**
+ * Styles of local_ltqcontent: box with metadata and origin at the end of the main content.
+ *
+ * Colours come from the design tokens of theme_ltq where present (light and dark mode). In Boost the colour
+ * variables of Bootstrap apply, which follow the colour mode of Boost where the version has one; the static values
+ * are the last fallback. All pairs have a contrast of at least 4.5:1.
+ *
+ * @copyright  2026 Learnteq UG (haftungsbeschränkt)
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+.local-ltqcontent-metadata {
+    margin-block: 1.5rem 1rem;
+    padding: 1rem;
+    border: 1px solid var(--ltq-color-border-subtle, var(--bs-border-color, #dee2e6));
+    border-radius: var(--ltq-radius-container, 0.5rem);
+    background-color: var(--ltq-color-surface-raised, var(--bs-body-bg, #fff));
+    color: var(--ltq-color-text-default, var(--bs-body-color, #1d2125));
+    overflow-wrap: anywhere;
+}
+
+.local-ltqcontent-metadata-heading {
+    margin-block: 0 0.75rem;
+}
+
+/* Origin of the content: text in information colours, never colour alone (design: ltq-provenance). */
+.local-ltqcontent-provenance {
+    display: inline-block;
+    margin-block: 0 0.75rem;
+    padding: 0.125rem 0.75rem;
+    border: 1px solid var(--ltq-color-feedback-info-border, var(--bs-info-border-subtle, #0f6cbf));
+    border-radius: var(--ltq-radius-pill, 1rem);
+    background-color: var(--ltq-color-feedback-info-bg, var(--bs-info-bg-subtle, #e7f1fa));
+    color: var(--ltq-color-feedback-info-text, var(--bs-info-text-emphasis, #0a4a83));
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.local-ltqcontent-metadata-list {
+    margin: 0;
+}
+
+.local-ltqcontent-metadata-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-block-end: 0.5rem;
+}
+
+.local-ltqcontent-metadata-item:last-child {
+    margin-block-end: 0;
+}
+
+.local-ltqcontent-metadata-item dt {
+    flex: 0 0 12rem;
+    max-width: 100%;
+    font-weight: 600;
+}
+
+.local-ltqcontent-metadata-item dd {
+    flex: 1 1 16rem;
+    min-width: 0;
+    margin: 0;
+}
+
+/* Several learning objectives form a list with markers, so that the list stays a list for screen readers. */
+.local-ltqcontent-metadata-lines {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+}
+
+.local-ltqcontent-preview-json {
+    max-height: 30rem;
+    overflow: auto;
+    white-space: pre;
+}
+
+.local-ltqcontent-defaultprofile {
+    font-weight: 600;
+}
+
+/* Field profiles: the table becomes a list of blocks on narrow screens, each value with its column heading. */
+@media (max-width: 767.98px) {
+    .local-ltqcontent-profiles thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+
+    .local-ltqcontent-profiles tr,
+    .local-ltqcontent-profiles td {
+        display: block;
+        width: 100%;
+    }
+
+    .local-ltqcontent-profiles tr {
+        border-block-end: 1px solid var(--ltq-color-border-subtle, var(--bs-border-color, #dee2e6));
+        padding-block: 0.5rem;
+    }
+
+    .local-ltqcontent-profiles td {
+        border: 0;
+        padding: 0.25rem 0;
+        overflow-wrap: anywhere;
+    }
+
+    .local-ltqcontent-profiles td::before {
+        content: attr(data-label);
+        display: block;
+        font-weight: 600;
+    }
+}

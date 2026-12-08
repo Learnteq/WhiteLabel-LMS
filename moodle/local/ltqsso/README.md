@@ -61,7 +61,7 @@ Der Stepper ist eine geordnete Liste mit `aria-current="step"` und dem Status al
 | Organisationseinheit | `department` (Keycloak) | `urn:oid:2.5.4.11` | `department` |
 | Führungskraft | frei, Vorschlag `manager` | frei, Vorschlag `urn:oid:0.9.2342.19200300.100.1.10` | eigenes Profilfeld des Kerns (`profile_field_<kurzname>`) |
 
-Die Führungskraft wird nur in ein vorhandenes eigenes Profilfeld geschrieben (Auswahl im Formular; ohne Profilfeld zeigt der Assistent einen Link zur Profilfeldverwaltung). `auth_oauth2` aktualisiert nicht gesperrte Felder bei jeder Anmeldung, `auth_saml2` mit `field_updatelocal_<feld>` = `onlogin`. Rollenzuweisungen der Führungskraft, CSV-Import und Entzug bei Sperrung gehören zu `local_ltqteamview` (ADR-0007, Freigabe nötig) und sind hier nicht enthalten (OP-7.S05).
+Die Führungskraft wird nur in ein vorhandenes eigenes Profilfeld geschrieben (Auswahl im Formular; ohne Profilfeld zeigt der Assistent einen Link zur Profilfeldverwaltung). `auth_oauth2` aktualisiert nicht gesperrte Felder bei jeder Anmeldung, `auth_saml2` mit `field_updatelocal_<feld>` = `onlogin`. Daraus leitet `local_ltqteamview` (ab 0.1.0) die Rolle „Line manager“ (`ltqlinemanager`) im Nutzerkontext der Person ab, nach jeder Anmeldung über eine Adhoc-Aufgabe und stündlich; dort liegen auch CSV-Import und Entzug bei Sperrung (siehe [README `local_ltqteamview`](../ltqteamview/README.md), Abschnitt „Eine Quelle der Wahrheit“). Voraussetzungen: Das Profilfeld ist in der Profilfeldverwaltung gesperrt („Ist dieses Feld gesperrt?“ = Ja, Personen können es nicht selbst ändern), in `local_ltqteamview` als Profilfeld der Führungskraft gewählt, und der Schlüssel `local_ltqteamview:relations` ist eingeschaltet. Der Wert des Merkmals muss zur Abgleichsspalte passen (Anmeldename, ID-Nummer oder E-Mail-Adresse der Führungskraft).
 
 ## Verbindungstest
 
@@ -122,9 +122,9 @@ Privacy Provider `null_provider` (Muster P0; 05, Abschnitt 9.3; 07, Abschnitt 4.
 | US-E16-006 AK1 | `tool_mfa` des Kerns mit Preset; der Assistent zeigt nur den Status für Admins und Rollen mit dem Archetyp Manager |
 | US-E16-006 AK2 | `factor_ltqrecovery` (eigenes Plugin) |
 | US-E16-006 AK3 | nicht erfüllbar: Auswertung von `acr`/AuthnContext nicht möglich, weil `auth_oauth2` und `auth_saml2` sie `tool_mfa` nicht bereitstellen (OP-7.S04); der Faktor „Authentifizierungsart“ wird deshalb nur als Warnung angezeigt, nicht empfohlen |
-| US-E16-014 AK1 | Merkmal in Profilfeld; Rolle der Führungskraft über `local_ltqteamview` (OP-7.S05) |
-| US-E16-014 AK2, AK3 | CSV-Import und Entzug bei Sperrung nicht enthalten (OP-7.S05) |
-| US-E16-014 AK4 | Zuordnung nur mit `moodle/site:config` |
+| US-E16-014 AK1 | Merkmal in Profilfeld; Rolle der Führungskraft leitet `local_ltqteamview` 0.1.0 daraus ab (OP-7.S05, umgesetzt in Inkrement 19) |
+| US-E16-014 AK2, AK3 | CSV-Import und Entzug bei Sperrung in `local_ltqteamview` 0.1.0 (OP-7.S05, umgesetzt in Inkrement 19) |
+| US-E16-014 AK4 | Zuordnung der Merkmale in diesem Plugin nur mit `moodle/site:config`; Import der Führungskräfte in `local_ltqteamview` nur mit `local/ltqteamview:managerelations` und `moodle/user:update`, manuelle Rollenzuweisung mit `moodle/role:assign` |
 | Usability | Verständlichkeit des Assistenten und Einrichtungszeit für den Nutzertest vorgesehen (OP-7.S07) |
 | Kern | Der Schlüssel liegt im Kern unverschlüsselt in `oauth2_issuer`, und die Ausstellerverwaltung des Kerns (`tool_oauth2`) zeigt ihn im Bearbeitungsformular an (OP-7.S08) |
 | Screen 09 | siehe Abgleich unten (OP-7.S10) |

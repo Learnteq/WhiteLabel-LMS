@@ -1,0 +1,233 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+// Components of the template overrides: top bar (T01), colour mode toggle, login (T04), footer (T03),
+// page header (T11). Primary navigation from 5.3 is rendered by React and follows only the tokens (OP-5.FP01).
+//
+// @package    theme_ltq
+// @copyright  2026 Learnteq UG (haftungsbeschränkt)
+// @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Plain CSS syntax on purpose: the partials also serve as precompiled fallback (US-E12-015 AK4).
+// Rules: colours only from tokens, logical properties only (RTL), motion only with motion tokens.
+
+// Top bar.
+.navbar.ltq-topbar {
+    background-color: var(--ltq-nav-bg) !important; /* stylelint-disable-line declaration-no-important */
+    border-block-end: var(--ltq-border-width) solid var(--ltq-nav-border);
+    box-shadow: none;
+}
+
+.ltq-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ltq-space-xs);
+    color: var(--ltq-color-text-heading);
+    font-weight: var(--ltq-font-weight-display);
+    letter-spacing: var(--ltq-font-letter-spacing-heading);
+    text-decoration: none;
+}
+
+.ltq-brand:hover,
+.ltq-brand:focus {
+    color: var(--ltq-color-text-heading);
+    text-decoration: none;
+}
+
+.ltq-brand__logo {
+    max-block-size: 2.25rem;
+    inline-size: auto;
+}
+
+.ltq-topbar .primary-navigation .nav-link,
+.ltq-topbar .moremenu .nav-link {
+    color: var(--ltq-nav-item-fg);
+    font-weight: var(--ltq-font-weight-medium);
+}
+
+.ltq-topbar .primary-navigation .nav-link:hover,
+.ltq-topbar .moremenu .nav-link:hover {
+    color: var(--ltq-nav-item-fg-active);
+    background-color: var(--ltq-nav-item-bg-hover);
+}
+
+.ltq-topbar .primary-navigation .nav-link.active,
+.ltq-topbar .moremenu .nav-link.active {
+    color: var(--ltq-nav-item-fg-active);
+    border-block-end-color: var(--ltq-nav-indicator);
+}
+
+// Colour mode toggle: one click between light and dark, the icon follows the state (US-E12-003 AK4, AK5).
+.ltq-theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: var(--ltq-size-control-md);
+    min-block-size: var(--ltq-size-control-md);
+    border-radius: var(--ltq-radius-pill);
+    color: var(--ltq-color-text-default);
+}
+
+.ltq-theme-toggle:hover {
+    background-color: var(--ltq-color-surface-hover);
+    color: var(--ltq-color-text-heading);
+}
+
+.ltq-theme-toggle .ltq-theme-toggle__icon-dark,
+.ltq-theme-toggle[aria-pressed="true"] .ltq-theme-toggle__icon-light {
+    display: none;
+}
+
+.ltq-theme-toggle[aria-pressed="true"] .ltq-theme-toggle__icon-dark {
+    display: inline-block;
+}
+
+// Login page (T04): form column and brand panel.
+.ltq-login__page {
+    min-block-size: 100vh;
+}
+
+.ltq-login__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-block-size: 100vh;
+}
+
+.ltq-login__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ltq-space-lg);
+    padding-block: var(--ltq-space-lg);
+    padding-inline: clamp(var(--ltq-space-md), 5vw, var(--ltq-space-3xl));
+    background-color: var(--ltq-color-surface-default);
+}
+
+.ltq-login__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ltq-space-md);
+}
+
+.ltq-login__region {
+    display: flex;
+    flex: 1;
+    align-items: center;
+}
+
+.ltq-login .login-wrapper {
+    inline-size: 100%;
+    max-inline-size: 30rem;
+    margin-inline: auto;
+}
+
+.ltq-login .login-container {
+    padding: 0;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.ltq-login .login-container .login-form-username .form-control {
+    inline-size: 100%;
+}
+
+.ltq-login__panel {
+    align-items: flex-end;
+    padding: var(--ltq-space-3xl);
+    background-color: var(--ltq-color-action-primary-bg);
+    color: var(--ltq-color-action-primary-fg);
+}
+
+.ltq-login__panel a {
+    color: inherit;
+}
+
+// In dark mode a calm raised surface with a brand edge instead of a large light area.
+[data-bs-theme="dark"] .ltq-login__panel {
+    background-color: var(--ltq-color-surface-raised);
+    color: var(--ltq-color-text-heading);
+    border-inline-start: var(--ltq-border-width-strong) solid var(--ltq-color-action-primary-bg);
+}
+
+.ltq-login__panel-content {
+    max-inline-size: var(--ltq-size-reading-max);
+}
+
+.ltq-login__eyebrow {
+    margin: 0;
+    font-size: var(--ltq-font-size-h3);
+    font-weight: var(--ltq-font-weight-display);
+    letter-spacing: var(--ltq-font-letter-spacing-display);
+    line-height: var(--ltq-font-line-height-display);
+}
+
+.ltq-login__instructions {
+    margin-block-start: var(--ltq-space-md);
+    font-size: var(--ltq-font-size-lead);
+}
+
+@media (min-width: 992px) {
+    .ltq-login__grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+// Footer (T03).
+.ltq-footer {
+    background-color: var(--ltq-color-surface-default);
+    color: var(--ltq-color-text-default);
+}
+
+.ltq-footer .footer-content-popover {
+    background-color: var(--ltq-color-surface-overlay);
+    color: var(--ltq-color-text-default);
+}
+
+.ltq-footer__debug {
+    background-color: var(--ltq-color-surface-sunken);
+    color: var(--ltq-color-text-default);
+}
+
+// Page header (T11).
+.ltq-page-header {
+    padding-block-start: var(--ltq-space-lg);
+}
+
+.ltq-page-header__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ltq-space-sm);
+}
+
+.ltq-page-header__row--nav {
+    margin-block-end: var(--ltq-space-xs);
+}
+
+.ltq-page-header__titles h1,
+.ltq-page-header__titles .h2 {
+    font-size: var(--ltq-font-size-h2);
+    line-height: var(--ltq-font-line-height-display);
+    letter-spacing: var(--ltq-font-letter-spacing-display);
+}
+
+.ltq-page-header .breadcrumb {
+    font-size: var(--ltq-font-size-small);
+}
+
+// Brand colour summary in the settings.
+.ltq-brandcolour-summary {
+    max-inline-size: var(--ltq-size-reading-max);
+}

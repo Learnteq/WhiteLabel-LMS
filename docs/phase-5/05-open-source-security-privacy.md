@@ -665,7 +665,7 @@ Der Aufwand für N2 bis N10 ist in den Schätzungen von Builder, Presets und Kon
 | `local_ltqassessment` | P0 | keine | |
 | `local_ltqexam` | P2 | Sitzungsschutzereignisse, Speicherbestätigungen, keine Verhaltensdaten | bis Ende der Einsichtsfrist der Prüfung, Standard 1 Jahr |
 | `local_ltqreports` | P2, P5 | Empfängerregeln, Exportprotokoll | Exportprotokoll 3 Jahre |
-| `local_ltqteamview` | P0, P3 | keine Speicherung, Anzeige nur nach Freigabe (ADR-0007) | |
+| `local_ltqteamview` | P3 | keine eigenen Tabellen; Verknüpfungen zu `core_role` (abgeleitete Rollenzuweisung), `core_user` und `profilefield` (Profilfeld der Führungskraft) und `core_message`; Anfrage-Schnittstellen ohne eigene Daten, weil der Kern sie neben Verknüpfungen verlangt (`component_is_compliant()`); Anzeige nur nach Freigabe (ADR-0007) | Abgleichswert gelöschter Führungskräfte in der Einstellung `retiredvalues`, bis kein Profilfeld ihn mehr nennt |
 | `report_ltqprogress` | P0 | keine | |
 | `local_ltqaudit` | P2, P5 | Sicherheits- und Prüfprotokolle, Prüferzugänge | 3 Jahre (US-E19-010 AK2, US-E25-008) |
 | `local_ltqpaths` | P0 | keine | |

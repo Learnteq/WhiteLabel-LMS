@@ -1,0 +1,262 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+// Course page, activity pages and course cards (theme_ltq 0.2.0): course header with progress and "Continue
+// learning" (US-E03-001), completion conditions as text (US-E03-003), the label "Locked" of restricted activities
+// (US-E03-007), activity navigation (US-E03-009), section headers (US-E03-002), progress of the course cards
+// (US-E02-003) and the skip links (US-E02-009). The selectors are those of the template overrides of the theme and of
+// the core templates on MOODLE_501_STABLE, MOODLE_502_STABLE and MOODLE_503_STABLE.
+//
+// @package    theme_ltq
+// @copyright  2026 Learnteq UG (haftungsbeschränkt)
+// @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Plain CSS syntax on purpose: the partials also serve as precompiled fallback (US-E12-015 AK4).
+// Rules: colours only from tokens, logical properties only (RTL), motion only with motion tokens.
+
+/* Course header (templates/theme_ltq/course_header.mustache in core/full_header). */
+.ltq-page-header__course:empty {
+    display: none;
+}
+
+.ltq-page-header__course {
+    margin-block-start: var(--ltq-space-sm);
+}
+
+.ltq-course-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ltq-space-sm) var(--ltq-space-md);
+    padding: var(--ltq-space-sm) var(--ltq-space-md);
+    border: 1px solid var(--ltq-card-border);
+    border-radius: var(--ltq-card-radius);
+    background-color: var(--ltq-card-bg);
+    color: var(--ltq-color-text-default);
+}
+
+.ltq-course-header__progress {
+    flex: 1 1 14rem;
+    min-inline-size: 0;
+}
+
+.ltq-course-header__text {
+    margin: 0 0 var(--ltq-space-xs);
+}
+
+.ltq-course-header__percent {
+    font-weight: var(--ltq-font-weight-strong);
+}
+
+.ltq-course-header__bar,
+.ltq-card-progress__bar {
+    block-size: 0.5rem;
+}
+
+/* "Continue learning" is 48 px high as in screen 03 (target sizes), above the 44 px of the other primary actions. */
+.ltq-course-header__action.ltq-primary-action {
+    flex: 0 0 auto;
+    min-block-size: var(--ltq-g-space-12);
+}
+
+/* Completion conditions as visible list (templates/core_courseformat/local/content/cm/completion.mustache). */
+.ltq-completion__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* The completion area of the core is a narrow column next to the activity name; the list takes at least 10rem, so the
+   status and the condition are not broken into single words. */
+.activity-item .ltq-completion {
+    min-inline-size: 10rem;
+}
+
+.ltq-completion__item {
+    display: flex;
+    align-items: baseline;
+    gap: var(--ltq-space-xs);
+    color: var(--ltq-color-text-default);
+}
+
+.ltq-completion__status {
+    flex: 0 0 auto;
+}
+
+.ltq-completion__text {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.ltq-completion__item .icon {
+    margin-inline-end: 0;
+}
+
+.ltq-completion__status {
+    font-weight: var(--ltq-font-weight-strong);
+    white-space: nowrap;
+}
+
+.ltq-completion__item--done .ltq-completion__status,
+.ltq-completion__item--done .icon {
+    color: var(--ltq-color-feedback-success-text);
+}
+
+.ltq-completion__item--failed .ltq-completion__status,
+.ltq-completion__item--failed .icon {
+    color: var(--ltq-color-feedback-danger-text);
+}
+
+/* Label "Locked" of restricted activities (templates/core_courseformat/local/content/cm/availability.mustache). */
+.ltq-availability__locked {
+    display: inline-block;
+    margin-inline-end: var(--ltq-space-xs);
+    padding: 0 var(--ltq-space-xs);
+    border: 1px solid var(--ltq-color-border-default);
+    border-radius: var(--ltq-radius-small);
+    color: var(--ltq-color-text-default);
+    font-weight: var(--ltq-font-weight-strong);
+}
+
+/* Activity navigation (templates/core_course/activity_navigation.mustache). */
+.ltq-activity-nav__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ltq-space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ltq-activity-nav__item {
+    max-inline-size: 100%;
+}
+
+.ltq-activity-nav__item--next {
+    margin-inline-start: auto;
+}
+
+.ltq-activity-nav__link {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--ltq-space-xs);
+    min-block-size: var(--ltq-size-target-touch);
+    min-inline-size: var(--ltq-size-target-touch);
+    max-inline-size: 100%;
+    white-space: normal;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+
+.ltq-activity-nav__label {
+    font-weight: var(--ltq-font-weight-strong);
+}
+
+.ltq-activity-nav__locked {
+    margin-block-start: var(--ltq-space-sm);
+    padding: var(--ltq-space-sm) var(--ltq-space-md);
+    border-inline-start: 4px solid var(--ltq-color-border-default);
+    background-color: var(--ltq-color-surface-sunken);
+    color: var(--ltq-color-text-default);
+}
+
+.ltq-activity-nav__locked-title {
+    margin: 0 0 var(--ltq-space-xs);
+}
+
+.ltq-activity-nav__reason > :last-child {
+    margin-block-end: 0;
+}
+
+.ltq-activity-nav__jump {
+    margin-block-start: var(--ltq-space-sm);
+}
+
+/* Small screens: the fixed toggle of the course index (40 px high, at the bottom left) and the sticky footer of the
+   core (from 5.3) cover content that scrolls below them, together about 160 px. The navigation keeps space below it,
+   and its targets scroll clear of both when they get the focus (QA-TH0.2.0-018). */
+@media (max-width: 575.98px) {
+    .ltq-activity-nav {
+        margin-block-end: var(--ltq-g-space-12);
+    }
+
+    .ltq-activity-nav a,
+    .ltq-activity-nav select {
+        scroll-margin-block-end: calc(var(--ltq-g-space-24) + var(--ltq-g-space-16));
+    }
+}
+
+/* Section headers of the course page: toggle with target size and visible focus (US-E03-002 AK3). */
+.course-section-header .icons-collapse-expand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--ltq-size-target-min);
+    min-inline-size: var(--ltq-size-target-min);
+}
+
+.course-section-header .icons-collapse-expand:focus-visible,
+.course-section-header .sectionname a:focus-visible {
+    outline: var(--ltq-border-focus-width) solid var(--ltq-color-focus-ring);
+    outline-offset: 2px;
+}
+
+/* Restricted and hidden activities in the course index (theme/boost/scss/moodle/courseindex.scss): Boost 5.1 and 5.2
+   compile the dimmed colour ($gray-600) and its hover colour (black) at build time, which is 3:1 and less on the dark
+   surface; 5.3 takes the CSS variables. All branches take the muted text token, the current page keeps its own
+   colours (_boost.scss). */
+[data-bs-theme] .courseindex .courseindex-item.dimmed:not(.pageitem),
+[data-bs-theme] .courseindex .courseindex-item.dimmed:not(.pageitem) .courseindex-link,
+[data-bs-theme] .courseindex .courseindex-item.dimmed:not(.pageitem) .courseindex-chevron {
+    color: var(--ltq-color-text-muted);
+}
+
+[data-bs-theme] .courseindex .courseindex-item.dimmed:not(.pageitem):hover .courseindex-link,
+[data-bs-theme] .courseindex .courseindex-item.dimmed:not(.pageitem):focus-within .courseindex-link {
+    color: var(--ltq-color-text-default);
+}
+
+/* Reference pages in the dark mode, all branches. The header of calendar events takes the light fill of the event
+   type from Boost (theme/boost/scss/moodle/calendar.scss, compiled at build time), so its text keeps a dark colour
+   from the global scale in both modes. The grade panel of the assignment grader (mod/assign/styles.css) has a fixed
+   light fill; it takes the sunken surface. */
+[data-bs-theme="dark"] .path-calendar .event .card-header,
+[data-bs-theme="dark"] .path-calendar .event .card-header .name,
+[data-bs-theme="dark"] .block_calendar_upcoming .event .card-header .name {
+    color: var(--ltq-g-color-neutral-900);
+}
+
+[data-bs-theme="dark"] .path-mod-assign [data-region="grade-panel"],
+[data-bs-theme="dark"] .path-mod-assign [data-region="grade-panel"] .showmarkerdesc,
+[data-bs-theme="dark"] .path-mod-assign [data-region="grade-panel"] .showstudentdesc {
+    background-color: var(--ltq-color-surface-sunken);
+}
+
+/* Progress of the course cards (templates/block_myoverview/view-cards.mustache). */
+.ltq-card-progress__text {
+    margin-block-end: var(--ltq-space-xs);
+}
+
+/* Skip links (templates/core/skip_links.mustache): colours and layer from _base.scss, here the position above the
+   page and a visible focus ring from the tokens. */
+.ltq-skip-link:focus {
+    position: fixed;
+    inset-block-start: var(--ltq-space-sm);
+    inset-inline-start: var(--ltq-space-sm);
+    outline: var(--ltq-border-focus-width) solid var(--ltq-color-focus-ring);
+    outline-offset: 2px;
+}

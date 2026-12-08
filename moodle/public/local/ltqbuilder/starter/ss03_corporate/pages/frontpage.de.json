@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "title": "Lernen in der Academy",
+    "description": "Startseite der Starter-Site Corporate Academy",
+    "lang": "de",
+    "headingStart": 2,
+    "provenance": "starter"
+  },
+  "sections": [
+    {
+      "id": "cff79883-1b2e-4797-bcbb-df2fa5bbf4f7",
+      "label": "Willkommen",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "none",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "87cf9a59-073f-4990-a518-df9881273233",
+              "type": "hero",
+              "version": 1,
+              "props": {
+                "heading": "Lernen in der Academy",
+                "text": "Trainings, Programme und Pflichtschulungen an einem Ort, passend zu Ihrer Rolle.",
+                "tone": "brand",
+                "actions": [
+                  {
+                    "label": "Lernkatalog öffnen",
+                    "url": "/course/index.php",
+                    "variant": "secondary"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c9a1dee7-428c-4ec9-b9d7-acef20077d0c",
+      "label": "Lernkatalog",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "bcd09663-2355-4a5a-b7e1-9e44dcf61c85",
+              "type": "courselist",
+              "version": 1,
+              "props": {
+                "heading": "Aus dem Lernkatalog",
+                "level": 2,
+                "source": "selection",
+                "courseids": [
+                  "@course:onboarding_week",
+                  "@course:feedback"
+                ],
+                "limit": 6,
+                "showsummary": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3c74ca66-e81c-446e-854c-0ae72ec9e91a",
+      "label": "Pflichtschulungen",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface-alt",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 7,
+          "blocks": [
+            {
+              "id": "a9b06325-c50f-4b9a-ae8a-f82d35b18312",
+              "type": "text",
+              "version": 1,
+              "props": {
+                "html": "<h2>Pflichtschulungen</h2><p>Einige Schulungen sind für alle Mitarbeitenden verpflichtend. Ihre offenen Pflichtschulungen und Fristen sehen Sie im Dashboard.</p><p><a href=\"/my/\">Offene Pflichtschulungen im Dashboard ansehen</a></p>"
+              }
+            }
+          ]
+        },
+        {
+          "span": 5,
+          "blocks": [
+            {
+              "id": "ea271ad3-3425-4b2f-ae63-4e6f11949d72",
+              "type": "imagetext",
+              "version": 1,
+              "props": {
+                "html": "<p>Entwicklung braucht Zeit: Planen Sie Ihre Lernzeit gemeinsam mit Ihrer Führungskraft.</p>",
+                "image": {
+                  "file": "ss03-corporate-illustration.png",
+                  "decorative": false,
+                  "alt": "Ansteigende Balken als Symbol für Entwicklung"
+                },
+                "imageside": "end",
+                "ratio": "auto"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e43b1131-e25a-4ac8-b75d-738bb8e6832d",
+      "label": "Die Academy in Zahlen",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "5622b363-4fe5-4ed5-908f-8d1a049a99ff",
+              "type": "stats",
+              "version": 1,
+              "props": {
+                "heading": "Die Academy in Zahlen",
+                "level": 2,
+                "animate": true,
+                "items": [
+                  {
+                    "value": 120,
+                    "label": "Trainings im Lernkatalog"
+                  },
+                  {
+                    "value": 2400,
+                    "label": "Teilnahmen im letzten Jahr"
+                  },
+                  {
+                    "value": 96,
+                    "suffix": " %",
+                    "label": "Abschlussquote der Pflichtschulungen"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "605dbe99-3ced-4660-9594-722ce87765f7",
+      "label": "Stimmen aus dem Team",
+      "landmark": true,
+      "layout": "narrow",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "b7fdd2ec-3b68-4a94-860d-b08bc9a410e7",
+              "type": "testimonial",
+              "version": 1,
+              "props": {
+                "quote": "Dank der Onboarding-Woche wusste ich schon nach wenigen Tagen, an wen ich mich wenden kann.",
+                "name": "Alex Beispiel",
+                "role": "Vertrieb, seit 2026 im Unternehmen"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

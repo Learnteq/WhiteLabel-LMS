@@ -1,0 +1,117 @@
+/**
+ * Styles of local_ltqcompliance: own trainings, team matrix, compliance matrix, lists and filters.
+ *
+ * Colours are inherited from the theme (theme_ltq design tokens in light and dark mode, Boost colour variables);
+ * the plugin sets no text or background colours of its own, so that contrast holds in both modes. Borders use the
+ * border token with the Bootstrap variable and a static value as fallback. Controls keep a target size of at least
+ * 24 pixels; tables scroll inside a container that is reachable with the keyboard, lists wrap at 320 pixels.
+ *
+ * @copyright  2026 Learnteq UG (haftungsbeschränkt)
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+.local-ltqcompliance-tablewrap {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.local-ltqcompliance-tablewrap:focus-visible {
+    outline: 2px solid var(--ltq-color-focus, var(--bs-primary, #0f6cbf));
+    outline-offset: 2px;
+}
+
+.local-ltqcompliance-tablewrap caption {
+    caption-side: top;
+}
+
+.local-ltqcompliance-my {
+    margin: 0;
+    padding: 0;
+}
+
+.local-ltqcompliance-item {
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--ltq-color-border-default, var(--bs-border-color, #8f959e));
+    border-radius: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+.local-ltqcompliance-status-overdue {
+    border-left-width: 4px;
+}
+
+.local-ltqcompliance-item-title {
+    margin-bottom: 0.5rem;
+}
+
+.local-ltqcompliance-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+    margin: 0;
+}
+
+.local-ltqcompliance-facts dt {
+    font-weight: 600;
+}
+
+.local-ltqcompliance-facts dd {
+    margin: 0;
+}
+
+.local-ltqcompliance-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 600;
+}
+
+.local-ltqcompliance-due {
+    display: block;
+}
+
+.local-ltqcompliance-filter,
+.local-ltqcompliance-remindall {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.local-ltqcompliance-filter .form-select,
+.local-ltqcompliance-filter .form-control {
+    width: auto;
+    max-width: 100%;
+}
+
+.local-ltqcompliance-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.local-ltqcompliance-page input[type="checkbox"] {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.local-ltqcompliance-action {
+    display: inline-block;
+    min-height: 1.5rem;
+    min-width: 1.5rem;
+    margin: 0 0.5rem 0.25rem 0;
+    padding: 0;
+    text-align: left;
+}
+
+.local-ltqcompliance-evidence summary {
+    min-height: 1.5rem;
+}
+
+.local-ltqcompliance-percent,
+.local-ltqcompliance-overdue {
+    display: block;
+    white-space: nowrap;
+}

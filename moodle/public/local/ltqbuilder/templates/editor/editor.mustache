@@ -1,0 +1,164 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqbuilder/editor/editor
+
+    Shell of the visual editor (Screen 07): app bar, structure, preview, properties and checks. The module
+    local_ltqbuilder/editor fills the regions.
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * data-richtext Options of the rich text editor.
+    * data-region Regions of the editor (bar, lock, restore, tree, actions, preview, frame, form, checks, live, alert).
+    * data-action Buttons of the editor.
+    * data-device, data-mode, data-dir Choices of the preview bar.
+
+    Context variables required for this template:
+    * pageid Page id.
+    * title Page title.
+    * kind Localised kind of the page.
+    * overviewurl Address of the page overview.
+    * experturl Address of the JSON editing, empty without local/ltqbuilder:managepages.
+    * previewtitle Title of the preview iframe.
+    * richtext Options of TinyMCE as JSON, empty if text areas stay plain.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "pageid": 1,
+        "title": "Academy",
+        "kind": "Front page",
+        "overviewurl": "https://example.org/local/ltqbuilder/view.php?id=1",
+        "experturl": "https://example.org/local/ltqbuilder/edit.php?id=1",
+        "previewtitle": "Preview of the page Academy",
+        "richtext": ""
+    }
+}}
+<div class="ltq-editor" id="ltq-editor" data-pageid="{{pageid}}" data-richtext="{{richtext}}" aria-busy="true">
+    <a class="visually-hidden-focusable ltq-editor-skip" href="#ltq-editor-preview">{{#str}}editor:skip, local_ltqbuilder{{/str}}</a>
+    <div class="ltq-editor-bar" data-region="bar">
+        <div class="ltq-editor-title">
+            <h2 class="h4 mb-0" id="ltq-editor-heading">{{title}}</h2>
+            <span class="ltq-editor-kind">{{kind}}</span>
+            <span class="ltq-editor-status" id="ltq-editor-status" data-region="status">{{#str}}editor:loading, local_ltqbuilder{{/str}}</span>
+        </div>
+        <div class="ltq-editor-tools">
+            <a class="btn btn-link" href="{{overviewurl}}" data-action="close">{{#str}}editor:close, local_ltqbuilder{{/str}}</a>
+            {{#experturl}}<a class="btn btn-link" href="{{experturl}}">{{#str}}editor:expert, local_ltqbuilder{{/str}}</a>{{/experturl}}
+            <button type="button" class="btn btn-outline-secondary" data-action="undo" aria-disabled="true" aria-keyshortcuts="Control+Z">{{#str}}editor:undo, local_ltqbuilder{{/str}}</button>
+            <button type="button" class="btn btn-outline-secondary" data-action="redo" aria-disabled="true" aria-keyshortcuts="Control+Shift+Z">{{#str}}editor:redo, local_ltqbuilder{{/str}}</button>
+            <button type="button" class="btn btn-outline-secondary" data-action="revisions">{{#str}}revisions, local_ltqbuilder{{/str}}</button>
+            <button type="button" class="btn btn-secondary" data-action="save" aria-keyshortcuts="Control+S">{{#str}}editor:save, local_ltqbuilder{{/str}}</button>
+            <button type="button" class="btn btn-primary" data-action="publish" hidden>{{#str}}publish, local_ltqbuilder{{/str}}</button>
+        </div>
+    </div>
+    <div class="alert alert-warning ltq-editor-lock" role="region" aria-labelledby="ltq-editor-lock-text" data-region="lock" hidden>
+        <p class="mb-2" id="ltq-editor-lock-text" data-region="locktext"></p>
+        <button type="button" class="btn btn-secondary" data-action="takeover" hidden>{{#str}}editor:takeover, local_ltqbuilder{{/str}}</button>
+    </div>
+    <div class="alert alert-info ltq-editor-restore" role="region" aria-labelledby="ltq-editor-restore-text" data-region="restore" hidden>
+        <p class="mb-2" id="ltq-editor-restore-text">{{#str}}editor:backupfound, local_ltqbuilder{{/str}}</p>
+        <button type="button" class="btn btn-secondary" data-action="restorebackup">{{#str}}editor:backuprestore, local_ltqbuilder{{/str}}</button>
+        <button type="button" class="btn btn-outline-secondary" data-action="discardbackup">{{#str}}editor:backupdiscard, local_ltqbuilder{{/str}}</button>
+    </div>
+    <div class="ltq-editor-columns">
+        <section class="ltq-editor-structure" aria-labelledby="ltq-editor-structure-heading">
+            <h3 class="h5" id="ltq-editor-structure-heading">{{#str}}editor:structure, local_ltqbuilder{{/str}}</h3>
+            <div class="ltq-editor-buttons" data-region="addbuttons">
+                <button type="button" class="btn btn-primary" data-action="library" aria-haspopup="dialog">{{#str}}editor:insertblock, local_ltqbuilder{{/str}}</button>
+                <button type="button" class="btn btn-outline-secondary" data-action="addsection">{{#str}}editor:addsection, local_ltqbuilder{{/str}}</button>
+                <button type="button" class="btn btn-outline-secondary" data-action="pagesettings">{{#str}}editor:pagesettings, local_ltqbuilder{{/str}}</button>
+            </div>
+            <ul class="ltq-tree" role="tree" id="ltq-editor-tree" aria-labelledby="ltq-editor-structure-heading" aria-describedby="ltq-editor-keys-intro" data-region="tree"></ul>
+            <p class="ltq-tree-empty" id="ltq-editor-tree-empty" hidden>{{#str}}editor:empty, local_ltqbuilder{{/str}}</p>
+            <div class="ltq-editor-actions" role="group" aria-labelledby="ltq-editor-actions-label" data-region="actions">
+                <span class="ltq-editor-actions-label" id="ltq-editor-actions-label" data-region="actionslabel">{{#str}}editor:selection, local_ltqbuilder{{/str}}</span>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-action="moveup" aria-keyshortcuts="Alt+ArrowUp">{{#str}}editor:moveup, local_ltqbuilder{{/str}}</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-action="movedown" aria-keyshortcuts="Alt+ArrowDown">{{#str}}editor:movedown, local_ltqbuilder{{/str}}</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-action="moveto" aria-haspopup="dialog">{{#str}}editor:moveto, local_ltqbuilder{{/str}}</button>
+                <button type="button" class="btn btn-outline-danger btn-sm" data-action="remove" aria-keyshortcuts="Delete">{{#str}}editor:remove, local_ltqbuilder{{/str}}</button>
+            </div>
+            <details class="ltq-editor-keys">
+                <summary id="ltq-editor-keys-intro">{{#str}}editor:keys, local_ltqbuilder{{/str}}</summary>
+                <dl>
+                    <dt>{{#str}}editor:keys_arrows, local_ltqbuilder{{/str}}</dt><dd>{{#str}}editor:keys_arrows_desc, local_ltqbuilder{{/str}}</dd>
+                    <dt>{{#str}}editor:keys_move, local_ltqbuilder{{/str}}</dt><dd>{{#str}}editor:keys_move_desc, local_ltqbuilder{{/str}}</dd>
+                    <dt>{{#str}}editor:keys_enter, local_ltqbuilder{{/str}}</dt><dd>{{#str}}editor:keys_enter_desc, local_ltqbuilder{{/str}}</dd>
+                    <dt>{{#str}}editor:keys_delete, local_ltqbuilder{{/str}}</dt><dd>{{#str}}editor:keys_delete_desc, local_ltqbuilder{{/str}}</dd>
+                    <dt>{{#str}}editor:keys_undo, local_ltqbuilder{{/str}}</dt><dd>{{#str}}editor:keys_undo_desc, local_ltqbuilder{{/str}}</dd>
+                    <dt>{{#str}}editor:keys_save, local_ltqbuilder{{/str}}</dt><dd>{{#str}}editor:keys_save_desc, local_ltqbuilder{{/str}}</dd>
+                </dl>
+            </details>
+        </section>
+        <section class="ltq-editor-preview" id="ltq-editor-preview" tabindex="-1" aria-labelledby="ltq-editor-preview-heading">
+            <h3 class="h5" id="ltq-editor-preview-heading">{{#str}}editor:preview, local_ltqbuilder{{/str}}</h3>
+            <div class="ltq-editor-previewbar" data-region="previewbar">
+                <fieldset class="ltq-segmented">
+                    <legend class="visually-hidden">{{#str}}editor:device, local_ltqbuilder{{/str}}</legend>
+                    <input type="radio" class="btn-check" name="ltq-device" id="ltq-device-360" value="360" data-device="360">
+                    <label class="btn btn-outline-secondary btn-sm" for="ltq-device-360">{{#str}}editor:device_mobile, local_ltqbuilder{{/str}}</label>
+                    <input type="radio" class="btn-check" name="ltq-device" id="ltq-device-768" value="768" data-device="768">
+                    <label class="btn btn-outline-secondary btn-sm" for="ltq-device-768">{{#str}}editor:device_tablet, local_ltqbuilder{{/str}}</label>
+                    <input type="radio" class="btn-check" name="ltq-device" id="ltq-device-1280" value="1280" data-device="1280" checked>
+                    <label class="btn btn-outline-secondary btn-sm" for="ltq-device-1280">{{#str}}editor:device_desktop, local_ltqbuilder{{/str}}</label>
+                </fieldset>
+                <fieldset class="ltq-segmented">
+                    <legend class="visually-hidden">{{#str}}editor:colourmode, local_ltqbuilder{{/str}}</legend>
+                    <input type="radio" class="btn-check" name="ltq-mode" id="ltq-mode-light" value="light" data-mode="light" checked>
+                    <label class="btn btn-outline-secondary btn-sm" for="ltq-mode-light">{{#str}}editor:mode_light, local_ltqbuilder{{/str}}</label>
+                    <input type="radio" class="btn-check" name="ltq-mode" id="ltq-mode-dark" value="dark" data-mode="dark">
+                    <label class="btn btn-outline-secondary btn-sm" for="ltq-mode-dark">{{#str}}editor:mode_dark, local_ltqbuilder{{/str}}</label>
+                </fieldset>
+                <fieldset class="ltq-segmented">
+                    <legend class="visually-hidden">{{#str}}editor:direction, local_ltqbuilder{{/str}}</legend>
+                    <input type="radio" class="btn-check" name="ltq-dir" id="ltq-dir-ltr" value="ltr" data-dir="ltr" checked>
+                    <label class="btn btn-outline-secondary btn-sm" for="ltq-dir-ltr">{{#str}}editor:dir_ltr, local_ltqbuilder{{/str}}</label>
+                    <input type="radio" class="btn-check" name="ltq-dir" id="ltq-dir-rtl" value="rtl" data-dir="rtl">
+                    <label class="btn btn-outline-secondary btn-sm" for="ltq-dir-rtl">{{#str}}editor:dir_rtl, local_ltqbuilder{{/str}}</label>
+                </fieldset>
+                <div class="ltq-editor-viewas">
+                    <label for="ltq-editor-viewas">{{#str}}editor:viewas, local_ltqbuilder{{/str}}</label>
+                    <select class="form-select form-select-sm" id="ltq-editor-viewas" data-region="viewas"></select>
+                </div>
+            </div>
+            <div class="ltq-editor-stage" data-region="stage" role="region" tabindex="0" aria-label="{{#str}}editor:stage, local_ltqbuilder{{/str}}">
+                <iframe class="ltq-editor-frame ltq-device-1280" data-region="frame" sandbox="allow-scripts" title="{{previewtitle}}" height="400" src="about:blank"></iframe>
+            </div>
+        </section>
+        <section class="ltq-editor-side" aria-labelledby="ltq-editor-side-heading">
+            <h3 class="visually-hidden" id="ltq-editor-side-heading">{{#str}}editor:sidepanel, local_ltqbuilder{{/str}}</h3>
+            <div class="ltq-tabs" role="tablist" aria-labelledby="ltq-editor-side-heading" data-region="tabs">
+                <button type="button" role="tab" class="ltq-tab" id="ltq-editor-tab-props" aria-controls="ltq-editor-panel-props" aria-selected="true">{{#str}}editor:properties, local_ltqbuilder{{/str}}</button>
+                <button type="button" role="tab" class="ltq-tab" id="ltq-editor-tab-checks" aria-controls="ltq-editor-panel-checks" aria-selected="false" tabindex="-1">{{#str}}editor:checks, local_ltqbuilder{{/str}} <span class="badge ltq-count" data-region="errorcount">0</span><span class="visually-hidden" data-region="errorword"> {{#str}}editor:errors, local_ltqbuilder{{/str}}</span></button>
+            </div>
+            <div role="tabpanel" id="ltq-editor-panel-props" aria-labelledby="ltq-editor-tab-props" tabindex="0" class="ltq-panel">
+                <form class="ltq-editor-form" id="ltq-editor-form" data-region="form" novalidate></form>
+            </div>
+            <div role="tabpanel" id="ltq-editor-panel-checks" aria-labelledby="ltq-editor-tab-checks" tabindex="0" class="ltq-panel" hidden>
+                <p role="status" class="ltq-check-summary" id="ltq-editor-check-summary" data-region="checksummary"></p>
+                <div data-region="checks"></div>
+            </div>
+        </section>
+    </div>
+    <div class="visually-hidden" role="status" aria-live="polite" id="ltq-editor-live" data-region="live"></div>
+    <div class="visually-hidden" role="alert" id="ltq-editor-alert" data-region="alert"></div>
+    <noscript><p class="alert alert-warning">{{#str}}editor:noscript, local_ltqbuilder{{/str}}</p></noscript>
+</div>

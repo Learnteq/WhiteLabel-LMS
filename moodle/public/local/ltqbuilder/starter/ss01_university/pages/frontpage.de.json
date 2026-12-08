@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "title": "Lernplattform der Hochschule",
+    "description": "Startseite der Starter-Site Hochschule",
+    "lang": "de",
+    "headingStart": 2,
+    "provenance": "starter"
+  },
+  "sections": [
+    {
+      "id": "3bae1192-cc09-4fd5-b5e1-6d56a2effae8",
+      "label": "Willkommen",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "10b4e74f-2272-4ea2-946e-6816dde145e2",
+              "type": "hero",
+              "version": 1,
+              "props": {
+                "heading": "Lernplattform der Hochschule",
+                "text": "Wintersemester 2026/27: Die Einführungstage beginnen in zwei Wochen. Hier finden Sie Ihre Lehrveranstaltungen, Termine und Hilfe.",
+                "tone": "brand-subtle",
+                "actions": [
+                  {
+                    "label": "Vorlesungsverzeichnis öffnen",
+                    "url": "/course/index.php",
+                    "variant": "primary"
+                  },
+                  {
+                    "label": "Zu meinen Kursen",
+                    "url": "/my/courses.php",
+                    "variant": "secondary"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ae240d86-bd7d-4845-8fd5-03135fd5205d",
+      "label": "Fakultäten",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "94f2ef57-6440-4019-ae51-1181517bdbb1",
+              "type": "categorytiles",
+              "version": 1,
+              "props": {
+                "heading": "Fakultäten",
+                "level": 2,
+                "source": "children",
+                "parentid": "@category:faculties",
+                "showcount": true,
+                "showdescription": true,
+                "columns": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "84f16714-c7d5-4651-b58b-96450a80afa9",
+      "label": "Termine und Studienstart",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 6,
+          "blocks": [
+            {
+              "id": "c90d234c-3f7f-4ae2-a6c1-299f4454a296",
+              "type": "events",
+              "version": 1,
+              "props": {
+                "heading": "Termine",
+                "level": 2,
+                "source": "site",
+                "days": 60,
+                "limit": 5
+              }
+            }
+          ]
+        },
+        {
+          "span": 6,
+          "blocks": [
+            {
+              "id": "b0b7ec95-b068-4724-909b-63df2b231bc4",
+              "type": "faq",
+              "version": 1,
+              "props": {
+                "heading": "Häufige Fragen zum Studienstart",
+                "level": 2,
+                "openfirst": true,
+                "items": [
+                  {
+                    "question": "Wie melde ich mich an?",
+                    "answer": "Melden Sie sich mit Ihrer Hochschulkennung an. Die Zugangsdaten erhalten Sie mit der Immatrikulation."
+                  },
+                  {
+                    "question": "Wo finde ich meine Lehrveranstaltungen?",
+                    "answer": "Unter „Meine Kurse“ stehen alle Kurse, in die Sie eingeschrieben sind. Weitere Kurse finden Sie im Vorlesungsverzeichnis."
+                  },
+                  {
+                    "question": "Wie schreibe ich mich in einen Kurs ein?",
+                    "answer": "Öffnen Sie den Kurs im Vorlesungsverzeichnis und wählen Sie „Einschreiben“. Manche Kurse benötigen einen Einschreibeschlüssel von der Lehrperson."
+                  },
+                  {
+                    "question": "Wer hilft bei technischen Fragen?",
+                    "answer": "Die Servicestelle Studium und Lehre hilft Ihnen per E-Mail und Telefon weiter.\n\nDie Kontaktdaten finden Sie unten auf dieser Seite."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c956eacb-1a9e-4ec3-beb2-bb6208c1c500",
+      "label": "Digital studieren",
+      "landmark": true,
+      "layout": "contained",
+      "background": "surface-alt",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "60d0e2b6-c7c3-4071-b81d-288d741e3ec1",
+              "type": "imagetext",
+              "version": 1,
+              "props": {
+                "heading": "Digital studieren",
+                "level": 2,
+                "html": "<p>Skripte, Übungsblätter und Aufzeichnungen liegen an einem Ort. Abgaben und Rückmeldungen erhalten Sie direkt im Kurs.</p><ul><li>Unterlagen jederzeit abrufbar</li><li>Abgaben mit Eingangsbestätigung</li><li>Termine im persönlichen Kalender</li></ul>",
+                "image": {
+                  "file": "ss01-university-illustration.png",
+                  "decorative": false,
+                  "alt": "Bücherregal in den Farben der Hochschule"
+                },
+                "imageside": "end",
+                "ratio": "auto"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "34fc5337-cba8-4b76-8feb-a02aa4fea0bf",
+      "label": "Kontakt",
+      "landmark": true,
+      "layout": "narrow",
+      "background": "surface",
+      "spacing": "m",
+      "columns": [
+        {
+          "span": 12,
+          "blocks": [
+            {
+              "id": "8b6b7735-205f-44ea-853f-0d2f461883bf",
+              "type": "contact",
+              "version": 1,
+              "props": {
+                "heading": "Servicestelle Studium und Lehre",
+                "level": 2,
+                "name": "Servicestelle Studium und Lehre",
+                "address": "Hauptgebäude, Raum 0.12\nBeispielstraße 1\n12345 Beispielstadt",
+                "phone": "+49 30 1234567",
+                "email": "service@hochschule.example",
+                "hours": "Montag bis Freitag, 9 bis 16 Uhr"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

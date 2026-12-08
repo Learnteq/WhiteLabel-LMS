@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ltq-preset/1.0.0/schema.json",
+  "title": "ltq-preset 1.0.0",
+  "description": "Configuration preset of the plugin suite: metadata, core and plugin settings from an allowlist, plugin switches, feature flags of the control console and settings of theme_ltq. Secrets are never part of a preset. Unknown properties are ignored and reported, so files of a newer minor version stay readable.",
+  "type": "object",
+  "required": ["schemaVersion", "preset"],
+  "properties": {
+    "$schema": {"type": "string", "maxLength": 255},
+    "schemaVersion": {
+      "description": "Semantic version of this format. Files of another major version are rejected.",
+      "type": "string",
+      "pattern": "^[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}$"
+    },
+    "preset": {"$ref": "#/$defs/metadata"},
+    "source": {"$ref": "#/$defs/source"},
+    "dependencies": {
+      "description": "Plugins the preset refers to. Missing optional plugins skip their entries, missing required plugins stop the run.",
+      "type": "array",
+      "maxItems": 50,
+      "items": {"$ref": "#/$defs/dependency"}
+    },
+    "settings": {
+      "description": "Core and plugin settings. Only settings on the allowlist of the engine are applied.",
+      "type": "array",
+      "maxItems": 500,
+      "items": {"$ref": "#/$defs/setting"}
+    },
+    "plugins": {
+      "description": "Plugins switched on or off through the plugin management of the core. Functions of the AI subsystem are never switched on.",
+      "type": "array",
+      "maxItems": 200,
+      "items": {"$ref": "#/$defs/plugin"}
+    },
+    "features": {
+      "description": "Feature flags of the control console (local_ltqconsole). Categories and courses are addressed by idnumber.",
+      "type": "array",
+      "maxItems": 1000,
+      "items": {"$ref": "#/$defs/feature"}
+    },
+    "theme": {
+      "description": "Settings of theme_ltq.",
+      "type": "array",
+      "maxItems": 100,
+      "items": {"$ref": "#/$defs/themesetting"}
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$"
+    },
+    "component": {
+      "type": "string",
+      "pattern": "^(core|[a-z][a-z0-9]*_[a-z][a-z0-9_]*[a-z0-9])$",
+      "maxLength": 100
+    },
+    "localisedtext": {
+      "description": "Text per language code, for example {\"en\": \"...\", \"de\": \"...\"}.",
+      "type": "object",
+      "additionalProperties": {"type": "string", "maxLength": 4000}
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["id", "name", "version"],
+      "properties": {
+        "id": {
+          "description": "Stable identifier, lower case letters, digits and hyphens.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,62}[a-z0-9]$"
+        },
+        "name": {"type": "string", "minLength": 1, "maxLength": 255},
+        "description": {"type": "string", "maxLength": 4000},
+        "version": {"$ref": "#/$defs/semver"},
+        "minEngineVersion": {
+          "description": "Lowest release of tool_ltqpresets that can apply the preset.",
+          "$ref": "#/$defs/semver"
+        },
+        "i18n": {
+          "description": "Translations of name and description per language code.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string", "minLength": 1, "maxLength": 255},
+              "description": {"type": "string", "maxLength": 4000}
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "description": "Where an exported preset comes from. Contains no personal data.",
+      "type": "object",
+      "properties": {
+        "moodleRelease": {"type": "string", "maxLength": 100},
+        "engineRelease": {"type": "string", "maxLength": 30},
+        "exportedAt": {"type": "string", "maxLength": 40}
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "required": ["component"],
+      "properties": {
+        "component": {"$ref": "#/$defs/component"},
+        "optional": {"type": "boolean"},
+        "minVersion": {"type": "integer", "minimum": 0}
+      }
+    },
+    "setting": {
+      "type": "object",
+      "required": ["component", "name", "value"],
+      "properties": {
+        "component": {"$ref": "#/$defs/component"},
+        "name": {"type": "string", "pattern": "^[A-Za-z0-9_]{1,100}$"},
+        "value": {"type": ["string", "number", "boolean"], "maxLength": 10000},
+        "reason": {"$ref": "#/$defs/localisedtext"}
+      }
+    },
+    "plugin": {
+      "type": "object",
+      "required": ["component", "enabled"],
+      "properties": {
+        "component": {"$ref": "#/$defs/component"},
+        "enabled": {"type": "boolean"},
+        "reason": {"$ref": "#/$defs/localisedtext"}
+      }
+    },
+    "feature": {
+      "type": "object",
+      "required": ["key", "state"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*_[a-z][a-z0-9_]*[a-z0-9](:[a-z][a-z0-9]{0,29})?$",
+          "maxLength": 130
+        },
+        "state": {"enum": ["on", "off", "inherit"]},
+        "level": {"enum": ["system", "category", "course"]},
+        "idnumber": {"type": "string", "minLength": 1, "maxLength": 100},
+        "reason": {"$ref": "#/$defs/localisedtext"}
+      }
+    },
+    "themesetting": {
+      "type": "object",
+      "required": ["name", "value"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z0-9_]{1,100}$"},
+        "value": {"type": ["string", "number", "boolean"], "maxLength": 10000},
+        "reason": {"$ref": "#/$defs/localisedtext"}
+      }
+    }
+  }
+}

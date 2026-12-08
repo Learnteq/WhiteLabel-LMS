@@ -91,7 +91,7 @@ Privacy-Muster nach 05, Abschnitt 9.1. Phase-2-Einträge nach Gesamtarchitektur,
 | `local_ltqfeedback` | keine | Kerndaten lesend; Nutzerpräferenz `local_ltqfeedback_lastseen` (Zeitpunkt des letzten Besuchs, Markierung „Neu“ nach US-E06-007 AK2) | P1 | local_meinfeedback |
 | `factor_ltqrecovery` | keine | `tool_mfa` (F-D17) | P2 über Kern (A-5.D04) | factor_recoverycodes |
 | `local_ltqassessment` | keine | Bewertungsbuch, Notenbuchstaben und Advanced Grading schreibend über Kern-APIs; Presets in `config_plugins`; Stand zum Rückgängigmachen des Notenschemas als Datei im Kurskontext (File API, Bereich `snapshot`, ohne Noten und Person) | P0 | local_assessmentpresets, local_notenschema |
-| `block_ltqgrading`, `local_ltqpaths`, `local_ltqsso`, `local_ltqenrol`, `local_ltqteamview`, `report_ltqprogress`, `tool_ltqmetrics`, `tool_ltqapidocs`, `local_ltqpdfua` | keine | Kerndaten lesend, Konfiguration in `config_plugins` | P0 (`local_ltqteamview` P0, P3) | jeweilige Einträge |
+| `block_ltqgrading`, `local_ltqpaths`, `local_ltqsso`, `local_ltqenrol`, `local_ltqteamview`, `report_ltqprogress`, `tool_ltqmetrics`, `tool_ltqapidocs`, `local_ltqpdfua` | keine | Kerndaten lesend, Konfiguration in `config_plugins` | P0 (`local_ltqteamview` P3 mit Verknüpfungen zu `core_role`, `core_user`, `profilefield` und `core_message`, Anfrage-Schnittstellen ohne eigene Daten) | jeweilige Einträge |
 
 Abweichung zu 05, Abschnitt 9.3: `local_ltqcontent` bleibt P0 nur, weil Metadaten keine `usermodified`-Spalte tragen und der Abruf der Inhalts-API über ein Ereignis im Kernlog protokolliert wird (P3). `local_ltqreports` speichert keine Empfängerregeln mehr selbst, sondern nutzt die Zielgruppen des Report Builders [E]; das Exportprotokoll bleibt P2, P5.
 
@@ -822,7 +822,8 @@ Typ `r` lesend, `w` schreibend. Capabilities ohne Quellenangabe sind Vorschläge
 | `local_ltqcompliance_get_my_assignments` | r | `local/ltqcompliance:viewown` (System) | A | US-E11-002, US-E11-004, US-E11-007 |
 | `local_ltqcompliance_get_assignments` | r | `local/ltqcompliance:viewall`; Parameter `asof` für Stichtag | A, I | US-E11-008, US-E25-002 |
 | `local_ltqcompliance_set_completion` | w | `local/ltqcompliance:manageassignments` | A, I | US-E11-002, US-E20-003 |
-| `local_ltqteamview_get_team_status` | r | `local/ltqteamview:view` plus wirksame Freigabe (ADR-0007) | A | US-E10-003, US-E11-006 |
+| `local_ltqteamview_get_team_status` | r | `local/ltqteamview:view` plus wirksame Freigabe (ADR-0007), je Person `local/ltqteamview:viewmember` im Nutzerkontext | A | US-E10-003, US-E11-006 |
+| `local_ltqteamview_get_visibility` | r | `local/ltqteamview:viewvisibility`, Schlüssel `local_ltqteamview:transparency` | A | US-E10-013, US-E19-015 |
 | `local_ltqaudit_grant_auditor` | w | `local/ltqaudit:manageauditors` (System) | A | US-E25-001 |
 | `local_ltqaudit_revoke_auditor` | w | `local/ltqaudit:manageauditors` | A | US-E25-001 |
 | `local_ltqaudit_get_report_sources` | r | `local/ltqaudit:view` | A | US-E28-008 |
@@ -941,7 +942,9 @@ Spalten: crud nach Kern (`c`, `r`, `u`, `d`), edulevel `T` Lehren, `P` Teilnehme
 | `local_ltqcompliance\event\assignment_expired` | u | O | `ruleidnumber`, `cycle` | ja | compliance | US-E11-003 |
 | `local_ltqcompliance\event\reminder_sent` | c | O | `ruleidnumber`, `offsetdays` | ja | nein | US-E11-004 |
 | `local_ltqcompliance\event\escalation_sent` | c | O | `ruleidnumber`, `level`, `recipientcount` | ja | compliance | US-E11-005 |
-| `local_ltqteamview\event\team_status_viewed` | r | O | `teamsize` | nein | compliance | US-E10-003, US-E10-013 |
+| `local_ltqteamview\event\team_status_viewed` | r | O | `teamsize`, `via` (`view`, `ws`) | ja (Einzelansicht: `relateduserid`) | compliance | US-E10-003, US-E10-013 |
+| `local_ltqteamview\event\member_access_denied` | r | O | `action` (`view`, `ws`) | ja | compliance | US-E10-003 |
+| `local_ltqteamview\event\relations_imported` | u | O | `rows`, `created`, `changed`, `removed`, `errors` | nein | role | US-E16-014 |
 | `local_ltqaudit\event\auditor_granted` | c | O | `timeend` | ja | role | US-E25-001 |
 | `local_ltqaudit\event\auditor_expired` | u | O | keine | ja | role | US-E25-001 |
 | `local_ltqaudit\event\report_exported` | c | O | `exportuuid`, `reporttype`, `format`, `sha256` | nein | export | US-E25-006 |
