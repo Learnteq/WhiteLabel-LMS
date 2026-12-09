@@ -174,19 +174,24 @@ final class hook_callbacks {
 
     /**
      * Remove the assignments, their history and notifications of a deleted account; references as editor or as
-     * recipient of escalations are removed (architecture, section 4.3: before_user_deleted).
+     * recipient of escalations are removed (architecture, section 4.3: before_user_deleted). If the profile field of
+     * the line manager names the account, its value is remembered, so that an account created later with the same
+     * value does not inherit the team (OP-7.Z02, as QA-TV0.1.0-001 in local_ltqteamview).
      *
      * @param before_user_deleted $hook Hook.
      * @return void
      */
     public static function user_deleted(before_user_deleted $hook): void {
+        team::retire_account((int) $hook->user->id, compat::now());
         privacy_helper::delete_user((int) $hook->user->id);
     }
 
     /**
      * Entries "Mandatory trainings" and "Team compliance" in the primary navigation for persons with own trainings
      * or a team, one activation from the dashboard (US-E11-006 AK3). Without the feature or the team view the entries
-     * are missing without a gap (AK7).
+     * are missing without a gap (AK7). When the team view of local_ltqteamview is effective for the person, its entry
+     * "My team" replaces "Team compliance", which stays reachable through the link on the team view (decision D10,
+     * OP-7.Z12).
      *
      * @param primary_extend $hook Hook.
      * @return void
@@ -220,10 +225,11 @@ final class hook_callbacks {
     }
 
     /**
-     * Whether the person has own trainings and a team, cached for five minutes in the session.
+     * Whether the person has own trainings and a team without an effective team view of local_ltqteamview, cached for
+     * five minutes in the session.
      *
      * @param int $userid Person.
-     * @return array Keys own and team.
+     * @return array Keys own and team (entry "Team compliance" shown).
      */
     public static function navigation_state(int $userid): array {
         global $DB;
@@ -238,7 +244,7 @@ final class hook_callbacks {
                     ['userid' => $userid, 'withdrawn' => assignment::WITHDRAWN]
                 );
             $team = compat::team_enabled() && has_capability('local/ltqcompliance:viewteam', $context)
-                && team::members_of($userid);
+                && team::members_of($userid) && !compat::teamview_effective($userid);
             $state = ['own' => $own ? 1 : 0, 'team' => $team ? 1 : 0];
             $cache->set($userid, $state);
         }

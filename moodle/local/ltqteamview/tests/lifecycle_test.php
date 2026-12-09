@@ -146,8 +146,8 @@ final class lifecycle_test extends teamview_testcase {
     }
 
     /**
-     * Uninstallation removes the derived assignments, the data of the console and the adhoc tasks; manual
-     * assignments and the role stay (decision D7).
+     * Uninstallation removes the derived assignments, the flags of the console and the adhoc tasks and leaves no
+     * valid approval; manual assignments and the role stay (decision D7).
      */
     public function test_uninstall(): void {
         global $CFG, $DB;
@@ -159,7 +159,13 @@ final class lifecycle_test extends teamview_testcase {
         $this->assertTrue(xmldb_local_ltqteamview_uninstall());
         $this->assertSame([], $this->assignments((int) $member->id));
         $this->assertSame([(int) $manager->id], $this->assignments((int) $other->id, false));
-        $this->assertSame(0, $DB->count_records('local_ltqconsole_approval', ['feature' => compat::FEATURE]));
+        // From local_ltqconsole 0.1.1 on the approvals stay as evidence and are closed (OP-7.Z18); 0.1.0 deleted them.
+        // Either way no approval stays valid.
+        $this->assertSame(0, $DB->count_records_select(
+            'local_ltqconsole_approval',
+            'feature = :feature AND (revokedat IS NULL OR revokedat = 0)',
+            ['feature' => compat::FEATURE]
+        ));
         $this->assertSame(0, $DB->count_records('task_adhoc', ['component' => 'local_ltqteamview']));
         $this->assertTrue($DB->record_exists('role', ['shortname' => relations::ROLE_SHORTNAME]));
     }

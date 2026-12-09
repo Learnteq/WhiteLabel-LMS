@@ -22,6 +22,7 @@ namespace local_ltqconsole\event;
  * @property-read array $other {
  *      Extra information about the event.
  *      - string feature: feature key.
+ *      - string reason: optional, uninstall when lifecycle::purge() closed the approval (from 0.1.1 on).
  * }
  *
  * @package    local_ltqconsole
@@ -55,8 +56,9 @@ class approval_revoked extends \core\event\base implements documented {
      * @return string
      */
     public function get_description() {
+        $reason = ($this->other['reason'] ?? '') === 'uninstall' ? ' on the uninstallation of the component' : '';
         return "The user with id '$this->userid' revoked the approval with id '$this->objectid' " .
-            "for the feature '{$this->other['feature']}'.";
+            "for the feature '{$this->other['feature']}'{$reason}.";
     }
 
     /**
@@ -74,6 +76,9 @@ class approval_revoked extends \core\event\base implements documented {
         }
         if (!is_string($this->other['feature']) || $this->other['feature'] === '') {
             throw new \coding_exception("The 'feature' value must be a non-empty string.");
+        }
+        if (array_key_exists('reason', $this->other) && $this->other['reason'] !== 'uninstall') {
+            throw new \coding_exception("The 'reason' value must be 'uninstall'.");
         }
     }
 
@@ -107,6 +112,7 @@ class approval_revoked extends \core\event\base implements documented {
             'required' => ['feature'],
             'properties' => [
                 'feature' => ['type' => 'string', 'maxLength' => 100],
+                'reason' => ['type' => 'string', 'enum' => ['uninstall']],
             ],
             'additionalProperties' => false,
         ];

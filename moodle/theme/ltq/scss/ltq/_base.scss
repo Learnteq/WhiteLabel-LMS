@@ -71,6 +71,13 @@ p a:not(.btn):not(.nav-link):not(.dropdown-item),
     text-decoration: underline;
 }
 
+// Name of the chosen file in the file picker of forms (core_renderer::render_file_picker() and, after an upload,
+// lib/form/filepicker.js): a link inside text, in light and dark mode (axe link-in-text-block, OP-7.Z17).
+.filepicker-container > a,
+.filepicker-filename > a {
+    text-decoration: underline;
+}
+
 // Focus always visible, 2 px plus 2 px offset (WCAG 2.4.7, 2.4.13).
 :focus-visible {
     outline: var(--ltq-border-focus-width) solid var(--ltq-color-focus-ring);

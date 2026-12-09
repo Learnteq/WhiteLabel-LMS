@@ -280,6 +280,33 @@ final class relations_test extends teamview_testcase {
     }
 
     /**
+     * visible_members_of() and visible_managers_of() leave out persons in whose user context the line manager holds
+     * no viewmember, as the team view does; local_ltqcompliance delegates to them (QA-K0.1.1-001).
+     */
+    public function test_visible_members_and_managers(): void {
+        [$manager, [$a, $b]] = $this->create_team(2);
+        $this->assertSame([(int) $a->id, (int) $b->id], relations::visible_members_of((int) $manager->id));
+        assign_capability(
+            'local/ltqteamview:viewmember',
+            CAP_PROHIBIT,
+            relations::role_id(),
+            \context_user::instance($b->id),
+            true
+        );
+        accesslib_clear_all_caches_for_unit_testing();
+        $this->assertCount(2, relations::members_of((int) $manager->id));
+        $this->assertSame([(int) $a->id], relations::visible_members_of((int) $manager->id));
+        $this->assertSame([(int) $manager->id], relations::visible_managers_of((int) $a->id));
+        $this->assertSame([(int) $manager->id], relations::managers_of((int) $b->id));
+        $this->assertSame([], relations::visible_managers_of((int) $b->id));
+        $this->assertFalse(\local_ltqteamview\local\access::is_visible_member((int) $manager->id, (int) $b->id));
+        $this->assertSame([(int) $a->id], array_column(
+            \local_ltqteamview\local\status::team((int) $manager->id, self::START)['members'],
+            'userid'
+        ));
+    }
+
+    /**
      * Switching the key relations off removes the derived assignments at once and in the scheduled task; manual
      * assignments stay (regression of QA-TV0.1.0-002, Review A S-02).
      */

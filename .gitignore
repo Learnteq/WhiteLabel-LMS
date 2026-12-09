@@ -1,3 +1,6 @@
 .cache/
 __pycache__/
 *.pyc
+
+# Lokaler Spiegel der Testumgebung, nie einchecken
+/moodle/public/

@@ -269,6 +269,51 @@ final class relations {
     }
 
     /**
+     * Whether a line manager holds local/ltqteamview:viewmember in the user context of a person. Only the role of line
+     * managers grants it; a prohibition in the user context of a person hides that person from the team view.
+     *
+     * @param int $managerid Line manager.
+     * @param int $userid Person.
+     * @return bool
+     * @since local_ltqteamview 0.1.1
+     */
+    public static function can_view_member(int $managerid, int $userid): bool {
+        $context = \context_user::instance($userid, IGNORE_MISSING);
+        return $context && has_capability('local/ltqteamview:viewmember', $context, $managerid);
+    }
+
+    /**
+     * Members of the team of a line manager as the team view shows them: members_of() limited to persons in whose
+     * user context the manager holds viewmember (QA-K0.1.1-001). local_ltqcompliance delegates to this method, so
+     * that both plugins agree on who is visible.
+     *
+     * @param int $managerid Line manager.
+     * @return int[]
+     * @since local_ltqteamview 0.1.1
+     */
+    public static function visible_members_of(int $managerid): array {
+        return array_values(array_filter(
+            self::members_of($managerid),
+            fn(int $id) => self::can_view_member($managerid, $id)
+        ));
+    }
+
+    /**
+     * Line managers of a person who may see the person in the team view: managers_of() limited to holders of
+     * viewmember in the user context of the person (QA-K0.1.1-001).
+     *
+     * @param int $userid Person.
+     * @return int[]
+     * @since local_ltqteamview 0.1.1
+     */
+    public static function visible_managers_of(int $userid): array {
+        return array_values(array_filter(
+            self::managers_of($userid),
+            fn(int $id) => self::can_view_member($id, $userid)
+        ));
+    }
+
+    /**
      * Value of the profile field of a person, trimmed.
      *
      * @param int $userid Person.

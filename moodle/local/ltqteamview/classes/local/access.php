@@ -94,7 +94,6 @@ final class access {
      * @return bool
      */
     public static function can_view_member(int $managerid, int $userid): bool {
-        $context = \context_user::instance($userid, IGNORE_MISSING);
-        return $context && has_capability('local/ltqteamview:viewmember', $context, $managerid);
+        return \local_ltqteamview\api\relations::can_view_member($managerid, $userid);
     }
 }

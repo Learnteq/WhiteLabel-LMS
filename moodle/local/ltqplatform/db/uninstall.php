@@ -24,7 +24,8 @@
 
 /**
  * Remove what the core does not remove on its own: reservations at the capacity planner for exams that are not over,
- * flags and approvals in the control console and the preferences of the persons (closed banners, read notices).
+ * flags in the control console (from local_ltqconsole 0.1.1 on its approvals stay closed as evidence, OP-7.Z18) and
+ * the preferences of the persons (closed banners, read notices).
  *
  * The cancellation at the planner is tried for at most 20 reservations and stops at the first failure; it never
  * prevents the uninstallation. Reservations left over expire at the planner after the exam (README, section Bekannte Grenzen).

@@ -1,5 +1,22 @@
 # Änderungen local_ltqconsole
 
+## 0.1.1 (unveröffentlicht)
+
+Version 2026122003, Inkrement 20 der Phase 7 (OP-7.Z18, QA-TV0.1.0-010, Review A S-09). Ohne Datenbankänderung und ohne Upgrade-Schritt; neue geplante Aufgabe `pseudonymise_approvals` (wird beim Update registriert).
+
+### Geändert
+
+- `lifecycle::purge()` löscht bei der Deinstallation eines Plugins nur noch dessen Flags. Die Freigaben in `local_ltqconsole_approval` bleiben als Nachweis (Muster P5, `docs/phase-5/05-open-source-security-privacy.md` Abschnitt 9.1), wie bisher schon bei `purge_context()`; noch gültige Freigaben erhalten als `revokedat` den Zeitpunkt der Deinstallation, damit eine erneute Installation eine neue Freigabe braucht. Rückgabe: Zahl der entfernten Flags und geschlossenen Freigaben. Jede geschlossene Freigabe hält die Person, die deinstalliert (`usermodified`, 0 ohne Sitzung), und löst `approval_revoked` mit `other.reason` = `uninstall` aus, im Kontext der Freigabe bzw. im Systemkontext, wenn dieser gelöscht ist; Flags und Freigaben in einer Transaktion (QA-C0.1.1-001).
+- Ereignis `approval_revoked`: optionales Feld `reason` (nur `uninstall`) in Validierung, JSON Schema und Beschreibung. `local_ltqaudit` übernimmt aus `other` weiterhin nur `feature`; das Standardprotokoll des Kerns enthält `reason`.
+- Neue geplante Aufgabe `\local_ltqconsole\task\pseudonymise_approvals` (täglich, 2 Uhr) und `lifecycle::pseudonymise_revoked(int $now)`: Freigaben, deren Widerruf drei Jahre zurückliegt, verlieren den Bezug zur Person (`usermodified` = 0); Rechtsgrundlage, Dokumentverweis, Funktion der verantwortlichen Stelle, Daten und Umfang bleiben (Muster P5, Frist aus `docs/phase-5/05-open-source-security-privacy.md` Abschnitt 9.3, QA-C0.1.1-002). Bestätigung der Frist offen (OP-7.N20-01).
+- Privacy Provider: Beschreibung um P5 mit Frist ergänzt; Sprachstrings `privacy:metadata:approval`, `privacy:metadata:approval:revokedat` und `privacy:metadata:approval:usermodified` nennen den Verbleib nach der Deinstallation, die Pseudonymisierung nach drei Jahren und die deinstallierende Person; neue Sprachstrings `task:pseudonymiseapprovals` und `task:pseudonymiseapprovals:result`. Export und Pseudonymisierung (`usermodified` = 0) gelten für diese Freigaben unverändert.
+- Abhängige Plugins: Keine Anpassung der Versionsabhängigkeiten (2026113001) nötig, weil sich die Signatur nicht ändert und kein Plugin die gelöschten Freigaben voraussetzt. Die Tests von `local_ltqcompliance` und `local_ltqteamview`, die das Löschen geprüft haben, prüfen jetzt nur, dass keine Freigabe gültig bleibt.
+
+### Tests
+
+- PHPUnit: `lifecycle_test::test_purge_removes_flags_and_keeps_approvals_of_component` (ersetzt den Test des Löschens; Umfang und Dokumentverweis bleiben, `usermodified` ist die deinstallierende Person, genau ein Ereignis `approval_revoked` mit `reason` = `uninstall`, widerrufene Freigaben behalten Datum und Bearbeiter, Freigaben anderer Komponenten bleiben unberührt, zweiter Lauf ohne Wirkung und ohne Ereignis), `lifecycle_test::test_pseudonymise_revoked_after_retention` (feste Testzeit, Grenze genau drei Jahre, Aufgabe registriert), `events_test::test_revocation_reason`, `privacy/provider_test::test_approvals_after_purge` (Export an die deinstallierende Person mit Widerrufsdatum, Pseudonymisierung).
+- Weitere Plugins: Kommentar in `local_ltqplatform/db/uninstall.php` angeglichen (QA-C0.1.1-003), ohne Versionsänderung.
+
 ## 0.1.0 (2026-11-30, Alpha)
 
 ### Korrekturen aus der QA-Runde 1 (Version 2026113001)

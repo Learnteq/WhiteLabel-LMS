@@ -222,6 +222,87 @@ final class status_test extends teamview_testcase {
     }
 
     /**
+     * Several rules of local_ltqcompliance in one course: the most urgent state is shown, then the earlier deadline
+     * (local_ltqteamview 0.1.1).
+     */
+    public function test_most_urgent_rule_wins(): void {
+        $user = $this->getDataGenerator()->create_user();
+        [$course] = $this->create_course_with_activity(['fullname' => 'Two rules']);
+        [$second] = $this->create_course_with_activity(['fullname' => 'Two deadlines']);
+        compat::override_for_testing(['complianceassignments' => [
+            ['userid' => (int) $user->id, 'courseid' => (int) $course->id, 'status' => 'completed', 'timedue' => 0],
+            ['userid' => (int) $user->id, 'courseid' => (int) $course->id, 'status' => 'assigned',
+                'timedue' => self::START - 1],
+            ['userid' => (int) $user->id, 'courseid' => (int) $course->id, 'status' => 'inprogress',
+                'timedue' => self::START + DAYSECS],
+            ['userid' => (int) $user->id, 'courseid' => (int) $second->id, 'status' => 'assigned', 'timedue' => 0],
+            ['userid' => (int) $user->id, 'courseid' => (int) $second->id, 'status' => 'assigned',
+                'timedue' => self::START + 2 * DAYSECS],
+            ['userid' => (int) $user->id, 'courseid' => (int) $second->id, 'status' => 'assigned',
+                'timedue' => self::START + 5 * DAYSECS],
+        ]]);
+        $courses = status::courses([(int) $user->id], self::START)[(int) $user->id];
+        $states = [];
+        foreach ($courses as $item) {
+            $states[$item['coursename']] = [$item['status'], $item['timedue']];
+        }
+        ksort($states);
+        $this->assertSame([
+            'Two deadlines' => ['assigned', self::START + 2 * DAYSECS],
+            'Two rules' => ['overdue', self::START - 1],
+        ], $states);
+    }
+
+    /**
+     * Integration with the installed local_ltqcompliance 0.1.1: mandatory trainings come with state and deadline
+     * from api::get_team_assignments() (OP-7.Z02). Skipped where local_ltqcompliance or the method is missing
+     * (feature detection, MariaDB entries of the CI).
+     */
+    public function test_compliance_assignments_from_installed_plugin(): void {
+        global $DB;
+        $api = '\\local_ltqcompliance\\api';
+        if (!compat::component_installed(compat::COMPLIANCE) || !method_exists($api, 'get_team_assignments')) {
+            $this->markTestSkipped('local_ltqcompliance 0.1.1 is not installed.');
+        }
+        $this->enable(compat::FEATURE);
+        [$manager, [$member]] = $this->create_team(1);
+        [$course] = $this->create_course_with_activity(['fullname' => 'Hazardous substances']);
+        $DB->insert_record('local_ltqcompliance_asg', (object) ['ruleid' => 1, 'userid' => $member->id,
+            'courseid' => $course->id, 'cycle' => 1, 'status' => 'assigned', 'timeassigned' => self::START - 10 * DAYSECS,
+            'timedue' => self::START - DAYSECS, 'timemodified' => self::START]);
+        $DB->insert_record('local_ltqcompliance_asg', (object) ['ruleid' => 2, 'userid' => $member->id,
+            'courseid' => $course->id, 'cycle' => 1, 'status' => 'withdrawn', 'timeassigned' => self::START - 10 * DAYSECS,
+            'timedue' => self::START - 5 * DAYSECS, 'timemodified' => self::START]);
+
+        $rows = compat::compliance_assignments([(int) $member->id], self::START);
+        $this->assertSame([['userid' => (int) $member->id, 'courseid' => (int) $course->id, 'status' => 'overdue',
+            'timedue' => self::START - DAYSECS]], $rows);
+        $team = status::team((int) $manager->id, self::START);
+        $expected = [['courseid' => (int) $course->id, 'coursename' => 'Hazardous substances',
+            'origin' => status::ORIGIN_COMPLIANCE, 'status' => status::OVERDUE, 'timedue' => self::START - DAYSECS]];
+        $this->assertSame($expected, $team['members'][0]['courses']);
+
+        // Expired evidence is due again, not a completed enrolment (QA-K0.1.1-005).
+        [$second] = $this->create_course_with_activity(['fullname' => 'First aid']);
+        $DB->insert_record('local_ltqcompliance_asg', (object) ['ruleid' => 3, 'userid' => $member->id,
+            'courseid' => $second->id, 'cycle' => 1, 'status' => 'expired', 'timeassigned' => self::START - 400 * DAYSECS,
+            'timedue' => self::START - 380 * DAYSECS, 'timecompleted' => self::START - 390 * DAYSECS,
+            'timeexpires' => self::START - 2 * DAYSECS, 'timemodified' => self::START]);
+        $states = [];
+        foreach (status::team((int) $manager->id, self::START)['members'][0]['courses'] as $item) {
+            $states[$item['coursename']] = [$item['origin'], $item['status'], $item['timedue']];
+        }
+        $this->assertSame([status::ORIGIN_COMPLIANCE, status::OVERDUE, self::START - 2 * DAYSECS], $states['First aid']);
+
+        // Source of line managers of local_ltqcompliance: none of its own, then delegated to this plugin
+        // (QA-K0.1.1-010).
+        set_config('managersource', '', compat::COMPLIANCE);
+        $this->assertSame('', compat::compliance_source());
+        $this->enable(compat::FEATURE_RELATIONS);
+        $this->assertSame('teamview', compat::compliance_source());
+    }
+
+    /**
      * A person outside the team is no visible member and the denied access is logged (US-E10-003 AK2). A role
      * without viewmember opens no member.
      */

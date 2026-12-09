@@ -1,5 +1,18 @@
 # Änderungen theme_ltq
 
+## 0.3.1 (unveröffentlicht)
+
+Version 2026122002, Inkrement 20 der Phase 7 (OP-7.Z17). `requires` und `supported` unverändert, keine Datenbankänderung.
+
+### Korrekturen
+
+- Dateiauswahl in Formularen: Der Name der gewählten Datei (`.filepicker-container > a` aus `core_renderer::render_file_picker()`, `.filepicker-filename > a` aus `lib/form/filepicker.js`) ist in hellem und dunklem Modus unterstrichen (`scss/ltq/_base.scss`, axe 4.10.3 `link-in-text-block`, WCAG 2.2 Erfolgskriterium 1.4.1). Ersetzt die Umgehung in `local_ltqteamview/styles.css`, die mit `local_ltqteamview` 0.1.1 entfällt.
+- README: Stand auf 0.3.1 gesetzt (stand noch auf 0.2.0), Abschnitt „Dateiauswahl in Formularen“ mit Quellen.
+
+### Tests
+
+- PHPUnit: `tests/local/filepicker_styles_test.php` (2 Tests: Regel im Partial `base` für alle Zweige, kompiliertes CSS des laufenden Zweigs).
+
 ## 0.3.0 (2026-12-03, Alpha)
 
 Inkrement 16: Theme-Overrides der Phase 2, Paket 2 (08 Schritt 3b): `neu:theme_bewertungsansicht` (2a), `neu:theme_abgabestatus` (2b, Entscheidung zu OP-7.T12), `neu:theme_kurseditor` (2c), `neu:theme_wl_darstellungsmenue` (2d), Rest `neu:theme_overrides_kurs_dashboard` (2e) und Theme-Anteil von Rest `neu:theme_responsive` (2f), zusammen 35 PT.

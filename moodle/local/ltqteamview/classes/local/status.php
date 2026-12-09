@@ -24,11 +24,12 @@ use local_ltqteamview\api\relations;
  * A training is a duty training when it is a current mandatory training of local_ltqcompliance (through its public
  * interface, weak dependency) or when the person is enrolled by the education management: an active enrolment through
  * a method of the setting dutyenrolmethods (default manual and cohort; self enrolment, guest access and fee are never
- * duty). Only courses with completion tracking count, only enrolments that have started, and only persons whose
- * completion the course tracks: a role with moodle/course:isincompletionreports in the course context, as the core
- * does (completion_info::is_tracked_user(), public/lib/completionlib.php); a person enrolled as teacher is not shown
- * (QA-TV0.1.0-005). A course that is both appears once, as mandatory training. Nothing else is read: no grades,
- * attempts, access times or last logins.
+ * duty). Mandatory trainings come from api::get_team_assignments() of local_ltqcompliance 0.1.1 with state and
+ * deadline; with several rules in one course the most urgent one is shown. Only courses with completion tracking
+ * count, only enrolments that have started, and only persons whose completion the course tracks: a role with
+ * moodle/course:isincompletionreports in the course context, as the core does (completion_info::is_tracked_user(),
+ * public/lib/completionlib.php); a person enrolled as teacher is not shown (QA-TV0.1.0-005). A course that is both
+ * appears once, as mandatory training. Nothing else is read: no grades, attempts, access times or last logins.
  *
  * @package    local_ltqteamview
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -110,6 +111,27 @@ final class status {
     }
 
     /**
+     * Whether a state with deadline is more urgent than another: overdue before open, in progress and completed, then
+     * the earlier deadline (0 means none and comes last).
+     *
+     * @param string $status State.
+     * @param int $timedue Deadline.
+     * @param string $otherstatus Other state.
+     * @param int $othertimedue Other deadline.
+     * @return bool
+     */
+    private static function more_urgent(string $status, int $timedue, string $otherstatus, int $othertimedue): bool {
+        $rank = array_search($status, self::STATUSES, true);
+        $otherrank = array_search($otherstatus, self::STATUSES, true);
+        if ($rank !== $otherrank) {
+            return $rank < $otherrank;
+        }
+        $due = $timedue > 0 ? $timedue : PHP_INT_MAX;
+        $otherdue = $othertimedue > 0 ? $othertimedue : PHP_INT_MAX;
+        return $due < $otherdue;
+    }
+
+    /**
      * Duty trainings of persons with origin, state and deadline.
      *
      * @param int[] $userids Persons.
@@ -130,6 +152,11 @@ final class status {
             $status = $row['status'];
             if (in_array($status, [self::ASSIGNED, self::INPROGRESS], true) && $row['timedue'] > 0 && $row['timedue'] < $now) {
                 $status = self::OVERDUE;
+            }
+            $current = $items[$row['userid']][$row['courseid']] ?? null;
+            if ($current !== null && !self::more_urgent($status, $row['timedue'], $current['status'], $current['timedue'])) {
+                // Several rules in one course: the most urgent one is shown.
+                continue;
             }
             $items[$row['userid']][$row['courseid']] = [
                 'courseid' => $row['courseid'],
@@ -231,10 +258,7 @@ final class status {
         $fields = compat::visible_fields();
         $showstate = in_array(compat::FIELD_STATE, $fields, true);
         $showdue = in_array(compat::FIELD_DUE, $fields, true);
-        $memberids = array_values(array_filter(
-            relations::members_of($managerid),
-            fn(int $id) => access::can_view_member($managerid, $id)
-        ));
+        $memberids = relations::visible_members_of($managerid);
         $users = [];
         if ($memberids) {
             [$in, $params] = $DB->get_in_or_equal($memberids, SQL_PARAMS_NAMED);

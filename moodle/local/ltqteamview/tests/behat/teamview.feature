@@ -90,3 +90,17 @@ Feature: Team view for line managers
     When I log in as "manager1"
     And I am on the "local_ltqteamview > Team" page
     Then I should see "Remind the team of mandatory trainings (team compliance)" in the "region-main" "region"
+
+  Scenario: With the team view in effect the entry of the team compliance is hidden and its page stays reachable
+    Given the ltq teamview feature "relations" is switched on with fields ""
+    And the ltq teamview compliance team is approved and switched on
+    And I log in as "manager1"
+    And "Team compliance" "link" should exist in the ".primary-navigation" "css_element"
+    And I log out
+    And the ltq teamview feature "team view" is switched on with fields "completionstate, duedate"
+    When I log in as "manager1"
+    Then "My team" "link" should exist in the ".primary-navigation" "css_element"
+    And "Team compliance" "link" should not exist in the ".primary-navigation" "css_element"
+    And I am on the "local_ltqteamview > Team" page
+    And I click on "Remind the team of mandatory trainings (team compliance)" "link" in the "region-main" "region"
+    And I should see "Your team has no mandatory trainings." in the "region-main" "region"

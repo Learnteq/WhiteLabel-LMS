@@ -30,7 +30,14 @@ use core_privacy\local\request\writer;
  * Flags and approvals are configuration and evidence. On a deletion request the
  * reference to the person (usermodified) is set to 0, the records themselves stay.
  * The field responsible of an approval holds the function of the responsible body,
- * not a person, and is kept as evidence (ADR-0007).
+ * not a person, and is kept as evidence (ADR-0007). Approvals follow pattern P5
+ * (docs/phase-5/05-open-source-security-privacy.md section 9.1): they also stay after
+ * the uninstallation of the plugin that declared the feature (lifecycle::purge(),
+ * OP-7.Z18) and are exported and pseudonymised like all others. Retention (05,
+ * section 9.3): until the revocation plus three years; then the scheduled task
+ * pseudonymise_approvals sets usermodified to 0 (QA-C0.1.1-002). Purpose:
+ * accountability for the approval (Art. 5 (2) GDPR); period and legal basis are to
+ * be confirmed by data protection (OP-7.N20-01).
  *
  * @package    local_ltqconsole
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
