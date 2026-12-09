@@ -36,6 +36,41 @@ Optionale Variablen werden vor `bash` gesetzt, zum Beispiel `ssh -t root@<IP> "L
 | `LTQ_REF` | `main` | Branch oder Tag der Suite |
 | `LTQ_REPO` | `git@github.com:Learnteq/WhiteLabel-LMS.git` | Git-URL des Repositorys |
 | `LTQ_TLS` | `1` | `0` nur für Versuche ohne Zertifikat (dann nur HTTP) |
+| `LTQ_PROXY_LISTEN` | leer | Adresse:Port, auf der nginx hinter einem vorhandenen Reverse Proxy lauscht, zum Beispiel `172.31.250.128:8088` |
+| `LTQ_PROXY_FROM` | leer | Netz des Reverse Proxys (Pflicht mit `LTQ_PROXY_LISTEN`), zum Beispiel `172.31.250.0/24` |
+
+### Betrieb hinter einem vorhandenen Reverse Proxy
+
+Belegt schon ein anderer Dienst die Ports 80 und 443 (auf dev-4gb-hel1-2 der Caddy-Edge von Projektrack), setzt man `LTQ_PROXY_LISTEN` und `LTQ_PROXY_FROM`. Dann gilt:
+
+- nginx lauscht nur auf der angegebenen Adresse, certbot wird nicht verwendet. TLS und Zertifikat übernimmt der Proxy.
+- ufw erlaubt den Port nur aus `LTQ_PROXY_FROM`.
+- Moodle erhält `$CFG->sslproxy = true`, liest die Besucher-IP aus `X-Forwarded-For` (`getremoteaddrconf`) und vertraut dabei nur dem Proxy-Netz (`reverseproxyignore`).
+- nginx sendet HSTS, weil Besucher die Seite nur über HTTPS erreichen.
+
+Beispiel für Caddy, eine Datei im eingebundenen Verzeichnis `sites/`:
+
+```
+http://lms-test.learnteq.de {
+	header -Server
+	redir https://{host}{uri} 308
+}
+
+lms-test.learnteq.de {
+	header -Server
+	request_body {
+		max_size 256MB
+	}
+	reverse_proxy 172.31.250.128:8088 {
+		header_up -X-Forwarded-Port
+		header_up -X-Forwarded-Prefix
+	}
+}
+```
+
+Vor dem Neustart die Konfiguration prüfen (`caddy validate`). Ist die Admin-Schnittstelle abgeschaltet (`admin off`), braucht es einen Neustart des Containers; die anderen Seiten hinter dem Proxy sind dabei einige Sekunden nicht erreichbar.
+
+Der DNS-Eintrag muss bei dem Anbieter angelegt werden, dessen Nameserver für die Domain eingetragen sind (`dig +short NS <domain>`). Ein Eintrag in einer anderen Verwaltungsoberfläche wird nicht wirksam.
 
 ## Deploy Key eintragen (nur lesen)
 

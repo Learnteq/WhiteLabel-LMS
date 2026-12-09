@@ -625,6 +625,8 @@ server {
     server_name $LTQ_DOMAIN;
     set_real_ip_from $LTQ_PROXY_FROM;
     real_ip_header X-Forwarded-For;
+    # Der Proxy spricht mit Besuchern nur HTTPS (sslproxy), daher auch hier HSTS.
+    add_header Strict-Transport-Security "max-age=31536000" always;
     include snippets/ltq-moodle.conf;
 }
 EOF
