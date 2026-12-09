@@ -35,12 +35,14 @@ Nicht anwendbar (Inkrement, kein Release-Kandidat).
 | QA-TH0.4.0-001 | Barrierefreiheit | hoch | `_surfaces.scss`, Kursindex | Dunkler Modus: aktueller Eintrag im Kursindex mit dunkler Schrift auf der dunklen Auswahlfläche, weil die Regel mit `#course-index` aus `_boost-dark.scss` die Textfarbe der früheren Primärfläche setzt; axe fand es nicht, weil keine Aktivitätsseite im Lauf war | behoben | Regel mit `#course-index` und Überschriftenfarbe; `test_contrast_fixes_compiled`; Aktivitätsseiten in den axe-Lauf aufgenommen | grün |
 | QA-TH0.4.0-002 | Barrierefreiheit | mittel | `_surfaces.scss`, Editor | Dunkler Modus: Link „Build with TinyMCE“ auf der hellen Haut des Editors mit 1,69:1 (bestand schon vor 0.4.0); erster Versuch zu wenig spezifisch gegen die Linkfarbe aus `_boost-dark.scss` | behoben | Regel mit denselben Ausschlüssen wie `_boost-dark.scss`, neutral 700; `test_contrast_fixes_compiled` | grün |
 | QA-TH0.4.0-003 | Statische Prüfung | niedrig | `_surfaces.scss` | Stylelint: 6 Fehler (Zeilenumbruch nach Doppelpunkt in mehrzeiligen Werten) und 12 Warnungen (Zeilenlänge der Verläufe) | behoben | Verläufe über Custom Properties je Variante, mehrzeilige Werte umgebrochen | grün |
+| QA-TH0.4.0-005 | Statische Prüfung | niedrig | `_surfaces.scss`, erzwungene Farben | CI (Stylelint mit csstree des Zweigs 5.1): Systemfarbe `CanvasText` in `border` als ungültig gemeldet, lokal mit der Konfiguration von 5.2 nicht | behoben | `currentcolor`, im Modus erzwungener Farben ebenfalls die Textfarbe des Systems | CI |
 | QA-TH0.4.0-004 | Barrierefreiheit | niedrig | Kern (TinyMCE in `editor_tiny`) | Profilseite: Ziehgriff der Statusleiste ohne `aria-valuenow`, Wortzähler ohne zugänglichen Namen, iframe ohne `title`; Auszeichnung des Kerns, nicht des Themes, auch mit Boost | offen, an den Kern zu melden | keiner im Theme (Clean Core) | entfällt |
 
 ## 5 Runden
 
 - Runde 1 (2026-12-09): Erstlauf mit Bildschirmfotos, axe und Stylelint; Befunde 001 bis 004.
 - Nachtest (2026-12-09): nach den Patches für 001 bis 003, alle Kennzahlen aus Abschnitt 1.
+- CI-Runde (2026-12-09): Befund 005 im Job 5.1, behoben.
 
 ## 6 Risikoakzeptanzen
 
