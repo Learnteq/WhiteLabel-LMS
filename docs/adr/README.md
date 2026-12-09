@@ -33,3 +33,4 @@ Format: Kontext, Entscheidung, Alternativen, Konsequenzen, Status. Nummerierung 
 | [0027](0027-pflicht-testtor-vor-produktion.md) | Pflicht-Testtor vor jeder Produktionsfreigabe | angenommen | 5 |
 | [0028](0028-qa-berichte-und-patchzyklus.md) | QA-Bericht je Release und verbindlicher Reparatur- und Patchzyklus | angenommen | 5 |
 | [0029](0029-versionsmatrix-ohne-5-0-und-matrix-rueckfallweg.md) | Versionsmatrix ohne Moodle 5.0 und Rückfallweg für Matrix | angenommen | 5 |
+| [0030](0030-visuelle-richtung-theme.md) | Visuelle Richtung des Themes „Premium-SaaS-Standard“ | angenommen (Entscheidungen Auftraggeber 2026-12-09) | 7 |

@@ -2,7 +2,7 @@
 
 Boost-Child-Theme der Plugin-Suite. Es bringt die Design-Tokens des Design-Systems als CSS Custom Properties in Moodle, verbindet sie mit Bootstrap und dem Moodle Design System, prüft die Markenfarbe auf Kontrast, liefert hellen und dunklen Modus nach US-E12-003 und ersetzt nur wenige, dokumentierte Kern-Templates (ADR-0014).
 
-Stand: Version 0.3.1 (2026122002, Inkrement 20 der Phase 7, Korrektur zu 0.3.0), Reifegrad Alpha.
+Stand: Version 0.4.0 (2026122100, Inkrement 21 der Phase 7, Überarbeitung der Oberfläche nach ADR-0030), Reifegrad Alpha.
 
 ## Voraussetzungen und Installation
 
@@ -42,7 +42,7 @@ theme/ltq/
   cli/build_tokens.php                übernimmt die Design-Tokens und erzeugt scss/ltq/_tokens.scss und _bridge-mds.scss
   cli/record_template_contracts.php   hält die Kontextvariablen der Kern-Templates je Zweig fest
   tokens/ltq.tokens.json              Kopie der Design-Tokens (DTCG), Quelle der Generierung
-  scss/ltq/                           Tokens (generiert), Brücken, Basis, Boost-Bindung, Komponenten, Bewegung
+  scss/ltq/                           Tokens (generiert), Brücken, Basis, Boost-Bindung, Komponenten, Flächen, Bewegung
   js/colourmode-boot.js               externes Startskript für „Systemeinstellung folgen“
   amd/src/colourmode.js               Umschalter in der Kopfleiste
   amd/src/navigation.js               Sprunglink auf die Hauptüberschrift, Escape schließt das Mobilmenü
@@ -217,6 +217,16 @@ Der Name der gewählten Datei im Dateiauswahlfeld ist ein Link im Fließtext. De
 
 Quellen: W3C, „Understanding Success Criterion 1.4.1: Use of Color“, https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html; Deque, „Links must be distinguishable without relying on color“ (axe-Regel `link-in-text-block`), https://dequeuniversity.com/rules/axe/4.10/link-in-text-block.
 
+## Oberfläche (0.4.0)
+
+Die Richtung ist in [ADR-0030](../../../docs/adr/0030-visuelle-richtung-theme.md) festgehalten: „Premium-SaaS-Standard“, also neutral, präzise, mit feiner Tiefe und ruhiger Bewegung, für Kaufentscheider in der Vorführung und für Lernende im Alltag gleichermaßen. Umgesetzt im Partial `scss/ltq/_surfaces.scss`, das nach `course` und vor `assign`, `responsive` und `motion` kompiliert wird.
+
+- Fläche: eine Arbeitsfläche (`--ltq-canvas`) für Seite und Kopfleiste, eine Seitenleiste (`--ltq-rail`) für Kursindex und Schubladen; Karten, Blöcke, Abschnitte und Listen mit Haarlinie und weicher Tiefe (`--ltq-surface-shadow`) statt Rahmen. Blöcke im Inhaltsbereich und in der Kursübersicht sind transparent, damit keine Box in einer Box steht.
+- Schrift: Skala h1 bis h4 je eine Stufe kleiner als in 0.3, engere Laufweite für Überschriften, tabellarische Ziffern. Die Schriftwahl selbst bleibt bei den Einstellungen und der persönlichen Darstellung (Atkinson Hyperlegible); das Partial setzt keine Schriftfamilie.
+- Kursbilder: Der Kern erzeugt ohne hochgeladenes Bild ein Muster als SVG-Daten-URI im Inline-Stil. Nur diese Muster ersetzt das Theme durch ein Feld aus der Markenfarbe des Mandanten (Primär- und Akzentskala, drei Varianten im Wechsel); hochgeladene Bilder bleiben. Dafür ist `!important` nötig, weil der Kern das Muster im `style`-Attribut setzt.
+- Bedienelemente: Schaltflächen, Formularfelder mit Fokusring (3 px, Primär 500 mit 22 %), Aufklappmenüs, Reiter, Fortschrittsbalken und Tabellen sind an die Tokens gebunden; Zielgrößen und Fokusreihenfolge des Kerns bleiben.
+- Barrierefreiheit: Farben nur aus Tokens (Test `surfaces_styles_test`), Kontraste in beiden Modi mit axe geprüft, im Modus erzwungener Farben kehren die Rahmen zurück. Bewegung (Anheben der Kurskarten um 1 px) folgt der Einstellung „Bewegung reduzieren“ über `_motion.scss`.
+
 ## Schriften
 
 Inter Variable (latin 47 KB, latin-ext 83 KB nur bei Bedarf über `unicode-range`) und Atkinson Hyperlegible 400 und 700, alle SIL OFL 1.1, lokal unter `fonts/` mit Lizenztexten und `thirdpartylibs.xml`. Es gibt keine externen Schrift-Hosts. Eingebunden werden sie über `[[font:theme|datei]]`, also über `theme/font.php`.
@@ -238,7 +248,7 @@ Messmethode: CSS als Differenz der mit gzip -9 gepackten, vom Theme kompilierten
 
 | Asset | gemessen | Budget |
 |---|---|---|
-| Theme-CSS zusätzlich zu Boost | 16,8 KB gzip (0.2.0: 13,8 KB) | 60 KB |
+| Theme-CSS zusätzlich zu Boost | 16,8 KB gzip (0.2.0: 13,8 KB); 0.4.0 auf 5.2: 22,6 KB gzip, davon 2,4 KB für `_surfaces.scss` | 60 KB |
 | Markenschicht | 0,5 KB gzip | 4 KB |
 | Theme-JavaScript initial (Startskript, Umschalter, Navigation, Tabellenbereiche, Darstellung) | 8,3 KB gzip (0.2.0: 5,9 KB) | 40 KB |
 | Modul `course_header` (nur Kursseite mit Kurs-Header) | 1,2 KB gzip | in den 40 KB |
