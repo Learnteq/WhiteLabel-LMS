@@ -15,6 +15,10 @@
 #   LTQ_REF      Branch oder Tag des Repositorys (Standard: main)
 #   LTQ_REPO     Git-URL des Repositorys (Standard: git@github.com:Learnteq/WhiteLabel-LMS.git)
 #   LTQ_TLS      1 = Zertifikat von Let's Encrypt holen (Standard), 0 = nur HTTP (nicht empfohlen)
+#   LTQ_PROXY_LISTEN  Adresse:Port, auf der nginx ohne TLS hinter einem vorhandenen Reverse Proxy lauscht,
+#                zum Beispiel 172.31.250.128:8088 (Gateway des Docker-Netzes des Proxys). Dann holt der Proxy
+#                das Zertifikat; certbot und die Ports 80/443 bleiben unberührt (Standard: leer = eigener nginx auf 80/443)
+#   LTQ_PROXY_FROM    Netz des Reverse Proxys, nur von dort ist der Port erreichbar, zum Beispiel 172.31.250.0/24
 #   LTQ_WAIT_KEY Sekunden, die ein Lauf ohne Terminal auf den Deploy Key wartet (Standard 0 = sofort abbrechen)
 #
 # Daten: nur Testdaten ohne Personenbezug (docs/phase-7/pilot-hosting.md, Abschnitt 2).
@@ -34,6 +38,8 @@ umask 022
 LTQ_REPO="${LTQ_REPO:-git@github.com:Learnteq/WhiteLabel-LMS.git}"
 LTQ_REF="${LTQ_REF:-main}"
 LTQ_TLS="${LTQ_TLS:-1}"
+LTQ_PROXY_LISTEN="${LTQ_PROXY_LISTEN:-}"
+LTQ_PROXY_FROM="${LTQ_PROXY_FROM:-}"
 MOODLE_BRANCH="503"
 MOODLE_TAGS="v5.3.*"
 MOODLE_TGZ="https://download.moodle.org/download.php/direct/stable${MOODLE_BRANCH}/moodle-latest-${MOODLE_BRANCH}.tgz"
@@ -488,7 +494,7 @@ global \$CFG;
 \$CFG->routerconfigured = true;            // nginx leitet per try_files auf /r.php
 \$CFG->xsendfile = 'X-Accel-Redirect';
 \$CFG->xsendfilealiases = ['/dataroot/' => \$CFG->dataroot];
-\$CFG->sslproxy = false;
+\$CFG->sslproxy = $([ -n "$LTQ_PROXY_LISTEN" ] && echo true || echo false);        // TLS am Reverse Proxy
 \$CFG->preventexecpath = true;
 \$CFG->disableupdateautodeploy = true;
 
@@ -603,9 +609,26 @@ EOF
   chmod 644 /etc/nginx/snippets/ltq-php.conf /etc/nginx/snippets/ltq-moodle.conf
 }
 
-nginx_site() {   # 1 = mit TLS-Block
+nginx_site() {   # 1 = mit TLS-Block, proxy = hinter vorhandenem Reverse Proxy
   local site=/etc/nginx/sites-available/ltq
   {
+    if [ "$1" = proxy ]; then
+      cat <<EOF
+limit_req_zone \$binary_remote_addr zone=ltq_login:10m rate=20r/m;
+limit_req_status 429;
+
+# Hinter dem Reverse Proxy (TLS dort). Nur aus dessen Netz erreichbar: nginx lauscht nur auf der
+# Adresse im Docker-Netz des Proxys, ufw erlaubt den Port nur aus LTQ_PROXY_FROM. Kein allow/deny,
+# weil realip die Besucheradresse vor der Zugriffsprüfung einsetzt.
+server {
+    listen $LTQ_PROXY_LISTEN;
+    server_name $LTQ_DOMAIN;
+    set_real_ip_from $LTQ_PROXY_FROM;
+    real_ip_header X-Forwarded-For;
+    include snippets/ltq-moodle.conf;
+}
+EOF
+    else
     cat <<EOF
 limit_req_zone \$binary_remote_addr zone=ltq_login:10m rate=20r/m;
 limit_req_status 429;
@@ -653,12 +676,14 @@ EOF
 }
 EOF
     fi
+    fi
   } > "$site"
   chmod 644 "$site"
   ln -sf "$site" /etc/nginx/sites-enabled/ltq
   rm -f /etc/nginx/sites-enabled/default
   nginx -t -q
-  systemctl reload nginx
+  systemctl enable nginx >/dev/null 2>&1 || true
+  systemctl reload-or-restart nginx
 }
 
 # Die Konfiguration wird bei jedem Lauf vollständig geschrieben, der TLS-Block eingeschlossen.
@@ -667,6 +692,12 @@ nginx_config() {
   log "nginx für $LTQ_DOMAIN"
   install -d -m 755 "$ACME_ROOT"
   nginx_snippets
+  if [ -n "$LTQ_PROXY_LISTEN" ]; then
+    [ -n "$LTQ_PROXY_FROM" ] || die "LTQ_PROXY_FROM fehlt (Netz des Reverse Proxys)."
+    ufw allow from "$LTQ_PROXY_FROM" to any port "${LTQ_PROXY_LISTEN##*:}" proto tcp >/dev/null
+    nginx_site proxy
+    return 0
+  fi
   if [ "$LTQ_TLS" != 1 ]; then nginx_site 0; return 0; fi
   if [ ! -f "/etc/letsencrypt/live/$LTQ_DOMAIN/fullchain.pem" ]; then
     nginx_site 0
@@ -747,6 +778,10 @@ moodle_settings() {
   setcfg --name=passwordpolicy --set=1
   setcfg --name=debug --set=0
   setcfg --name=debugdisplay --set=0
+  if [ -n "$LTQ_PROXY_LISTEN" ]; then
+    setcfg --name=getremoteaddrconf --set=1     # X-Forwarded-For vom Proxy, HTTP_CLIENT_IP ignorieren
+    setcfg --name=reverseproxyignore --set="$LTQ_PROXY_FROM"
+  fi
   asweb "$CODE/admin/cli/purge_caches.php"
 }
 
