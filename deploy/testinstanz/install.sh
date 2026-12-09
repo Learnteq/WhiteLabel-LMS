@@ -15,6 +15,7 @@
 #   LTQ_REF      Branch oder Tag des Repositorys (Standard: main)
 #   LTQ_REPO     Git-URL des Repositorys (Standard: git@github.com:Learnteq/WhiteLabel-LMS.git)
 #   LTQ_TLS      1 = Zertifikat von Let's Encrypt holen (Standard), 0 = nur HTTP (nicht empfohlen)
+#   LTQ_WAIT_KEY Sekunden, die ein Lauf ohne Terminal auf den Deploy Key wartet (Standard 0 = sofort abbrechen)
 #
 # Daten: nur Testdaten ohne Personenbezug (docs/phase-7/pilot-hosting.md, Abschnitt 2).
 # Geheimnisse:
@@ -275,7 +276,13 @@ repo_access() {
     echo
     cat "$DEPLOY_KEY.pub"
     echo
-    if [ -t 0 ]; then read -r -p "Danach Enter drücken (Abbruch mit Strg+C) " _; else die "Deploy Key eintragen und Skript erneut starten."; fi
+    if [ -t 0 ]; then
+      read -r -p "Danach Enter drücken (Abbruch mit Strg+C) " _
+    elif [ "${LTQ_WAIT_KEY:-0}" -gt 0 ] && [ "$SECONDS" -lt "$LTQ_WAIT_KEY" ]; then
+      sleep 30   # unbeaufsichtigter Lauf (cloud-init): warten, bis der Deploy Key eingetragen ist
+    else
+      die "Deploy Key eintragen und Skript erneut starten."
+    fi
   done
 }
 
