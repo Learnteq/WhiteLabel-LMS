@@ -1,5 +1,30 @@
 # Änderungen theme_ltq
 
+## 0.4.0 (unveröffentlicht)
+
+Version 2026122100, Inkrement 21 der Phase 7: Überarbeitung der Oberfläche nach [ADR-0030](../../../docs/adr/0030-visuelle-richtung-theme.md) (Richtung „Premium-SaaS-Standard“). `requires` und `supported` unverändert, keine Datenbankänderung, keine neuen Einstellungen, keine Template-Änderung.
+
+### Geändert
+
+- Neues Partial `scss/ltq/_surfaces.scss` nach `course` und vor `assign`, `responsive` und `motion` (`classes/local/scss.php`). Es ändert nur das Aussehen; Navigation, Bedienelemente und Auszeichnung bleiben die von Moodle (Clean Core):
+  - eine ruhige Arbeitsfläche statt Grau auf Grau, Haarlinie mit weicher Tiefe statt Rahmen, ein Radius für alle Flächen, je Inhaltsgruppe eine Fläche (keine Box in der Box);
+  - ruhigere Schriftskala (h1 bis h4 je eine Stufe kleiner, engere Laufweite für Überschriften), tabellarische Ziffern, Auswahlfarbe und Textcursor aus den Tokens;
+  - Kopfleiste mit Navigation als ruhige Pillen, Kursindex als Seitenleiste, aktueller Eintrag auf der Auswahlfläche mit Überschriftenfarbe;
+  - Kurskarten mit leichtem Anheben beim Hover; die vom Kern erzeugten Muster (SVG als Daten-URI) werden durch ein Feld in der Markenfarbe des Mandanten ersetzt, in drei Varianten; hochgeladene Kursbilder bleiben;
+  - Fortschrittsbalken, Schaltflächen, Formularfelder mit Fokusring, Aufklappmenüs, Reiter der Sekundärnavigation, Abschnitte und Aktivitätszeilen der Kursseite, Tabellen (ruhiges Zebra, Kopfzeile in Sekundärtext);
+  - Login mit Verlauf aus der Markenfarbe im Panel, hell und dunkel;
+  - im Modus erzwungener Farben (Windows-Kontrastdesign) kehren die Rahmen zurück, wo sonst nur der Schatten die Kante trägt.
+- Farben ausschließlich aus Tokens, keine festen Werte; Mandantenfarbe, Atkinson Hyperlegible, Schriftgröße 125 und 150 %, Bewegung reduzieren, heller und dunkler Modus bleiben unverändert wirksam.
+
+### Korrekturen
+
+- Dunkler Modus: Der Link „Build with TinyMCE“ in der Statusleiste des Editors hatte auf der hell bleibenden Haut des Editors einen Kontrast von 1,69:1 (axe `color-contrast`, auch vor 0.4.0). Er nutzt jetzt den dunklen Text der Haut (neutral 700).
+- Dunkler Modus: Der aktuelle Eintrag im Kursindex behielt über die Regel mit `#course-index` aus `_boost-dark.scss` die Textfarbe der früheren Primärfläche; auf der neuen Auswahlfläche gilt die Überschriftenfarbe (gefunden in Runde 1 mit Bildschirmfotos).
+
+### Tests
+
+- PHPUnit: `tests/local/surfaces_styles_test.php` (6 Tests: Position des Partials mit und ohne Farbmodus des Kerns, Farben nur aus Tokens, `!important` nur gegen Inline-Stil und Utility-Klassen von Boost, Ersatz nur der erzeugten Muster, Kontrastkorrekturen im kompilierten CSS, Modus erzwungener Farben).
+
 ## 0.3.1 (unveröffentlicht)
 
 Version 2026122002, Inkrement 20 der Phase 7 (OP-7.Z17). `requires` und `supported` unverändert, keine Datenbankänderung.

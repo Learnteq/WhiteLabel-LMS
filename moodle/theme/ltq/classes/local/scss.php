@@ -55,7 +55,10 @@ final class scss {
         }
         return array_merge(
             $partials,
-            ['base', 'boost', 'status', 'components', 'course', 'assign', 'editor', 'appearance', 'responsive', 'motion']
+            [
+                'base', 'boost', 'status', 'components', 'course', 'surfaces',
+                'assign', 'editor', 'appearance', 'responsive', 'motion',
+            ]
         );
     }
 
