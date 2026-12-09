@@ -1,13 +1,13 @@
 # QA-Bericht theme_ltq 0.4.0
 
-- Release: `theme_ltq` 0.4.0 (Version 2026122100, MATURITY_ALPHA, `requires` 2025100600, `supported` [501, 503], Abhängigkeit `theme_boost`) · Art: Inkrement 21, Minor ohne Datenbankänderung, kein Release · Datum: 2026-12-09 · Stand: Runde 1 und Nachtest abgeschlossen; CI-Lauf ausstehend
+- Release: `theme_ltq` 0.4.0 (Version 2026122100, MATURITY_ALPHA, `requires` 2025100600, `supported` [501, 503], Abhängigkeit `theme_boost`) · Art: Inkrement 21, Minor ohne Datenbankänderung, kein Release · Datum: 2026-12-09 · Stand: gemergt mit PR 25 (2e4f65a, 2026-12-09)
 - Umfang: `moodle/theme/ltq`: neues Partial `scss/ltq/_surfaces.scss` (Überarbeitung der Oberfläche nach [ADR-0030](../../adr/0030-visuelle-richtung-theme.md)), Liste der Partials in `classes/local/scss.php`, Version, README und CHANGES, neuer Test `tests/local/surfaces_styles_test.php`; Quellen: [README `theme_ltq`](../../../moodle/theme/ltq/README.md), [QA-Bericht 0.3.1](theme_ltq-0.3.1-qa-bericht.md), WCAG 2.2, axe-core 4.10; Basis: `main` 0277ed4
 - Testumgebung: Moodle 5.2.6+ (MOODLE_502_STABLE), PHP 8.3, PostgreSQL 16, PHPUnit 11.5, Behat ohne JavaScript, phpcs moodle-extra, Stylelint 15 mit der Konfiguration von Moodle 5.2, Playwright mit Chromium und axe-core (WCAG 2.2 A und AA). Keine lokalen Läufe auf 5.1 und 5.3 (OP-7.Q05); diese prüft die CI.
 - Verantwortlich: Entwicklung (Runde 1 mit Nachtest), CI-Matrix
 
 ## 1 Zusammenfassung
 
-Freigabe: nein (Inkrement, kein Release). Merge-Bedingung: grüner CI-Lauf. Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 1 (QA-TH0.4.0-004, Kern). Offene Befunde aus 0.3.0 unverändert: QA-TH0.3.0-030 (Mustache-Lint T24, OP-7.W04), QA-TH0.3.0-018 (OP-7.W02).
+Freigabe: nein (Inkrement, kein Release). Gemergt nach CI-Lauf (siehe Abschnitt 5). Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 1 (QA-TH0.4.0-004, Kern). Offene Befunde aus 0.3.0 unverändert: QA-TH0.3.0-030 (Mustache-Lint T24, OP-7.W04), QA-TH0.3.0-018 (OP-7.W02).
 
 - Runde 1: Bildschirmfotos vorher und nachher in hell und dunkel bei 1280 und 390 Pixel (Login, Dashboard, Meine Kurse, Kursseite, Bewertungen, Profil, Einstellungen, Forum, Aufgabe, Test, Textseite, Kalender, Website-Administration, Nutzerliste, Kurseinstellungen, Teilnehmende, Einstellungen des Themes), dazu Atkinson Hyperlegible mit 150 % Schriftgröße. Vier Befunde, drei behoben.
 - Nachtest: PHPUnit `theme_ltq` 427 Tests, 3317 Assertions, 10 übersprungen (zweigabhängige Tests für 5.1 und 5.3); Behat ohne JavaScript 33 Szenarien, 359 Schritte; phpcs moodle-extra 0 Fehler, 0 Warnungen; Stylelint 0 Probleme; axe in hell und dunkel bei 1280 und 320 Pixel auf 11 Seiten: 0 Verstöße außer QA-TH0.4.0-004.
@@ -42,7 +42,7 @@ Nicht anwendbar (Inkrement, kein Release-Kandidat).
 
 - Runde 1 (2026-12-09): Erstlauf mit Bildschirmfotos, axe und Stylelint; Befunde 001 bis 004.
 - Nachtest (2026-12-09): nach den Patches für 001 bis 003, alle Kennzahlen aus Abschnitt 1.
-- CI-Runde (2026-12-09): Befund 005 im Job 5.1, behoben.
+- CI-Runde (2026-12-09): Befund 005 im Job 5.1, behoben. Nachlauf auf 3a52a17: 127 von 133 Prüfungen grün; die 6 roten Jobs von theme/ltq scheitern nur am Mustache-Lint von T24 (OP-7.W04); PHPUnit 427 Tests und Behat 66 Szenarien (mit axe) auf 5.1, 5.2 und 5.3 grün. Auf der Testinstanz eingespielt (Moodle 5.3.2+, Stand 2e4f65a, LTQ_ENDE 0).
 
 ## 6 Risikoakzeptanzen
 
