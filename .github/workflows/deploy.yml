@@ -1,0 +1,75 @@
+# Testinstanz lms-test.learnteq.de prüfen oder aktualisieren. Anleitung: DEPLOY.md.
+#
+# Start nur von Hand: Actions, "deploy", Run workflow, oder
+#   gh workflow run deploy.yml -R Learnteq/WhiteLabel-LMS -f aktion=pruefen -f ref=main
+#
+# Der Lauf meldet sich als Benutzer deploy-learnteq an. Dieser darf auf dem Server nur
+# "sudo deploy" ausführen und sieht nur Projekte von Learnteq. Den Code holt der Server
+# selbst, mit einem Deploy Key, der nur lesen darf. Keine fremden Actions.
+#
+# Benötigtes Secret: DEPLOY_SSH_KEY (privater Schlüssel des Benutzers deploy-learnteq).
+
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      aktion:
+        description: 'status und pruefen ändern nichts, ausliefern aktualisiert die Testinstanz'
+        required: true
+        type: choice
+        options: [pruefen, status, ausliefern]
+        default: pruefen
+      ref:
+        description: 'Branch oder Tag'
+        required: true
+        type: string
+        default: main
+
+permissions: {}
+
+concurrency:
+  group: deploy-ltq-test
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: ${{ inputs.aktion }} ${{ inputs.ref }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      AKTION: ${{ inputs.aktion }}
+      REF: ${{ inputs.ref }}
+    steps:
+      - name: Eingaben prüfen
+        run: |
+          [[ "${REF}" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]{0,99}$ && "${REF}" != *..* ]] || { echo "::error::Ungültiger Branch oder Tag"; exit 1; }
+          case "${AKTION}" in
+            pruefen) echo "BEFEHL=ltq-test ${REF} provjera" ;;
+            status) echo "BEFEHL=ltq-test status" ;;
+            ausliefern) echo "BEFEHL=ltq-test ${REF}" ;;
+            *) echo "::error::Unbekannte Aktion" >&2; exit 1 ;;
+          esac >> "${GITHUB_ENV}"
+
+      - name: SSH vorbereiten
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          [[ -n "${DEPLOY_SSH_KEY}" ]] || { echo "::error::Secret DEPLOY_SSH_KEY fehlt (siehe DEPLOY.md)"; exit 1; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "${DEPLOY_SSH_KEY}" | tr -d '\r' > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          echo '5.222.107.114 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG1810JydAOdYy6hQaJ0bBu7sgzZmZognJWWAhpP8nil' > ~/.ssh/known_hosts
+          printf 'Host server\n  HostName 5.222.107.114\n  User deploy-learnteq\n  IdentityFile ~/.ssh/deploy\n  IdentitiesOnly yes\n  StrictHostKeyChecking yes\n  ServerAliveInterval 30\n' > ~/.ssh/config
+
+      - name: Ausführen
+        # BEFEHL besteht nur aus oben geprüften Werten.
+        run: ssh server "sudo deploy ${BEFEHL}" < /dev/null
+
+      - name: Status
+        if: always() && inputs.aktion == 'ausliefern'
+        run: ssh server sudo deploy ltq-test status < /dev/null
+
+      - name: Schlüssel entfernen
+        if: always()
+        run: rm -f ~/.ssh/deploy
