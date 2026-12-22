@@ -50,7 +50,7 @@ if (!installed($component)) {
 $before = leftovers($component, $type, $name);
 
 // The CLI exits with 0 even if it refuses to uninstall, so the result is checked in the database.
-passthru(escapeshellarg(PHP_BINARY) . ' admin/cli/uninstall_plugins.php --run --plugins=' . escapeshellarg($component), $status);
+passthru(escapeshellarg(PHP_BINARY) . ' admin/cli/uninstall_plugins.php --run --plugins=' . escapeshellarg($component), $status); // nosemgrep: php.lang.security.exec-use.exec-use -- escaped, repo-only input.
 
 $after = leftovers($component, $type, $name);
 foreach ($after as $category => $count) {
