@@ -59,6 +59,18 @@ for row in "${rows[@]}"; do
   [[ $plugins == *" $plugin "* ]] || plugins+="$plugin "
 done
 
+# Ein Plugin ohne Zeile würde nie getestet, ohne dass ein Lauf scheitert. moodle/public ist ein Spiegel (OP-7.N20-02).
+missing=""
+while IFS= read -r file; do
+  plugin=${file#moodle/}
+  plugin=${plugin%/version.php}
+  [[ $plugin == public/* || $plugin == */tests/* || $plugins == *" $plugin "* ]] || missing+=" $plugin"
+done < <(git ls-files 'moodle/*/version.php')
+if [[ -n $missing ]]; then
+  echo "Plugins ohne Zeile in $MATRIX_FILE:$missing" >&2
+  exit 1
+fi
+
 scope=all
 changed=" "
 if [[ $EVENT == pull_request || $EVENT == merge_group || ( $EVENT == push && $REF != refs/tags/* ) ]]; then
