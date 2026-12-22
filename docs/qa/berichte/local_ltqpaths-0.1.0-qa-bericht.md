@@ -95,3 +95,9 @@ Keine Freigabe: Inkrement 26, kein Release. Der Branch ist nicht gemergt. Beding
 Statisch gegen den Code und den Moodle-Kern, ohne Ausführung; nicht jede Datei gelesen (Sprachdateien und Doku weitgehend ausgenommen).
 
 - **Niedrig, behoben:** Aktivitäten ohne Voraussetzung und ohne Bearbeitungsrecht zählten als behalten; unsichtbare Fragensammlungen waren Pfadschritte. Nicht nachgetestet.
+
+## Nachtrag 2026-12-23: Gegenprüfung der Reparaturen
+
+Statisch, ohne Ausführung.
+
+- **Mittel, behoben:** Verborgene Aktivitäten wurden Voraussetzung der nächsten und hätten den Pfad dauerhaft gesperrt. Test `test_hidden_activity_is_not_required`; PHPUnit nicht gelaufen.
