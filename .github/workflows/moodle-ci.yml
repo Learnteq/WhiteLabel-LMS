@@ -238,6 +238,8 @@ jobs:
           python-version: "3.12"
       - name: Dokumentation prüfen
         run: python3 -I docs/tools/check_all.py
+      - name: Privacy Provider prüfen
+        run: php .github/scripts/check-privacy.php moodle
 
   # Lasttest gegen die Testinstanz, nur in der Stufe full und nur, wenn die Variable STAGING_URL gesetzt ist.
   perf:
