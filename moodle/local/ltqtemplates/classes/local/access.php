@@ -236,6 +236,21 @@ final class access {
     }
 
     /**
+     * Whether the current person may change, retire or delete a template, see require_change().
+     *
+     * @param \stdClass $template Template.
+     * @return bool
+     */
+    public static function can_change(\stdClass $template): bool {
+        try {
+            self::require_change($template);
+            return true;
+        } catch (\required_capability_exception $e) {
+            return false;
+        }
+    }
+
+    /**
      * Check a change of the category releases and of the status of a template: every added or removed category
      * needs the right to release for it, and the status published needs it for all categories of the template.
      *

@@ -47,6 +47,10 @@ $template = repository::get_by_course((int) $course->id);
 if ($template && !access::can_manage_template($template)) {
     $template = null;
 }
+if ($template) {
+    // Refuse before the form is filled in: a released template is changed by those responsible for its categories.
+    access::require_change($template);
+}
 $releases = $template ? repository::categories((int) $template->id) : [];
 $form = new \local_ltqtemplates\form\template_form($url, [
     'mode' => 'publish',
