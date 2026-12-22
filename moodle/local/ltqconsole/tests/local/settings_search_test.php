@@ -43,8 +43,11 @@ final class settings_search_test extends \advanced_testcase {
 
     #[\Override]
     protected function setUp(): void {
+        global $ADMIN;
         parent::setUp();
         $this->resetAfterTest();
+        // PHPUnit keeps the administration tree from one test to the next; it was built for another person and state.
+        $ADMIN = null;
         $this->use_fixture_hooks();
         settings_index::reset();
     }
