@@ -3,11 +3,11 @@
 - Release: `local_ltqaudit` 0.2.0 (Version 2026122304, MATURITY_ALPHA, `requires` 2025100600, `supported` [501, 503]) · Art: Inkrement 27 (Must, R1.5), kein Release · Datum: 2026-12-22
 - Umfang: `moodle/local/ltqaudit` (Prüferrolle mit befristetem Lesezugriff, US-E25-001), Phase 7, Register offener Punkte. Der CI-Workflow ist unverändert; das Plugin hat seine sechs Einträge seit 0.1.0.
 - Testumgebung: keine. Auf dem Entwicklungsrechner gibt es weder eine Moodle-Installation noch eine Datenbank; die CI startet seit dem 2026-12-21 nicht (`startup_failure` ohne Jobs). Verfügbar war nur PHP 8.4.28 auf der Kommandozeile.
-- Verantwortlich: Entwicklung (Runde 1). Reviews, CI-Matrix und Produktleitung stehen aus.
+- Verantwortlich: Entwicklung (Runde 1 und 2), ein unabhängiges Review am Quelltext (Runde 2). Zweites Review, CI-Matrix und Produktleitung stehen aus.
 
 ## 1 Zusammenfassung
 
-Freigabe: nein. Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 0. Diese Zahlen sagen nichts über die Qualität aus, weil bisher kein Test gelaufen ist. Ausgeführt ist nur die Syntaxprüfung aller PHP-Dateien, das Einlesen von `install.xml` als XML und der Abgleich der Sprachschlüssel. PHPUnit, Behat, axe, phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, der Upgrade-Schritt, Leistung und Sicherheitsprüfung sind **nicht gelaufen**. Auch die bestehenden Tests von 0.1.0 sind nach den Änderungen nicht erneut gelaufen. Der Merge ist erst nach grüner CI und den beiden Reviews möglich (OP-7.N27-CI, OP-7.N27-01).
+Freigabe: nein. Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 0; vier Befunde aus dem Review der Runde 2 sind repariert, aber nicht nachgetestet (Abschnitt 4). Diese Zahlen sagen nichts über die Qualität aus, weil bisher kein Test gelaufen ist. Ausgeführt ist nur die Syntaxprüfung aller PHP-Dateien, das Einlesen von `install.xml` als XML und der Abgleich der Sprachschlüssel. PHPUnit, Behat, axe, phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, der Upgrade-Schritt, Leistung und Sicherheitsprüfung sind **nicht gelaufen**. Auch die bestehenden Tests von 0.1.0 sind nach den Änderungen nicht erneut gelaufen. Der Merge ist erst nach grüner CI und den beiden Reviews möglich (OP-7.N27-CI, OP-7.N27-01).
 
 Geänderte bestehende Dateien (Regressionsrisiko): `index.php` (Anmeldung und Ablaufprüfung vor der Rechteprüfung, Eintrag je Ansicht einer Prüferin), `classes/external/get_security_log.php` (Ablaufprüfung), `classes/privacy/provider.php` (zweite Tabelle), `classes/local/catalogue.php` und `report.php` (drei eigene Einträge), `db/access.php`, `db/tasks.php`, `db/install.xml`, `db/uninstall.php`, `settings.php`, `version.php`, Sprachdateien, `tests/behat/behat_local_ltqaudit.php`, `tests/privacy/provider_test.php`.
 
@@ -45,11 +45,21 @@ Nicht geprüft. Inkremente sind Vorabversionen; die Release-Tore laufen erst fü
 
 ## 4 Befunde
 
-Keine. Es ist kein Test gelaufen.
+Aus Tests keine: Es ist kein Test gelaufen. Die Befunde der Tabelle stammen aus einem Review am Quelltext gegen die Zweige 5.1 und 5.3 des Kerns (Runde 2); der Nachtest steht aus.
+
+| ID | Schweregrad | Befund | Reparatur | Regressionstest | Nachtest |
+|---|---|---|---|---|---|
+| QA-AU0.2.0-001 | mittel (Datenschutz) | Bei einer Löschanfrage endete ein aktiver Zugriff der Person innerhalb der Transaktion. Der Kern hält Ereignisse für externe Beobachter bis zum Commit zurück; der Eintrag `role_unassigned` mit der Person entstand deshalb erst nach der Pseudonymisierung und blieb mit Personenbezug stehen | Der Zugriff endet vor Beginn der Transaktion | `provider_test::test_auditor_grants` (hätte vorher fehlgeschlagen: ein Eintrag mit der Person, Systemkontext weiter gemeldet) | offen (OP-7.N27-CI) |
+| QA-AU0.2.0-002 | niedrig | Der Name der Person stand unmaskiert in der Erfolgsmeldung nach dem Erteilen; die Vorlage des Kerns gibt die Meldung roh aus | Name mit `s()` maskiert | keiner (Ausgabe einer Seite; von Hand zu prüfen, OP-7.N27-03) | offen |
+| QA-AU0.2.0-003 | niedrig | Beim Ersetzen einer Erteilung wurde der Eintrag `auditor_ended` innerhalb der Transaktion geschrieben und sofort weitergeleitet; bei einem Abbruch wäre die weitergeleitete Zeile ohne Gegenstück in der Datenbank geblieben | Einträge ersetzter Erteilungen erst nach dem Commit | keiner (der Abbruch lässt sich im Test nicht ohne Eingriff in den Kern auslösen); der bestehende Test des Ersetzens prüft weiter beide Einträge | offen (OP-7.N27-CI) |
+| QA-AU0.2.0-004 | niedrig (vermutet) | Zwei Leerzeilen nach dem Lizenzkopf in `auditors_test.php`; phpcs meldet das vermutlich als Warnung | eine Leerzeile entfernt | phpcs in der CI | offen (OP-7.N27-CI) |
+
+Vom Review bestätigt, ohne Befund: Der Zugriff endet in derselben Anfrage auf Seite und Web Service (der Kern lädt die Rechte der Person nach `role_unassign()` neu); `upgrade.php` und `install.xml` stimmen überein; keine Regression in den Tests von 0.1.0 gefunden. Das Review hat nichts ausgeführt.
 
 ## 5 Runden
 
 - Runde 1 (2026-12-22): Entwicklung ohne Testlauf. Ausgeführt: `php -l`, XML-Prüfung, Abgleich der Sprachschlüssel. Nicht ausgeführt: alles Übrige (Abschnitt 2).
+- Runde 2 (2026-12-22): ein unabhängiges Review am Quelltext, ohne Ausführung. Vier Befunde (1 mittel, 3 niedrig), alle repariert, einer mit Regressionstest. Ausgeführt nach der Reparatur: `php -l`. Kein Nachtest: PHPUnit und Behat sind weiterhin nicht gelaufen.
 
 ## 6 Risikoakzeptanzen
 

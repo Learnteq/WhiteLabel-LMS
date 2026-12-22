@@ -48,7 +48,7 @@ if ($enabled && ($data = $form->get_data())) {
     $userid = auditors::find_user($data->username);
     $grant = auditors::grant($userid, (int) $data->timeexpires);
     $message = get_string('auditor:granted', 'local_ltqaudit', [
-        'name' => fullname(core_user::get_user($userid)),
+        'name' => s(fullname(core_user::get_user($userid))),
         'date' => userdate($grant->timeexpires),
     ]);
     redirect($url, $message, null, \core\output\notification::NOTIFY_SUCCESS);

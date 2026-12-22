@@ -10,6 +10,7 @@ Version 2026122304, Inkrement 27 der Phase 7: Prüferrolle mit befristetem Lesez
 - Der Zugriff endet mit dem Datum beim nächsten Aufruf von Seite oder Web Service und über die geplante Aufgabe `expire_auditor_grants` (alle 15 Minuten).
 - Eigene Einträge im Sicherheitsprotokoll: `auditor_granted`, `auditor_ended`, `log_viewed` (jede Ansicht einer Person mit aktiver Erteilung).
 - Privacy Provider um die Erteilungen erweitert; Deinstallation entzieht die Rollenzuweisungen.
+- Runde 2 nach einem Review (QA-AU0.2.0-001 bis -004): Bei einer Löschanfrage endet der Zugriff vor der Transaktion, damit auch der Eintrag `role_unassigned` des Kerns pseudonymisiert wird; Name in der Erfolgsmeldung maskiert; Protokolleinträge ersetzter Erteilungen erst nach dem Commit; Leerzeile im Dateikopf eines Tests.
 - Tests: PHPUnit (`auditors_test`, Erweiterung von `provider_test`) und Behat (`auditors.feature`, `auditors_accessibility.feature`) geschrieben. Bisher nicht ausgeführt (siehe QA-Bericht).
 
 ## 0.1.0 (unveröffentlicht)

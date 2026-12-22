@@ -287,11 +287,13 @@ class provider implements
             return;
         }
         $pseudonym = 'p-' . bin2hex(random_bytes(8));
-        $transaction = $DB->start_delegated_transaction();
-        // An active access of the person as auditor ends first, so that its log entry is pseudonymised below.
+        // An active access of the person as auditor ends first and outside of the transaction: the core holds back
+        // the event of the role assignment until a transaction is committed, and its log entry has to exist before
+        // the entries are pseudonymised below.
         foreach ($DB->get_records(auditors::TABLE, ['userid' => $userid, 'timeended' => 0], 'id ASC', 'id') as $grant) {
             auditors::revoke((int) $grant->id);
         }
+        $transaction = $DB->start_delegated_transaction();
         $usercontextids = self::user_contextids($userid);
         $records = $DB->get_recordset_select(
             seclog::TABLE,

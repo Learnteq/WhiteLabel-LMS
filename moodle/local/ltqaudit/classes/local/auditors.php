@@ -153,8 +153,9 @@ final class auditors {
         $roleid = self::role_id() ?: self::install_role();
         $actorid = (int) ($USER->id ?? 0);
         $transaction = $DB->start_delegated_transaction();
-        foreach ($DB->get_records(self::TABLE, ['userid' => $userid, 'timeended' => 0], 'id ASC') as $old) {
-            self::end($old, self::REASON_REPLACED, $actorid);
+        $replaced = $DB->get_records(self::TABLE, ['userid' => $userid, 'timeended' => 0], 'id ASC');
+        foreach ($replaced as $old) {
+            self::end($old, self::REASON_REPLACED, $actorid, false);
         }
         $grant = (object) [
             'userid' => $userid,
@@ -168,6 +169,10 @@ final class auditors {
         $grant->id = (int) $DB->insert_record(self::TABLE, $grant);
         role_assign($roleid, $userid, \context_system::instance()->id, self::COMPONENT, $grant->id);
         $transaction->allow_commit();
+        // Log entries are forwarded at once, so they are written only after the commit.
+        foreach ($replaced as $old) {
+            self::record(catalogue::AUDITOR_ENDED, 'u', $old, $actorid, ['reason' => self::REASON_REPLACED]);
+        }
         self::record(catalogue::AUDITOR_GRANTED, 'c', $grant, $actorid, ['expires' => $timeexpires]);
         return $grant;
     }
@@ -178,9 +183,10 @@ final class auditors {
      * @param \stdClass $grant Active grant.
      * @param string $reason One of the REASON constants.
      * @param int $endedby Person who ended it, 0 for the system.
+     * @param bool $log Whether the end is written to the security log here; callers inside a transaction do it later.
      * @return void
      */
-    private static function end(\stdClass $grant, string $reason, int $endedby = 0): void {
+    private static function end(\stdClass $grant, string $reason, int $endedby = 0, bool $log = true): void {
         global $DB;
         $roleid = self::role_id();
         if ($roleid && (int) $grant->userid > 0) {
@@ -192,7 +198,9 @@ final class auditors {
             'endreason' => $reason,
             'endedby' => $endedby,
         ]);
-        self::record(catalogue::AUDITOR_ENDED, 'u', $grant, $endedby, ['reason' => $reason]);
+        if ($log) {
+            self::record(catalogue::AUDITOR_ENDED, 'u', $grant, $endedby, ['reason' => $reason]);
+        }
     }
 
     /**
