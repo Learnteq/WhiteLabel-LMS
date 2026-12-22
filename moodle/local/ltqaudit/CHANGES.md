@@ -8,6 +8,7 @@ Version 2026122306, Inkrement 29 der Phase 7: Änderungsprotokoll der Konfigurat
 - Werte von Einstellungen kommen beim Anzeigen aus dem Konfigurationslog des Kerns; das Sicherheitsprotokoll speichert weiter keine Werte.
 - Einstellungen, deren Name nach Passwort, Schlüssel oder Token aussieht, zeigen nur „geändert“.
 - Neue Einträge `plugin_installed`, `plugin_updated`, `plugin_removed` über einen Vergleich der Versionen (geplante Aufgabe `detect_plugin_changes` alle 15 Minuten), ohne Person und ohne IP-Adresse.
+- Runde 2 (Review): Behat-Szenarien nutzen eine Einstellung, die in 5.1 bis 5.3 auf derselben Seite liegt; Passwortregeln des Kerns werden mit Werten gezeigt; verschlüsselte Werte nie; Versionen als Text, damit auch eine Kern-Aktualisierung in den Nachkommastellen erscheint; Rollennamen mit „&“ richtig; Zeile des Konfigurationslogs wird gegen Name und Plugin geprüft.
 - `seclog::where()` kennt den Filter `eventnames`. Upgrade-Schritt ohne Schemaänderung.
 - Tests: PHPUnit (`changelog_test`) und Behat (`changes.feature`, `changes_accessibility.feature`) geschrieben. Bisher nicht ausgeführt (siehe QA-Bericht).
 

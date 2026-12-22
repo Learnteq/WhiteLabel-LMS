@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 namespace local_ltqaudit\local;
 
 use local_ltqaudit\tests\audit_testcase;
@@ -119,6 +118,67 @@ final class changelog_test extends audit_testcase {
     }
 
     /**
+     * The password rules of the core are rules, not secrets: old and new value are shown. The same name in a
+     * plugin stays hidden (QA-AU0.3.0-002).
+     */
+    public function test_password_rules_are_shown(): void {
+        add_to_config_log('minpasswordlength', '8', '12', null);
+        add_to_config_log('passwordpolicy', '0', '1', null);
+        add_to_config_log('tokenduration', '7257600', '86400', null);
+        add_to_config_log('minpasswordlength', '8', '12', 'local_example');
+
+        $items = array_column($this->items(), null, 'subject');
+        $this->assertFalse($items['core | minpasswordlength']['masked']);
+        $this->assertSame('8', $items['core | minpasswordlength']['old']);
+        $this->assertSame('12', $items['core | minpasswordlength']['new']);
+        $this->assertSame('1', $items['core | passwordpolicy']['new']);
+        $this->assertSame('86400', $items['core | tokenduration']['new']);
+        $this->assertTrue($items['local_example | minpasswordlength']['masked']);
+        foreach (changelog::PUBLIC_CORE_SETTINGS as $name) {
+            $this->assertFalse(changelog::is_secret($name), $name);
+            $this->assertTrue(changelog::is_secret($name, 'local_example'), $name);
+        }
+    }
+
+    /**
+     * An encrypted value is never shown, whatever the name of the setting is (QA-AU0.3.0-004).
+     */
+    public function test_encrypted_value(): void {
+        add_to_config_log('endpointdata', '', 'sodium:abcDEF123456', 'local_example');
+        add_to_config_log('otherdata', 'openssl-aes-256-ctr:abcDEF123456', 'plain', 'local_example');
+
+        $items = array_column($this->items(), null, 'subject');
+        $this->assertTrue($items['local_example | endpointdata']['masked']);
+        $this->assertTrue($items['local_example | otherdata']['masked']);
+        $this->assertStringNotContainsString('abcDEF123456', json_encode($items));
+    }
+
+    /**
+     * A row of the configuration log that belongs to another setting is not shown under this one
+     * (QA-AU0.3.0-006).
+     */
+    public function test_row_of_another_setting(): void {
+        global $DB;
+        add_to_config_log('maxusers', '1', '2', 'local_example');
+        $DB->set_field('config_log', 'name', 'somethingelse', ['name' => 'maxusers']);
+
+        $item = $this->items()[0];
+        $this->assertSame('local_example | maxusers', $item['subject']);
+        $this->assertSame('(value no longer available)', $item['old']);
+        $this->assertSame('(value no longer available)', $item['new']);
+    }
+
+    /**
+     * The name of a role with an ampersand is not escaped twice (QA-AU0.3.0-005).
+     */
+    public function test_role_name_with_ampersand(): void {
+        $roleid = $this->getDataGenerator()->create_role(['shortname' => 'ab', 'name' => 'A & B']);
+        $this->clear_log();
+        assign_capability('moodle/site:viewreports', CAP_ALLOW, $roleid, \context_system::instance()->id);
+
+        $this->assertSame('A & B (ab) | moodle/site:viewreports', $this->items(changelog::KIND_ROLE)[0]['subject']);
+    }
+    /**
      * A long value is shortened, and a setting whose row in the configuration log of the core is gone says so.
      */
     public function test_long_and_missing_values(): void {
@@ -209,13 +269,18 @@ final class changelog_test extends audit_testcase {
         // The state known so far: local_ltqconsole missing, the own plugin older, one plugin more.
         $known = $current;
         unset($known['local_ltqconsole']);
-        $known['local_ltqaudit'] = 2026121800;
-        $known['local_gone'] = 2026010100;
+        $known['local_ltqaudit'] = '2026121800';
+        // An update of the core that only changes the decimals is an update (QA-AU0.3.0-003).
+        $known['core'] = explode('.', $current['core'])[0] . '.995';
+        $known['local_gone'] = '2026010100';
         set_config(changelog::SNAPSHOT, json_encode($known), 'local_ltqaudit');
 
-        $this->assertSame(3, changelog::detect_plugin_changes());
+        $this->assertSame(4, changelog::detect_plugin_changes());
         $items = array_column($this->items(changelog::KIND_PLUGIN), null, 'subject');
-        $this->assertCount(3, $items);
+        $this->assertCount(4, $items);
+        $this->assertSame($known['core'], $items['core']['old']);
+        $this->assertSame($current['core'], $items['core']['new']);
+        $this->assertIsString($current['core']);
         $this->assertSame('(not installed)', $items['local_ltqconsole']['old']);
         $this->assertSame((string) $current['local_ltqconsole'], $items['local_ltqconsole']['new']);
         $this->assertSame('2026121800', $items['local_ltqaudit']['old']);
@@ -226,14 +291,14 @@ final class changelog_test extends audit_testcase {
         $this->assertSame('none', $items['local_gone']['person']);
 
         $this->assertCount(1, $this->entries(catalogue::PLUGIN_INSTALLED));
-        $this->assertCount(1, $this->entries(catalogue::PLUGIN_UPDATED));
+        $this->assertCount(2, $this->entries(catalogue::PLUGIN_UPDATED));
         $this->assertCount(1, $this->entries(catalogue::PLUGIN_REMOVED));
         $this->assertSame(catalogue::CONFIG, $this->entries(catalogue::PLUGIN_REMOVED)[0]->category);
         $this->assertEquals(0, $this->entries(catalogue::PLUGIN_REMOVED)[0]->actorid);
         $this->assertSame('Plugin removed', report::event_label(catalogue::PLUGIN_REMOVED));
 
         $this->assertSame(0, changelog::detect_plugin_changes());
-        $this->assertCount(3, $this->items(changelog::KIND_PLUGIN));
+        $this->assertCount(4, $this->items(changelog::KIND_PLUGIN));
     }
 
     /**

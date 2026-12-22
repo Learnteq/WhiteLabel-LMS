@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 /**
  * Change log of the configuration: settings, feature flags, roles and plugins with old and new value (US-E25-003).
  *

@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-
 namespace local_ltqaudit\local;
 
 /**
@@ -100,6 +99,25 @@ final class changelog {
         return null;
     }
 
+    /** @var string[] Settings of the core whose name looks like a secret although their value is a rule, not a
+     * secret: the password rules and the lifetime of tokens are what an auditor needs to see. */
+    public const PUBLIC_CORE_SETTINGS = [
+        'passwordpolicy', 'passwordpolicycheckonlogin', 'minpasswordlength', 'minpassworddigits', 'minpasswordlower',
+        'minpasswordupper', 'minpasswordnonalphanum', 'maxconsecutiveidentchars', 'passwordreuselimit',
+        'passwordchangelogout', 'passwordchangetokendeletion', 'groupenrolmentkeypolicy', 'tokenduration',
+    ];
+
+    /**
+     * Whether a stored value is the mask of the core or an encrypted value.
+     *
+     * @param mixed $value Value from the configuration log of the core.
+     * @return bool
+     */
+    private static function is_protected_value($value): bool {
+        return is_string($value)
+            && ($value === self::MASK || preg_match('~^(sodium|openssl-aes-256-ctr):~', $value) === 1);
+    }
+
     /**
      * Whether the name of a setting looks like a secret (US-E25-003 AK3).
      *
@@ -107,9 +125,13 @@ final class changelog {
      * tokens that plugins keep in ordinary text settings. It errs on the side of hiding.
      *
      * @param string $name Name of the setting.
+     * @param string $plugin Plugin of the setting, empty for the core.
      * @return bool
      */
-    public static function is_secret(string $name): bool {
+    public static function is_secret(string $name, string $plugin = ''): bool {
+        if (($plugin === '' || $plugin === 'core') && in_array($name, self::PUBLIC_CORE_SETTINGS, true)) {
+            return false;
+        }
         return preg_match('/pass|pwd|secret|token|key|salt|credential|private|signature/i', $name) === 1;
     }
 
@@ -222,9 +244,14 @@ final class changelog {
         $name = (string) ($other['name'] ?? ($log->name ?? ''));
         $plugin = (string) ($other['plugin'] ?? ($log->plugin ?? ''));
         $subject = ($plugin === '' ? 'core' : $plugin) . ' | ' . $name;
-        // The core writes this mask itself for password settings, whatever their name is.
-        $maskedbycore = $log !== null && ($log->value === self::MASK || $log->oldvalue === self::MASK);
-        if (self::is_secret($name) || $maskedbycore) {
+        if ($log !== null && ((string) $log->name !== $name || (string) $log->plugin !== $plugin)) {
+            // The row belongs to another setting (the table was emptied or restored): its values are not shown.
+            $log = null;
+        }
+        // The core writes its mask for password settings and stores encrypted values, whatever the name is.
+        $maskedbycore = $log !== null
+            && (self::is_protected_value($log->value) || self::is_protected_value($log->oldvalue));
+        if (self::is_secret($name, $plugin) || $maskedbycore) {
             // Only "changed": neither the old nor the new value leaves the database (AK3).
             $changed = get_string('change:changed', 'local_ltqaudit');
             return [$subject, self::MASK, $changed, true];
@@ -294,7 +321,9 @@ final class changelog {
      */
     private static function role(array $roles, int $roleid): string {
         if (isset($roles[$roleid])) {
-            return $roles[$roleid]->localname . ' (' . $roles[$roleid]->shortname . ')';
+            // The core returns the name ready for output; the template escapes once more.
+            $name = html_entity_decode((string) $roles[$roleid]->localname, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            return $name . ' (' . $roles[$roleid]->shortname . ')';
         }
         return get_string('change:role', 'local_ltqaudit', $roleid);
     }
@@ -355,14 +384,15 @@ final class changelog {
     /**
      * Versions of the core and of all installed plugins as the database has them.
      *
-     * @return int[] Version indexed by component, "core" for the core.
+     * @return string[] Version indexed by component, "core" for the core. Text, because the version of the core
+     *     has decimals that an update may change alone.
      */
     public static function installed_versions(): array {
         global $DB;
-        $versions = ['core' => (int) $DB->get_field('config', 'value', ['name' => 'version'])];
+        $versions = ['core' => (string) $DB->get_field('config', 'value', ['name' => 'version'])];
         foreach ($DB->get_records_menu('config_plugins', ['name' => 'version'], 'plugin ASC', 'plugin, value') as $plugin => $v) {
             if (catalogue::is_safe_value((string) $plugin)) {
-                $versions[(string) $plugin] = (int) $v;
+                $versions[(string) $plugin] = (string) $v;
             }
         }
         ksort($versions, SORT_STRING);
@@ -394,13 +424,14 @@ final class changelog {
             foreach ($current as $plugin => $version) {
                 if (!array_key_exists($plugin, $known)) {
                     $written += self::record_plugin(catalogue::PLUGIN_INSTALLED, 'c', $plugin, null, $version);
-                } else if ((int) $known[$plugin] !== $version) {
-                    $written += self::record_plugin(catalogue::PLUGIN_UPDATED, 'u', $plugin, (int) $known[$plugin], $version);
+                } else if ((string) $known[$plugin] !== $version) {
+                    $old = (string) $known[$plugin];
+                    $written += self::record_plugin(catalogue::PLUGIN_UPDATED, 'u', $plugin, $old, $version);
                 }
             }
             foreach ($known as $plugin => $version) {
                 if (!array_key_exists($plugin, $current)) {
-                    $written += self::record_plugin(catalogue::PLUGIN_REMOVED, 'd', (string) $plugin, (int) $version, null);
+                    $written += self::record_plugin(catalogue::PLUGIN_REMOVED, 'd', (string) $plugin, (string) $version, null);
                 }
             }
         }
@@ -414,17 +445,17 @@ final class changelog {
      * @param string $eventname One of the PLUGIN constants of the catalogue.
      * @param string $crud c, u or d.
      * @param string $plugin Component.
-     * @param int|null $oldversion Version before, null when the plugin was not installed.
-     * @param int|null $new Version after, null when the plugin was removed.
+     * @param string|null $old Version before, null when the plugin was not installed.
+     * @param string|null $new Version after, null when the plugin was removed.
      * @return int 1 when the entry was stored, otherwise 0.
      */
-    private static function record_plugin(string $eventname, string $crud, string $plugin, ?int $oldversion, ?int $new): int {
+    private static function record_plugin(string $eventname, string $crud, string $plugin, ?string $old, ?string $new): int {
         $entry = seclog::add($eventname, catalogue::CONFIG, 0, 0, (int) \context_system::instance()->id, [
             'crud' => $crud,
             'objecttable' => 'config_plugins',
             'objectid' => null,
             'courseid' => 0,
-            'other' => ['plugin' => $plugin, 'oldversion' => $oldversion, 'newversion' => $new],
+            'other' => ['plugin' => $plugin, 'oldversion' => $old, 'newversion' => $new],
         ]);
         return $entry === null ? 0 : 1;
     }
