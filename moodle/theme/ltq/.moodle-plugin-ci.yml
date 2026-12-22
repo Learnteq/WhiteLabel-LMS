@@ -1,0 +1,7 @@
+# Exceptions for moodle-plugin-ci.
+#
+# item.mustache overrides a partial of the core that carries role="menuitem" and is only ever rendered inside
+# the role="menu" of the activity chooser. The linter renders it alone, so its HTML validation cannot pass.
+filter-mustache:
+  notPaths:
+    - templates/core_courseformat/local/activitychooser/item.mustache
