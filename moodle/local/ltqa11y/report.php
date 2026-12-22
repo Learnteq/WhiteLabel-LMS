@@ -83,7 +83,8 @@ if ($data = $form->get_data()) {
     $data->url = (string) $data->page;
     $created = report::create($data, $loggedin ? (int) $USER->id : 0);
     if (!empty($created->contactemail)) {
-        $contact = 'email';
+        // Above the site limit no confirmation is mailed; the receipt must not promise one.
+        $contact = spam_guard::notification_mode($created) === 'single' ? 'email' : 'emaillater';
     } else if (!empty($created->userid)) {
         $contact = 'account';
     } else {

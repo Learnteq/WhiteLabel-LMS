@@ -214,6 +214,7 @@ $string['ratelimitsite_desc'] = 'Sind in der letzten Stunde so viele Meldungen o
 $string['receipt_back'] = 'Zurück zur Seite';
 $string['receipt_contact_account'] = 'Sie erhalten die Bestätigung und unsere Antwort als Mitteilung in Ihrem Konto.';
 $string['receipt_contact_email'] = 'Wir senden eine Bestätigung an Ihre E-Mail-Adresse (höchstens eine je Tag) und schicken unsere Antwort dorthin.';
+$string['receipt_contact_emaillater'] = 'Unsere Antwort senden wir an Ihre E-Mail-Adresse. Wegen der vielen Meldungen verschicken wir keine Bestätigung; bitte notieren Sie die Vorgangsnummer.';
 $string['receipt_contact_none'] = 'Sie haben anonym gemeldet. Bitte notieren Sie die Vorgangsnummer; wir können Ihnen keine Antwort senden.';
 $string['receipt_reference'] = 'Ihre Vorgangsnummer:';
 $string['receipt_thanks'] = 'Vielen Dank. Ihre Meldung ist eingegangen.';
