@@ -92,16 +92,18 @@ class get_block_types extends base {
                 'description' => new external_value(PARAM_TEXT, 'Localised description'),
                 'icon' => new external_value(PARAM_RAW, 'Pix icon of the core'),
                 'dynamic' => new external_value(PARAM_BOOL, 'Whether the block is rendered per request'),
-                'rules' => new external_multiple_structure(new external_value(PARAM_ALPHANUMEXT, 'Rule')),
+                'rules' => new external_multiple_structure(new external_value(PARAM_ALPHANUMEXT, 'Rule'),
+                    'Rules of the accessibility check that apply'),
                 'schema' => new external_value(PARAM_RAW, 'JSON Schema of the properties'),
                 'labels' => new external_value(PARAM_RAW, 'JSON object with localised names of properties (prop:name) and values '
                     . '(value:value)'),
-                'richtext' => new external_multiple_structure(new external_value(PARAM_ALPHANUMEXT, 'Property with rich text')),
+                'richtext' => new external_multiple_structure(new external_value(PARAM_ALPHANUMEXT, 'Property with rich text'),
+                    'Properties that hold rich text'),
                 'provides' => new external_multiple_structure(new external_value(
                     PARAM_ALPHANUMEXT,
                     'Function the block provides for page checks, for example loginform (mandatory login block)'
-                )),
-            ])),
+                ), 'Data the block type provides'),
+            ]), 'Block types of the editor'),
         ]);
     }
 

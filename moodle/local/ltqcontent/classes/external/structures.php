@@ -94,7 +94,7 @@ final class structures {
                 VALUE_OPTIONAL
             ),
             'competencies' => self::competencies(),
-        ], self::metadata_fields()));
+        ], self::metadata_fields()), 'Course with its metadata');
     }
 
     /**

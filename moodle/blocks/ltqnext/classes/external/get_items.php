@@ -177,7 +177,7 @@ class get_items extends external_api {
                 'overdue' => new external_value(PARAM_BOOL, 'Whether the deadline has passed'),
                 'actionname' => new external_value(PARAM_TEXT, 'Next step from the calendar, empty for none'),
                 'source' => new external_value(PARAM_ALPHA, 'deadline, continue, start or next'),
-            ])),
+            ]), 'Next activities of the user'),
             'courses' => new external_multiple_structure(new external_single_structure([
                 'courseid' => new external_value(PARAM_INT, 'Course id'),
                 'fullname' => new external_value(PARAM_TEXT, 'Course name as plain text'),
@@ -186,7 +186,7 @@ class get_items extends external_api {
                 'percent' => new external_value(PARAM_INT, 'Completed activities in percent, 0 without completion'),
                 'completed' => new external_value(PARAM_INT, 'Completed activities'),
                 'total' => new external_value(PARAM_INT, 'Activities with completion'),
-            ])),
+            ]), 'Courses with their progress'),
             'nextdue' => new external_value(PARAM_INT, 'Course module of the next deadline of the course, 0 for none'),
             'nextduetime' => new external_value(PARAM_INT, 'Time of the next deadline of the course, 0 for none'),
         ]);

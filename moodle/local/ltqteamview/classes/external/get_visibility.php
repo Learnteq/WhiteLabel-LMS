@@ -87,18 +87,19 @@ class get_visibility extends external_api {
                 . 'local_ltqcompliance cannot be read), empty otherwise'),
             'managers' => new external_multiple_structure(new external_single_structure([
                 'fullname' => new external_value(PARAM_NOTAGS, 'Name of the line manager'),
-            ])),
+            ]), 'Line managers of the user'),
             'views' => new external_multiple_structure(new external_single_structure([
                 'key' => new external_value(PARAM_ALPHA, 'teamview, complianceteam or escalation'),
                 'title' => new external_value(PARAM_TEXT, 'Name of the view'),
-                'datatypes' => new external_multiple_structure(new external_value(PARAM_TEXT, 'Kind of data in plain text')),
-            ])),
+                'datatypes' => new external_multiple_structure(new external_value(PARAM_TEXT, 'Kind of data in plain text'),
+                    'Kinds of data in plain text'),
+            ]), 'Who sees which data'),
             'legalbasis' => new external_value(PARAM_TEXT, 'Legal basis of the approval of the team view, empty if none'),
             'approvedat' => new external_value(PARAM_INT, 'Date of the approval, 0 if none'),
             'roles' => new external_multiple_structure(new external_single_structure([
                 'name' => new external_value(PARAM_TEXT, 'Role of the education management'),
                 'count' => new external_value(PARAM_INT, 'Number of persons with the role'),
-            ])),
+            ]), 'Roles that see the data'),
             'admins' => new external_value(PARAM_INT, 'Number of site administrators, who can open all data'),
         ]);
     }

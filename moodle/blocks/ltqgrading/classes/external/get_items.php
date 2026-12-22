@@ -132,7 +132,7 @@ class get_items extends external_api {
                 'timedue' => new external_value(PARAM_INT, 'Deadline of the activity (Unix time, UTC), 0 for none'),
                 'visible' => new external_value(PARAM_BOOL, 'Whether the activity is visible to participants'),
                 'url' => new external_value(PARAM_URL, 'Link that opens the grading view of the first open submission'),
-            ])),
+            ]), 'Entries of the grading queue'),
         ]);
     }
 }

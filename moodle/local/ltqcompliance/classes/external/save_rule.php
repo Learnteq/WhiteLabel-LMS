@@ -43,7 +43,7 @@ class save_rule extends external_api {
                 'id' => new external_value(PARAM_INT, 'Rule, 0 for a new rule', VALUE_DEFAULT, 0),
             ] + structures::rule_fields(true) + [
                 'conditions' => new external_multiple_structure(structures::condition(true), 'Conditions'),
-            ]),
+            ], 'Rule to create or change'),
         ]);
     }
 

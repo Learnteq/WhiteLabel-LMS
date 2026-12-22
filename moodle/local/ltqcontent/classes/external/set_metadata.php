@@ -69,7 +69,7 @@ class set_metadata extends external_api {
                     VALUE_OPTIONAL
                 ),
                 'timereviewed' => new external_value(PARAM_INT, 'Date of the review, 0 to clear', VALUE_OPTIONAL),
-            ]),
+            ], 'Metadata to store'),
         ]);
     }
 
