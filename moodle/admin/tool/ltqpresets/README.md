@@ -106,6 +106,10 @@ Beispiel für die SaaS-Schicht: `php admin/tool/ltqpresets/cli/apply.php --prese
 | `self-registration-consent` | Selbstregistrierung mit Einwilligungen (US-E01-004): `auth_email` an, Registrierung per E-Mail, Richtlinienwerkzeug `tool_policy`, kein reCAPTCHA, Passwortrichtlinie, E-Mail-Regeln; legt keine Richtlinientexte an |
 | `package-starter`, `package-professional`, `package-enterprise` (1.1.0) | Paket-Presets (04, Abschnitt 9; ADR-0020): nur Feature-Flags, keine Preise, Zuschnitt als Platzhalter bis zur Entscheidung des Paketkatalogs. Jedes Paket-Preset führt den ganzen Katalog: enthaltene Flags an, alle anderen aus, damit ein Downgrade nichts eingeschaltet zurücklässt. Hat der Betrieb das Paket über `packagefeatures` schon eingeschränkt, werden Flags außerhalb übersprungen; der Flag-Dienst wertet sie dann ohnehin als aus |
 
+### Altersgrenze bei der Selbstregistrierung (US-E16-012)
+
+Es ist reine Konfiguration des Kerns. `youth-protection` schaltet die Selbstregistrierung aus und die Prüfung der digitalen Volljährigkeit ein; wird danach `self-registration-consent` angewendet, bleibt die Prüfung eingeschaltet. Die Grenzen stehen in `agedigitalconsentmap` des Kerns (Voreinstellung: 16 Jahre, also auch für Deutschland, Österreich 14 Jahre) und sind unter Website-Administration je Land änderbar. Gespeichert wird in der Sitzung nur, ob die Person minderjährig ist, kein Geburtsdatum. Den Hinweis für Minderjährige zeigt der Kern mit dem Support-Kontakt der Plattform. Eine Starter-Site Schule gibt es noch nicht; bis dahin wendet der Betrieb `youth-protection` an.
+
 ## Datenschutz
 
 | Tabelle | Personenbezug | Bei Löschantrag |

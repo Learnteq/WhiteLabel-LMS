@@ -188,6 +188,27 @@ final class shipped_presets_test extends \advanced_testcase {
     }
 
     /**
+     * With the school presets, self-registration checks the age of digital consent, and the defaults of the core
+     * set the limit to 16 years for Germany and 14 years for Austria (US-E16-012 AK1, AK2).
+     *
+     * @return void
+     */
+    public function test_age_of_digital_consent_for_schools(): void {
+        set_config('registerauth', 'email');
+        $engine = new engine();
+        $this->assertSame(result::EXIT_OK, $engine->apply(repository::get('youth-protection'), engine::ORIGIN_UI)->exitcode);
+        $this->assertSame('', get_config('core', 'registerauth'));
+        $applied = $engine->apply(repository::get('self-registration-consent'), engine::ORIGIN_UI);
+        $this->assertSame(result::EXIT_OK, $applied->exitcode);
+        $this->assertSame('email', get_config('core', 'registerauth'));
+        $this->assertTrue(\core_auth\digital_consent::is_age_digital_consent_verification_enabled());
+        $this->assertTrue(\core_auth\digital_consent::is_minor(15, 'DE'));
+        $this->assertFalse(\core_auth\digital_consent::is_minor(16, 'DE'));
+        $this->assertTrue(\core_auth\digital_consent::is_minor(13, 'AT'));
+        $this->assertFalse(\core_auth\digital_consent::is_minor(14, 'AT'));
+    }
+
+    /**
      * The youth protection preset limits messages to course contacts and hides profile fields (US-E19-016 AK1, AK4),
      * and undo restores the previous core settings (AK6).
      *
