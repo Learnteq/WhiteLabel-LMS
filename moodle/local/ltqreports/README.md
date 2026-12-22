@@ -23,7 +23,7 @@ Stand: Version 0.1.0, Reifegrad Alpha. Enthalten ist nur die Teilfunktion Berich
 | Schlüssel | Name | Quelle des Kerns | Inhalt |
 |---|---|---|---|
 | `coursecompletion` | Kursabschluss je Kurs | Kursteilnehmer/innen | Kurs, Person, abgeschlossen, Abschlussdatum; nur aktive Einschreibungen, ohne gesperrte Konten |
-| `completionbycourse` | Abschlussquote je Kurs | Kursteilnehmer/innen | Kurs, Zahl der Einschreibungen, Anteil abgeschlossen |
+| `completionbycourse` | Abschlussquote je Kurs | Kursteilnehmer/innen | Kurs, Zahl der Einschreibungen, Zahl der Abschlüsse, Anteil abgeschlossen |
 | `completionbycategory` | Abschluss je Kategorie | Kursteilnehmer/innen | Kursbereich, Zahl der Einschreibungen, Anteil abgeschlossen |
 | `inactive30` | Inaktive Teilnehmende, 30 Tage | Nutzer/innen | Person, E-Mail, letzter Zugriff; letzter Zugriff vor mehr als 30 Tagen oder nie, ohne gesperrte Konten |
 | `enrolmentsperiod` | Einschreibungen je Zeitraum | Kursteilnehmer/innen | Kurs, Person, Einschreibemethode, Zeitpunkt; Bedingung „letzte 30 Tage“ |
@@ -32,6 +32,10 @@ Stand: Version 0.1.0, Reifegrad Alpha. Enthalten ist nur die Teilfunktion Berich
 | `neveraccessed` | Eingeschrieben, nie im Kurs | Kursteilnehmer/innen | Kurs, Person, Zeitpunkt der Einschreibung; Bedingung „kein Kurszugriff“ |
 
 - Eine Vorlage ist eine JSON-Datei in `reporttemplates/` (07, Abschnitt 4.8): `version`, `order`, `source` (Klasse der Datenquelle), `columns` (Kennung, optional `aggregation`, `heading` als Sprachschlüssel, `sort`), `conditions`, `conditionvalues`, `filters`. Name und Beschreibung sind die Sprachschlüssel `template_<Schlüssel>` und `template_<Schlüssel>_desc`.
+- **Abschlussanteil:** Die Spalte des Kerns rechnet nur über Teilnehmende mit einem Abschlussdatensatz (`course_completions`). Wer eingeschrieben ist und noch keinen Datensatz hat (Kurs ohne Abschlussverfolgung, oder die geplante Aufgabe des Kerns ist noch nicht gelaufen), zählt bei den Einschreibungen, aber nicht im Anteil. Deshalb zeigen die beiden Vorlagen mit Anteil daneben die Zahl der Abschlüsse; in der Liste je Person bleibt der Status dann leer. Ein Anteil über alle Einschreibungen bräuchte eine eigene Spalte und ist nicht umgesetzt.
+- „Einschreibungen“ zählt Einschreibungen, nicht Personen: wer über zwei Methoden in einem Kurs eingeschrieben ist, zählt zweimal.
+- Eigene Spaltenüberschriften (Einschreibungen, Abgeschlossen, Anteil) und der Name des Berichts werden beim Erstellen in der Sprache der erstellenden Person gespeichert und danach nicht mehr übersetzt.
+- Ist die Höchstzahl eigener Berichte der Website erreicht, weist die Seite darauf hin.
 - Der erstellte Bericht trägt den Namen der Vorlage in der Sprache der erstellenden Person und ist danach frei bearbeitbar. Die Vorlage bleibt unverändert; mehrere Berichte aus derselben Vorlage sind unabhängig (AK2).
 - Passt eine Vorlage nicht zur Datenquelle der Website (unbekannte Spalte, unzulässige Aggregation), entsteht kein Bericht; die Seite meldet die Vorlage.
 - Die Tabelle `local_ltqreports_origin` merkt sich je Bericht Schlüssel und Version der Vorlage. Die Seite zeigt daraus die Zahl der Berichte je Vorlage. Wird ein Bericht gelöscht, verschwindet der Eintrag (Ereignis `report_deleted`).

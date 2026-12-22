@@ -9,5 +9,6 @@ Erste Vorabversion (Version 2026122305, MATURITY_ALPHA), Inkrement 28 der Phase 
 - Knopf „Berichtsvorlagen“ im Kopf der Seite „Eigene Berichte“ und Eintrag in der Website-Administration.
 - Kein eigenes Recht: es gelten `moodle/reportbuilder:edit` und `moodle/reportbuilder:editall`.
 - Tabelle `local_ltqreports_origin` (Herkunft je Bericht), aufgeräumt beim Löschen eines Berichts.
+- Runde 2 (Review): Vorlagen „Abschlussquote je Kurs“ und „Abschluss je Kategorie“ zeigen zusätzlich die Zahl der Abschlüsse, Überschrift und Beschreibung des Anteils sagen, worauf er sich bezieht (Vorlagenversion 2); Aufräumen nach einer fehlerhaften Vorlage verdeckt den ersten Fehler nicht mehr; Prüfung der Aggregation auf einer Kopie und gegen gesperrte Aggregationen; ungültiger Sitzungsschlüssel wird gemeldet; Hinweis bei erreichter Höchstzahl an Berichten.
 - Feature-Schlüssel `local_ltqreports` (harte Abhängigkeit `local_ltqconsole`), Privacy Provider `null_provider`.
 - Tests: PHPUnit, Behat und Barrierefreiheit mit axe geschrieben; CI-Matrix mit sechs Einträgen. Bisher nicht ausgeführt (siehe QA-Bericht).

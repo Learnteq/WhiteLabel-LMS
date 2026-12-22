@@ -118,7 +118,12 @@ final class creator {
                 manager::get_report_from_persistent($report)->set_condition_values($template['conditionvalues']);
             }
         } catch (\Throwable $e) {
-            report_helper::delete_report($reportid);
+            try {
+                report_helper::delete_report($reportid);
+            } catch (\Throwable $cleanup) {
+                // The first error is the one to report, also when the clean-up fails.
+                debugging('Report ' . $reportid . ' could not be removed: ' . $cleanup->getMessage(), DEBUG_DEVELOPER);
+            }
             throw new \moodle_exception('error_templatebroken', 'local_ltqreports', '', $template['key'], $e->getMessage());
         }
         $DB->insert_record(self::TABLE, (object) [
@@ -131,7 +136,8 @@ final class creator {
     }
 
     /**
-     * Refuse an aggregation that the column does not allow, as the editor of the core would.
+     * Refuse an aggregation that the column does not allow: unknown, not fitting the type, or disabled for the
+     * column. The check works on a copy, the column of the report source stays untouched.
      *
      * @param int $reportid Report.
      * @param string $identifier Column, for example user:username.
@@ -141,8 +147,14 @@ final class creator {
      */
     private static function require_aggregation(int $reportid, string $identifier, string $aggregation): void {
         $instance = manager::get_report_from_id($reportid)->get_column($identifier);
+        if ($instance === null) {
+            throw new \coding_exception('Unknown column ' . $identifier);
+        }
+        if (in_array($aggregation, $instance->get_disabled_aggregation(), true)) {
+            throw new \coding_exception('Aggregation ' . $aggregation . ' is disabled for ' . $identifier);
+        }
         // Throws for an unknown aggregation and for one that does not fit the type of the column.
-        $instance->set_aggregation($aggregation);
+        (clone $instance)->set_aggregation($aggregation);
     }
 
     /**

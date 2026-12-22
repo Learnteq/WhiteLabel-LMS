@@ -3,11 +3,11 @@
 - Release: `local_ltqreports` 0.1.0 (Version 2026122305, MATURITY_ALPHA, `requires` 2025100600, `supported` [501, 503]) · Art: Inkrement 28 (Must, R1.5), kein Release · Datum: 2026-12-22
 - Umfang: `moodle/local/ltqreports` (Berichtsvorlagen im Report Builder, US-E10-001), CI-Workflow (sechs neue Einträge), Phase 7, Register offener Punkte
 - Testumgebung: keine. Auf dem Entwicklungsrechner gibt es weder eine Moodle-Installation noch eine Datenbank; die CI startet seit dem 2026-12-21 nicht (`startup_failure` ohne Jobs). Verfügbar war nur PHP 8.4.28 auf der Kommandozeile.
-- Verantwortlich: Entwicklung (Runde 1). Reviews, CI-Matrix und Produktleitung stehen aus.
+- Verantwortlich: Entwicklung (Runde 1 und 2), ein unabhängiges Review am Quelltext (Runde 2). Zweites Review, CI-Matrix und Produktleitung stehen aus.
 
 ## 1 Zusammenfassung
 
-Freigabe: nein. Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 0. Diese Zahlen sagen nichts über die Qualität aus, weil bisher kein Test gelaufen ist. Ausgeführt ist nur die Syntaxprüfung aller PHP-Dateien, das Einlesen der Vorlagen als JSON und von `install.xml` als XML, der Abgleich der Sprachschlüssel und actionlint für den Workflow. PHPUnit, Behat, axe, phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, Leistung und Sicherheitsprüfung sind **nicht gelaufen**. Der Merge ist erst nach grüner CI und den beiden Reviews möglich (OP-7.N28-CI, OP-7.N28-01).
+Freigabe: nein. Befunde aus dem Review in Runde 2: 1 mittel, 4 niedrig, alle bearbeitet, Nachtest steht aus (Abschnitt 4). Offen nach der Reparatur: kritisch 0, hoch 0, mittel 0, niedrig 0. Diese Zahlen sagen wenig über die Qualität aus, weil bisher kein Test gelaufen ist. Ausgeführt ist nur die Syntaxprüfung aller PHP-Dateien, das Einlesen der Vorlagen als JSON und von `install.xml` als XML, der Abgleich der Sprachschlüssel und actionlint für den Workflow. PHPUnit, Behat, axe, phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, Leistung und Sicherheitsprüfung sind **nicht gelaufen**. Der Merge ist erst nach grüner CI und den beiden Reviews möglich (OP-7.N28-CI, OP-7.N28-01).
 
 Am Quelltext des Kerns in den Zweigen MOODLE_501_STABLE und MOODLE_503_STABLE gelesen, nicht ausgeführt:
 
@@ -32,7 +32,7 @@ Annahmen, die weder gelesen noch ausgeführt sind:
 
 | Testart | Umfang | Ergebnis | Kennzahlen | Protokoll |
 |---|---|---|---|---|
-| Unit | PHPUnit `creator_test` (17 Testmethoden, eine davon mit 5 Datensätzen), `lifecycle_test` (4 Testmethoden) | nicht gelaufen | keine | keine Testumgebung, OP-7.N28-CI |
+| Unit | PHPUnit `creator_test` (18 Testmethoden, eine davon mit 5 Datensätzen), `lifecycle_test` (4 Testmethoden) | nicht gelaufen | keine | keine Testumgebung, OP-7.N28-CI |
 | Integration | CI-Matrix: Moodle 5.1 bis 5.3 mit PostgreSQL und MariaDB; jede Vorlage wird gegen die Datenbank ausgeführt | nicht gelaufen | keine | CI startet nicht |
 | End-to-End | Behat `templates.feature` (3 Szenarien ohne JavaScript), `accessibility.feature` (2 Szenarien mit axe) | nicht gelaufen | keine | OP-7.N28-CI |
 | Performance | kein Leistungstest. Die Berichte laufen im Report Builder des Kerns; die aggregierten Vorlagen gruppieren über alle Einschreibungen der Website. Der Hook im Seitenkopf vergleicht auf jeder Seite nur die Adresse | nicht gelaufen | keine | OP-7.N28-03 |
@@ -53,11 +53,21 @@ Nicht geprüft. Inkremente sind Vorabversionen; die Release-Tore laufen erst fü
 
 ## 4 Befunde
 
-Keine. Es ist kein Test gelaufen.
+Aus dem unabhängigen Review am Quelltext (Runde 2, ohne Ausführung). Es ist weiterhin kein Test gelaufen.
 
+| ID | Schweregrad | Befund | Reparatur | Regressionstest | Nachtest |
+|---|---|---|---|---|---|
+| QA-RP0.1.0-001 | mittel | Der Abschlussanteil des Kerns (`completion:completed`, Prozent) rechnet nur über Teilnehmende mit Abschlussdatensatz. 10 Einschreibungen, davon 2 mit Datensatz und beide abgeschlossen, ergaben „10 Einschreibungen, 100 %“; die Beschreibung versprach den Anteil aller Teilnehmenden | Beide Vorlagen zeigen zusätzlich die Zahl der Abschlüsse (`completion:timecompleted`, Anzahl); Überschrift und Beschreibung des Anteils nennen die Bezugsgröße; README. Ein Anteil über alle Einschreibungen ist mit Spalten des Kerns nicht möglich und bleibt offen (OP-7.N28-02) | `test_participant_without_completion_record` (hätte vorher an der Spaltenliste und an den Zahlen scheitern müssen) | nicht gelaufen |
+| QA-RP0.1.0-002 | niedrig | Scheitert das Aufräumen nach einer fehlerhaften Vorlage, ging der erste Fehler verloren. Die Ereignisse `report_created` und `report_deleted` eines nie gesehenen Berichts bleiben im Log (nicht repariert, bräuchte eine Vorprüfung aller Bezeichner) | Aufräumen in eigenem `try`; es wird immer `error_templatebroken` mit der ersten Meldung geworfen | keiner (Fehlerfall des Kerns nicht herstellbar) | nicht gelaufen |
+| QA-RP0.1.0-003 | niedrig | Die Prüfung der Aggregation veränderte die gemeinsame Spalteninstanz der Berichtsquelle und kannte gesperrte Aggregationen nicht | Prüfung auf einer Kopie und gegen `get_disabled_aggregation()` | keiner; die bestehenden Datensätze „aggregation that does not fit“ und „unknown aggregation“ decken den Weg ab | nicht gelaufen |
+| QA-RP0.1.0-004 | niedrig | Ungültiger Sitzungsschlüssel wurde stillschweigend übergangen; die erreichte Höchstzahl an Berichten zeigte sich erst nach dem Klick | `require_sesskey()`; Hinweis auf der Seite | keiner | nicht gelaufen |
+| QA-RP0.1.0-005 | niedrig | Überschriften und Berichtsname werden in der Sprache der erstellenden Person gespeichert, ohne dass die Doku es sagte | README | entfällt | entfällt |
+
+Verdacht aus dem Review, nicht belegt und nicht geändert: der Behat-Schritt `I should not see "Report templates"` bei ausgeschaltetem Feature könnte an verstecktem Navigationstext scheitern (im CI-Lauf zu beobachten, OP-7.N28-CI); „Einschreibungen“ zählt Einschreibungen statt Personen (jetzt im README).
 ## 5 Runden
 
 - Runde 1 (2026-12-22): Entwicklung ohne Testlauf. Ausgeführt: `php -l`, JSON- und XML-Prüfung, Abgleich der Sprachschlüssel, actionlint, Abgleich der genannten Kern-Schnittstellen mit dem Quelltext der Zweige 5.1 und 5.3. Nicht ausgeführt: alles Übrige (Abschnitt 2).
+- Runde 2 (2026-12-22): unabhängiges Review am Quelltext des Plugins und des Kerns (5.1 und 5.3, 5.2 ungelesen), ohne Ausführung: 1 Befund mittel, 4 niedrig, alle bearbeitet (Abschnitt 4). Ausgeführt nach der Reparatur: `php -l`, JSON-Prüfung, Abgleich der Sprachschlüssel. Nachtest durch PHPUnit und Behat steht aus (OP-7.N28-CI).
 
 ## 6 Risikoakzeptanzen
 

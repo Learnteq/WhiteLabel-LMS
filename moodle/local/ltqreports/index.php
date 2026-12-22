@@ -37,7 +37,8 @@ $reportsurl = new moodle_url('/reportbuilder/index.php');
 $enabled = access::enabled() && !empty($CFG->enablecustomreports);
 
 $key = optional_param('template', '', PARAM_ALPHANUMEXT);
-if ($key !== '' && $enabled && data_submitted() && confirm_sesskey()) {
+if ($key !== '' && $enabled && data_submitted()) {
+    require_sesskey();
     $reportid = creator::create($key);
     redirect(
         new moodle_url('/reportbuilder/edit.php', ['id' => $reportid]),
@@ -65,6 +66,9 @@ if ($enabled) {
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('templates', 'local_ltqreports'));
+if ($enabled && \core_reportbuilder\manager::report_limit_reached()) {
+    echo $OUTPUT->notification(get_string('limitreached', 'local_ltqreports'), \core\output\notification::NOTIFY_WARNING);
+}
 echo $OUTPUT->render_from_template('local_ltqreports/templates', [
     'enabled' => $enabled,
     'rows' => $rows,

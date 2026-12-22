@@ -143,7 +143,7 @@ final class creator_test extends core_reportbuilder_testcase {
         foreach ($templates as $key => $template) {
             $this->assertTrue($strings->string_exists('template_' . $key, 'local_ltqreports'), $key);
             $this->assertTrue($strings->string_exists('template_' . $key . '_desc', 'local_ltqreports'), $key);
-            $this->assertSame(1, $template['version'], $key);
+            $this->assertGreaterThanOrEqual(1, $template['version'], $key);
             $this->assertTrue(creator::available($template), $key);
             foreach ($template['columns'] as $column) {
                 if ($column['heading'] !== null) {
@@ -231,12 +231,42 @@ final class creator_test extends core_reportbuilder_testcase {
 
         $rows = $this->rows(creator::create('completionbycourse'));
         $this->assertCount(2, $rows);
-        $this->assertSame(['Data protection', '2'], array_slice($rows[0], 0, 2));
-        $this->assertStringStartsWith('100', $rows[0][2]);
-        $this->assertSame(['Fire safety', '2'], array_slice($rows[1], 0, 2));
-        $this->assertStringStartsWith('50', $rows[1][2]);
+        $this->assertSame(['Data protection', '2', '2'], array_slice($rows[0], 0, 3));
+        $this->assertStringStartsWith('100', $rows[0][3]);
+        $this->assertSame(['Fire safety', '2', '1'], array_slice($rows[1], 0, 3));
+        $this->assertStringStartsWith('50', $rows[1][3]);
     }
 
+    /**
+     * A participant without a completion record counts as an enrolment and not as a completion. The share only
+     * looks at participants with a record, so the two counts are what tells how many completed (QA-RP0.1.0-001).
+     */
+    public function test_participant_without_completion_record(): void {
+        $this->setAdminUser();
+        $course = $this->course_with_participants('Fire safety', 1, 1);
+        $this->getDataGenerator()->create_and_enrol($course, 'student');
+        $this->getDataGenerator()->create_and_enrol($course, 'student');
+
+        $reportid = creator::create('completionbycourse');
+        $this->assertSame(
+            ['course:fullname', 'user:username', 'completion:timecompleted', 'completion:completed'],
+            $this->columns($reportid)
+        );
+        $rows = $this->rows($reportid);
+        $this->assertCount(1, $rows);
+        $this->assertSame(['Fire safety', '4', '1'], array_slice($rows[0], 0, 3));
+        $this->assertStringStartsWith('50', $rows[0][3]);
+
+        $rows = $this->rows(creator::create('completionbycategory'));
+        $this->assertCount(1, $rows);
+        $this->assertSame(['4', '1'], array_slice($rows[0], 1, 2));
+
+        // In the list per person the state of the two without a record is empty, not "No".
+        $states = array_count_values(array_column($this->rows(creator::create('coursecompletion')), 2));
+        $this->assertSame(1, $states[get_string('yes')]);
+        $this->assertSame(1, $states[get_string('no')]);
+        $this->assertSame(2, $states['']);
+    }
     /**
      * Course completion by course lists every active participant with the completion state.
      */
