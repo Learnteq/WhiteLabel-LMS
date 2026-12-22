@@ -84,3 +84,9 @@ Keine Freigabe: Inkrement 22, kein Release. Der Branch ist nicht gemergt. Beding
 - OP-7.N22-02: CI startet nicht (`startup_failure`).
 - OP-7.N22-03: Anteil von `theme_ltq` an US-E09-003.
 - OP-7.N22-04: Nachweise von Hand, Leistung und Begrenzung der Abrufe.
+
+## Nachtrag 2026-12-22: zweites Review (Funktion, Testqualität, Barrierefreiheit)
+
+Statisch gegen den Code und den Moodle-Kern, ohne Ausführung; nicht jede Datei gelesen (Sprachdateien und Doku weitgehend ausgenommen).
+
+- **Kritisch, behoben:** Der Feed hätte die privaten Termine aller Personen enthalten (Kategorie-Parameter `0` wurde zu `[0]`). Jetzt `true` wie im Export des Kerns. Die frühere Sicherheitsdurchsicht hatte das übersehen. Regressionstest `test_own_events_with_time_and_link` (fremde private Notiz; neu auch ein Bereichstermin). PHPUnit nicht gelaufen, der Befund gilt bis zum CI-Lauf als nicht nachgetestet.
