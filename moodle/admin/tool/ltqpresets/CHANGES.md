@@ -2,6 +2,7 @@
 
 ## 0.1.1 (2026-12-22, Inkrement 33, nicht veröffentlicht)
 
+- Die Prüfregeln des Editors (`tiny_ltqa11yhint/rules`) stehen auf der Erlaubnisliste (OP-7.H02).
 - Preset `self-registration-consent` 1.1.0: `deleteunconfirmed` = 24 Stunden (US-E16-004 AK1), mit Warnung vor der Löschung wartender Konten.
 - Die Bestätigung auf der Kommandozeile und die Vorschau von Rückgängig nennen, was sich nicht zurückholen lässt.
 

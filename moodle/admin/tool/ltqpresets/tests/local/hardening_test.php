@@ -432,4 +432,16 @@ final class hardening_test extends \advanced_testcase {
             'actual' => 'integer',
         ]), $type['message']);
     }
+    /**
+     * A preset may choose the rules of the accessibility hints of the editor (OP-7.H02).
+     *
+     * @return void
+     */
+    public function test_editor_rules_are_allowed(): void {
+        $this->assertTrue(allowlist::allows_setting('tiny_ltqa11yhint', 'rules'));
+        $errors = preset_validator::validate($this->make_preset(['settings' => [
+            ['component' => 'tiny_ltqa11yhint', 'name' => 'rules', 'value' => 'imagealt'],
+        ]]))['errors'];
+        $this->assertSame([], $errors);
+    }
 }

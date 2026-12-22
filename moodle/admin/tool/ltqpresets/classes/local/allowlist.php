@@ -71,6 +71,8 @@ final class allowlist {
         // General settings shown in the design of the control console.
         'core/enablebadges' => null,
         'core/enablecompletion' => null,
+        // Rules of the accessibility hints in the editor (OP-7.H02).
+        'tiny_ltqa11yhint/rules' => null,
     ];
 
     /**

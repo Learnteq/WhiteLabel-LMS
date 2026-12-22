@@ -78,7 +78,7 @@ Kontrast und Farbmodus: Gemessen wird wie im Editor dargestellt. Hat ein Text ei
 ]
 ```
 
-  Die Auswahl der Prüfregeln (`tiny_ltqa11yhint/rules`) kann ein Preset noch nicht setzen, weil die Positivliste der Einstellungen in `tool_ltqpresets` (`classes/local/allowlist.php`) fest im Code steht (offener Punkt OP-A11YHINT-01).
+  Die Auswahl der Prüfregeln (`tiny_ltqa11yhint/rules`) kann ein Preset setzen (ab `tool_ltqpresets` 0.1.1).
 
 ## Datenschutz
 
@@ -100,7 +100,7 @@ Median und Maximum aus drei Messreihen auf dem Entwicklungsrechner. Ziel unter 2
 
 ## Abgrenzungen und offene Punkte
 
-- OP-A11YHINT-01: Prüfregeln je Mandant per Preset setzen braucht einen Eintrag `tiny_ltqa11yhint/rules` in der Positivliste von `tool_ltqpresets` (Änderung dort, nicht hier). Bis dahin: Admin-Einstellung je Instanz und Feature-Schlüssel im Preset.
+- OP-A11YHINT-01: erledigt, `tool_ltqpresets` 0.1.1 erlaubt `tiny_ltqa11yhint/rules` in Presets (noch nicht in einer Moodle-Instanz getestet).
 - OP-A11YHINT-02: ADR-0013, Punkt 6, sieht vor, dass der Flag-Dienst für `tiny`-Plugins auf Instanzebene zusätzlich den Kernschalter setzt. `local_ltqconsole` 0.1.0 tut das noch nicht. Wirkung heute: Ist der Schlüssel aus, lädt der Editor das Plugin nicht (geprüft je Kontext); in der Plugin-Verwaltung des Editors erscheint es aber weiter als aktiv.
 - OP-7.H05 (Risikoakzeptanz): Auslegung von US-E05-006 AK3 „Hinweis bleibt sichtbar“ (siehe Abschnitt Hinweis beim Schreiben und nach dem Speichern).
 - OP-7.H06: Leistung bei sehr großen, verschachtelten Texten auf schwachen Geräten (siehe Leistung).
