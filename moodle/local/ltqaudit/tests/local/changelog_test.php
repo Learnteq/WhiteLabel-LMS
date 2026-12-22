@@ -90,6 +90,23 @@ final class changelog_test extends audit_testcase {
     }
 
     /**
+     * A row in which the core itself stored its mask is a secret, whatever the name of the setting is.
+     */
+    public function test_value_masked_by_the_core(): void {
+        add_to_config_log('bindpw', '********', '********', 'auth_example');
+        add_to_config_log('harmless', '', '********', 'local_example');
+        add_to_config_log('maxusers', '1', '2', 'local_example');
+
+        $items = array_column($this->items(), null, 'subject');
+        $this->assertTrue($items['auth_example | bindpw']['masked']);
+        $this->assertSame('changed', $items['auth_example | bindpw']['new']);
+        $this->assertTrue($items['local_example | harmless']['masked']);
+        $this->assertSame('changed', $items['local_example | harmless']['new']);
+        $this->assertFalse($items['local_example | maxusers']['masked']);
+        $this->assertSame('2', $items['local_example | maxusers']['new']);
+    }
+
+    /**
      * Names that count as secrets, and names that do not.
      */
     public function test_is_secret(): void {

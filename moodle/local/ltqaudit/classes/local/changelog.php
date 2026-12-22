@@ -222,7 +222,9 @@ final class changelog {
         $name = (string) ($other['name'] ?? ($log->name ?? ''));
         $plugin = (string) ($other['plugin'] ?? ($log->plugin ?? ''));
         $subject = ($plugin === '' ? 'core' : $plugin) . ' | ' . $name;
-        if (self::is_secret($name)) {
+        // The core writes this mask itself for password settings, whatever their name is.
+        $maskedbycore = $log !== null && ($log->value === self::MASK || $log->oldvalue === self::MASK);
+        if (self::is_secret($name) || $maskedbycore) {
             // Only "changed": neither the old nor the new value leaves the database (AK3).
             $changed = get_string('change:changed', 'local_ltqaudit');
             return [$subject, self::MASK, $changed, true];
@@ -372,8 +374,8 @@ final class changelog {
      * (US-E25-003 AK2).
      *
      * The core has no event for the installation or removal of a plugin. The comparison runs in a scheduled task
-     * and when the change log is opened, so an entry carries the time it was noticed and no person. The first run
-     * only stores the state.
+     * only, never in a request of a person: an entry carries the time it was noticed, no person and no address.
+     * The first run only stores the state.
      *
      * @return int Number of entries written.
      */

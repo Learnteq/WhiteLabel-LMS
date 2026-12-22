@@ -29,7 +29,7 @@ Annahmen, die weder gelesen noch ausgeführt sind:
 
 | Testart | Umfang | Ergebnis | Kennzahlen | Protokoll |
 |---|---|---|---|---|
-| Unit | PHPUnit neu: `changelog_test` (12 Testmethoden); bestehende Tests des Plugins | nicht gelaufen | keine | keine Testumgebung, OP-7.N29-CI |
+| Unit | PHPUnit neu: `changelog_test` (13 Testmethoden); bestehende Tests des Plugins | nicht gelaufen | keine | keine Testumgebung, OP-7.N29-CI |
 | Integration | CI-Matrix: Moodle 5.1 bis 5.3 mit PostgreSQL und MariaDB; Upgrade von 0.2.0 | nicht gelaufen | keine | CI startet nicht |
 | End-to-End | Behat neu: `changes.feature` (2 Szenarien ohne JavaScript), `changes_accessibility.feature` (1 Szenario mit axe); bestehende Szenarien | nicht gelaufen | keine | OP-7.N29-CI |
 | Performance | kein Leistungstest. Die Seite filtert das Sicherheitsprotokoll über `eventname IN (...)` ohne eigenen Index und liest je Seite höchstens 50 Zeilen aus `config_log` und die betroffenen Rollen. Der Vergleich der Plugins liest eine Zeile je Plugin aus `config_plugins` | nicht gelaufen | keine | OP-7.N29-03 |
@@ -38,9 +38,9 @@ Annahmen, die weder gelesen noch ausgeführt sind:
 
 ### 2.1 Durchsicht Sicherheit und Datenschutz (Entwicklung, ohne Ausführung)
 
-- Die Seite verlangt dasselbe Recht wie das Sicherheitsprotokoll und prüft vorher den Ablauf einer Prüferrolle. Sie schreibt nichts außer den Plugin-Einträgen und dem Eintrag über die Ansicht einer Prüferin.
+- Die Seite verlangt dasselbe Recht wie das Sicherheitsprotokoll und prüft vorher den Ablauf einer Prüferrolle. Sie schreibt nichts außer dem Eintrag über die Ansicht einer Prüferin. Der Vergleich der Plugins läuft nur in der geplanten Aufgabe: Ein erster Entwurf löste ihn auch beim Öffnen der Seite aus und hätte dabei die IP-Adresse der lesenden Person an einen Eintrag ohne Person gehängt, den weder Auskunft noch Löschung erfasst hätten. Das ist vor dem Review entfernt.
 - Werte werden als reiner Text an die Vorlage gegeben und dort maskiert ausgegeben.
-- Geheimnisse: Die Erkennung am Namen ist eine Heuristik. Eine Einstellung mit einem Geheimnis und einem unauffälligen Namen würde mit Wert angezeigt; das ist die wichtigste offene Grenze dieser Version (OP-7.N29-02).
+- Geheimnisse: Zeilen, in denen der Kern selbst Sternchen gespeichert hat, gelten immer als Geheimnis. Darüber hinaus ist die Erkennung am Namen eine Heuristik. Eine Einstellung mit einem Geheimnis und einem unauffälligen Namen würde mit Wert angezeigt; das ist die wichtigste offene Grenze dieser Version (OP-7.N29-02).
 - Die Seite macht Werte aus `config_log` für Personen mit dem Leserecht sichtbar, also auch für Prüferinnen ohne Website-Konfiguration. Bisher sahen diese Werte nur Website-Admins im Bericht des Kerns. Das ist der Zweck der Story, aber eine Erweiterung des Leserechts.
 - Die Plugin-Einträge enthalten nur Komponentennamen und Versionsnummern.
 

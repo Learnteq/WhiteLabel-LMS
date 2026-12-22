@@ -56,9 +56,6 @@ if (!compat::feature_enabled()) {
     exit;
 }
 
-// Plugins that were installed, updated or removed since the last look enter the log before it is read.
-changelog::detect_plugin_changes();
-
 [$total, $records] = changelog::search($kind, $page * changelog::PERPAGE, changelog::PERPAGE);
 if (auditors::has_active((int) $USER->id)) {
     // Every view of an auditor is recorded (US-E25-001 AK3).
