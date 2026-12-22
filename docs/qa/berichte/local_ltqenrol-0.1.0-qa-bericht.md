@@ -87,3 +87,9 @@ Keine Freigabe: Inkrement 24, kein Release. Der Branch ist nicht gemergt. Beding
 - OP-7.N24-01: zwei unabhängige Reviews.
 - OP-7.N24-02: fachliche Entscheidungen (Entfernen im Assistenten, mehrere Instanzen, Rechte).
 - OP-7.N24-03: Nachweise von Hand.
+
+## Nachtrag 2026-12-22: zweites Review (Funktion, Testqualität, Barrierefreiheit)
+
+Statisch gegen den Code und den Moodle-Kern, ohne Ausführung; nicht jede Datei gelesen (Sprachdateien und Doku weitgehend ausgenommen).
+
+- **Niedrig, behoben:** Eine Prüfung der Rollenauswahl bestand auch ohne die Option. Nicht nachgetestet.
