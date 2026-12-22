@@ -24,6 +24,7 @@ use theme_ltq\local\colour_mode;
 use theme_ltq\local\compat;
 use theme_ltq\local\course_header;
 use theme_ltq\local\course_sections;
+use theme_ltq\local\learning_path;
 
 /**
  * The one renderer of theme_ltq (ADR-0014 decision 1).
@@ -386,16 +387,17 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * {@see slot_content::CORE_MARKER}, where the login form of the core appears unchanged; without the marker the
      * content of the slot comes first. Without content in the slot the core output stays unchanged.
      * On the main page of an assignment the grading progress (people who grade) and the submission status
-     * (learners) come first, above the output of the core (packages 2a and 2b, decision on OP-7.T12).
+     * (learners) come first, above the output of the core (packages 2a and 2b, decision on OP-7.T12). On the course
+     * page the learning path comes first in the same way (US-E07-003).
      *
      * @return string HTML fragment.
      */
     public function main_content() {
         $main = parent::main_content();
-        $assign = $this->ltq_assign_areas();
+        $areas = $this->ltq_assign_areas() . $this->ltq_learning_path();
         $opening = '<div role="main">';
-        if ($assign !== '' && str_starts_with($main, $opening)) {
-            return $opening . $assign . substr($main, strlen($opening));
+        if ($areas !== '' && str_starts_with($main, $opening)) {
+            return $opening . $areas . substr($main, strlen($opening));
         }
         $slotname = match ($this->page->pagelayout) {
             'frontpage' => slot_content::FRONTPAGE,
@@ -425,6 +427,23 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $slot = str_replace(slot_content::CORE_MARKER, '', $slot);
         $wrapped = \html_writer::div($slot, 'ltq-slot ltq-slot-' . $slotname, ['data-ltq-slot' => $slotname]);
         return $opening . $wrapped . $core . $closing;
+    }
+
+    /**
+     * Learning path of the current course for learners (US-E07-003).
+     *
+     * A failure must not break the page of the core: it is reported as debugging message and nothing is added.
+     *
+     * @return string HTML, or an empty string.
+     */
+    public function ltq_learning_path(): string {
+        try {
+            $context = learning_path::export($this->page);
+            return $context === null ? '' : $this->render_from_template('theme_ltq/learning_path', $context);
+        } catch (\Throwable $e) {
+            debugging('The learning path could not be shown: ' . $e->getMessage(), DEBUG_DEVELOPER);
+            return '';
+        }
     }
 
     /**

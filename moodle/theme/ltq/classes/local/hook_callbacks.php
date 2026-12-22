@@ -122,4 +122,21 @@ final class hook_callbacks {
         }
         primary_navigation::flatten($hook->get_primaryview());
     }
+
+    /**
+     * Declare the learning path layout in the control console (US-E07-003, ADR-0013). Off by default, switchable per
+     * category and course.
+     *
+     * @param \local_ltqconsole\hook\feature_registration $hook Hook.
+     * @return void
+     */
+    public static function declare_features(\local_ltqconsole\hook\feature_registration $hook): void {
+        $hook->add_feature(
+            learning_path::FEATURE,
+            default: false,
+            levels: [CONTEXT_SYSTEM, CONTEXT_COURSECAT, CONTEXT_COURSE],
+            title: 'feature_learningpath',
+            description: 'feature_learningpath_desc',
+        );
+    }
 }

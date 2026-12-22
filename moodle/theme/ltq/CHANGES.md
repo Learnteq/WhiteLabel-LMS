@@ -1,5 +1,18 @@
 # Änderungen theme_ltq
 
+## 0.5.0 (unveröffentlicht)
+
+Version 2026122300: Lernpfad im Kurs (US-E07-003, `neu:theme_lernpfad`, OP-7.V10). `requires` und `supported` unverändert, keine Datenbankänderung, kein neuer Template-Override.
+
+### Neu
+
+- Feature-Schlüssel `theme_ltq:learningpath` („Lernpfad-Layout“) in der Steuerkonsole, Standard aus, schaltbar je Instanz, Kategorie und Kurs (ADR-0013). Ohne `local_ltqconsole` erscheint kein Lernpfad.
+- Kursseite für Lernende: geordnete Liste der Stationen über den Kursinhalten mit „Schritt n von m“, Status als Text und Symbol, aktuelle Station hervorgehoben (`aria-current="step"`), senkrecht ohne waagerechtes Scrollen. Klasse `local/learning_path.php`, Template `theme_ltq/learning_path`, Ausgabe über `core_renderer::main_content()`, Regeln in `scss/ltq/_course.scss`.
+
+### Tests
+
+- PHPUnit: `tests/local/learning_path_test.php`.
+
 ## 0.4.0 (unveröffentlicht)
 
 Version 2026122100, Inkrement 21 der Phase 7: Überarbeitung der Oberfläche nach [ADR-0030](../../../docs/adr/0030-visuelle-richtung-theme.md) (Richtung „Premium-SaaS-Standard“). `requires` und `supported` unverändert, keine Datenbankänderung, keine neuen Einstellungen, keine Template-Änderung.

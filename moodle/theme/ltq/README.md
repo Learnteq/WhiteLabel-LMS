@@ -199,7 +199,7 @@ Statusbereiche der Aufgabe statt Renderer-Override (Entscheidung zu OP-7.T12, 02
 
 Abschnitte (US-E03-002): Beim ersten Aufruf eines Kurses durch eine Lernende ohne gespeicherte Präferenz setzt das Theme die Kern-Präferenz `coursesectionspreferences_<Kurs-ID>` (Eintrag `contentcollapsed`, `\core_courseformat\base::set_sections_preference()`, in 5.1, 5.2 und 5.3 vorhanden): offen bleibt der aktuelle Abschnitt (Markierung bzw. aktuelle Woche), sonst der erste mit offener Aktivität, sonst der erste. Eine vorhandene Präferenz wird nie überschrieben, Bearbeitende und der Bearbeitungsmodus bleiben unberührt. Die Präferenz gehört dem Kern; das Theme speichert nichts Eigenes. Kein Template-Override, weil `section.mustache` in 5.3 abweicht und der reaktive Kurseditor es rendert.
 
-Feature-Flags: `theme_ltq` nutzt kein Flag von `local_ltqconsole`. Die Overrides sind immer aktiv, Rückfall ist das Verhalten von Boost. Der Kurs-Header folgt dem Feature `block_ltqnext`, das der Block selbst prüft.
+Feature-Flags: Nur der Lernpfad (unten) hat ein eigenes Flag. Die Overrides sind immer aktiv, Rückfall ist das Verhalten von Boost. Der Kurs-Header folgt dem Feature `block_ltqnext`, das der Block selbst prüft.
 
 Primäre Aktionen (US-E04-002 AK3): `classes/local/primary_actions.php` listet die Selektoren (eigene Markierung `ltq-primary-action`, Anmelden `#loginbtn`, Abgeben in `mod_assign`, „Nächste Seite“ und „Abgabe beenden“ in `mod_quiz`); `scss/ltq/_responsive.scss` gibt genau diesen Selektoren 44 x 44 px (`--ltq-size-target-touch`), der Test prüft die Übereinstimmung.
 
@@ -226,6 +226,14 @@ Die Richtung ist in [ADR-0030](../../../docs/adr/0030-visuelle-richtung-theme.md
 - Kursbilder: Der Kern erzeugt ohne hochgeladenes Bild ein Muster als SVG-Daten-URI im Inline-Stil. Nur diese Muster ersetzt das Theme durch ein Feld aus der Markenfarbe des Mandanten (Primär- und Akzentskala, drei Varianten im Wechsel); hochgeladene Bilder bleiben. Dafür ist `!important` nötig, weil der Kern das Muster im `style`-Attribut setzt.
 - Bedienelemente: Schaltflächen, Formularfelder mit Fokusring (3 px, Primär 500 mit 22 %), Aufklappmenüs, Reiter, Fortschrittsbalken und Tabellen sind an die Tokens gebunden; Zielgrößen und Fokusreihenfolge des Kerns bleiben.
 - Barrierefreiheit: Farben nur aus Tokens (Test `surfaces_styles_test`), Kontraste in beiden Modi mit axe geprüft, im Modus erzwungener Farben kehren die Rahmen zurück. Bewegung (Anheben der Kurskarten um 1 px) folgt der Einstellung „Bewegung reduzieren“ über `_motion.scss`.
+
+## Lernpfad im Kurs (0.5.0, US-E07-003)
+
+Feature-Schlüssel `theme_ltq:learningpath`, Standard aus; einschalten in der Steuerkonsole je Instanz, Kategorie oder Kurs. Lernende sehen ihn auf der Kursseite (nicht im Bearbeitungsmodus), wenn der Kurs die Abschlussverfolgung nutzt.
+
+- Stationen sind die Aktivitäten mit Abschlussverfolgung in Kursreihenfolge, einschließlich Unterabschnitten. Ein gesperrter Abschnitt oder Unterabschnitt ist eine Station mit seinem Namen, weil der Kern dessen Aktivitäten nicht zeigt. Verborgenes ohne Verfügbarkeitshinweis fehlt.
+- Status aus Core Completion und Availability: abgeschlossen, gesperrt, aktuell (erste verfügbare, nicht abgeschlossene Station), offen (weitere verfügbare Stationen in Kursen ohne lineare Reihenfolge).
+- Der Lernpfad zeigt den Stand beim Laden der Seite; manuelles Abschließen aktualisiert ihn erst beim nächsten Laden.
 
 ## Schriften
 
