@@ -15,7 +15,7 @@ Plan gibt keine Freigabe: PHPUnit und Behat sind für diese PRs nicht gelaufen.
 
 29, 27, 41, 42, 43, 44, 45, 40, 39, 37, 38, 28, 30, 31, 32, 33, 34, 36, 35, 46
 
-PR 46 (nur ein Test) kam nach der Probe dazu und war nicht Teil von ihr.
+PR 46 bis 51 kamen nach der Probe dazu und waren nicht Teil von ihr. PR 47 gehört nach PR 36, PR 48 nach PR 40; PR 46, 49, 50 und 51 bauen direkt auf `main` auf.
 
 PR 36 baut auf PR 34 auf, PR 38 auf PR 37: erst die Basis mergen, ohne Squash.
 
