@@ -214,6 +214,7 @@ final class settings_search {
                 'path' => $path,
                 'url' => '',
                 'caps' => [],
+                'ctx' => 0,
                 'hidden' => false,
             ], $terms);
         }
@@ -221,15 +222,26 @@ final class settings_search {
     }
 
     /**
-     * Feature keys that are switched off for the site, by declaring component.
+     * Modules that are switched off for the site, by declaring component.
      *
-     * @return string[] Component => first feature key of it that is switched off.
+     * A module is off when the feature key named like its component is off. A component without such a key is off
+     * when all of its keys are off.
+     *
+     * @return string[] Component => feature key to switch it on again.
      */
     public static function switched_off(): array {
-        $off = [];
+        $keys = [];
         foreach (features::get_declarations() as $declaration) {
-            if (!isset($off[$declaration->component]) && !features::enabled($declaration->key)) {
-                $off[$declaration->component] = $declaration->key;
+            $keys[$declaration->component][$declaration->key] = features::enabled($declaration->key);
+        }
+        $off = [];
+        foreach ($keys as $component => $states) {
+            if (array_key_exists($component, $states)) {
+                if (!$states[$component]) {
+                    $off[$component] = $component;
+                }
+            } else if (!in_array(true, $states, true)) {
+                $off[$component] = (string) array_key_first($states);
             }
         }
         return $off;
@@ -250,7 +262,6 @@ final class settings_search {
         if (\core_text::strlen($query) < self::MIN_LENGTH) {
             return [];
         }
-        $system = \context_system::instance();
         $off = self::switched_off();
         $allowed = [];
         $entries = [];
@@ -262,8 +273,12 @@ final class settings_search {
             // The index is built with the rights of this user. This check covers rights taken away since then.
             $may = !$entry['caps'];
             foreach ($entry['caps'] as $capability) {
-                $allowed[$capability] ??= has_capability($capability, $system);
-                $may = $may || $allowed[$capability];
+                $id = $capability . '@' . $entry['ctx'];
+                if (!isset($allowed[$id])) {
+                    $context = \context::instance_by_id($entry['ctx'], IGNORE_MISSING);
+                    $allowed[$id] = $context && has_capability($capability, $context);
+                }
+                $may = $may || $allowed[$id];
             }
             if ($may) {
                 $entries[] = $entry;

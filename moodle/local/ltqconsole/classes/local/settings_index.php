@@ -127,7 +127,8 @@ final class settings_index {
     /**
      * Complete an entry with the folded fields the ranking compares.
      *
-     * @param array $entry Entry with key, type, section, name, plugin, component, title, desc, path, url, caps, hidden.
+     * @param array $entry Entry with key, type, section, name, plugin, component, title, desc, path, url, caps, ctx
+     *     (context the capabilities are checked in, 0 for none) and hidden.
      * @param array $terms Everyday terms by key.
      * @return array
      */
@@ -218,6 +219,7 @@ final class settings_index {
             return;
         }
         $caps = array_values(array_map('strval', (array) ($node->req_capability ?? [])));
+        $ctx = empty($node->context) ? (int) \context_system::instance()->id : (int) $node->context->id;
         $pathtext = implode(' > ', $path);
         $issettingpage = property_exists($node, 'settings');
         if ($issettingpage) {
@@ -244,6 +246,7 @@ final class settings_index {
             'path' => $pathtext,
             'url' => $url,
             'caps' => $caps,
+            'ctx' => $ctx,
             'hidden' => $hidden,
         ], $terms);
         if (!$issettingpage) {
@@ -269,6 +272,7 @@ final class settings_index {
                 'path' => $pagepath,
                 'url' => '',
                 'caps' => $caps,
+                'ctx' => $ctx,
                 'hidden' => $hidden,
             ], $terms);
         }
