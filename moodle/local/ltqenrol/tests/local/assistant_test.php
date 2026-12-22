@@ -322,7 +322,11 @@ final class assistant_test extends enrol_testcase {
         $this->assertSame([], assistant::validate($course, $data));
 
         $form = new \local_ltqenrol\form\assistant_form(null, ['course' => $course, 'selfrole' => $manager]);
-        $this->assertStringContainsString('value="' . $manager . '"', $form->render());
+        // The option of the role select: "value" alone also matches the checkboxes of the form.
+        $this->assertMatchesRegularExpression(
+            '~<select[^>]*name="selfrole"(?:(?!</select>).)*<option value="' . $manager . '"~s',
+            $form->render()
+        );
 
         $DB->delete_records('enrol', ['courseid' => $course->id, 'enrol' => 'self']);
         set_config('roleid', $manager, 'enrol_self');
