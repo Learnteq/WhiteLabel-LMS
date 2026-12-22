@@ -7,7 +7,7 @@
 
 ## 1 Zusammenfassung
 
-Freigabe: nein. Stand nach Runde 2: 10 Befunde, davon 9 behoben (Nachtest in der CI offen) und 1 offen (mittel, AK3 nicht gemessen). Diese Zahlen sagen wenig über die Qualität aus: **PHPUnit, Behat und axe sind nicht gelaufen**, auch die bestehenden Tests der Konsole und der abhängigen Plugins nicht erneut. Ebenfalls nicht gelaufen: phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, der Upgrade-Schritt, jede Messung der Geschwindigkeit im Browser.
+Freigabe: nein. Stand nach Runde 2: 11 Befunde, davon 9 behoben (Nachtest in der CI offen) und 2 offen (mittel: AK3 nicht gemessen; niedrig: QA-CO0.2.0-011). Diese Zahlen sagen wenig über die Qualität aus: **PHPUnit, Behat und axe sind nicht gelaufen**, auch die bestehenden Tests der Konsole und der abhängigen Plugins nicht erneut. Ebenfalls nicht gelaufen: phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, der Upgrade-Schritt, jede Messung der Geschwindigkeit im Browser.
 
 Stand der Akzeptanzkriterien von US-E14-002:
 
@@ -91,6 +91,7 @@ Quelle: zweite Durchsicht der Entwicklung (E) und ein unabhängiges Review am Co
 | QA-CO0.2.0-008 | niedrig (R) | Doku und Kommentare sagten, der Index enthalte „nie Werte“; einzelne Beschreibungen des Kerns nennen ein Verzeichnis des Servers | Aussage auf gespeicherte Werte begrenzt | Doku | behoben |
 | QA-CO0.2.0-009 | niedrig (E) | Rechte wurden bei der Suche im Systemkontext nachgeprüft, auch wenn eine Seite einen eigenen Kontext hat | der Kontext der Seite steht im Index und wird geprüft | `test_only_what_the_user_may_open` prüft im Kontext des Eintrags | behoben, nicht gelaufen |
 | QA-CO0.2.0-010 | mittel (R) | AK3 ist gefährdet und ungemessen: bei leerem Cache baut der erste Aufruf den ganzen Administrationsbaum; eine synthetische Messung des Reviews mit 6.000 Einträgen und vier Wörtern ergab 216 ms allein für die Rangfolge | keine; erst messen, dann die Rangfolge beschleunigen (Titelwörter beim Indexbau zerlegen) | Messung nach OP-7.N30-03 | **offen**; lokal gemessen nur die Rangfolge: 6.288 Einträge (Näherungsindex vierfach, PHP 8.4 CLI), 57 bis 59 ms je Anfrage im Mittel, 120 bis 124 ms bei vier Wörtern. Lesen aus dem Cache, Web Service und Aufbau des Baums sind nicht gemessen |
+| QA-CO0.2.0-011 | niedrig (R, am Kern 5.3 bestätigt) | Seiten mit eigener Zugriffsfunktion (`accesscallback`, im Kern die Berichtsseiten in `reportbuilder.php`) haben keine Berechtigungen im Index; nach entzogenem Zugriff können sie bis zu einer Stunde als Treffer mit Titel erscheinen. Die Seite selbst verweigert den Zugriff | keine: Verwerfen des Index bei jeder Rollenänderung träfe jede Einschreibung, ein Weglassen der Seiten nähme Funktion | keiner | **offen**, begründet |
 
 Hinweise des Reviews ohne Befund, im Register unter OP-7.N30-01 weiterzuführen: Seiten mit eigener Zugriffsprüfung statt Rechten (`accesscallback`) können nach entzogenem Zugriff bis zu einer Stunde als Treffer mit Titel erscheinen; die axe-Szenarien prüfen nur Treffer vom Typ Feature-Schlüssel; die Adresse `/admin/settings.php` ist fest und passt nicht zu einem umbenannten Administrationsverzeichnis.
 ## 5 Runden
