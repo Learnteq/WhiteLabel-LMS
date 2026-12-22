@@ -140,7 +140,7 @@ final class catalogue {
                 'originalcourseid']],
             '\local_ltqconsole\event\feature_state_updated' => [self::CONFIG, ['feature', 'oldstate', 'newstate', 'level']],
             '\local_ltqconsole\event\approval_recorded' => [self::CONFIG, ['feature']],
-            '\local_ltqconsole\event\approval_revoked' => [self::CONFIG, ['feature']],
+            '\local_ltqconsole\event\approval_revoked' => [self::CONFIG, ['feature', 'reason']],
             '\tool_ltqpresets\event\preset_applied' => [self::CONFIG, ['presetid', 'runuuid', 'changecount', 'origin']],
             '\tool_ltqpresets\event\preset_undone' => [self::CONFIG, ['presetid', 'undonerunuuid', 'changecount']],
             '\tool_ltqpresets\event\preset_imported' => [self::CONFIG, ['presetid', 'presetversion']],
