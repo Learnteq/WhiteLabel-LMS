@@ -43,7 +43,7 @@ final class sequencer_test extends paths_testcase {
     }
 
     /**
-     * An activity the person may not edit keeps its restriction, also when others are replaced.
+     * An activity the person may not edit is not changed, and none without a restriction counts as kept.
      *
      * @return void
      */
@@ -58,10 +58,15 @@ final class sequencer_test extends paths_testcase {
         assign_capability('moodle/course:manageactivities', CAP_PREVENT, $roleid, \context_module::instance($two->cmid)->id);
         $this->setUser($teacher);
 
+        $this->assertContains(sequencer::ACTION_LOCKED, array_column(sequencer::plan($course, true), 'action'));
         $result = sequencer::apply($course, true);
 
-        $this->assertSame(['set' => 1, 'replaced' => 0, 'kept' => 1, 'unchanged' => 0], $result);
+        $this->assertSame(['set' => 1, 'replaced' => 0, 'kept' => 0, 'unchanged' => 0], $result);
         $this->assertNull($this->availability($two));
+
+        $this->setAdminUser();
+        $this->getDataGenerator()->create_module('qbank', ['course' => $course->id]);
+        $this->assertNotContains('qbank', array_column(sequencer::plan($course, false), 'modname'));
     }
 
     /**

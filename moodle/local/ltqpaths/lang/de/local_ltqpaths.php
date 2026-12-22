@@ -26,6 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['action_first'] = 'Erster Schritt, bleibt offen';
 $string['action_keep'] = 'Behält die eigene Voraussetzung';
+$string['action_locked'] = 'Bleibt ohne Voraussetzung, Sie dürfen sie nicht bearbeiten';
 $string['action_replace'] = 'Voraussetzung wird ersetzt, verlangt: {$a}';
 $string['action_replacefirst'] = 'Voraussetzung wird entfernt, erster Schritt bleibt offen';
 $string['action_set'] = 'Verlangt: {$a}';

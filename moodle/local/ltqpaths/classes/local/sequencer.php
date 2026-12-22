@@ -46,6 +46,9 @@ final class sequencer {
     /** @var string The activity already has exactly the restriction of the path. */
     public const ACTION_UNCHANGED = 'unchanged';
 
+    /** @var string The activity would get the restriction, but the person may not edit it. */
+    public const ACTION_LOCKED = 'locked';
+
     /**
      * What keeps the assistant from working in a course.
      *
@@ -107,6 +110,10 @@ final class sequencer {
                 if ($depth < 5) {
                     self::collect($delegated, $activities, $depth + 1);
                 }
+                continue;
+            }
+            // Question banks and the like are not on the course page and are no step of a path.
+            if (!$cm->is_of_type_that_can_display()) {
                 continue;
             }
             $activities[] = $cm;
@@ -175,7 +182,8 @@ final class sequencer {
                 in_array($action, [self::ACTION_SET, self::ACTION_REPLACE], true)
                 && !has_capability('moodle/course:manageactivities', \context_module::instance($cm->id))
             ) {
-                $action = self::ACTION_KEEP;
+                // Only a restriction that exists can be kept.
+                $action = $restricted ? self::ACTION_KEEP : self::ACTION_LOCKED;
             }
             $tracked = $cm->completion != COMPLETION_TRACKING_NONE;
             $plan[] = [
