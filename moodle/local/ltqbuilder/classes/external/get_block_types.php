@@ -102,7 +102,7 @@ class get_block_types extends base {
                 'provides' => new external_multiple_structure(new external_value(
                     PARAM_ALPHANUMEXT,
                     'Function the block provides for page checks, for example loginform (mandatory login block)'
-                ), 'Data the block type provides'),
+                ), 'Functions the block provides for page checks'),
             ]), 'Block types of the editor'),
         ]);
     }
