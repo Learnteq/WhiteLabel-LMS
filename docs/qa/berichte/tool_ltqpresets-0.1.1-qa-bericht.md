@@ -43,3 +43,7 @@ Alle PHPUnit-Tests und Behat-Szenarien des Plugins, der Cron-Lauf, der Weg einer
 ## 6 Risikoakzeptanzen und Freigabe
 
 Keine. Keine Freigabe: der Branch ist nicht gemergt.
+
+## Nachtrag 2026-12-22: Sicherheitsdurchsicht
+
+Durchgesehen wurde der Code-Diff (Erlaubnisliste, Engine, Kommandozeile, Preset, englische Texte), nicht die Tests und nicht die deutschen Texte; nichts wurde ausgeführt. Kein Sicherheitsbefund. Kosmetisch: Der Warntext nennt fest 24 Stunden, auch wenn Rückgängig eine kürzere Frist zurücksetzt.
