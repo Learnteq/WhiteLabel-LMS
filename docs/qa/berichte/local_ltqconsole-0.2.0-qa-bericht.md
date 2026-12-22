@@ -125,3 +125,9 @@ Keine Freigabe: Inkrement 30, kein Release. Ein mittlerer Befund ist offen (QA-C
 - OP-7.N30-01: zwei unabhängige Reviews.
 - OP-7.N30-02: Abnahme der Referenzaufgaben und fachliche Entscheidungen.
 - OP-7.N30-03: Nachweise von Hand, insbesondere AK3.
+
+## Nachtrag 2026-12-22: zweites Review (Funktion, Testqualität, Barrierefreiheit)
+
+Statisch gegen den Code und den Moodle-Kern, ohne Ausführung; nicht jede Datei gelesen (Sprachdateien und Doku weitgehend ausgenommen).
+
+- **Mittel, behoben:** Ein Suchtreffer fokussierte Passwort- und gesperrte Einstellungen nicht (US-E14-002 AK2). Die Build-Datei ist von Hand angepasst, `grunt` ist nicht gelaufen. Nicht nachgetestet.
