@@ -209,6 +209,10 @@ Personenbezug: `usermodified` der Seiten und Starter-Sites, `userid` und `usermo
 
 Außerhalb der Datenbank: Der Anwendungscache `previewdocs` hält ungespeicherte Dokumente der Live-Vorschau mit der ID der bearbeitenden Person höchstens 15 Minuten (ein Eintrag je Seite und Person); der Browser der bearbeitenden Person hält eine Kopie ungespeicherter Änderungen im `localStorage`, an die Person gebunden, höchstens 24 Stunden, und die Login-Seite entfernt sie. Beides steht in den Datenschutz-Metadaten (`privacy:metadata:core_cache`); exportiert wird es nicht, weil es nur kurzlebige Arbeitskopien sind.
 
+## Deinstallation
+
+Tabellen, Einstellungen, Dateien, Rechte, Aufgaben und Caches entfernt der Kern, `db/uninstall.php` die Flags der Steuerkonsole. Was eine Starter-Site über den Kern angelegt hat (Kursbereiche, Kurse, Termine, Menüeinträge, Markenfarbe von `theme_ltq`), bleibt. Mit dem Plugin verschwindet auch das Manifest: Wer die Beispielinhalte nicht behalten will, entfernt sie vor der Deinstallation mit „Beispielinhalte entfernen“.
+
 ## Tests
 
 - PHPUnit: `vendor/bin/phpunit --testsuite local_ltqbuilder_testsuite` (Validator, Dokumente und Migration, Blockregister mit Test-Plugin, jede Prüfregel positiv und negativ, Rendering und Cache, Revisionen, Sperren und Aufbewahrung, Rechte, Webservices, Privacy, Feature-Flag, Theme-Slot).
