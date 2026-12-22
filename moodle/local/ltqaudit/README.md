@@ -20,6 +20,7 @@ Quellen: Story und Akzeptanzkriterien `docs/phase-1/stories-E16-E29-betrieb.md` 
 | Website-Administration > Berichte > Sicherheitsprotokoll (`index.php`, Filter und CSV-Export) | `local/ltqaudit:viewsecuritylog` (RISK_PERSONAL, keinem Archetyp zugewiesen; Website-Admins haben es immer) |
 | Website-Administration > Plugins > Lokale Plugins > Audit-Zentrale (Weiterleitung, Aufbewahrung) | Website-Konfiguration |
 | Web Service `local_ltqaudit_get_security_log` (lesend, AJAX) | `local/ltqaudit:viewsecuritylog` im Systemkontext |
+| Website-Administration > Berichte > Prüferinnen und Prüfer des Sicherheitsprotokolls (`auditors.php`, ab 0.2.0) | `local/ltqaudit:manageauditors` (RISK_PERSONAL, RISK_CONFIG, keinem Archetyp zugewiesen) |
 
 ## Erfasste Ereignisse
 
@@ -47,6 +48,15 @@ Jeder Eintrag wird zusätzlich als eine JSON-Zeile weitergeleitet (Einstellung `
 
 Filter nach Kategorie, Konto (Anmeldename, eindeutige E-Mail-Adresse oder ID, `id:` vor einer Zahl sucht nur nach der ID; ist eine Zahl Anmeldename eines Kontos und ID eines anderen, zeigt der Bericht einen Hinweis statt Einträgen; zeigt Einträge, in denen das Konto handelte oder betroffen war), IP-Adresse (genau oder Anfang mit Punkt oder Doppelpunkt, ohne Unterscheidung der Groß- und Kleinschreibung; die genaue Suche nutzt den Index auf `ip`, die Suche nach dem Anfang auf PostgreSQL nur mit Sortierfolge C) und Zeitraum (ganze Tage in der Zeitzone der ansehenden Person, auch an Tagen mit Zeitumstellung). 50 Einträge je Seite, neueste zuerst. Jeder CSV-Download wird selbst protokolliert (Kategorie Datenexport). Der CSV-Export enthält nur Kennungen und die Zeit in UTC; Textwerte, die mit =, +, -, @, Tabulator oder Wagenrücklauf beginnen, erhalten einen vorangestellten Apostroph.
 
+## Prüferrolle mit befristetem Lesezugriff (US-E25-001, ab 0.2.0)
+
+- Die Installation legt die Rolle „Prüferin/Prüfer“ an (Kurzname `ltqauditor`, nur Systemkontext, ohne Archetyp). Sie hat genau ein Recht: `local/ltqaudit:viewsecuritylog` (lesend). Einstellungen, Bewertungen und Nutzerdaten kann sie nicht ändern (AK1).
+- Auf der Seite „Prüferinnen und Prüfer des Sicherheitsprotokolls“ erteilt die Instanz-Admin den Zugriff: Anmeldename des Kontos und „Zugriff bis“ (Vorschlag 14 Tage, höchstens 365 Tage). Die Seite zeigt aktive und beendete Zugriffe und widerruft einen Zugriff mit einem Knopf.
+- Jede Erteilung ist eine Zeile in `local_ltqaudit_grant` und eine Rollenzuweisung des Kerns mit der Komponente `local_ltqaudit` und der Kennung der Erteilung. Eine neue Erteilung für dieselbe Person ersetzt die alte.
+- Ist das Datum erreicht, endet der Zugriff beim nächsten Aufruf des Sicherheitsprotokolls oder des Web Service durch die Person, noch vor der Rechteprüfung, und spätestens mit der geplanten Aufgabe `expire_auditor_grants` (alle 15 Minuten) (AK2). Die Aufgabe schließt auch Erteilungen, deren Rollenzuweisung nicht mehr besteht, etwa nach der Löschung des Kontos.
+- Protokoll (AK3): Erteilung und Ende stehen als eigene Einträge `local_ltqaudit:auditor_granted` und `local_ltqaudit:auditor_ended` in der Kategorie Rollen, zusätzlich zu den Ereignissen `role_assigned` und `role_unassigned` des Kerns. Jede Ansicht des Sicherheitsprotokolls durch eine Person mit aktiver Erteilung steht als `local_ltqaudit:log_viewed` in der Kategorie Exporte, mit Zahlen und der Art der Filter, ohne Filterwerte; Downloads und Abrufe über den Web Service werden wie bisher für alle Personen festgehalten.
+- Keine andere Rolle darf die Prüferrolle zuweisen. Website-Admins können sie trotzdem von Hand zuweisen oder das Recht `local/ltqaudit:viewsecuritylog` einer anderen Rolle geben; beides hat dann keine Frist, ist eine bewusste Entscheidung der Instanz-Admin und steht im Sicherheitsprotokoll (OP-7.N27-02).
+
 ## Web Service
 
 `local_ltqaudit_get_security_log`: Filter `category`, `userid`, `timefrom`, `timeto`, `sinceid` (aufsteigend ab dieser ID, für Abrufe in Abständen), `page`, `perpage` (höchstens 500). Antwort `total` und `items` mit Kennungen, IP, Nutzlast (JSON) und Zeit. Prüft Kontext, Recht, Feature-Schlüssel (`featuredisabled`) und Kategorie. Jeder Abruf wird nach der Suche protokolliert (`local_ltqaudit:log_read`, Kategorie Datenexport), ein Abruf mit `sinceid` liefert daher den Eintrag des vorigen Abrufs mit.
@@ -55,14 +65,19 @@ Filter nach Kategorie, Konto (Anmeldename, eindeutige E-Mail-Adresse oder ID, `i
 
 Privacy Provider für `local_ltqaudit_seclog` und den externen Ort „zentrales Logging“. Export der Einträge, in denen die Person Akteur oder betroffen ist; die IP-Adresse nur bei Einträgen, in denen die Person selbst handelte (sonst ist es die Adresse einer anderen Person, etwa der Administration oder der Quelle einer fehlgeschlagenen Anmeldung). Eine Löschanfrage pseudonymisiert nach Muster P5: Akteur und betroffene Person werden auf 0 gesetzt, die Objektkennung von Einträgen über das Konto selbst (Objekttabelle `user`) wird entfernt, der Kontext des Kontos wird auf 0 gesetzt (auch nach Löschung des Kontos, ermittelt über die Einträge zu Anlage und Löschung), ein zufälliges Pseudonym `p-<16 Hex-Zeichen>` steht in der Nutzlast, die IP-Adresse bleibt bis zum Ende der Frist (berechtigtes Interesse an der Aufklärung von Sicherheitsvorfällen, Art. 6 Abs. 1 Buchst. f DSGVO; Abstimmung mit dem Datenschutz offen, OP-5.SP-01). Beim Löschen eines Kontos bleiben die Einträge mit der Kennung bestehen, bis die Frist abläuft oder eine Löschanfrage kommt. Bereits weitergeleitete Zeilen im zentralen Logging unterliegen dessen Aufbewahrung.
 
+Ab 0.2.0 zusätzlich `local_ltqaudit_grant`: Export der Erteilungen, an denen die Person als Prüferin oder Prüfer, als erteilende oder als beendende Person beteiligt war (ohne die anderen Beteiligten). Eine Löschung beendet einen aktiven Zugriff der Person und lässt die Erteilung als Nachweis ohne die Person stehen (Muster P5).
+
 ## Deinstallation
+
+Ab 0.2.0 verlieren zuerst alle Prüferinnen und Prüfer ihre Rollenzuweisung. Die Rolle `ltqauditor` bleibt ohne Rechte bestehen, wie die Rolle der Führungskräfte von `local_ltqteamview` (Entscheidung D7).
 
 Entfernt die Tabellen, die Einstellungen und über `\local_ltqconsole\api\lifecycle::purge` die Konsolendaten des Feature-Schlüssels. Das Sicherheitsprotokoll wird dabei unwiderruflich gelöscht; nur bereits weitergeleitete Zeilen bleiben im zentralen Logging für dessen Frist (höchstens 30 Tage). Vor dem Löschen leitet das Plugin eine letzte Zeile `local_ltqaudit:log_uninstalled` weiter und schreibt die Zahl der gelöschten Einträge ins PHP-Fehlerprotokoll. Vor einer Deinstallation den Bericht als CSV sichern, wenn die Einträge noch gebraucht werden.
 
 ## Abweichungen von der Spezifikation
 
 - Die Aufbewahrungsfrist steht in der Einstellung `retention`; die Tabelle `local_ltqaudit_retention` mit Fristregeln je Kategorie folgt mit US-E25-008 (R1.5).
-- Ein Recht für alle Leseeinstiege, keinem Archetyp zugewiesen (Prüferrollen folgen mit US-E25).
+- Ein Recht für alle Leseeinstiege, keinem Archetyp zugewiesen. Die Prüferrolle (US-E25-001) kommt mit 0.2.0; die weiteren Storys aus E25 (Stichtagsbericht, Änderungsprotokoll, Datenschutznachweise) folgen.
+- US-E25-001 nennt die „Audit-Zentrale“; in 0.2.0 besteht sie aus dem Sicherheitsprotokoll. Weitere Bereiche bekommen eigene Leserechte, die die Rolle dann zusätzlich erhält.
 - Das Feldprofil EP-07 wird im Web Service noch nicht angewandt; Ereignisse wie `purge_completed` folgen mit R1.5.
 - Wiederherstellungen von Kursen stehen in der Kategorie Konfiguration, weil es keine eigene Kategorie gibt.
 - Die Frist kann nicht unter 1095 Tage gesenkt werden, bis US-E25-008 Fristregeln mit Freigabe liefert; das Ausschalten des Feature-Schlüssels wird protokolliert, danach entstehen keine Einträge mehr (Entscheidung der Steuerkonsole, ADR-0007).

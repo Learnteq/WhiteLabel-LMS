@@ -48,5 +48,24 @@
         <INDEX NAME="component-category-timestarted" UNIQUE="false" FIELDS="component, category, timestarted"/>
       </INDEXES>
     </TABLE>
+    <TABLE NAME="local_ltqaudit_grant" COMMENT="Grants of the auditor role (US-E25-001): read access to the security log until a date; ended grants stay as evidence">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Person with the access, 0 after a privacy deletion"/>
+        <FIELD NAME="timeexpires" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="End of the access"/>
+        <FIELD NAME="grantedby" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Person who granted the access, 0 after a privacy deletion"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="timeended" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Time the access ended, 0 while it is active"/>
+        <FIELD NAME="endreason" TYPE="char" LENGTH="20" NOTNULL="false" SEQUENCE="false" COMMENT="expired, revoked, replaced or removed"/>
+        <FIELD NAME="endedby" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Person who ended the access, 0 for the system or after a privacy deletion"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="userid-timeended" UNIQUE="false" FIELDS="userid, timeended"/>
+        <INDEX NAME="timeended-timeexpires" UNIQUE="false" FIELDS="timeended, timeexpires"/>
+      </INDEXES>
+    </TABLE>
   </TABLES>
 </XMLDB>

@@ -21,6 +21,7 @@ use core_privacy\local\request\approved_contextlist;
 use core_privacy\local\request\approved_userlist;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
+use local_ltqaudit\local\auditors;
 use local_ltqaudit\local\catalogue;
 use local_ltqaudit\local\report;
 use local_ltqaudit\local\seclog;
@@ -225,5 +226,59 @@ final class provider_test extends audit_testcase {
         provider::delete_data_for_all_users_in_context($system);
         $this->assertSame(0, $DB->count_records_select(seclog::TABLE, 'actorid > 0 OR relateduserid > 0'));
         $this->assertSame(3, $DB->count_records(seclog::TABLE));
+    }
+
+    /**
+     * Grants of the auditor role (US-E25-001) are declared, found and exported for the auditor and for the person
+     * who granted the access. A deletion ends an active access and keeps the grant without the person.
+     */
+    public function test_auditor_grants(): void {
+        global $DB;
+        $system = \context_system::instance();
+        $carol = $this->getDataGenerator()->create_user();
+        $dave = $this->getDataGenerator()->create_user();
+        $this->setUser($carol);
+        $grant = auditors::grant((int) $dave->id, self::START + DAYSECS);
+        $this->setAdminUser();
+
+        $items = provider::get_metadata(new collection('local_ltqaudit'))->get_collection();
+        $this->assertContains(auditors::TABLE, array_map(fn($item) => $item->get_name(), $items));
+        $userlist = new userlist($system, 'local_ltqaudit');
+        provider::get_users_in_context($userlist);
+        $this->assertContains((int) $carol->id, array_map('intval', $userlist->get_userids()));
+        $this->assertContains((int) $dave->id, array_map('intval', $userlist->get_userids()));
+        $DB->delete_records(seclog::TABLE);
+        $this->assertCount(1, provider::get_contexts_for_userid((int) $carol->id));
+        $this->assertCount(1, provider::get_contexts_for_userid((int) $dave->id));
+
+        $path = [get_string('pluginname', 'local_ltqaudit'), get_string('auditors', 'local_ltqaudit')];
+        provider::export_user_data(new approved_contextlist($dave, 'local_ltqaudit', [$system->id]));
+        $data = writer::with_context($system)->get_data($path);
+        $this->assertCount(1, $data->grants);
+        $this->assertSame(get_string('yes'), $data->grants[0]['auditor']);
+        $this->assertSame(get_string('no'), $data->grants[0]['grantedbyyou']);
+        $this->assertNull($data->grants[0]['ended']);
+        writer::reset();
+        provider::export_user_data(new approved_contextlist($carol, 'local_ltqaudit', [$system->id]));
+        $data = writer::with_context($system)->get_data($path);
+        $this->assertSame(get_string('yes'), $data->grants[0]['grantedbyyou']);
+        $this->assertSame(get_string('no'), $data->grants[0]['auditor']);
+
+        provider::delete_data_for_user(new approved_contextlist($dave, 'local_ltqaudit', [$system->id]));
+        $stored = $DB->get_record(auditors::TABLE, ['id' => $grant->id]);
+        $this->assertEquals(0, $stored->userid);
+        $this->assertEquals($carol->id, $stored->grantedby);
+        $this->assertSame(auditors::REASON_REVOKED, $stored->endreason);
+        $this->assertFalse(has_capability(auditors::VIEW, $system, $dave));
+        $this->assertSame(0, $DB->count_records_select(
+            seclog::TABLE,
+            'actorid = :actor OR relateduserid = :related',
+            ['actor' => $dave->id, 'related' => $dave->id]
+        ));
+        $this->assertCount(0, provider::get_contexts_for_userid((int) $dave->id));
+
+        provider::delete_data_for_users(new approved_userlist($system, 'local_ltqaudit', [(int) $carol->id]));
+        $this->assertEquals(0, $DB->get_field(auditors::TABLE, 'grantedby', ['id' => $grant->id]));
+        $this->assertSame(1, $DB->count_records(auditors::TABLE));
     }
 }

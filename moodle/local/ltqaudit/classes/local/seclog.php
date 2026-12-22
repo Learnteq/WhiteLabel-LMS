@@ -112,7 +112,7 @@ final class seclog {
      * never the filter values (an account or an IP address typed into the filter). In a "log in as" session the real
      * person is the actor. Never throws.
      *
-     * @param string $eventname catalogue::LOG_DOWNLOADED or catalogue::LOG_READ.
+     * @param string $eventname catalogue::LOG_DOWNLOADED, catalogue::LOG_READ or catalogue::LOG_VIEWED.
      * @param array $other Flags and numbers, see catalogue::is_safe_value().
      * @return \stdClass|null The stored record, null on failure.
      */

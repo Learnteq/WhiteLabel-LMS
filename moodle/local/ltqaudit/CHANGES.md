@@ -1,5 +1,17 @@
 # Änderungen local_ltqaudit
 
+## 0.2.0 (unveröffentlicht)
+
+Version 2026122304, Inkrement 27 der Phase 7: Prüferrolle mit befristetem Lesezugriff (US-E25-001).
+
+- Rolle „Prüferin/Prüfer“ (`ltqauditor`, nur Systemkontext) mit genau dem Leserecht `local/ltqaudit:viewsecuritylog`, angelegt bei Installation und Upgrade.
+- Seite „Prüferinnen und Prüfer des Sicherheitsprotokolls“ unter Website-Administration > Berichte: Zugriff bis zu einem Datum erteilen (höchstens 365 Tage), aktive und beendete Zugriffe sehen, widerrufen. Neues Recht `local/ltqaudit:manageauditors`.
+- Neue Tabelle `local_ltqaudit_grant` (Upgrade-Schritt); beendete Erteilungen bleiben als Nachweis.
+- Der Zugriff endet mit dem Datum beim nächsten Aufruf von Seite oder Web Service und über die geplante Aufgabe `expire_auditor_grants` (alle 15 Minuten).
+- Eigene Einträge im Sicherheitsprotokoll: `auditor_granted`, `auditor_ended`, `log_viewed` (jede Ansicht einer Person mit aktiver Erteilung).
+- Privacy Provider um die Erteilungen erweitert; Deinstallation entzieht die Rollenzuweisungen.
+- Tests: PHPUnit (`auditors_test`, Erweiterung von `provider_test`) und Behat (`auditors.feature`, `auditors_accessibility.feature`) geschrieben. Bisher nicht ausgeführt (siehe QA-Bericht).
+
 ## 0.1.0 (unveröffentlicht)
 
 Erste Vorabversion (Version 2026121800, MATURITY_ALPHA), Inkrement 18 der Phase 7. Nur die MVP-Teilfunktion Sicherheitsprotokoll (US-E19-010).

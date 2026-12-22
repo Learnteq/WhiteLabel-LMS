@@ -48,6 +48,8 @@ class behat_local_ltqaudit extends behat_base {
         switch (strtolower($page)) {
             case 'security log':
                 return new moodle_url('/local/ltqaudit/index.php');
+            case 'auditors':
+                return new moodle_url('/local/ltqaudit/auditors.php');
         }
         throw new Exception('Unrecognised local_ltqaudit page "' . $page . '".');
     }

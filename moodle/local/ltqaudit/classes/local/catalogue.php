@@ -63,6 +63,15 @@ final class catalogue {
     /** @var string Name of the own record for a read of the security log through the web service. */
     public const LOG_READ = 'local_ltqaudit:log_read';
 
+    /** @var string Own record: an auditor opened the security log in the browser (US-E25-001 AK3). */
+    public const LOG_VIEWED = 'local_ltqaudit:log_viewed';
+
+    /** @var string Own record: read access for an auditor granted until a date (US-E25-001). */
+    public const AUDITOR_GRANTED = 'local_ltqaudit:auditor_granted';
+
+    /** @var string Own record: read access of an auditor ended (expired, revoked, replaced or removed). */
+    public const AUDITOR_ENDED = 'local_ltqaudit:auditor_ended';
+
     /** @var string Name of the own record written before the uninstallation deletes the security log. */
     public const LOG_UNINSTALLED = 'local_ltqaudit:log_uninstalled';
 
