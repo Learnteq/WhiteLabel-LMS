@@ -35,7 +35,7 @@ final class sets {
      * All sets by name.
      *
      * @return array[] Name to definition with the keys strings (language to component to string id to text) and
-     *      keywords (language to search words, lower case).
+     *      keywords (language to search words, lower case) and scan (further components searched for new strings).
      */
     public static function all(): array {
         return [
@@ -65,6 +65,11 @@ final class sets {
                             'participants' => 'Mitarbeitende',
                         ],
                     ],
+                ],
+                // Components whose strings are watched for new ones, beyond those the set replaces (AK2).
+                'scan' => [
+                    'core_backup', 'core_badges', 'core_calendar', 'core_cohort', 'core_competency', 'core_completion',
+                    'core_enrol', 'core_grades', 'core_group', 'core_message', 'mod_assign', 'mod_forum', 'mod_quiz',
                 ],
                 'keywords' => [
                     'en' => ['course', 'participant'],

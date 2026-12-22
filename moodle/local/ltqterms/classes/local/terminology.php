@@ -292,7 +292,8 @@ final class terminology {
         $found = [];
         foreach ($langs as $lang) {
             $keywords = $definition['keywords'][$lang] ?? [];
-            foreach ($definition['strings'][$lang] ?? [] as $component => $strings) {
+            $replaced = $definition['strings'][$lang] ?? [];
+            foreach ($replaced + array_fill_keys($definition['scan'] ?? [], []) as $component => $strings) {
                 $found[$lang][$component] = [];
                 foreach ($stringman->load_component_strings($component, $lang, true, true) as $stringid => $text) {
                     if (isset($strings[$stringid])) {

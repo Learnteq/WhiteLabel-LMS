@@ -195,6 +195,13 @@ final class terminology_test extends terms_testcase {
 
         terminology::mark_reviewed();
         $this->assertSame([], terminology::new_strings());
+
+        // Also strings outside the components the set replaces are watched.
+        $baseline = json_decode(get_config('local_ltqterms', 'baseline'), true);
+        $late = array_pop($baseline['en']['core_enrol']);
+        set_config('baseline', json_encode($baseline), 'local_ltqterms');
+        $new = terminology::new_strings();
+        $this->assertSame([['core_enrol', $late]], array_map(fn($e) => [$e['component'], $e['stringid']], $new));
     }
 
     /**
