@@ -83,3 +83,11 @@ Nicht geprüft: PHPUnit, Behat, Barrierefreiheit, phpcs, Mustache-Lint, Grunt, D
 
 PR 53 baut auf PR 29 auf und kommt zuletzt, danach `php .github/scripts/check-signatures.php --update`. PR 54 baut auf `main` auf.
 PR 55 baut auf PR 29 auf.
+
+## Nachtrag 2026-12-23: PR 54 bis 61
+
+- PR 54, 56, 58, 59, 60 und 61 bauen auf `main` auf, PR 55 auf PR 29, PR 57 auf PR 40.
+- PR 59 erhöht `theme_ltq` auf 0.5.0; Versionsnummer mit dem Theme-Zweig zur Deinstallation abgleichen.
+- PR 60 prüft Signaturen der Erweiterungspunkte: nach PRs mit geänderten Hooks oder Web Services `php docs/tools/check_extension_points.php --update` und die Entwicklerseite nachführen.
+- PR 58 und PR 59, 61 ergänzen Sprachdateien und CHANGES; Konflikte dort beidseitig übernehmen.
+- PR 37 erst nach neu erzeugtem AMD-Build (`grunt amd`) mergen.
