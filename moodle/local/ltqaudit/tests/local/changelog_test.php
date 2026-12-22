@@ -247,7 +247,7 @@ final class changelog_test extends audit_testcase {
      */
     public function test_override_names_its_context(): void {
         $roleid = $this->getDataGenerator()->create_role(['shortname' => 'checker', 'name' => 'Checker']);
-        $course = $this->getDataGenerator()->create_course(['fullname' => 'Fire safety']);
+        $course = $this->getDataGenerator()->create_course(['fullname' => 'Fire safety', 'shortname' => 'Fire safety']);
         $context = \context_course::instance($course->id);
         $this->clear_log();
         assign_capability('moodle/site:viewreports', CAP_ALLOW, $roleid, $context->id);
