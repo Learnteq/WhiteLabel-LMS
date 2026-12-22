@@ -111,12 +111,16 @@ final class settings_index {
     /**
      * Plain text of a title or description of the administration.
      *
+     * Texts of the core name elements in words ("the &lt;video&gt; element"). Angle brackets become single
+     * guillemets, so that the text stays the same when the web service cleans it as plain text.
+     *
      * @param mixed $text Text, markup or lang_string.
      * @param int $max Longest result in characters, 0 for no limit.
      * @return string
      */
-    private static function plain($text, int $max = 0): string {
+    public static function plain($text, int $max = 0): string {
         $text = html_entity_decode(strip_tags((string) $text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = strtr($text, ['<' => '‹', '>' => '›']);
         $text = trim((string) preg_replace('/\s+/u', ' ', $text));
         if ($max > 0 && \core_text::strlen($text) > $max) {
             $text = \core_text::substr($text, 0, $max - 1) . '…';

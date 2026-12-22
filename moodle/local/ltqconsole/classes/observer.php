@@ -35,4 +35,15 @@ final class observer {
     public static function context_deleted(\core\event\base $event): void {
         lifecycle::purge_context((int) $event->contextid);
     }
+
+    /**
+     * Forget the index of the settings search when a feature key was switched: modules add, remove and hide
+     * pages of the administration with their key (US-E14-002 AK4).
+     *
+     * @param \core\event\base $event Event feature_state_updated.
+     * @return void
+     */
+    public static function feature_state_updated(\core\event\base $event): void {
+        \local_ltqconsole\local\settings_index::reset();
+    }
 }

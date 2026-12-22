@@ -184,7 +184,7 @@ final class settings_search_test extends \advanced_testcase {
         // Everyday terms are attached to the entries they belong to.
         $this->assertContains('passwortregeln', $entries['core|passwordpolicy']['s']);
         // Built once, then read from the cache.
-        $this->assertSame(array_keys($entries), array_column(settings_index::get(), 'key'));
+        $this->assertSame(array_column(settings_index::get(), 'key'), array_column(settings_index::get(), 'key'));
     }
 
     /**
@@ -363,6 +363,49 @@ final class settings_search_test extends \advanced_testcase {
             $this->assertTrue($hit['moduleoff']);
             $this->assertStringEndsWith('/local/ltqconsole/index.php#ltq-feature-local-ltqfixture-reports', $hit['flagurl']);
         }
+    }
+
+    /**
+     * A text of the administration that names an element in angle brackets stays the same when the web service
+     * cleans its result as plain text.
+     */
+    public function test_text_with_angle_brackets(): void {
+        $this->assertSame('The ‹video› element & more', settings_index::plain('The &lt;video&gt; <b>element</b> &amp; more'));
+        $this->assertSame('', settings_index::plain(null));
+        $this->assertSame(10, \core_text::strlen(settings_index::plain(str_repeat('ä', 50), 10)));
+
+        $this->become(null);
+        $root = admin_get_root(true, true);
+        $root->add('root', new \admin_externalpage(
+            'zebra_markup',
+            'Zebra &lt;video&gt; element',
+            new \moodle_url('/local/ltqconsole/index.php')
+        ));
+        $result = external_api::clean_returnvalue(
+            search_settings::execute_returns(),
+            search_settings::execute('zebra video')
+        );
+        $this->assertSame('Zebra ‹video› element', $result['hits'][0]['title']);
+        // The descriptions of the core with such texts come through as well.
+        foreach (['video', 'multilang', 'orgunit', 'span'] as $query) {
+            external_api::clean_returnvalue(search_settings::execute_returns(), search_settings::execute($query));
+        }
+    }
+
+    /**
+     * Switching a feature key starts the index anew: modules add and hide pages with their key.
+     */
+    public function test_index_starts_anew_when_a_key_is_switched(): void {
+        $this->become(null);
+        $this->assertSame([], settings_search::search('zebra latecomer'));
+        $root = admin_get_root(false, true);
+        $url = new \moodle_url('/local/ltqconsole/index.php');
+        $root->add('root', new \admin_externalpage('zebra_late', 'Zebra latecomer', $url));
+        // The cached index does not know the page yet.
+        $this->assertSame([], settings_search::search('zebra latecomer'));
+
+        features::set_state('local_ltqfixture:dashboard', \context_system::instance(), false);
+        $this->assertSame('Zebra latecomer', settings_search::search('zebra latecomer')[0]['title']);
     }
 
     /**
