@@ -131,3 +131,9 @@ Keine Freigabe: Inkrement 30, kein Release. Ein mittlerer Befund ist offen (QA-C
 Statisch gegen den Code und den Moodle-Kern, ohne Ausführung; nicht jede Datei gelesen (Sprachdateien und Doku weitgehend ausgenommen).
 
 - **Mittel, behoben:** Ein Suchtreffer fokussierte Passwort- und gesperrte Einstellungen nicht (US-E14-002 AK2). Die Build-Datei ist von Hand angepasst, `grunt` ist nicht gelaufen. Nicht nachgetestet.
+
+## Nachtrag 2026-12-23: Gegenprüfung der Reparaturen
+
+Statisch, ohne Ausführung.
+
+- **Mittel, offen:** `amd/build/focussetting.min.js.map` enthält noch den alten Quelltext, weil der Build von Hand angepasst wurde. Vor dem Mergen mit `grunt amd` neu erzeugen; lokal nicht möglich.
