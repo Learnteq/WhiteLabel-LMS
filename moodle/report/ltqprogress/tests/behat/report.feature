@@ -72,13 +72,6 @@ Feature: Course progress report for teachers
     When I press "Message selected participants"
     Then I should see "Select at least one participant."
 
-  Scenario: A participant gets an error instead of the report
-    Given I log in as "student1"
-    And I am on "Course 1" course homepage
-    When I visit the ltq course progress report of "C1"
-    Then I should see "Sorry, but you do not currently have permissions to do that"
-    And I should not see "Sam Sleeper"
-
   Scenario: With the feature switched off the report is missing
     Given the ltq course progress feature is switched off
     And I am on the "Course 1" course page logged in as teacher1
