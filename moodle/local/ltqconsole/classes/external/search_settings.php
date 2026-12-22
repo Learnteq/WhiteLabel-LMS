@@ -38,7 +38,8 @@ class search_settings extends external_api {
      */
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
-            'query' => new external_value(PARAM_TEXT, 'What to look for, at least two characters'),
+            // Raw: a typed "<" must not end in an error while typing. The query is folded to letters and digits.
+            'query' => new external_value(PARAM_RAW, 'What to look for, at least two characters'),
         ]);
     }
 
@@ -87,8 +88,8 @@ class search_settings extends external_api {
      */
     public static function execute_returns(): external_single_structure {
         return new external_single_structure([
-            'query' => new external_value(PARAM_TEXT, 'Query that was searched'),
-            'status' => new external_value(PARAM_TEXT, 'Status line: number of hits, no hits, or the hint'),
+            'query' => new external_value(PARAM_RAW, 'Query that was searched, as typed; put out escaped'),
+            'status' => new external_value(PARAM_RAW, 'Status line: number of hits, no hits, or the hint; put out escaped'),
             'hashits' => new external_value(PARAM_BOOL, 'Whether there are hits'),
             'hits' => new external_multiple_structure(new external_single_structure([
                 'type' => new external_value(PARAM_ALPHA, 'setting, page or feature'),

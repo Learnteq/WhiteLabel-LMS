@@ -33,7 +33,7 @@ $definitions = [
         'staticacceleration' => true,
         'staticaccelerationsize' => 50,
     ],
-    // Index of the settings search per person and language: names, titles and descriptions, never values.
+    // Index of the settings search per person and language: names, titles and descriptions, never stored values.
     'settingsindex' => [
         'mode' => cache_store::MODE_APPLICATION,
         'simplekeys' => true,

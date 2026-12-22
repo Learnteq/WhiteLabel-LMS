@@ -170,12 +170,14 @@ final class settings_search {
             if ($matched === 0) {
                 continue;
             }
-            if (in_array($phrase, $entry['s'], true)) {
+            // The query lost its filler words, so it is compared with terms and titles that lost theirs.
+            $title = $entry['tp'] ?? $entry['t'];
+            if (in_array($phrase, $entry['sp'] ?? $entry['s'], true)) {
                 $sum += 150;
             }
-            if ($entry['t'] === $phrase) {
+            if ($title === $phrase) {
                 $sum += 60;
-            } else if (count($tokens) > 1 && str_contains($entry['t'], $phrase)) {
+            } else if (count($tokens) > 1 && str_contains($title, $phrase)) {
                 $sum += 40;
             }
             $entry['score'] = $sum;
@@ -225,14 +227,20 @@ final class settings_search {
      * Modules that are switched off for the site, by declaring component.
      *
      * A module is off when the feature key named like its component is off. A component without such a key is off
-     * when all of its keys are off.
+     * when all of its keys are off; the link then leads to its first key that needs neither another key nor an
+     * approval, so that one switch brings the module back.
      *
      * @return string[] Component => feature key to switch it on again.
      */
     public static function switched_off(): array {
         $keys = [];
+        $plain = [];
         foreach (features::get_declarations() as $declaration) {
             $keys[$declaration->component][$declaration->key] = features::enabled($declaration->key);
+            if (!$declaration->dependencies && !$declaration->requiresapproval) {
+                // A key that can be switched on right away: no other key and no approval is needed first.
+                $plain[$declaration->component] ??= $declaration->key;
+            }
         }
         $off = [];
         foreach ($keys as $component => $states) {
@@ -241,7 +249,7 @@ final class settings_search {
                     $off[$component] = $component;
                 }
             } else if (!in_array(true, $states, true)) {
-                $off[$component] = (string) array_key_first($states);
+                $off[$component] = $plain[$component] ?? (string) array_key_first($states);
             }
         }
         return $off;

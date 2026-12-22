@@ -33,10 +33,21 @@ export const init = () => {
     if (!row) {
         return;
     }
+    // A settings page with tabs shows one tab only: open the one the setting is on.
+    const pane = row.closest('.tab-pane');
+    if (pane && pane.id && !pane.classList.contains('active')) {
+        const tab = document.querySelector('[data-bs-toggle="tab"][href="#' + pane.id + '"]');
+        if (tab) {
+            tab.click();
+        }
+    }
     row.classList.add('ltq-settingfound');
     row.scrollIntoView({block: 'center'});
-    const field = row.querySelector('input:not([type="hidden"]), select, textarea');
-    if (field) {
-        field.focus({preventScroll: true});
+    let field = row.querySelector('input:not([type="hidden"]), select, textarea');
+    if (!field) {
+        // A setting without a simple field, a file area for example: the row itself takes the focus.
+        row.setAttribute('tabindex', '-1');
+        field = row;
     }
+    field.focus({preventScroll: true});
 };

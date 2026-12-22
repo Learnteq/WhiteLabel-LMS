@@ -13,9 +13,17 @@ Version 2026122307, Inkrement 30 der Phase 7: Einstellungssuche (US-E14-002). Oh
 - Cache `settingsindex`: Index je Person und Sprache, ohne Werte von Einstellungen.
 - `styles.css` (Suchfeld und Markierung der gefundenen Einstellung).
 
+### Nach dem Review (Runde 2)
+
+- „Zum Feature-Flag“ führt zu einem Schlüssel, der sich ohne anderen Schlüssel und ohne Freigabe einschalten lässt.
+- Texte und Anfragen mit spitzen Klammern lassen die Suche beim Tippen nicht mehr scheitern.
+- Alltagsbegriffe mit Füllwörtern gewinnen als ganzer Begriff.
+- Der Index wird beim Schalten eines Feature-Schlüssels verworfen; Rechte werden im Kontext der Seite geprüft.
+- Der Sprung öffnet auf Seiten mit Reitern den richtigen Reiter und fokussiert Einstellungen ohne Feld als Zeile.
+
 ### Unverändert
 
-- Flag-Dienst, Freigaben und die bestehenden Seiten und Web Services.
+- Flag-Dienst, Freigaben und die bestehenden Seiten und Web Services. Neu ist dort nur ein Beobachter für `feature_state_updated`.
 
 ### Tests
 

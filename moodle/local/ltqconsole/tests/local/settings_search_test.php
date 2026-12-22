@@ -355,14 +355,42 @@ final class settings_search_test extends \advanced_testcase {
         $system = \context_system::instance();
         features::set_state('local_ltqfixture:reports', $system, false);
         features::set_state('local_ltqfixture:dashboard', $system, false);
-        $this->assertSame(['local_ltqfixture' => 'local_ltqfixture:reports'], settings_search::switched_off());
+        // The link leads to a key one switch brings back: badges needs another key, teamview an approval.
+        $this->assertSame(['local_ltqfixture' => 'local_ltqfixture:dashboard'], settings_search::switched_off());
         $hits = array_column(settings_search::search('zebra crossing'), null, 'title');
         $this->assertEqualsCanonicalizing(['Zebra crossing visible', 'Zebra crossing hidden'], array_keys($hits));
         foreach ($hits as $hit) {
             $this->assertSame(settings_search::TYPE_PAGE, $hit['type']);
             $this->assertTrue($hit['moduleoff']);
-            $this->assertStringEndsWith('/local/ltqconsole/index.php#ltq-feature-local-ltqfixture-reports', $hit['flagurl']);
+            $this->assertStringEndsWith('/local/ltqconsole/index.php#ltq-feature-local-ltqfixture-dashboard', $hit['flagurl']);
         }
+    }
+
+    /**
+     * An everyday term with a filler word wins as a whole, although the query loses the filler word.
+     */
+    public function test_phrase_with_filler_words(): void {
+        $entries = [
+            $this->entry('core|other', 'Sprache Website Auswahl'),
+            $this->entry('core|lang', 'Default language', ['Sprache der Website']),
+            $this->entry('core|mail', 'Outgoing mail', ['E-Mail Server']),
+            $this->entry('core|server', 'Mail server list of everything'),
+        ];
+        $this->assertSame('core|lang', settings_search::rank($entries, 'Sprache der Website', 3)[0]['key']);
+        $this->assertSame('core|mail', settings_search::rank($entries, 'E-Mail Server', 3)[0]['key']);
+    }
+
+    /**
+     * A query with an angle bracket is searched, not refused.
+     */
+    public function test_query_with_angle_bracket(): void {
+        $this->become(null);
+        $params = external_api::validate_parameters(search_settings::execute_parameters(), ['query' => 'pass<word']);
+        $this->assertSame('pass<word', $params['query']);
+        $result = external_api::clean_returnvalue(search_settings::execute_returns(), search_settings::execute('qqzz<xxqq'));
+        $this->assertSame('qqzz<xxqq', $result['query']);
+        $this->assertStringContainsString('qqzz<xxqq', $result['status']);
+        $this->assertSame([], $result['hits']);
     }
 
     /**
@@ -457,7 +485,7 @@ final class settings_search_test extends \advanced_testcase {
     public function test_focus_only_after_a_hit(): void {
         global $PAGE, $OUTPUT;
         $this->become(null);
-        $hook = new \core\hook\output\before_footer_html_generation($OUTPUT);
+        $hook = new \core\hook\output\before_footer_html_generation($PAGE->get_renderer('core'));
         $PAGE->set_url('/admin/settings.php', ['section' => 'sitepolicies']);
         $PAGE->set_pagetype('admin-setting-sitepolicies');
         $property = new \ReflectionProperty($PAGE->requires, 'amdjscode');
