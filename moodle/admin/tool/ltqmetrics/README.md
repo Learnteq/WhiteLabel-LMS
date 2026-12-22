@@ -2,7 +2,7 @@
 
 Der Endpunkt liefert Kennzahlen einer Instanz im Prometheus-Textformat 0.0.4: Versionen (Versionsmatrix), Cron, geplante Aufgaben, Adhoc-Warteschlange (Eingang der KEDA-Skalierung der Adhoc-Worker), Nutzer- und Kurszahlen ohne Personenbezug, Wartungsmodus, ausstehendes Upgrade und die Feature-Flags der Steuerkonsole. Andere Plugins der Suite können über einen Hook eigene Metriken beisteuern. Er ist einer der drei Wege, über die die SaaS-Schicht mit einer Instanz spricht (Gesamtarchitektur Abschnitt 3; 07 Abschnitt 8.4; US-E23-001, US-E23-006).
 
-Stand: Version 0.1.0 (Inkrement 6, Schritt 3a, nach Review und Nachtest Runde 2), Reifegrad Alpha.
+Stand: Version 0.2.0 (Inkrement 32), Reifegrad Alpha. Review und Nachtest Runde 2 gelten für 0.1.0; die Teile aus 0.2.0 sind noch nicht in einer Moodle-Instanz getestet und auf 5.2 nicht geprüft.
 
 ## Voraussetzungen und Installation
 
@@ -162,7 +162,7 @@ Präfix `ltq_`, alle vom Typ gauge außer `ltq_metrics_auth_failures_total` (cou
 
 Sammler: `build`, `plugins`, `cron`, `adhoc`, `users`, `courses`, `site`, `coreai`, `features` (nur mit Konsole) und `hook:<komponente>` je beitragendem Plugin.
 
-**Kardinalität** (Obergrenzen, im Code erzwungen): `ltq_build_info` 1; `ltq_plugin_info` höchstens 200 (der Rest steht in `ltq_plugin_info_truncated`); `component`-Labels höchstens 50 je Metrik, der Rest wird als `other` zusammengefasst, ungültige Namen ebenfalls; `ltq_feature_enabled` höchstens 200; `state`, `window`, `visible`, `mode`, `source`, `reason` feste Werte; Status-Metriken je Sammler eine Reihe; Beiträger höchstens 200 Reihen und 5 Labels je Wert. Eine Instanz liefert typischerweise unter 150 Reihen.
+**Kardinalität** (Obergrenzen, im Code erzwungen): `ltq_build_info` 1; `ltq_plugin_info` höchstens 200 (der Rest steht in `ltq_plugin_info_truncated`); `component`-Labels höchstens 50 je Metrik, der Rest wird als `other` zusammengefasst, ungültige Namen ebenfalls (beim Sammler `coreai` entfällt der Rest); `ltq_feature_enabled` höchstens 200; `state`, `window`, `visible`, `mode`, `source`, `reason` feste Werte; Status-Metriken je Sammler eine Reihe; Beiträger höchstens 200 Reihen und 5 Labels je Wert. Eine Instanz liefert typischerweise unter 150 Reihen.
 
 **Nutzerzahlen:** Gezählt wird die ganze Instanz.
 
@@ -247,7 +247,7 @@ Betriebsprüfung der Kern-KI nach US-E19-014 AK5 und ADR-0006 (ab 0.2.0). Placem
         for: 15m
 ```
 
-Mit einer Zwischenspeicherdauer von 60 Sekunden und `for: 15m` liegt die Meldung weit unter den geforderten 24 Stunden. Fällt der Sammler `coreai` aus, meldet das `LtqMetricsCollectorDown`.
+Die Regel setzt voraus, dass alle Instanzen ab 0.2.0 laufen: Eine ältere Instanz liefert die Reihen nicht und bleibt stumm. Mit einer Zwischenspeicherdauer von 60 Sekunden und `for: 15m` liegt die Meldung weit unter den geforderten 24 Stunden. Fällt der Sammler `coreai` aus, meldet das `LtqMetricsCollectorDown`.
 
 KEDA-Skalierung der Adhoc-Worker nach Länge und Alter der Warteschlange (04 Abschnitt 8.1, Ziel 2 Minuten):
 
@@ -336,7 +336,7 @@ Privacy Provider `null_provider`: Das Plugin hat keine Tabellen, Dateien oder Nu
 - Behat ohne JavaScript: Einstellungen (mit Fehlermeldung bei ungültigem Netz), Diagnose, Abruf des Endpunkts per HTTP mit und ohne Token, Zugriff verweigert für Lehrkraft und Manager. Mit JavaScript: axe auf Einstellungen und Diagnose, die Diagnose zusätzlich bei 320 Pixel Breite ohne waagerechtes Scrollen (`@accessibility`).
 - Der Formatprüfer `format::validate()` ist strenger als der Parser von Prometheus (doppelte Reihen, geteilte Familien, Kommentare, Escape-Folgen, Counter-Suffix). Lokal zusätzlich `promtool check metrics` und der Parser von `prometheus_client`.
 
-## Bekannte Grenzen in 0.1.0
+## Bekannte Grenzen in 0.2.0
 
 - Der Kern leitet Anfragen, deren Host nicht zu `wwwroot` passt, vor dem Plugin mit 303 und HTML um. Ein direkter Abruf über die Service-Adresse funktioniert deshalb nicht; der Abruf läuft über den internen Listener.
 - Während des Kommandozeilen-Wartungsmodus antwortet der Kern vor dem Plugin mit 503 und HTML.

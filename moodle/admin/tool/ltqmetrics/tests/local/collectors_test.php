@@ -107,7 +107,7 @@ final class collectors_test extends \advanced_testcase {
         $inventory = compat::plugin_inventory();
         $this->assertSame('suite', $inventory['tool_ltqmetrics']['source']);
         $this->assertSame((string) get_config('tool_ltqmetrics', 'version'), $inventory['tool_ltqmetrics']['version']);
-        $this->assertSame('0.1.0', $inventory['tool_ltqmetrics']['release']);
+        $this->assertSame('0.2.0', $inventory['tool_ltqmetrics']['release']);
         $this->assertArrayNotHasKey('tool_task', $inventory);
         $manager = \core_plugin_manager::instance();
         foreach ($inventory as $component => $plugin) {
@@ -122,7 +122,7 @@ final class collectors_test extends \advanced_testcase {
         $family = $this->find_family((new plugins())->collect(time()), 'ltq_plugin_info');
         $own = array_values(array_filter($family->get_samples(), fn($s) => $s['labels']['component'] === 'tool_ltqmetrics'));
         $this->assertSame(
-            ['component' => 'tool_ltqmetrics', 'version' => $inventory['tool_ltqmetrics']['version'], 'release' => '0.1.0',
+            ['component' => 'tool_ltqmetrics', 'version' => $inventory['tool_ltqmetrics']['version'], 'release' => '0.2.0',
                 'source' => 'suite'],
             $own[0]['labels']
         );

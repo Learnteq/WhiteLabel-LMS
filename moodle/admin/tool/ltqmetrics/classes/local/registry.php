@@ -43,6 +43,7 @@ final class registry {
         'ltq_adhoc_failed', 'ltq_adhoc_running', 'ltq_adhoc_scheduled',
         'ltq_users_accounts', 'ltq_users_active', 'ltq_courses',
         'ltq_maintenance_mode', 'ltq_upgrade_pending', 'ltq_feature_enabled',
+        'ltq_core_ai_provider_instances', 'ltq_core_ai_placement_enabled', 'ltq_core_ai_placements_enabled',
         'ltq_metrics_collector_up', 'ltq_metrics_collector_duration_seconds',
         'ltq_metrics_collected_timestamp_seconds', 'ltq_metrics_rejected_samples', 'ltq_metrics_auth_failures_total',
         // Reserved for the platform plugin (07, section 8.4).

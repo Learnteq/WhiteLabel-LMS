@@ -3,7 +3,7 @@
 - Release: `tool_ltqmetrics` 0.2.0 (Version 2026122300, `requires` 2025100600, `supported` [501, 503]) · Art: Inkrement 32 (Must, MVP), kein Release · Datum: 2026-12-22
 - Umfang: `moodle/admin/tool/ltqmetrics` (Sammler `coreai`, US-E19-014 AK5), Phase 7, Register offener Punkte. Der CI-Workflow ist unverändert.
 - Testumgebung: keine Moodle-Installation und keine Datenbank auf dem Entwicklungsrechner; die CI startet seit dem 2026-12-21 nicht (`startup_failure` ohne Jobs). Verfügbar: PHP 8.4.28 auf der Kommandozeile und der Quelltext von Moodle 5.1 und 5.3 (flache Klone).
-- Verantwortlich: Entwicklung (Runde 1). Reviews und CI-Matrix stehen aus.
+- Verantwortlich: Entwicklung (Runde 1 und 2) und ein unabhängiges Review (Runde 2). Zweites Review und CI-Matrix stehen aus.
 
 ## 1 Zusammenfassung
 
@@ -40,11 +40,19 @@ Nicht geprüft. Inkremente sind Vorabversionen.
 
 ## 4 Befunde
 
-Keine. PHPUnit ist nicht gelaufen, ein unabhängiges Review steht aus.
+Quelle: unabhängiges Review am Code und am Quelltext des Kerns 5.1 und 5.3, ohne Ausführung.
+
+| Nr. | Schwere | Befund | Reparatur | Test | Stand |
+|---|---|---|---|---|---|
+| QA-M0.2.0-001 | mittel | Die drei neuen Metriknamen waren nicht reserviert: `test_real_output_is_valid` wäre fehlgeschlagen, und ein beitragendes Plugin hätte beim Ausfall des Sammlers eine gleichnamige Reihe liefern können | Namen in `BUILTIN_NAMES` | `test_real_output_is_valid`; nicht gelaufen | behoben, Nachtest in der CI offen |
+| QA-M0.2.0-002 | mittel | `test_plugins` erwartete noch Release 0.1.0 | Erwartung auf 0.2.0 | der Test selbst; nicht gelaufen | behoben, Nachtest in der CI offen |
+| QA-M0.2.0-003 | niedrig | Die Alarmregel bleibt bei einer Instanz ohne diese Reihen (älter als 0.2.0) stumm | Voraussetzung bei der Regel genannt | keiner (nur Doku) | behoben |
+| QA-M0.2.0-004 | niedrig | README: Stand und Überschrift noch 0.1.0, 5.2 ungeprüft nicht genannt, Verhalten über 50 Komponenten falsch beschrieben | Text berichtigt | keiner (nur Doku) | behoben |
 
 ## 5 Runden
 
 - Runde 1 (2026-12-22): Entwicklung ohne Testlauf in Moodle.
+- Runde 2 (2026-12-22): unabhängiges Review ohne Ausführung, vier Befunde, alle behoben; danach nur `php -l`.
 
 ## 6 Risikoakzeptanzen
 
@@ -52,7 +60,7 @@ Keine.
 
 ## 7 Freigabe
 
-Keine Freigabe: Inkrement 32, kein Release. Der Branch ist nicht gemergt. Bedingungen für den Merge: grüner CI-Lauf (OP-7.N32-CI), zwei unabhängige Reviews (OP-7.N32-02).
+Keine Freigabe: Inkrement 32, kein Release. Der Branch ist nicht gemergt. Bedingungen für den Merge: grüner CI-Lauf (OP-7.N32-CI), ein zweites unabhängiges Review (OP-7.N32-02).
 
 ### Nicht getestet
 
@@ -66,4 +74,4 @@ Keine Freigabe: Inkrement 32, kein Release. Der Branch ist nicht gemergt. Beding
 
 - OP-7.N32-CI: CI-Lauf.
 - OP-7.N32-01: Einrichtung der Meldung beim Plattformbetrieb; AK1 bis AK4 von US-E19-014.
-- OP-7.N32-02: zwei unabhängige Reviews.
+- OP-7.N32-02: zweites unabhängiges Review.
