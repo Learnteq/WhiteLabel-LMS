@@ -1,0 +1,174 @@
+# Sicherheitsprüfungen, aufgerufen von ci.yml oder moodle-ci.yml.
+#   quick     Secrets im Arbeitsstand, SAST nur auf dem Diff, bekannte Schwachstellen in Abhängigkeiten
+#   standard  Secrets in der ganzen Historie, SAST komplett, IaC-Fehlkonfiguration, Container-Image
+#   full      dazu DAST gegen Staging, SBOM, Lizenzbericht, optional CodeQL
+name: Security
+
+on:
+  workflow_call:
+    inputs:
+      tier:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+  SEMGREP_VERSION: 1.190.0
+
+jobs:
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: ${{ (inputs.tier == 'quick' || inputs.tier == 'docs') && 1 || 0 }}
+          persist-credentials: false
+      - name: Gitleaks
+        env:
+          TIER: ${{ inputs.tier }}
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz gitleaks
+          mode=git
+          if [ "$TIER" = quick ] || [ "$TIER" = docs ]; then mode=dir; fi
+          cfg=""; [ -f .gitleaks.toml ] && cfg="--config .gitleaks.toml"
+          # shellcheck disable=SC2086
+          ./gitleaks $mode --redact --no-banner --exit-code 1 $cfg .
+
+  sast:
+    if: inputs.tier != 'docs'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Semgrep
+        env:
+          TIER: ${{ inputs.tier }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          pipx install "semgrep==${SEMGREP_VERSION}" >/dev/null
+          set -- --config p/default --error --metrics=off --quiet
+          [ -d .semgrep ] && set -- "$@" --config .semgrep
+          if [ "$TIER" = quick ] && [ "$EVENT" = pull_request ]; then
+            set -- "$@" --baseline-commit "$(git rev-parse HEAD^1)"
+          fi
+          semgrep scan "$@"
+
+  deps:
+    if: inputs.tier != 'docs'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Abhängigkeiten und IaC (Trivy)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: ${{ inputs.tier == 'quick' && 'vuln' || 'vuln,misconfig' }}
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          hide-progress: true
+      - name: Lizenzbericht (blockiert nicht)
+        if: inputs.tier == 'full'
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: license
+          exit-code: '0'
+          hide-progress: true
+          skip-setup-trivy: true
+
+  image:
+    if: inputs.tier == 'standard' || inputs.tier == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: hashFiles('Dockerfile') != ''
+        run: docker build -t ci-image:${{ github.sha }} .
+      - name: Container-Image (Trivy)
+        if: hashFiles('Dockerfile') != ''
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: ci-image:${{ github.sha }}
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          hide-progress: true
+
+  dast:
+    if: inputs.tier == 'full' && vars.STAGING_URL != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: ZAP passiv (Baseline)
+        if: vars.ZAP_ACTIVE != 'true'
+        uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25 # v0.15.0
+        with:
+          target: ${{ vars.STAGING_URL }}
+          rules_file_name: ${{ hashFiles('.zap/rules.tsv') != '' && '.zap/rules.tsv' || '' }}
+          allow_issue_writing: false
+          fail_action: true
+          cmd_options: '-a'
+      # Aktiver Scan greift die Anwendung an. Nur gegen Staging, nie gegen Produktion.
+      - name: ZAP aktiv (Full Scan)
+        if: vars.ZAP_ACTIVE == 'true'
+        uses: zaproxy/action-full-scan@3c58388149901b9a03b7718852c5ba889646c27c # v0.13.0
+        with:
+          target: ${{ vars.STAGING_URL }}
+          rules_file_name: ${{ hashFiles('.zap/rules.tsv') != '' && '.zap/rules.tsv' || '' }}
+          allow_issue_writing: false
+          fail_action: true
+          cmd_options: '-a'
+
+  sbom:
+    if: inputs.tier == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: .
+          format: spdx-json
+          artifact-name: sbom.spdx.json
+          upload-release-assets: false
+
+  # CodeQL ist in privaten Repos nur mit GitHub Code Security nutzbar. Aktivieren über Variable ENABLE_CODEQL=true.
+  codeql:
+    if: inputs.tier == 'full' && vars.ENABLE_CODEQL == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ vars.CODEQL_LANGUAGES || 'javascript-typescript' }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
