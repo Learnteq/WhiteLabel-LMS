@@ -72,7 +72,7 @@ final class access {
         if (!empty($user->deleted) || !empty($user->suspended) || empty($user->confirmed)) {
             return false;
         }
-        if (isguestuser($user) || ($user->auth ?? '') === 'nologin') {
+        if (isguestuser($user) || ($user->auth ?? '') === 'nologin' || !is_enabled_auth($user->auth ?? '')) {
             return false;
         }
         if (!compat::feature_enabled(hook_callbacks::FEATURE)) {

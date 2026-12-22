@@ -53,6 +53,13 @@ raise_memory_limit(MEMORY_HUGE);
 $PAGE->set_context(context_system::instance());
 
 $calendar = feed::build($user);
+if ($calendar === '') {
+    // The library of the core refused the calendar. Never answer with an empty calendar: clients would drop all events.
+    header('HTTP/1.1 404 Not Found');
+    header('Content-Type: text/plain; charset=utf-8');
+    header('Cache-Control: no-store');
+    die('No calendar at this address.');
+}
 
 header('Content-Type: text/calendar; charset=utf-8');
 header('Content-Disposition: attachment; filename=calendar.ics');

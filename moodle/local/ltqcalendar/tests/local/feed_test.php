@@ -214,6 +214,7 @@ final class feed_test extends calendar_testcase {
             'deleted' => ['deleted', 1],
             'not confirmed' => ['confirmed', 0],
             'nologin' => ['auth', 'nologin'],
+            'authentication plugin switched off' => ['auth', 'db'],
         ];
     }
 

@@ -38,6 +38,10 @@ Feature: Subscribe to the calendar
     Given I log in as "student1"
     And I visit "/local/ltqcalendar/index.php"
     And I press "Create subscription address"
+    And "#local-ltqcalendar-url" "css_element" should exist
+    When I reload the page
+    Then "#local-ltqcalendar-url" "css_element" should not exist
+    And I should see "You created a subscription address on"
     When I visit "/local/ltqcalendar/index.php"
     Then "#local-ltqcalendar-url" "css_element" should not exist
     And I should see "You created a subscription address on"

@@ -48,11 +48,15 @@ $PAGE->navbar->add(get_string('calendar', 'calendar'), new moodle_url('/calendar
 $PAGE->navbar->add($title, $url);
 
 $userid = (int) $USER->id;
-$newurl = null;
 if ($action === 'reset' && data_submitted()) {
     require_sesskey();
-    $newurl = token::url(token::reset($userid))->out(false);
+    // Redirect after the change, so that reloading the page does not replace the address again. The address waits in
+    // the session for the one page that shows it.
+    $SESSION->local_ltqcalendar_newurl = token::url(token::reset($userid))->out(false);
+    redirect($url);
 }
+$newurl = $SESSION->local_ltqcalendar_newurl ?? null;
+unset($SESSION->local_ltqcalendar_newurl);
 
 $PAGE->requires->js_call_amd('core/copy_to_clipboard');
 

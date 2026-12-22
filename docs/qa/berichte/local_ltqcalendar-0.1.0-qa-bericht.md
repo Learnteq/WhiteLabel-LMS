@@ -7,7 +7,7 @@
 
 ## 1 Zusammenfassung
 
-Freigabe: nein. Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 0. Diese Zahlen sagen nichts über die Qualität aus, weil bisher kein Test gelaufen ist. Ausgeführt ist nur die Syntaxprüfung aller PHP-Dateien und der Abgleich der Sprachschlüssel. PHPUnit, Behat, axe, phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, Leistung und Sicherheitsprüfung sind **nicht gelaufen**. Der Merge ist erst nach grüner CI und den beiden Reviews möglich (OP-7.N22-CI, OP-7.N22-01).
+Freigabe: nein. Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 0 (ein Hinweis offen). Diese Zahlen sagen nichts über die Qualität aus, weil bisher kein Test gelaufen ist. Ausgeführt ist nur die Syntaxprüfung aller PHP-Dateien und der Abgleich der Sprachschlüssel. PHPUnit, Behat, axe, phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, Leistung und Sicherheitsprüfung sind **nicht gelaufen**. Der Merge ist erst nach grüner CI und den beiden Reviews möglich (OP-7.N22-CI, OP-7.N22-01).
 
 Die Kern-Schnittstellen, die das Plugin nutzt, sind am Quelltext des Kerns in den Zweigen MOODLE_501_STABLE und MOODLE_503_STABLE gelesen, nicht ausgeführt:
 
@@ -48,11 +48,16 @@ Nicht geprüft. Inkremente sind Vorabversionen; die Release-Tore laufen erst fü
 
 | ID | Testart | Schwere | Komponente / Story | Beschreibung | Status | Patch / Regressionstest | Nachtest |
 |---|---|---|---|---|---|---|---|
+| QA-CA0.1.0-002 | Review | niedrig | `local_ltqcalendar` / US-E09-003 AK3 | Die neue Adresse erschien direkt in der Antwort auf die POST-Anfrage. Ein Neuladen der Seite wiederholte das Ersetzen und machte die eben kopierte Adresse ungültig | behoben | Weiterleitung, Adresse einmalig aus der Sitzung; `subscribe.feature`, Szenario „The address is shown only once and can be replaced“ mit Neuladen | steht aus (OP-7.N22-CI) |
+| QA-CA0.1.0-003 | Review | niedrig | `local_ltqcalendar` / US-E09-003 AK3 | Konten, deren Anmeldeverfahren ausgeschaltet ist, können sich nicht anmelden, der Abruf lieferte aber weiter | behoben | `access::can_retrieve()` prüft `is_enabled_auth()`; `feed_test::test_resolve_user_refuses_locked_accounts`, Datensatz „authentication plugin switched off“ | steht aus (OP-7.N22-CI) |
+| QA-CA0.1.0-004 | Review | niedrig | `local_ltqcalendar` / US-E09-003 AK2 | Verweigert die iCalendar-Bibliothek des Kerns die Ausgabe, antwortete der Abruf mit Status 200 und leerem Inhalt. Kein Eingang gefunden, der das auslöst | behoben | `export.php` antwortet mit Status 404; kein automatischer Test, weil der Fall nicht herstellbar ist | steht aus (OP-7.N22-04, Abruf über HTTP) |
+| QA-CA0.1.0-005 | Review | Hinweis | `local_ltqcalendar` / Behat | `accessibility.feature` erwartet die Meldung nach dem Kopieren. Das Modul des Kerns zeigt sie nur, wenn der Browser das Schreiben in die Zwischenablage erlaubt. Ob Chrome in der CI das erlaubt, ist offen | offen | mit dem ersten CI-Lauf prüfen | steht aus (OP-7.N22-CI) |
 | QA-CA0.1.0-001 | Durchsicht | Hinweis | `local_ltqcalendar` / US-E09-003 AK2 | Die iCalendar-Bibliothek des Kerns lehnt `https` in der Eigenschaft `URL` ab. Der Link zur Aktivität steht deshalb in der Beschreibung. Kein Fehler des Plugins; Kandidat für einen Upstream-Hinweis | umgangen | `feed_test::test_own_events_with_time_and_link` prüft den Link in der Beschreibung | steht aus (OP-7.N22-CI) |
 
 ## 5 Runden
 
 - Runde 1 (2026-12-22): Entwicklung ohne Testlauf. Ausgeführt: `php -l` für alle PHP-Dateien, Abgleich der Sprachschlüssel, Abgleich der genutzten Kern-Schnittstellen mit dem Quelltext der Zweige 5.1 und 5.3. Nicht ausgeführt: alles Übrige (Abschnitt 2).
+- Runde 2 (2026-12-23): ein unabhängiges Review des Codes gegen den Quelltext des Kerns in den Zweigen 5.1 und 5.3 (5.2 nicht gelesen), ohne Ausführung. Ergebnis: kein Befund, der einen Test der CI brechen würde; drei niedrige Befunde behoben (QA-CA0.1.0-002 bis -004), ein Hinweis offen (QA-CA0.1.0-005). Nachtest: nur `php -l`; PHPUnit und Behat stehen weiter aus. Das zweite Review (Funktion, Barrierefreiheit, Doku) steht aus.
 
 ## 6 Risikoakzeptanzen
 
