@@ -29,6 +29,10 @@ defined('MOODLE_INTERNAL') || die();
 
 $callbacks = [
     [
+        'hook' => \core\hook\output\before_http_headers::class,
+        'callback' => [\block_ltqnext\local\hook_callbacks::class, 'report_milestone'],
+    ],
+    [
         'hook' => \core_completion\hook\after_cm_completion_updated::class,
         'callback' => [\block_ltqnext\local\hook_callbacks::class, 'completion_updated'],
     ],

@@ -1,0 +1,70 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_ltqnext/goal
+
+    Own target date of a course on the course page (US-E08-005 AK4 to AK6). With a target date the state is text;
+    without one only the collapsed form is offered and no goal is demanded. Works without JavaScript.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "rootid": "block-ltqnext-example",
+        "goal": {
+            "courseid": 2,
+            "min": "2026-12-07",
+            "value": "2027-02-12",
+            "status": {"text": "2 activities behind your plan", "date": "Your target date: 12 February 2027"}
+        },
+        "form": {
+            "action": "https://example.com/blocks/ltqnext/preferences.php",
+            "sesskey": "abc123",
+            "returnurl": "/course/view.php?id=2"
+        }
+    }
+}}
+{{#goal}}
+<div class="block-ltqnext-goal">
+    {{#status}}
+    <p class="block-ltqnext-goal-status"><strong>{{text}}</strong><span class="visually-hidden">.</span> {{date}}</p>
+    {{/status}}
+    <details>
+        <summary>{{#status}}{{#str}}targetedit, block_ltqnext{{/str}}{{/status}}{{^status}}{{#str}}targetset, block_ltqnext{{/str}}{{/status}}</summary>
+        <p id="{{rootid}}-targethint">{{#str}}targetprivate, block_ltqnext{{/str}}</p>
+        <form method="post" action="{{form.action}}">
+            <input type="hidden" name="sesskey" value="{{form.sesskey}}">
+            <input type="hidden" name="returnurl" value="{{form.returnurl}}">
+            <input type="hidden" name="courseid" value="{{courseid}}">
+            <input type="hidden" name="action" value="target">
+            <label for="{{rootid}}-target">{{#str}}targetlabel, block_ltqnext{{/str}}</label>
+            <input type="date" class="form-control" id="{{rootid}}-target" name="targetdate" min="{{min}}" value="{{value}}" required aria-describedby="{{rootid}}-targethint">
+            <button type="submit" class="btn btn-secondary">{{#str}}targetsave, block_ltqnext{{/str}}</button>
+        </form>
+        {{#status}}
+        <form method="post" action="{{form.action}}">
+            <input type="hidden" name="sesskey" value="{{form.sesskey}}">
+            <input type="hidden" name="returnurl" value="{{form.returnurl}}">
+            <input type="hidden" name="courseid" value="{{courseid}}">
+            <input type="hidden" name="action" value="removetarget">
+            <button type="submit" class="btn btn-link">{{#str}}targetremove, block_ltqnext{{/str}}</button>
+        </form>
+        {{/status}}
+    </details>
+</div>
+{{/goal}}

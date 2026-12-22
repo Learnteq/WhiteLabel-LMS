@@ -106,16 +106,17 @@ final class preferences {
     }
 
     /**
-     * Stored preferences of a person, indexed by name; empty if the person has none.
+     * Stored preferences of a person including target dates and milestones (see goals), indexed by name; empty if
+     * the person has none.
      *
      * @param int $userid Person.
      * @return array
      */
     public static function get_stored(int $userid): array {
         global $DB;
-        [$insql, $params] = $DB->get_in_or_equal([self::COLLAPSED, self::COUNT], SQL_PARAMS_NAMED);
+        [$select, $params] = self::name_select();
         $params['userid'] = $userid;
-        $select = "userid = :userid AND name {$insql}";
+        $select = "userid = :userid AND {$select}";
         return $DB->get_records_select_menu('user_preferences', $select, $params, 'name', 'name, value');
     }
 
@@ -126,8 +127,9 @@ final class preferences {
      * @return void
      */
     public static function delete_for_user(int $userid): void {
-        unset_user_preference(self::COLLAPSED, $userid);
-        unset_user_preference(self::COUNT, $userid);
+        foreach (array_keys(self::get_stored($userid)) as $name) {
+            unset_user_preference($name, $userid);
+        }
     }
 
     /**
@@ -137,7 +139,23 @@ final class preferences {
      */
     public static function delete_all(): void {
         global $DB;
-        [$insql, $params] = $DB->get_in_or_equal([self::COLLAPSED, self::COUNT]);
-        $DB->delete_records_select('user_preferences', "name {$insql}", $params);
+        [$select, $params] = self::name_select();
+        $DB->delete_records_select('user_preferences', $select, $params);
+    }
+
+    /**
+     * SQL condition on the names of all preferences of the block.
+     *
+     * @return array Condition and named parameters.
+     */
+    private static function name_select(): array {
+        global $DB;
+        [$insql, $params] = $DB->get_in_or_equal([self::COLLAPSED, self::COUNT], SQL_PARAMS_NAMED);
+        $conditions = ["name {$insql}"];
+        foreach (['target' => goals::TARGET, 'milestone' => goals::MILESTONE] as $key => $prefix) {
+            $conditions[] = $DB->sql_like('name', ':' . $key);
+            $params[$key] = $DB->sql_like_escape($prefix) . '%';
+        }
+        return ['(' . implode(' OR ', $conditions) . ')', $params];
     }
 }

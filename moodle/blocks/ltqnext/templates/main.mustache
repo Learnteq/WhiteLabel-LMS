@@ -96,6 +96,7 @@
     {{^hasitems}}
     {{> block_ltqnext/progress }}
     {{/hasitems}}
+    {{> block_ltqnext/goal }}
     {{#nextdue}}
     <p class="block-ltqnext-nextdue">{{#str}}nextdeadline, block_ltqnext{{/str}} <a href="{{url}}">{{name}}</a><span class="visually-hidden">,</span> <span class="block-ltqnext-due{{#due.overdue}} block-ltqnext-overdue{{/due.overdue}}">{{due.text}}</span></p>
     {{/nextdue}}

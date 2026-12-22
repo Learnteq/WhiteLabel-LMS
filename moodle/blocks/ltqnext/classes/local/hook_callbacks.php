@@ -38,6 +38,46 @@ final class hook_callbacks {
     }
 
     /**
+     * Report a newly reached milestone once when a learner opens the course page (US-E08-005 AK1). The notification
+     * of the core is not modal; its fade is switched off by Bootstrap for reduced motion (AK3). Works with or without
+     * an instance of the block in the course.
+     *
+     * @param \core\hook\output\before_http_headers $hook Hook.
+     * @return void
+     */
+    public static function report_milestone(\core\hook\output\before_http_headers $hook): void {
+        global $PAGE;
+        $course = $PAGE->course;
+        if (
+            $PAGE->pagelayout !== 'course' || empty($course->id) || (int) $course->id === (int) SITEID
+            || !str_starts_with((string) $PAGE->pagetype, 'course-view-')
+            || during_initial_install() || !goals::is_private_view()
+        ) {
+            return;
+        }
+        $enabled = \core\plugininfo\block::get_enabled_plugins();
+        if (!isset($enabled['ltqnext'])) {
+            return;
+        }
+        try {
+            if (!compat::feature_enabled(self::FEATURE, \context_course::instance($course->id))) {
+                return;
+            }
+            $summary = store::course($course)['courses'][(int) $course->id] ?? null;
+        } catch (\moodle_exception $e) {
+            debugging('block_ltqnext: the milestone could not be determined: ' . $e->getMessage(), DEBUG_DEVELOPER);
+            return;
+        }
+        if (!$summary || empty($summary['tracking'])) {
+            return;
+        }
+        $milestone = goals::claim_milestone((int) $course->id, (int) $summary['percent']);
+        if ($milestone !== null) {
+            \core\notification::success(get_string('milestone', 'block_ltqnext', $milestone));
+        }
+    }
+
+    /**
      * Declare the feature key in the control console (ADR-0013). On by default, switchable per category and course.
      *
      * @param \local_ltqconsole\hook\feature_registration $hook Hook.

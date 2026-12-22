@@ -48,6 +48,13 @@ Mit Boost oder einem anderen Theme bleibt der Block der Weg zu „Weiter lernen�
 - In Boost ist die Blockleiste beim ersten Aufruf geschlossen; der Block ist dann erst nach dem Öffnen sichtbar. Boost merkt sich den Zustand je Person (Kern-Präferenz `drawer-open-block`).
 - Mit `theme_ltq` ist der Block auf der Kursseite nicht mehr nötig; steht er dort, zeigt er zusätzlich die weiteren offenen Aktivitäten und die nächste Frist.
 
+## Persönlicher Fortschritt (US-E08-005)
+
+- **Meilensteine (AK1 bis AK3):** Beim Öffnen der Kursseite meldet eine Mitteilung des Kerns einmalig 25, 50, 75 oder 100 %, auch ohne Block im Kurs (Hook `before_http_headers`, gleiches Feature-Flag). Übersprungene Meilensteine werden nicht nachgeholt. Bei reduzierter Bewegung schaltet Bootstrap die Einblendung ab.
+- **Eigenes Zieldatum (AK4 bis AK6):** Der Block auf der Kursseite zeigt „Im Plan“ oder „x Aktivitäten hinter Ihrem Plan“; Festlegen, Ändern und Entfernen über ein Formular ohne JavaScript. Ohne Zieldatum erscheint nur das eingeklappte Angebot. Anders als Fortschritt und „Weiter lernen“ steht das Zieldatum nicht im Kurs-Header von `theme_ltq`: Dafür muss der Block im Kurs stehen.
+- **Rechenregel:** Die beim Festlegen offenen Aktivitäten werden gleichmäßig auf die Zeit bis zum Ende des Zieltags verteilt. Rückstand = jetzt offene Aktivitäten minus der nach Plan noch zulässigen (aufgerundet). Später hinzugefügte Aktivitäten zählen zum Rückstand.
+- **Sichtbarkeit:** private Nutzerpräferenzen, nicht per Web Service änderbar, nicht in Berichten und im Cache; bei „Anmelden als“ weder sichtbar noch änderbar. Kurssicherungen **mit Nutzerdaten** (Recht `moodle/backup:userinfo`) enthalten wie alle Nutzerpräferenzen des Kerns auch diese.
+
 ## Web Service
 
 `block_ltqnext_get_items` (AJAX, lesend, Anmeldung nötig, ohne Dienst):
@@ -79,6 +86,7 @@ Schlüssel `block_ltqnext` (ADR-0013), ab Werk an, schaltbar auf Instanz-, Kursb
 
 ## Datenschutz (Muster P1)
 
+- Nutzerpräferenzen je Kurs `block_ltqnext_target_<Kurs-ID>` (eigenes Zieldatum) und `block_ltqnext_milestone_<Kurs-ID>` (höchster gemeldeter Meilenstein): Export, Löschung und Deinstallation wie die übrigen Präferenzen.
 - Nutzerpräferenzen `block_ltqnext_collapsed` (weitere Aktivitäten eingeklappt) und `block_ltqnext_count` (Anzahl 1, 3, 5 oder 10); Export über `user_preference_provider`, Löschung im Nutzerkontext über den Privacy Provider und bei Kontolöschung.
 - Die berechneten Listen liegen höchstens 10 Minuten im Anwendungs-Cache (`core_cache`), für Gäste gar nicht. Gelesen werden Abschluss (`core_completion`), Kalender (`core_calendar`) und Log-Store; es entsteht keine Kopie in eigenen Tabellen.
 - Deinstallation entfernt die Präferenzen und die Flags der Steuerkonsole; Blockinstanzen, Rechte, Cache-Definition und Web Service entfernt der Kern.
