@@ -16,6 +16,11 @@
 
 namespace local_ltqpaths\local;
 
+defined('MOODLE_INTERNAL') || die();
+
+global $CFG;
+require_once($CFG->libdir . '/completionlib.php');
+
 /**
  * Learning path assistant (US-E07-004): makes the activities of a course a linear path. Every activity gets the
  * access restriction of the core "the previous activity with completion tracking must be complete". The assistant
@@ -68,23 +73,44 @@ final class sequencer {
     }
 
     /**
-     * Activities of a course in the order of the course page. Activities that are being deleted are left out.
+     * Activities of a course in the order of the course page. A subsection is not a step itself: the activities in
+     * it follow at its place. Activities that are being deleted are left out.
      *
      * @param \stdClass $course Course.
      * @return \cm_info[]
      */
     public static function activities(\stdClass $course): array {
-        $modinfo = get_fast_modinfo($course);
+        // By id: the course object of the caller may carry the cache revision from before a change.
+        $modinfo = get_fast_modinfo($course->id);
         $activities = [];
-        foreach ($modinfo->get_sections() as $cmids) {
-            foreach ($cmids as $cmid) {
-                $cm = $modinfo->get_cm($cmid);
-                if (empty($cm->deletioninprogress)) {
-                    $activities[] = $cm;
-                }
-            }
+        foreach ($modinfo->get_listed_section_info_all() as $section) {
+            self::collect($section, $activities);
         }
         return $activities;
+    }
+
+    /**
+     * Add the activities of a section in their order, with the content of subsections at their place.
+     *
+     * @param \section_info $section Section.
+     * @param \cm_info[] $activities Collected activities.
+     * @param int $depth Depth of nesting, as a guard.
+     * @return void
+     */
+    private static function collect(\section_info $section, array &$activities, int $depth = 0): void {
+        foreach ($section->get_sequence_cm_infos() as $cm) {
+            if (!empty($cm->deletioninprogress)) {
+                continue;
+            }
+            $delegated = $cm->get_delegated_section_info();
+            if ($delegated) {
+                if ($depth < 5) {
+                    self::collect($delegated, $activities, $depth + 1);
+                }
+                continue;
+            }
+            $activities[] = $cm;
+        }
     }
 
     /**
@@ -192,7 +218,7 @@ final class sequencer {
         }
         if ($changed) {
             rebuild_course_cache($course->id, true);
-            $modinfo = get_fast_modinfo($course);
+            $modinfo = get_fast_modinfo($course->id);
             foreach ($changed as $cmid) {
                 \core\event\course_module_updated::create_from_cm($modinfo->get_cm($cmid))->trigger();
             }

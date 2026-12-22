@@ -107,7 +107,7 @@ abstract class paths_testcase extends \advanced_testcase {
      * @return bool
      */
     protected function open_for(\stdClass $course, \stdClass $module, \stdClass $user): bool {
-        $cm = get_fast_modinfo($course)->get_cm($module->cmid);
+        $cm = get_fast_modinfo($course->id)->get_cm($module->cmid);
         $information = '';
         return (new \core_availability\info_module($cm))->is_available($information, false, $user->id);
     }

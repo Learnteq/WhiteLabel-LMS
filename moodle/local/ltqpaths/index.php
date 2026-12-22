@@ -56,7 +56,7 @@ if (!$problems && ($data = $form->get_data())) {
     redirect($url, get_string('applied', 'local_ltqpaths', $result), null, \core\output\notification::NOTIFY_SUCCESS);
 }
 
-$modinfo = get_fast_modinfo($course);
+$modinfo = get_fast_modinfo($course->id);
 $names = array_column($plan, 'name', 'cmid');
 $rows = [];
 foreach ($plan as $index => $entry) {

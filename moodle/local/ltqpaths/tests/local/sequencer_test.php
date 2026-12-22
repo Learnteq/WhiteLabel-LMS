@@ -76,7 +76,10 @@ final class sequencer_test extends paths_testcase {
         );
         $sink->close();
         $this->assertSame(['set' => 2, 'replaced' => 0, 'kept' => 0, 'unchanged' => 0], $result);
-        $this->assertEqualsCanonicalizing([$two->cmid, $three->cmid], array_column($events, 'objectid'));
+        $this->assertEqualsCanonicalizing(
+            [(int) $two->cmid, (int) $three->cmid],
+            array_map(static fn($event): int => (int) $event->objectid, array_values($events))
+        );
         $this->assertNull($this->availability($one));
         $this->assertSame(sequencer::condition((int) $one->cmid), $this->availability($two));
         $this->assertSame(sequencer::condition((int) $two->cmid), $this->availability($three));
@@ -88,7 +91,7 @@ final class sequencer_test extends paths_testcase {
         $this->assertFalse($this->open_for($course, $three, $student));
 
         $completion = new \completion_info($course);
-        $completion->update_state(get_fast_modinfo($course)->get_cm($one->cmid), COMPLETION_COMPLETE, $student->id);
+        $completion->update_state(get_fast_modinfo($course->id)->get_cm($one->cmid), COMPLETION_COMPLETE, $student->id);
         $this->assertTrue($this->open_for($course, $two, $student));
         $this->assertFalse($this->open_for($course, $three, $student));
     }
@@ -181,6 +184,36 @@ final class sequencer_test extends paths_testcase {
 
         $this->assertSame([(int) $early->cmid, (int) $late->cmid], array_column($plan, 'cmid'));
         $this->assertSame((int) $early->cmid, $plan[1]['prerequisite']);
+    }
+
+    /**
+     * A subsection is no step: the activities in it follow at its place.
+     */
+    public function test_subsection(): void {
+        global $DB;
+        if (!\core\plugininfo\mod::get_enabled_plugin('subsection')) {
+            $this->markTestSkipped('mod_subsection is not enabled');
+        }
+        $course = $this->course(['numsections' => 2]);
+        $before = $this->page($course, 'Before', true, ['section' => 1]);
+        $subsection = $this->getDataGenerator()->create_module('subsection', ['course' => $course->id, 'section' => 1]);
+        $after = $this->page($course, 'After', true, ['section' => 1]);
+        $delegated = $DB->get_field(
+            'course_sections',
+            'section',
+            ['course' => $course->id, 'component' => 'mod_subsection', 'itemid' => $subsection->id],
+            MUST_EXIST
+        );
+        $inside = $this->page($course, 'Inside', true, ['section' => $delegated]);
+
+        $plan = sequencer::plan($course, false);
+
+        $this->assertSame(['Before', 'Inside', 'After'], array_column($plan, 'name'));
+        $this->assertSame([null, (int) $before->cmid, (int) $inside->cmid], array_column($plan, 'prerequisite'));
+        $this->setAdminUser();
+        sequencer::apply($course, false);
+        $this->assertNull($this->availability($subsection));
+        $this->assertSame(sequencer::condition((int) $inside->cmid), $this->availability($after));
     }
 
     /**
