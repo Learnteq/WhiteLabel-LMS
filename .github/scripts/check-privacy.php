@@ -74,11 +74,13 @@ foreach ($files as $file) {
     if (!is_file("$dir/db/install.xml")) {
         continue;
     }
+    $personal = false;
     foreach (simplexml_load_file("$dir/db/install.xml")->TABLES->TABLE as $table) {
         $user = [];
         foreach ($table->FIELDS->FIELD as $field) {
-            if ((string) $field['NAME'] === 'userid') {
-                $user['userid'] = true;
+            // Beyond the core rule: the usual name of the last editor counts even without a foreign key.
+            if (in_array((string) $field['NAME'], ['userid', 'usermodified'], true)) {
+                $user[(string) $field['NAME']] = true;
             }
         }
         foreach ($table->KEYS->KEY as $key) {
@@ -87,6 +89,7 @@ foreach ($files as $file) {
             }
         }
         $tablename = (string) $table['NAME'];
+        $personal = $personal || $user;
         foreach (array_keys($user) as $column) {
             $columns++;
             if (!isset($declared[$tablename])) {
@@ -94,6 +97,19 @@ foreach ($files as $file) {
             } else if (!in_array($column, $declared[$tablename], true)) {
                 $errors[] = "$name: Spalte $tablename.$column fehlt in der Deklaration der Tabelle";
             }
+        }
+    }
+    // Declaring is not enough: the data has to be exported and deleted as well (US-E19-006 AK1). Only the list of
+    // interfaces of the class counts, not the imports above it.
+    preg_match('~\bclass\s+provider\b[^{]*\bimplements\b([^{]*)~', $provider, $class);
+    $interfaces = $class[1] ?? '';
+    $required = [
+        'der Export und die Löschung je Person (request plugin provider)' => '~(?<![a-z_])(plugin\\\\provider|plugin_provider|subplugin)~',
+        'die Nutzerliste je Kontext (core_userlist_provider)' => '~core_userlist_provider~',
+    ];
+    foreach ($personal ? $required : [] as $label => $pattern) {
+        if (!preg_match($pattern, $interfaces)) {
+            $errors[] = "$name: Personenbezug in der Datenbank, aber dem Provider fehlt $label";
         }
     }
 }
