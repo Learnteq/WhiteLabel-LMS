@@ -22,7 +22,8 @@ use local_ltqconsole\api\features;
  * Index of the settings and pages of the site administration for the search (US-E14-002).
  *
  * The core builds the administration tree for the person who looks at it, so the index is built and cached per
- * person and language. It holds names, titles and descriptions, never the value of a setting.
+ * person and language. It holds names, titles and descriptions as the core shows them on the
+ * settings page (a few descriptions name a directory of the server), never the stored value of a setting.
  *
  * @package    local_ltqconsole
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -142,6 +143,9 @@ final class settings_index {
         $entry['p'] = settings_search::fold($entry['path']);
         $entry['d'] = settings_search::fold($entry['desc']);
         $entry['s'] = $terms[$entry['key']] ?? [];
+        // The same without filler words, for the comparison with a whole query.
+        $entry['tp'] = implode(' ', settings_search::tokens($entry['t']));
+        $entry['sp'] = array_map(static fn(string $term): string => implode(' ', settings_search::tokens($term)), $entry['s']);
         return $entry;
     }
 
