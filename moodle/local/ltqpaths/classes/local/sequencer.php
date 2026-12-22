@@ -170,6 +170,13 @@ final class sequencer {
             } else {
                 $action = $overwrite ? self::ACTION_REPLACE : self::ACTION_KEEP;
             }
+            // Like the editing forms of the core: someone who may not edit this activity does not change it (module override).
+            if (
+                in_array($action, [self::ACTION_SET, self::ACTION_REPLACE], true)
+                && !has_capability('moodle/course:manageactivities', \context_module::instance($cm->id))
+            ) {
+                $action = self::ACTION_KEEP;
+            }
             $tracked = $cm->completion != COMPLETION_TRACKING_NONE;
             $plan[] = [
                 'cmid' => (int) $cm->id,

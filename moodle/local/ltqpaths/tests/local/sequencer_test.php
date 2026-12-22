@@ -33,6 +33,38 @@ require_once(__DIR__ . '/../fixtures/paths_testcase.php');
 #[\PHPUnit\Framework\Attributes\CoversClass(sequencer::class)]
 final class sequencer_test extends paths_testcase {
     /**
+     * The plan depends on the rights of the person; the administrator may edit every activity.
+     *
+     * @return void
+     */
+    protected function setUp(): void {
+        parent::setUp();
+        $this->setAdminUser();
+    }
+
+    /**
+     * An activity the person may not edit keeps its restriction, also when others are replaced.
+     *
+     * @return void
+     */
+    public function test_activity_without_edit_right_is_kept(): void {
+        global $DB;
+        $course = $this->course();
+        $this->page($course, 'One');
+        $two = $this->page($course, 'Two');
+        $this->page($course, 'Three');
+        $teacher = $this->getDataGenerator()->create_and_enrol($course, 'editingteacher');
+        $roleid = (int) $DB->get_field('role', 'id', ['shortname' => 'editingteacher'], MUST_EXIST);
+        assign_capability('moodle/course:manageactivities', CAP_PREVENT, $roleid, \context_module::instance($two->cmid)->id);
+        $this->setUser($teacher);
+
+        $result = sequencer::apply($course, true);
+
+        $this->assertSame(['set' => 1, 'replaced' => 0, 'kept' => 1, 'unchanged' => 0], $result);
+        $this->assertNull($this->availability($two));
+    }
+
+    /**
      * Every activity after the first requires the one before it (AK1).
      */
     public function test_plan(): void {
