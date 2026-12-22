@@ -107,6 +107,7 @@ final class registry {
             new collectors\users(),
             new collectors\courses(),
             new collectors\site(),
+            new collectors\coreai(),
         ];
         if (compat::has_console()) {
             $collectors[] = new collectors\features();

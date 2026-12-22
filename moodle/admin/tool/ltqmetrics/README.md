@@ -150,6 +150,9 @@ Präfix `ltq_`, alle vom Typ gauge außer `ltq_metrics_auth_failures_total` (cou
 | `ltq_courses` | `visible` (`1`, `0`) | Kurse ohne Startseite; die Summe ist die Gesamtzahl | `course.visible`, `id <> SITEID` | 300 s |
 | `ltq_maintenance_mode` | `mode` (`web`, `cli`) | Wartungsmodus an (1) oder aus (0) | `$CFG->maintenance_enabled`, Datei `climaintenance.html` | keiner |
 | `ltq_upgrade_pending` | keine | Code neuer als Datenbank (1) | `moodle_needs_upgrading()` | keiner |
+| `ltq_core_ai_provider_instances` | `state` (`enabled`, `disabled`) | Provider-Instanzen des AI Subsystems im Kern; auf einer Instanz ohne KI-Paket muss die Summe 0 sein (US-E19-014 AK5, ab 0.2.0) | `ai_providers.enabled`, `GROUP BY enabled`; Name und Konfiguration der Instanz werden nicht gelesen | 60 s |
+| `ltq_core_ai_placement_enabled` | `component` | Placement des Kerns an (1) oder aus (0), je installiertem Plugin des Typs `aiplacement`; in `config.php` erzwungene Werte zählen | `\core\plugininfo\aiplacement::is_plugin_enabled()` | 60 s |
+| `ltq_core_ai_placements_enabled` | keine | Zahl der eingeschalteten Placements | wie oben | 60 s |
 | `ltq_feature_enabled` | `feature` | Instanzwert jedes Flags der Steuerkonsole, nur mit `local_ltqconsole` | `\local_ltqconsole\api\features::get_declarations()`, `enabled()` | 60 s |
 | `ltq_metrics_collector_up` | `collector` | letzter Lauf eines Sammlers erfolgreich (1) oder nicht (0) | | |
 | `ltq_metrics_collector_duration_seconds` | `collector` | Dauer des letzten Laufs | | |
@@ -157,7 +160,7 @@ Präfix `ltq_`, alle vom Typ gauge außer `ltq_metrics_auth_failures_total` (cou
 | `ltq_metrics_rejected_samples` | `collector` | abgewiesene Werte eines Beiträgers | | |
 | `ltq_metrics_auth_failures_total` | `reason` (`address`, `token`) | Counter der abgewiesenen Abrufe (403 und 401) seit dem letzten Leeren des Caches, ohne Token und Adresse | Anwendungs-Cache | |
 
-Sammler: `build`, `plugins`, `cron`, `adhoc`, `users`, `courses`, `site`, `features` (nur mit Konsole) und `hook:<komponente>` je beitragendem Plugin.
+Sammler: `build`, `plugins`, `cron`, `adhoc`, `users`, `courses`, `site`, `coreai`, `features` (nur mit Konsole) und `hook:<komponente>` je beitragendem Plugin.
 
 **Kardinalität** (Obergrenzen, im Code erzwungen): `ltq_build_info` 1; `ltq_plugin_info` höchstens 200 (der Rest steht in `ltq_plugin_info_truncated`); `component`-Labels höchstens 50 je Metrik, der Rest wird als `other` zusammengefasst, ungültige Namen ebenfalls; `ltq_feature_enabled` höchstens 200; `state`, `window`, `visible`, `mode`, `source`, `reason` feste Werte; Status-Metriken je Sammler eine Reihe; Beiträger höchstens 200 Reihen und 5 Labels je Wert. Eine Instanz liefert typischerweise unter 150 Reihen.
 
@@ -233,6 +236,18 @@ groups:
 ```
 
 Der Job heißt beim ServiceMonitor oben `ltqmetrics` (Name des Service-Monitors; bei anderem Namen anpassen). Mit `for: 5m` und einer Schwelle von 900 Sekunden löst der Alarm spätestens nach 20 Minuten ohne Erfolg aus; für genau 15 Minuten die Schwelle auf 600 setzen.
+
+Betriebsprüfung der Kern-KI nach US-E19-014 AK5 und ADR-0006 (ab 0.2.0). Placements lassen sich in `config.php` sperren, Provider-Instanzen liegen in der Datenbank und nicht. Die Plattform meldet deshalb jede Provider-Instanz und jedes eingeschaltete Placement auf Instanzen ohne KI-Paket. Welche Instanz das KI-Paket gebucht hat, weiß die Plattform, nicht das Plugin: im Beispiel trägt die Reihe dafür das Label `ai_package="1"`, das die Plattform beim Abruf ergänzt (Relabeling wie oben `instance_namespace`). Die Regel nennt bewusst keine Namen von Instanzen oder Anbietern; die Metrik enthält sie nicht.
+
+```yaml
+      - alert: LtqCoreAiWithoutPackage
+        expr: |
+          (sum by (instance_namespace) (ltq_core_ai_provider_instances{ai_package!="1"}) > 0)
+          or (sum by (instance_namespace) (ltq_core_ai_placements_enabled{ai_package!="1"}) > 0)
+        for: 15m
+```
+
+Mit einer Zwischenspeicherdauer von 60 Sekunden und `for: 15m` liegt die Meldung weit unter den geforderten 24 Stunden. Fällt der Sammler `coreai` aus, meldet das `LtqMetricsCollectorDown`.
 
 KEDA-Skalierung der Adhoc-Worker nach Länge und Alter der Warteschlange (04 Abschnitt 8.1, Ziel 2 Minuten):
 
