@@ -240,6 +240,8 @@ jobs:
         run: python3 -I docs/tools/check_all.py
       - name: Privacy Provider prüfen
         run: php .github/scripts/check-privacy.php moodle
+      - name: Lizenzen der Abhängigkeiten prüfen
+        run: php .github/scripts/check-licenses.php .
 
   # Lasttest gegen die Testinstanz, nur in der Stufe full und nur, wenn die Variable STAGING_URL gesetzt ist.
   perf:
