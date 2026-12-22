@@ -1,0 +1,64 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqconsole/settings_results
+
+    Hits of the settings search. Rendered by the page and, while typing, by the module
+    local_ltqconsole/settingsearch.
+
+    Context variables required for this template:
+    * hashits - Whether there are hits
+    * hits - Hits with type, typelabel, title, path, description, shortname, url, moduleoff and flagurl
+
+    Example context (json):
+    {
+        "hashits": true,
+        "hits": [
+            { "type": "setting", "typelabel": "Setting", "title": "Password policy",
+              "path": "Security > Site security settings", "description": "Checks passwords against rules.",
+              "shortname": "passwordpolicy",
+              "url": "https://example.com/admin/settings.php?section=sitepolicies#admin-passwordpolicy",
+              "moduleoff": false, "flagurl": "" },
+            { "type": "page", "typelabel": "Page", "title": "Change log of the configuration",
+              "path": "Reports", "description": "", "shortname": "",
+              "url": "https://example.com/local/ltqaudit/changes.php",
+              "moduleoff": true, "flagurl": "https://example.com/local/ltqconsole/index.php#ltq-feature-local-ltqaudit" }
+        ]
+    }
+}}
+{{#hashits}}
+    <ol class="list-unstyled ltq-settingsearch-hits" id="ltq-settingsearch-hits"
+            aria-label="{{#cleanstr}} searchresults, local_ltqconsole {{/cleanstr}}">
+        {{#hits}}
+            <li class="ltq-settingsearch-hit border-bottom py-2" data-type="{{type}}">
+                <div>
+                    <a href="{{url}}" class="fw-bold">{{title}}</a>
+                    <span class="badge text-bg-secondary">{{typelabel}}</span>
+                    {{#moduleoff}}
+                        <span class="badge text-bg-warning">{{#str}} searchmoduleoff, local_ltqconsole {{/str}}</span>
+                    {{/moduleoff}}
+                </div>
+                {{#path}}<div class="small">{{path}}</div>{{/path}}
+                {{#shortname}}<div class="small"><code>{{shortname}}</code></div>{{/shortname}}
+                {{#description}}<div class="small">{{description}}</div>{{/description}}
+                {{#flagurl}}
+                    <div class="small"><a href="{{flagurl}}">{{#str}} searchtoflag, local_ltqconsole {{/str}}</a></div>
+                {{/flagurl}}
+            </li>
+        {{/hits}}
+    </ol>
+{{/hashits}}
