@@ -81,15 +81,11 @@ Feature: Enrolment assistant of a course
     Then I should see "Required"
     And I should not see "Self enrolment switched on."
 
-  Scenario: A participant gets an error instead of the assistant
-    Given I log in as "student1"
-    When I visit the ltq enrolment assistant of "C1"
-    Then I should see "Sorry, but you do not currently have permissions to do that"
-    And I should not see "Save changes"
+  Scenario: A participant finds no way to the assistant
+    When I am on the "Course 1" course page logged in as student1
+    Then I should not see "Enrolment assistant"
 
   Scenario: With the feature switched off the assistant is missing
     Given the ltq enrolment assistant feature is switched off
-    And I log in as "teacher1"
-    When I visit the ltq enrolment assistant of "C1"
-    Then I should see "This feature is switched off."
-    And I should not see "Save changes"
+    When I am on the "Course 1" course page logged in as teacher1
+    Then I should not see "Enrolment assistant"
