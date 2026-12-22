@@ -7,7 +7,7 @@
 
 ## 1 Zusammenfassung
 
-Freigabe: nein. Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 2 (Abschnitt 4; die Reparaturen der übrigen fünf sind nicht nachgetestet). Diese Zahlen sagen wenig über die Qualität aus, weil bisher kein Test gelaufen ist. Ausgeführt ist nur die Syntaxprüfung aller PHP-Dateien, das Einlesen von `install.xml` als XML, der Abgleich der Sprachschlüssel und actionlint für den Workflow. PHPUnit, Behat, axe, phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, Leistung und Sicherheitsprüfung sind **nicht gelaufen**. Der Merge ist erst nach grüner CI und den beiden Reviews möglich (OP-7.N25-CI, OP-7.N25-01).
+Freigabe: nein. Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 1 (Abschnitt 4; die Reparaturen der übrigen sechs sind nicht nachgetestet). Diese Zahlen sagen wenig über die Qualität aus, weil bisher kein Test gelaufen ist. Ausgeführt ist nur die Syntaxprüfung aller PHP-Dateien, das Einlesen von `install.xml` als XML, der Abgleich der Sprachschlüssel und actionlint für den Workflow. PHPUnit, Behat, axe, phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, Leistung und Sicherheitsprüfung sind **nicht gelaufen**. Der Merge ist erst nach grüner CI und den beiden Reviews möglich (OP-7.N25-CI, OP-7.N25-01).
 
 Am Quelltext des Kerns in den Zweigen MOODLE_501_STABLE und MOODLE_503_STABLE gelesen, nicht ausgeführt:
 
@@ -54,7 +54,7 @@ Aus dem unabhängigen Review gegen den Quelltext des Kerns (Runde 2, ohne Ausfü
 | QA-TM0.1.0-003 | mittel | `test_new_strings` ruft `get_string()` für eine im Kern veraltete Zeichenkette auf und löst eine Entwicklermeldung aus | Vergleich mit `load_component_strings()` | derselbe Test; nicht gelaufen |
 | QA-TM0.1.0-004 | niedrig | Ungespeicherte Änderungen in der Arbeitskopie der Sprachanpassung des Kerns (`modified = 1`) wurden überschrieben | solche Zeilen bleiben unberührt | neuer Test `test_unsaved_edit_in_the_working_copy_stays`; nicht gelaufen |
 | QA-TM0.1.0-005 | niedrig | Behat-Schritt für die Fenstergröße in einer Form, die es in 5.1 nicht gibt | `I change viewport size to` | Behat; nicht gelaufen |
-| QA-TM0.1.0-006 | niedrig | `localpack::write()` lässt vorhandene lokale Zeichenketten mit ungültiger Kennung weg; mit dem heutigen Satz (nur `core`) nicht auslösbar | nicht repariert, offen (OP-7.N25-05) | keiner |
+| QA-TM0.1.0-006 | niedrig | `localpack::write()` lässt vorhandene lokale Zeichenketten mit ungültiger Kennung weg; mit dem heutigen Satz (nur `core`) nicht auslösbar | repariert: vorhandene Einträge bleiben erhalten, die Kennung wird maskiert geschrieben | `test_existing_string_with_invalid_identifier_is_kept`, nicht gelaufen; lokal mit Ersatzfunktionen des Kerns vor der Reparatur verloren, danach erhalten | behoben, Nachtest in der CI offen |
 | QA-TM0.1.0-007 | niedrig, Verdacht | `settings.php` fragt den Feature-Schlüssel beim Aufbau des Admin-Baums ab; bei vorhandenem, aber noch nicht installiertem `local_ltqconsole` könnte das fehlschlagen | nicht repariert, im CI-Lauf zu beobachten (OP-7.N25-CI) | keiner |
 
 ## 5 Runden

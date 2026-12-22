@@ -114,6 +114,20 @@ final class localpack_test extends terms_testcase {
     }
 
     /**
+     * A string of the site with an id the core would not create survives a change of another string.
+     *
+     * @return void
+     */
+    public function test_existing_string_with_invalid_identifier_is_kept(): void {
+        $path = localpack::path('en', 'core');
+        check_dir_exists(dirname($path));
+        file_put_contents($path, "<?php\n\$string['bad id'] = 'Kept by the site';\n");
+        localpack::write('en', 'core', ['course' => 'Training'] + localpack::read('en', 'core'));
+        $this->assertSame('Kept by the site', localpack::read('en', 'core')['bad id']);
+        localpack::write('en', 'core', []);
+    }
+
+    /**
      * Invalid string identifiers are not written.
      */
     public function test_invalid_identifier_is_skipped(): void {

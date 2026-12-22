@@ -113,11 +113,14 @@ final class localpack {
             . "/**\n * Local language pack from $CFG->wwwroot\n *\n$packageinfo\n"
             . " * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later\n */\n\n"
             . "defined('MOODLE_INTERNAL') || die();\n\n\n";
+        // A string that the site already has stays, whatever its id looks like; new ones need a valid id.
+        $existing = self::read($lang, $component);
         foreach ($strings as $stringid => $text) {
-            if ((string) $stringid !== clean_param((string) $stringid, PARAM_STRINGID)) {
+            $valid = (string) $stringid === clean_param((string) $stringid, PARAM_STRINGID);
+            if (!$valid && !array_key_exists($stringid, $existing)) {
                 continue;
             }
-            $content .= '$string[\'' . $stringid . '\'] = ' . var_export((string) $text, true) . ";\n";
+            $content .= '$string[' . var_export((string) $stringid, true) . '] = ' . var_export((string) $text, true) . ";\n";
         }
         check_dir_exists(dirname($path));
         if (file_put_contents($path, $content, LOCK_EX) === false) {
