@@ -77,7 +77,8 @@ final class provider_test extends provider_testcase {
 
     public function test_get_metadata(): void {
         $items = provider::get_metadata(new collection('local_ltqconsole'))->get_collection();
-        $this->assertCount(2, $items);
+        $this->assertCount(3, $items);
+        $this->assertSame(\local_ltqconsole\local\settings_areas::PREFERENCE, $items[2]->get_name());
         $this->assertSame('local_ltqconsole_flag', $items[0]->get_name());
         $this->assertArrayHasKey('usermodified', $items[0]->get_privacy_fields());
         $this->assertSame('local_ltqconsole_approval', $items[1]->get_name());

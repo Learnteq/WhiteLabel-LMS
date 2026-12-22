@@ -1,0 +1,170 @@
+{
+    "areas": [
+        {
+            "id": "brand",
+            "groups": [
+                {
+                    "id": "logos",
+                    "settings": [
+                        { "key": "core_admin|logo", "tier": "basic" },
+                        { "key": "core_admin|logocompact", "tier": "basic" },
+                        { "key": "core_admin|favicon", "tier": "basic" },
+                        { "key": "theme_ltq|brandcolour", "tier": "basic" },
+                        { "key": "theme_ltq|fontfamily", "tier": "advanced" }
+                    ]
+                },
+                {
+                    "id": "colourmodes",
+                    "settings": [
+                        { "key": "theme_ltq|defaultcolourmode", "tier": "basic" },
+                        { "key": "theme_ltq|headertoggle", "tier": "basic" }
+                    ]
+                },
+                {
+                    "id": "startpage",
+                    "settings": [
+                        { "key": "core|defaulthomepage", "tier": "basic" }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "accounts",
+            "groups": [
+                {
+                    "id": "passwordrules",
+                    "settings": [
+                        { "key": "core|passwordpolicy", "tier": "basic" },
+                        { "key": "core|minpasswordlength", "tier": "basic" },
+                        { "key": "core|minpassworddigits", "tier": "basic" },
+                        { "key": "core|minpasswordlower", "tier": "basic" },
+                        { "key": "core|minpasswordupper", "tier": "basic" },
+                        { "key": "core|minpasswordnonalphanum", "tier": "basic" },
+                        { "key": "auth_manual|expiration", "tier": "basic" },
+                        { "key": "auth_manual|expirationtime", "tier": "advanced" },
+                        { "key": "auth_manual|expiration_warning", "tier": "advanced" },
+                        { "key": "core|lockoutthreshold", "tier": "advanced" },
+                        { "key": "core|lockoutwindow", "tier": "advanced" },
+                        { "key": "core|lockoutduration", "tier": "advanced" },
+                        { "key": "core|passwordreuselimit", "tier": "expert" },
+                        { "key": "core|passwordchangelogout", "tier": "expert" },
+                        { "key": "core|maxconsecutiveidentchars", "tier": "expert" }
+                    ]
+                },
+                {
+                    "id": "sessions",
+                    "settings": [
+                        { "key": "core|sessiontimeout", "tier": "basic" },
+                        { "key": "core|sessiontimeoutwarning", "tier": "basic" },
+                        { "key": "core|rememberusername", "tier": "basic" },
+                        { "key": "core|cookiesecure", "tier": "expert" }
+                    ]
+                },
+                {
+                    "id": "accountcreation",
+                    "settings": [
+                        { "key": "core|registerauth", "tier": "basic" },
+                        { "key": "core|allowemailaddresses", "tier": "basic" },
+                        { "key": "core|denyemailaddresses", "tier": "advanced" },
+                        { "key": "core|authpreventaccountcreation", "tier": "advanced" },
+                        { "key": "core|guestloginbutton", "tier": "advanced" },
+                        { "key": "core|allowaccountssameemail", "tier": "expert" },
+                        { "key": "core|extendedusernamechars", "tier": "expert" }
+                    ]
+                },
+                {
+                    "id": "mfa",
+                    "settings": [
+                        { "key": "tool_mfa|enabled", "tier": "basic", "description": "areasetting_mfaenabled" },
+                        { "key": "tool_mfa|lockout", "tier": "advanced" }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "courses",
+            "groups": [
+                {
+                    "id": "newcourses",
+                    "settings": [
+                        { "key": "moodlecourse|format", "tier": "basic" },
+                        { "key": "core|enablecompletion", "tier": "basic" },
+                        { "key": "moodlecourse|enablecompletion", "tier": "basic" },
+                        { "key": "moodlecourse|visible", "tier": "advanced" },
+                        { "key": "moodlecourse|maxbytes", "tier": "advanced" },
+                        { "key": "core|maxbytes", "tier": "advanced" },
+                        { "key": "moodlecourse|showgrades", "tier": "expert" },
+                        { "key": "moodlecourse|showreports", "tier": "expert" },
+                        { "key": "core|enableavailability", "tier": "expert" }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "communication",
+            "groups": [
+                {
+                    "id": "notifications",
+                    "settings": [
+                        { "key": "core|defaultpreference_maildigest", "tier": "basic" },
+                        { "key": "core|supportemail", "tier": "basic" },
+                        { "key": "core|supportname", "tier": "basic" },
+                        { "key": "core|noreplyaddress", "tier": "advanced" },
+                        { "key": "core|messaging", "tier": "advanced" },
+                        { "key": "core|defaultpreference_maildisplay", "tier": "expert" },
+                        { "key": "core|allowedemaildomains", "tier": "expert" }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "privacy",
+            "groups": [
+                {
+                    "id": "dataprivacy",
+                    "settings": [
+                        { "key": "tool_dataprivacy|contactdataprotectionofficer", "tier": "basic" },
+                        { "key": "logstore_standard|loglifetime", "tier": "basic" },
+                        { "key": "tool_dataprivacy|dporoles", "tier": "advanced" },
+                        { "key": "tool_dataprivacy|privacyrequestexpiry", "tier": "advanced" },
+                        { "key": "tool_dataprivacy|automaticdataexportapproval", "tier": "expert" },
+                        { "key": "tool_dataprivacy|automaticdatadeletionapproval", "tier": "expert" },
+                        { "key": "logstore_standard|logguests", "tier": "expert" }
+                    ]
+                },
+                {
+                    "id": "access",
+                    "settings": [
+                        { "key": "core|forcelogin", "tier": "basic" },
+                        { "key": "core|forceloginforprofiles", "tier": "advanced" },
+                        { "key": "core|forceloginforprofileimage", "tier": "advanced" },
+                        { "key": "core|emailchangeconfirmation", "tier": "expert" }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "language",
+            "groups": [
+                {
+                    "id": "languages",
+                    "settings": [
+                        { "key": "core|lang", "tier": "basic" },
+                        { "key": "core|langmenu", "tier": "basic" },
+                        { "key": "core|autolang", "tier": "advanced" },
+                        { "key": "core|langlist", "tier": "advanced" },
+                        { "key": "core|autolangusercreation", "tier": "expert" }
+                    ]
+                },
+                {
+                    "id": "region",
+                    "settings": [
+                        { "key": "core|timezone", "tier": "basic" },
+                        { "key": "core|country", "tier": "basic" },
+                        { "key": "core|forcetimezone", "tier": "advanced" }
+                    ]
+                }
+            ]
+        }
+    ]
+}

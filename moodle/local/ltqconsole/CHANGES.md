@@ -1,5 +1,23 @@
 # Änderungen local_ltqconsole
 
+## 0.3.0 (unveröffentlicht)
+
+Version 2026122308, Inkrement 31 der Phase 7: Einstellungen nach Aufgaben (US-E14-003). Ohne Datenbankänderung; Upgrade-Schritt nur als Sicherungspunkt. Baut auf 0.2.0 auf.
+
+### Neu
+
+- Seite „Einstellungen nach Aufgaben“: sechs Aufgabenbereiche mit Gruppen, Stufen Basis, Erweitert und Experte (`settingsareas/areas.json`), je Einstellung Beschreibung und Standardwert aus dem Kern.
+- Marke „Geändert“ für Werte, die vom Standard abweichen; Hinweis auf geänderte Einstellungen in ausgeblendeten Stufen.
+- Nutzerpräferenz `local_ltqconsole_settingstier`; im Datenschutz-Provider deklariert und exportiert.
+- Die Seite liest nur: geändert wird auf der Seite der klassischen Administration, zu der ein Klick führt.
+
+### Geändert
+
+- Der Datenschutz-Provider implementiert zusätzlich `user_preference_provider`; `provider_test::test_get_metadata` erwartet drei statt zwei Einträge.
+
+### Tests
+
+- PHPUnit und Behat geschrieben, bisher nicht ausgeführt. Lokal ausgeführt: der Vergleich von Wert und Standard als reine Funktion mit PHP auf der Kommandozeile (siehe QA-Bericht).
 ## 0.2.0 (unveröffentlicht)
 
 Version 2026122307, Inkrement 30 der Phase 7: Einstellungssuche (US-E14-002). Ohne Datenbankänderung; Upgrade-Schritt nur als Sicherungspunkt.
