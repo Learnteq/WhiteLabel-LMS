@@ -88,7 +88,11 @@ final class notifier {
                 $sent += (int) self::email($notifyemail, null, $subjectkey, $bodykey, $a);
             }
         }
-        $sent += (int) self::to_reporter($report, 'reportreceived', 'message:received:subject', 'message:received:body');
+        // Above the site limit no confirmation is mailed either: the addresses are chosen by the sender of the form, and
+        // rotating networks would otherwise turn the form into a mass mailer. The number is shown on the screen.
+        if ($mode === 'single') {
+            $sent += (int) self::to_reporter($report, 'reportreceived', 'message:received:subject', 'message:received:body');
+        }
         return $sent;
     }
 

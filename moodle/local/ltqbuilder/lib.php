@@ -86,6 +86,11 @@ function local_ltqbuilder_pluginfile($course, $cm, $context, $filearea, $args, $
     if (!$allowed) {
         return false;
     }
+    if (($token ?? '') !== '') {
+        // A preview is visible for a few minutes to one person; shared caches must not keep its files (core marks
+        // responses without a session as public).
+        $options['cacheability'] = 'private';
+    }
     $file = get_file_storage()->get_file($context->id, 'local_ltqbuilder', $filearea, $pageid, $filepath, $filename);
     if (!$file || $file->is_directory()) {
         return false;
