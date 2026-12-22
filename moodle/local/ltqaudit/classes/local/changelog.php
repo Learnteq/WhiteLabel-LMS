@@ -204,7 +204,10 @@ final class changelog {
                 'datetime' => $base[$index]['datetime'],
                 'kind' => get_string('change:kind:' . $kind, 'local_ltqaudit'),
                 'person' => $base[$index]['actor'],
-                'subject' => $change[0],
+                'subject' => $change[0]
+                    // A role override in a course or activity is not a change of the role for the whole site.
+                    . ($kind === self::KIND_ROLE && (int) $record->contextid !== SYSCONTEXTID
+                        ? ' | ' . $base[$index]['context'] : ''),
                 'old' => $change[1],
                 'new' => $change[2],
                 'masked' => !empty($change[3]),
@@ -347,7 +350,11 @@ final class changelog {
                     self::permission($other['permission'] ?? null),
                 ];
             case '\core\event\capability_unassigned':
-                return [$subject . ' | ' . ($other['capability'] ?? ''), '', self::permission(CAP_INHERIT)];
+                return [
+                    $subject . ' | ' . ($other['capability'] ?? ''),
+                    get_string('change:notrecorded', 'local_ltqaudit'),
+                    self::permission(CAP_INHERIT),
+                ];
             case '\core\event\role_allow_assign_updated':
             case '\core\event\role_allow_override_updated':
             case '\core\event\role_allow_switch_updated':

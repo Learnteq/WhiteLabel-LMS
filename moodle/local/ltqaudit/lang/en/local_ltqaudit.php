@@ -71,6 +71,7 @@ $string['change:kind:setting'] = 'Settings';
 $string['change:new'] = 'New value';
 $string['change:none'] = 'No changes were recorded for this choice.';
 $string['change:notinstalled'] = '(not installed)';
+$string['change:notrecorded'] = '(not recorded)';
 $string['change:notset'] = '(not set)';
 $string['change:old'] = 'Old value';
 $string['change:person'] = 'Person';

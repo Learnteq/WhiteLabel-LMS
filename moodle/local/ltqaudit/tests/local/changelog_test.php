@@ -241,6 +241,28 @@ final class changelog_test extends audit_testcase {
     }
 
     /**
+     * An override in a course names the course; the core records no old value for a removed capability.
+     *
+     * @return void
+     */
+    public function test_override_names_its_context(): void {
+        $roleid = $this->getDataGenerator()->create_role(['shortname' => 'checker', 'name' => 'Checker']);
+        $course = $this->getDataGenerator()->create_course(['fullname' => 'Fire safety']);
+        $context = \context_course::instance($course->id);
+        $this->clear_log();
+        assign_capability('moodle/site:viewreports', CAP_ALLOW, $roleid, $context->id);
+        unassign_capability('moodle/site:viewreports', $roleid, $context->id);
+
+        $items = $this->items(changelog::KIND_ROLE);
+        $this->assertCount(2, $items);
+        foreach ($items as $item) {
+            $this->assertStringStartsWith('Checker (checker) | moodle/site:viewreports | ', $item['subject']);
+            $this->assertStringContainsString('Fire safety', $item['subject']);
+        }
+        $this->assertContains('(not recorded)', array_column($items, 'old'));
+    }
+
+    /**
      * A role that was deleted afterwards is still named by its id.
      */
     public function test_deleted_role(): void {
