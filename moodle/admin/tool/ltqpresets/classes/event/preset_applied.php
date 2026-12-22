@@ -117,7 +117,8 @@ class preset_applied extends \core\event\base {
         return [
             '$schema' => 'https://json-schema.org/draft/2020-12/schema',
             'type' => 'object',
-            'required' => ['runuuid', 'presetid', 'presetversion', 'schemaversion', 'origin', 'processid', 'changecount', 'skippedcount'],
+            'required' => ['runuuid', 'presetid', 'presetversion', 'schemaversion', 'origin', 'processid', 'changecount',
+                'skippedcount'],
             'properties' => [
                 'runuuid' => ['type' => 'string', 'maxLength' => 36],
                 'presetid' => ['type' => 'string', 'maxLength' => 64],
