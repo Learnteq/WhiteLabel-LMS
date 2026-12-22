@@ -7,7 +7,7 @@
 
 ## 1 Zusammenfassung
 
-Freigabe: nein. Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 0. Diese Zahlen sagen nichts über die Qualität aus, weil bisher kein Test gelaufen ist. Ausgeführt ist nur die Syntaxprüfung aller PHP-Dateien, der Abgleich der Sprachschlüssel und actionlint für den Workflow. PHPUnit, Behat, axe, phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, Leistung und Sicherheitsprüfung sind **nicht gelaufen**. Der Merge ist erst nach grüner CI und den beiden Reviews möglich (OP-7.N24-CI, OP-7.N24-01).
+Freigabe: nein. Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 0 (sechs Befunde aus Runde 2 repariert, aber nicht nachgetestet, Abschnitt 4). Diese Zahlen sagen wenig über die Qualität aus, weil bisher kein Test gelaufen ist. Ausgeführt ist nur die Syntaxprüfung aller PHP-Dateien, der Abgleich der Sprachschlüssel und actionlint für den Workflow. PHPUnit, Behat, axe, phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, Leistung und Sicherheitsprüfung sind **nicht gelaufen**. Der Merge ist erst nach grüner CI und den beiden Reviews möglich (OP-7.N24-CI, OP-7.N24-01).
 
 Am Quelltext des Kerns in den Zweigen MOODLE_501_STABLE und MOODLE_503_STABLE gelesen, nicht ausgeführt:
 
@@ -24,7 +24,7 @@ Nicht am Quelltext gelesen und damit Annahmen: Zweig MOODLE_502_STABLE insgesamt
 
 | Testart | Umfang | Ergebnis | Kennzahlen | Protokoll |
 |---|---|---|---|---|
-| Unit | PHPUnit `assistant_test`, `access_test`, `lifecycle_test` (20 Testmethoden) | nicht gelaufen | keine | keine Testumgebung, OP-7.N24-CI |
+| Unit | PHPUnit `assistant_test`, `access_test`, `lifecycle_test` (22 Testmethoden) | nicht gelaufen | keine | keine Testumgebung, OP-7.N24-CI |
 | Integration | CI-Matrix: Moodle 5.1 bis 5.3 mit PostgreSQL (mit `theme_ltq` und `local_ltqconsole`) und MariaDB (mit `local_ltqconsole`) | nicht gelaufen | keine | CI startet nicht |
 | End-to-End | Behat `assistant.feature` (7 Szenarien ohne JavaScript), `accessibility.feature` (1 Szenario mit JavaScript und axe) | nicht gelaufen | keine | OP-7.N24-CI |
 | Performance | kein Leistungstest. Die Seite liest die Einschreibemethoden eines Kurses und die verfügbaren Kohorten; das Anlegen einer Kohortensynchronisation oder Meta-Verknüpfung löst den Abgleich des Kerns für diesen Kurs in derselben Anfrage aus, wie auf der Seite des Kerns | nicht gelaufen | keine | OP-7.N24-03 |
@@ -46,11 +46,21 @@ Nicht geprüft. Inkremente sind Vorabversionen; die Release-Tore laufen erst fü
 
 ## 4 Befunde
 
-Keine. Es ist kein Test gelaufen.
+Aus dem unabhängigen Review gegen den Quelltext des Kerns (Runde 2, ohne Ausführung). Es ist weiterhin kein Test gelaufen.
+
+| Nr. | Schwere | Befund | Reparatur | Nachtest |
+|---|---|---|---|---|
+| QA-EN0.1.0-001 | hoch | Das Formular rief `get_role()` auf; diese Funktion gibt es im Kern nicht. Die Seite brach ab, wenn die Rolle der bestehenden Selbsteinschreibung für die Person nicht zuweisbar war | Rolle aus der Tabelle `role` gelesen, wie im Kern-Plugin | neuer Test `test_self_role_of_the_instance_stays`; nicht gelaufen |
+| QA-EN0.1.0-002 | mittel | Schlüssel mit mehr als 50 Zeichen führten zu einem Schreibfehler der Datenbank | Grenze 50 Zeichen in Formular und Prüfung, wie im Kern | neuer Test `test_long_key_is_refused`; nicht gelaufen |
+| QA-EN0.1.0-003 | niedrig | Behat-Schritt für die Fenstergröße in einer Form, die es in 5.1 nicht gibt | `I change viewport size to` | Behat; nicht gelaufen |
+| QA-EN0.1.0-004 | niedrig | Für eine neue Selbsteinschreibung wurde die Standardrolle der Website abgelehnt, wenn die Person sie nicht zuweisen darf; der Kern lässt sie zu | Standardrolle zugelassen | im Test zu -001; nicht gelaufen |
+| QA-EN0.1.0-005 | niedrig, Verdacht | Dienst für Kennwortregeln mit führendem Rückstrich im Container angefragt | Klassenname ohne Rückstrich | keiner |
+| QA-EN0.1.0-006 | hoch (eigene Durchsicht) | Zwei Behat-Szenarien erwarteten eine Fehlerseite; Behat wertet jede Fehlerseite des Kerns als Ausnahme | Szenarien prüfen den fehlenden Eintrag in der Navigation | Behat; nicht gelaufen |
 
 ## 5 Runden
 
 - Runde 1 (2026-12-22): Entwicklung ohne Testlauf. Ausgeführt: `php -l`, Abgleich der Sprachschlüssel, actionlint, Abgleich der genannten Kern-Schnittstellen mit dem Quelltext der Zweige 5.1 und 5.3. Nicht ausgeführt: alles Übrige (Abschnitt 2).
+- Runde 2 (2026-12-22): ein unabhängiges Review gegen den Quelltext des Kerns, ohne Ausführung; mit der eigenen Durchsicht sechs Befunde (2 hoch, 1 mittel, 3 niedrig), alle repariert. Nachtest nicht gelaufen. Das zweite Review steht aus.
 
 ## 6 Risikoakzeptanzen
 
