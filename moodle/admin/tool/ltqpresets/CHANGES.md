@@ -1,5 +1,9 @@
 # Änderungen tool_ltqpresets
 
+## 0.2.0 (2026-12-23, nicht veröffentlicht)
+
+- Einführungstour für das Dashboard (US-E01-005): vier übersetzte Schritte als Tour von `tool_usertours`, Feature-Schlüssel `tool_ltqpresets:onboardingtour` (Standard an) in der Steuerkonsole. Die Tour wird nach Installation oder Upgrade beim nächsten Cron-Lauf angelegt.
+
 ## 0.1.1 (2026-12-22, Inkrement 33, nicht veröffentlicht)
 
 - Preset `self-registration-consent` 1.1.0: `deleteunconfirmed` = 24 Stunden (US-E16-004 AK1), mit Warnung vor der Löschung wartender Konten.
