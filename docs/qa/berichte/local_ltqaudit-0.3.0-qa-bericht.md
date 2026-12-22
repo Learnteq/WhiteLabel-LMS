@@ -94,3 +94,10 @@ Keine Freigabe: Inkrement 29, kein Release. Der Branch ist nicht gemergt. Beding
 - OP-7.N29-01: zwei unabhängige Reviews.
 - OP-7.N29-02: fachliche Entscheidungen.
 - OP-7.N29-03: Nachweise von Hand.
+
+## Nachtrag 2026-12-22: zweites Review (Funktion, Testqualität, Barrierefreiheit)
+
+Statisch gegen den Code und den Moodle-Kern, ohne Ausführung; nicht jede Datei gelesen (Sprachdateien und Doku weitgehend ausgenommen).
+
+- **Mittel, behoben:** Rollenänderungen in einem Kurs sahen aus wie systemweite; der Kontext steht jetzt dabei (US-E25-003).
+- **Niedrig, behoben:** Leerer alter Wert bei entfernten Rechten. Beides nicht nachgetestet. Für 0.2.0 (Prüferzugänge) kein Befund.
