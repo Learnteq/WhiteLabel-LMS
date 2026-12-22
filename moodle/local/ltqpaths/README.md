@@ -23,7 +23,8 @@ Eine Tabelle zeigt alle Aktivitäten in der Reihenfolge der Kursseite: Schritt, 
 
 | Lage der Aktivität | Wirkung |
 |---|---|
-| Davor steht keine Aktivität mit Abschlussverfolgung | bleibt offen (erster Schritt) |
+| Davor steht keine Aktivität mit Abschlussverfolgung, ohne Voraussetzung | bleibt offen (erster Schritt) |
+| Davor steht keine Aktivität mit Abschlussverfolgung, mit Voraussetzung (etwa nach dem Verschieben an den Anfang) | behält sie; nach ausdrücklicher Auswahl „ersetzen“ wird sie entfernt |
 | Ohne Voraussetzung | bekommt die Voraussetzung „die vorherige Aktivität mit Abschlussverfolgung ist abgeschlossen“ |
 | Hat schon genau diese Voraussetzung | bleibt unverändert |
 | Hat eine andere Voraussetzung | behält sie; nur mit der Auswahl „Voraussetzungen ersetzen“ wird sie durch die des Pfads ersetzt (AK2) |

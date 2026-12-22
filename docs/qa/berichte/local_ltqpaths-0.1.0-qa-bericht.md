@@ -3,11 +3,11 @@
 - Release: `local_ltqpaths` 0.1.0 (Version 2026122303, MATURITY_ALPHA, `requires` 2025100600, `supported` [501, 503]) · Art: Inkrement 26 (Must, R1.5), kein Release · Datum: 2026-12-22
 - Umfang: `moodle/local/ltqpaths` (neu), CI-Workflow `.github/workflows/moodle-ci.yml` (sechs Einträge für `local/ltqpaths`), Phase 7, Register offener Punkte; Story US-E07-004 (Lernpfad-Assistent)
 - Testumgebung: keine. Auf dem Entwicklungsrechner gibt es weder eine Moodle-Installation noch eine Datenbank; die CI startet seit dem 2026-12-21 nicht (`startup_failure` ohne Jobs). Verfügbar war nur PHP 8.4.28 auf der Kommandozeile.
-- Verantwortlich: Entwicklung (Runde 1). Reviews, CI-Matrix und Produktleitung stehen aus.
+- Verantwortlich: Entwicklung (Runde 1 und 2), ein unabhängiges Review am Quelltext (Runde 2). Zweites Review, CI-Matrix und Produktleitung stehen aus.
 
 ## 1 Zusammenfassung
 
-Freigabe: nein. Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 0. Diese Zahlen sagen nichts über die Qualität aus, weil bisher kein Test gelaufen ist. Ausgeführt ist nur die Syntaxprüfung aller PHP-Dateien, der Abgleich der Sprachschlüssel und actionlint für den Workflow. PHPUnit, Behat, axe, phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, Leistung und Sicherheitsprüfung sind **nicht gelaufen**. Der Merge ist erst nach grüner CI und den beiden Reviews möglich (OP-7.N26-CI, OP-7.N26-01).
+Freigabe: nein. Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 0; fünf Befunde aus dem Review der Runde 2 sind repariert, aber nicht nachgetestet (Abschnitt 4). Diese Zahlen sagen nichts über die Qualität aus, weil bisher kein Test gelaufen ist. Ausgeführt ist nur die Syntaxprüfung aller PHP-Dateien, der Abgleich der Sprachschlüssel und actionlint für den Workflow. PHPUnit, Behat, axe, phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, Leistung und Sicherheitsprüfung sind **nicht gelaufen**. Der Merge ist erst nach grüner CI und den beiden Reviews möglich (OP-7.N26-CI, OP-7.N26-01).
 
 Am Quelltext des Kerns in den Zweigen MOODLE_501_STABLE und MOODLE_503_STABLE gelesen, nicht ausgeführt:
 
@@ -24,12 +24,12 @@ Nicht am Quelltext gelesen und damit Annahmen: Zweig MOODLE_502_STABLE insgesamt
 
 | Testart | Umfang | Ergebnis | Kennzahlen | Protokoll |
 |---|---|---|---|---|
-| Unit | PHPUnit `sequencer_test`, `access_test`, `apply_sequence_test`, `lifecycle_test` (22 Testmethoden) | nicht gelaufen | keine | keine Testumgebung, OP-7.N26-CI |
+| Unit | PHPUnit `sequencer_test`, `access_test`, `apply_sequence_test`, `lifecycle_test` (24 Testmethoden) | nicht gelaufen | keine | keine Testumgebung, OP-7.N26-CI |
 | Integration | CI-Matrix: Moodle 5.1 bis 5.3 mit PostgreSQL (mit `theme_ltq` und `local_ltqconsole`) und MariaDB (mit `local_ltqconsole`) | nicht gelaufen | keine | CI startet nicht |
 | End-to-End | Behat `paths.feature` (5 Szenarien, eines mit JavaScript), `accessibility.feature` (1 Szenario mit JavaScript und axe) | nicht gelaufen | keine | OP-7.N26-CI |
 | Performance | kein Leistungstest. Die Seite liest die Kursstruktur aus dem Cache des Kerns; das Setzen schreibt je geänderter Aktivität ein Feld und ein Ereignis und baut den Cache des Kurses einmal neu | nicht gelaufen | keine | OP-7.N26-03 |
 | Sicherheit | Durchsicht des eigenen Codes durch die Entwicklung (kein unabhängiges Review), siehe Abschnitt 2.1 | nur Durchsicht | keine | OP-7.N26-01 |
-| Statisch | `php -l` für alle 22 PHP-Dateien; Sprachschlüssel Englisch und Deutsch gleich und sortiert (26); alle Schlüssel aus Vorlage und Code vorhanden; Zeilenlänge höchstens 132 Zeichen außerhalb der Sprachdateien; actionlint für den Workflow | grün | 22 Dateien, 0 Fehler | lokal, PHP 8.4.28 |
+| Statisch | `php -l` für alle 22 PHP-Dateien; Sprachschlüssel Englisch und Deutsch gleich und sortiert (27); alle Schlüssel aus Vorlage und Code vorhanden; Zeilenlänge höchstens 132 Zeichen außerhalb der Sprachdateien; actionlint für den Workflow | grün | 22 Dateien, 0 Fehler | lokal, PHP 8.4.28 |
 
 ### 2.1 Durchsicht Sicherheit und Datenschutz (Entwicklung, ohne Ausführung)
 
@@ -45,11 +45,22 @@ Nicht geprüft. Inkremente sind Vorabversionen; die Release-Tore laufen erst fü
 
 ## 4 Befunde
 
-Keine aus Tests. Es ist kein Test gelaufen. Bei der Durchsicht vor dem ersten Commit korrigiert (ohne Nachtest): Struktur wurde nach dem Schreiben mit veralteter Cache-Revision gelesen; `completionlib.php` fehlte auf dem Weg über den Web Service; Unterabschnitte wurden als Schritt gezählt.
+Aus Tests keine: Es ist kein Test gelaufen. Die Befunde der Tabelle stammen aus einem Review am Quelltext (Runde 2); der Nachtest steht aus, weil die neuen Tests ebenfalls nicht gelaufen sind.
+
+| ID | Schweregrad | Befund | Reparatur | Regressionstest | Nachtest |
+|---|---|---|---|---|---|
+| QA-PA0.1.0-001 | hoch | `access_test::test_needs_manageactivities` rief die Hilfsmethode `role()` auf, die es nicht gibt; der Test wäre mit einem Fehler abgebrochen | Rollenkennung direkt aus der Tabelle `role` | der Test selbst | offen (OP-7.N26-CI) |
+| QA-PA0.1.0-002 | mittel | Eine Aktivität ohne Vorgänger galt immer als „erster Schritt, bleibt offen“, auch wenn sie eine Voraussetzung hatte. Nach dem Verschieben des letzten Schritts an den Anfang und erneutem Lauf verlangten sich die Schritte im Kreis, der Kurs war für Teilnehmende gesperrt, und die Seite bot das Ersetzen nicht an | Ein erster Schritt mit Voraussetzung gilt als „behalten“ (Hinweis und Auswahl erscheinen); mit „ersetzen“ wird die Voraussetzung entfernt; eigener Text in der Vorschau | `sequencer_test::test_first_step_with_restriction`, `test_first_step_of_an_older_path` | offen (OP-7.N26-CI) |
+| QA-PA0.1.0-003 | niedrig | Namen mit `&` erschienen in der Spalte „Mit dem Pfad“ doppelt maskiert | Ausgabe ohne zweite Maskierung; beide Bestandteile sind bereits sicheres HTML (`format_string()` und Sprachtext) | keiner (Anzeige; von Hand zu prüfen, OP-7.N26-03) | offen |
+| QA-PA0.1.0-004 | niedrig | Eine nicht lesbare Voraussetzung (kein gültiges JSON) galt als „keine“ und wäre ohne Bestätigung überschrieben worden | gilt als Voraussetzung, also behalten oder nach Auswahl ersetzt | `sequencer_test::test_restricted` | offen (OP-7.N26-CI) |
+| QA-PA0.1.0-005 | niedrig (vermutet) | `lib.php` enthielt `defined('MOODLE_INTERNAL')` in einer Datei, die nur eine Funktion deklariert; phpcs meldet das vermutlich als Warnung | Zeile entfernt, wie in den anderen `lib.php` der Suite | phpcs in der CI | offen (OP-7.N26-CI) |
+
+Es ist kein Test gelaufen. Bei der Durchsicht vor dem ersten Commit korrigiert (ohne Nachtest): Struktur wurde nach dem Schreiben mit veralteter Cache-Revision gelesen; `completionlib.php` fehlte auf dem Weg über den Web Service; Unterabschnitte wurden als Schritt gezählt.
 
 ## 5 Runden
 
 - Runde 1 (2026-12-22): Entwicklung ohne Testlauf. Ausgeführt: `php -l`, Abgleich der Sprachschlüssel, actionlint, Abgleich der genannten Kern-Schnittstellen mit dem Quelltext der Zweige 5.1 und 5.3. Nicht ausgeführt: alles Übrige (Abschnitt 2).
+- Runde 2 (2026-12-22): ein unabhängiges Review am Quelltext gegen die Zweige 5.1 und 5.3 des Kerns, ohne Ausführung. Fünf Befunde (1 hoch, 1 mittel, 3 niedrig), alle repariert, drei mit Regressionstest. Ausgeführt nach der Reparatur: `php -l`, Abgleich der Sprachschlüssel. Kein Nachtest: PHPUnit und Behat sind weiterhin nicht gelaufen.
 
 ## 6 Risikoakzeptanzen
 

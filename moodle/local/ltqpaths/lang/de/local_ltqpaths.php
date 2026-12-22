@@ -27,6 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['action_first'] = 'Erster Schritt, bleibt offen';
 $string['action_keep'] = 'Behält die eigene Voraussetzung';
 $string['action_replace'] = 'Voraussetzung wird ersetzt, verlangt: {$a}';
+$string['action_replacefirst'] = 'Voraussetzung wird entfernt, erster Schritt bleibt offen';
 $string['action_set'] = 'Verlangt: {$a}';
 $string['action_unchanged'] = 'Verlangt bereits: {$a}';
 $string['applied'] = 'Lernpfad gesetzt: {$a->set} Aktivitäten mit Voraussetzung versehen, {$a->replaced} Voraussetzungen ersetzt, {$a->kept} behalten, {$a->unchanged} schon vorhanden.';

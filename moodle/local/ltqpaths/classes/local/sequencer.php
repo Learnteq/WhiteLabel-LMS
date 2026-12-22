@@ -137,6 +137,10 @@ final class sequencer {
             return false;
         }
         $tree = json_decode($availability);
+        if ($tree === null) {
+            // Not readable: never overwritten without confirmation.
+            return true;
+        }
         return !empty($tree->c);
     }
 
@@ -154,8 +158,11 @@ final class sequencer {
         $previous = null;
         foreach (self::activities($course) as $cm) {
             $restricted = self::restricted($cm->availability);
-            if ($previous === null) {
+            if ($previous === null && !$restricted) {
                 $action = self::ACTION_FIRST;
+            } else if ($previous === null) {
+                // A first step with a restriction, for example after it was moved to the top: it is not silently kept.
+                $action = $overwrite ? self::ACTION_REPLACE : self::ACTION_KEEP;
             } else if (!$restricted) {
                 $action = self::ACTION_SET;
             } else if (json_decode($cm->availability, true) == json_decode(self::condition($previous), true)) {
@@ -202,7 +209,7 @@ final class sequencer {
                     $DB->set_field(
                         'course_modules',
                         'availability',
-                        self::condition($entry['prerequisite']),
+                        $entry['prerequisite'] === null ? null : self::condition($entry['prerequisite']),
                         ['id' => $entry['cmid'], 'course' => $course->id]
                     );
                     $changed[] = $entry['cmid'];

@@ -27,6 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['action_first'] = 'First step, stays open';
 $string['action_keep'] = 'Keeps its restriction';
 $string['action_replace'] = 'Restriction is replaced, requires: {$a}';
+$string['action_replacefirst'] = 'Restriction is removed, first step stays open';
 $string['action_set'] = 'Requires: {$a}';
 $string['action_unchanged'] = 'Already requires: {$a}';
 $string['applied'] = 'Learning path set: {$a->set} activities restricted, {$a->replaced} restrictions replaced, {$a->kept} kept, {$a->unchanged} already in place.';

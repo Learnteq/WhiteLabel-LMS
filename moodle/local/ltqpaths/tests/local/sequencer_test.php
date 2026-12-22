@@ -173,6 +173,53 @@ final class sequencer_test extends paths_testcase {
     }
 
     /**
+     * A first step that has a restriction is not silently kept: without confirmation it counts as kept and the page
+     * offers to replace, with confirmation the restriction is removed.
+     */
+    public function test_first_step_with_restriction(): void {
+        $course = $this->course();
+        $one = $this->page($course, 'One', true, ['availability' => $this->date_restriction()]);
+        $two = $this->page($course, 'Two');
+        $this->setAdminUser();
+
+        $plan = sequencer::plan($course, false);
+        $this->assertSame([sequencer::ACTION_KEEP, sequencer::ACTION_SET], array_column($plan, 'action'));
+        $this->assertNull($plan[0]['prerequisite']);
+        $this->assertSame(['set' => 1, 'replaced' => 0, 'kept' => 1, 'unchanged' => 0], sequencer::apply($course, false));
+        $this->assertSame($this->date_restriction(), $this->availability($one));
+
+        $this->assertSame(sequencer::ACTION_REPLACE, sequencer::plan($course, true)[0]['action']);
+        $this->assertSame(['set' => 0, 'replaced' => 1, 'kept' => 0, 'unchanged' => 1], sequencer::apply($course, true));
+        $this->assertNull($this->availability($one));
+        $this->assertSame(sequencer::condition((int) $one->cmid), $this->availability($two));
+    }
+
+    /**
+     * A step of an older path that now stands first no longer locks the course: replacing removes its restriction,
+     * so that the steps do not require each other in a circle.
+     */
+    public function test_first_step_of_an_older_path(): void {
+        global $DB;
+        $course = $this->course();
+        $one = $this->page($course, 'One');
+        $two = $this->page($course, 'Two');
+        $student = $this->getDataGenerator()->create_and_enrol($course, 'student');
+        // As after moving the former last step to the top: the first step requires the second.
+        $DB->set_field('course_modules', 'availability', sequencer::condition((int) $two->cmid), ['id' => $one->cmid]);
+        rebuild_course_cache($course->id, true);
+        $this->setAdminUser();
+
+        sequencer::apply($course, false);
+        $this->assertFalse($this->open_for($course, $one, $student));
+        $this->assertFalse($this->open_for($course, $two, $student));
+
+        sequencer::apply($course, true);
+        $this->assertNull($this->availability($one));
+        $this->assertTrue($this->open_for($course, $one, $student));
+        $this->assertFalse($this->open_for($course, $two, $student));
+    }
+
+    /**
      * The path follows the order of the course page, not the order of creation.
      */
     public function test_order_of_the_course_page(): void {
@@ -225,6 +272,8 @@ final class sequencer_test extends paths_testcase {
         $this->assertFalse(sequencer::restricted('{"op":"&","c":[],"showc":[]}'));
         $this->assertTrue(sequencer::restricted($this->date_restriction()));
         $this->assertTrue(sequencer::restricted(sequencer::condition(5)));
+        // A value that cannot be read is never overwritten without confirmation.
+        $this->assertTrue(sequencer::restricted('{"op":'));
     }
 
     /**

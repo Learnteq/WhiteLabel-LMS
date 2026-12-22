@@ -50,11 +50,13 @@ final class access_test extends paths_testcase {
      * Without the capability of the core to change activities the capability of the plugin is not enough.
      */
     public function test_needs_manageactivities(): void {
+        global $DB;
         $generator = $this->getDataGenerator();
         $course = $generator->create_course();
         $context = \context_course::instance($course->id);
         $teacher = $generator->create_and_enrol($course, 'editingteacher');
-        assign_capability(access::MANAGEACTIVITIES, CAP_PROHIBIT, $this->role('editingteacher'), $context->id, true);
+        $roleid = (int) $DB->get_field('role', 'id', ['shortname' => 'editingteacher'], MUST_EXIST);
+        assign_capability(access::MANAGEACTIVITIES, CAP_PROHIBIT, $roleid, $context->id, true);
 
         $this->setUser($teacher);
         $this->assertFalse(access::can_manage($context));

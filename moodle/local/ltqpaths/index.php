@@ -66,6 +66,7 @@ foreach ($plan as $index => $entry) {
         $full = $info->get_full_information($modinfo);
         $current = $full ? \core_availability\info::format_info($full, $course) : '';
     }
+    $first = $entry['prerequisite'] === null && $entry['action'] === sequencer::ACTION_REPLACE;
     $rows[] = [
         'position' => $index + 1,
         'name' => format_string($entry['name'], true, ['context' => $context]),
@@ -74,7 +75,7 @@ foreach ($plan as $index => $entry) {
         'restricted' => $entry['restricted'],
         'current' => $current,
         'planned' => get_string(
-            'action_' . $entry['action'],
+            'action_' . $entry['action'] . ($first ? 'first' : ''),
             'local_ltqpaths',
             $entry['prerequisite'] === null ? '' : format_string($names[$entry['prerequisite']], true, ['context' => $context])
         ),
