@@ -1,0 +1,99 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqcalendar/page
+
+    Content of the page "Subscribe to calendar" (US-E09-003): a person creates or replaces the subscription address of
+    the own calendar.
+
+    The page heading (level 1) comes from the core. Right after the creation the new address is shown once in a read
+    only field with a copy button; the field keeps the address selectable without JavaScript. The state of the
+    subscription and the instructions follow as sections with headings of level 2. Creating and replacing is a form
+    with a single button and works without JavaScript.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "actionurl": "https://example.com/local/ltqcalendar/index.php",
+        "sesskey": "abc123",
+        "hasnewurl": true,
+        "newurl": "https://example.com/local/ltqcalendar/export.php?token=0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "hastoken": true,
+        "created": "Monday, 7 December 2026, 9:00 AM",
+        "used": true,
+        "lastused": "7/12/26, 10:00",
+        "calendarurl": "https://example.com/calendar/view.php?view=month"
+    }
+}}
+<div class="local-ltqcalendar" id="local-ltqcalendar" data-region="local-ltqcalendar">
+    <p>{{#str}} intro, local_ltqcalendar {{/str}}</p>
+
+    {{#hasnewurl}}
+    <section class="border rounded p-3 mb-4" aria-labelledby="local-ltqcalendar-new-heading" data-region="local-ltqcalendar-new">
+        <h2 class="h4" id="local-ltqcalendar-new-heading">{{#str}} newaddress, local_ltqcalendar {{/str}}</h2>
+        <p id="local-ltqcalendar-url-help">{{#str}} newaddress_help, local_ltqcalendar {{/str}}</p>
+        <label for="local-ltqcalendar-url">{{#str}} address, local_ltqcalendar {{/str}}</label>
+        <div class="d-flex flex-wrap gap-2">
+            <input type="text" readonly class="form-control flex-grow-1 w-auto" id="local-ltqcalendar-url" value="{{newurl}}" aria-describedby="local-ltqcalendar-url-help">
+            <button type="button" class="btn btn-secondary" data-action="copytoclipboard" data-clipboard-target="#local-ltqcalendar-url" data-clipboard-success-message="{{#str}} addresscopied, local_ltqcalendar {{/str}}">{{#str}} copyaddress, local_ltqcalendar {{/str}}</button>
+        </div>
+    </section>
+    {{/hasnewurl}}
+
+    <section class="mb-4" aria-labelledby="local-ltqcalendar-state-heading">
+        <h2 class="h4" id="local-ltqcalendar-state-heading">{{#str}} state, local_ltqcalendar {{/str}}</h2>
+        {{#hastoken}}
+        <p data-region="local-ltqcalendar-state">
+            {{#str}} statecreated, local_ltqcalendar, {{created}} {{/str}}
+            {{#used}}{{#str}} statelastused, local_ltqcalendar, {{lastused}} {{/str}}{{/used}}
+            {{^used}}{{#str}} statenotused, local_ltqcalendar {{/str}}{{/used}}
+        </p>
+        <p>{{#str}} replace_help, local_ltqcalendar {{/str}}</p>
+        {{/hastoken}}
+        {{^hastoken}}
+        <p data-region="local-ltqcalendar-state">{{#str}} statenone, local_ltqcalendar {{/str}}</p>
+        {{/hastoken}}
+        <form method="post" action="{{actionurl}}">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="action" value="reset">
+            <button type="submit" class="btn btn-primary">
+                {{#hastoken}}{{#str}} replaceaddress, local_ltqcalendar {{/str}}{{/hastoken}}
+                {{^hastoken}}{{#str}} createaddress, local_ltqcalendar {{/str}}{{/hastoken}}
+            </button>
+        </form>
+    </section>
+
+    <section class="mb-4" aria-labelledby="local-ltqcalendar-howto-heading">
+        <h2 class="h4" id="local-ltqcalendar-howto-heading">{{#str}} howto, local_ltqcalendar {{/str}}</h2>
+        <p>{{#str}} howto_intro, local_ltqcalendar {{/str}}</p>
+        <dl>
+            <dt>{{#str}} howto_apple, local_ltqcalendar {{/str}}</dt>
+            <dd>{{#str}} howto_apple_steps, local_ltqcalendar {{/str}}</dd>
+            <dt>{{#str}} howto_google, local_ltqcalendar {{/str}}</dt>
+            <dd>{{#str}} howto_google_steps, local_ltqcalendar {{/str}}</dd>
+            <dt>{{#str}} howto_outlook, local_ltqcalendar {{/str}}</dt>
+            <dd>{{#str}} howto_outlook_steps, local_ltqcalendar {{/str}}</dd>
+            <dt>{{#str}} howto_thunderbird, local_ltqcalendar {{/str}}</dt>
+            <dd>{{#str}} howto_thunderbird_steps, local_ltqcalendar {{/str}}</dd>
+        </dl>
+        <p>{{#str}} howto_refresh, local_ltqcalendar {{/str}}</p>
+    </section>
+
+    <p><a href="{{calendarurl}}">{{#str}} backtocalendar, local_ltqcalendar {{/str}}</a></p>
+</div>

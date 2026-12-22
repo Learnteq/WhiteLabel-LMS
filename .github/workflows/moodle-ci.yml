@@ -175,6 +175,12 @@ jobs:
           - { plugin: local/ltqteamview, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
           - { plugin: local/ltqteamview, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole local/ltqcompliance" }
           - { plugin: local/ltqteamview, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqcalendar, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: local/ltqcalendar, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqcalendar, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: local/ltqcalendar, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: local/ltqcalendar, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole" }
+          - { plugin: local/ltqcalendar, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
     name: ${{ matrix.plugin }} | ${{ matrix.moodle-branch }} | PHP ${{ matrix.php }} | ${{ matrix.database }}
     steps:
       - name: Quelltext auschecken
@@ -267,6 +273,10 @@ jobs:
         # „role“ nutzt die Rolle ltqlinemanager, Eskalation ohne Empfänger nach Sperrung). Auf MariaDB fehlen beide;
         # die Szenarien und Tests mit theme_ltq oder Compliance werden dort übersprungen (Feature Detection), Ableitung,
         # Import, Entzug und Team-Sicht laufen auf beiden Datenbanken.
+        # local/ltqcalendar hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen; auf
+        # PostgreSQL kommt theme_ltq dazu (Kopfaktion im Kalender und Seite des Abos mit der Kopfzeile des Themes), auf
+        # MariaDB nicht (Nachweis mit Boost). Schlüssel, Abruf und Kalender im iCalendar-Format laufen auf beiden
+        # Datenbanken.
         run: |
           mkdir -p extra
           for p in ${{ matrix.extra }}; do
