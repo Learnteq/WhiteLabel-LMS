@@ -195,7 +195,8 @@ final class sequencer {
                 'prerequisite' => $previous,
                 'action' => $action,
             ];
-            if ($tracked) {
+            // A hidden activity cannot be completed by participants, so nothing may require it.
+            if ($tracked && $cm->visible) {
                 $previous = (int) $cm->id;
             }
         }

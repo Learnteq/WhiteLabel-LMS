@@ -93,6 +93,20 @@ final class sequencer_test extends paths_testcase {
     }
 
     /**
+     * A hidden activity is not required by the next one, or participants could never pass it.
+     */
+    public function test_hidden_activity_is_not_required(): void {
+        $course = $this->course();
+        $one = $this->page($course, 'One');
+        $this->page($course, 'Hidden', true, ['visible' => 0]);
+        $this->page($course, 'Three');
+
+        $plan = sequencer::plan($course, false);
+
+        $this->assertSame([null, (int) $one->cmid, (int) $one->cmid], array_column($plan, 'prerequisite'));
+    }
+
+    /**
      * Applying writes the restriction of the core; a participant opens an activity only after completing the one
      * before it (AK1).
      */
