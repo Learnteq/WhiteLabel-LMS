@@ -5,7 +5,7 @@
     "name": "Self-registration with consent",
     "description": "Self-registration by e-mail with confirmation, consent through the policies tool of the core and safe password and e-mail rules. The preset sets no policy texts: the site administration creates the policies in the policies tool before the self-registration is opened. Optional consents are never ticked in advance.",
     "version": "1.1.0",
-    "minEngineVersion": "0.1.0",
+    "minEngineVersion": "0.1.1",
     "i18n": {
       "de": {
         "name": "Selbstregistrierung mit Einwilligungen",
@@ -38,8 +38,8 @@
       "name": "deleteunconfirmed",
       "value": "24",
       "reason": {
-        "en": "The confirmation link works for 24 hours: the core deletes accounts that are still unconfirmed then (US-E16-004 AK1).",
-        "de": "Der Bestätigungslink gilt 24 Stunden: Der Kern löscht dann noch unbestätigte Konten (US-E16-004 AK1)."
+        "en": "The cron task of the core deletes accounts that are still unconfirmed after 24 hours; only then does the confirmation link stop working (US-E16-004 AK1).",
+        "de": "Der Cron des Kerns löscht Konten, die nach 24 Stunden noch unbestätigt sind; erst dann wird der Bestätigungslink ungültig (US-E16-004 AK1)."
       }
     },
     {

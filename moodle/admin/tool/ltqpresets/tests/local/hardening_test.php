@@ -250,6 +250,23 @@ final class hardening_test extends \advanced_testcase {
     }
 
     /**
+     * An undo that restores a shorter period for unconfirmed accounts warns as well.
+     *
+     * @return void
+     */
+    public function test_undo_that_shortens_a_period_is_warned(): void {
+        set_config('deleteunconfirmed', 6);
+        $preset = $this->make_preset(['settings' => [['component' => 'core', 'name' => 'deleteunconfirmed', 'value' => '24']]]);
+        $engine = new engine();
+        $this->assertSame(result::EXIT_OK, $engine->apply($preset, engine::ORIGIN_CLI)->exitcode);
+        $preview = $engine->undo(engine::ORIGIN_CLI, '', 0, true);
+        $this->assertContains(
+            'core/deleteunconfirmed: ' . get_string('warning_deleteunconfirmed', 'tool_ltqpresets'),
+            $preview->messages
+        );
+    }
+
+    /**
      * Changes that an undo cannot fully revert carry a warning in the plan (QA-P0.1.0-016, QA-P0.1.0-021).
      *
      * @return void
