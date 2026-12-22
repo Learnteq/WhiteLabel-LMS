@@ -1,0 +1,157 @@
+{
+    "type": "write",
+    "capabilities": "local/ltqassessment:managegradescheme, moodle/grade:manage",
+    "parameters": {
+        "courseid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "type": {
+            "type": "alpha",
+            "required": "required",
+            "null": true
+        },
+        "letters": {
+            "type": "alphanum",
+            "required": "default",
+            "null": true,
+            "default": "keep"
+        },
+        "passpercent": {
+            "type": "float",
+            "required": "default",
+            "null": true,
+            "default": 50
+        },
+        "categories": {
+            "type": "list",
+            "required": "default",
+            "null": false,
+            "default": [],
+            "content": {
+                "type": "object",
+                "required": "required",
+                "null": false,
+                "keys": {
+                    "name": {
+                        "type": "text",
+                        "required": "required",
+                        "null": true
+                    },
+                    "weight": {
+                        "type": "float",
+                        "required": "default",
+                        "null": true,
+                        "default": 0
+                    }
+                }
+            }
+        },
+        "items": {
+            "type": "list",
+            "required": "default",
+            "null": false,
+            "default": [],
+            "content": {
+                "type": "object",
+                "required": "required",
+                "null": false,
+                "keys": {
+                    "itemid": {
+                        "type": "int",
+                        "required": "required",
+                        "null": true
+                    },
+                    "category": {
+                        "type": "int",
+                        "required": "required",
+                        "null": true
+                    }
+                }
+            }
+        },
+        "confirm": {
+            "type": "bool",
+            "required": "default",
+            "null": true,
+            "default": false
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "applied": {
+                "type": "bool",
+                "required": "required",
+                "null": true
+            },
+            "affected": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "graded": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "examples": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "label": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "calculation": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "final": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "result": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            },
+            "errors": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "field": {
+                            "type": "alphanumext",
+                            "required": "required",
+                            "null": true
+                        },
+                        "message": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

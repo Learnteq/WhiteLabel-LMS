@@ -1,0 +1,65 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqbuilder:edit",
+    "parameters": {
+        "pageid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "files": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "filename": {
+                            "type": "file",
+                            "required": "required",
+                            "null": true
+                        },
+                        "url": {
+                            "type": "url",
+                            "required": "required",
+                            "null": true
+                        },
+                        "size": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "mimetype": {
+                            "type": "raw",
+                            "required": "required",
+                            "null": true
+                        },
+                        "width": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "height": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "contenthash": {
+                            "type": "alphanum",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,53 @@
+{
+    "type": "write",
+    "capabilities": "local/ltqplatform:reserveexam",
+    "parameters": {
+        "cmid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "timestart": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "duration": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "participants": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "status": {
+                "type": "alpha",
+                "required": "required",
+                "null": true
+            },
+            "statustext": {
+                "type": "text",
+                "required": "required",
+                "null": true
+            },
+            "maxallowed": {
+                "type": "int",
+                "required": "optional",
+                "null": true
+            },
+            "earliest": {
+                "type": "int",
+                "required": "optional",
+                "null": true
+            }
+        }
+    }
+}

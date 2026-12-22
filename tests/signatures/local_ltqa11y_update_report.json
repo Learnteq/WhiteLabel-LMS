@@ -1,0 +1,50 @@
+{
+    "type": "write",
+    "capabilities": "local/ltqa11y:managereports",
+    "parameters": {
+        "id": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "status": {
+            "type": "alpha",
+            "required": "required",
+            "null": true
+        },
+        "resolution": {
+            "type": "text",
+            "required": "default",
+            "null": true,
+            "default": ""
+        },
+        "notify": {
+            "type": "bool",
+            "required": "default",
+            "null": true,
+            "default": false
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "reference": {
+                "type": "alphanumext",
+                "required": "required",
+                "null": true
+            },
+            "status": {
+                "type": "alpha",
+                "required": "required",
+                "null": true
+            },
+            "timeresolved": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

@@ -1,0 +1,76 @@
+{
+    "type": "write",
+    "capabilities": "",
+    "parameters": {
+        "token": {
+            "type": "raw_trimmed",
+            "required": "required",
+            "null": true
+        },
+        "description": {
+            "type": "text",
+            "required": "required",
+            "null": true
+        },
+        "page": {
+            "type": "raw_trimmed",
+            "required": "default",
+            "null": true,
+            "default": ""
+        },
+        "pagetype": {
+            "type": "alphanumext",
+            "required": "default",
+            "null": true,
+            "default": ""
+        },
+        "contactname": {
+            "type": "text",
+            "required": "default",
+            "null": true,
+            "default": ""
+        },
+        "contactemail": {
+            "type": "raw_trimmed",
+            "required": "default",
+            "null": true,
+            "default": ""
+        },
+        "consent": {
+            "type": "bool",
+            "required": "default",
+            "null": true,
+            "default": false
+        },
+        "anonymous": {
+            "type": "bool",
+            "required": "default",
+            "null": true,
+            "default": false
+        },
+        "website": {
+            "type": "raw",
+            "required": "default",
+            "null": true,
+            "default": ""
+        },
+        "answer": {
+            "type": "raw_trimmed",
+            "required": "default",
+            "null": true,
+            "default": ""
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "reference": {
+                "type": "alphanumext",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

@@ -1,0 +1,95 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqbuilder:edit",
+    "parameters": {
+        "pageid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "revisions": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "id": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "status": {
+                            "type": "alpha",
+                            "required": "required",
+                            "null": true
+                        },
+                        "schemaversion": {
+                            "type": "raw",
+                            "required": "required",
+                            "null": true
+                        },
+                        "checksum": {
+                            "type": "alphanum",
+                            "required": "required",
+                            "null": true
+                        },
+                        "userid": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "timecreated": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "person": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "statusname": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "restoredfrom": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "timename": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            },
+            "draftrevisionid": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "publishedrevisionid": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "canrestore": {
+                "type": "bool",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

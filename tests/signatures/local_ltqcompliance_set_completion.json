@@ -1,0 +1,50 @@
+{
+    "type": "write",
+    "capabilities": "local/ltqcompliance:manageassignments",
+    "parameters": {
+        "id": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "timecompleted": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "source": {
+            "type": "alpha",
+            "required": "default",
+            "null": true,
+            "default": "manual"
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "id": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "status": {
+                "type": "alpha",
+                "required": "required",
+                "null": true
+            },
+            "timecompleted": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "timeexpires": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

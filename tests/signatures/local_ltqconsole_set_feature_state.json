@@ -1,0 +1,49 @@
+{
+    "type": "write",
+    "capabilities": "local/ltqconsole:manageflags",
+    "parameters": {
+        "feature": {
+            "type": "raw",
+            "required": "required",
+            "null": true
+        },
+        "contextid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "state": {
+            "type": "alpha",
+            "required": "required",
+            "null": true
+        },
+        "reason": {
+            "type": "text",
+            "required": "default",
+            "null": true,
+            "default": ""
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "changed": {
+                "type": "bool",
+                "required": "required",
+                "null": true
+            },
+            "ownstate": {
+                "type": "alpha",
+                "required": "required",
+                "null": true
+            },
+            "enabled": {
+                "type": "bool",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}
