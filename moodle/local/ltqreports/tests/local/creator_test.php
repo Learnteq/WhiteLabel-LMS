@@ -181,7 +181,7 @@ final class creator_test extends core_reportbuilder_testcase {
 
             $origin = $DB->get_record(creator::TABLE, ['reportid' => $reportid], '*', MUST_EXIST);
             $this->assertSame($key, $origin->templatekey);
-            $this->assertEquals(1, $origin->templateversion);
+            $this->assertEquals($template['version'], $origin->templateversion, $key);
 
             // The report runs against the database.
             $this->assertIsArray($this->get_custom_report_content($reportid), $key);

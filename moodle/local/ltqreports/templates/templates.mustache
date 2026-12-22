@@ -21,7 +21,7 @@
 
     Context variables required for this template:
     * enabled - Whether the feature and the custom reports of the core are switched on
-    * rows - Templates with key, name, description, available, reports (number of reports from it) and createlabel
+    * rows - Templates with key, name, description, available, canadd (the limit of custom reports is not reached), reports (number of reports from it) and createlabel
     * actionurl - Address the buttons post to
     * sesskey - Session key
     * reportsurl - Address of the custom reports of the core
@@ -31,7 +31,7 @@
         "enabled": true,
         "rows": [
             { "key": "coursecompletion", "name": "Course completion by course",
-              "description": "Every participant of every course with the completion state.", "available": true,
+              "description": "Every participant of every course with the completion state.", "available": true, "canadd": true,
               "reports": 2, "createlabel": "Create report from the template Course completion by course" }
         ],
         "actionurl": "https://example.com/local/ltqreports/index.php",
@@ -64,13 +64,15 @@
                             <td>{{reports}}</td>
                             <td>
                                 {{#available}}
-                                    <form method="post" action="{{actionurl}}">
-                                        <input type="hidden" name="sesskey" value="{{sesskey}}">
-                                        <input type="hidden" name="template" value="{{key}}">
-                                        <button type="submit" class="btn btn-secondary" aria-label="{{createlabel}}">
-                                            {{#str}} create, local_ltqreports {{/str}}
-                                        </button>
-                                    </form>
+                                    {{#canadd}}
+                                        <form method="post" action="{{actionurl}}">
+                                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                            <input type="hidden" name="template" value="{{key}}">
+                                            <button type="submit" class="btn btn-secondary" aria-label="{{createlabel}}">
+                                                {{#str}} create, local_ltqreports {{/str}}
+                                            </button>
+                                        </form>
+                                    {{/canadd}}
                                 {{/available}}
                                 {{^available}}
                                     {{#str}} unavailable, local_ltqreports {{/str}}

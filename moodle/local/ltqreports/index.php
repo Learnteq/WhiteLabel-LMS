@@ -57,6 +57,8 @@ if ($enabled) {
             'name' => $name,
             'description' => templates::description($template),
             'available' => creator::available($template),
+            // At the limit of custom reports the core refuses to create one.
+            'canadd' => !\core_reportbuilder\manager::report_limit_reached(),
             'reports' => $counts[$template['key']] ?? 0,
             'createlabel' => get_string('createfrom', 'local_ltqreports', $name),
         ];
