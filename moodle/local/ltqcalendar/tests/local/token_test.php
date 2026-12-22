@@ -162,4 +162,21 @@ final class token_test extends calendar_testcase {
         $this->assertNull(token::find($key));
         $this->assertNotNull(token::get((int) $other->id));
     }
+
+    /**
+     * A new password ends the subscription of that person only.
+     *
+     * @return void
+     */
+    public function test_password_change_ends_subscription(): void {
+        $user = $this->getDataGenerator()->create_user();
+        $other = $this->getDataGenerator()->create_user();
+        $key = token::reset((int) $user->id);
+        token::reset((int) $other->id);
+
+        update_internal_user_password($user, 'N3w-passw0rd!for-test');
+
+        $this->assertNull(token::find($key));
+        $this->assertNotNull(token::get((int) $other->id));
+    }
 }

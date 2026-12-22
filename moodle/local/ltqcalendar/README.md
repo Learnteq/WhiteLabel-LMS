@@ -1,6 +1,6 @@
 # local_ltqcalendar: Kalender-Abo
 
-Lernende und Lehrende abonnieren die Fristen und Termine aller ihrer Kurse in dem Kalender, den sie ohnehin nutzen (US-E09-003). Das Plugin ergänzt den Kalender des Kerns um eine eigene Abo-Adresse, deren Schlüssel die Person jederzeit selbst ersetzen kann. Der Kern leitet seinen Export-Schlüssel aus dem Passwort-Hash ab und kennt kein Zurücksetzen je Person (F-D16). Termine, Sichtbarkeit und Rechte kommen unverändert aus der Calendar API des Kerns.
+Lernende und Lehrende abonnieren die Fristen und Termine aller ihrer Kurse in dem Kalender, den sie ohnehin nutzen (US-E09-003). Das Plugin ergänzt den Kalender des Kerns um eine eigene Abo-Adresse, deren Schlüssel die Person jederzeit selbst ersetzen kann. Ein neues Passwort beendet die Adresse, wie beim Export des Kerns. Der Kern leitet seinen Export-Schlüssel aus dem Passwort-Hash ab und kennt kein Zurücksetzen je Person (F-D16). Termine, Sichtbarkeit und Rechte kommen unverändert aus der Calendar API des Kerns.
 
 Stand: Version 0.1.0, Reifegrad Alpha.
 

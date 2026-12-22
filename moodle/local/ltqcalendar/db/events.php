@@ -29,4 +29,8 @@ $observers = [
         'eventname' => '\core\event\user_deleted',
         'callback' => '\local_ltqcalendar\local\token::user_deleted',
     ],
+    [
+        'eventname' => '\core\event\user_password_updated',
+        'callback' => '\local_ltqcalendar\local\token::password_updated',
+    ],
 ];

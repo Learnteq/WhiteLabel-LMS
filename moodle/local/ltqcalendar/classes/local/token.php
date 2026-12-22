@@ -155,4 +155,15 @@ final class token {
     public static function user_deleted(\core\event\user_deleted $event): void {
         self::delete((int) $event->objectid);
     }
+
+    /**
+     * A new password ends the subscription, as it ends the export address of the core: whoever got the address with
+     * the old password must not keep reading the calendar.
+     *
+     * @param \core\event\user_password_updated $event Event.
+     * @return void
+     */
+    public static function password_updated(\core\event\user_password_updated $event): void {
+        self::delete((int) $event->relateduserid);
+    }
 }
