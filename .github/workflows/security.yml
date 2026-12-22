@@ -152,6 +152,16 @@ jobs:
           format: spdx-json
           artifact-name: sbom.spdx.json
           upload-release-assets: false
+      - name: THIRD-PARTY-NOTICES erzeugen
+        run: |
+          if [ -f .github/scripts/third-party-notices.php ]; then
+            php .github/scripts/third-party-notices.php moodle > THIRD-PARTY-NOTICES
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: third-party-notices
+          path: THIRD-PARTY-NOTICES
+          if-no-files-found: ignore
 
   # CodeQL ist in privaten Repos nur mit GitHub Code Security nutzbar. Aktivieren über Variable ENABLE_CODEQL=true.
   codeql:
