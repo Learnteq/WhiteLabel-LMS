@@ -1,0 +1,142 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqterms/manage
+
+    Administration page of the terminology (US-E15-006).
+
+    Context variables required for this template:
+    * sets - Terminology sets with title, description, languages, installed, count, isactive and button (HTML)
+    * hasactive, activetitle - Active set
+    * rows, hasrows - Strings the plugin customised, with lang, component, stringid, text and statelabel
+    * skipped, hasskipped - Strings the plugin left alone, with lang, component, stringid and reasonlabel
+    * newstrings, hasnew, newcount, newmore - New strings with a search word of the set
+    * removebutton, reviewbutton - Buttons (HTML)
+    * customlangurl - Language customisation of the core
+
+    Example context (json):
+    {
+        "sets": [
+            {
+                "title": "Corporate",
+                "description": "Trainings and employees instead of courses and participants.",
+                "languages": "en, de",
+                "installed": "en",
+                "count": 8,
+                "isactive": true,
+                "button": ""
+            }
+        ],
+        "hasactive": true,
+        "activetitle": "Corporate",
+        "hasrows": true,
+        "rows": [
+            { "lang": "en", "component": "core", "stringid": "course", "text": "Training", "statelabel": "Active" }
+        ],
+        "hasskipped": false,
+        "skipped": [],
+        "hasnew": true,
+        "newcount": 1,
+        "newmore": false,
+        "newstrings": [
+            { "lang": "en", "component": "core", "stringid": "newcourse", "text": "New course" }
+        ],
+        "removebutton": "",
+        "reviewbutton": "",
+        "customlangurl": "https://example.com/admin/tool/customlang/index.php"
+    }
+}}
+<div class="local-ltqterms" id="local-ltqterms" data-region="local-ltqterms">
+    <h2>{{#str}} pluginname, local_ltqterms {{/str}}</h2>
+    <p>{{#str}} intro, local_ltqterms {{/str}}</p>
+
+    <h3>{{#str}} setsheader, local_ltqterms {{/str}}</h3>
+    {{#sets}}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h4 class="h5">{{title}}{{#isactive}} ({{#str}} isactive, local_ltqterms {{/str}}){{/isactive}}</h4>
+                <p>{{description}}</p>
+                <p>{{#str}} setinfo, local_ltqterms, { "count": {{count}}, "languages": {{#quote}}{{languages}}{{/quote}}, "installed": {{#quote}}{{installed}}{{/quote}} } {{/str}}</p>
+                {{{button}}}
+            </div>
+        </div>
+    {{/sets}}
+
+    {{#hasactive}}
+        <h3>{{#str}} rowsheader, local_ltqterms, {{activetitle}} {{/str}}</h3>
+        {{#hasrows}}
+            <div class="table-responsive" tabindex="0" role="region" aria-label="{{#str}} rowsheader, local_ltqterms, {{activetitle}} {{/str}}">
+                <table class="table table-sm generaltable">
+                    <thead>
+                        <tr>
+                            <th scope="col">{{#str}} language {{/str}}</th>
+                            <th scope="col">{{#str}} component, local_ltqterms {{/str}}</th>
+                            <th scope="col">{{#str}} stringid, local_ltqterms {{/str}}</th>
+                            <th scope="col">{{#str}} text, local_ltqterms {{/str}}</th>
+                            <th scope="col">{{#str}} status {{/str}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#rows}}
+                            <tr>
+                                <td>{{lang}}</td>
+                                <td>{{component}}</td>
+                                <td>{{stringid}}</td>
+                                <td>{{text}}</td>
+                                <td>{{statelabel}}</td>
+                            </tr>
+                        {{/rows}}
+                    </tbody>
+                </table>
+            </div>
+        {{/hasrows}}
+        {{^hasrows}}
+            <p>{{#str}} norows, local_ltqterms {{/str}}</p>
+        {{/hasrows}}
+
+        {{#hasskipped}}
+            <h3>{{#str}} skippedheader, local_ltqterms {{/str}}</h3>
+            <p>{{#str}} skippedinfo, local_ltqterms {{/str}}</p>
+            <ul>
+                {{#skipped}}
+                    <li>{{lang}} / {{component}} / {{stringid}}: {{reasonlabel}}</li>
+                {{/skipped}}
+            </ul>
+        {{/hasskipped}}
+
+        <h3>{{#str}} newheader, local_ltqterms {{/str}}</h3>
+        {{#hasnew}}
+            <p>{{#str}} newinfo, local_ltqterms, {{newcount}} {{/str}}</p>
+            <ul>
+                {{#newstrings}}
+                    <li>{{lang}} / {{component}} / {{stringid}}: {{text}}</li>
+                {{/newstrings}}
+            </ul>
+            {{#newmore}}<p>{{#str}} newmore, local_ltqterms {{/str}}</p>{{/newmore}}
+            {{{reviewbutton}}}
+        {{/hasnew}}
+        {{^hasnew}}
+            <p>{{#str}} nonew, local_ltqterms {{/str}}</p>
+        {{/hasnew}}
+
+        <h3>{{#str}} removeheader, local_ltqterms {{/str}}</h3>
+        <p>{{#str}} removeinfo, local_ltqterms {{/str}}</p>
+        {{{removebutton}}}
+    {{/hasactive}}
+
+    <p class="mt-3"><a href="{{customlangurl}}">{{#str}} customlanglink, local_ltqterms {{/str}}</a></p>
+</div>
