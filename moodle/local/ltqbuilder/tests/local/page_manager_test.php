@@ -311,6 +311,23 @@ final class page_manager_test extends \advanced_testcase {
         page_manager::publish($page, (int) get_admin()->id);
     }
 
+    public function test_withdraw_triggers_event(): void {
+        $page = $this->create_frontpage();
+        page_manager::publish($page, (int) get_admin()->id);
+        $sink = $this->redirectEvents();
+        page_manager::withdraw($page, (int) get_admin()->id);
+        // Nothing is published any more: the second call changes nothing and triggers no event.
+        page_manager::withdraw($page, (int) get_admin()->id);
+        $events = $sink->get_events();
+        $sink->close();
+        $this->assertCount(1, $events);
+        $this->assertInstanceOf(\local_ltqbuilder\event\page_unpublished::class, $events[0]);
+        $this->assertSame((int) $page->get('id'), (int) $events[0]->objectid);
+        $this->assertSame($page->get('uuid'), $events[0]->other['pageuuid']);
+        $this->assertSame((int) get_admin()->id, (int) $events[0]->userid);
+        $this->assertSame(\context_system::instance()->id, $events[0]->contextid);
+    }
+
     public function test_restore_creates_a_new_revision(): void {
         $page = $this->create_frontpage();
         $first = page_manager::get_draft($page);

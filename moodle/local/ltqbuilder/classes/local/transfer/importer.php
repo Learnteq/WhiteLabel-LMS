@@ -16,6 +16,7 @@
 
 namespace local_ltqbuilder\local\transfer;
 
+use local_ltqbuilder\event\pages_imported;
 use local_ltqbuilder\form\document_form;
 use local_ltqbuilder\local\document\document;
 use local_ltqbuilder\local\media;
@@ -250,6 +251,11 @@ final class importer {
         if ($held === null) {
             page_manager::release_lock($page, $userid);
         }
+        pages_imported::create([
+            'context' => $context,
+            'objectid' => $page->get('id'),
+            'other' => ['pagecount' => 1, 'schemaversion' => document::SCHEMA_VERSION],
+        ])->trigger();
         return $page;
     }
 

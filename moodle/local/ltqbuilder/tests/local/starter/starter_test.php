@@ -213,7 +213,16 @@ final class starter_test extends \advanced_testcase {
         $categories = $DB->count_records('course_categories');
 
         $package = package::get('ss01_university');
+        $sink = $this->redirectEvents();
         $starter = installer::install($package, (int) get_admin()->id);
+        $events = array_values(array_filter(
+            $sink->get_events(),
+            fn($event) => $event instanceof \local_ltqbuilder\event\starter_installed
+        ));
+        $sink->close();
+        $this->assertCount(1, $events);
+        $this->assertSame((int) $starter->get('id'), (int) $events[0]->objectid);
+        $this->assertSame(['starterkey' => 'ss01_university', 'version' => $package->get_version()], $events[0]->other);
         $this->assertLessThan(60, installer::seconds($starter));
         $this->assertSame($starter->get('id'), installer::installed()->get('id'));
         $this->assertSame($courses + 2, $DB->count_records('course'));

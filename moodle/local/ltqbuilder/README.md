@@ -2,7 +2,7 @@
 
 Seiten aus Blöcken für die Startseite und später Login-Seite, Landingpages, Dashboard und Kurs-Startseiten (ADR-0015). Seiten liegen als JSON nach einem versionierten Schema vor, werden serverseitig über Mustache gerendert, sind revisioniert und werden erst veröffentlicht, wenn elf Barrierefreiheitsregeln keine Fehler melden.
 
-Stand: Version 0.2.0 (Inkrement 4: visueller Editor, Schriften in der Vorschau, alle 16 MVP-Blocktypen, Login-Slot, Starter-Sites, Export und Import), Reifegrad Alpha.
+Stand: Version 0.2.1 (Inkrement 4: visueller Editor, Schriften in der Vorschau, alle 16 MVP-Blocktypen, Login-Slot, Starter-Sites, Export und Import), Reifegrad Alpha.
 
 ## Voraussetzungen und Installation
 
@@ -170,7 +170,7 @@ R05, R07 und R10 sind generisch umgesetzt und mit Testblöcken belegt; die zugeh
 | `local/ltqbuilder:managetemplates` | System, Kategorie | Manager | Blockvorlagen und Starter-Sites (folgen) |
 | `local/ltqbuilder:managepages` | System, Kategorie | Manager | Seiten anlegen, Dokument direkt bearbeiten |
 
-Jede Speicherung erzeugt eine Revision, Wiederherstellen ebenfalls. Sperre, Speichern, Veröffentlichen und Wiederherstellen laufen je Seite in einem kritischen Abschnitt über die Lock-API des Kerns (`\core\lock\lock_config`); der Entwurfszeiger wird nur gesetzt, wenn er sich seit dem Lesen nicht geändert hat. Speichern nennt immer die Ausgangsrevision (`baserevisionid`), Veröffentlichen die geprüfte Revision (`revisionid`); weicht der aktuelle Entwurf ab, scheitert der Vorgang mit „Konflikt“. Das Prüfergebnis wird beim Speichern und Veröffentlichen gespeichert, nicht beim Anzeigen. Speichern verlangt die Sperre; hält eine andere Person sie, nennt die Meldung deren Namen und die Seite öffnet nur lesend. Ereignisse: `page_created`, `revision_created` (Ändern), `page_published`, `revision_restored`. Die Aufgabe „Alte Builder-Revisionen und abgelaufene Sperren entfernen“ behält je Seite die neuesten 50 Revisionen, die veröffentlichte und die neueste sowie alle in den letzten 90 Tagen veröffentlichten.
+Jede Speicherung erzeugt eine Revision, Wiederherstellen ebenfalls. Sperre, Speichern, Veröffentlichen und Wiederherstellen laufen je Seite in einem kritischen Abschnitt über die Lock-API des Kerns (`\core\lock\lock_config`); der Entwurfszeiger wird nur gesetzt, wenn er sich seit dem Lesen nicht geändert hat. Speichern nennt immer die Ausgangsrevision (`baserevisionid`), Veröffentlichen die geprüfte Revision (`revisionid`); weicht der aktuelle Entwurf ab, scheitert der Vorgang mit „Konflikt“. Das Prüfergebnis wird beim Speichern und Veröffentlichen gespeichert, nicht beim Anzeigen. Speichern verlangt die Sperre; hält eine andere Person sie, nennt die Meldung deren Namen und die Seite öffnet nur lesend. Ereignisse: `page_created`, `revision_created` (Ändern), `page_published`, `page_unpublished`, `revision_restored`, `page_deleted`, `pages_imported`, `starter_installed`. Die Aufgabe „Alte Builder-Revisionen und abgelaufene Sperren entfernen“ behält je Seite die neuesten 50 Revisionen, die veröffentlichte und die neueste sowie alle in den letzten 90 Tagen veröffentlichten.
 
 ## Verwaltung
 

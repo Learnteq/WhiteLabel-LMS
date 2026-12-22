@@ -149,7 +149,16 @@ final class transfer_test extends \advanced_testcase {
         // Without the test plugin the quote type is unknown: it is kept, not deleted (R-CC-02).
         $this->use_hooks(null);
         page_manager::delete_page($page, $admin);
+        $sink = $this->redirectEvents();
         $imported = importer::import($path, null, $admin);
+        $events = array_values(array_filter(
+            $sink->get_events(),
+            fn($event) => $event instanceof \local_ltqbuilder\event\pages_imported
+        ));
+        $sink->close();
+        $this->assertCount(1, $events);
+        $this->assertSame((int) $imported->get('id'), (int) $events[0]->objectid);
+        $this->assertSame(['pagecount' => 1, 'schemaversion' => document::SCHEMA_VERSION], $events[0]->other);
         $this->assertSame('frontpage', $imported->get('kind'));
         $doc = page_manager::load_document(page_manager::get_draft($imported));
         $types = array_map(fn($entry) => $entry['block']->type, document::blocks($doc));

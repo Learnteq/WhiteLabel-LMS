@@ -1,5 +1,11 @@
 # Änderungen local_ltqbuilder
 
+## 0.2.1 (2026-12-23, Alpha)
+
+### Behoben
+
+- Fehlende Ereignisse nach US-E28-002 AK1 (07, Abschnitt 7.2): `page_unpublished` beim Zurücknehmen der Veröffentlichung, `pages_imported` beim Import eines Seitenpakets, `starter_installed` bei der Installation einer Starter-Site.
+
 ## 0.2.0 (2026-12-02, Alpha)
 
 Inkrement 4, Teil A: visueller Editor (OP-7.B03) und Schriften in der Vorschau (OP-7.B01). Teil B: restliche MVP-Blocktypen (OP-7.B02), Login-Slot, Starter-Sites, Export und Import.
