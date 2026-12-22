@@ -89,4 +89,4 @@ Keine Freigabe: Inkrement 22, kein Release. Der Branch ist nicht gemergt. Beding
 
 Statisch gegen den Code und den Moodle-Kern, ohne Ausführung; nicht jede Datei gelesen (Sprachdateien und Doku weitgehend ausgenommen).
 
-- **Kritisch, behoben:** Der Feed hätte die privaten Termine aller Personen enthalten (Kategorie-Parameter `0` wurde zu `[0]`). Jetzt `true` wie im Export des Kerns. Die frühere Sicherheitsdurchsicht hatte das übersehen. Regressionstest `test_own_events_with_time_and_link` (fremde private Notiz; neu auch ein Bereichstermin). PHPUnit nicht gelaufen, der Befund gilt bis zum CI-Lauf als nicht nachgetestet.
+- **Berichtigung (2026-12-23):** Der gemeldete kritische Befund (private Termine aller Personen im Feed) war falsch: Das letzte Argument des Aufrufs ist das Limit, nicht die Kategorie. Die darauf beruhende Änderung hätte den Feed auf einen Termin begrenzt und ist zurückgenommen; der Aufruf steht wieder wie zuvor. Der zusätzlich geprüfte Bereichstermin im Test bleibt. Hinweis: Wie beim Kern-Export "alle" enthält der Feed die Termine aller für die Person sichtbaren Kursbereiche. PHPUnit nicht gelaufen.
