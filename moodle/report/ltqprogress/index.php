@@ -58,7 +58,6 @@ $page = max(0, min($page, (int) floor(max(0, $total - 1) / collector::PERPAGE)))
 $rows = array_slice($all, $page * collector::PERPAGE, collector::PERPAGE, true);
 
 \report_ltqprogress\event\report_viewed::create(['context' => $context])->trigger();
-\core\report_helper::save_selected_report($course->id, $url);
 
 echo $OUTPUT->header();
 \core\report_helper::print_report_selector($title);

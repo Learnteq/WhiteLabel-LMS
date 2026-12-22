@@ -35,6 +35,7 @@ Feature: Course progress report for teachers
     And I should see "Never" in the "Sam Sleeper" "table_row"
     And I should not see "Tina Teacher" in the "#report-ltqprogress table" "css_element"
 
+  @javascript
   Scenario: The report follows the progress of a participant
     Given I am on the "Reading" "page activity" page logged in as student1
     And I press "Mark as done"

@@ -73,7 +73,7 @@ if ($data = $form->get_data()) {
     $message = get_string('messagesent', 'report_ltqprogress', $result['sent']);
     $type = \core\output\notification::NOTIFY_SUCCESS;
     if ($result['refused']) {
-        $message .= ' ' . get_string('messagerefused', 'report_ltqprogress', implode(', ', $result['refused']));
+        $message .= ' ' . get_string('messagerefused', 'report_ltqprogress', implode(', ', array_map('s', $result['refused'])));
         $type = \core\output\notification::NOTIFY_WARNING;
     }
     redirect($returnurl, $message, null, $type);

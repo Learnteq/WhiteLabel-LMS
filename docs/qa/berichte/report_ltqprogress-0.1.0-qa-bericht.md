@@ -7,7 +7,7 @@
 
 ## 1 Zusammenfassung
 
-Freigabe: nein. Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 0. Diese Zahlen sagen nichts über die Qualität aus, weil bisher kein Test gelaufen ist. Ausgeführt ist nur die Syntaxprüfung aller PHP-Dateien, der Abgleich der Sprachschlüssel und actionlint für den Workflow. PHPUnit, Behat, axe, phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, Leistung und Sicherheitsprüfung sind **nicht gelaufen**. Der Merge ist erst nach grüner CI und den beiden Reviews möglich (OP-7.N23-CI, OP-7.N23-01).
+Freigabe: nein. Offene Befunde: kritisch 0, hoch 0, mittel 0, niedrig 0 (vier Befunde aus einem Review am Quelltext repariert, Nachtest nicht gelaufen). Diese Zahlen sagen nichts über die Qualität aus, weil bisher kein Test gelaufen ist. Ausgeführt ist nur die Syntaxprüfung aller PHP-Dateien, der Abgleich der Sprachschlüssel und actionlint für den Workflow. PHPUnit, Behat, axe, phpcs, PHPDoc-Prüfung, Mustache-Lint, Plugin-Validierung, Leistung und Sicherheitsprüfung sind **nicht gelaufen**. Der Merge ist erst nach grüner CI und den beiden Reviews möglich (OP-7.N23-CI, OP-7.N23-01).
 
 Am Quelltext des Kerns in den Zweigen MOODLE_501_STABLE und MOODLE_503_STABLE gelesen, nicht ausgeführt:
 
@@ -45,11 +45,21 @@ Nicht geprüft. Inkremente sind Vorabversionen; die Release-Tore laufen erst fü
 
 ## 4 Befunde
 
-Keine. Es ist kein Test gelaufen.
+Aus dem unabhängigen Review am Quelltext des Kerns (Zweige 5.1 und 5.3, ohne Ausführung). Ein Regressionstest, der vorher fehlschlägt und danach besteht, ließ sich mangels Testumgebung für keinen Befund ausführen.
+
+| Nr. | Schwere | Befund | Reparatur | Nachtest |
+|---|---|---|---|---|
+| QA-RP0.1.0-001 | hoch | `index.php` rief `\core\report_helper::save_selected_report()` auf. Die Methode ist in 5.1 endgültig veraltet und wirft eine Ausnahme, in 5.2 und 5.3 gibt es sie nicht mehr. Die Berichtsseite hätte auf keinem Zweig geladen | Aufruf entfernt; der Bericht `report_progress` des Kerns ruft nur `print_report_selector()` auf | nicht gelaufen; die Behat-Szenarien öffnen die Seite (OP-7.N23-CI) |
+| QA-RP0.1.0-002 | hoch (Test) | `report.feature`: „Mark as done“ ohne JavaScript. Der Knopf des Kerns arbeitet nur mit JavaScript, der Abschluss wäre nie gesetzt worden | Szenario mit `@javascript` markiert | nicht gelaufen |
+| QA-RP0.1.0-003 | hoch (Test) | `report.feature`: Szenario mit Fehlerseite für Teilnehmende. Behat wertet jede Fehlerseite des Kerns nach jedem Schritt als Ausnahme; das Szenario hätte nie bestehen können | Szenario prüft jetzt, dass Teilnehmende keinen Weg zum Bericht finden; die Ablehnung prüfen weiter die PHPUnit-Tests (`test_student_is_refused`) | nicht gelaufen |
+| QA-RP0.1.0-004 | niedrig | `message.php`: Namen abgelehnter Empfänger standen unmaskiert in der Meldung nach der Weiterleitung, die der Kern ohne Maskierung ausgibt | Namen mit `s()` maskiert | nicht gelaufen |
+
+Hinweise des Reviews ohne Reparatur (niedrig, offen in OP-7.N23-04): Sortierung der zusammengeführten Liste bei mehreren eigenen Gruppen nicht nach der Sortierung der Datenbank; eigene Gruppen ohne Rücksicht auf die Standardgruppierung des Kurses; Teamabgaben mit „alle Mitglieder müssen abgeben“ zählen nur den Status der Gruppe; Konstruktor mit Eigenschaften in der Signatur in `classes/output/report.php` ohne Vorbild in der Suite (phpcs offen).
 
 ## 5 Runden
 
 - Runde 1 (2026-12-23): Entwicklung ohne Testlauf. Ausgeführt: `php -l`, Abgleich der Sprachschlüssel, actionlint, Abgleich der genannten Kern-Schnittstellen mit dem Quelltext der Zweige 5.1 und 5.3. Nicht ausgeführt: alles Übrige (Abschnitt 2).
+- Runde 2 (2026-12-22): ein unabhängiges Review am Quelltext des Kerns (5.1 und 5.3, 5.2 nur für QA-RP0.1.0-001), vier Befunde repariert (Abschnitt 4). Die zuvor als Annahme geführten Schnittstellen (`filter_user_list()`, `report_helper`, `groups_print_course_menu()`, Generator von `mod_assign`, Felder im Test-Sink) hat das Review am Quelltext geprüft; bis auf QA-RP0.1.0-001 stimmen sie. Ausgeführt weiterhin nur `php -l`. Das zweite Review steht aus.
 
 ## 6 Risikoakzeptanzen
 
