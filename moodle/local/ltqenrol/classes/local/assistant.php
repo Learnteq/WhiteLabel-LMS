@@ -34,6 +34,9 @@ final class assistant {
     /** @var string[] Enrolment plugins of the core the assistant covers, in the order of the page. */
     public const METHODS = ['self', 'guest', 'cohort', 'meta'];
 
+    /** @var int Longest key the enrolment plugins of the core accept. */
+    public const KEY_MAXLENGTH = 50;
+
     /**
      * Enrolment plugins the current person may configure in the course: the plugin is enabled on the site and the
      * person has moodle/course:enrolconfig and the config capability of the plugin.
@@ -141,7 +144,9 @@ final class assistant {
             }
             if ($type === 'self') {
                 $roleid = (int) ($data['selfrole'] ?? 0);
-                if (!isset($roles[$roleid]) && (!$instance || $instance->roleid != $roleid)) {
+                // As in the core: the role of the instance, or the default role of the site for a new one, stays allowed.
+                $allowed = $instance ? (int) $instance->roleid : (int) $methods[$type]->get_config('roleid');
+                if (!isset($roles[$roleid]) && $roleid !== $allowed) {
                     $errors['selfrole'] = get_string('invaliddata', 'error');
                 }
             }
@@ -206,6 +211,9 @@ final class assistant {
         }
         if ($key === '') {
             return '';
+        }
+        if (\core_text::strlen($key) > self::KEY_MAXLENGTH) {
+            return get_string('maximumchars', '', self::KEY_MAXLENGTH);
         }
         if ($plugin->get_config('usepasswordpolicy')) {
             $message = '';

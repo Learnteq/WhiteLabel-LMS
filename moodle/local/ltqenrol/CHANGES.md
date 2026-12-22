@@ -8,3 +8,5 @@
 - Recht `local/ltqenrol:manage` zusätzlich zu `moodle/course:enrolconfig` und dem Recht des jeweiligen Kern-Plugins; Eintrag in der Kursnavigation.
 - Feature-Schlüssel `local_ltqenrol` (harte Abhängigkeit `local_ltqconsole`), Privacy Provider `null_provider`.
 - Tests: PHPUnit und Behat ohne JavaScript sowie Barrierefreiheit mit axe geschrieben; CI-Matrix mit sechs Einträgen. Bisher nicht ausgeführt (siehe QA-Bericht).
+
+Korrekturen nach dem Review (Runde 2, Nachtest nicht gelaufen): Aufruf der im Kern nicht vorhandenen Funktion `get_role()` im Formular ersetzt, Schlüssel auf 50 Zeichen begrenzt wie im Kern, Standardrolle der Website für eine neue Selbsteinschreibung zugelassen, Behat-Schritt für die Fenstergröße in der auf 5.1 gültigen Form, Behat-Szenarien ohne Fehlerseiten.

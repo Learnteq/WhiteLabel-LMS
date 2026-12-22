@@ -36,10 +36,12 @@ class assistant_form extends \moodleform {
      * @return void
      */
     protected function definition() {
+        global $DB;
         $mform = $this->_form;
         $course = $this->_customdata['course'];
         $methods = assistant::methods($course);
         $roles = assistant::roles($course);
+        $keyattributes = ['maxlength' => assistant::KEY_MAXLENGTH];
 
         $mform->addElement('hidden', 'id');
         $mform->setType('id', PARAM_INT);
@@ -49,13 +51,13 @@ class assistant_form extends \moodleform {
             $mform->setExpanded('selfheader');
             $mform->addElement('advcheckbox', 'selfenabled', get_string('selfenabled', 'local_ltqenrol'));
             $mform->addHelpButton('selfenabled', 'selfenabled', 'local_ltqenrol');
-            $mform->addElement('passwordunmask', 'selfkey', get_string('selfkey', 'local_ltqenrol'));
+            $mform->addElement('passwordunmask', 'selfkey', get_string('selfkey', 'local_ltqenrol'), $keyattributes);
             $mform->setType('selfkey', PARAM_RAW);
             $mform->hideIf('selfkey', 'selfenabled', 'notchecked');
             $current = (int) ($this->_customdata['selfrole'] ?? 0);
             $options = $roles;
-            if ($current && !isset($options[$current])) {
-                $options[$current] = role_get_name(get_role($current), \context_course::instance($course->id), ROLENAME_BOTH);
+            if ($current && !isset($options[$current]) && ($role = $DB->get_record('role', ['id' => $current]))) {
+                $options[$current] = role_get_name($role, \context_course::instance($course->id), ROLENAME_BOTH);
             }
             $mform->addElement('select', 'selfrole', get_string('role'), $options);
             $mform->setType('selfrole', PARAM_INT);
@@ -67,7 +69,7 @@ class assistant_form extends \moodleform {
             $mform->setExpanded('guestheader');
             $mform->addElement('advcheckbox', 'guestenabled', get_string('guestenabled', 'local_ltqenrol'));
             $mform->addHelpButton('guestenabled', 'guestenabled', 'local_ltqenrol');
-            $mform->addElement('passwordunmask', 'guestkey', get_string('guestkey', 'local_ltqenrol'));
+            $mform->addElement('passwordunmask', 'guestkey', get_string('guestkey', 'local_ltqenrol'), $keyattributes);
             $mform->setType('guestkey', PARAM_RAW);
             $mform->hideIf('guestkey', 'guestenabled', 'notchecked');
         }

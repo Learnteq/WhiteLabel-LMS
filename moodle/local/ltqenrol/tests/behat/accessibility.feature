@@ -19,8 +19,8 @@ Feature: Accessibility of the enrolment assistant
     When I visit the ltq enrolment assistant of "C1"
     Then the "local-ltqenrol" "region" should meet accessibility standards
     And the "region-main" "region" should meet accessibility standards
-    And I change the viewport size to "320x800"
+    And I change viewport size to "320x800"
     And the "region-main" "region" should meet accessibility standards
-    And I change the viewport size to "large"
+    And I change viewport size to "large"
     When I set the field "Persons may enrol themselves" to "1"
     Then the "region-main" "region" should meet accessibility standards

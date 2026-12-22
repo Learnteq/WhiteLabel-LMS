@@ -81,7 +81,7 @@ final class compat {
      * @return bool Whether the key meets the policy.
      */
     public static function check_password_policy(string $password, string &$message): bool {
-        $class = '\\core\\authentication\\password';
+        $class = 'core\\authentication\\password';
         if (class_exists($class)) {
             return (bool) \core\di::get($class)->check_policy($password, $message);
         }

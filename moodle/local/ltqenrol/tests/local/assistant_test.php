@@ -265,6 +265,22 @@ final class assistant_test extends enrol_testcase {
     }
 
     /**
+     * A key longer than the column of the core is refused instead of failing in the database.
+     *
+     * @param string $type Name of the enrolment plugin.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('key_provider')]
+    public function test_long_key_is_refused(string $type): void {
+        $course = $this->getDataGenerator()->create_course();
+        $this->setAdminUser();
+        $fields = [$type . 'enabled' => 1, 'selfrole' => $this->role('student')];
+
+        $errors = assistant::validate($course, $this->data($course, $fields + [$type . 'key' => str_repeat('k', 51)]));
+        $this->assertSame(get_string('maximumchars', '', 50), $errors[$type . 'key']);
+        $this->assertSame([], assistant::validate($course, $this->data($course, $fields + [$type . 'key' => str_repeat('k', 50)])));
+    }
+
+    /**
      * Enrolment plugins with a key.
      *
      * @return array
@@ -286,5 +302,32 @@ final class assistant_test extends enrol_testcase {
         $this->assertArrayHasKey('selfrole', assistant::validate($course, $data));
         $data['selfrole'] = $this->role('student');
         $this->assertSame([], assistant::validate($course, $data));
+    }
+
+    /**
+     * A role the person may not assign stays allowed and visible when the instance already has it, and the default
+     * role of the site stays allowed for a new instance, as in the core.
+     */
+    public function test_self_role_of_the_instance_stays(): void {
+        global $DB;
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        $teacher = $generator->create_and_enrol($course, 'editingteacher');
+        $manager = $this->role('manager');
+        $DB->set_field('enrol', 'roleid', $manager, ['courseid' => $course->id, 'enrol' => 'self']);
+        $this->setUser($teacher);
+
+        $data = $this->data($course, ['selfenabled' => 1, 'selfkey' => 'secret']);
+        $this->assertSame($manager, $data['selfrole']);
+        $this->assertSame([], assistant::validate($course, $data));
+
+        $form = new \local_ltqenrol\form\assistant_form(null, ['course' => $course, 'selfrole' => $manager]);
+        $this->assertStringContainsString('value="' . $manager . '"', $form->render());
+
+        $DB->delete_records('enrol', ['courseid' => $course->id, 'enrol' => 'self']);
+        set_config('roleid', $manager, 'enrol_self');
+        $data = $this->data($course, ['selfenabled' => 1, 'selfkey' => 'secret']);
+        $this->assertSame([], assistant::validate($course, $data));
+        $this->assertArrayHasKey('selfrole', assistant::validate($course, ['selfrole' => $this->role('coursecreator')] + $data));
     }
 }
