@@ -350,6 +350,6 @@ $string['value_filteroff'] = 'Aus, aber verfügbar';
 $string['value_notset'] = '(nicht gesetzt)';
 $string['value_protected'] = '[geschützt]';
 $string['warning_authsessions'] = 'Das Ausschalten einer Authentifizierungsmethode beendet die Sitzungen aller, die sich damit angemeldet haben, und schaltet die Selbstregistrierung aus, die sie nutzt. Rückgängig schaltet die Methode wieder ein, stellt die Sitzungen aber nicht wieder her.';
-$string['warning_label'] = 'Warnung:';
 $string['warning_deleteunconfirmed'] = 'Der nächste Cron-Lauf löscht unbestätigte Konten, die älter als 24 Stunden sind. Rückgängig stellt die Einstellung wieder her, aber nicht die gelöschten Konten.';
+$string['warning_label'] = 'Warnung:';
 $string['warning_loglifetime'] = 'Eine kürzere Aufbewahrung löscht ältere Logeinträge beim nächsten Cron-Lauf. Rückgängig stellt die Einstellung wieder her, aber nicht die gelöschten Einträge.';

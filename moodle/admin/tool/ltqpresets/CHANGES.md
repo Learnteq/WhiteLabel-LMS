@@ -1,6 +1,6 @@
 # Änderungen tool_ltqpresets
 
-## Nicht veröffentlicht (Inkrement 33)
+## 0.1.1 (2026-12-22, Inkrement 33, nicht veröffentlicht)
 
 - Preset `self-registration-consent` 1.1.0: `deleteunconfirmed` = 24 Stunden (US-E16-004 AK1), mit Warnung vor der Löschung wartender Konten.
 

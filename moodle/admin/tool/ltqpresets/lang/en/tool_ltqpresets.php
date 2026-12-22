@@ -350,6 +350,6 @@ $string['value_filteroff'] = 'Off, but available';
 $string['value_notset'] = '(not set)';
 $string['value_protected'] = '[protected]';
 $string['warning_authsessions'] = 'Switching off an authentication method ends the sessions of everyone who logged in with it and switches off the self-registration that uses it. Undo switches the method on again, but cannot restore the sessions.';
-$string['warning_label'] = 'Warning:';
 $string['warning_deleteunconfirmed'] = 'The next cron run deletes unconfirmed accounts older than 24 hours. Undo restores the setting, but not the deleted accounts.';
+$string['warning_label'] = 'Warning:';
 $string['warning_loglifetime'] = 'A shorter lifetime deletes older log entries on the next cron run. Undo restores the setting, but not the deleted entries.';
