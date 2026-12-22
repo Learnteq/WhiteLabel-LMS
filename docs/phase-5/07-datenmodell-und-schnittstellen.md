@@ -81,7 +81,7 @@ Privacy-Muster nach 05, Abschnitt 9.1. Phase-2-Einträge nach Gesamtarchitektur,
 | `local_ltqreports` | `local_ltqreports_origin`, `local_ltqreports_explog` | `reportbuilder_report`, `reportbuilder_audience`, `reportbuilder_schedule` | P2, P5 | local_berichtsvorlagen, local_aggregation_mindestgruppe, local_berichtsexport_log |
 | `tool_ltqexport` | `tool_ltqexport_job`, `tool_ltqexport_item` | Backup-API, `files` | P2, P3 | tool_bulkbackup, local_datenexport |
 | `local_ltqplatform` | `local_ltqplatform_examres`, `local_ltqplatform_limit` | `course_modules`, `user` | P1, P2 | neu (Gesamtarchitektur) |
-| `local_ltqcontent` | `local_ltqcontent_meta`, `local_ltqcontent_profile`, `local_ltqcontent_profmap` | `context`, `competency`, `external_services` | P0, P3 | neu (Gesamtarchitektur) |
+| `local_ltqcontent` | `local_ltqcontent_meta`, `local_ltqcontent_profile`, `local_ltqcontent_profmap` | `context`, `competency`, `external_services` | P1, P3 | neu (Gesamtarchitektur) |
 | `local_ltqxapi` | `local_ltqxapi_pseudonym`, `local_ltqxapi_lrs` | Tabellen von `logstore_xapi` | P2, P4 | xapi_lrs_datenschutz |
 | `local_ltqcalendar` | `local_ltqcalendar_token` | `event` | P2 | local_kalenderabo |
 | `local_ltqexam` | `local_ltqexam_quiz`, `local_ltqexam_log` | `quiz_attempts`, `course_modules` | P2 | local_pruefungsmodus |
