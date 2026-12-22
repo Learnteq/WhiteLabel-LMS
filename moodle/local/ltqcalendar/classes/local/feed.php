@@ -103,7 +103,9 @@ final class feed {
             false,
             true,
             true,
-            0
+            // True as in the export of the core: a number would be read as a category id and, as 0, would match
+            // the personal events of every person.
+            true
         );
 
         $host = preg_replace('#^https?://#', '', $CFG->wwwroot);

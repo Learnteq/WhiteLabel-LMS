@@ -67,6 +67,7 @@ final class feed_test extends calendar_testcase {
         ]);
         $this->create_event('Private note', 'user', self::NOW + 3 * DAYSECS, ['userid' => $user->id]);
         $this->create_event('Site day', 'site', self::NOW + 4 * DAYSECS);
+        $this->create_event('Area day', 'category', self::NOW + 4 * DAYSECS, ['categoryid' => $course->category]);
         $this->create_event('Foreign course event', 'course', self::NOW + 2 * DAYSECS, ['courseid' => $foreign->id]);
         $this->create_event('Foreign private note', 'user', self::NOW + 3 * DAYSECS, ['userid' => $stranger->id]);
 
@@ -90,6 +91,7 @@ final class feed_test extends calendar_testcase {
 
         $this->assertStringContainsString('SUMMARY:Private note', $calendar);
         $this->assertStringContainsString('SUMMARY:Site day', $calendar);
+        $this->assertStringContainsString('SUMMARY:Area day', $calendar);
         $this->assertStringNotContainsString('Foreign', $calendar);
     }
 
