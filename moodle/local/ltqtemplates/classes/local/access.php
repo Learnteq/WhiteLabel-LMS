@@ -220,6 +220,22 @@ final class access {
     }
 
     /**
+     * Check that the current person may change, retire or delete a template at all: a template that is released for
+     * categories belongs to the people responsible for every one of them, not only to the manager of its source
+     * course. Categories that no longer exist do not lock the template for the administration.
+     *
+     * @param \stdClass $template Template.
+     * @return void
+     * @throws \required_capability_exception If a right is missing.
+     */
+    public static function require_change(\stdClass $template): void {
+        if (has_capability(self::CAP_MANAGE, \context_system::instance())) {
+            return;
+        }
+        self::require_release(array_keys(repository::categories((int) $template->id)));
+    }
+
+    /**
      * Check a change of the category releases and of the status of a template: every added or removed category
      * needs the right to release for it, and the status published needs it for all categories of the template.
      *

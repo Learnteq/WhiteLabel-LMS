@@ -86,6 +86,7 @@ if ($data = $form->get_data()) {
         throw new moodle_exception('noversion', 'local_ltqtemplates');
     }
     $categoryids = array_map('intval', (array) ($data->categoryids ?? []));
+    access::require_change($template);
     // Releasing needs the right in every added, removed or released category (QA-T0.1.0-001).
     access::require_release_change(array_keys($releases), $categoryids, $status);
     $template->name = core_text::substr(trim($data->name), 0, 255);

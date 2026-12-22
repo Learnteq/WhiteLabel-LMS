@@ -68,6 +68,7 @@ if ($action !== '' && $id) {
     if (!access::can_manage_template($template)) {
         throw new required_capability_exception($system, access::CAP_MANAGE, 'nopermissions', '');
     }
+    access::require_change($template);
     $name = format_string($template->name, true, ['context' => $system]);
     if ($action === 'delete' && !optional_param('confirm', 0, PARAM_BOOL)) {
         echo $OUTPUT->header();
