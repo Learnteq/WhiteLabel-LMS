@@ -94,3 +94,10 @@ Keine Freigabe: Inkrement 28, kein Release. Der Branch ist nicht gemergt. Beding
 - OP-7.N28-01: zwei unabhängige Reviews.
 - OP-7.N28-02: fachliche Entscheidungen.
 - OP-7.N28-03: Nachweise von Hand.
+
+## Nachtrag 2026-12-22: zweites Review (Funktion, Testqualität, Barrierefreiheit)
+
+Statisch gegen den Code und den Moodle-Kern, ohne Ausführung; nicht jede Datei gelesen (Sprachdateien und Doku weitgehend ausgenommen).
+
+- **Hoch, behoben:** Ein Test erwartete Vorlagenversion 1, zwei Vorlagen haben 2.
+- **Niedrig, behoben:** An der Grenze für eigene Berichte blieben die Knöpfe stehen. Beides nicht nachgetestet.
