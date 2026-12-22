@@ -169,6 +169,11 @@ final class settings_areas_test extends \advanced_testcase {
      * The default is put out in words: choices by their name, boxes as yes and no, durations as time.
      */
     public function test_default_text(): void {
+        // The core takes the language of whoever is looking as default of the site language.
+        $lang = new \admin_setting_configselect('lang', 'A', 'D', 'de', ['de' => 'Deutsch', 'en' => 'English']);
+        $this->assertSame('en', settings_areas::default_value($lang));
+        $this->assertSame('English', settings_areas::default_text($lang));
+
         $this->assertSame('8', settings_areas::default_text(new \admin_setting_configtext('ltqa', 'A', 'D', 8, PARAM_INT)));
         $this->assertSame(
             get_string('areasempty', 'local_ltqconsole'),
@@ -213,6 +218,9 @@ final class settings_areas_test extends \advanced_testcase {
                 }
             }
         }
+        // PHPUnit switches every log store off, and the page of a store that is off is hidden.
+        set_config('enabled_stores', 'logstore_standard', 'tool_log');
+        \core_plugin_manager::reset_caches();
         $found = settings_areas::locate($keys);
         $this->assertSame([], array_values(array_diff($keys, array_keys($found))));
 

@@ -3,7 +3,7 @@
 - Release: `local_ltqconsole` 0.3.0 (Version 2026122308, `requires` 2025100600, `supported` [501, 503]) · Art: Inkrement 31 (Must, MVP), kein Release · Datum: 2026-12-22
 - Umfang: `moodle/local/ltqconsole` (Einstellungen nach Aufgaben, US-E14-003), Phase 7, Register offener Punkte. Der CI-Workflow ist unverändert. Das Inkrement baut auf 0.2.0 (Inkrement 30, nicht gemergt) auf.
 - Testumgebung: keine Moodle-Installation und keine Datenbank auf dem Entwicklungsrechner; die CI startet seit dem 2026-12-21 nicht (`startup_failure` ohne Jobs). Verfügbar: PHP 8.4.28 auf der Kommandozeile und der Quelltext von Moodle 5.1 und 5.3 (flache Klone).
-- Verantwortlich: Entwicklung (Runde 1). Reviews, CI-Matrix und Produktleitung stehen aus.
+- Verantwortlich: Entwicklung (Runde 1 und 2) und ein unabhängiges Review (Runde 2). Zweites Review, CI-Matrix und Produktleitung stehen aus.
 
 ## 1 Zusammenfassung
 
@@ -44,7 +44,7 @@ Geänderte bestehende Dateien (Regressionsrisiko): `settings.php`, `version.php`
 | Integration | CI-Matrix: Moodle 5.1 bis 5.3 mit PostgreSQL und MariaDB; Upgrade von 0.2.0 | nicht gelaufen | keine | CI startet nicht |
 | End-to-End | Behat neu: `settings_areas.feature` (6 Szenarien ohne JavaScript), `settings_areas_accessibility.feature` (1 Szenario mit axe) | nicht gelaufen | keine | OP-7.N31-CI |
 | Performance | keine Messung | nicht gelaufen | keine | OP-7.N31-03 |
-| Sicherheit | Durchsicht des eigenen Codes durch die Entwicklung (kein unabhängiges Review), siehe Abschnitt 2.1 | nur Durchsicht | keine | OP-7.N31-01 |
+| Sicherheit | Durchsicht durch die Entwicklung (Abschnitt 2.1) und ein unabhängiges Review ohne Ausführung | nur Durchsicht | keine | OP-7.N31-01 |
 | Statisch | `php -l`; Sprachschlüssel; JSON; Stylelint; Zeilenlänge höchstens 132 Zeichen außerhalb der Sprachdateien | grün | 0 Fehler | lokal |
 
 ### 2.1 Durchsicht Sicherheit und Datenschutz (Entwicklung, ohne Ausführung)
@@ -64,10 +64,14 @@ Nicht geprüft. Inkremente sind Vorabversionen; die Release-Tore laufen erst fü
 | Nr. | Schwere | Befund | Reparatur | Test | Stand |
 |---|---|---|---|---|---|
 | QA-CO0.3.0-001 | niedrig | Leere Mehrfachauswahl galt gegenüber einem Standard ohne angekreuzte Kästchen als geändert (gefunden beim lokalen Lauf des Vergleichs) | leere Auswahl und Standard ohne angekreuzte Kästchen sind gleich | Datensatz „nothing ticked“ in `test_is_changed`; lokal mit PHP vor der Reparatur falsch, danach richtig; in PHPUnit nicht gelaufen | behoben, Nachtest in der CI offen |
+| QA-CO0.3.0-002 | hoch | `test_basic_settings_exist_with_description_and_default` wäre sicher fehlgeschlagen: PHPUnit schaltet alle Protokollspeicher ab, die Seite des Standardprotokolls ist dann verborgen und `logstore_standard|loglifetime` fehlt (Review, am Quelltext von 5.1 und 5.3 bestätigt) | Test schaltet den Speicher vor der Prüfung ein | der Test selbst; nicht gelaufen | behoben, Nachtest in der CI offen |
+| QA-CO0.3.0-003 | niedrig | Die Standardsprache galt je nach Sprache der betrachtenden Person als geändert, weil der Kern diese Sprache als Standard nennt | fester Vergleichswert `en` | `test_default_text`; nicht gelaufen | behoben, Nachtest in der CI offen |
+| QA-CO0.3.0-004 | niedrig | README: die Zahl an der Gruppe zählt nur angezeigte geänderte Einstellungen, nicht alle | Text berichtigt | keiner (nur Doku) | behoben |
 
 ## 5 Runden
 
 - Runde 1 (2026-12-22): Entwicklung ohne Testlauf in Moodle. Ausgeführt und nicht ausgeführt: siehe Abschnitt 1.
+- Runde 2 (2026-12-22): unabhängiges Review durch Lesen von Code und Kern-Quelltext, ohne Ausführung; keine Sicherheits- oder Datenschutzbefunde, drei Befunde (QA-CO0.3.0-002 bis 004), alle behoben. Danach nur `php -l`; kein Testlauf.
 
 ## 6 Risikoakzeptanzen
 
@@ -75,7 +79,7 @@ Keine.
 
 ## 7 Freigabe
 
-Keine Freigabe: Inkrement 31, kein Release. Der Branch ist nicht gemergt. Bedingungen für den Merge: Inkrement 30 gemergt, grüner CI-Lauf (OP-7.N31-CI), zwei unabhängige Reviews mit Reparatur und Nachtest (OP-7.N31-01), fachliche Abnahme der Zuordnung (OP-7.N31-02).
+Keine Freigabe: Inkrement 31, kein Release. Der Branch ist nicht gemergt. Bedingungen für den Merge: Inkrement 30 gemergt, grüner CI-Lauf (OP-7.N31-CI), ein zweites unabhängiges Review mit Reparatur und Nachtest (OP-7.N31-01), fachliche Abnahme der Zuordnung (OP-7.N31-02).
 
 ### Nicht getestet
 
@@ -92,6 +96,6 @@ Keine Freigabe: Inkrement 31, kein Release. Der Branch ist nicht gemergt. Beding
 ### Offene Punkte
 
 - OP-7.N31-CI: CI-Lauf für `local_ltqconsole` 0.3.0.
-- OP-7.N31-01: zwei unabhängige Reviews.
+- OP-7.N31-01: zweites unabhängiges Review.
 - OP-7.N31-02: fachliche Entscheidungen, insbesondere die Zuordnung der Einstellungen und das Fehlen der Eingabefelder.
 - OP-7.N31-03: Nachweise von Hand.

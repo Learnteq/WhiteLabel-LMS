@@ -44,6 +44,9 @@ final class settings_areas {
     /** @var int Longest text of a default value in characters. */
     private const MAX_DEFAULT = 80;
 
+    /** @var string Default language of the core. Its settings page names the language of whoever is looking instead. */
+    private const DEFAULT_LANGUAGE = 'en';
+
     /** @var array|null Definition of the areas, read once per request. */
     private static ?array $definition = null;
 
@@ -161,13 +164,28 @@ final class settings_areas {
     }
 
     /**
+     * The default a setting is compared with.
+     *
+     * The default of the site language is fixed, so that the mark is the same for everybody.
+     *
+     * @param object $setting Setting of the administration tree.
+     * @return mixed
+     */
+    public static function default_value(object $setting) {
+        if ($setting->name === 'lang' && (string) ($setting->plugin ?? '') === '') {
+            return self::DEFAULT_LANGUAGE;
+        }
+        return $setting->get_defaultsetting();
+    }
+
+    /**
      * The default of a setting in words.
      *
      * @param object $setting Setting of the administration tree.
      * @return string Plain text.
      */
     public static function default_text(object $setting): string {
-        $default = $setting->get_defaultsetting();
+        $default = self::default_value($setting);
         if ($default === null) {
             return get_string('areasnodefault', 'local_ltqconsole');
         }
@@ -276,7 +294,7 @@ final class settings_areas {
         $changed = [];
         foreach ($found as $key => $item) {
             try {
-                $changed[$key] = self::is_changed($item['setting']->get_setting(), $item['setting']->get_defaultsetting());
+                $changed[$key] = self::is_changed($item['setting']->get_setting(), self::default_value($item['setting']));
             } catch (\Throwable $e) {
                 // A setting that cannot be read is not marked; the page of the core reports the problem.
                 $changed[$key] = false;
