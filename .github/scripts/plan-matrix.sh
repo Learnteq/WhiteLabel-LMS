@@ -73,13 +73,14 @@ fi
 
 scope=all
 changed=" "
+matrixonly=""
 if [[ $EVENT == pull_request || $EVENT == merge_group || ( $EVENT == push && $REF != refs/tags/* ) ]]; then
   if files=$(changed_files); then
     scope=changed
     while IFS= read -r file; do
       [[ -z $file ]] && continue
       case $file in
-        "$MATRIX_FILE") ;;
+        "$MATRIX_FILE") matrixonly=1 ;;
         .github/*) scope=all; break ;;
         moodle/*)
           hit=""
@@ -93,6 +94,8 @@ if [[ $EVENT == pull_request || $EVENT == merge_group || ( $EVENT == push && $RE
           fi ;;
       esac
     done <<<"$files"
+    # A change of the matrix alone, for example of a PHP version, would otherwise test nothing.
+    if [[ -n $matrixonly && $changed == " " ]]; then scope=all; fi
   fi
 fi
 
