@@ -187,7 +187,9 @@ final class terminology_test extends terms_testcase {
         $new = terminology::new_strings();
         $this->assertCount(1, $new);
         $this->assertSame(['lang' => 'en', 'component' => 'core', 'stringid' => $late], array_slice($new[0], 0, 3));
-        $this->assertSame(get_string($late), $new[0]['text']);
+        // Not get_string(): the string may be deprecated in the core, which would raise a debugging message.
+        $english = get_string_manager()->load_component_strings('core', 'en', true, true);
+        $this->assertSame($english[$late], $new[0]['text']);
         // The customisations survive, whatever the update brought (AK2).
         $this->assertSame('My trainings', get_string('mycourses'));
 
@@ -229,5 +231,45 @@ final class terminology_test extends terms_testcase {
 
         terminology::remove();
         $this->assertNull($DB->get_field('tool_customlang', 'local', ['id' => $id]));
+    }
+
+    /**
+     * An edit in the working copy of the core that is not saved to the language pack yet is not overwritten.
+     */
+    public function test_unsaved_edit_in_the_working_copy_stays(): void {
+        global $DB;
+        $componentid = $DB->insert_record('tool_customlang_components', ['name' => 'core', 'version' => '1']);
+        $id = $DB->insert_record('tool_customlang', [
+            'lang' => 'en',
+            'componentid' => $componentid,
+            'stringid' => 'course',
+            'original' => 'Course',
+            'master' => 'Course',
+            'local' => 'Seminar',
+            'modified' => 1,
+            'timemodified' => self::NOW - 10,
+        ]);
+
+        terminology::apply('corporate');
+        $this->assertSame('Seminar', $DB->get_field('tool_customlang', 'local', ['id' => $id]));
+
+        terminology::remove();
+        $this->assertSame('Seminar', $DB->get_field('tool_customlang', 'local', ['id' => $id]));
+    }
+
+    /**
+     * The index of the table fits the limit of the core for composed indexes (999 bytes, three per character).
+     */
+    public function test_index_fits_the_limit_of_the_core(): void {
+        global $CFG, $DB;
+        // The database manager loads the XMLDB classes.
+        $this->assertTrue($DB->get_manager()->table_exists(terminology::TABLE));
+        $file = new \xmldb_file($CFG->dirroot . '/local/ltqterms/db/install.xml');
+        $this->assertTrue($file->loadXMLStructure());
+        $table = $file->getStructure()->getTable(terminology::TABLE);
+        $this->assertNotEmpty($table->getIndexes());
+        foreach ($table->getIndexes() as $index) {
+            $this->assertNull($index->validateDefinition($table), $index->getName());
+        }
     }
 }

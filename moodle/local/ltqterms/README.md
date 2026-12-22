@@ -39,7 +39,7 @@ Der Satz „Corporate“ ersetzt in dieser Version acht zentrale Zeichenketten d
 
 | Tabelle | Inhalt |
 |---|---|
-| `local_ltqterms_owned` | Sprache, Komponente, Zeichenkette, Hash des geschriebenen Textes, Zeitpunkt; eindeutig je Sprache, Komponente und Zeichenkette. Keine personenbezogenen Daten |
+| `local_ltqterms_owned` | Sprache, Komponente, Zeichenkette, Hash des geschriebenen Textes, Zeitpunkt. Keine personenbezogenen Daten |
 
 Abweichung vom Datenmodell (Phase 5, 07 Abschnitt 4.10): zusätzliche Spalte `texthash`, damit das Entfernen nachträgliche Änderungen erkennt. Die Tabelle `local_ltqterms_mail` kommt mit den E-Mail-Vorlagen.
 

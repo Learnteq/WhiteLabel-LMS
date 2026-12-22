@@ -195,8 +195,10 @@ final class terminology {
         $now = compat::now();
         foreach ($texts as $stringid => $text) {
             $conditions = ['lang' => $lang, 'componentid' => $componentid, 'stringid' => $stringid];
-            if ($id = $DB->get_field('tool_customlang', 'id', $conditions)) {
-                $DB->update_record('tool_customlang', (object) ['id' => $id, 'local' => $text, 'timecustomized' => $now]);
+            $row = $DB->get_record('tool_customlang', $conditions, 'id, modified');
+            // An edit that is not saved to the language pack yet belongs to the person who made it.
+            if ($row && empty($row->modified)) {
+                $DB->update_record('tool_customlang', (object) ['id' => $row->id, 'local' => $text, 'timecustomized' => $now]);
             }
         }
     }

@@ -11,6 +11,6 @@ Feature: Accessibility of the terminology page
     When I press "Activate set: Corporate"
     Then I should see "8 texts replaced"
     And the "local-ltqterms" "region" should meet accessibility standards
-    And I change the viewport size to "320x800"
+    And I change viewport size to "320x800"
     And the "local-ltqterms" "region" should meet accessibility standards
-    And I change the viewport size to "large"
+    And I change viewport size to "large"
