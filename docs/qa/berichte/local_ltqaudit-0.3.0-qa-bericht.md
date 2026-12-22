@@ -101,3 +101,9 @@ Statisch gegen den Code und den Moodle-Kern, ohne Ausführung; nicht jede Datei 
 
 - **Mittel, behoben:** Rollenänderungen in einem Kurs sahen aus wie systemweite; der Kontext steht jetzt dabei (US-E25-003).
 - **Niedrig, behoben:** Leerer alter Wert bei entfernten Rechten. Beides nicht nachgetestet. Für 0.2.0 (Prüferzugänge) kein Befund.
+
+## Nachtrag 2026-12-23: Gegenprüfung der Reparaturen
+
+Statisch, ohne Ausführung.
+
+- **Mittel, behoben:** Ein neuer Test hätte wegen des zufälligen Kurznamens des Testkurses nie bestanden. PHPUnit nicht gelaufen.
