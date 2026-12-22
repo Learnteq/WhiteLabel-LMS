@@ -25,7 +25,7 @@ namespace local_ltqplatform\event;
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class limit_reached extends \core\event\base {
+class limit_reached extends \core\event\base implements \local_ltqconsole\event\documented {
     /**
      * Create the event.
      *
@@ -103,5 +103,34 @@ class limit_reached extends \core\event\base {
      */
     public static function get_other_mapping() {
         return false;
+    }
+
+    /**
+     * JSON Schema of other (ADR-0024 decision 4).
+     *
+     * @return array
+     */
+    public static function get_other_schema(): array {
+        return [
+            '$schema' => 'https://json-schema.org/draft/2020-12/schema',
+            'type' => 'object',
+            'required' => ['limitkey', 'level', 'value', 'limitvalue'],
+            'properties' => [
+                'limitkey' => ['type' => 'string', 'maxLength' => 32],
+                'level' => ['type' => 'integer'],
+                'value' => ['type' => 'integer'],
+                'limitvalue' => ['type' => 'integer'],
+            ],
+            'additionalProperties' => false,
+        ];
+    }
+
+    /**
+     * Catalogue information.
+     *
+     * @return array
+     */
+    public static function get_catalog_info(): array {
+        return ['personaldata' => false, 'auditcategory' => '', 'since' => '0.1.0'];
     }
 }
