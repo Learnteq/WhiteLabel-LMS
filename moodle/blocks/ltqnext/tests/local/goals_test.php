@@ -161,6 +161,8 @@ final class goals_test extends next_testcase {
      * Privacy export, deletion and uninstallation include the preferences per course, and only those of the block.
      */
     public function test_privacy_and_delete(): void {
+        global $DB;
+        writer::reset();
         $user = $this->getDataGenerator()->create_user();
         $other = $this->getDataGenerator()->create_user();
         foreach ([$user, $other] as $person) {
@@ -174,6 +176,7 @@ final class goals_test extends next_testcase {
         $exported = writer::with_context(\context_system::instance())->get_user_preferences('block_ltqnext');
         $this->assertEquals(50, $exported->{goals::MILESTONE . '5'}->value);
         $this->assertObjectHasProperty(goals::TARGET . '5', $exported);
+        writer::reset();
 
         preferences::delete_for_user((int) $user->id);
         $this->assertSame([], preferences::get_stored((int) $user->id));
@@ -181,6 +184,7 @@ final class goals_test extends next_testcase {
 
         preferences::delete_all();
         $this->assertSame([], preferences::get_stored((int) $other->id));
-        $this->assertSame('1', get_user_preferences('blockxltqnext_target_5', null, $other->id));
+        // The underscores of the prefixes are escaped: the look-alike preferences of both persons stay in the database.
+        $this->assertSame(2, $DB->count_records('user_preferences', ['name' => 'blockxltqnext_target_5']));
     }
 }

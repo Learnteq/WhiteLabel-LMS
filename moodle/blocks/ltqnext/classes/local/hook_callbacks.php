@@ -60,7 +60,11 @@ final class hook_callbacks {
             return;
         }
         try {
-            if (!compat::feature_enabled(self::FEATURE, \context_course::instance($course->id))) {
+            $context = \context_course::instance($course->id);
+            if (
+                !has_capability('moodle/course:isincompletionreports', $context)
+                || !compat::feature_enabled(self::FEATURE, $context)
+            ) {
                 return;
             }
             $summary = store::course($course)['courses'][(int) $course->id] ?? null;
