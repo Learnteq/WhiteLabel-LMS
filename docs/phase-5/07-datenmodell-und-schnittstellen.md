@@ -448,6 +448,7 @@ erDiagram
     char name
     text description
     int descriptionformat
+    text previewalt "Alternativtext des Vorschaubilds"
     char status "draft, published, retired"
     int currentversion
     int sourcecourseid FK "leer nach Löschung des Quellkurses"
@@ -462,13 +463,15 @@ erDiagram
     text changelog
     char moodlerelease "Kernversion beim Erzeugen"
     char sha256 "Prüfsumme der MBZ-Datei"
+    int sectioncount
+    int activitycount
     int userid FK
     int timecreated
   }
   local_ltqtemplates_cat {
     int id PK
     int tplid FK
-    int categoryid FK
+    int categoryid FK "0 = alle Kategorien"
     int includesub
   }
   local_ltqtemplates_use {
@@ -486,6 +489,7 @@ erDiagram
 
 - Jede Version ist eine unveränderliche MBZ-Datei im Dateibereich `local_ltqtemplates/version` (`itemid = ver.id`); Vorschaubild im Bereich `preview`. Eine neue Version ändert erzeugte Kurse nicht (US-E05-002 AK2).
 - Eindeutig `ver (tplid, version)` und `cat (tplid, categoryid)`. Ist `local_ltqcontent` installiert, setzt die Kurserzeugung die Herkunft `template` mit Verweis auf `uuid` und Version (ADR-0005).
+- Stand `local_ltqtemplates` 0.1.0 (OP-7.T04): Die Kurserzeugung ist synchron, `get_job_status` arbeitet mit der Kurs-ID; das Löschen einer Vorlage hat kein eigenes Ereignis; die Einstellung `keepversions` (Standard 10, 0 bewahrt alle) entfernt die Sicherungsdateien älterer Versionen.
 
 ### 4.8 Berichte, Export und Plattform
 
@@ -592,6 +596,7 @@ erDiagram
     char provenancemethod "Freitext, kein Personenbezug"
     char reviewerrole "Rolle, keine Person"
     int timereviewed
+    int usermodified FK "letzte ändernde Person"
     int timecreated
     int timemodified
   }
@@ -601,14 +606,17 @@ erDiagram
     char name
     text fields "JSON-Liste erlaubter Felder"
     int isdefault
+    int usermodified FK
+    int timecreated
     int timemodified
   }
   local_ltqcontent_profmap {
     int id PK
     int profileid FK
-    char subjecttype "service, component"
-    int subjectid "external_services.id"
+    char subjecttype "service, component, user"
+    int subjectid "external_services.id oder user.id"
     char subjectname "Komponentenname"
+    int timecreated
   }
   local_ltqxapi_pseudonym {
     int id PK
@@ -751,7 +759,7 @@ Jede Zeile wird im Privacy Provider der Komponente mit `add_database_table()` de
 | `local_ltqaudit_retention` | `usermodified` | Fristverwaltung | P2 | ja | 0 setzen | solange gültig |
 | `local_ltqaudit_purge` | keine | Löschprotokoll | P0 | nein | entfällt | 3 Jahre |
 | `local_ltqtemplates_tpl` | `usermodified` | Verantwortung für Vorlagen | P2 | ja | 0 setzen | solange Vorlage besteht |
-| `local_ltqtemplates_ver` | `userid` | Urheber der Version | P2 | ja | Pseudonym | solange Version besteht |
+| `local_ltqtemplates_ver` | `userid` | Urheber der Version | P2 | ja | 0 setzen | solange Version besteht |
 | `local_ltqtemplates_cat` | keine | Freigabe für Kategorien | P0 | nein | entfällt | wie Vorlage |
 | `local_ltqtemplates_use` | `userid` | Herkunft eines Kurses | P2 | ja | 0 setzen | solange Kurs besteht |
 | `local_ltqreports_origin` | keine | Vorlagenbezug | P0 | nein | entfällt | wie Bericht |
@@ -760,8 +768,8 @@ Jede Zeile wird im Privacy Provider der Komponente mit `add_database_table()` de
 | `tool_ltqexport_item` | keine | Exportfortschritt | P0 | nein | mit Auftrag | wie Auftrag |
 | `local_ltqplatform_examres` | `userid` | Prüfungsanmeldung | P2 | ja | 0 setzen | 90 Tage nach Termin |
 | `local_ltqplatform_limit` | keine | Limitwarnungen | P0 | nein | entfällt | 1 Jahr |
-| `local_ltqcontent_meta` | keine (`reviewerrole` ist eine Rolle) | Metadaten und Herkunft | P0 | nein | entfällt | solange Objekt besteht |
-| `local_ltqcontent_profile`, `local_ltqcontent_profmap` | keine | Feldprofile | P0 | nein | entfällt | solange gültig |
+| `local_ltqcontent_meta` | `usermodified` (`reviewerrole` ist eine Rolle) | Metadaten und Herkunft | P1 | ja | 0 setzen | solange Objekt besteht |
+| `local_ltqcontent_profile`, `local_ltqcontent_profmap` | `usermodified`; `subjectid` beim Typ `user` | Feldprofile und ihre Zuordnung an Dienstnutzer | P1 | ja | `usermodified` auf 0; Zuordnung bleibt, bis das Konto gelöscht wird | solange gültig |
 | `local_ltqxapi_pseudonym` | `userid`, `pseudonym` | Zuordnung für xAPI (US-E28-007 AK2) | P2, P4 | ja | Zeile löschen | bis Kontolöschung |
 | `local_ltqxapi_lrs` | `confirmedby` | Nachweis Standort und AVV | P5 | ja | Pseudonym | 3 Jahre |
 | `local_ltqcalendar_token` | `userid`, `tokenhash`, `timelastused` | Kalender-Abo | P2 | ja (ohne Token) | Zeile löschen | bis Rücksetzung oder Kontolöschung |
