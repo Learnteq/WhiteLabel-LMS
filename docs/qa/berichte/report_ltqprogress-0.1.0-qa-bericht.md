@@ -86,3 +86,9 @@ Keine Freigabe: Inkrement 23, kein Release. Der Branch ist nicht gemergt. Beding
 - OP-7.N23-02: CI startet nicht (`startup_failure`).
 - OP-7.N23-03: fachliche Entscheidungen (Grenze der Inaktivität, Mitbestimmung, Feature-Schlüssel je Kurs).
 - OP-7.N23-04: Leistung, Nachweise von Hand, Grenzen der Berechnung.
+
+## Nachtrag 2026-12-22: zweites Review (Funktion, Testqualität, Barrierefreiheit)
+
+Statisch gegen den Code und den Moodle-Kern, ohne Ausführung; nicht jede Datei gelesen (Sprachdateien und Doku weitgehend ausgenommen).
+
+- **Hoch, behoben:** Das Behat-Szenario zum Zugriff durch Teilnehmende konnte nicht bestehen (Ausnahmeseite bricht den Schritt ab) und ist entfernt; PHPUnit deckt den Fall ab. Nicht nachgetestet.
