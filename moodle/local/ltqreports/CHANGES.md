@@ -1,0 +1,13 @@
+# Änderungen local_ltqreports
+
+## 0.1.0 (unveröffentlicht)
+
+Erste Vorabversion (Version 2026122305, MATURITY_ALPHA), Inkrement 28 der Phase 7. Nur die Teilfunktion Berichtsvorlagen (US-E10-001).
+
+- Acht Vorlagen als JSON-Dateien: Kursabschluss je Kurs, Abschlussquote je Kurs, Abschluss je Kategorie, inaktive Teilnehmende 30 Tage, Einschreibungen je Zeitraum, Einschreibungen je Kurs, letzter Kurszugriff, eingeschrieben und nie im Kurs.
+- Eine Vorlage erstellt einen gewöhnlichen eigenen Bericht des Report Builders; nur Datenquellen des Kerns, keine Änderung am Kern.
+- Knopf „Berichtsvorlagen“ im Kopf der Seite „Eigene Berichte“ und Eintrag in der Website-Administration.
+- Kein eigenes Recht: es gelten `moodle/reportbuilder:edit` und `moodle/reportbuilder:editall`.
+- Tabelle `local_ltqreports_origin` (Herkunft je Bericht), aufgeräumt beim Löschen eines Berichts.
+- Feature-Schlüssel `local_ltqreports` (harte Abhängigkeit `local_ltqconsole`), Privacy Provider `null_provider`.
+- Tests: PHPUnit, Behat und Barrierefreiheit mit axe geschrieben; CI-Matrix mit sechs Einträgen. Bisher nicht ausgeführt (siehe QA-Bericht).

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/ltqreports/db" VERSION="20261222" COMMENT="XMLDB file for local_ltqreports"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="local_ltqreports_origin" COMMENT="Template a custom report of the core was created from">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="reportid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Report in reportbuilder_report"/>
+        <FIELD NAME="templatekey" TYPE="char" LENGTH="50" NOTNULL="true" SEQUENCE="false" COMMENT="Key of the template"/>
+        <FIELD NAME="templateversion" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="Version of the template at creation"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="reportid" TYPE="unique" FIELDS="reportid"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="templatekey" UNIQUE="false" FIELDS="templatekey"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

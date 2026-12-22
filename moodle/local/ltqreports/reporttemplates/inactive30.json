@@ -1,0 +1,16 @@
+{
+    "version": 1,
+    "order": 40,
+    "source": "core_user\\reportbuilder\\datasource\\users",
+    "columns": [
+        {"id": "user:fullnamewithlink"},
+        {"id": "user:email"},
+        {"id": "user:lastaccess", "sort": "asc"}
+    ],
+    "conditions": ["user:lastaccess", "user:suspended"],
+    "conditionvalues": {
+        "user:lastaccess_operator": 9, "user:lastaccess_value": 30, "user:lastaccess_unit": 1,
+        "user:suspended_operator": 2
+    },
+    "filters": ["user:fullname", "user:lastaccess"]
+}

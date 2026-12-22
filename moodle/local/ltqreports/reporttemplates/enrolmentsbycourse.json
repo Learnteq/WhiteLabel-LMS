@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "order": 60,
+    "source": "core_course\\reportbuilder\\datasource\\participants",
+    "columns": [
+        {"id": "course:fullname", "sort": "asc"},
+        {"id": "user:username", "aggregation": "count", "heading": "heading_enrolments"}
+    ],
+    "conditions": ["enrolment:timecreated"],
+    "conditionvalues": {
+        "enrolment:timecreated_operator": 4, "enrolment:timecreated_value": 30, "enrolment:timecreated_unit": 1
+    },
+    "filters": ["enrolment:timecreated"]
+}
