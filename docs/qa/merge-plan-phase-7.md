@@ -82,3 +82,4 @@ local/ltqreports|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
 Nicht geprüft: PHPUnit, Behat, Barrierefreiheit, phpcs, Mustache-Lint, Grunt, Doku-Prüfung (`check_all.py`, lokal kein Python).
 
 PR 53 baut auf PR 29 auf und kommt zuletzt, danach `php .github/scripts/check-signatures.php --update`. PR 54 baut auf `main` auf.
+PR 55 baut auf PR 29 auf.
