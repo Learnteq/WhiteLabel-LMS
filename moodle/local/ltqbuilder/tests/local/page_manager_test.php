@@ -41,6 +41,7 @@ require_once(__DIR__ . '/../fixtures/builder_setup.php');
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_ltqbuilder\event\page_created::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_ltqbuilder\event\revision_created::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_ltqbuilder\event\page_published::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_ltqbuilder\event\page_unpublished::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_ltqbuilder\event\revision_restored::class)]
 final class page_manager_test extends \advanced_testcase {
     use builder_setup;

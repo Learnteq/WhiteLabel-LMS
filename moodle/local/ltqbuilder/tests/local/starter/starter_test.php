@@ -41,6 +41,7 @@ require_once(__DIR__ . '/../../fixtures/builder_setup.php');
 #[\PHPUnit\Framework\Attributes\CoversClass(package_media::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(sample::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(installer::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_ltqbuilder\event\starter_installed::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_ltqbuilder\local\render\page_html::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_ltqbuilder\local\page_manager::class)]
 final class starter_test extends \advanced_testcase {
@@ -222,7 +223,7 @@ final class starter_test extends \advanced_testcase {
         $sink->close();
         $this->assertCount(1, $events);
         $this->assertSame((int) $starter->get('id'), (int) $events[0]->objectid);
-        $this->assertSame(['starterkey' => 'ss01_university', 'version' => $package->get_version()], $events[0]->other);
+        $this->assertSame(['starterkey' => $package->get_key(), 'version' => $package->get_version()], $events[0]->other);
         $this->assertLessThan(60, installer::seconds($starter));
         $this->assertSame($starter->get('id'), installer::installed()->get('id'));
         $this->assertSame($courses + 2, $DB->count_records('course'));

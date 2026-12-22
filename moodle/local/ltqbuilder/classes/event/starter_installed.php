@@ -119,7 +119,7 @@ class starter_installed extends \core\event\base {
             'required' => self::REQUIRED,
             'properties' => [
                 'starterkey' => ['type' => 'string', 'maxLength' => 100],
-                'version' => ['type' => 'string', 'maxLength' => 40],
+                'version' => ['type' => 'string', 'maxLength' => 20],
             ],
             'additionalProperties' => false,
         ];

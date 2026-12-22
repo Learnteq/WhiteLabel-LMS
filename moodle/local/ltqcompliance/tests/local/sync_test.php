@@ -104,7 +104,15 @@ final class sync_test extends compliance_testcase {
 
         $DB->set_field('user', 'department', 'Sales', ['id' => $user->id]);
         $this->set_time(self::START + DAYSECS);
+        $sink = $this->redirectEvents();
         $stats = sync::sync_all();
+        $withdrawn = array_values(array_filter(
+            $sink->get_events(),
+            fn($e) => $e instanceof \local_ltqcompliance\event\assignment_withdrawn
+        ));
+        $sink->close();
+        $this->assertCount(1, $withdrawn);
+        $this->assertSame((int) $user->id, (int) $withdrawn[0]->relateduserid);
         $this->assertSame(1, $stats['withdrawn']);
         $asg = $DB->get_record(assignment::TABLE, ['userid' => $user->id]);
         $this->assertSame(assignment::WITHDRAWN, $asg->status);

@@ -62,12 +62,12 @@ class assignment_completed extends assignment_base implements \local_ltqconsole\
         return [
             '$schema' => 'https://json-schema.org/draft/2020-12/schema',
             'type' => 'object',
-            'required' => ['ruleidnumber', 'cycle', 'timecompleted', 'timeexpires'],
+            'required' => ['ruleidnumber', 'cycle', 'timecompleted'],
             'properties' => [
                 'ruleidnumber' => ['type' => 'string', 'maxLength' => 100],
-                'cycle' => ['type' => 'integer'],
+                'cycle' => ['type' => 'integer', 'minimum' => 1],
                 'timecompleted' => ['type' => 'integer'],
-                'timeexpires' => ['type' => 'integer'],
+                'timeexpires' => ['type' => ['integer', 'null']],
             ],
             'additionalProperties' => false,
         ];
