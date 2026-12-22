@@ -175,6 +175,12 @@ jobs:
           - { plugin: local/ltqteamview, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
           - { plugin: local/ltqteamview, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "theme/ltq local/ltqconsole local/ltqcompliance" }
           - { plugin: local/ltqteamview, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole" }
+          - { plugin: ../devkit/local/ltqexample, moodle-branch: MOODLE_501_STABLE, php: "8.2", database: pgsql, extra: "local/ltqconsole theme/ltq local/ltqbuilder local/ltqcontent local/ltqa11y blocks/ltqgrading admin/tool/ltqmetrics admin/tool/ltqpresets" }
+          - { plugin: ../devkit/local/ltqexample, moodle-branch: MOODLE_501_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole theme/ltq local/ltqbuilder local/ltqcontent local/ltqa11y blocks/ltqgrading admin/tool/ltqmetrics admin/tool/ltqpresets" }
+          - { plugin: ../devkit/local/ltqexample, moodle-branch: MOODLE_502_STABLE, php: "8.3", database: pgsql, extra: "local/ltqconsole theme/ltq local/ltqbuilder local/ltqcontent local/ltqa11y blocks/ltqgrading admin/tool/ltqmetrics admin/tool/ltqpresets" }
+          - { plugin: ../devkit/local/ltqexample, moodle-branch: MOODLE_502_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole theme/ltq local/ltqbuilder local/ltqcontent local/ltqa11y blocks/ltqgrading admin/tool/ltqmetrics admin/tool/ltqpresets" }
+          - { plugin: ../devkit/local/ltqexample, moodle-branch: MOODLE_503_STABLE, php: "8.3", database: pgsql, extra: "local/ltqconsole theme/ltq local/ltqbuilder local/ltqcontent local/ltqa11y blocks/ltqgrading admin/tool/ltqmetrics admin/tool/ltqpresets" }
+          - { plugin: ../devkit/local/ltqexample, moodle-branch: MOODLE_503_STABLE, php: "8.4", database: mariadb, extra: "local/ltqconsole theme/ltq local/ltqbuilder local/ltqcontent local/ltqa11y blocks/ltqgrading admin/tool/ltqmetrics admin/tool/ltqpresets" }
     name: ${{ matrix.plugin }} | ${{ matrix.moodle-branch }} | PHP ${{ matrix.php }} | ${{ matrix.database }}
     steps:
       - name: Quelltext auschecken
@@ -320,3 +326,5 @@ jobs:
           python-version: "3.12"
       - name: Dokumentation prüfen
         run: python3 -I docs/tools/check_all.py
+      - name: Erweiterungspunkte prüfen (Vertrag ohne Moodle)
+        run: php docs/tools/check_extension_points.php
