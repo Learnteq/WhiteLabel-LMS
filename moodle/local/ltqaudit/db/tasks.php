@@ -35,6 +35,15 @@ $tasks = [
         'dayofweek' => '*',
     ],
     [
+        'classname' => \local_ltqaudit\task\detect_plugin_changes::class,
+        'blocking' => 0,
+        'minute' => '*/15',
+        'hour' => '*',
+        'day' => '*',
+        'month' => '*',
+        'dayofweek' => '*',
+    ],
+    [
         'classname' => \local_ltqaudit\task\expire_auditor_grants::class,
         'blocking' => 0,
         'minute' => '*/15',

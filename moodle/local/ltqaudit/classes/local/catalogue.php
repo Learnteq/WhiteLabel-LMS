@@ -72,6 +72,15 @@ final class catalogue {
     /** @var string Own record: read access of an auditor ended (expired, revoked, replaced or removed). */
     public const AUDITOR_ENDED = 'local_ltqaudit:auditor_ended';
 
+    /** @var string Name of the own record written when a plugin was found that was not installed before. */
+    public const PLUGIN_INSTALLED = 'local_ltqaudit:plugin_installed';
+
+    /** @var string Name of the own record written when the version of a plugin or of the core has changed. */
+    public const PLUGIN_UPDATED = 'local_ltqaudit:plugin_updated';
+
+    /** @var string Name of the own record written when a plugin is no longer installed. */
+    public const PLUGIN_REMOVED = 'local_ltqaudit:plugin_removed';
+
     /** @var string Name of the own record written before the uninstallation deletes the security log. */
     public const LOG_UNINSTALLED = 'local_ltqaudit:log_uninstalled';
 

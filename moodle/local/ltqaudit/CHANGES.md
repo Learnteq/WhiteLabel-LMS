@@ -1,5 +1,16 @@
 # Änderungen local_ltqaudit
 
+## 0.3.0 (unveröffentlicht)
+
+Version 2026122306, Inkrement 29 der Phase 7: Änderungsprotokoll der Konfiguration (US-E25-003). Baut auf 0.2.0 auf.
+
+- Seite „Änderungsprotokoll der Konfiguration“: Einstellungen, Feature-Flags, Rollen und Rechte sowie Plugins mit Zeitpunkt, Person, altem und neuem Wert, Filter nach Art.
+- Werte von Einstellungen kommen beim Anzeigen aus dem Konfigurationslog des Kerns; das Sicherheitsprotokoll speichert weiter keine Werte.
+- Einstellungen, deren Name nach Passwort, Schlüssel oder Token aussieht, zeigen nur „geändert“.
+- Neue Einträge `plugin_installed`, `plugin_updated`, `plugin_removed` über einen Vergleich der Versionen (geplante Aufgabe `detect_plugin_changes` alle 15 Minuten und beim Öffnen der Seite), ohne Person.
+- `seclog::where()` kennt den Filter `eventnames`. Upgrade-Schritt ohne Schemaänderung.
+- Tests: PHPUnit (`changelog_test`) und Behat (`changes.feature`, `changes_accessibility.feature`) geschrieben. Bisher nicht ausgeführt (siehe QA-Bericht).
+
 ## 0.2.0 (unveröffentlicht)
 
 Version 2026122304, Inkrement 27 der Phase 7: Prüferrolle mit befristetem Lesezugriff (US-E25-001).

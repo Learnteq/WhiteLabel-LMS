@@ -220,6 +220,11 @@ final class seclog {
             $where[] = 'timecreated <= :timeto';
             $params['timeto'] = (int) $filters['timeto'];
         }
+        if (!empty($filters['eventnames']) && is_array($filters['eventnames'])) {
+            [$insql, $inparams] = $DB->get_in_or_equal(array_values($filters['eventnames']), SQL_PARAMS_NAMED, 'event');
+            $where[] = 'eventname ' . $insql;
+            $params += $inparams;
+        }
         if (!empty($filters['sinceid'])) {
             $where[] = 'id > :sinceid';
             $params['sinceid'] = (int) $filters['sinceid'];

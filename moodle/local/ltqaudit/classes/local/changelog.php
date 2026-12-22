@@ -413,16 +413,16 @@ final class changelog {
      * @param string $crud c, u or d.
      * @param string $plugin Component.
      * @param int|null $oldversion Version before, null when the plugin was not installed.
-     * @param int|null $newversion Version after, null when the plugin was removed.
+     * @param int|null $new Version after, null when the plugin was removed.
      * @return int 1 when the entry was stored, otherwise 0.
      */
-    private static function record_plugin(string $eventname, string $crud, string $plugin, ?int $oldversion, ?int $newversion): int {
+    private static function record_plugin(string $eventname, string $crud, string $plugin, ?int $oldversion, ?int $new): int {
         $entry = seclog::add($eventname, catalogue::CONFIG, 0, 0, (int) \context_system::instance()->id, [
             'crud' => $crud,
             'objecttable' => 'config_plugins',
             'objectid' => null,
             'courseid' => 0,
-            'other' => ['plugin' => $plugin, 'oldversion' => $oldversion, 'newversion' => $newversion],
+            'other' => ['plugin' => $plugin, 'oldversion' => $oldversion, 'newversion' => $new],
         ]);
         return $entry === null ? 0 : 1;
     }

@@ -20,6 +20,7 @@ Quellen: Story und Akzeptanzkriterien `docs/phase-1/stories-E16-E29-betrieb.md` 
 | Website-Administration > Berichte > Sicherheitsprotokoll (`index.php`, Filter und CSV-Export) | `local/ltqaudit:viewsecuritylog` (RISK_PERSONAL, keinem Archetyp zugewiesen; Website-Admins haben es immer) |
 | Website-Administration > Plugins > Lokale Plugins > Audit-Zentrale (Weiterleitung, Aufbewahrung) | Website-Konfiguration |
 | Web Service `local_ltqaudit_get_security_log` (lesend, AJAX) | `local/ltqaudit:viewsecuritylog` im Systemkontext |
+| Website-Administration > Berichte > Änderungsprotokoll der Konfiguration (`changes.php`, ab 0.3.0) | `local/ltqaudit:viewsecuritylog` |
 | Website-Administration > Berichte > Prüferinnen und Prüfer des Sicherheitsprotokolls (`auditors.php`, ab 0.2.0) | `local/ltqaudit:manageauditors` (RISK_PERSONAL, RISK_CONFIG, keinem Archetyp zugewiesen) |
 
 ## Erfasste Ereignisse
@@ -57,6 +58,17 @@ Filter nach Kategorie, Konto (Anmeldename, eindeutige E-Mail-Adresse oder ID, `i
 - Maßgeblich für das Ende eines Zugriffs ist der eigene Eintrag `auditor_ended` (Akteur 0 bei Ablauf). Im Eintrag `role_unassigned` des Kerns steht als Akteur, wer die Anfrage ausgelöst hat: bei Ablauf über die geplante Aufgabe das Konto des Cron, bei Ablauf durch den eigenen Aufruf die Prüferin selbst.
 - Protokoll (AK3): Erteilung und Ende stehen als eigene Einträge `local_ltqaudit:auditor_granted` und `local_ltqaudit:auditor_ended` in der Kategorie Rollen, zusätzlich zu den Ereignissen `role_assigned` und `role_unassigned` des Kerns. Jede Ansicht des Sicherheitsprotokolls durch eine Person mit aktiver Erteilung steht als `local_ltqaudit:log_viewed` in der Kategorie Exporte, mit Zahlen und der Art der Filter, ohne Filterwerte; Downloads und Abrufe über den Web Service werden wie bisher für alle Personen festgehalten.
 - Keine andere Rolle darf die Prüferrolle zuweisen. Website-Admins können sie trotzdem von Hand zuweisen oder das Recht `local/ltqaudit:viewsecuritylog` einer anderen Rolle geben; beides hat dann keine Frist, ist eine bewusste Entscheidung der Instanz-Admin und steht im Sicherheitsprotokoll (OP-7.N27-02).
+
+## Änderungsprotokoll der Konfiguration (US-E25-003, ab 0.3.0)
+
+- Seite „Änderungsprotokoll der Konfiguration“ unter Website-Administration > Berichte (`changes.php`), Recht `local/ltqaudit:viewsecuritylog`. Sie ist eine Sicht auf das Sicherheitsprotokoll: je Änderung Zeitpunkt, Art, Einstellung, alter Wert, neuer Wert und Person (AK1). Der Filter „Art“ trennt Einstellungen, Feature-Flags, Rollen und Rechte sowie Plugins (AK2).
+- **Einstellungen:** Das Sicherheitsprotokoll speichert weiterhin keine Werte. Alter und neuer Wert kommen beim Anzeigen aus dem Konfigurationslog des Kerns (`config_log`), auf das der Eintrag zeigt. Lange Werte werden auf 200 Zeichen gekürzt.
+- **Geheimnisse (AK3):** Enthält der Name einer Einstellung `pass`, `pwd`, `secret`, `token`, `key`, `salt`, `credential`, `private` oder `signature`, zeigt die Seite keinen Wert, nur „geändert“. Die Regel verbirgt im Zweifel zu viel. Der Kern speichert bei Passwort-Einstellungen ohnehin nur Sternchen; bei gewöhnlichen Textfeldern mit Schlüsseln steht der Wert aber im Konfigurationslog des Kerns und ist dort für Website-Admins sichtbar. Das Plugin ändert daran nichts.
+- **Feature-Flags:** alter und neuer Zustand (an, aus, geerbt) aus dem Ereignis der Steuerkonsole, dazu Freigaben.
+- **Rollen und Rechte:** Rolle, Recht, alte und neue Berechtigung; dazu angelegte, geänderte und gelöschte Rollen und die Erlaubnisse zum Zuweisen, Überschreiben, Wechseln und Sehen.
+- **Plugins:** Der Kern hat kein Ereignis für Installation, Aktualisierung oder Deinstallation. Die geplante Aufgabe `detect_plugin_changes` (alle 15 Minuten) und der Aufruf der Seite vergleichen die Versionen in der Datenbank mit dem zuletzt bekannten Stand (Einstellung `pluginsnapshot`) und schreiben die Einträge `local_ltqaudit:plugin_installed`, `plugin_updated` und `plugin_removed` (Kategorie Konfiguration). Der Eintrag trägt den Zeitpunkt des Bemerkens und keine Person. Der erste Lauf speichert nur den Stand. Auch eine neue Version des Kerns erscheint als Aktualisierung von `core`.
+- Mit ausgeschaltetem Feature-Schlüssel wird nichts verglichen; Änderungen aus dieser Zeit erscheinen beim nächsten Vergleich mit dem Zeitpunkt des Bemerkens.
+- Nicht im Änderungsprotokoll: Voreinstellungen von `tool_ltqpresets`, Wiederherstellungen und Web-Service-Dienste. Sie stehen weiter im Sicherheitsprotokoll.
 
 ## Web Service
 

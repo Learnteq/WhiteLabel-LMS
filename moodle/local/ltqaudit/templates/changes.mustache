@@ -1,0 +1,97 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqaudit/changes
+
+    Change log of the configuration: one row per change with time, kind, setting, old value, new value and person.
+
+    Context variables required for this template:
+    * actionurl - Address of the filter form
+    * kinds - Options of the filter with value, label and selected
+    * total - Number of changes for the filter
+    * hasitems - Whether there are rows on this page
+    * items - Rows with id, time, datetime, kind, subject, old, new, masked and person (plain text)
+    * pagingbar - HTML of the paging bar of the core
+
+    Example context (json):
+    {
+        "actionurl": "https://example.com/local/ltqaudit/changes.php",
+        "kinds": [
+            { "value": "", "label": "All changes", "selected": true },
+            { "value": "setting", "label": "Settings", "selected": false }
+        ],
+        "total": 2,
+        "hasitems": true,
+        "items": [
+            { "id": 12, "time": "22 December 2026, 10:15:02", "datetime": "2026-12-22T09:15:02Z", "kind": "Settings",
+              "subject": "core | forcelogin", "old": "0", "new": "1", "masked": false,
+              "person": "Admin User (id 2)" },
+            { "id": 11, "time": "22 December 2026, 10:12:40", "datetime": "2026-12-22T09:12:40Z", "kind": "Settings",
+              "subject": "core | smtppass", "old": "********", "new": "changed", "masked": true,
+              "person": "Admin User (id 2)" }
+        ],
+        "pagingbar": ""
+    }
+}}
+<div class="local-ltqaudit-changes" data-region="local-ltqaudit-changes">
+    <p>{{#str}} change:intro, local_ltqaudit {{/str}}</p>
+    <p>{{#str}} change:pluginnote, local_ltqaudit {{/str}}</p>
+    <form method="get" action="{{actionurl}}" class="d-flex flex-wrap align-items-end gap-2 mb-3">
+        <div>
+            <label for="local-ltqaudit-changes-kind" class="form-label">{{#str}} change:kind, local_ltqaudit {{/str}}</label>
+            <select id="local-ltqaudit-changes-kind" name="kind" class="form-select custom-select">
+                {{#kinds}}
+                    <option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>
+                {{/kinds}}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-secondary">{{#str}} change:filter, local_ltqaudit {{/str}}</button>
+    </form>
+    <p role="status">{{#str}} change:total, local_ltqaudit, {{total}} {{/str}}</p>
+    {{#hasitems}}
+        <div class="table-responsive" tabindex="0" role="region" aria-label="{{#cleanstr}} changes, local_ltqaudit {{/cleanstr}}">
+            <table class="table generaltable" id="local-ltqaudit-changes">
+                <thead>
+                    <tr>
+                        <th scope="col">{{#str}} time {{/str}}</th>
+                        <th scope="col">{{#str}} change:kind, local_ltqaudit {{/str}}</th>
+                        <th scope="col">{{#str}} change:subject, local_ltqaudit {{/str}}</th>
+                        <th scope="col">{{#str}} change:old, local_ltqaudit {{/str}}</th>
+                        <th scope="col">{{#str}} change:new, local_ltqaudit {{/str}}</th>
+                        <th scope="col">{{#str}} change:person, local_ltqaudit {{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#items}}
+                        <tr>
+                            <td><time datetime="{{datetime}}">{{time}}</time></td>
+                            <td>{{kind}}</td>
+                            <th scope="row">{{subject}}</th>
+                            <td>{{old}}</td>
+                            <td>{{new}}</td>
+                            <td>{{person}}</td>
+                        </tr>
+                    {{/items}}
+                </tbody>
+            </table>
+        </div>
+        {{{pagingbar}}}
+    {{/hasitems}}
+    {{^hasitems}}
+        <p>{{#str}} change:none, local_ltqaudit {{/str}}</p>
+    {{/hasitems}}
+</div>
