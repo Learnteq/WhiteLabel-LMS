@@ -201,6 +201,12 @@ final class shipped_presets_test extends \advanced_testcase {
         $applied = $engine->apply(repository::get('self-registration-consent'), engine::ORIGIN_UI);
         $this->assertSame(result::EXIT_OK, $applied->exitcode);
         $this->assertSame('email', get_config('core', 'registerauth'));
+        // The confirmation link works for 24 hours (US-E16-004 AK1), and the run warns that accounts are deleted.
+        $this->assertSame('24', get_config('core', 'deleteunconfirmed'));
+        $this->assertContains(
+            get_string('warning_deleteunconfirmed', 'tool_ltqpresets'),
+            array_column($applied->entries, 'warning')
+        );
         $this->assertTrue(\core_auth\digital_consent::is_age_digital_consent_verification_enabled());
         $this->assertTrue(\core_auth\digital_consent::is_minor(15, 'DE'));
         $this->assertFalse(\core_auth\digital_consent::is_minor(16, 'DE'));

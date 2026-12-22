@@ -1,5 +1,9 @@
 # Änderungen tool_ltqpresets
 
+## Nicht veröffentlicht (Inkrement 33)
+
+- Preset `self-registration-consent` 1.1.0: `deleteunconfirmed` = 24 Stunden (US-E16-004 AK1), mit Warnung vor der Löschung wartender Konten.
+
 ## 0.1.0 (2026-12-03, Inkrement 5, Schritt 3a)
 
 - Preset-Format `ltq-preset` 1.0.0 mit JSON Schema (`schema/ltq-preset-1.0.0.schema.json`): Metadaten, Kern- und Plugin-Einstellungen aus einer Erlaubnisliste, Plugin-Schalter, Feature-Flags von `local_ltqconsole` (System, Kategorie und Kurs über `idnumber`), Einstellungen von `theme_ltq`, optionale Abhängigkeiten.
