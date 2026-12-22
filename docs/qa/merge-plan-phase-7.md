@@ -1,0 +1,80 @@
+# Merge-Plan für die offenen Pull Requests (Phase 7)
+
+Stand 22.12.2026. Ergebnis einer Probe-Zusammenführung aller offenen PRs (27 bis 45) in einem Wegwerf-Arbeitsbaum. Der
+Plan gibt keine Freigabe: PHPUnit und Behat sind für diese PRs nicht gelaufen.
+
+## Vor dem Mergen
+
+- Actions-Budget klären. Seit dem 21.12.2026 endet jeder Lauf mit `startup_failure`; die Ursache ist wahrscheinlich, aber
+  nicht belegt, das Budget.
+- Entscheidungen: PR 44 (keine Bestätigungsmail oberhalb der Grenze je Website), PR 45 (keine neue Entwurfsversion einer
+  freigegebenen Vorlage ohne Kategorierecht).
+- PR 43 (REUSE) ist unfertig: drei Lizenztexte und die Zuordnung einiger Verzeichnisse fehlen.
+
+## Reihenfolge
+
+29, 27, 41, 42, 43, 44, 45, 40, 39, 37, 38, 28, 30, 31, 32, 33, 34, 36, 35
+
+PR 36 baut auf PR 34 auf, PR 38 auf PR 37: erst die Basis mergen, ohne Squash.
+
+## Konflikte
+
+Konflikte gab es nur in drei Sammeldateien, nicht im Code:
+
+| Datei | ab PR | Lösung |
+|---|---|---|
+| `docs/offene-punkte/README.md` | 40 | alle Zeilen beider Seiten behalten |
+| `docs/phase-7/README.md` | 39 | alle Zeilen beider Seiten behalten |
+| `.github/workflows/moodle-ci.yml` | 28, 30 bis 33, 35 | Fassung aus PR 29 behalten; Matrixzeilen unten ergänzen |
+
+## Matrixzeilen für die neuen Plugins
+
+PR 29 führt die Matrix in `.github/moodle-matrix.txt`. Beim Mergen der PRs 28, 30 bis 33 und 35 die jeweils sechs Zeilen
+dort anhängen, sonst bricht `plan-matrix.sh` ab. Mit allen 36 Zeilen lief `TIER=full` auf dem Gesamtstand durch (168 Jobs).
+
+```text
+local/ltqcalendar|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqcalendar|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqcalendar|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqcalendar|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqcalendar|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqcalendar|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+report/ltqprogress|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+report/ltqprogress|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+report/ltqprogress|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+report/ltqprogress|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+report/ltqprogress|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+report/ltqprogress|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqenrol|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqenrol|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqenrol|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqenrol|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqenrol|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqenrol|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqterms|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqterms|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqterms|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqterms|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqterms|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqterms|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqpaths|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqpaths|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqpaths|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqpaths|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqpaths|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqpaths|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqreports|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqreports|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqreports|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqreports|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqreports|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqreports|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+```
+
+## Auf dem Gesamtstand geprüft
+
+- 210 geänderte PHP-Dateien ohne Syntaxfehler, keine doppelten Sprachschlüssel.
+- Privacy-Prüfung: 28 Plugins, 0 Befunde.
+- Versionsnummern: doppelt geändert nur `local_ltqaudit` (PR 34, 36) und `local_ltqconsole` (PR 37, 38), aufsteigend.
+
+Nicht geprüft: PHPUnit, Behat, Barrierefreiheit, phpcs, Mustache-Lint, Grunt, Doku-Prüfung (`check_all.py`, lokal kein Python).
