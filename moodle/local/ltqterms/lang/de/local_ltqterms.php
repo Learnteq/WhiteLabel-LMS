@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['activate'] = 'Terminologie-Satz „{$a}“ aktivieren';
+$string['activate'] = 'Satz aktivieren: {$a}';
 $string['applied'] = '{$a->applied} Texte ersetzt, {$a->skipped} unverändert gelassen.';
 $string['component'] = 'Komponente';
 $string['customlanglink'] = 'Sprachanpassung von Moodle';

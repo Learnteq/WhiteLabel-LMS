@@ -24,9 +24,12 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$ADMIN->add('language', new admin_externalpage(
-    'local_ltqterms',
-    new lang_string('pluginname', 'local_ltqterms'),
-    new moodle_url('/local/ltqterms/index.php'),
-    'local/ltqterms:manage'
-));
+// Without the feature the page is missing from the administration.
+if (\local_ltqterms\local\compat::feature_enabled(\local_ltqterms\local\hook_callbacks::FEATURE)) {
+    $ADMIN->add('language', new admin_externalpage(
+        'local_ltqterms',
+        new lang_string('pluginname', 'local_ltqterms'),
+        new moodle_url('/local/ltqterms/index.php'),
+        'local/ltqterms:manage'
+    ));
+}
