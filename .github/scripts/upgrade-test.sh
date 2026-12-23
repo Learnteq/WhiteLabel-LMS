@@ -3,15 +3,19 @@
 # Usage: upgrade-test.sh <repository> <from branch> <to branch> <pgsql|mariadb>, for example 501 and 503.
 # Creates moodle, moodledata and other work directories in the current directory.
 #
-# "Previous" is the last release tag (v*) before HEAD. Without such a tag it is the first parent of HEAD:
-# the target branch for a pull request, the state before the push on main.
+# "Previous" is the last release tag (v*, release candidates ignored) before HEAD. Without such a tag it is the
+# state before the push (BEFORE) or else the first parent of HEAD, for a pull request the target branch.
 set -euo pipefail
 
 repo=$(cd "$1" && pwd)
 from=$2 to=$3 db=$4
 work=$PWD
 
-base=$(git -C "$repo" describe --tags --abbrev=0 --match 'v*' HEAD^1 2>/dev/null || git -C "$repo" rev-parse HEAD^1)
+fallback=HEAD^1
+# A push can bring several commits; the all-zero id of a new branch is not a commit.
+if git -C "$repo" cat-file -e "${BEFORE:-none}^{commit}" 2>/dev/null; then fallback=$BEFORE; fi
+base=$(git -C "$repo" describe --tags --abbrev=0 --match 'v*' --exclude 'v*-*' HEAD^1 2>/dev/null ||
+  git -C "$repo" rev-parse "$fallback")
 echo "Upgrade: Plugins $base -> HEAD, Moodle $from -> $to, $db"
 
 # Moodle core with the plugins of one commit: moodle_with_plugins <ref> <Moodle version> <directory>
@@ -57,7 +61,9 @@ PHP
 php moodle/admin/cli/install_database.php --agree-license --adminpass="$(openssl rand -hex 16)" \
   --adminemail=ci@example.com --fullname=CI --shortname=ci
 # Starter content that plugins create through adhoc tasks must exist before the upgrade.
-php moodle/admin/cli/adhoc_task.php --execute
+php moodle/admin/cli/adhoc_task.php --execute | tee adhoc.log
+# The command ends with 0 even if a task fails.
+if grep -q 'Adhoc task failed' adhoc.log; then exit 1; fi
 
 # Fresh core directory, so that no file of the previous state is left over.
 moodle_with_plugins HEAD "$to" new

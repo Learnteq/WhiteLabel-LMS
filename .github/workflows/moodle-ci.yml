@@ -278,6 +278,7 @@ jobs:
         env:
           MIGRATION: ${{ matrix.path }}
           DATABASE: ${{ matrix.database }}
+          BEFORE: ${{ github.event.before }}
         run: |
           read -r from to <<<"$MIGRATION"
           bash plugin/.github/scripts/upgrade-test.sh plugin "$from" "$to" "$DATABASE"

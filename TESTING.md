@@ -41,7 +41,7 @@ Sechs Zeilen in `.github/moodle-matrix.txt` ergänzen (je Moodle-Zweig PostgreSQ
 | Unit und Integration | `moodle/<typ>/<name>/tests/` | PHPUnit mit echter Datenbank über moodle-plugin-ci |
 | End-to-End | `moodle/<typ>/<name>/tests/behat/` | Behat mit Chrome; Barrierefreiheit mit axe (`@accessibility`) |
 | Regression | im Plugin bei der betroffenen Klasse, mit Befund-ID; übergreifend in `tests/regression/` | PHPUnit, Behat |
-| Upgrade | `.github/scripts/upgrade-test.sh` | installiert den vorherigen Stand aller Plugins (letztes Tag `v*`, ohne Tag der Zielbranch der PR bzw. der Stand vor dem Push), dann `upgrade.php` und `check_database_schema.php` des neuen Stands |
+| Upgrade | `.github/scripts/upgrade-test.sh` | installiert den vorherigen Stand aller Plugins (letztes Tag `v*` ohne Release-Kandidaten, ohne Tag der Zielbranch der PR bzw. der Stand vor dem Push), dann `upgrade.php` und `check_database_schema.php` des neuen Stands |
 | Performance | `tests/perf/` | k6 gegen die Testinstanz, Schwellen im Skript |
 | Sicherheit | `.github/workflows/security.yml` | Gitleaks, Semgrep, Trivy, ZAP, SBOM, optional CodeQL |
 | Dokumentation | `docs/tools/` | `check_all.py` |
