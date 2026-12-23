@@ -1,10 +1,11 @@
 <?php
 // Static check for inline scripts in the own code (US-E19-002 AK1). Usage: php check-inline-script.php [directory].
 //
-// Finds script tags with content, on* event attributes and javascript: URLs in PHP, Mustache, JavaScript, HTML and SVG
-// files. Comments of PHP and Mustache are ignored, tests and AMD build files are skipped. js_call_amd, {{#js}} blocks,
-// script tags with only a src attribute and JSON data blocks are allowed. It reads the source text only: markup that
-// is assembled from fragments at run time is not found.
+// Finds script tags with content, on* event attributes (also set by setAttribute) and javascript: URLs in PHP, Mustache,
+// JavaScript, HTML and SVG files, and the Moodle calls that write inline scripts (html_writer::script and ::tag with
+// 'script', js_init_code, js_amd_inline). Comments of PHP and Mustache are ignored, tests and AMD build files are
+// skipped. js_call_amd, {{#js}} blocks, script tags with only a src attribute and JSON or text/template data blocks are
+// allowed. It reads the source text only: markup or names that are assembled at run time are not found.
 
 $root = rtrim(str_replace('\\', '/', $argv[1] ?? 'moodle'), '/');
 if (!is_dir($root)) {
@@ -18,12 +19,24 @@ $events = 'on(?:abort|animationend|beforeunload|blur|change|click|contextmenu|co
     . '|mouseleave|mousemove|mouseout|mouseover|mouseup|paste|pointerdown|pointerup|reset|resize|scroll|select|submit'
     . '|toggle|touchend|touchstart|transitionend|unload|wheel)';
 
+// What may stand inside a tag: quoted values (they may hold ">"), "->" and "=>" of PHP, any other character but <>.
+$intag = '(?:"[^"]*"|\'[^\']*\'|->|=>|[^<>"\'])';
+
 $rules = [
     'script-Tag mit Inhalt' =>
-        '~<script\b(?![^>]*application/(?:ld\+)?json)[^>]*(?<!/)>(?!\s*<\\\\?/script\s*>)~i',
-    // In a literal tag, as array key of attributes (html_writer) or as array element.
+        '~<script\b(?![^>]*application/(?:ld\+)?json)(?![^>]*\stype\s*=\s*\\\\?["\']text/template\\\\?["\'])'
+        . '[^>]*(?<!/)>(?!\s*<\\\\?/script\s*>)~i',
+    // A literal empty content is the form for scripts with only a src attribute.
+    'Inline-Skript über die Moodle-API' =>
+        '~\bhtml_writer::(?:script\s*\(\s*+(?!(?:\'\'|"")\s*[,)])'
+        . '|tag\s*\(\s*["\']script["\']\s*,(?!\s*(?:\'\'|"")\s*[,)])'
+        . '|start_tag\s*\(\s*["\']script["\'])'
+        . '|(?:->|::)\s*(?:js_init_code|js_amd_inline)\s*\(~i',
+    // In a literal tag, as array key of attributes (html_writer), as array element or in setAttribute. The first form
+    // does not pair quotes and so also finds tags whose quotes are split over PHP strings.
     'on*-Attribut' =>
-        '~<[a-z][^<>]*?[\s"\'/]on[a-z]+\s*=|[\'"]' . $events . '[\'"]\s*(?:=>|\]\s*=(?!=))~i',
+        '~<[a-z][^<>]*?[\s"\'/]on[a-z]+\s*=|<[a-z]' . $intag . '*?(?<=[\s"\'/])on[a-z]+\s*='
+        . '|[\'"]' . $events . '[\'"]\s*(?:=>|\]\s*=(?!=))|\bsetAttribute\s*\(\s*["\'`]on[a-z]+["\'`]~i',
     'javascript:-URL' => '~["\'=(]\s*javascript:~i',
 ];
 
@@ -65,7 +78,11 @@ foreach ($files as $file) {
         if ($type === 'mustache' && $rule === 'on*-Attribut') {
             $subject = preg_replace_callback('~\{\{.*?\}\}~s', fn($m) => blank($m[0]), $source);
         }
-        preg_match_all($pattern, $subject, $matches, PREG_OFFSET_CAPTURE);
+        // A failed pattern would look like "no findings".
+        if (preg_match_all($pattern, $subject, $matches, PREG_OFFSET_CAPTURE) === false) {
+            fwrite(STDERR, ltrim($name, '/') . ": Prüfung abgebrochen, " . preg_last_error_msg() . ".\n");
+            exit(2);
+        }
         foreach ($matches[0] as [, $offset]) {
             $errors[] = ltrim($name, '/') . ':' . (substr_count(substr($subject, 0, $offset), "\n") + 1) . ": $rule";
         }
