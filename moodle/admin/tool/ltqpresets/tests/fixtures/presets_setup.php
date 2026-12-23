@@ -88,4 +88,22 @@ trait presets_setup {
         ] + $sections;
         return preset::from_json(json_encode($document));
     }
+
+    /**
+     * Assert that other of every captured event of a class has only keys of its JSON schema and all required ones.
+     *
+     * @param \core\event\base[] $events Captured events.
+     * @param string $class Event class.
+     * @return void
+     */
+    protected function assert_other_matches_schema(array $events, string $class): void {
+        $events = array_filter($events, fn($event) => $event instanceof $class);
+        $this->assertNotEmpty($events, $class);
+        $schema = $class::get_other_schema();
+        foreach ($events as $event) {
+            $keys = array_keys($event->other ?? []);
+            $this->assertSame([], array_values(array_diff($keys, array_keys($schema['properties']))), "Undeclared in {$class}");
+            $this->assertSame([], array_values(array_diff($schema['required'], $keys)), "Missing in {$class}");
+        }
+    }
 }

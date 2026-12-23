@@ -323,6 +323,7 @@ final class page_manager_test extends \advanced_testcase {
         $sink->close();
         $this->assertCount(1, $events);
         $this->assertInstanceOf(\local_ltqbuilder\event\page_unpublished::class, $events[0]);
+        $this->assert_other_matches_schema($events, \local_ltqbuilder\event\page_unpublished::class);
         $this->assertSame((int) $page->get('id'), (int) $events[0]->objectid);
         $this->assertSame($page->get('uuid'), $events[0]->other['pageuuid']);
         $this->assertSame((int) get_admin()->id, (int) $events[0]->userid);

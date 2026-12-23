@@ -157,6 +157,7 @@ final class export_import_test extends \advanced_testcase {
         $this->assertSame('5', (string) $DB->get_field('tool_ltqpresets_preset', 'userid', ['presetid' => 'my-preset']));
         $this->assertSame(preset::ORIGIN_IMPORTED, repository::get('my-preset')->origin);
         $this->assertCount(1, array_filter($sink->get_events(), fn($e) => $e instanceof preset_imported));
+        $this->assert_other_matches_schema($sink->get_events(), preset_imported::class);
         $sink->close();
 
         $json2 = str_replace('"1.0.0"}', '"1.1.0"}', $json);

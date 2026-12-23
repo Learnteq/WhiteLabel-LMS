@@ -162,6 +162,7 @@ final class transfer_test extends \advanced_testcase {
             $sink->get_events(),
             fn($event) => $event instanceof \local_ltqbuilder\event\pages_imported
         ));
+        $this->assert_other_matches_schema($sink->get_events(), \local_ltqbuilder\event\pages_imported::class);
         $sink->close();
         $this->assertCount(1, $events);
         $this->assertSame((int) $imported->get('id'), (int) $events[0]->objectid);

@@ -74,6 +74,7 @@ final class sync_test extends compliance_testcase {
         $this->assertSame(strtotime('2027-03-31 23:59:59 UTC'), (int) $asg->timedue);
         $created = array_filter($events, fn($e) => $e instanceof \local_ltqcompliance\event\assignment_created);
         $this->assertCount(2, $created);
+        $this->assert_other_matches_schema($events, \local_ltqcompliance\event\assignment_created::class);
         $event = reset($created);
         $this->assertSame($rule->idnumber, $event->other['ruleidnumber']);
         $this->assertSame(1, $event->other['cycle']);
@@ -110,6 +111,7 @@ final class sync_test extends compliance_testcase {
             $sink->get_events(),
             fn($e) => $e instanceof \local_ltqcompliance\event\assignment_withdrawn
         ));
+        $this->assert_other_matches_schema($sink->get_events(), \local_ltqcompliance\event\assignment_withdrawn::class);
         $sink->close();
         $this->assertCount(1, $withdrawn);
         $this->assertSame((int) $user->id, (int) $withdrawn[0]->relateduserid);

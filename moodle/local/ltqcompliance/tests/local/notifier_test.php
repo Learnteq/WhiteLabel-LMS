@@ -74,6 +74,7 @@ final class notifier_test extends compliance_testcase {
             $eventsink->get_events(),
             fn($e) => $e instanceof \local_ltqcompliance\event\reminder_sent
         ));
+        $this->assert_other_matches_schema($eventsink->get_events(), \local_ltqcompliance\event\reminder_sent::class);
         $eventsink->close();
         $this->assertSame([14, 7, 1], array_map(fn($e) => (int) $e->other['offsetdays'], $reminded));
         $messages = $sink->get_messages();
@@ -145,6 +146,7 @@ final class notifier_test extends compliance_testcase {
             $events->get_events(),
             fn($e) => $e instanceof \local_ltqcompliance\event\escalation_sent
         );
+        $this->assert_other_matches_schema($events->get_events(), \local_ltqcompliance\event\escalation_sent::class);
         $events->close();
         $this->assertCount(2, $escalations);
         $messages = $sink->get_messages();
@@ -216,6 +218,7 @@ final class notifier_test extends compliance_testcase {
             $eventsink->get_events(),
             fn($e) => $e instanceof \local_ltqcompliance\event\team_reminder_sent
         );
+        $this->assert_other_matches_schema($eventsink->get_events(), \local_ltqcompliance\event\team_reminder_sent::class);
         $eventsink->close();
         $this->assertCount(2, $reminded);
 
@@ -230,6 +233,7 @@ final class notifier_test extends compliance_testcase {
             $events->get_events(),
             fn($e) => $e instanceof \local_ltqcompliance\event\team_access_denied
         ));
+        $this->assert_other_matches_schema($events->get_events(), \local_ltqcompliance\event\team_access_denied::class);
         $events->close();
         $this->assertCount(1, $denied);
         $this->assertSame((int) $stranger->id, (int) $denied[0]->relateduserid);

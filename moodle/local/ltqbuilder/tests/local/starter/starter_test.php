@@ -220,6 +220,7 @@ final class starter_test extends \advanced_testcase {
             $sink->get_events(),
             fn($event) => $event instanceof \local_ltqbuilder\event\starter_installed
         ));
+        $this->assert_other_matches_schema($sink->get_events(), \local_ltqbuilder\event\starter_installed::class);
         $sink->close();
         $this->assertCount(1, $events);
         $this->assertSame((int) $starter->get('id'), (int) $events[0]->objectid);
