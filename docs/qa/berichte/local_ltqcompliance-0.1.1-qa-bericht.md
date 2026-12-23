@@ -70,3 +70,13 @@ Keine Freigabe: Inkrement 20, Review, Reparatur und Nachtest abgeschlossen, nich
 Offene Punkte: OP-7.Z12, OP-7.N20-CI im [Register offener Punkte](../../offene-punkte/README.md).
 
 Quellen: Moodle Developer Docs „Access API“ (https://moodledev.io/docs/apis/subsystems/access), „Privacy API“ (https://moodledev.io/docs/apis/subsystems/privacy), „Admin settings“ (https://moodledev.io/docs/apis/subsystems/admin); OWASP ASVS 4.0.3 (https://owasp.org/www-project-application-security-verification-standard/); WCAG 2.2 (https://www.w3.org/TR/WCAG22/); DSGVO Art. 5 (https://eur-lex.europa.eu/eli/reg/2016/679/oj); § 26 BDSG (https://www.gesetze-im-internet.de/bdsg_2018/__26.html); § 87 BetrVG (https://www.gesetze-im-internet.de/betrvg/__87.html).
+
+## Nachtrag 2026-12-24: Ereignisschema (US-E28-002)
+
+Quelle: Commits 940672d und 0c3bbca. Ein Review mit Befunden zu dieser Änderung ist nicht festgehalten. Die Schwere ist nachträglich eingestuft. PHPUnit und CI sind nicht gelaufen.
+
+| ID | Schweregrad | Befund | Reparatur | Regressionstest | Nachtest |
+|---|---|---|---|---|---|
+| QA-E28-002 | niedrig | Das Schema von `assignment_completed` verlangte `timeexpires` als Zahl und ließ keinen leeren Wert zu; `cycle` hatte keine Untergrenze | Schema angepasst (940672d) | `sync_test`, `notifier_test` | offen |
+
+Zu den Ereignisklassen der übrigen Komponenten aus 972eecd und zu den Tests aus 0c3bbca sind keine Befunde festgehalten.

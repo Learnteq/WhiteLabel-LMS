@@ -75,3 +75,11 @@ Keine Freigabe: Inkrement 4, kein Release. Merge und Vorabversion (Alpha) sind a
 - Manueller Test mit NVDA und VoiceOver (OP-7.B07), jetzt einschließlich der Ansagen nach Rückgängig und Wiederholen und des Entfernen-Dialogs.
 - Browser-Kopie nach dem Abmelden ohne Login-Seite (OP-7.B09).
 - Lighthouse der Starter-Sites und Screenshot-Vergleich nach Import (OP-7.B08), Router für Landingpages (OP-7.B04).
+
+## Nachtrag 2026-12-24: Ereignisse (0.2.1, US-E28-002)
+
+Quelle: Commits 42f66d1, 940672d und 0c3bbca. Ein Review mit Befunden zu dieser Änderung ist nicht festgehalten. Die Schwere ist nachträglich eingestuft. PHPUnit und CI sind nicht gelaufen.
+
+| ID | Schweregrad | Befund | Reparatur | Regressionstest | Nachtest |
+|---|---|---|---|---|---|
+| QA-E28-001 | niedrig | Für Zurückziehen, Import und Starter-Installation fehlten die Ereignisse `page_unpublished`, `pages_imported` und `starter_installed` | ergänzt (42f66d1) | `page_manager_test`, `transfer_test`, `starter_test` | offen |
