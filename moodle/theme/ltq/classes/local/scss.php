@@ -132,7 +132,7 @@ final class scss {
      * @return string
      */
     public static function extra(\theme_config $theme): string {
-        $scss = self::brand_css($theme);
+        $scss = self::brand_css($theme) . login_background::css($theme);
         $custom = (string) ($theme->settings->customscss ?? '');
         if (trim($custom) !== '' && self::custom_scss_error($theme, $custom) === null) {
             $scss .= "\n" . $custom . "\n";
@@ -212,7 +212,7 @@ final class scss {
             }
         }
         if ($theme) {
-            $css .= self::brand_css($theme);
+            $css .= self::brand_css($theme) . login_background::css($theme);
         }
         return $css;
     }

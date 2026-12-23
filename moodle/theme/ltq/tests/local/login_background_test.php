@@ -1,0 +1,159 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+namespace theme_ltq\local;
+
+use theme_ltq\local\tokens\brand;
+use theme_ltq\local\tokens\color;
+
+/**
+ * Tests of the background image of the login page (US-E01-001 AK1, US-E15-004 AK1 and AK2).
+ *
+ * @package    theme_ltq
+ * @copyright  2026 Learnteq UG (haftungsbeschränkt)
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+#[\PHPUnit\Framework\Attributes\CoversClass(login_background::class)]
+final class login_background_test extends \advanced_testcase {
+    /**
+     * Store a PNG of the given size as uploaded image and run the callback of the setting.
+     *
+     * @param int $width Width.
+     * @param int $height Height.
+     * @return void
+     */
+    private function upload(int $width, int $height): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/ltq/lib.php');
+        $image = imagecreatetruecolor($width, $height);
+        ob_start();
+        imagepng($image);
+        $content = ob_get_clean();
+        get_file_storage()->create_file_from_string([
+            'contextid' => \context_system::instance()->id,
+            'component' => 'theme_ltq',
+            'filearea' => login_background::SOURCE_AREA,
+            'itemid' => 0,
+            'filepath' => '/',
+            'filename' => 'photo.png',
+        ], $content);
+        set_config('loginbackground', '/photo.png', 'theme_ltq');
+        theme_ltq_loginbackground_updated();
+    }
+
+    /**
+     * Generated files, keyed by file name.
+     *
+     * @return \stored_file[]
+     */
+    private function sized(): array {
+        $files = get_file_storage()->get_area_files(
+            \context_system::instance()->id,
+            'theme_ltq',
+            login_background::SIZED_AREA,
+            0,
+            'filename',
+            false
+        );
+        $result = [];
+        foreach ($files as $file) {
+            $result[$file->get_filename()] = $file;
+        }
+        return $result;
+    }
+
+    #[\Override]
+    protected function setUp(): void {
+        parent::setUp();
+        $this->resetAfterTest();
+        if (!function_exists('imagewebp')) {
+            $this->markTestSkipped('GD without WebP support.');
+        }
+    }
+
+    /**
+     * The upload is delivered as WebP in three widths, without enlarging (US-E15-004 AK1).
+     */
+    public function test_three_webp_sizes(): void {
+        $this->upload(1600, 900);
+        $files = $this->sized();
+        $widths = [];
+        foreach ($files as $name => $file) {
+            $this->assertSame('image/webp', $file->get_mimetype());
+            $widths[$name] = $file->get_imageinfo()['width'];
+        }
+        $this->assertEquals(['login-768.webp' => 768, 'login-1280.webp' => 1280, 'login-1920.webp' => 1600], $widths);
+    }
+
+    /**
+     * Without an image the panel stays as before; removing the image removes the files.
+     */
+    public function test_removed_image(): void {
+        $theme = \theme_config::load('ltq');
+        $this->assertSame('', login_background::css($theme));
+
+        $this->upload(800, 600);
+        get_file_storage()->delete_area_files(
+            \context_system::instance()->id,
+            'theme_ltq',
+            login_background::SOURCE_AREA
+        );
+        theme_ltq_loginbackground_updated();
+        $this->assertSame([], $this->sized());
+    }
+
+    /**
+     * One image per breakpoint from 992 px on, on an opaque text surface, and the CSS compiles.
+     */
+    public function test_css(): void {
+        $this->upload(2000, 1000);
+        $theme = \theme_config::load('ltq');
+        $theme->settings->loginbackground = '/photo.png';
+        $css = login_background::css($theme);
+        foreach (login_background::SIZES as $viewport => $width) {
+            $this->assertMatchesRegularExpression(
+                "~@media \\(min-width: {$viewport}px\\)[^@]*url\\(\"[^\"]*loginbackgroundsized[^\"]*login-{$width}\\.webp\"\\)~",
+                $css
+            );
+        }
+        $this->assertStringContainsString('background-color: var(--ltq-g-color-primary-950);', $css);
+        $this->assertStringContainsString($css, scss::extra($theme));
+
+        $compiler = new \core_scss();
+        $compiled = $compiler->compile(scss::extra($theme));
+        $this->assertStringContainsString('login-1920.webp', $compiled);
+    }
+
+    /**
+     * White panel text on the surface reaches 4.5:1 for any brand colour, whatever the image shows (AK2).
+     *
+     * @param string $brandcolour Brand colour.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('brand_colours')]
+    public function test_text_surface_contrast(string $brandcolour): void {
+        $steps = (new brand())->compute($brandcolour)['steps'];
+        $this->assertGreaterThanOrEqual(4.5, color::contrast('#ffffff', $steps['950']));
+    }
+
+    /**
+     * Brand colours from very light to very dark.
+     *
+     * @return array[]
+     */
+    public static function brand_colours(): array {
+        return [['#ffffff'], ['#ffee00'], ['#f06418'], ['#4164ed'], ['#0b5cad'], ['#00ffaa'], ['#000000']];
+    }
+}
