@@ -37,6 +37,15 @@ $ADMIN->add('reports', new admin_externalpage(
     'local/ltqaudit:manageauditors'
 ));
 
+// Without a visible report source there is no menu entry; the page stays reachable to answer direct calls.
+$ADMIN->add('reports', new admin_externalpage(
+    'local_ltqaudit_sources',
+    new lang_string('sources', 'local_ltqaudit'),
+    new moodle_url('/local/ltqaudit/sources.php'),
+    'local/ltqaudit:viewsecuritylog',
+    !\local_ltqaudit\local\sources::visible()
+));
+
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_ltqaudit', new lang_string('pluginname', 'local_ltqaudit'));
     if ($ADMIN->fulltree) {

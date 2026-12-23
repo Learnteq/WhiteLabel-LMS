@@ -1,5 +1,12 @@
 # Änderungen local_ltqaudit
 
+## Unveröffentlicht: registrierbare Berichtsquellen (US-E28-008)
+
+- Hook `local_ltqaudit\hook\report_sources` und Basisklasse `source_report` für Berichte anderer Plugins mit Pflichtrecht.
+- Seite „Berichte der Audit-Zentrale“ (`sources.php`); Menüpunkt nur, wenn eine Quelle sichtbar ist. Fehlerhafte Quellen werden einzeln gemeldet.
+- Ansichten durch Prüferinnen und Prüfer stehen als `source_viewed` im Sicherheitsprotokoll.
+- Keine neuen Rechte oder Tabellen. Tests (`sources_test`) geschrieben, noch nicht ausgeführt.
+
 ## 0.2.0 (unveröffentlicht)
 
 Version 2026122304, Inkrement 27 der Phase 7: Prüferrolle mit befristetem Lesezugriff (US-E25-001).
