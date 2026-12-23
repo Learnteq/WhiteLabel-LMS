@@ -40,7 +40,8 @@ while IFS= read -r line || [[ -n $line ]]; do
   line=${line%%#*}
   line=${line%$'\r'}
   [[ -z ${line//[[:space:]]/} ]] && continue
-  if [[ ! $line =~ ^[a-z0-9/]+\|MOODLE_[0-9]+_STABLE\|[0-9]+\.[0-9]+\|(pgsql|mariadb)\|[a-z0-9/\ ]*$ ]]; then
+  # "../devkit/..." is a plugin outside moodle/ that is tested but not shipped.
+  if [[ ! $line =~ ^(\.\./)?[a-z0-9/]+\|MOODLE_[0-9]+_STABLE\|[0-9]+\.[0-9]+\|(pgsql|mariadb)\|[a-z0-9/\ ]*$ ]]; then
     echo "Ungültige Zeile in $MATRIX_FILE: $line" >&2
     exit 1
   fi
@@ -79,6 +80,7 @@ if [[ $EVENT == pull_request || $EVENT == merge_group || ( $EVENT == push && $RE
     scope=changed
     while IFS= read -r file; do
       [[ -z $file ]] && continue
+      [[ $file == devkit/* ]] && file="moodle/../$file"
       case $file in
         "$MATRIX_FILE") matrixonly=1 ;;
         .github/*) scope=all; break ;;
