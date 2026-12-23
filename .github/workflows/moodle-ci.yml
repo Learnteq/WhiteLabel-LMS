@@ -242,6 +242,8 @@ jobs:
         run: php .github/scripts/check-privacy.php moodle
       - name: Lizenzen der Abhängigkeiten prüfen
         run: php .github/scripts/check-licenses.php .
+      - name: Gestaltung des Themes prüfen (Farbwerte, Größenbudget)
+        run: php .github/scripts/check-design.php
 
   # Lasttest gegen die Testinstanz, nur in der Stufe full und nur, wenn die Variable STAGING_URL gesetzt ist.
   perf:
