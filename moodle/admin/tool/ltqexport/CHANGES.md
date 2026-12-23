@@ -21,3 +21,4 @@ Reparatur nach Review Runde 1 (ohne neue Versionsnummer, da unveröffentlicht):
 - `get_jobs`: gleicher Fehler für fremde und fehlende Aufträge, Adresse für Web-Service-Clients, beschriebene Liste `items`.
 - Kategorieseite: Liste von Kursen mit JavaScript für Kategorie-Managerinnen (Feld `exportcategory`), Anmeldung vor dem Laden der Kategorie.
 - Speicher je Kurs reduziert (`gc_collect_cycles()`), Messwerte berichtigt.
+- US-E17-011 AK4 (OP-7.D07): `tool_ltqexport_start_job` prüft den Feature-Schlüssel, bevor die Kategorie geladen wird.

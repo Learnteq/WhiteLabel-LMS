@@ -48,10 +48,11 @@ class get_block_types extends base {
      */
     public static function execute(int $contextid = 0): array {
         $params = self::validate_parameters(self::execute_parameters(), ['contextid' => $contextid]);
+        // The key exists on instance level only: check it before the context is loaded (US-E17-011 AK4).
+        \local_ltqbuilder\local\feature::require_enabled(\context_system::instance());
         $context = $params['contextid'] ? \context::instance_by_id($params['contextid']) : \context_system::instance();
         self::validate_context($context);
         require_capability('local/ltqbuilder:edit', $context);
-        \local_ltqbuilder\local\feature::require_enabled($context);
         $types = [];
         foreach (\local_ltqbuilder\local\registry::get_types() as $type) {
             $types[] = [

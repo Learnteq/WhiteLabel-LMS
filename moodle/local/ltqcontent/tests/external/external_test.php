@@ -589,6 +589,27 @@ final class external_test extends content_testcase {
     }
 
     /**
+     * With the feature off an unknown id gives featuredisabled, not an error about the missing record (AK4).
+     */
+    public function test_feature_disabled_before_record_is_loaded(): void {
+        $this->setAdminUser();
+        compat::override_for_testing(['feature:' . \local_ltqcontent\api\content::FEATURE => false]);
+        $calls = [
+            'get_course_structure' => fn() => get_course_structure::execute(999999),
+            'get_content_text' => fn() => get_content_text::execute(999999),
+            'get_metadata' => fn() => get_metadata::execute(999999999),
+        ];
+        foreach ($calls as $function => $call) {
+            try {
+                $call();
+                $this->fail("$function ran with the feature switched off.");
+            } catch (\moodle_exception $e) {
+                $this->assertSame('featuredisabled', $e->errorcode, $function);
+            }
+        }
+    }
+
+    /**
      * With the feature off no field profile is saved and the call fails with featuredisabled.
      */
     public function test_save_fieldprofile_feature_disabled(): void {

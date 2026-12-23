@@ -82,3 +82,4 @@ Inkrement 3: Builder-Kern serverseitig, noch ohne visuellen Editor.
 - QA-B0.1.0-018: Vorschau-Token prüft die Person bei jedem Aufruf; Mediendateien nur aus der Revision des Tokens.
 - QA-B0.1.0-019: Cache-Schlüssel enthält den Namen des Themes.
 - QA-B0.1.0-020: Überschriften ohne sichtbaren Text sind R03-Fehler.
+- US-E17-011 AK4 (OP-7.D07): Die Web Services melden bei ausgeschaltetem Modul `featuredisabled`, bevor sie Seite oder Kontext laden (vorher bei unbekannter ID `invalidpage` bzw. ein Fehler des Kerns).
