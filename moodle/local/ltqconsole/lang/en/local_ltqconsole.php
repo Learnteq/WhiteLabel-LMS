@@ -113,6 +113,7 @@ $string['setup'] = 'Setup wizard';
 $string['setupauthsettings'] = 'Set up further login methods';
 $string['setupbrandcolour'] = 'Brand colour (hex value)';
 $string['setupbuilderoff'] = 'The starter site needs the builder. Switch it on in the step Modules.';
+$string['setupdefaultcolour'] = 'Colour of the design system';
 $string['setupdone'] = 'The setup is complete.';
 $string['setupfinish'] = 'Finish setup';
 $string['setuplangpacks'] = 'Install language packs';

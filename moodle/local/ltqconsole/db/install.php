@@ -23,14 +23,16 @@
  */
 
 /**
- * Mark a new installation so that the setup wizard starts with the next login of an administrator (US-E14-001 AK1).
- * Upgraded instances are not marked. Test sites are left out, their tests log in as administrator.
+ * Mark a new site so that the setup wizard starts with the next login of an administrator (US-E14-001 AK1).
+ * Only an installation that is part of the installation of Moodle itself counts (during_initial_install(), the core
+ * has no administrator roles active yet). A plugin added to an existing site does not redirect anybody, the wizard is
+ * reached through the site administration. Test sites are left out, their tests log in as administrator.
  *
  * @return bool
  */
 function xmldb_local_ltqconsole_install() {
     $testsite = (defined('PHPUNIT_UTIL') && PHPUNIT_UTIL) || (defined('BEHAT_UTIL') && BEHAT_UTIL);
-    if (!$testsite) {
+    if (!$testsite && during_initial_install()) {
         set_config('setuppending', 1, 'local_ltqconsole');
     }
     return true;

@@ -113,6 +113,7 @@ $string['setup'] = 'Einrichtungsassistent';
 $string['setupauthsettings'] = 'Weitere Anmeldeverfahren einrichten';
 $string['setupbrandcolour'] = 'Markenfarbe (Hexwert)';
 $string['setupbuilderoff'] = 'Die Starter-Site braucht den Builder. Schalten Sie ihn im Schritt Module ein.';
+$string['setupdefaultcolour'] = 'Farbe des Designsystems';
 $string['setupdone'] = 'Die Einrichtung ist abgeschlossen.';
 $string['setupfinish'] = 'Einrichtung abschließen';
 $string['setuplangpacks'] = 'Sprachpakete installieren';

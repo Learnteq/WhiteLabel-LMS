@@ -7,7 +7,9 @@ Version 2026122400: Setup-Assistent für die Ersteinrichtung (US-E14-001). Ohne 
 ### Neu
 
 - Seite `setup.php` (Website-Administration, „Einrichtungsassistent“, `moodle/site:config`) mit sieben Schritten: Organisationstyp, Branding, Sprache, Anmeldung, Module, Starter-Site, Zusammenfassung. Gespeichert wird über die Kerneinstellungen, die Feature-Flags und die Starter-Sites von `local_ltqbuilder`.
-- Nach einer Neuinstallation führt die nächste Anmeldung einer Administratorin oder eines Administrators einmal in den Assistenten.
+- Nach der Neuinstallation einer Website (Plugin Teil der Moodle-Installation) führt die Anmeldung einer Administratorin oder eines Administrators in den Assistenten, bis er einmal geöffnet wurde. Wird das Plugin einer bestehenden Website hinzugefügt, leitet nichts um.
+- Vorbelegung ohne Nebenwirkung: Das Design ist nur angehakt, wenn es schon aktiv ist, eine Starter-Site ist nicht vorausgewählt, eine gewählte Markenfarbe bleibt auch bei Installation einer Starter-Site.
+- Durch `config.php` erzwungene Einstellungen sind gesperrt und werden beim Speichern übergangen.
 - Der Assistent setzt beim ersten nicht abgeschlossenen Schritt fort.
 
 ### Offen

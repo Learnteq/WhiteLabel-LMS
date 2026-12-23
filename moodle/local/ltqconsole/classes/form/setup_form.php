@@ -37,6 +37,7 @@ class setup_form extends \moodleform {
         $step = setup::STEPS[$index];
         $method = 'step_' . $step;
         $this->{$method}($mform);
+        $this->freeze_forced($mform);
         $mform->addElement('hidden', 'step', $index);
         $mform->setType('step', PARAM_INT);
         $label = $step === 'summary' ? 'setupfinish' : 'setupnext';
@@ -145,25 +146,27 @@ class setup_form extends \moodleform {
      * @param \MoodleQuickForm $mform Form.
      */
     private function step_summary(\MoodleQuickForm $mform): void {
-        global $SITE;
-        $orgtype = setup::values('organisation')['orgtype'];
-        $languages = get_string_manager()->get_list_of_translations();
-        $lang = setup::values('language')['lang'];
-        $enabled = [];
-        foreach (setup::modules() as $key => $declaration) {
-            if (setup::values('modules')[setup::module_element($key)]) {
-                $enabled[] = $declaration->get_title();
-            }
+        foreach (setup::summary() as $key => $row) {
+            $mform->addElement('static', 'summary_' . $key, $row['label'], s($row['value']));
         }
-        $rows = [
-            'organisation' => isset(setup::ORGTYPES[$orgtype]) ? get_string('setuporg:' . $orgtype, 'local_ltqconsole') : '',
-            'branding' => format_string($SITE->fullname, true, ['escape' => false]),
-            'language' => $languages[$lang] ?? $lang,
-            'login' => get_string(setup::values('login')['selfregistration'] ? 'yes' : 'no'),
-            'modules' => implode(', ', $enabled),
+    }
+
+    /**
+     * Show settings that config.php forces without letting them be changed.
+     *
+     * @param \MoodleQuickForm $mform Form.
+     */
+    private function freeze_forced(\MoodleQuickForm $mform): void {
+        $forced = [
+            'brandcolour' => setup::is_forced('brandcolour', 'theme_ltq'),
+            'usetheme' => setup::is_forced('theme'),
+            'lang' => setup::is_forced('lang'),
+            'selfregistration' => setup::is_forced('registerauth'),
         ];
-        foreach ($rows as $step => $value) {
-            $mform->addElement('static', 'summary_' . $step, get_string('setupstep:' . $step, 'local_ltqconsole'), s($value));
+        foreach (array_keys(array_filter($forced)) as $element) {
+            if ($mform->elementExists($element)) {
+                $mform->hardFreeze($element);
+            }
         }
     }
 
@@ -185,7 +188,7 @@ class setup_form extends \moodleform {
     #[\Override]
     public function validation($data, $files) {
         $errors = parent::validation($data, $files);
-        if (!empty($data['brandcolour']) && setup::has_theme()) {
+        if (!empty($data['brandcolour']) && setup::has_theme() && !setup::is_forced('brandcolour', 'theme_ltq')) {
             $setting = new \theme_ltq\admin\setting_brandcolour('theme_ltq/brandcolour', '', '', '');
             $error = $setting->check($data['brandcolour']);
             if ($error !== '') {

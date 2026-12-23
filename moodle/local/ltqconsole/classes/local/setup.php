@@ -106,7 +106,8 @@ final class setup {
                 $values = ['fullname' => $SITE->fullname, 'shortname' => $SITE->shortname];
                 if (self::has_theme()) {
                     $values['brandcolour'] = (string) get_config('theme_ltq', 'brandcolour');
-                    $values['usetheme'] = 1;
+                    // Mirrors the current theme: saving the step never switches the theme on its own.
+                    $values['usetheme'] = (int) (($CFG->theme ?? '') === 'ltq');
                 }
                 return $values;
             case 'language':
@@ -122,9 +123,82 @@ final class setup {
                 }
                 return $values;
             case 'starter':
-                return ['starter' => self::ORGTYPES[$orgtype] ?? ''];
+                // A starter site creates and changes content of the site, so none is preselected.
+                return ['starter' => ''];
             default:
                 return [];
+        }
+    }
+
+    /**
+     * Rows of the summary step.
+     *
+     * @return array[] Label and value (plain text), indexed by row.
+     */
+    public static function summary(): array {
+        global $SITE;
+        $orgtype = self::values('organisation')['orgtype'];
+        $languages = get_string_manager()->get_list_of_translations();
+        $lang = self::values('language')['lang'];
+        $modules = self::values('modules');
+        $enabled = [];
+        foreach (self::modules() as $key => $declaration) {
+            if ($modules[self::module_element($key)]) {
+                $enabled[] = $declaration->get_title();
+            }
+        }
+        $rows = [
+            'organisation' => isset(self::ORGTYPES[$orgtype]) ? get_string('setuporg:' . $orgtype, 'local_ltqconsole') : '',
+            'branding' => format_string($SITE->fullname, true, ['escape' => false]),
+            'language' => $languages[$lang] ?? $lang,
+            'login' => get_string(self::values('login')['selfregistration'] ? 'yes' : 'no'),
+            'modules' => implode(', ', $enabled),
+        ];
+        if (self::has_builder()) {
+            $installed = \local_ltqbuilder\local\starter\installer::installed();
+            $starter = get_string('setupnostarter', 'local_ltqconsole');
+            if ($installed !== null) {
+                $starterkey = $installed->get('starterkey');
+                $package = \local_ltqbuilder\local\starter\package::all()[$starterkey] ?? null;
+                $starter = $package ? \local_ltqbuilder\local\starter\package::text($package->manifest->title) : $starterkey;
+            }
+            $rows['starter'] = $starter;
+        }
+        $summary = [];
+        foreach ($rows as $step => $value) {
+            $summary[$step] = ['label' => get_string('setupstep:' . $step, 'local_ltqconsole'), 'value' => $value];
+        }
+        if (self::has_theme()) {
+            $colour = (string) get_config('theme_ltq', 'brandcolour');
+            $summary['brandcolour'] = [
+                'label' => get_string('setupbrandcolour', 'local_ltqconsole'),
+                'value' => $colour !== '' ? $colour : get_string('setupdefaultcolour', 'local_ltqconsole'),
+            ];
+        }
+        return $summary;
+    }
+
+    /**
+     * Whether config.php forces a setting. The wizard shows such a setting but cannot store it.
+     *
+     * @param string $name Setting name.
+     * @param string $plugin Plugin of the setting, empty for a core setting.
+     * @return bool
+     */
+    public static function is_forced(string $name, string $plugin = ''): bool {
+        global $CFG;
+        $forced = $plugin === '' ? ($CFG->config_php_settings ?? []) : ($CFG->forced_plugin_settings[$plugin] ?? []);
+        return array_key_exists($name, (array) $forced);
+    }
+
+    /**
+     * The wizard was opened: administrator logins are no longer sent to it.
+     *
+     * @return void
+     */
+    public static function opened(): void {
+        if (get_config('local_ltqconsole', 'setuppending')) {
+            unset_config('setuppending', 'local_ltqconsole');
         }
     }
 
@@ -159,19 +233,22 @@ final class setup {
             case 'branding':
                 $settings = ['s__fullname' => $data->fullname, 's__shortname' => $data->shortname];
                 if (self::has_theme()) {
-                    $settings['s_theme_ltq_brandcolour'] = $data->brandcolour;
+                    $settings['s_theme_ltq_brandcolour'] = $data->brandcolour ?? '';
                 }
                 self::write($settings);
-                if (!empty($data->usetheme) && ($CFG->theme ?? '') !== 'ltq') {
+                if (!empty($data->usetheme) && ($CFG->theme ?? '') !== 'ltq' && !self::is_forced('theme')) {
                     add_to_config_log('theme', $CFG->theme ?? '', 'ltq', null);
                     set_config('theme', 'ltq');
                     theme_reset_all_caches();
                 }
                 break;
             case 'language':
-                self::write(['s__lang' => $data->lang]);
+                self::write(['s__lang' => $data->lang ?? '']);
                 break;
             case 'login':
+                if (self::is_forced('registerauth')) {
+                    break;
+                }
                 if (!empty($data->selfregistration)) {
                     // Self registration by email; another method that is already chosen stays.
                     if (empty($CFG->registerauth)) {
@@ -199,7 +276,12 @@ final class setup {
                     }
                     \core_php_time_limit::raise(120);
                     $package = \local_ltqbuilder\local\starter\package::get($data->starter);
+                    $colour = self::has_theme() ? (string) get_config('theme_ltq', 'brandcolour') : '';
                     \local_ltqbuilder\local\starter\installer::install($package, (int) $USER->id);
+                    // The package brings its own brand colour; a colour that was chosen before stays.
+                    if ($colour !== '') {
+                        self::write(['s_theme_ltq_brandcolour' => $colour]);
+                    }
                 }
                 break;
             default:
@@ -216,6 +298,10 @@ final class setup {
      * @throws \moodle_exception setupnotsaved if a setting does not hold the value afterwards.
      */
     private static function write(array $settings): void {
+        // Settings forced by config.php cannot be stored and must not keep the step unfinished.
+        $settings = array_filter($settings, function (string $fullname): bool {
+            return !preg_match('/^s_(theme_ltq)?_(.+)$/', $fullname, $matches) || !self::is_forced($matches[2], $matches[1]);
+        }, ARRAY_FILTER_USE_KEY);
         admin_write_settings($settings);
         $failed = [];
         foreach ($settings as $fullname => $value) {
@@ -240,7 +326,9 @@ final class setup {
     }
 
     /**
-     * Send the first administrator who logs in after the installation to the wizard, once (AK1).
+     * Send administrators who log in after a new installation of the site to the wizard until it was opened (AK1).
+     *
+     * The flag stays until then because some login methods (OAuth 2) redirect to their own target and ignore this one.
      *
      * @param \core_user\hook\after_login_completed $hook The hook.
      * @return void
@@ -250,7 +338,6 @@ final class setup {
         if (WS_SERVER || AJAX_SCRIPT || !get_config('local_ltqconsole', 'setuppending') || !is_siteadmin()) {
             return;
         }
-        unset_config('setuppending', 'local_ltqconsole');
         $SESSION->wantsurl = (new \moodle_url('/local/ltqconsole/setup.php'))->out(false);
     }
 }

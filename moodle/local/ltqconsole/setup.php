@@ -31,6 +31,7 @@ use local_ltqconsole\local\setup;
 $url = new moodle_url('/local/ltqconsole/setup.php');
 // Requires login and moodle/site:config; the form checks the sesskey.
 admin_externalpage_setup('local_ltqconsole_setup', '', null, $url);
+setup::opened();
 
 $index = setup::step_to_show(optional_param('step', -1, PARAM_INT));
 $stepurl = new moodle_url($url, ['step' => $index]);

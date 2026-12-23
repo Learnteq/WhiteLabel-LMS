@@ -147,7 +147,7 @@ Jede schreibende Aktion prüft Capability und `sesskey`, Web Services zusätzlic
 
 ## Einrichtungsassistent
 
-`setup.php` führt in sieben Schritten durch die Ersteinrichtung (US-E14-001) und verlangt `moodle/site:config`. Er speichert nichts Eigenes außer Organisationstyp und Bearbeitungsstand (Plugin-Einstellungen `orgtype`, `setupstep`, `setupcompleted`); alle übrigen Werte sind Kerneinstellungen, Feature-Flags oder die Starter-Site. Die Markierung `setuppending` setzt nur die Neuinstallation. Sie bewirkt, dass die nächste Administrator-Anmeldung einmal in den Assistenten führt.
+`setup.php` führt in sieben Schritten durch die Ersteinrichtung (US-E14-001) und verlangt `moodle/site:config`. Er speichert nichts Eigenes außer Organisationstyp und Bearbeitungsstand (Plugin-Einstellungen `orgtype`, `setupstep`, `setupcompleted`); alle übrigen Werte sind Kerneinstellungen, Feature-Flags oder die Starter-Site. Die Markierung `setuppending` setzt nur eine Installation, die Teil der Installation von Moodle selbst ist (`during_initial_install()`). Sie bewirkt, dass Administrator-Anmeldungen in den Assistenten führen, bis er einmal geöffnet wurde. Auf bestehenden Websites ist er nur über die Website-Administration erreichbar. Durch `config.php` erzwungene Einstellungen zeigt der Assistent gesperrt an.
 
 ## Datenschutz
 
