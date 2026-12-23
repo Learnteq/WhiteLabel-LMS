@@ -110,10 +110,10 @@ Privacy Provider `null_provider` (Muster P0; 05, Abschnitt 9.3; 07, Abschnitt 4.
 
 | Kriterium | Umsetzung |
 |---|---|
-| US-E01-002 AK1 | Button mit Name und Logo über `auth_oauth2` bzw. `auth_saml2`; die Reihenfolge „oberhalb des lokalen Logins“ legt das Theme fest (in Boost unterhalb), `theme_ltq` (OP-7.S06) |
+| US-E01-002 AK1 | Button mit Name und Logo über `auth_oauth2` bzw. `auth_saml2`; die Reihenfolge „oberhalb des lokalen Logins“ legt das Theme fest: mit `theme_ltq` ab 0.6.0 oberhalb, in Boost unterhalb (OP-7.S06) |
 | US-E01-002 AK2 | umgesetzt (Nur Single Sign-on, Notfallzugang); „Notfallpfad nur für Admins“ nur als Anzeige: technisch bleibt die Passwortanmeldung für alle manuellen Konten offen, die Zusammenfassung warnt mit Anzahl sowie bei Selbstregistrierung und Gastzugang (OP-7.S11) |
 | US-E01-002 AK3 | Kern (`wantsurl` in `auth_oauth2`); ein Klick nur ohne Bestätigungs-E-Mail. Ab Werk ist die Bestätigung an (Schutz vor Kontoübernahme per E-Mail-Adresse, siehe Sicherheit), dann braucht die erste Anmeldung einmalig die Bestätigung per E-Mail (OP-7.S09, Risikoakzeptanz) |
-| US-E01-002 AK4 | Fehlermeldung bei Ausfall des Anbieters kommt vom Kern bzw. `auth_saml2`, nicht als Live-Region mit Kontakt des Mandanten (OP-7.S06) |
+| US-E01-002 AK4 | Mit `theme_ltq` ab 0.6.0 Meldung als Live-Region, wenn der Token-Abruf beim OpenID-Connect-Anbieter fehlschlägt; sonst Fehlermeldung des Kerns bzw. von `auth_saml2` (OP-7.S06) |
 | US-E16-001 AK1 | Assistent, Metadaten-Test, SP-Metadaten über `auth_saml2`; Einrichtungszeit unter 5 Minuten im Nutzertest zu prüfen (OP-7.S07) |
 | US-E16-001 AK2 | Merkmale ja; Gruppe zu Kohorte nicht (zuerst als Beitrag an `auth_saml2`, OP-7.S03) |
 | US-E16-001 AK3 | Prüfung der Assertions durch `auth_saml2`; der Assistent schaltet „nur signierte Assertions“ ein |
