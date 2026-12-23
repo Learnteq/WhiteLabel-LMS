@@ -67,6 +67,7 @@ $string['event:auditorgranted'] = 'Zugriff für eine Prüferin oder einen Prüfe
 $string['event:logdownloaded'] = 'Sicherheitsprotokoll als CSV heruntergeladen';
 $string['event:logread'] = 'Sicherheitsprotokoll über den Web Service gelesen';
 $string['event:logviewed'] = 'Sicherheitsprotokoll von einer Prüferin oder einem Prüfer angesehen';
+$string['event:sourcedownloaded'] = 'Bericht der Audit-Zentrale von einer Prüferin oder einem Prüfer heruntergeladen';
 $string['event:sourceviewed'] = 'Bericht der Audit-Zentrale von einer Prüferin oder einem Prüfer angesehen';
 $string['event:usersuspended'] = 'Konto gesperrt';
 $string['event:userunsuspended'] = 'Kontosperre aufgehoben';

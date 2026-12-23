@@ -69,6 +69,9 @@ final class catalogue {
     /** @var string Own record: an auditor opened a report source of the audit centre (US-E28-008). */
     public const SOURCE_VIEWED = 'local_ltqaudit:source_viewed';
 
+    /** @var string Own record: an auditor downloaded a report source of the audit centre (US-E28-008). */
+    public const SOURCE_DOWNLOADED = 'local_ltqaudit:source_downloaded';
+
     /** @var string Own record: read access for an auditor granted until a date (US-E25-001). */
     public const AUDITOR_GRANTED = 'local_ltqaudit:auditor_granted';
 

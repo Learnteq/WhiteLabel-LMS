@@ -23,6 +23,7 @@ use local_ltqaudit\tests\audit_testcase;
 use local_ltqfixture\registration;
 use local_ltqfixture\reportbuilder\local\systemreports\broken;
 use local_ltqfixture\reportbuilder\local\systemreports\users;
+use local_ltqfixture\reportbuilder\local\systemreports\users_with_a_class_name_that_is_longer_than_the_security_log_accepts as longname;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -91,7 +92,7 @@ final class sources_test extends audit_testcase {
         $messages = implode("\n", array_column($this->getDebuggingMessages(), 'message'));
         $this->resetDebugging();
 
-        $this->assertEquals([users::class, broken::class], array_keys($all));
+        $this->assertEquals([users::class, broken::class, longname::class], array_keys($all));
         $this->assertSame(get_string('user'), (string) $all[users::class]['title']);
         $this->assertStringContainsString("nocapability' of 'local_ltqfixture' rejected", $messages);
         $this->assertStringContainsString("unknowncapability' of 'local_ltqfixture' rejected", $messages);
@@ -182,6 +183,44 @@ final class sources_test extends audit_testcase {
         $report->require_can_view();
 
         $this->assertCount(1, $this->entries(catalogue::SOURCE_VIEWED));
+        $this->resetDebugging();
+    }
+
+    /**
+     * A download by an auditor is recorded as a download, not as a view (QA-AU0.2.0-006).
+     */
+    public function test_auditor_download_is_recorded(): void {
+        $auditor = $this->login_with([registration::CAPABILITY]);
+        $this->setAdminUser();
+        auditors::grant((int) $auditor->id, self::START + DAYSECS);
+        $this->setUser($auditor);
+        $_POST['download'] = 'csv';
+
+        $report = system_report_factory::create(users::class, \context_system::instance());
+        $this->assertTrue($report->can_be_downloaded());
+
+        $this->assertCount(1, $this->entries(catalogue::SOURCE_DOWNLOADED));
+        $this->assertSame([], $this->entries(catalogue::SOURCE_VIEWED));
+        $this->resetDebugging();
+    }
+
+    /**
+     * A class name longer than the log accepts is shortened, not dropped (QA-AU0.2.0-005).
+     */
+    public function test_long_class_name_is_recorded(): void {
+        $this->assertGreaterThan(100, strlen(longname::class));
+        $auditor = $this->login_with([registration::CAPABILITY]);
+        $this->setAdminUser();
+        auditors::grant((int) $auditor->id, self::START + DAYSECS);
+        $this->setUser($auditor);
+
+        system_report_factory::create(longname::class, \context_system::instance())->require_can_view();
+
+        $entries = $this->entries(catalogue::SOURCE_VIEWED);
+        $this->assertCount(1, $entries);
+        $name = seclog::decode_payload($entries[0]->payload)['other']['report'] ?? '';
+        $this->assertStringStartsWith('local_ltqfixture\\', $name);
+        $this->assertStringEndsWith('the_security_log_accepts', $name);
         $this->resetDebugging();
     }
 }

@@ -67,6 +67,7 @@ $string['event:auditorgranted'] = 'Access for an auditor granted';
 $string['event:logdownloaded'] = 'Security log downloaded as CSV';
 $string['event:logread'] = 'Security log read through the web service';
 $string['event:logviewed'] = 'Security log viewed by an auditor';
+$string['event:sourcedownloaded'] = 'Report of the audit centre downloaded by an auditor';
 $string['event:sourceviewed'] = 'Report of the audit centre viewed by an auditor';
 $string['event:usersuspended'] = 'Account suspended';
 $string['event:userunsuspended'] = 'Account no longer suspended';

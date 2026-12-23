@@ -79,7 +79,7 @@ public static function register(\local_ltqaudit\hook\report_sources $hook): void
 - Sichtbar ist eine Quelle nur mit `local/ltqaudit:viewsecuritylog` und dem Recht der Quelle, beide im Systemkontext, und bei eingeschaltetem Feature-Schlüssel `local_ltqaudit` (sowie dem optionalen vierten Parameter, einem Feature-Schlüssel der Quelle). Die Prüfung ist in `source_report` final und gilt damit auch für Blättern, Filtern und Download. Die Prüferrolle hat das Recht der Quelle nicht von selbst.
 - Berichtsparameter kommen vom Browser und sind nicht vertrauenswürdig. Die Quelle zeigt keine Daten, die ihr Recht nicht deckt, und stützt sich nicht auf den übergebenen Kontext.
 - Wirft eine Quelle beim Laden einen Fehler, steht an ihrer Stelle „Bericht derzeit nicht verfügbar“; der Fehler wird mit dem Klassennamen protokolliert.
-- Jede Ansicht durch eine Person mit aktiver Prüfer-Erteilung steht als `local_ltqaudit:source_viewed` im Sicherheitsprotokoll.
+- Jede Ansicht durch eine Person mit aktiver Prüfer-Erteilung steht als `local_ltqaudit:source_viewed` im Sicherheitsprotokoll, ein Download als `local_ltqaudit:source_downloaded`.
 - Nach der Deinstallation eines Plugins verschwinden Bericht und Menüpunkt, weil nichts Eigenes gespeichert wird. Der Kern legt je Systembericht eine technische Zeile in `reportbuilder_report` an, die stehen bleibt und nirgends angezeigt wird.
 - Für frei zusammenstellbare Berichte im Report Builder liefert das Plugin zusätzlich eine `reportbuilder\datasource`-Klasse; diese findet der Kern selbst, und dort gelten die Rechte des Report Builders, nicht die der Audit-Zentrale.
 

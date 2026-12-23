@@ -35,8 +35,8 @@ use local_ltqaudit\local\sources;
  */
 abstract class source_report extends system_report {
     /**
-     * Whether the current user may see the report. An access of an auditor is recorded once per request and report
-     * (US-E25-001 AK3).
+     * Whether the current user may see the report. An access of an auditor is recorded once per request, report and kind
+     * of access, view or download (US-E25-001 AK3).
      *
      * @return bool
      */
@@ -49,12 +49,26 @@ abstract class source_report extends system_report {
         }
         if (auditors::has_active((int) $USER->id)) {
             $cache = \core_cache\cache::make_from_params(\core_cache\store::MODE_REQUEST, 'local_ltqaudit', 'sourceviews');
-            $key = sha1($USER->id . static::class);
+            // The download script of the core is the only caller that passes this parameter.
+            $event = optional_param('download', '', PARAM_ALPHA) !== '' && $this->is_downloadable()
+                ? catalogue::SOURCE_DOWNLOADED : catalogue::SOURCE_VIEWED;
+            $key = sha1($USER->id . $event . static::class);
             if (!$cache->get($key)) {
-                seclog::record_access(catalogue::SOURCE_VIEWED, ['report' => static::class]);
+                seclog::record_access($event, ['report' => self::log_name()]);
                 $cache->set($key, 1);
             }
         }
         return true;
+    }
+
+    /**
+     * Class name for the security log, which accepts identifiers of at most 100 characters: a longer name keeps its
+     * start (component) and its end (class).
+     *
+     * @return string
+     */
+    private static function log_name(): string {
+        $name = static::class;
+        return strlen($name) > 100 ? substr($name, 0, 49) . ':' . substr($name, -50) : $name;
     }
 }

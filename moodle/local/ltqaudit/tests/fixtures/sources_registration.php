@@ -36,6 +36,8 @@ class registration {
         $title = new \lang_string('user');
         $hook->add($title, reportbuilder\local\systemreports\users::class, self::CAPABILITY);
         $hook->add($title, reportbuilder\local\systemreports\broken::class, self::CAPABILITY);
+        $long = reportbuilder\local\systemreports\users_with_a_class_name_that_is_longer_than_the_security_log_accepts::class;
+        $hook->add($title, $long, self::CAPABILITY);
         $hook->add($title, reportbuilder\local\systemreports\nocapability::class);
         $hook->add($title, reportbuilder\local\systemreports\unknowncapability::class, 'local/ltqfixture:missing');
     }

@@ -86,3 +86,12 @@ Keine Freigabe: Inkrement 27, kein Release. Der Branch ist nicht gemergt. Beding
 - OP-7.N27-01: zwei unabhängige Reviews.
 - OP-7.N27-02: fachliche Entscheidungen.
 - OP-7.N27-03: Nachweise von Hand.
+
+## Nachtrag 2026-12-24: Berichtsquellen der Audit-Zentrale (US-E28-008)
+
+Quelle: Review zum Pull Request 67. PHPUnit, Behat und CI sind nicht gelaufen; ausgeführt ist nur die Syntaxprüfung.
+
+| ID | Schweregrad | Befund | Reparatur | Regressionstest | Nachtest |
+|---|---|---|---|---|---|
+| QA-AU0.2.0-005 | niedrig | Ein Klassenname mit mehr als 100 Zeichen fiel im Protokolleintrag unter `report` weg | Name wird gekürzt (Anfang und Ende bleiben) | `sources_test::test_long_class_name_is_recorded` | offen |
+| QA-AU0.2.0-006 | niedrig | Ein Download durch eine Prüferin oder einen Prüfer stand nur als Ansicht im Protokoll | eigener Eintrag `source_downloaded` | `sources_test::test_auditor_download_is_recorded` | offen |
