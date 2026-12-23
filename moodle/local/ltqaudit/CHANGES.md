@@ -5,7 +5,7 @@
 - Hook `local_ltqaudit\hook\report_sources` und Basisklasse `source_report` für Berichte anderer Plugins mit Pflichtrecht.
 - Seite „Berichte der Audit-Zentrale“ (`sources.php`); Menüpunkt nur, wenn eine Quelle sichtbar ist. Fehlerhafte Quellen werden einzeln gemeldet.
 - Ansichten durch Prüferinnen und Prüfer stehen als `source_viewed` im Sicherheitsprotokoll.
-- Keine neuen Rechte oder Tabellen. Tests (`sources_test`) geschrieben, noch nicht ausgeführt.
+- Version 2026122310 ohne Upgrade-Schritt. Keine neuen Rechte oder Tabellen. Tests (`sources_test`) geschrieben, noch nicht ausgeführt.
 
 ## 0.2.0 (unveröffentlicht)
 

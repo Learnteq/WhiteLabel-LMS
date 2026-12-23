@@ -122,6 +122,9 @@ final class sources {
     private static function log_failure(string $name, \Throwable $e): void {
         $message = "local_ltqaudit: report source '{$name}' failed: " . get_class($e) . ': ' . $e->getMessage();
         debugging($message, DEBUG_DEVELOPER);
-        error_log($message);
+        if (!PHPUNIT_TEST) {
+            // phpcs:ignore moodle.PHP.ForbiddenFunctions.FoundWithAlternative -- Operators see it without debugging.
+            error_log($message);
+        }
     }
 }
