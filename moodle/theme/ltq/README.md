@@ -125,7 +125,7 @@ Startskript und CSP ab 5.3: Nutzt das Theme den Kern-Farbmodus, setzt der Kern f
 
 Über den Hook `\theme_ltq\hook\region_extend` ergänzen Plugins Inhalte, ohne Ausgaben des Kerns zu ersetzen. Bisher gibt es eine Region: `course_after_sections` auf der Kursseite (Seitentyp `course-view-*`, nicht die Seite eines einzelnen Abschnitts), im Hauptbereich unter der Abschnittsliste.
 
-Ein Plugin registriert einen Rückruf in `db/hooks.php`, prüft selbst Rechte und Feature-Flag und meldet mit `add($component, $priority, $factory)` eine Fabrik an, die ein `renderable` oder `null` liefert. Höhere Priorität steht zuerst. Die eigentliche Arbeit gehört in die Fabrik: Ein Fehler dort entfernt nur diesen Beitrag. Wirft der Rückruf selbst, entfallen auch die Beiträge später aufgerufener Rückrufe. Fehler stehen im Fehlerprotokoll des Servers. Ohne Ausgabe entsteht kein Element; mit Ausgabe umschließt `<div data-ltq-region="course_after_sections">` alle Beiträge.
+Ein Plugin registriert einen Rückruf in `db/hooks.php`, prüft selbst Rechte und Feature-Flag und meldet mit `add($component, $priority, $factory)` eine Fabrik an, die ein `renderable` oder `null` liefert. Gerendert wird mit dem Kern-Renderer des Themes, ein eigenes Objekt braucht deshalb `templatable`. Höhere Priorität steht zuerst. Die eigentliche Arbeit gehört in die Fabrik: Ein Fehler dort entfernt nur diesen Beitrag. Wirft der Rückruf selbst, entfallen auch die Beiträge später aufgerufener Rückrufe. Fehler stehen im Fehlerprotokoll des Servers. Ohne Ausgabe entsteht kein Element; mit Ausgabe umschließt `<div data-ltq-region="course_after_sections">` alle Beiträge.
 
 ## Slots für andere Plugins (ADR-0015 Entscheidung 1)
 
