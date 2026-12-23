@@ -42,7 +42,7 @@ Inkrement 4, Teil A: visueller Editor (OP-7.B03) und Schriften in der Vorschau (
 
 - `preview_frame` und `preview_host`: Schreibrichtung und Auswahl per `postMessage`, Klick auf einen Block meldet ihn dem Editor, Links navigieren in der Vorschau nicht; `preview_host::connect()` für den Editor.
 - `page_html::render()` mit Betrachter für die Vorschau, neu `render_document()`.
-
+- US-E17-011 AK4 (OP-7.D07): Die Web Services melden bei ausgeschaltetem Modul `featuredisabled`, bevor sie Seite oder Kontext laden (vorher bei unbekannter ID `invalidpage` bzw. ein Fehler des Kerns).
 
 ## 0.1.0 (2026-12-01, Alpha)
 
@@ -82,4 +82,3 @@ Inkrement 3: Builder-Kern serverseitig, noch ohne visuellen Editor.
 - QA-B0.1.0-018: Vorschau-Token prüft die Person bei jedem Aufruf; Mediendateien nur aus der Revision des Tokens.
 - QA-B0.1.0-019: Cache-Schlüssel enthält den Namen des Themes.
 - QA-B0.1.0-020: Überschriften ohne sichtbaren Text sind R03-Fehler.
-- US-E17-011 AK4 (OP-7.D07): Die Web Services melden bei ausgeschaltetem Modul `featuredisabled`, bevor sie Seite oder Kontext laden (vorher bei unbekannter ID `invalidpage` bzw. ein Fehler des Kerns).

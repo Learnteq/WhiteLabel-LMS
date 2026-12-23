@@ -53,6 +53,7 @@ class get_block_types extends base {
         $context = $params['contextid'] ? \context::instance_by_id($params['contextid']) : \context_system::instance();
         self::validate_context($context);
         require_capability('local/ltqbuilder:edit', $context);
+        \local_ltqbuilder\local\feature::require_enabled($context);
         $types = [];
         foreach (\local_ltqbuilder\local\registry::get_types() as $type) {
             $types[] = [

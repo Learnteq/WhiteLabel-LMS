@@ -48,6 +48,7 @@ abstract class base extends external_api {
         $context = $page->get_context();
         self::validate_context($context);
         require_capability($capability, $context);
+        feature::require_enabled($context);
         return $page;
     }
 
