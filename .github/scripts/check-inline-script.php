@@ -12,7 +12,7 @@ if (!is_dir($root)) {
     exit(2);
 }
 
-// Real event names only, so that keys such as 'onlyenabled' are not reported.
+// Inside a literal tag every on* attribute counts; as array key only real event names, so that 'onlyenabled' passes.
 $events = 'on(?:abort|animationend|beforeunload|blur|change|click|contextmenu|copy|cut|dblclick|drag|dragend|dragover'
     . '|dragstart|drop|error|focus|focusin|focusout|input|invalid|keydown|keypress|keyup|load|mousedown|mouseenter'
     . '|mouseleave|mousemove|mouseout|mouseover|mouseup|paste|pointerdown|pointerup|reset|resize|scroll|select|submit'
@@ -23,7 +23,7 @@ $rules = [
         '~<script\b(?![^>]*application/(?:ld\+)?json)[^>]*(?<!/)>(?!\s*<\\\\?/script\s*>)~i',
     // In a literal tag, as array key of attributes (html_writer) or as array element.
     'on*-Attribut' =>
-        '~<[a-z][^<>]*?[\s"\'/]' . $events . '\s*=|[\'"]' . $events . '[\'"]\s*(?:=>|\]\s*=(?!=))~i',
+        '~<[a-z][^<>]*?[\s"\'/]on[a-z]+\s*=|[\'"]' . $events . '[\'"]\s*(?:=>|\]\s*=(?!=))~i',
     'javascript:-URL' => '~["\'=(]\s*javascript:~i',
 ];
 
