@@ -187,6 +187,10 @@ final class learning_path_test extends \advanced_testcase {
         $teacher = $this->getDataGenerator()->create_and_enrol($course, 'editingteacher');
         $this->setUser($teacher);
         $this->assertNull(learning_path::export($this->course_page($course)));
+
+        // A learner who may also edit: only editing mode hides the path.
+        $this->getDataGenerator()->enrol_user($teacher->id, $course->id, 'student');
+        $this->assertNotNull(learning_path::export($this->course_page($course)));
         $USER->editing = 1;
         $this->assertNull(learning_path::export($this->course_page($course)));
     }
