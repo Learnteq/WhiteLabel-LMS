@@ -36,6 +36,7 @@ theme/ltq/
     form/colourmode_form.php          Seite „Darstellung“ (Schriftgröße, Farbmodus, Schrift, Bewegung)
     output/core_renderer.php          der eine Renderer des Themes: Slots, Kurs-Header, Aktivitätsnavigation, Kursbild-Farbe,
                                       Bereiche der Aufgabe
+    hook/region_extend.php            Hook für Ausgaberegionen (course_after_sections)
     hook/slot_content.php             Hook für Slots (frontpage und login)
     api/palette.php                   öffentlicher Lesezugriff auf die Farb-Tokens inklusive Markenfarbe
     privacy/provider.php              Nutzerpräferenzen Farbmodus, Schriftgröße, Schrift, Bewegung
@@ -119,6 +120,12 @@ Schichten: Ist der Kern-Farbmodus vorhanden und eingeschaltet (5.3, `theme_boost
 Das Modul `theme_ltq/colourmode` wird auf jeder Seite initialisiert, auch wenn der Kopfleisten-Umschalter ausgeblendet ist, damit die Präferenz angemeldeter Personen ins Cookie gespiegelt wird und die Login-Seite nach dem Abmelden den gewählten Modus zeigt.
 
 Startskript und CSP ab 5.3: Nutzt das Theme den Kern-Farbmodus, setzt der Kern für „System“ ein Inline-Skript in den Kopf, und das Theme fügt kein eigenes hinzu. Ohne Inline-Skript (CSP, ADR-0014 Nr. 6) wird der Kern-Callback `theme_boost\hook_listener::before_standard_head_html_generation_listener` über `$CFG->hooks_callback_overrides` abgeschaltet; das Theme erkennt das (Feature Detection in `compat::core_start_script_active()`) und bindet dann sein statisches Startskript ein. CSP-Konformität ab 5.3 setzt diese Konfiguration voraus.
+
+## Ausgaberegionen für andere Plugins (EP-01, ADR-0016)
+
+Über den Hook `\theme_ltq\hook\region_extend` ergänzen Plugins Inhalte, ohne Ausgaben des Kerns zu ersetzen. Bisher gibt es eine Region: `course_after_sections` auf der Kursseite (Seitentyp `course-view-*`, nicht die Seite eines einzelnen Abschnitts), im Hauptbereich unter der Abschnittsliste.
+
+Ein Plugin registriert einen Rückruf in `db/hooks.php`, prüft selbst Rechte und Feature-Flag und meldet mit `add($component, $priority, $factory)` eine Fabrik an, die ein `renderable` oder `null` liefert. Höhere Priorität steht zuerst. Die eigentliche Arbeit gehört in die Fabrik: Ein Fehler dort entfernt nur diesen Beitrag. Wirft der Rückruf selbst, entfallen auch die Beiträge später aufgerufener Rückrufe. Fehler stehen im Fehlerprotokoll des Servers. Ohne Ausgabe entsteht kein Element; mit Ausgabe umschließt `<div data-ltq-region="course_after_sections">` alle Beiträge.
 
 ## Slots für andere Plugins (ADR-0015 Entscheidung 1)
 

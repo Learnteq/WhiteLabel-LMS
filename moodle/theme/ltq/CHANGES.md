@@ -1,5 +1,22 @@
 # Änderungen theme_ltq
 
+## 0.5.0 (unveröffentlicht)
+
+Version 2026122302: Ausgaberegion auf der Kursseite (US-E28-001, EP-01). `requires` und `supported` unverändert, keine Datenbankänderung, keine neuen Einstellungen, kein Template-Override.
+
+### Neu
+
+- Hook `theme_ltq\hook\region_extend` mit der Region `course_after_sections` unter der Abschnittsliste der Kursseite, ausgegeben über `core_renderer::main_content()`. Jeder Beitrag wird einzeln erzeugt und gerendert; ohne Ausgabe bleibt die Seite unverändert.
+
+### Nicht enthalten
+
+- Die übrigen Regionen aus EP-01, die Punkte auf Dashboard, Aktivitätsseite und in der Editor-Werkzeugleiste, das Beispiel-Plugin und die Signaturdatei mit Vertragstest.
+- Die Pflicht zur Angabe von Recht und Feature-Schlüssel je Registrierung (ADR-0016 Entscheidung 5) erzwingt der Hook nicht; der Rückruf prüft beides selbst.
+
+### Tests
+
+- PHPUnit: `tests/hook/region_extend_test.php`.
+
 ## 0.4.0 (unveröffentlicht)
 
 Version 2026122100, Inkrement 21 der Phase 7: Überarbeitung der Oberfläche nach [ADR-0030](../../../docs/adr/0030-visuelle-richtung-theme.md) (Richtung „Premium-SaaS-Standard“). `requires` und `supported` unverändert, keine Datenbankänderung, keine neuen Einstellungen, keine Template-Änderung.

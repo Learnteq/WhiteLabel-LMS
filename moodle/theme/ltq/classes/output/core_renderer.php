@@ -17,6 +17,7 @@
 namespace theme_ltq\output;
 
 use theme_ltq\api\palette;
+use theme_ltq\hook\region_extend;
 use theme_ltq\hook\slot_content;
 use theme_ltq\local\assign_progress;
 use theme_ltq\local\assign_status;
@@ -380,6 +381,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
     /**
      * Main region of the page.
      *
+     * On the course page the region "course_after_sections" follows below the content of the core (EP-01).
      * On the site front page the slot "frontpage" comes first, the core front page content follows below it. On the
      * login page (page type login-index; other pages with the layout login, such as sign-up, forgotten password or
      * MFA, stay unchanged) the slot "login" surrounds the output of the core: the content of the slot is placed around
@@ -391,7 +393,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return string HTML fragment.
      */
     public function main_content() {
-        $main = parent::main_content();
+        $main = $this->ltq_add_course_region(parent::main_content());
         $assign = $this->ltq_assign_areas();
         $opening = '<div role="main">';
         if ($assign !== '' && str_starts_with($main, $opening)) {
@@ -425,6 +427,72 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $slot = str_replace(slot_content::CORE_MARKER, '', $slot);
         $wrapped = \html_writer::div($slot, 'ltq-slot ltq-slot-' . $slotname, ['data-ltq-slot' => $slotname]);
         return $opening . $wrapped . $core . $closing;
+    }
+
+    /**
+     * Add the region below the list of sections to the main region of the course page (US-E28-001 AK1).
+     *
+     * The page of a single section (course-view-section-*) has no list of sections and gets no region.
+     *
+     * @param string $main Main region of the core.
+     * @return string
+     */
+    private function ltq_add_course_region(string $main): string {
+        $pagetype = (string) $this->page->pagetype;
+        if (
+            $this->page->pagelayout !== 'course' || !str_starts_with($pagetype, 'course-view-')
+                || str_starts_with($pagetype, 'course-view-section-') || !str_ends_with($main, '</div>')
+        ) {
+            return $main;
+        }
+        $region = $this->ltq_region(region_extend::COURSE_AFTER_SECTIONS);
+        return $region === '' ? $main : substr($main, 0, -strlen('</div>')) . $region . '</div>';
+    }
+
+    /**
+     * Content of an output region, collected through the hook {@see region_extend}.
+     *
+     * Every factory is called and rendered on its own, so a failure only loses that contribution (US-E28-001 AK3).
+     * A callback that fails itself ends the dispatch; contributions registered before it are still shown.
+     *
+     * @param string $region Region name.
+     * @return string HTML in a wrapper, or an empty string without any output (US-E28-001 AK2).
+     */
+    public function ltq_region(string $region): string {
+        $hook = new region_extend($region, $this->page->context, (string) $this->page->pagetype);
+        try {
+            \core\di::get(\core\hook\manager::class)->dispatch($hook);
+        } catch (\Throwable $e) {
+            $this->ltq_log_region_failure($region, 'a callback', $e);
+        }
+        $html = '';
+        foreach ($hook->get_contributions() as $contribution) {
+            try {
+                $renderable = $contribution['factory']();
+                if ($renderable !== null) {
+                    $html .= $this->render($renderable);
+                }
+            } catch (\Throwable $e) {
+                $this->ltq_log_region_failure($region, $contribution['component'], $e);
+            }
+        }
+        return trim($html) === '' ? '' : \html_writer::div($html, '', ['data-ltq-region' => $region]);
+    }
+
+    /**
+     * Log a failed contribution to a region, also on sites without debugging.
+     *
+     * @param string $region Region name.
+     * @param string $source Component, or a description of the source.
+     * @param \Throwable $e The failure.
+     */
+    private function ltq_log_region_failure(string $region, string $source, \Throwable $e): void {
+        $message = "theme_ltq: region {$region}: {$source} failed: " . get_class($e) . ': ' . $e->getMessage();
+        debugging($message, DEBUG_DEVELOPER);
+        if (!PHPUNIT_TEST) {
+            // phpcs:ignore moodle.PHP.ForbiddenFunctions.FoundWithAlternative
+            error_log($message);
+        }
     }
 
     /**
