@@ -48,8 +48,10 @@ if (!installed($component)) {
     exit(1);
 }
 // Data that the installation creates only through adhoc tasks, such as starter content, must exist first.
-passthru(escapeshellarg(PHP_BINARY) . ' admin/cli/adhoc_task.php --execute', $status); // nosemgrep: php.lang.security.exec-use.exec-use -- no input.
-if ($status !== 0) {
+// The command ends with 0 even if a task fails, so its output is checked too.
+exec(escapeshellarg(PHP_BINARY) . ' admin/cli/adhoc_task.php --execute', $output, $status); // nosemgrep: php.lang.security.exec-use.exec-use -- no input.
+echo implode("\n", $output) . "\n";
+if ($status !== 0 || str_contains(implode("\n", $output), 'Adhoc task failed')) {
     fwrite(STDERR, "Die wartenden Aufgaben konnten nicht ausgeführt werden.\n");
     exit(1);
 }
