@@ -249,7 +249,7 @@ final class session_guard_test extends exam_testcase {
 
         quiz_settings::save((int) $quiz->cmid, true, 60, 10);
         \local_ltqconsole\api\features::set_state(hook_callbacks::FEATURE, \context_course::instance($course->id), false);
-        $this->assert_error('notexammode', $attemptobj->get_attemptid());
+        $this->assert_error('featuredisabled', $attemptobj->get_attemptid());
 
         $this->assert_error('invalidattempt', $attemptobj->get_attemptid() + 1000);
         $this->assertSame(0, compat::get_touches_for_testing());

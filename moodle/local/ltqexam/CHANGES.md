@@ -10,3 +10,4 @@
 - Hooks `before_footer_html_generation`, `before_http_headers`, `mod_quiz\hook\attempt_state_changed` und `feature_registration`; Feature-Flag `local_ltqexam` (harte Abhängigkeit `local_ltqconsole`).
 - Privacy Provider nach Muster P2, Aufbewahrung 365 Tage über die geplante Aufgabe `cleanup`, keine Verhaltensdaten (ADR-0007).
 - Tests: PHPUnit einschließlich Leistungstest mit Abfragezählung, Behat ohne JavaScript, Barrierefreiheit mit axe in Boost und `theme_ltq`; CI-Matrix mit sechs Einträgen.
+- US-E17-011 AK4 (OP-7.D04): `local_ltqexam_extend_session` meldet bei ausgeschaltetem Feature-Schlüssel `featuredisabled` (`local_ltqconsole`) statt `notexammode`.

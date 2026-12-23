@@ -130,7 +130,7 @@ final class extend_session_test extends exam_testcase {
         $attemptobj = $this->start_attempt($quiz, $student);
         \local_ltqconsole\api\features::set_state('local_ltqexam', \context_system::instance(), false);
         $this->setUser($student);
-        $this->expectExceptionMessage(get_string('notexammode', 'local_ltqexam'));
+        $this->expectExceptionMessage(get_string('featuredisabled', 'local_ltqconsole'));
         $this->call($attemptobj->get_attemptid(), 'manual');
     }
 }

@@ -589,6 +589,22 @@ final class external_test extends content_testcase {
     }
 
     /**
+     * With the feature off no field profile is saved and the call fails with featuredisabled.
+     */
+    public function test_save_fieldprofile_feature_disabled(): void {
+        global $DB;
+        $this->setAdminUser();
+        compat::override_for_testing(['feature:' . \local_ltqcontent\api\content::FEATURE => false]);
+        try {
+            save_fieldprofile::execute(0, 'minimal', 'Minimal', ['title']);
+            $this->fail('A switched off module must refuse the call.');
+        } catch (\moodle_exception $e) {
+            $this->assertSame('featuredisabled', $e->errorcode);
+        }
+        $this->assertFalse($DB->record_exists('local_ltqcontent_profile', ['shortname' => 'minimal']));
+    }
+
+    /**
      * The PHP interface applies the profile of the calling component and logs the component.
      */
     public function test_php_interface_with_component(): void {
