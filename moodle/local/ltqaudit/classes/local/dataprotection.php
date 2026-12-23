@@ -142,9 +142,42 @@ final class dataprotection {
                 $providers[$component] = $manager->component_is_compliant($component);
             }
         }
-        // By component, then the missing ones first (the sort of PHP is stable).
+        return self::missing_first($providers);
+    }
+
+    /**
+     * Sort by component, then the ones without provider first (the sort of PHP is stable).
+     *
+     * @param array<string, bool> $providers Component to whether the provider is present.
+     * @return array<string, bool>
+     */
+    public static function missing_first(array $providers): array {
         ksort($providers);
         asort($providers);
         return $providers;
+    }
+
+    /**
+     * Record a view of the report by a person with an active grant as auditor (US-E25-001 AK3). Nothing is recorded
+     * for other persons or while the feature is off.
+     *
+     * @param string $kind One of VIEWS.
+     * @param int $count Entries shown.
+     * @param int $total Entries in all.
+     * @param int $page Page number.
+     * @return void
+     */
+    public static function record_view(string $kind, int $count, int $total, int $page): void {
+        global $USER;
+        if (!compat::feature_enabled() || !auditors::has_active((int) $USER->id)) {
+            return;
+        }
+        seclog::record_access(catalogue::DATAPROTECTION_VIEWED, [
+            'view' => 'dataprotection',
+            'kind' => $kind,
+            'count' => $count,
+            'total' => $total,
+            'page' => $page,
+        ]);
     }
 }

@@ -100,6 +100,10 @@ final class auditors_test extends audit_testcase {
         $this->assertSame('Access for an auditor granted', report::event_label(catalogue::AUDITOR_GRANTED));
         $this->assertSame('Access of an auditor ended', report::event_label(catalogue::AUDITOR_ENDED));
         $this->assertSame('Security log viewed by an auditor', report::event_label(catalogue::LOG_VIEWED));
+        $this->assertSame(
+            'Data protection evidence viewed by an auditor',
+            report::event_label(catalogue::DATAPROTECTION_VIEWED)
+        );
     }
 
     /**

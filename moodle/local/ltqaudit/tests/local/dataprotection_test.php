@@ -139,4 +139,94 @@ final class dataprotection_test extends audit_testcase {
         sort($sorted);
         $this->assertSame($sorted, $states);
     }
+
+    /**
+     * The missing providers come first, each group ordered by component (AK3).
+     */
+    public function test_missing_first(): void {
+        $sorted = dataprotection::missing_first(['mod_b' => true, 'tool_z' => false, 'mod_a' => true, 'block_y' => false]);
+
+        $this->assertSame(['block_y' => false, 'tool_z' => false, 'mod_a' => true, 'mod_b' => true], $sorted);
+    }
+
+    /**
+     * An auditor with a grant may read the report and the view is recorded; a person without the right and an auditor
+     * whose date is reached may not, and nothing is recorded for them (US-E25-001 AK2 and AK3). The steps repeat those
+     * of dataprotection.php: end an expired access, check the capability, record the view.
+     */
+    public function test_access_and_view_record(): void {
+        $auditor = $this->getDataGenerator()->create_user();
+        $other = $this->getDataGenerator()->create_user();
+        auditors::grant((int) $auditor->id, self::START + DAYSECS);
+        $this->clear_log();
+        $open = function (\stdClass $user): bool {
+            $this->setUser($user);
+            auditors::expire((int) $user->id);
+            $may = has_capability(auditors::VIEW, \context_system::instance());
+            dataprotection::record_view('policies', 2, 2, 0);
+            return $may;
+        };
+
+        $this->assertFalse($open($other));
+        $this->assertCount(0, $this->entries(catalogue::DATAPROTECTION_VIEWED));
+
+        $this->assertTrue($open($auditor));
+        $entries = $this->entries(catalogue::DATAPROTECTION_VIEWED);
+        $this->assertCount(1, $entries);
+        $this->assertEquals($auditor->id, $entries[0]->actorid);
+        $this->assertSame(
+            ['view' => 'dataprotection', 'kind' => 'policies', 'count' => 2, 'total' => 2, 'page' => 0],
+            seclog::decode_payload($entries[0]->payload)['other']
+        );
+        $this->assertCount(0, $this->entries(catalogue::LOG_VIEWED));
+
+        $this->set_time(self::START + DAYSECS);
+        $this->assertFalse($open($auditor));
+        $this->assertCount(1, $this->entries(catalogue::DATAPROTECTION_VIEWED));
+    }
+
+    /**
+     * With the feature key off no view is recorded.
+     */
+    public function test_view_record_with_feature_off(): void {
+        $auditor = $this->getDataGenerator()->create_user();
+        auditors::grant((int) $auditor->id, self::START + DAYSECS);
+        $this->clear_log();
+        compat::override_for_testing(['feature' => false, 'ip' => self::IP]);
+        $this->setUser($auditor);
+
+        dataprotection::record_view('requests', 0, 0, 0);
+
+        $this->assertCount(0, $this->entries(catalogue::DATAPROTECTION_VIEWED));
+    }
+
+    /**
+     * The auditor texts name the data protection evidence, also in the description of an existing role after the
+     * upgrade step.
+     */
+    public function test_auditor_texts(): void {
+        global $DB;
+        $a = (object) ['name' => 'Anna', 'date' => 'today'];
+        foreach (['auditor:granted', 'auditor:intro', 'role:description'] as $identifier) {
+            $this->assertStringContainsString('data protection evidence', get_string($identifier, 'local_ltqaudit', $a));
+        }
+        $DB->set_field('role', 'description', 'Old text', ['shortname' => auditors::ROLE]);
+
+        auditors::update_role_description();
+
+        $this->assertSame(
+            get_string('role:description', 'local_ltqaudit'),
+            $DB->get_field('role', 'description', ['shortname' => auditors::ROLE])
+        );
+    }
+
+    /**
+     * The core tools whose tables are read are declared as dependencies.
+     */
+    public function test_dependencies(): void {
+        $dependencies = \core_plugin_manager::instance()->get_plugin_info('local_ltqaudit')->dependencies;
+
+        $this->assertArrayHasKey('tool_dataprivacy', $dependencies);
+        $this->assertArrayHasKey('tool_policy', $dependencies);
+    }
 }

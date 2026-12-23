@@ -26,10 +26,8 @@ require(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
 use local_ltqaudit\local\auditors;
-use local_ltqaudit\local\catalogue;
 use local_ltqaudit\local\compat;
 use local_ltqaudit\local\dataprotection;
-use local_ltqaudit\local\seclog;
 
 $view = optional_param('view', 'requests', PARAM_ALPHA);
 if (!in_array($view, dataprotection::VIEWS, true)) {
@@ -119,16 +117,7 @@ if ($view === 'requests') {
     $total = count($items);
 }
 
-if (auditors::has_active((int) $USER->id)) {
-    // Every view of an auditor is recorded (US-E25-001 AK3).
-    seclog::record_access(catalogue::LOG_VIEWED, [
-        'view' => 'dataprotection',
-        'kind' => $view,
-        'count' => count($items),
-        'total' => $total,
-        'page' => $page,
-    ]);
-}
+dataprotection::record_view($view, count($items), $total, $page);
 
 echo $OUTPUT->render_from_template('local_ltqaudit/dataprotection', [
     'views' => $views,

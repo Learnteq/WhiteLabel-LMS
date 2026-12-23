@@ -15,7 +15,7 @@ Feature: Auditors of the security log
     And I should see "Nobody has access as an auditor at the moment."
     When I set the field "User name" to "auditor1"
     And I press "Grant access"
-    Then I should see "Read access to the security log granted to Anna Auditor"
+    Then I should see "Read access to the security log and the data protection evidence granted to Anna Auditor"
     And I should see "Anna Auditor" in the "local-ltqaudit-auditors" "table"
     And I should see "Admin User" in the "local-ltqaudit-auditors" "table"
     And I log out

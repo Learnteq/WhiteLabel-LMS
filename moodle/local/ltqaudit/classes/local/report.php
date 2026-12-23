@@ -165,6 +165,9 @@ final class report {
         if ($eventname === catalogue::LOG_VIEWED) {
             return get_string('event:logviewed', 'local_ltqaudit');
         }
+        if ($eventname === catalogue::DATAPROTECTION_VIEWED) {
+            return get_string('event:dataprotectionviewed', 'local_ltqaudit');
+        }
         if ($eventname === catalogue::AUDITOR_GRANTED) {
             return get_string('event:auditorgranted', 'local_ltqaudit');
         }

@@ -85,6 +85,17 @@ final class auditors {
     }
 
     /**
+     * Write the current description to the existing role: create_role() stores it only once, so a changed text needs
+     * an upgrade step.
+     *
+     * @return void
+     */
+    public static function update_role_description(): void {
+        global $DB;
+        $DB->set_field('role', 'description', get_string('role:description', 'local_ltqaudit'), ['shortname' => self::ROLE]);
+    }
+
+    /**
      * Id of the role, 0 if it does not exist.
      *
      * @return int
