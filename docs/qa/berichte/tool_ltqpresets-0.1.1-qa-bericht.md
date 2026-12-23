@@ -47,3 +47,7 @@ Keine. Keine Freigabe: der Branch ist nicht gemergt.
 ## Nachtrag 2026-12-22: Sicherheitsdurchsicht
 
 Durchgesehen wurde der Code-Diff (Erlaubnisliste, Engine, Kommandozeile, Preset, englische Texte), nicht die Tests und nicht die deutschen Texte; nichts wurde ausgeführt. Kein Sicherheitsbefund. Kosmetisch: Der Warntext nennt fest 24 Stunden, auch wenn Rückgängig eine kürzere Frist zurücksetzt.
+
+## Nachtrag 2026-12-24: Einführungstour (0.2.0, US-E01-005)
+
+Quelle: Commit 326738f. Ein Review mit Befunden zur Einführungstour ist weder in Commits noch in einem QA-Bericht festgehalten; das ist keine Aussage, dass es keine Fehler gibt. PHPUnit, Behat und eine Prüfung im Browser sind nicht gelaufen. Der neue Test `tests/local/onboarding_tour_test.php` ist damit unbestätigt.
