@@ -29,7 +29,7 @@ Quelle: Commit 6b700fb (Review-Befund). Die Schwere ist nachträglich aus der Ä
 
 ## 5 Nicht getestet
 
-PHPUnit (auch der geänderte Test), Behat, Leistung, Sicherheit und alle Zweige.
+Für diesen Kurzbericht wurde nichts ausgeführt, auch nicht der geänderte Test. Ergebnisse früherer Läufe zu 0.5.0 sind hier nicht erfasst.
 
 ## 6 Risikoakzeptanzen und Freigabe
 
