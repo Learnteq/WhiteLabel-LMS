@@ -47,6 +47,13 @@ if (!installed($component)) {
     fwrite(STDERR, "$component ist nicht installiert.\n");
     exit(1);
 }
+// Data that the installation creates only through adhoc tasks, such as starter content, must exist first.
+passthru(escapeshellarg(PHP_BINARY) . ' admin/cli/adhoc_task.php --execute', $status); // nosemgrep: php.lang.security.exec-use.exec-use -- no input.
+if ($status !== 0) {
+    fwrite(STDERR, "Die wartenden Aufgaben konnten nicht ausgeführt werden.\n");
+    exit(1);
+}
+
 $before = leftovers($component, $type, $name);
 
 // The CLI exits with 0 even if it refuses to uninstall, so the result is checked in the database.

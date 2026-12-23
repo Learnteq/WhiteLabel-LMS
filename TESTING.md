@@ -39,7 +39,7 @@ Sechs Zeilen in `.github/moodle-matrix.txt` ergänzen (je Moodle-Zweig PostgreSQ
 | Testart | Wo | Werkzeug |
 |---|---|---|
 | Unit und Integration | `moodle/<typ>/<name>/tests/` | PHPUnit mit echter Datenbank über moodle-plugin-ci |
-| Deinstallation je Plugin | `.github/scripts/check-uninstall.php`, letzter Schritt jedes Plugin-Jobs | installiert die Hauptinstanz, deinstalliert mit `admin/cli/uninstall_plugins.php` und prüft 0 Tabellen, Konfigurationseinträge, Dateien, Tasks und Capabilities (US-E14-009 AK1) |
+| Deinstallation je Plugin | `.github/scripts/check-uninstall.php`, letzter Schritt jedes Plugin-Jobs | installiert die Hauptinstanz, deinstalliert mit `admin/cli/uninstall_plugins.php` und prüft 0 Tabellen, Konfigurationseinträge, Dateien, Tasks und Capabilities (US-E14-009 AK1). Grenze: nur Daten aus der Installation, keine Nutzdaten; AK1 ist damit nur zum Teil abgedeckt |
 | End-to-End | `moodle/<typ>/<name>/tests/behat/` | Behat mit Chrome; Barrierefreiheit mit axe (`@accessibility`) |
 | Regression | im Plugin bei der betroffenen Klasse, mit Befund-ID; übergreifend in `tests/regression/` | PHPUnit, Behat |
 | Performance | `tests/perf/` | k6 gegen die Testinstanz, Schwellen im Skript |
