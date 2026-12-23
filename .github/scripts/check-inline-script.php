@@ -3,7 +3,7 @@
 //
 // Finds script tags with content, on* event attributes (also set by setAttribute) and javascript: URLs in PHP, Mustache,
 // JavaScript, HTML and SVG files, and the Moodle calls that write inline scripts (html_writer::script and ::tag with
-// 'script', js_init_code, js_amd_inline). Comments of PHP and Mustache are ignored, tests and AMD build files are
+// 'script', js_init_code, js_init_call, js_amd_inline). Comments of PHP and Mustache are ignored, tests and AMD build files are
 // skipped. js_call_amd, {{#js}} blocks, script tags with only a src attribute and JSON or text/template data blocks are
 // allowed. It reads the source text only: markup or names that are assembled at run time are not found.
 
@@ -22,6 +22,9 @@ $events = 'on(?:abort|animationend|beforeunload|blur|change|click|contextmenu|co
 // What may stand inside a tag: quoted values (they may hold ">"), "->" and "=>" of PHP, any other character but <>.
 $intag = '(?:"[^"]*"|\'[^\']*\'|->|=>|[^<>"\'])';
 
+// Start of a literal tag: the name must end there, so that a comparison such as "i<n) { once = 1" in JavaScript passes.
+$tag = '<[a-z][\w:-]*(?=[\s"\'/{$])';
+
 $rules = [
     'script-Tag mit Inhalt' =>
         '~<script\b(?![^>]*application/(?:ld\+)?json)(?![^>]*\stype\s*=\s*\\\\?["\']text/template\\\\?["\'])'
@@ -31,11 +34,11 @@ $rules = [
         '~\bhtml_writer::(?:script\s*\(\s*+(?!(?:\'\'|"")\s*[,)])'
         . '|tag\s*\(\s*["\']script["\']\s*,(?!\s*(?:\'\'|"")\s*[,)])'
         . '|start_tag\s*\(\s*["\']script["\'])'
-        . '|(?:->|::)\s*(?:js_init_code|js_amd_inline)\s*\(~i',
+        . '|(?:->|::)\s*(?:js_init_code|js_init_call|js_amd_inline)\s*\(~i',
     // In a literal tag, as array key of attributes (html_writer), as array element or in setAttribute. The first form
     // does not pair quotes and so also finds tags whose quotes are split over PHP strings.
     'on*-Attribut' =>
-        '~<[a-z][^<>]*?[\s"\'/]on[a-z]+\s*=|<[a-z]' . $intag . '*?(?<=[\s"\'/])on[a-z]+\s*='
+        '~' . $tag . '[^<>]*?(?<=[\s"\'/])on[a-z]+\s*=(?!=)|' . $tag . $intag . '*?(?<=[\s"\'/])on[a-z]+\s*=(?!=)'
         . '|[\'"]' . $events . '[\'"]\s*(?:=>|\]\s*=(?!=))|\bsetAttribute\s*\(\s*["\'`]on[a-z]+["\'`]~i',
     'javascript:-URL' => '~["\'=(]\s*javascript:~i',
 ];

@@ -241,7 +241,9 @@ jobs:
       - name: Privacy Provider prüfen
         run: php .github/scripts/check-privacy.php moodle
       - name: Inline-Skripte prüfen
-        run: php .github/scripts/check-inline-script.php moodle
+        run: |
+          php .github/scripts/test-check-inline-script.php
+          php .github/scripts/check-inline-script.php moodle
       - name: Lizenzen der Abhängigkeiten prüfen
         run: php .github/scripts/check-licenses.php .
 
