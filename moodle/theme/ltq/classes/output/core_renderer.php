@@ -18,6 +18,7 @@ namespace theme_ltq\output;
 
 use theme_ltq\api\palette;
 use theme_ltq\hook\slot_content;
+use theme_ltq\local\announcement;
 use theme_ltq\local\assign_progress;
 use theme_ltq\local\assign_status;
 use theme_ltq\local\colour_mode;
@@ -130,7 +131,23 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return string HTML.
      */
     public function course_header() {
-        return parent::course_header() . $this->ltq_course_header();
+        return parent::course_header() . $this->ltq_announcement() . $this->ltq_course_header();
+    }
+
+    /**
+     * Announcement button and notice of the current course (US-E09-005).
+     *
+     * @return string HTML, or an empty string.
+     */
+    public function ltq_announcement(): string {
+        $context = announcement::export($this->page);
+        if ($context === null) {
+            return '';
+        }
+        if ($context['notice'] !== null) {
+            $this->page->requires->js_call_amd('theme_ltq/announcement', 'init');
+        }
+        return $this->render_from_template('theme_ltq/announcement', $context);
     }
 
     /**

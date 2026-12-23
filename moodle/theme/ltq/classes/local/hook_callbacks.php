@@ -31,6 +31,22 @@ use core_user\hook\extend_user_menu;
  */
 final class hook_callbacks {
     /**
+     * Declare the feature keys of the theme in the control console (ADR-0013).
+     *
+     * @param \local_ltqconsole\hook\feature_registration $hook The hook.
+     * @return void
+     */
+    public static function declare_features(\local_ltqconsole\hook\feature_registration $hook): void {
+        $hook->add_feature(
+            announcement::FEATURE,
+            default: true,
+            levels: [CONTEXT_SYSTEM, CONTEXT_COURSECAT, CONTEXT_COURSE],
+            title: 'feature_announcements',
+            description: 'feature_announcements_desc',
+        );
+    }
+
+    /**
      * Render the personal appearance (text size, font, motion) and the colour mode (own layer) on the html element.
      *
      * When the core colour mode is in use (5.3, switched on), the core listener of Boost sets the same attributes
