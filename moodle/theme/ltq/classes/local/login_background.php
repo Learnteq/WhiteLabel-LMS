@@ -78,6 +78,24 @@ final class login_background {
                 return false;
             }
             raise_memory_limit(MEMORY_HUGE);
+            // GD ignores the EXIF orientation and the WebP files carry no EXIF, so turn the pixels first.
+            // The core method returns no image without the exif extension or without anything to turn.
+            $oriented = null;
+            [$image] = $source->rotate_image();
+            if ($image) {
+                ob_start();
+                imagejpeg($image, null, 95);
+                $oriented = $fs->create_file_from_string([
+                    'contextid' => $contextid,
+                    'component' => 'theme_ltq',
+                    'filearea' => self::SIZED_AREA,
+                    'itemid' => 0,
+                    'filepath' => '/',
+                    'filename' => 'oriented.jpg',
+                ], ob_get_clean());
+                $source = $oriented;
+                $info = $source->get_imageinfo();
+            }
             foreach (self::SIZES as $width) {
                 $record = [
                     'contextid' => $contextid,
@@ -97,6 +115,7 @@ final class login_background {
                     $file->delete();
                 }
             }
+            $oriented?->delete();
         } catch (\Throwable $e) {
             $fs->delete_area_files($contextid, 'theme_ltq', self::SIZED_AREA);
             debugging('The login background could not be converted: ' . $e->getMessage(), DEBUG_DEVELOPER);

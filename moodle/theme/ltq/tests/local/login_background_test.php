@@ -99,6 +99,80 @@ final class login_background_test extends \advanced_testcase {
     }
 
     /**
+     * A photo stored sideways with EXIF orientation 6 is upright afterwards; no temporary file remains.
+     */
+    public function test_exif_orientation(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/ltq/lib.php');
+        if (!function_exists('exif_read_data')) {
+            $this->markTestSkipped('PHP without the exif extension.');
+        }
+        // Red left half: turned 90 degrees clockwise it is the top half.
+        $image = imagecreatetruecolor(1600, 900);
+        imagefilledrectangle($image, 0, 0, 799, 899, 0xff0000);
+        ob_start();
+        imagejpeg($image);
+        $jpeg = ob_get_clean();
+        // Big-endian TIFF: IFD0 with Orientation and the pointer to the Exif IFD, which holds the image size.
+        $tiff = "MM\x00\x2a" . pack('N', 8)
+            . pack('n', 2) . pack('nnNnn', 0x0112, 3, 1, 6, 0) . pack('nnNN', 0x8769, 4, 1, 38) . pack('N', 0)
+            . pack('n', 2) . pack('nnNN', 0xa002, 4, 1, 1600) . pack('nnNN', 0xa003, 4, 1, 900) . pack('N', 0);
+        $app1 = "Exif\x00\x00" . $tiff;
+        get_file_storage()->create_file_from_string([
+            'contextid' => \context_system::instance()->id,
+            'component' => 'theme_ltq',
+            'filearea' => login_background::SOURCE_AREA,
+            'itemid' => 0,
+            'filepath' => '/',
+            'filename' => 'photo.jpg',
+        ], substr($jpeg, 0, 2) . "\xff\xe1" . pack('n', strlen($app1) + 2) . $app1 . substr($jpeg, 2));
+        theme_ltq_loginbackground_updated();
+
+        $files = $this->sized();
+        $this->assertEqualsCanonicalizing(['login-768.webp', 'login-1280.webp', 'login-1920.webp'], array_keys($files));
+        $info = $files['login-1920.webp']->get_imageinfo();
+        $this->assertSame([900, 1600], [$info['width'], $info['height']]);
+        $result = imagecreatefromstring($files['login-1920.webp']->get_content());
+        $this->assertGreaterThan(200, imagecolorsforindex($result, imagecolorat($result, 450, 400))['red']);
+        $this->assertLessThan(60, imagecolorsforindex($result, imagecolorat($result, 450, 1200))['red']);
+    }
+
+    /**
+     * After a failed conversion, saving the same file under the same name again tries again.
+     */
+    public function test_failed_conversion_is_retried(): void {
+        global $CFG, $USER;
+        require_once($CFG->libdir . '/adminlib.php');
+        require_once($CFG->dirroot . '/theme/ltq/lib.php');
+        $this->setAdminUser();
+        $setting = new \admin_setting_configstoredfile(
+            'theme_ltq/loginbackground',
+            'Background',
+            '',
+            login_background::SOURCE_AREA,
+            0,
+            ['maxfiles' => 1, 'accepted_types' => ['.jpg']]
+        );
+        $setting->set_updatedcallback('theme_ltq_loginbackground_updated');
+
+        foreach (['first upload', 'same file again'] as $attempt) {
+            $draftid = file_get_unused_draft_itemid();
+            get_file_storage()->create_file_from_string([
+                'contextid' => \context_user::instance($USER->id)->id,
+                'component' => 'user',
+                'filearea' => 'draft',
+                'itemid' => $draftid,
+                'filepath' => '/',
+                'filename' => 'photo.jpg',
+            ], str_repeat('no image ', 100));
+            $original = $setting->get_setting();
+            $this->assertSame('', $setting->write_setting($draftid));
+            $this->assertTrue($setting->post_write_settings($original), $attempt);
+            $this->assertCount(1, \core\notification::fetch(), $attempt);
+        }
+    }
+
+    /**
      * Without an image the panel stays as before; removing the image removes the files.
      */
     public function test_removed_image(): void {

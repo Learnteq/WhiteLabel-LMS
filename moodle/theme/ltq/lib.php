@@ -150,6 +150,8 @@ function theme_ltq_logo_updated() {
  */
 function theme_ltq_loginbackground_updated() {
     if (!\theme_ltq\local\login_background::update()) {
+        // The core only calls this again for a file that differs from the configured one; forget it to allow a retry.
+        set_config('loginbackground', '', 'theme_ltq');
         \core\notification::error(get_string('loginbackgrounderror', 'theme_ltq'));
     }
     theme_reset_all_caches();

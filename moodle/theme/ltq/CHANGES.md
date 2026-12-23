@@ -7,12 +7,13 @@ Version 2026122301: Hintergrundbild der Login-Seite (US-E01-001 AK1, US-E15-004 
 ### Neu
 
 - Einstellung „Hintergrundbild der Login-Seite“ (Grundlagen). Das Bild wird beim Speichern mit der Bildbearbeitung des Kerns (GD) als WebP in 768, 1280 und 1920 Pixel Breite erzeugt und ab 992, 1200 und 1400 Pixel Fensterbreite in der Markenfläche gezeigt (`classes/local/login_background.php`). Der Panel-Text steht dann auf einer deckenden Fläche (`primary-950`, Weiß), sein Kontrast hängt nicht vom Bild ab. Ohne Bild bleibt die Login-Seite unverändert.
+- JPEG-Fotos mit EXIF-Drehung werden vor dem Umwandeln aufgerichtet. Nach einer fehlgeschlagenen Umwandlung versucht erneutes Speichern derselben Datei es wieder.
 
 ### Nicht erfüllt oder nicht geprüft
 
 - Unter 992 Pixel gibt es keine Markenfläche und damit kein Bild.
 - Lighthouse Performance (US-E15-004 AK1) und axe-core (AK2) wurden nicht gemessen. Die Zielgröße von 150 KB bis 1280 Pixel wird durch Senken der Qualität bis 50 angestrebt, nicht erzwungen.
-- Die EXIF-Drehung von JPEG-Fotos wird nicht angewendet.
+- Die EXIF-Drehung von JPEG-Fotos wird nur mit der PHP-Erweiterung `exif` angewendet (Kern-Methode `stored_file::rotate_image()`: 90, 180 und 270 Grad, keine Spiegelungen, nur mit EXIF-Bildmaßen).
 
 ### Tests
 
