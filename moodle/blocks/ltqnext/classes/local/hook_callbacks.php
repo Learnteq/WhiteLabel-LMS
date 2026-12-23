@@ -67,8 +67,16 @@ final class hook_callbacks {
             ) {
                 return;
             }
+            // The calculation is expensive: not without completion tracking and not after the last milestone.
+            if (
+                !finder::completion_enabled($course)
+                || (int) get_user_preferences(goals::MILESTONE . $course->id, 0) >= max(goals::MILESTONES)
+            ) {
+                return;
+            }
             $summary = store::course($course)['courses'][(int) $course->id] ?? null;
-        } catch (\moodle_exception $e) {
+        } catch (\Throwable $e) {
+            // Also errors of calendar callbacks of modules must not break the course page.
             debugging('block_ltqnext: the milestone could not be determined: ' . $e->getMessage(), DEBUG_DEVELOPER);
             return;
         }

@@ -23,7 +23,9 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use block_ltqnext\local\compat;
 use block_ltqnext\local\goals;
+use block_ltqnext\local\hook_callbacks;
 use block_ltqnext\local\preferences;
 use block_ltqnext\local\store;
 
@@ -54,6 +56,9 @@ if ($action === 'toggle') {
     if ($action === 'removetarget') {
         goals::remove_target((int) $course->id);
     } else {
+        if (!compat::feature_enabled(hook_callbacks::FEATURE, context_course::instance($course->id))) {
+            throw new moodle_exception('targetinvalid', 'block_ltqnext');
+        }
         $day = required_param('targetdate', PARAM_RAW_TRIMMED);
         $summary = store::course($course)['courses'][(int) $course->id] ?? null;
         if (
