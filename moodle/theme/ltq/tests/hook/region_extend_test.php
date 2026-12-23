@@ -61,10 +61,15 @@ final class region_extend_test extends \advanced_testcase {
         $page->set_url('/course/view.php', ['id' => $course->id]);
         $page->set_pagelayout('course');
         $page->set_pagetype($pagetype);
-        $renderer = new core_renderer($page, RENDERER_TARGET_GENERAL);
-        $core = '<div role="main">' . (new \ReflectionProperty(\core\output\core_renderer::class, 'unique_main_content_token'))
-            ->getValue($renderer) . '</div>';
-        return [$renderer->main_content(), $core];
+        $page->force_theme('ltq');
+        $renderer = $page->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+        $this->assertInstanceOf(core_renderer::class, $renderer);
+
+        $boost = new \moodle_page();
+        $boost->set_context(\context_system::instance());
+        $boost->set_url('/index.php');
+        $boost->force_theme('boost');
+        return [$renderer->main_content(), $boost->get_renderer('core', null, RENDERER_TARGET_GENERAL)->main_content()];
     }
 
     /**
