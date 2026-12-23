@@ -67,8 +67,10 @@ final class static_analysis_test extends \basic_testcase {
         $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS));
         foreach ($files as $file) {
             $path = str_replace('\\', '/', substr($file->getPathname(), strlen($root) + 1));
-            if (!in_array($file->getExtension(), $extensions) || in_array($path, $skip)
-                    || preg_match('~^(tests|amd/build)/~', $path)) {
+            if (!in_array($file->getExtension(), $extensions) || in_array($path, $skip)) {
+                continue;
+            }
+            if (preg_match('~^(tests|amd/build)/~', $path)) {
                 continue;
             }
             $code = preg_replace(['~\{\{!.*?\}\}~s', '~/\*.*?\*/~s', '~(?<![:\'"])//.*$~m'], '', file_get_contents($file));

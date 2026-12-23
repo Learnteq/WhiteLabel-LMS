@@ -39,6 +39,8 @@ final class size_budget_test extends \advanced_testcase {
     public function test_additional_css_within_budget(): void {
         $this->resetAfterTest();
         $additional = self::compiled_size('ltq') - self::compiled_size('boost');
+        // The sheet of theme_ltq contains Boost, so a difference of 0 or less means that nothing was measured.
+        $this->assertGreaterThan(0, $additional);
         $this->assertLessThanOrEqual(self::CSS_BUDGET, $additional);
     }
 
