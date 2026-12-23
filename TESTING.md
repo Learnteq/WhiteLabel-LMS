@@ -10,8 +10,8 @@ Dieses Dokument beschreibt die Technik der Pipeline. Der fachliche Ablauf (Runde
 |---|---|---|
 | docs | PR ändert nur Markdown und Doku | Doku-Prüfung (`docs/tools/check_all.py`), Privacy-Provider-Prüfung (`.github/scripts/check-privacy.php`, läuft in jeder Stufe), Lizenzprüfung der Abhängigkeiten (`.github/scripts/check-licenses.php`), Secret-Scan |
 | quick | jede normale PR | betroffene Plugins auf dem neuesten Moodle-Zweig mit PostgreSQL: PHP-Lint, Codestil, PHPDoc, Plugin-Validierung, Savepoints, Mustache, Grunt, PHPUnit; ohne Behat. Dazu Secrets im Arbeitsstand, Semgrep nur auf dem Diff, Schwachstellen in Abhängigkeiten |
-| standard | Push auf main, Minor- und Patch-Release, PR an riskanten Dateien, Label `test:standard` | betroffene Plugins auf dem neuesten Moodle-Zweig mit PostgreSQL (mit Behat und axe) und mit MariaDB (ohne Behat). Dazu Secrets in der ganzen Historie, Semgrep komplett, IaC |
-| full | Label `test:full`, manueller Start, montags 02:17 UTC, Major-Release (`vX.0.0`, auch `-rc`) | alle Zeilen der Matrix mit Behat: Moodle 5.1, 5.2 und 5.3, je PostgreSQL 17 und MariaDB 11.4. Dazu DAST mit ZAP und Lasttest gegen die Testinstanz (nur mit `STAGING_URL`), SBOM, Lizenzbericht, optional CodeQL |
+| standard | Push auf main, Minor- und Patch-Release, PR an riskanten Dateien, Label `test:standard` | betroffene Plugins auf dem neuesten Moodle-Zweig mit PostgreSQL (mit Behat und axe) und mit MariaDB (ohne Behat). Upgrade aller Plugins auf dem neuesten Zweig mit PostgreSQL und MariaDB. Dazu Secrets in der ganzen Historie, Semgrep komplett, IaC |
+| full | Label `test:full`, manueller Start, montags 02:17 UTC, Major-Release (`vX.0.0`, auch `-rc`) | alle Zeilen der Matrix mit Behat: Moodle 5.1, 5.2 und 5.3, je PostgreSQL 17 und MariaDB 11.4. Upgrade zusätzlich über Moodle 5.1 auf 5.2, 5.1 auf 5.3 und 5.2 auf 5.3. Dazu DAST mit ZAP und Lasttest gegen die Testinstanz (nur mit `STAGING_URL`), SBOM, Lizenzbericht, optional CodeQL |
 
 Die Stufe wählt `.github/scripts/resolve-tier.sh`, die Jobs wählt `.github/scripts/plan-matrix.sh` aus `.github/moodle-matrix.txt`.
 
@@ -41,6 +41,7 @@ Sechs Zeilen in `.github/moodle-matrix.txt` ergänzen (je Moodle-Zweig PostgreSQ
 | Unit und Integration | `moodle/<typ>/<name>/tests/` | PHPUnit mit echter Datenbank über moodle-plugin-ci |
 | End-to-End | `moodle/<typ>/<name>/tests/behat/` | Behat mit Chrome; Barrierefreiheit mit axe (`@accessibility`) |
 | Regression | im Plugin bei der betroffenen Klasse, mit Befund-ID; übergreifend in `tests/regression/` | PHPUnit, Behat |
+| Upgrade | `.github/scripts/upgrade-test.sh` | installiert den vorherigen Stand aller Plugins (letztes Tag `v*`, ohne Tag der Zielbranch der PR bzw. der Stand vor dem Push), dann `upgrade.php` und `check_database_schema.php` des neuen Stands |
 | Performance | `tests/perf/` | k6 gegen die Testinstanz, Schwellen im Skript |
 | Sicherheit | `.github/workflows/security.yml` | Gitleaks, Semgrep, Trivy, ZAP, SBOM, optional CodeQL |
 | Dokumentation | `docs/tools/` | `check_all.py` |
