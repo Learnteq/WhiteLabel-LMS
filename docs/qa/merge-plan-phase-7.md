@@ -93,4 +93,4 @@ PR 55 baut auf PR 29 auf.
 - PR 37 erst nach neu erzeugtem AMD-Build (`grunt amd`) mergen.
 - PR 60 zusammen mit PR 29: die sechs Zeilen für `../devkit/local/ltqexample` aus `moodle-ci.yml` in `.github/moodle-matrix.txt` übernehmen und den Schritt `php docs/tools/check_extension_points.php` in den Job `docs` setzen.
 - Nach PR 53 im Skript `check_extension_points.php` den Vergleich der Web-Service-Parameter und Rückgaben entfernen; dafür ist dann allein `check-signatures.php` zuständig.
-- Probe vom 2026-12-23 mit allen 35 offenen PRs: Konflikte außerhalb der Doku nur in `moodle-ci.yml` und `TESTING.md`. Danach schlagen beide Signaturprüfungen erwartungsgemäß an (neue Funktionen aus PR 28, 31, 33 und den Lernfortschritt-PRs, neue Feldbeschreibungen aus PR 50): beide Skripte einmal mit `--update` ausführen.
+- Probe vom 2026-12-23 mit allen 35 offenen PRs: Konflikte außerhalb der Doku nur in `moodle-ci.yml` und `TESTING.md`. Danach schlagen beide Signaturprüfungen erwartungsgemäß an (neue Funktionen aus PR 28, 30, 33 und 37, neue Feldbeschreibungen aus PR 50): beide Skripte einmal mit `--update` ausführen.
