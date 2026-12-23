@@ -25,6 +25,7 @@ Version 2026122100, Inkrement 21 der Phase 7: Überarbeitung der Oberfläche nac
 
 - PHPUnit: `tests/local/surfaces_styles_test.php` (6 Tests: Position des Partials mit und ohne Farbmodus des Kerns, Farben nur aus Tokens, `!important` nur gegen Inline-Stil und Utility-Klassen von Boost, Ersatz nur der erzeugten Muster, Kontrastkorrekturen im kompilierten CSS, Modus erzwungener Farben).
 - US-E12-001 AK1: `tests/local/token_colours_test.php` schlägt fehl, sobald ein Theme-SCSS außerhalb von `_tokens.scss` einen Hex-Farbwert enthält (PHPUnit-Prüfung anstelle einer Stylelint-Regel).
+- US-E12-010 AK1, AK5: `tests/local/static_analysis_test.php` prüft Versionsvergleiche außerhalb der Kompatibilitätsschicht und Klassen oder Attribute der Bootstrap-4-Schicht. Einziger Fund war der Selektor `.sr-only-focusable` in `_base.scss`; er ist entfernt, die Sprunglinks verwenden seit 5.1 `.visually-hidden-focusable`.
 
 ## 0.3.1 (unveröffentlicht)
 

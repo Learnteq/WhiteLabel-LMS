@@ -90,8 +90,7 @@ textarea:focus-visible {
     outline-offset: 1px;
 }
 
-// Skip links of the core (sr-only-focusable) in the colours of the design system.
-.sr-only-focusable:focus,
+// Skip links of the core (visually-hidden-focusable) in the colours of the design system.
 .visually-hidden-focusable:focus {
     z-index: var(--ltq-z-skiplink);
     padding-block: var(--ltq-space-xs);
