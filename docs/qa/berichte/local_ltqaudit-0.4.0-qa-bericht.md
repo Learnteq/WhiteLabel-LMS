@@ -6,7 +6,7 @@ Inkrement 34 der Phase 7: Datenschutznachweise (US-E25-004). Basis ist `local_lt
 
 | Prüfung | Ergebnis |
 |---|---|
-| `php -l` (PHP 8.4) über die PHP-Dateien des Plugins | ohne Syntaxfehler |
+| `php -l` (PHP 8.4) über die neuen und geänderten PHP-Dateien | ohne Syntaxfehler |
 | Beispiel-JSON des Templates `dataprotection.mustache` | gültiges JSON |
 | Sprachschlüssel de und en | gleiche Schlüssel, neue Schlüssel sortiert |
 | Verwendete Kern-Schnittstellen | an den Quellen von Moodle 5.1 und 5.3 gelesen, nicht ausgeführt |
