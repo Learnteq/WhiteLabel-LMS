@@ -96,3 +96,11 @@ PR 55 baut auf PR 29 auf.
 - Probe vom 2026-12-23 mit allen 35 offenen PRs: Konflikte außerhalb der Doku nur in `moodle-ci.yml` und `TESTING.md`. Danach schlagen beide Signaturprüfungen erwartungsgemäß an (neue Funktionen aus PR 28, 30, 33 und 37, neue Feldbeschreibungen aus PR 50): beide Skripte einmal mit `--update` ausführen.
 - PR 62 baut auf PR 29 auf, PR 63 auf PR 34, PR 64 auf `main`. PR 63 hat die Version 2026122308; beim Zusammenführen mit PR 36 muss die Version höher bleiben, sonst entfällt dessen Upgrade-Schritt. PR 62 bis 64 waren nicht Teil der Probe-Zusammenführung.
 - Zweite Probe mit allen 38 offenen PRs: zusätzlich Konflikte in `TESTING.md` (PR 55, PR 62) und zwischen PR 63 und PR 36 in `local_ltqaudit` (`db/upgrade.php`, `version.php`, `CHANGES.md`, `README.md`). In `upgrade.php` beide Schritte nacheinander behalten (2026122306, dann 2026122308, je mit eigener schließender Klammer), Version 2026122308.
+
+## Nachtrag 2026-12-23: weitere Zweige
+
+- `ci/inline-skript-pruefung` und `ci/gestaltungs-pruefungen` bauen auf PR 29 auf. Beide ergänzen je einen Schritt im Job `docs` von `moodle-ci.yml`; beide Schritte behalten.
+- `feature/berichts-datenquellen` baut auf PR 34 auf. Version von `local_ltqaudit` dort 2026122310: beim Zusammenführen mit PR 36 und PR 63 diese höchste Nummer behalten und die Upgrade-Schritte 2026122306 und 2026122308 beide übernehmen. Eine Instanz, die vorher nur diesen Zweig installiert hat, führt diese Schritte nicht aus und muss neu aufgesetzt werden.
+- `feature/login-hintergrund` und `feature/kursseite-ausgabepunkt` bauen auf `main` auf. Zusammen mit PR 59 und dem Deinstallationszweig erhöhen sie `theme_ltq`: nach dem Zusammenführen eine neue Version setzen, die höher ist als alle beteiligten (mindestens 2026122303), und die CHANGES-Abschnitte zu 0.5.0 vereinen. In `core_renderer::main_content()` die Zeile mit `ltq_add_course_region()` und den Lernpfad-Teil beide behalten.
+- PR 64 enthält zusätzlich die vorgezogene Prüfung des Funktionsschlüssels in `local_ltqbuilder`, `local_ltqcontent` und `tool_ltqexport`.
+- Die fünf Zweige ohne PR-Nummer waren nicht Teil der Probe-Zusammenführungen.
