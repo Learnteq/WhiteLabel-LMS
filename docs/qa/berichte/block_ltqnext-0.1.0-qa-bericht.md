@@ -100,3 +100,16 @@ Keine Freigabe: Inkrement 9, kein Release. Der CI-Lauf ist grün (Runde 3, 55 vo
 - OP-7.N02: Kurs-Header, Risikoakzeptanz für die Abweichung von US-E03-001 AK1 ausstehend.
 - OP-7.N03: verschoben nach OP-7.G02 (Forum in 1 Klick betrifft `block_ltqgrading`).
 - OP-7.N04: Leistung bei Voraussetzungen auf Gruppen, Gruppierungen oder Profilfelder; Nachweis der letzten Besuche mit einer Million Log-Zeilen und auf MariaDB.
+
+## Nachtrag 2026-12-23: Review-Befunde zu Meilensteinen und Zieldatum (US-E08-005)
+
+Quelle: Commit 50150a2 (Review-Befunde). Die Schweren sind nachträglich aus der Änderung eingestuft, nicht aus dem Review überliefert. In diesem Nachtrag wurde nichts ausgeführt.
+
+| Nr. | Schwere | Befund | Reparatur | Test | Stand |
+|---|---|---|---|---|---|
+| QA-N-2026-12-23-001 | niedrig | Die aufwendige Meilensteinberechnung lief beim Öffnen der Kursseite auch ohne Abschlussverfolgung und nach dem letzten Meilenstein | Abbruch vor der Berechnung in beiden Fällen | kein neuer Test | behoben, Nachtest offen |
+| QA-N-2026-12-23-002 | mittel | Gefangen wurde nur `moodle_exception`; andere Fehler, etwa aus Kalender-Callbacks von Aktivitäten, konnten die Kursseite abbrechen | Es wird `Throwable` gefangen | kein neuer Test | behoben, Nachtest offen |
+| QA-N-2026-12-23-003 | niedrig | Ein Zieldatum ließ sich auch bei ausgeschaltetem Feature-Schlüssel festlegen | `preferences.php` prüft den Schlüssel im Kurs und lehnt ab | kein neuer Test | behoben, Nachtest offen |
+| QA-N-2026-12-23-004 | niedrig | Die README nannte nicht, dass die Präferenzen bei „Anmelden als“ über `core_user_get_user_preferences` lesbar bleiben | README ergänzt | keiner (Doku) | behoben |
+
+Für QA-N-2026-12-23-001 bis -003 fehlt ein Regressionstest.
