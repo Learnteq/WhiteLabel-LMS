@@ -37,6 +37,13 @@ $ADMIN->add('reports', new admin_externalpage(
     'local/ltqaudit:manageauditors'
 ));
 
+$ADMIN->add('reports', new admin_externalpage(
+    'local_ltqaudit_dataprotection',
+    new lang_string('dataprotection', 'local_ltqaudit'),
+    new moodle_url('/local/ltqaudit/dataprotection.php'),
+    'local/ltqaudit:viewsecuritylog'
+));
+
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_ltqaudit', new lang_string('pluginname', 'local_ltqaudit'));
     if ($ADMIN->fulltree) {

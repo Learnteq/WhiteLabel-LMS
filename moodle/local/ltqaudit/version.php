@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_ltqaudit';
-$plugin->version = 2026122304;
+$plugin->version = 2026122307;
 $plugin->requires = 2025100600;
 $plugin->supported = [501, 503];
 $plugin->maturity = MATURITY_ALPHA;
-$plugin->release = '0.2.0';
+$plugin->release = '0.4.0';
 $plugin->dependencies = [
     'local_ltqconsole' => 2026113001,
 ];

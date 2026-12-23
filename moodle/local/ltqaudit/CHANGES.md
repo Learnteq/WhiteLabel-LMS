@@ -1,5 +1,13 @@
 # Änderungen local_ltqaudit
 
+## 0.4.0 (unveröffentlicht)
+
+Version 2026122307, Inkrement 34 der Phase 7: Datenschutznachweise (US-E25-004). 0.3.0 (Änderungsprotokoll) liegt auf einem eigenen Zweig.
+
+- Seite „Datenschutznachweise“ (`dataprotection.php`) unter Website-Administration > Berichte mit Betroffenenanfragen, Richtlinienversionen und Privacy Providern, nur lesend, Recht `local/ltqaudit:viewsecuritylog`; jede Ansicht einer Prüferin wird protokolliert.
+- Keine neue Tabelle, kein neues Recht. Den Gültigkeitszeitraum je Richtlinienversion speichert der Kern nicht; er fehlt im Bericht.
+- Tests: PHPUnit `dataprotection_test`, Behat `dataprotection.feature`. Bisher nicht ausgeführt.
+
 ## 0.2.0 (unveröffentlicht)
 
 Version 2026122304, Inkrement 27 der Phase 7: Prüferrolle mit befristetem Lesezugriff (US-E25-001).
