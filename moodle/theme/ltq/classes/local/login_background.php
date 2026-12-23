@@ -34,6 +34,9 @@ final class login_background {
     /** @var string File area of the generated WebP files. */
     public const SIZED_AREA = 'loginbackgroundsized';
 
+    /** @var string File area of the upright copy while a turned photo is converted; it is not served. */
+    public const WORK_AREA = 'loginbackgroundwork';
+
     /** @var array<int, int> Image width per minimum viewport width, smallest viewport first. */
     public const SIZES = [992 => 768, 1200 => 1280, 1400 => 1920];
 
@@ -67,6 +70,8 @@ final class login_background {
         $fs = get_file_storage();
         $contextid = \context_system::instance()->id;
         $fs->delete_area_files($contextid, 'theme_ltq', self::SIZED_AREA);
+        // Left over if an earlier conversion was aborted by a fatal error.
+        $fs->delete_area_files($contextid, 'theme_ltq', self::WORK_AREA);
         $files = $fs->get_area_files($contextid, 'theme_ltq', self::SOURCE_AREA, 0, 'filename', false);
         $source = reset($files);
         if (!$source) {
@@ -80,20 +85,18 @@ final class login_background {
             raise_memory_limit(MEMORY_HUGE);
             // GD ignores the EXIF orientation and the WebP files carry no EXIF, so turn the pixels first.
             // The core method returns no image without the exif extension or without anything to turn.
-            $oriented = null;
             [$image] = $source->rotate_image();
             if ($image) {
                 ob_start();
                 imagejpeg($image, null, 95);
-                $oriented = $fs->create_file_from_string([
+                $source = $fs->create_file_from_string([
                     'contextid' => $contextid,
                     'component' => 'theme_ltq',
-                    'filearea' => self::SIZED_AREA,
+                    'filearea' => self::WORK_AREA,
                     'itemid' => 0,
                     'filepath' => '/',
                     'filename' => 'oriented.jpg',
                 ], ob_get_clean());
-                $source = $oriented;
                 $info = $source->get_imageinfo();
             }
             foreach (self::SIZES as $width) {
@@ -115,9 +118,10 @@ final class login_background {
                     $file->delete();
                 }
             }
-            $oriented?->delete();
+            $fs->delete_area_files($contextid, 'theme_ltq', self::WORK_AREA);
         } catch (\Throwable $e) {
             $fs->delete_area_files($contextid, 'theme_ltq', self::SIZED_AREA);
+            $fs->delete_area_files($contextid, 'theme_ltq', self::WORK_AREA);
             debugging('The login background could not be converted: ' . $e->getMessage(), DEBUG_DEVELOPER);
             return false;
         }

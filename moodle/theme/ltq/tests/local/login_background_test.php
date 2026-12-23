@@ -138,6 +138,26 @@ final class login_background_test extends \advanced_testcase {
     }
 
     /**
+     * A copy left over by an aborted conversion is removed; it never lies in the served file area (QA-TH0.5.0-003).
+     */
+    public function test_leftover_work_file_removed(): void {
+        $this->assertNotSame(login_background::SIZED_AREA, login_background::WORK_AREA);
+        $fs = get_file_storage();
+        $contextid = \context_system::instance()->id;
+        $fs->create_file_from_string([
+            'contextid' => $contextid,
+            'component' => 'theme_ltq',
+            'filearea' => login_background::WORK_AREA,
+            'itemid' => 0,
+            'filepath' => '/',
+            'filename' => 'oriented.jpg',
+        ], 'left over');
+
+        $this->assertTrue(login_background::update());
+        $this->assertTrue($fs->is_area_empty($contextid, 'theme_ltq', login_background::WORK_AREA));
+    }
+
+    /**
      * After a failed conversion, saving the same file under the same name again tries again.
      */
     public function test_failed_conversion_is_retried(): void {
