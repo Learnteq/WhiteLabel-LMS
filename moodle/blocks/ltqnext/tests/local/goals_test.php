@@ -158,6 +158,106 @@ final class goals_test extends next_testcase {
     }
 
     /**
+     * Hook of a fresh course page of a course for the current person.
+     *
+     * @param \stdClass $course Course.
+     * @return \core\hook\output\before_http_headers
+     */
+    private function course_page_hook(\stdClass $course): \core\hook\output\before_http_headers {
+        global $PAGE, $DB;
+        $PAGE = new \moodle_page();
+        $PAGE->set_course($DB->get_record('course', ['id' => $course->id]));
+        $PAGE->set_url('/course/view.php', ['id' => $course->id]);
+        $PAGE->set_pagelayout('course');
+        $PAGE->set_pagetype('course-view-topics');
+        return new \core\hook\output\before_http_headers($PAGE->get_renderer('core'));
+    }
+
+    /**
+     * The course page computes nothing without completion tracking and after the last milestone (QA-N0.1.0-013).
+     */
+    public function test_milestone_skips_calculation(): void {
+        $without = $this->create_course(['enablecompletion' => 0]);
+        $done = $this->create_course();
+        $open = $this->create_course();
+        $user = $this->create_learner([$without, $done, $open]);
+        $this->setUser($user);
+        set_user_preference(goals::MILESTONE . $done->id, 100);
+        $cache = \cache::make('block_ltqnext', 'items');
+
+        foreach ([$without, $done] as $course) {
+            store::purge();
+            hook_callbacks::report_milestone($this->course_page_hook($course));
+            $this->assertFalse($cache->get($user->id), $course->shortname);
+        }
+
+        // Control: otherwise the same call computes and caches the course.
+        hook_callbacks::report_milestone($this->course_page_hook($open));
+        $this->assertNotFalse($cache->get($user->id));
+    }
+
+    /**
+     * An error other than a moodle_exception during the calculation does not break the course page (QA-N0.1.0-014).
+     */
+    public function test_milestone_survives_error(): void {
+        $course = $this->create_course();
+        $this->setUser($this->create_learner([$course]));
+        $hook = $this->course_page_hook($course);
+        $clock = $this->createStub(\core\clock::class);
+        $clock->method('time')->willThrowException(new \Error('Broken callback'));
+        \core\di::set(\core\clock::class, $clock);
+
+        hook_callbacks::report_milestone($hook);
+        // The test reset must not meet the broken clock.
+        $this->mock_clock_with_frozen(self::NOW);
+
+        $this->assertDebuggingCalled(null, DEBUG_DEVELOPER);
+        $this->assertSame([], \core\notification::fetch());
+    }
+
+    /**
+     * Run preferences.php with the form data of a target date. The script ends with an exception in every case here:
+     * its own refusal, or the redirect of the core, which is not supported on the command line.
+     *
+     * @param \stdClass $course Course.
+     * @return string Error code of the exception.
+     */
+    private function post_target(\stdClass $course): string {
+        global $CFG, $DB, $PAGE;
+        $PAGE = new \moodle_page();
+        $_POST = [
+            'action' => 'target',
+            'courseid' => $course->id,
+            'targetdate' => '2026-12-17',
+            'sesskey' => sesskey(),
+        ];
+        try {
+            require(__DIR__ . '/../../preferences.php');
+        } catch (\moodle_exception $e) {
+            return $e->errorcode;
+        }
+        $this->fail('preferences.php did not end with an exception.');
+    }
+
+    /**
+     * No target date can be set while the feature is switched off in the course (QA-N0.1.0-015).
+     */
+    public function test_set_target_refused_when_feature_off(): void {
+        $course = $this->create_course();
+        $this->create_page($course, 'First');
+        $this->setUser($this->create_learner([$course]));
+
+        compat::override_for_testing(['feature:' . hook_callbacks::FEATURE => false]);
+        $this->assertSame('targetinvalid', $this->post_target($course));
+        $this->assertNull(goals::get_target((int) $course->id));
+
+        // Control: with the feature on the same request stores the date and reaches the redirect.
+        compat::override_for_testing(['feature:' . hook_callbacks::FEATURE => true]);
+        $this->assertSame('redirecterrordetected', $this->post_target($course));
+        $this->assertNotNull(goals::get_target((int) $course->id));
+    }
+
+    /**
      * Privacy export, deletion and uninstallation include the preferences per course, and only those of the block.
      */
     public function test_privacy_and_delete(): void {
