@@ -145,6 +145,10 @@ Alle Ereignisse implementieren `\local_ltqconsole\event\documented` mit JSON Sch
 
 Jede schreibende Aktion prüft Capability und `sesskey`, Web Services zusätzlich den Kontext.
 
+## Einrichtungsassistent
+
+`setup.php` führt in sieben Schritten durch die Ersteinrichtung (US-E14-001) und verlangt `moodle/site:config`. Er speichert nichts Eigenes außer Organisationstyp und Bearbeitungsstand (Plugin-Einstellungen `orgtype`, `setupstep`, `setupcompleted`); alle übrigen Werte sind Kerneinstellungen, Feature-Flags oder die Starter-Site. Die Markierung `setuppending` setzt nur die Neuinstallation. Sie bewirkt, dass die nächste Administrator-Anmeldung einmal in den Assistenten führt.
+
 ## Datenschutz
 
 | Tabelle | Personenbezug | Bei Löschantrag |

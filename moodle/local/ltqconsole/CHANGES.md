@@ -1,5 +1,23 @@
 # Änderungen local_ltqconsole
 
+## 0.2.0 (unveröffentlicht)
+
+Version 2026122400: Setup-Assistent für die Ersteinrichtung (US-E14-001). Ohne Datenbankänderung und ohne neue Rechte.
+
+### Neu
+
+- Seite `setup.php` (Website-Administration, „Einrichtungsassistent“, `moodle/site:config`) mit sieben Schritten: Organisationstyp, Branding, Sprache, Anmeldung, Module, Starter-Site, Zusammenfassung. Gespeichert wird über die Kerneinstellungen, die Feature-Flags und die Starter-Sites von `local_ltqbuilder`.
+- Nach einer Neuinstallation führt die nächste Anmeldung einer Administratorin oder eines Administrators einmal in den Assistenten.
+- Der Assistent setzt beim ersten nicht abgeschlossenen Schritt fort.
+
+### Offen
+
+- Der Usability-Test mit 5 Personen (US-E14-001 AK2) hat nicht stattgefunden.
+
+### Tests
+
+- PHPUnit: `tests/setup_test.php`.
+
 ## 0.1.1 (unveröffentlicht)
 
 Version 2026122003, Inkrement 20 der Phase 7 (OP-7.Z18, QA-TV0.1.0-010, Review A S-09). Ohne Datenbankänderung und ohne Upgrade-Schritt; neue geplante Aufgabe `pseudonymise_approvals` (wird beim Update registriert).
