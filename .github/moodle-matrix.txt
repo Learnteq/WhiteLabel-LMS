@@ -134,3 +134,13 @@ local/ltqteamview|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole local/l
 local/ltqteamview|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
 local/ltqteamview|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole local/ltqcompliance
 local/ltqteamview|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+# local/ltqcalendar hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen; auf
+# PostgreSQL kommt theme_ltq dazu (Kopfaktion im Kalender und Seite des Abos mit der Kopfzeile des Themes), auf
+# MariaDB nicht (Nachweis mit Boost). Schlüssel, Abruf und Kalender im iCalendar-Format laufen auf beiden
+# Datenbanken.
+local/ltqcalendar|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqcalendar|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqcalendar|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqcalendar|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqcalendar|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqcalendar|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
