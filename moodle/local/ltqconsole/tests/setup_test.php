@@ -172,6 +172,8 @@ final class setup_test extends \advanced_testcase {
         if (!setup::has_theme() || !setup::has_builder()) {
             $this->markTestSkipped('theme_ltq and local_ltqbuilder are needed.');
         }
+        // The builder is off by default.
+        \local_ltqbuilder\local\feature::set_enabled(true);
         setup::save(1, (object) ['fullname' => 'Academy', 'shortname' => 'AC', 'brandcolour' => '#7a1f5c']);
         $colour = get_config('theme_ltq', 'brandcolour');
         $this->assertNotEmpty($colour);
@@ -203,16 +205,19 @@ final class setup_test extends \advanced_testcase {
      * A forced theme and brand colour are left alone.
      */
     public function test_forced_branding(): void {
-        global $CFG;
+        global $CFG, $DB;
         if (!setup::has_theme()) {
             $this->markTestSkipped('theme_ltq is not installed.');
         }
+        set_config('theme', 'boost');
+        set_config('brandcolour', '#0b7a75', 'theme_ltq');
         $CFG->config_php_settings['theme'] = $CFG->theme = 'boost';
         $CFG->forced_plugin_settings['theme_ltq']['brandcolour'] = '#1d4ed8';
 
-        setup::save(1, (object) ['fullname' => 'Academy', 'shortname' => 'AC', 'brandcolour' => '#7a1f5c', 'usetheme' => 1]);
-        $this->assertSame('boost', $CFG->theme);
-        $this->assertSame('#1d4ed8', get_config('theme_ltq', 'brandcolour'));
+        // Neither $CFG nor get_config() show what was written for forced settings, so the stored rows are read.
+        setup::save(1, (object) ['fullname' => 'Academy', 'shortname' => 'AC', 'brandcolour' => '', 'usetheme' => 1]);
+        $this->assertSame('boost', $DB->get_field('config', 'value', ['name' => 'theme']));
+        $this->assertSame('#0b7a75', $DB->get_field('config_plugins', 'value', ['plugin' => 'theme_ltq', 'name' => 'brandcolour']));
         $this->assertSame('Academy', get_site()->fullname);
     }
 }
