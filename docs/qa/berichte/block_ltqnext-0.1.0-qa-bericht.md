@@ -101,3 +101,16 @@ Keine Freigabe: Inkrement 9, kein Release. Der CI-Lauf ist grün (Runde 3, 55 vo
 - OP-7.N02: Kurs-Header, Risikoakzeptanz für die Abweichung von US-E03-001 AK1 ausstehend.
 - OP-7.N03: verschoben nach OP-7.G02 (Forum in 1 Klick betrifft `block_ltqgrading`).
 - OP-7.N04: Leistung bei Voraussetzungen auf Gruppen, Gruppierungen oder Profilfelder; Nachweis der letzten Besuche mit einer Million Log-Zeilen und auf MariaDB.
+
+## Nachtrag 2026-12-23: Review-Befunde zu Meilensteinen und Zieldatum (US-E08-005)
+
+Quelle: Commit 50150a2 (Review-Befunde). Die Schweren sind nachträglich aus der Änderung eingestuft, nicht aus dem Review überliefert. In diesem Nachtrag wurde nichts ausgeführt. Die Regressionstests zu -013 bis -015 wurden nachträglich ergänzt (`tests/local/goals_test.php`); sie sind noch nicht gelaufen, auch nicht gegen den Stand ohne Reparatur.
+
+| Nr. | Schwere | Befund | Reparatur | Test | Stand |
+|---|---|---|---|---|---|
+| QA-N0.1.0-013 | niedrig | Die aufwendige Meilensteinberechnung lief beim Öffnen der Kursseite auch ohne Abschlussverfolgung und nach dem letzten Meilenstein | Abbruch vor der Berechnung in beiden Fällen | `goals_test::test_milestone_skips_calculation` | behoben, Nachtest offen |
+| QA-N0.1.0-014 | mittel | Gefangen wurde nur `moodle_exception`; andere Fehler, etwa aus Kalender-Callbacks von Aktivitäten, konnten die Kursseite abbrechen | Es wird `Throwable` gefangen | `goals_test::test_milestone_survives_error` | behoben, Nachtest offen |
+| QA-N0.1.0-015 | niedrig | Ein Zieldatum ließ sich auch bei ausgeschaltetem Feature-Schlüssel festlegen | `preferences.php` prüft den Schlüssel im Kurs und lehnt ab | `goals_test::test_set_target_refused_when_feature_off` | behoben, Nachtest offen |
+| QA-N0.1.0-016 | niedrig | Die README nannte nicht, dass die Präferenzen bei „Anmelden als“ über `core_user_get_user_preferences` lesbar bleiben | README ergänzt | keiner (Doku) | behoben |
+
+Offen für QA-N0.1.0-013 bis -015: Lauf der neuen Tests und Nachtest in der CI.

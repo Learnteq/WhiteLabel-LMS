@@ -656,7 +656,7 @@ Der Aufwand für N2 bis N10 ist in den Schätzungen von Builder, Presets und Kon
 | `local_ltqconsole` | P2, P5 | Freigaben (Verantwortliche), Paketsperren ohne Personenbezug | Freigaben bis Widerruf plus 3 Jahre, danach Pseudonym |
 | `tool_ltqpresets` | P2 | Importprotokoll mit Akteur | 3 Jahre (Kategorie Audit-Protokoll, US-E25-008) |
 | `local_ltqbuilder` | P2, P5 | Urheber von Revisionen, Bearbeitungssperren | Revisionen nach ADR-0015; bei Löschanfrage Pseudonym für Urheber (OP-5.T09) |
-| `block_ltqnext` | P1 | Einklappzustand | bis Kontolöschung |
+| `block_ltqnext` | P1 | Einklappzustand, Anzahl Einträge, je Kurs eigenes Zieldatum und gemeldeter Meilenstein | bis Kontolöschung |
 | `block_ltqgrading` | P0 | keine (liest Kerndaten) | |
 | `local_ltqcompliance` | P2, P5 | Zuweisungen, Fristen, Erinnerungen, Nachweise | Nachweise nach Kundenregel (z. B. Arbeitsschutz), Standard 3 Jahre nach Ablauf |
 | `local_ltqpdfua` | P0 | keine eigene Speicherung (Bibliothek) [A] | |

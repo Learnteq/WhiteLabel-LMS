@@ -87,6 +87,37 @@
     height: 0.5rem;
 }
 
+.block-ltqnext-goal {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+}
+
+.block-ltqnext-goal-status {
+    margin: 0 0 0.25rem;
+}
+
+.block-ltqnext-goal summary {
+    min-height: 2.75rem;
+    padding: 0.625rem 0;
+    cursor: pointer;
+}
+
+.block-ltqnext-goal form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.block-ltqnext-goal label {
+    margin: 0;
+}
+
+.block-ltqnext-goal .form-control {
+    width: auto;
+}
+
 .block-ltqnext-nextdue {
     margin: 1rem 0 0;
     font-size: 0.875rem;

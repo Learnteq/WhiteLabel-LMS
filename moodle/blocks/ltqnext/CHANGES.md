@@ -6,6 +6,7 @@
 - „Weiter lernen“ zur zuletzt besuchten offenen Aktivität (Log-Store, nur lesend), sonst zur nächsten offenen in der Reihenfolge der Kursseite mit Unterabschnitten; „Kurs starten“ mit der ersten Aktivität; Fortschritt in Prozent nur mit Aktivitätsabschluss.
 - Leerzustände „Alles erledigt“ und „Noch keine Kurse“ mit Link zum Kurskatalog; Block ohne Inhalt bei ausgeschaltetem Flag, für Gäste und in Kursen ohne Aktivitäten.
 - Barrierefreie Darstellung: Überschriftenstruktur, Linkbeschriftung aus Aktivität, Kurs und Frist, Fristen als Text, Schaltfläche mit `aria-expanded`, 320 px; Farben aus den Tokens von `theme_ltq`.
+- Persönlicher Fortschritt (US-E08-005): einmalige Meilenstein-Mitteilung bei 25, 50, 75 und 100 % auf der Kursseite; freiwilliges eigenes Zieldatum je Kurs im Block mit „Im Plan“ bzw. „x Aktivitäten hinter Ihrem Plan“, als private Nutzerpräferenz mit Privacy Provider und Deinstallation.
 - Nutzerpräferenzen für eingeklappte Liste und Anzahl weiterer Einträge, mit und ohne JavaScript; AMD-Modul `block_ltqnext/preferences`.
 - MUC-Cache je Person mit Signatur der Kurse, Hook `after_cm_completion_updated`, Ereignis-Beobachtern und Höchstalter; Fristen getrennt von den Besuchen zwischengespeichert.
 - Web Service `block_ltqnext_get_items` (AJAX, nur eigene Daten, Paginierung, `featuredisabled`).
