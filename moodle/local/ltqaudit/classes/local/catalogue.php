@@ -66,6 +66,9 @@ final class catalogue {
     /** @var string Own record: an auditor opened the security log in the browser (US-E25-001 AK3). */
     public const LOG_VIEWED = 'local_ltqaudit:log_viewed';
 
+    /** @var string Own record: an auditor opened the data protection evidence (US-E25-004). */
+    public const DATAPROTECTION_VIEWED = 'local_ltqaudit:dataprotection_viewed';
+
     /** @var string Own record: read access for an auditor granted until a date (US-E25-001). */
     public const AUDITOR_GRANTED = 'local_ltqaudit:auditor_granted';
 

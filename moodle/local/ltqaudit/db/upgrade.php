@@ -58,5 +58,11 @@ function xmldb_local_ltqaudit_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026122306, 'local', 'ltqaudit');
     }
 
+    if ($oldversion < 2026122308) {
+        // The auditor role also opens the data protection evidence.
+        \local_ltqaudit\local\auditors::update_role_description();
+        upgrade_plugin_savepoint(true, 2026122308, 'local', 'ltqaudit');
+    }
+
     return true;
 }

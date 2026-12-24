@@ -1,5 +1,14 @@
 # Änderungen local_ltqaudit
 
+## 0.4.0 (unveröffentlicht)
+
+Version 2026122308, Inkrement 34 der Phase 7: Datenschutznachweise (US-E25-004). 0.3.0 (Änderungsprotokoll) liegt auf einem eigenen Zweig.
+
+- Seite „Datenschutznachweise“ (`dataprotection.php`) unter Website-Administration > Berichte mit Betroffenenanfragen, Richtlinienversionen und Privacy Providern, nur lesend, Recht `local/ltqaudit:viewsecuritylog`; jede Ansicht einer Prüferin wird protokolliert.
+- Keine neue Tabelle, kein neues Recht. Den Gültigkeitszeitraum je Richtlinienversion speichert der Kern nicht; er fehlt im Bericht.
+- Tests: PHPUnit `dataprotection_test`, Behat `dataprotection.feature`. Bisher nicht ausgeführt.
+- Runde 2 nach einem Review (QA-AU0.4.0-001 bis -004): Die Texte zur Prüferrolle nennen auch die Datenschutznachweise; ein Upgrade-Schritt überschreibt die Beschreibung der vorhandenen Rolle (auch eine von Hand geänderte). Ansichten der Datenschutznachweise stehen als eigener Eintrag `dataprotection_viewed` im Protokoll. `tool_dataprivacy` und `tool_policy` sind als Abhängigkeiten eingetragen. Sortierung und Protokollierung der Ansicht liegen in testbaren Methoden. Neue Tests nicht ausgeführt.
+
 ## 0.3.0 (unveröffentlicht)
 
 Version 2026122306, Inkrement 29 der Phase 7: Änderungsprotokoll der Konfiguration (US-E25-003). Baut auf 0.2.0 auf.
