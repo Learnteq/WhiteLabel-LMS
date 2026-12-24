@@ -174,7 +174,7 @@ final class setup_test extends \advanced_testcase {
         }
         // The builder is off by default.
         \local_ltqbuilder\local\feature::set_enabled(true);
-        setup::save(1, (object) ['fullname' => 'Academy', 'shortname' => 'AC', 'brandcolour' => '#7a1f5c']);
+        setup::save(1, (object) ['fullname' => 'Academy', 'shortname' => 'AC', 'brandcolour' => '#0b5cad']);
         $colour = get_config('theme_ltq', 'brandcolour');
         $this->assertNotEmpty($colour);
         $this->assertSame(get_string('setupnostarter', 'local_ltqconsole'), setup::summary()['starter']['value']);
