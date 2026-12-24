@@ -359,4 +359,23 @@ final class report_test extends a11y_testcase {
         report::create($this->report_data(), (int) $user->id);
         $this->assertCount(4, $tomanager());
     }
+
+    /**
+     * Above the site limit, the form sends no confirmation to addresses the sender chooses.
+     *
+     * @return void
+     */
+    public function test_no_confirmation_mail_above_site_limit(): void {
+        $this->mock_clock_with_frozen(1_800_000_000);
+        set_config('ratelimitsite', 2, 'local_ltqa11y');
+        $this->redirectMessages();
+        $mails = $this->redirectEmails();
+        foreach (range(1, 4) as $i) {
+            report::create($this->report_data(['contactemail' => "person{$i}@example.org"]), 0);
+        }
+        $to = array_column($mails->get_messages(), 'to');
+        $this->assertContains('person2@example.org', $to);
+        $this->assertNotContains('person3@example.org', $to);
+        $this->assertNotContains('person4@example.org', $to);
+    }
 }

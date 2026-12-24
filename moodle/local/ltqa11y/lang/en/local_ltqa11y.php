@@ -214,6 +214,7 @@ $string['ratelimitsite_desc'] = 'When this number of reports without login arriv
 $string['receipt_back'] = 'Back to the page';
 $string['receipt_contact_account'] = 'You will get the confirmation and our answer as a message in your account.';
 $string['receipt_contact_email'] = 'We send a confirmation to your e-mail address (at most one per day) and will send our answer there.';
+$string['receipt_contact_emaillater'] = 'We will send our answer to your e-mail address. Because of the large number of reports we send no confirmation; please note the reference number.';
 $string['receipt_contact_none'] = 'You reported anonymously. Please note the reference number; we cannot send you an answer.';
 $string['receipt_reference'] = 'Your reference number:';
 $string['receipt_thanks'] = 'Thank you. Your report was received.';
