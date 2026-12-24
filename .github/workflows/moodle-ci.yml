@@ -238,6 +238,64 @@ jobs:
             --adminemail=ci@example.com --fullname=CI --shortname=ci
           php ../plugin/.github/scripts/check-uninstall.php ../plugin/moodle/${{ matrix.plugin }}
 
+  # Upgrade aller Plugins vom vorherigen auf den geprüften Stand (US-E29-007), in full auch über Moodle-Zweige.
+  # "503" ist der neueste Zweig der Matrix; bei einem neuen Moodle-Release hier mitziehen.
+  upgrade:
+    needs: plan
+    if: needs.plan.outputs.tier == 'standard' || needs.plan.outputs.tier == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_DB: moodle
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MYSQL_DATABASE: moodle
+          MYSQL_ALLOW_EMPTY_PASSWORD: "true"
+          MYSQL_CHARACTER_SET_SERVER: utf8mb4
+          MYSQL_COLLATION_SERVER: utf8mb4_unicode_ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval 10s --health-timeout 5s --health-retries 5
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [pgsql, mariadb]
+        path: ${{ fromJSON(needs.plan.outputs.tier == 'full' && '["501 502","501 503","502 503","503 503"]' || '["503 503"]') }}
+    name: Upgrade ${{ matrix.path }} | ${{ matrix.database }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: plugin
+          # Der vorherige Stand (letztes Release-Tag oder Zielbranch) braucht die Historie.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: "8.3"
+          extensions: pgsql, mysqli, zip, gd, xmlrpc, soap, sodium, intl
+          ini-values: max_input_vars=5000
+          coverage: none
+      - name: Vorherigen Stand installieren und auf den geprüften Stand heben
+        env:
+          MIGRATION: ${{ matrix.path }}
+          DATABASE: ${{ matrix.database }}
+          # Only of a push: a pull request "synchronize" event also has "before", its own previous head.
+          BEFORE: ${{ github.event_name == 'push' && github.event.before || '' }}
+        run: |
+          read -r from to <<<"$MIGRATION"
+          bash plugin/.github/scripts/upgrade-test.sh plugin "$from" "$to" "$DATABASE"
+
   docs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -289,7 +347,7 @@ jobs:
 
   gate:
     if: always()
-    needs: [plan, plugin, docs, perf, security]
+    needs: [plan, plugin, upgrade, docs, perf, security]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
