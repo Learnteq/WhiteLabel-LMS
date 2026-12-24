@@ -56,7 +56,7 @@ git archive --format=zip -o ltq-alle-plugins.zip main:moodle
 
 | Paket | Stand |
 |---|---|
-| 0 | Pakete gebaut; Testinstanz noch nicht aktualisiert |
+| 0 | Pakete gebaut. Auslieferung blockiert: Secret `DEPLOY_SSH_KEY` fehlt (Lauf `deploy` 51675025728, Aktion `pruefen`); Einrichtung in [DEPLOY.md](../../DEPLOY.md) |
 | 3 | Veraltete CI-Einträge im Register geschlossen; die übrige Zuordnung steht aus |
 | 4 | [Entscheidungsvorlage](entscheidungen-vorabversion.md) liegt vor |
 | 7 | [QA-Bericht](../qa/berichte/vorabversion-phase-7-qa-bericht.md) und [Release-Notizen](release-notes-vorabversion.md) als Entwurf |
