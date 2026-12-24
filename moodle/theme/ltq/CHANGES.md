@@ -6,8 +6,8 @@ Version 2026122400: Ankündigungen im Kurs-Header (US-E09-005, OP-7.V09 teilweis
 
 ### Neu
 
-- Schaltfläche „Ankündigung“ im Kurs-Header für Personen mit `mod/forum:addnews`. Sie öffnet das Formular im Ankündigungsforum des Kerns.
-- Hinweis auf die neueste sichtbare Ankündigung bis zum Schließen. Der Stand liegt je Kurs in der Nutzerpräferenz `theme_ltq_announcement_<Kurs>` und ist im Datenschutz-Provider beschrieben.
+- Schaltfläche „Ankündigung“ im Kurs-Header für Personen mit `mod/forum:addnews`, die nach der Prüfung des Kerns (einschließlich Gruppenmodus) tatsächlich schreiben dürfen. Sie öffnet das Formular im Ankündigungsforum des Kerns.
+- Hinweis auf die zuletzt veröffentlichte, gerade sichtbare Ankündigung bis zum Schließen. Zeitgesteuerte Beiträge zählen ab ihrem Anzeigebeginn. Wird die neueste gelöscht oder läuft sie ab, kann eine früher geschlossene ältere wieder erscheinen. Der Stand liegt je Kurs in der Nutzerpräferenz `theme_ltq_announcement_<Kurs>` und ist im Datenschutz-Provider beschrieben.
 - Feature-Schlüssel `theme_ltq:announcements` (Standard an; Instanz, Kategorie, Kurs).
 
 ### Nicht enthalten

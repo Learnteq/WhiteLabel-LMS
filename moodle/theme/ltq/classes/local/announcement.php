@@ -72,16 +72,14 @@ final class announcement {
         }
 
         $addurl = null;
-        if (has_capability('mod/forum:addnews', $cm->context)) {
+        if (has_capability('mod/forum:addnews', $cm->context) && self::can_post($cm)) {
             $addurl = (new \moodle_url('/mod/forum/post.php', ['forum' => $forumid]))->out(false);
         }
 
-        // The core applies capabilities, groups and the display period of the discussions.
-        require_once($CFG->dirroot . '/mod/forum/lib.php');
-        $discussions = forum_get_discussions($cm, 'd.id DESC', false, -1, 1);
-        $latest = $discussions ? reset($discussions) : null;
+        $latest = self::latest($cm);
         $notice = null;
-        if ($latest && (int) $latest->discussion > (int) get_user_preferences(self::PREFERENCE_PREFIX . $course->id, 0)) {
+        // Only the closed announcement itself stays hidden: ids do not tell in which order announcements become visible.
+        if ($latest && (int) $latest->discussion !== (int) get_user_preferences(self::PREFERENCE_PREFIX . $course->id, 0)) {
             $notice = [
                 'id' => (int) $latest->discussion,
                 'courseid' => (int) $course->id,
@@ -94,5 +92,47 @@ final class announcement {
             return null;
         }
         return ['addurl' => $addurl, 'notice' => $notice];
+    }
+
+    /**
+     * Whether the form of the core accepts a new announcement, with the group it will use.
+     *
+     * @param \cm_info $cm Announcements forum.
+     * @return bool
+     */
+    private static function can_post(\cm_info $cm): bool {
+        global $USER;
+        $forum = \mod_forum\local\container::get_vault_factory()->get_forum_vault()->get_from_id((int) $cm->instance);
+        $manager = \mod_forum\local\container::get_manager_factory()->get_capability_manager($forum);
+        $groupid = $forum->is_in_group_mode() ? (int) groups_get_activity_group($cm) : null;
+        return $manager->can_create_discussions($USER, $groupid);
+    }
+
+    /**
+     * The announcement that was published last and is shown at the moment.
+     *
+     * The core applies capabilities and groups. Its display period lets through people with
+     * mod/forum:viewhiddentimedposts and the author, so announcements outside of it are sorted to the end and dropped.
+     *
+     * @param \cm_info $cm Announcements forum.
+     * @return \stdClass|null
+     */
+    private static function latest(\cm_info $cm): ?\stdClass {
+        global $CFG;
+        require_once($CFG->dirroot . '/mod/forum/lib.php');
+        $timed = !empty($CFG->forum_enabletimedposts);
+        // Rounded to the minute like the core does.
+        $now = (int) (floor(time() / MINSECS) * MINSECS);
+        $sort = 'p.created DESC, d.id DESC';
+        if ($timed) {
+            $sort = "CASE WHEN d.timestart <= $now AND (d.timeend = 0 OR d.timeend > $now) THEN 0 ELSE 1 END, "
+                . 'CASE WHEN d.timestart > p.created THEN d.timestart ELSE p.created END DESC, d.id DESC';
+        }
+        $discussions = forum_get_discussions($cm, $sort, false, -1, 1);
+        $latest = $discussions ? reset($discussions) : null;
+        if (!$latest || ($timed && ($latest->timestart > $now || ($latest->timeend && $latest->timeend <= $now)))) {
+            return null;
+        }
+        return $latest;
     }
 }
