@@ -1,0 +1,90 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqconsole:view",
+    "parameters": {
+        "query": {
+            "type": "raw",
+            "required": "required",
+            "null": true
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "query": {
+                "type": "raw",
+                "required": "required",
+                "null": true
+            },
+            "status": {
+                "type": "raw",
+                "required": "required",
+                "null": true
+            },
+            "hashits": {
+                "type": "bool",
+                "required": "required",
+                "null": true
+            },
+            "hits": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "type": {
+                            "type": "alpha",
+                            "required": "required",
+                            "null": true
+                        },
+                        "typelabel": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "title": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "path": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "shortname": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "url": {
+                            "type": "localurl",
+                            "required": "required",
+                            "null": true
+                        },
+                        "moduleoff": {
+                            "type": "bool",
+                            "required": "required",
+                            "null": true
+                        },
+                        "flagurl": {
+                            "type": "localurl",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

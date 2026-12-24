@@ -1,0 +1,92 @@
+{
+    "type": "read",
+    "capabilities": "report/ltqprogress:view, moodle/course:viewparticipants",
+    "parameters": {
+        "courseid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "inactiveonly": {
+            "type": "bool",
+            "required": "default",
+            "null": true,
+            "default": false
+        },
+        "groupid": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "inactivedays": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "completionenabled": {
+                "type": "bool",
+                "required": "required",
+                "null": true
+            },
+            "participants": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "userid": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "fullname": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "completed": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "total": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "percent": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "opensubmissions": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "lastaccess": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "inactive": {
+                            "type": "bool",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

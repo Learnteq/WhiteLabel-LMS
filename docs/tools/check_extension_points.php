@@ -39,6 +39,8 @@ $classes = [
     'admin/tool/ltqpresets/classes/hook/offonly_registration.php',
     'local/ltqcompliance/classes/api.php',
     'local/ltqteamview/classes/api/relations.php',
+    'theme/ltq/classes/hook/region_extend.php',
+    'local/ltqaudit/classes/hook/report_sources.php',
 ];
 
 /**

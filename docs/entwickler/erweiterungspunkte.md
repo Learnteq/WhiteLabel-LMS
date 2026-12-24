@@ -29,6 +29,7 @@ Zwei Prüfungen:
 
 | ID | Punkt | Art | Status | Beispiel in `local_ltqexample` |
 |---|---|---|---|---|
+| EP-01 | `theme_ltq\hook\region_extend` | eigener Hook | nicht festgelegt | keines |
 | EP-02 | `theme_ltq\hook\slot_content` | eigener Hook | stabil | `hook_callbacks::slot_content` |
 | EP-03 | `local_ltqbuilder\hook\block_registration`, `local_ltqbuilder\block\base` | eigener Hook, Basisklasse | stabil | `hook_callbacks::block_types`, `builder\quote` |
 | EP-04 | TinyMCE-Plugin (Plugintyp `tiny`) | Kern | Kern | keines |
@@ -36,6 +37,7 @@ Zwei Prüfungen:
 | EP-06, EP-09 | Inhalts-API mit Kompetenzkennungen | Web Services, PHP-API | stabil | Vertragstest |
 | EP-07 | Feldprofile | PHP-API | stabil | Vertragstest |
 | EP-08 | Metadaten und Herkunft, `local_ltqcontent\hook\provenance_values` | PHP-API, Web Services, eigener Hook | stabil | `hook_callbacks::provenance_values` |
+| EP-11 | `local_ltqaudit\hook\report_sources` | eigener Hook | nicht festgelegt | keines |
 | EP-13 | `local_ltqconsole\hook\feature_registration` | eigener Hook | stabil | `hook_callbacks::features` |
 | EP-16 | Persönliche Funktionspräferenzen | Kern | Kern | keines |
 | ohne | `local_ltqcompliance\api` | PHP-API | stabil (README des Plugins) | keines |
@@ -61,6 +63,13 @@ $callbacks = [
 Ein Fehler in einem Callback darf die Seite nicht abbrechen. Wie weit die übrigen Beiträge erhalten bleiben, steht je Punkt unter "Fehlerverhalten".
 
 ## Die Punkte
+
+### EP-01 Ausgaberegionen des Themes
+
+- Signatur: `add(string $component, int $priority, callable $factory): void`. Bisher eine Region: `course_after_sections`.
+- Fehlerverhalten: Jeder Beitrag wird einzeln erzeugt; ein Fehler entfernt nur diesen Beitrag.
+- Rechte und Feature-Schlüssel prüft der Callback selbst.
+- Status: nicht festgelegt. Tests: `theme/ltq/tests/hook/region_extend_test.php`.
 
 ### EP-02 Layout-Slots des Themes
 
@@ -120,6 +129,13 @@ $result = \local_ltqcontent\api\content::get_course_structure($courseid, 0, 100,
 - Beispiel: `$hook->add_value('example_converted', 'provenance_converted', displayed: true);`
 - Datenschutz: Die prüfende Person wird nur als Rolle geführt. "Verfahren" und Lernziele sind Freitext; keine Namen eintragen.
 - Status: stabil. Tests: `local/ltqcontent/tests/api/metadata_test.php`, `provenance_test.php`.
+
+### EP-11 Berichtsquellen der Audit-Zentrale
+
+- Signatur: `add(\lang_string $title, string $report, string $capability = '', ?string $feature = null): bool`.
+- Fehlerverhalten: Ohne vorhandenes Recht oder mit fremder Klasse wird die Registrierung mit Entwicklerwarnung abgewiesen.
+- Einzelheiten: README von `local_ltqaudit`.
+- Status: nicht festgelegt. Tests: `local/ltqaudit/tests/local/sources_test.php`.
 
 ### EP-13 Feature-Schlüssel
 
@@ -200,6 +216,10 @@ Stufe stabil haben nur die Funktionen, die Phase 5 als Erweiterungspunkt führt 
 | `local_ltqa11y_update_report` | schreiben | nicht festgelegt | Status und Antwort an die meldende Person |
 | `local_ltqassessment_apply_gradescheme` | schreiben | nicht festgelegt | Bewertungsschema eines Kurses |
 | `local_ltqaudit_get_security_log` | lesen | nicht festgelegt | Sicherheitsprotokoll, personenbezogen |
+| `local_ltqcalendar_reset_token` | schreiben | nicht festgelegt | neue Abo-Adresse der aufrufenden Person |
+| `local_ltqconsole_search_settings` | lesen | nicht festgelegt | keine personenbezogenen Daten |
+| `local_ltqpaths_apply_sequence` | schreiben | nicht festgelegt | Voraussetzungen der Aktivitäten eines Kurses |
+| `report_ltqprogress_get_course_progress` | lesen | nicht festgelegt | Fortschritt der Lernenden eines Kurses, personenbezogen |
 | `local_ltqbuilder_get_block_types` | lesen | nicht festgelegt | keine personenbezogenen Daten |
 | `local_ltqbuilder_get_page` | lesen | nicht festgelegt | Seite mit Sperrinhaber |
 | `local_ltqbuilder_acquire_lock` | schreiben | nicht festgelegt | Sperre mit Person |
@@ -244,9 +264,7 @@ Diese Punkte aus dem Katalog von ADR-0016 gibt es im Code nicht. Nicht darauf au
 
 | ID | Punkt |
 |---|---|
-| EP-01 | Ausgaberegionen `theme_ltq\hook\region_extend` |
 | EP-10 | xAPI-Ausgang `local_ltqxapi` |
-| EP-11 | Berichtsquellen `local_ltqaudit\hook\report_sources` |
 | EP-12 | Aufbewahrungskategorien `local_ltqaudit\hook\retention_categories` |
 | EP-14 | Erweiterungsübersicht `local_ltqconsole\api\extensionpoints` |
 | EP-15 | ausblendbare Verwaltungsbereiche |
