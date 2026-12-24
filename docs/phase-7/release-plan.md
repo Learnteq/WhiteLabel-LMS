@@ -1,0 +1,53 @@
+# Plan bis zur Freigabe der Vorabversion
+
+Stand: 24.12.2026, `main` bei `28fa08b` (Pull Request 76). Kennungen `OP-7.…` stehen im [Register](../offene-punkte/README.md). Dieser Plan ordnet die Punkte, er ersetzt das Register nicht.
+
+## Start in einer neuen Sitzung
+
+Diesen Text einfügen:
+
+```text
+Arbeite docs/phase-7/release-plan.md ab, beginne mit Paket 0: baue die Installationspakete aus dem aktuellen main,
+liefere main auf die Testinstanz lms-test.learnteq.de aus und gib mir die Testliste. Frage vorher, mit welchen
+Werkzeugen und Skills du arbeiten sollst.
+```
+
+## Ausgangslage
+
+| Prüfung | Ergebnis auf `2995bde` (Inhalt von `28fa08b`) |
+|---|---|
+| Gesamtlauf (Lint, Unit, Integration, Behat, Upgrade, Deinstallation, Gitleaks, Semgrep, Trivy) | 190 Jobs bestanden, 0 fehlgeschlagen |
+| Performance (k6), DAST (ZAP) | nicht gelaufen: Variable `STAGING_URL` fehlt |
+| CodeQL | nicht gelaufen: Variable `ENABLE_CODEQL` fehlt |
+| Manuelle QA, Screenreader, Usability | nicht gelaufen |
+
+Vom Auftraggeber für den Merge akzeptiert: Kurssuche im Einschreibeassistenten (OP-7.T14).
+
+## Pakete in dieser Reihenfolge
+
+| Nr. | Paket | Inhalt | Wer | Fertig, wenn |
+|---|---|---|---|---|
+| 0 | Pakete und Testinstanz | ZIPs je Plugin und ein Gesamtpaket aus `main`; Auslieferung nach [DEPLOY.md](../../DEPLOY.md) (`pruefen`, dann `ausliefern`) | Claude, auf Anweisung | `web: 200`, Anmeldung möglich, alle 28 Plugins ohne Warnung |
+| 1 | Test auf der Testinstanz | [QA-Checkliste](../../QA-RELEASE-CHECKLIST.md): wichtigste Abläufe je Rolle, Design `LTQ`, Handy | Auftraggeber; Claude repariert Befunde mit Test | kein offener kritischer, hoher oder mittlerer Befund |
+| 2 | Fehlende Prüfungen | `STAGING_URL` setzen, k6 und ZAP laufen lassen; k6-Test um angemeldete Abläufe erweitern (heute nur Startseite); CodeQL aktivieren oder begründet streichen (prüft kein PHP); Lasttests OP-7.N04, G03, N23-04, W02 | Claude; Freigabe Auftraggeber für Lasttest | Gesamtlauf ohne übersprungene Jobs |
+| 3 | Register bereinigen | Erledigte Vermerke „CI-Lauf“ und „CI startet nicht“ gegen den Lauf prüfen und schließen (OP-7.N22-CI bis N32-CI, N22-02, N23-02, N33-01, N33-03, N34-01, D04, D07, PL-02, CI-01); Branch Protection mit Pflicht-Check `gate` (PL-03) | Claude; Inhaber des Repositorys | Register zeigt nur echte offene Punkte |
+| 4 | Entscheidungen Produktleitung | Abweichungen und Grenzen: OP-7.A02, G02, E02, H05, L03, P04, S09, S11, T11, V14, K06, Q03, X09, D05, Z03 bis Z12, Z16, N23-03, N24-02, N25-03, N26-02, N27-02, N28-02, N29-02, N30-02, N31-02, N34-02 | Auftraggeber; Claude bereitet eine Entscheidungsvorlage | je Punkt „akzeptiert“ oder „umsetzen“ |
+| 5 | Datenschutz, Recht, Betriebsrat | OP-7.K03, K05, Q04, T07, Y03, Y05, Y07, Z14, N20-01, OP-5.K05 | Auftraggeber | schriftliche Rückmeldung je Punkt |
+| 6 | Nachweise von Hand | Screenreader und Usability: OP-7.F04, R02, Y02, Z13, H04, S07, K04, X07, D09, T13; Nachweise ohne CI: N22-04, N23-04, N24-03, N25-04, N26-03, N27-03, N28-03, N29-03, N30-03, N31-03 | Auftraggeber oder QA | Ergebnis mit Datum im QA-Bericht |
+| 7 | QA-Bericht und Version | QA-Bericht zum Release nach [Vorlage](../qa/qa-bericht-vorlage.md); Tag `v0.x.0-rc.1` nur auf Anweisung | Claude | Freigabe durch den Auftraggeber |
+
+Die übrigen offenen Einträge (vor allem R1.5 und R2, Plattform und SaaS, Upstream-Meldungen an Moodle, Premium-Design OP-7.DESIGN) sind hier noch nicht eingeordnet. Paket 3 ordnet jeden zu und prüft dabei, ob er die Vorabversion blockiert.
+
+## Pakete selbst bauen
+
+Je Plugin aus dem Repository, Beispiel Steuerkonsole:
+
+```powershell
+git archive --format=zip --prefix=ltqconsole/ -o local_ltqconsole.zip main:moodle/local/ltqconsole
+```
+
+Alle zusammen, zum Entpacken in `public/`:
+
+```powershell
+git archive --format=zip -o ltq-alle-plugins.zip main:moodle
+```
