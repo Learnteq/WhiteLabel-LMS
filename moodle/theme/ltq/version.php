@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'theme_ltq';
-$plugin->version = 2026122100;
+$plugin->version = 2026122300;
 $plugin->requires = 2025100600;
 $plugin->supported = [501, 503];
 $plugin->maturity = MATURITY_ALPHA;
-$plugin->release = '0.4.0';
+$plugin->release = '0.5.0';
 $plugin->dependencies = [
     'theme_boost' => 2025100600,
 ];

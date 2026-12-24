@@ -45,4 +45,8 @@ $callbacks = [
         'hook' => \core_user\hook\after_login_completed::class,
         'callback' => [\theme_ltq\local\hook_callbacks::class, 'after_login_completed'],
     ],
+    [
+        'hook' => \local_ltqconsole\hook\feature_registration::class,
+        'callback' => [\theme_ltq\local\hook_callbacks::class, 'declare_features'],
+    ],
 ];

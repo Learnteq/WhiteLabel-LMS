@@ -260,3 +260,35 @@
     outline: var(--ltq-border-focus-width) solid var(--ltq-color-focus-ring);
     outline-offset: 2px;
 }
+
+/* Learning path above the course content (templates/learning_path.mustache, US-E07-003): vertical list, long names
+   wrap, so there is no horizontal scrolling on small screens. */
+.ltq-learning-path {
+    margin-block-end: var(--ltq-space-md);
+}
+
+.ltq-learning-path__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ltq-learning-path__station {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ltq-space-xs);
+    margin-block-end: var(--ltq-space-xs);
+    padding: var(--ltq-space-sm) var(--ltq-space-md);
+    border: 1px solid var(--ltq-card-border);
+    border-radius: var(--ltq-card-radius);
+    background-color: var(--ltq-card-bg);
+    color: var(--ltq-color-text-default);
+    overflow-wrap: anywhere;
+}
+
+.ltq-learning-path__station--current {
+    border-color: var(--ltq-color-border-selected);
+    border-inline-start-width: 0.25rem;
+    background-color: var(--ltq-color-surface-selected);
+    font-weight: var(--ltq-font-weight-strong);
+}
