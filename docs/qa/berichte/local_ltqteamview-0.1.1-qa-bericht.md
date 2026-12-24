@@ -53,3 +53,11 @@ Keine Freigabe: Inkrement 20, Review, Reparatur und Nachtest abgeschlossen, nich
 Offene Punkte: OP-7.Z12 (D10, Bestätigung), OP-7.Z13, OP-7.Z14, OP-7.Z16, OP-7.N20-CI im [Register offener Punkte](../../offene-punkte/README.md).
 
 Quellen: Moodle Developer Docs „Access API“ (https://moodledev.io/docs/apis/subsystems/access), „Privacy API“ (https://moodledev.io/docs/apis/subsystems/privacy); OWASP ASVS 4.0.3 (https://owasp.org/www-project-application-security-verification-standard/); WCAG 2.2 (https://www.w3.org/TR/WCAG22/); DSGVO Art. 13 (https://eur-lex.europa.eu/eli/reg/2016/679/oj).
+
+## Nachtrag 2026-12-24: Tastaturszenario (US-E18-010 AK2)
+
+Quelle: Review des Zweigs `test/tastaturszenarien`, Schritte gegen die Definitionen des Kerns 5.1 und 5.3 gelesen. Behat und CI: nicht ausgeführt.
+
+| ID | Schwere | Befund | Reparatur | Test | Stand |
+|---|---|---|---|---|---|
+| QA-TV0.1.1-002 | niedrig | `keyboard.feature` prüfte nach Enter auf „Show“ eine Überschrift, die schon vorher sichtbar war; das Szenario bestand auch, wenn Enter nichts auslöste | Filter per Tastatur auf „Overdue“ stellen und den Hinweis prüfen, der erst nach dem Absenden erscheint | `keyboard.feature` | behoben, Nachtest nicht ausgeführt |

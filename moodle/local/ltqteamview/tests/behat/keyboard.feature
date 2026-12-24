@@ -39,7 +39,10 @@ Feature: Use the team view with the keyboard only
     And I press the enter key
     Then I should see "Duty trainings of your team (6 persons)" in the "region-main" "region"
     And I set the focus on the "Show state" "field"
+    # Nothing is overdue, so the notice below appears only if Enter submitted the filter.
+    And I type "Overdue"
     And I press the tab key
     And the focused element is "Show" "button" in the "region-main" "region"
     And I press the enter key
-    And I should see "Duty trainings of your team (6 persons)" in the "region-main" "region"
+    And I should see "No training has this state." in the "region-main" "region"
+    And I should not see "Member1 Team" in the "region-main" "region"
