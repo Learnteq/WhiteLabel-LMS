@@ -102,6 +102,10 @@ Die Markenschicht enthält nur Custom Properties (etwa 0,5 KB gzip) und wird üb
 - `_status.scss` bindet Status-, Feedback- und Ergebnisfarben des Kerns, die Boost und die Plugin-Stylesheets als feste Werte kompilieren, im Dunkelmodus an die Feedback- und Flächen-Tokens (alle Zweige, OP-7.T03): Bedingungen des automatischen Abschlusses, Abschlussstatus im Kursindex, Abgabe- und Bewertungsstatus sowie Bewertungstabelle von `mod_assign`, bewerteter Versuch und Bericht von `mod_quiz`, bestanden und nicht bestanden sowie Nutzerbericht der Bewertungen, Textlinks in Hinweisen; Schaltflächen in Hinweisen behalten in beiden Modi ihre eigenen Farben. Badges und `.text-bg-*` der Theme-Farben, Umriss-Schaltflächen für Erfolg, Warnung und Info sowie die aktuelle Seite im Kursindex folgen in beiden Modi den Tokens, die Subtle-Schaltflächen (darunter die Abschlussknöpfe „Erledigt“ und „Als erledigt markieren“) im Dunkelmodus beim Hover und Fokus (`_boost.scss`). Boost 5.1 und 5.2 haben zusätzlich feste helle Flächen im Aktivitätskopf (5.1 `.activity-header`, 5.2 `.activity-details`), bei verborgenen Aktivitäten auf der Kursseite, in den Fragen und in der Testauswertung; sie stehen in `_boost-dark.scss`.
 - Regeln im eigenen SCSS: Farben nur aus Tokens, nur logische Eigenschaften (RTL), Bewegung nur mit Motion-Tokens; bei `prefers-reduced-motion: reduce` dauern Übergänge und Animationen höchstens 0,01 s.
 
+## Deinstallation
+
+`db/uninstall.php` entfernt die Nutzerpräferenzen des Themes (Name beginnt mit `theme_ltq_`), weil der Kern Präferenzen eines deinstallierten Plugins liegen lässt (US-E29-010). Die Präferenz `theme_boost_colourmode` gehört dem Kern und bleibt.
+
 ## Farbmodus (US-E12-003)
 
 | AK | Umsetzung |
