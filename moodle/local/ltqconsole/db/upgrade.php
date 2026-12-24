@@ -42,5 +42,10 @@ function xmldb_local_ltqconsole_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026113001, 'local', 'ltqconsole');
     }
 
+    if ($oldversion < 2026122307) {
+        // Settings search (US-E14-002): a new cache area, web service, page and hook callback, no change of the schema.
+        upgrade_plugin_savepoint(true, 2026122307, 'local', 'ltqconsole');
+    }
+
     return true;
 }

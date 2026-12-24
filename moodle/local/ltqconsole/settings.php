@@ -33,6 +33,12 @@ if ($hassiteconfig || has_capability('local/ltqconsole:view', context_system::in
         'local/ltqconsole:view',
     ));
     $ADMIN->add('local_ltqconsole', new admin_externalpage(
+        'local_ltqconsole_search',
+        new lang_string('search', 'local_ltqconsole'),
+        new moodle_url('/local/ltqconsole/search.php'),
+        'local/ltqconsole:view',
+    ));
+    $ADMIN->add('local_ltqconsole', new admin_externalpage(
         'local_ltqconsole_approvals',
         new lang_string('approvals', 'local_ltqconsole'),
         new moodle_url('/local/ltqconsole/approvals.php'),

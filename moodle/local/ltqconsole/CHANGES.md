@@ -1,5 +1,33 @@
 # Änderungen local_ltqconsole
 
+## 0.2.0 (unveröffentlicht)
+
+Version 2026122307, Inkrement 30 der Phase 7: Einstellungssuche (US-E14-002). Ohne Datenbankänderung; Upgrade-Schritt nur als Sicherungspunkt.
+
+### Neu
+
+- Seite „Einstellungen suchen“ in der Steuerkonsole: findet Einstellungen und Seiten der Website-Administration sowie Feature-Schlüssel, auch über Alltagsbegriffe (`settingsterms/de.json`, `en.json`).
+- Treffer führen mit einem Klick zur Einstellung, die markiert und fokussiert wird (Module `settingsearch` und `focussetting`, Hook `before_footer_html_generation`).
+- Marke „Modul aus“ mit Link zum Feature-Schlüssel.
+- Web Service `local_ltqconsole_search_settings` (lesend, AJAX, Recht `local/ltqconsole:view`).
+- Cache `settingsindex`: Index je Person und Sprache, ohne Werte von Einstellungen.
+- `styles.css` (Suchfeld und Markierung der gefundenen Einstellung).
+
+### Nach dem Review (Runde 2)
+
+- „Zum Feature-Flag“ führt zu einem Schlüssel, der sich ohne anderen Schlüssel und ohne Freigabe einschalten lässt.
+- Texte und Anfragen mit spitzen Klammern lassen die Suche beim Tippen nicht mehr scheitern.
+- Alltagsbegriffe mit Füllwörtern gewinnen als ganzer Begriff.
+- Der Index wird beim Schalten eines Feature-Schlüssels verworfen; Rechte werden im Kontext der Seite geprüft.
+- Der Sprung öffnet auf Seiten mit Reitern den richtigen Reiter und fokussiert Einstellungen ohne Feld als Zeile.
+
+### Unverändert
+
+- Flag-Dienst, Freigaben und die bestehenden Seiten und Web Services. Neu ist dort nur ein Beobachter für `feature_state_updated`.
+
+### Tests
+
+- PHPUnit und Behat geschrieben, bisher nicht ausgeführt. Lokal ausgeführt: Rangfolge über einen Näherungsindex aus dem Quelltext von Moodle 5.1 und 5.3, Build und Lint der JavaScript-Module und des CSS mit den Werkzeugen des Kerns (siehe QA-Bericht).
 ## 0.1.1 (unveröffentlicht)
 
 Version 2026122003, Inkrement 20 der Phase 7 (OP-7.Z18, QA-TV0.1.0-010, Review A S-09). Ohne Datenbankänderung und ohne Upgrade-Schritt; neue geplante Aufgabe `pseudonymise_approvals` (wird beim Update registriert).
