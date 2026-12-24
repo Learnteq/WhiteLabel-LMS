@@ -23,6 +23,7 @@ use core_privacy\local\request\contextlist;
 use core_privacy\local\request\transform;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
+use local_ltqconsole\local\settings_areas;
 
 /**
  * Privacy provider of local_ltqconsole.
@@ -46,7 +47,8 @@ use core_privacy\local\request\writer;
 class provider implements
     \core_privacy\local\metadata\provider,
     \core_privacy\local\request\core_userlist_provider,
-    \core_privacy\local\request\plugin\provider {
+    \core_privacy\local\request\plugin\provider,
+    \core_privacy\local\request\user_preference_provider {
     /** @var string[] Tables with a usermodified field. */
     private const TABLES = ['local_ltqconsole_flag', 'local_ltqconsole_approval'];
 
@@ -77,7 +79,26 @@ class provider implements
             'usermodified' => 'privacy:metadata:approval:usermodified',
             'timemodified' => 'privacy:metadata:approval:timemodified',
         ], 'privacy:metadata:approval');
+        $collection->add_user_preference(settings_areas::PREFERENCE, 'privacy:metadata:preference:settingstier');
         return $collection;
+    }
+
+    /**
+     * Export the preferences of a user: the level of detail of the settings by task.
+     *
+     * @param int $userid User id.
+     * @return void
+     */
+    public static function export_user_preferences(int $userid): void {
+        $tier = get_user_preferences(settings_areas::PREFERENCE, null, $userid);
+        if ($tier !== null && in_array($tier, settings_areas::TIERS, true)) {
+            writer::export_user_preference(
+                'local_ltqconsole',
+                settings_areas::PREFERENCE,
+                $tier,
+                get_string('privacy:preference:settingstier', 'local_ltqconsole', get_string('tier_' . $tier, 'local_ltqconsole'))
+            );
+        }
     }
 
     /**

@@ -11,3 +11,13 @@
     outline-offset: 4px;
     background-color: var(--bs-tertiary-bg, #f8f9fa);
 }
+
+/* Settings by task (US-E14-003): a changed setting is marked by a bar and a badge, not by colour alone. */
+.ltq-settingsareas-changed {
+    border-inline-start: 4px solid var(--bs-primary, #0f6cbf);
+    padding-inline-start: 0.75rem;
+}
+
+.ltq-settingsareas-tier {
+    min-height: 44px;
+}

@@ -129,6 +129,19 @@ Seite „Einstellungen suchen“ unter Website-Administration > Steuerkonsole (`
 - **Ohne JavaScript** ist die Suche ein Formular; mit JavaScript folgen die Treffer dem Tippen (150 ms nach der letzten Taste, Web Service `local_ltqconsole_search_settings`).
 - **Abweichungen vom Screen 08 der Phase 6:** eigene Seite statt Suchfeld im Kopf der Konsole; Trefferliste unter dem Feld statt Combobox als Overlay; kein Tastenkürzel `/` oder Strg+K; keine Marke „Geändert“; die Suche springt in die klassische Administration, weil die Konsole die Einstellungen noch nicht selbst abbildet.
 
+## Einstellungen nach Aufgaben (US-E14-003, ab 0.3.0)
+
+Seite „Einstellungen nach Aufgaben“ unter Website-Administration > Steuerkonsole (`areas.php`), Recht `local/ltqconsole:view`.
+
+- **Aufbau:** sechs Aufgabenbereiche (Marke und Darstellung, Anmeldung und Konten, Schulungen und Lernen, Kommunikation, Datenschutz und Sicherheit, Sprache und Region) mit Gruppen. Welche Einstellung in welcher Gruppe und ab welcher Stufe erscheint, steht in `settingsareas/areas.json` (Schlüssel `plugin|name`, `core` für die Hauptkonfiguration; Stufen `basic`, `advanced`, `expert`). Titel, Beschreibung und Standardwert kommen aus der Einstellung des Kerns. Die Liste pflegt Learnteq zentral.
+- **Stufen (AK1, AK2):** Basis zeigt je Gruppe höchstens zehn Einstellungen, jede mit Beschreibung und Standardwert. Erweitert und Experte zeigen mehr; der technische Name erscheint nur in der Stufe Experte. Die gewählte Stufe wird als Nutzerpräferenz `local_ltqconsole_settingstier` gespeichert und gilt bis zur nächsten Wahl.
+- **Geändert (AK3):** Eine Einstellung, deren Wert vom Standard abweicht, trägt die Marke „Geändert“ und einen Balken. Liegt sie in einer ausgeblendeten Stufe, steht unter der Gruppe „n geänderte Einstellungen sind in dieser Detailstufe ausgeblendet“. Bereiche zeigen die Zahl aller ihrer geänderten Einstellungen, Gruppen die Zahl der geänderten unter den angezeigten. Bei der Standardsprache ist der Vergleichswert immer `en`, denn der Kern nennt dort die Sprache der betrachtenden Person. Verglichen wird mit dem Standard des Kerns (`get_defaultsetting()`); Einstellungen ohne Standard werden nie markiert.
+- **Keine Werte:** Die Seite zeigt den Standardwert und die Marke, nie den gespeicherten Wert.
+- **Ändern:** Die Seite liest nur. „Ändern“ führt mit einem Klick auf die Seite der klassischen Administration, die Einstellung ist dort markiert und fokussiert (wie bei der Einstellungssuche). Die klassische Administration bleibt unverändert und ist verlinkt (AK4).
+- **Rechte:** Gezeigt wird nur, was im Administrationsbaum der Person liegt. Wer die Website nicht konfigurieren darf, sieht den Hinweis, dass der Bereich keine Einstellungen für ihn enthält.
+- **Nicht jede Website hat jede Einstellung:** Einstellungen, die es auf einer Website nicht gibt (zum Beispiel die von `theme_ltq`, wenn das Theme fehlt), werden ausgelassen; eine Gruppe ohne Einstellungen erscheint nicht.
+- **Abweichungen vom Screen 08 der Phase 6:** keine Eingabefelder und keine Speichern-Leiste in der Konsole; kein „Gruppe zurücksetzen“ und kein Filter „Nur geänderte zeigen“ (US-E14-013, R2); Gruppen nicht einklappbar; eigene Seite statt Reiter; Bereiche als Reiterleiste über dem Inhalt; die Zuordnung der Einstellungen des Prototyps zu Einstellungen des Kerns ist ein Vorschlag der Entwicklung; „Begriffe der Oberfläche“, „Führungskräfte dürfen ihr Team erinnern“ und die Auswahl der Faktoren der mehrstufigen Anmeldung haben keine einzelne Einstellung im Kern und fehlen; „Vom Betrieb festgelegt“ für in `config.php` erzwungene Werte wird nicht angezeigt.
+
 ## Web Services
 
 | Funktion | Typ | Recht |
@@ -170,6 +183,8 @@ Jede schreibende Aktion prüft Capability und `sesskey`, Web Services zusätzlic
 
 Der Export enthält die eigenen Schaltvorgänge und erfassten Freigaben je Kontext. Das Formular für Freigaben weist darauf hin, keine Namen von Personen einzutragen. Beim Löschen eines Kurses oder einer Kategorie werden deren Flag-Einträge entfernt, Freigaben bleiben als Nachweis und lassen sich weiter widerrufen. Bei der Deinstallation eines Fach-Plugins gilt ab 0.1.1 dasselbe: `lifecycle::purge()` entfernt nur die Flags, die Freigaben bleiben mit Rechtsgrundlage, Dokumentverweis, Datum und Umfang erhalten, noch gültige erhalten als Widerrufsdatum den Zeitpunkt der Deinstallation; eine erneute Installation braucht eine neue Freigabe. Jeder solche Widerruf wird protokolliert: `usermodified` ist die Person, die deinstalliert (0 ohne Sitzung), und das Ereignis `approval_revoked` trägt `reason` = `uninstall` (QA-C0.1.1-001, ASVS V7, Art. 5 Abs. 2 DSGVO). Grundlage ist das Muster P5 (Aufbewahrungspflicht) in `docs/phase-5/05-open-source-security-privacy.md` Abschnitt 9.1: Freigaben sind Nachweise der Betriebsvereinbarung bzw. Rechtsgrundlage; ein Löschantrag pseudonymisiert `usermodified`, statt den Nachweis zu löschen. Die Freigabeseite zeigt Freigaben deinstallierter Plugins mit ihrem Schlüssel statt des Titels. Aufbewahrung nach `docs/phase-5/05-open-source-security-privacy.md` Abschnitt 9.3 (Zuordnung `local_ltqconsole`): Freigaben bis Widerruf plus drei Jahre, danach Pseudonym. Die geplante Aufgabe `pseudonymise_approvals` (täglich, 2 Uhr) setzt dann `usermodified` auf 0; der Nachweis selbst bleibt (QA-C0.1.1-002). Die Zuordnung in 05 ist als vorläufig gekennzeichnet; die Bestätigung von Frist und Rechtsgrundlage durch den Datenschutz steht aus (OP-7.N20-01). Jede Freigabe hält die sichtbaren Felder (`scope`, JSON-Liste von Feldkennungen, US-E19-015 AK2).
 
+Nutzerpräferenz `local_ltqconsole_settingstier` (gewählte Detailstufe der Einstellungen nach Aufgaben): im Provider deklariert und im Export enthalten; beim Löschen der Person entfernt sie der Kern, bei der Deinstallation `db/uninstall.php`.
+
 Die Einstellungssuche speichert keine personenbezogenen Daten: Der Index im Cache `settingsindex` liegt je Person vor (Nutzerkennung im Schlüssel), enthält aber nur Namen, Titel und Beschreibungen von Einstellungen. Suchanfragen werden nicht gespeichert und nicht protokolliert.
 
 ## Deinstallation
@@ -177,6 +192,8 @@ Die Einstellungssuche speichert keine personenbezogenen Daten: Der Index im Cach
 Der Kern entfernt Tabellen, Rechte, Einstellungen, Web-Service-Beschreibungen und Cache-Definitionen. `db/uninstall.php` entfernt zusätzlich Nutzerpräferenzen mit dem Präfix `local_ltqconsole_`. Der Kern blockiert die Deinstallation, solange ein Plugin der Suite davon abhängt.
 
 ## Tests
+
+Einstellungen nach Aufgaben: PHPUnit `tests/local/settings_areas_test.php`, Behat `settings_areas.feature` und `settings_areas_accessibility.feature`.
 
 Einstellungssuche: PHPUnit `tests/local/settings_search_test.php` (unter anderem die 30 Referenzaufgaben aus `tests/fixtures/reference_tasks.json` gegen den echten Administrationsbaum, Rechte, „Modul aus“), Behat `settings_search.feature` und `settings_search_accessibility.feature`.
 

@@ -47,5 +47,10 @@ function xmldb_local_ltqconsole_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026122307, 'local', 'ltqconsole');
     }
 
+    if ($oldversion < 2026122308) {
+        // Settings by task (US-E14-003): a new page and a user preference, no change of the schema.
+        upgrade_plugin_savepoint(true, 2026122308, 'local', 'ltqconsole');
+    }
+
     return true;
 }
