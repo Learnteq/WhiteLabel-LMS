@@ -51,3 +51,14 @@ Alle zusammen, zum Entpacken in `public/`:
 ```powershell
 git archive --format=zip -o ltq-alle-plugins.zip main:moodle
 ```
+
+## Stand der Vorbereitung (24.12.2026)
+
+| Paket | Stand |
+|---|---|
+| 0 | Pakete gebaut; Testinstanz noch nicht aktualisiert |
+| 3 | Veraltete CI-Einträge im Register geschlossen; die übrige Zuordnung steht aus |
+| 4 | [Entscheidungsvorlage](entscheidungen-vorabversion.md) liegt vor |
+| 7 | [QA-Bericht](../qa/berichte/vorabversion-phase-7-qa-bericht.md) und [Release-Notizen](release-notes-vorabversion.md) als Entwurf |
+
+Seit Pull Request 79 läuft beim Push auf `main` keine CI mehr, der Gesamtlauf läuft monatlich.
