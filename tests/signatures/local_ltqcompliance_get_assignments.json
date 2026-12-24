@@ -1,0 +1,126 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqcompliance:viewall",
+    "parameters": {
+        "asof": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "ruleid": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "userid": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "status": {
+            "type": "alpha",
+            "required": "default",
+            "null": true,
+            "default": ""
+        },
+        "limitfrom": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "limitnum": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 100
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "total": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "asof": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "assignments": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "id": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "ruleid": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "ruleidnumber": {
+                            "type": "raw",
+                            "required": "required",
+                            "null": true
+                        },
+                        "userid": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "courseid": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "cycle": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "status": {
+                            "type": "alpha",
+                            "required": "required",
+                            "null": true
+                        },
+                        "timeassigned": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "timedue": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "timecompleted": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "timeexpires": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "type": "write",
+    "capabilities": "local/ltqconsole:approve",
+    "parameters": {
+        "approvalid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "revokedat": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

@@ -1,0 +1,62 @@
+{
+    "type": "write",
+    "capabilities": "local/ltqconsole:approve",
+    "parameters": {
+        "feature": {
+            "type": "raw",
+            "required": "required",
+            "null": true
+        },
+        "contextid": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "legalbasis": {
+            "type": "text",
+            "required": "required",
+            "null": true
+        },
+        "responsible": {
+            "type": "text",
+            "required": "required",
+            "null": true
+        },
+        "documentref": {
+            "type": "text",
+            "required": "default",
+            "null": true,
+            "default": ""
+        },
+        "approvedat": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "scope": {
+            "type": "list",
+            "required": "default",
+            "null": false,
+            "default": [],
+            "content": {
+                "type": "alphanumext",
+                "required": "required",
+                "null": true
+            }
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "id": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

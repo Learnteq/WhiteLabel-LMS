@@ -1,0 +1,23 @@
+{
+    "type": "write",
+    "capabilities": "local/ltqbuilder:edit",
+    "parameters": {
+        "pageid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "released": {
+                "type": "bool",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

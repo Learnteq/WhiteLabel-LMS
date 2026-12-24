@@ -1,0 +1,77 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqcompliance:managerules",
+    "parameters": {
+        "matchmode": {
+            "type": "alpha",
+            "required": "default",
+            "null": true,
+            "default": "all"
+        },
+        "conditions": {
+            "type": "list",
+            "required": "required",
+            "null": false,
+            "content": {
+                "type": "object",
+                "required": "required",
+                "null": false,
+                "keys": {
+                    "groupno": {
+                        "type": "int",
+                        "required": "default",
+                        "null": true,
+                        "default": 1
+                    },
+                    "source": {
+                        "type": "alpha",
+                        "required": "required",
+                        "null": true
+                    },
+                    "field": {
+                        "type": "alphanumext",
+                        "required": "default",
+                        "null": true,
+                        "default": ""
+                    },
+                    "operator": {
+                        "type": "alpha",
+                        "required": "default",
+                        "null": true,
+                        "default": "eq"
+                    },
+                    "value": {
+                        "type": "text",
+                        "required": "default",
+                        "null": true,
+                        "default": ""
+                    },
+                    "cohortid": {
+                        "type": "int",
+                        "required": "default",
+                        "null": true,
+                        "default": 0
+                    },
+                    "roleid": {
+                        "type": "int",
+                        "required": "default",
+                        "null": true,
+                        "default": 0
+                    }
+                }
+            }
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "count": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "type": "write",
+    "capabilities": "mod/quiz:attempt",
+    "parameters": {
+        "attemptid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "reason": {
+            "type": "alpha",
+            "required": "default",
+            "null": true,
+            "default": "manual"
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "status": {
+                "type": "alpha",
+                "required": "required",
+                "null": true
+            },
+            "protecteduntil": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "attemptend": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "sessionexpires": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

@@ -1,0 +1,120 @@
+{
+    "type": "read",
+    "capabilities": "moodle/site:config",
+    "parameters": {
+        "protocol": {
+            "type": "alpha",
+            "required": "required",
+            "null": true
+        },
+        "source": {
+            "type": "raw",
+            "required": "required",
+            "null": true
+        },
+        "clientid": {
+            "type": "raw_trimmed",
+            "required": "default",
+            "null": true,
+            "default": ""
+        },
+        "clientsecret": {
+            "type": "raw",
+            "required": "default",
+            "null": true,
+            "default": ""
+        },
+        "claims": {
+            "type": "list",
+            "required": "default",
+            "null": false,
+            "default": [],
+            "content": {
+                "type": "raw_trimmed",
+                "required": "required",
+                "null": true
+            }
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "ok": {
+                "type": "bool",
+                "required": "required",
+                "null": true
+            },
+            "severity": {
+                "type": "alpha",
+                "required": "required",
+                "null": true
+            },
+            "code": {
+                "type": "alphanumext",
+                "required": "required",
+                "null": true
+            },
+            "title": {
+                "type": "text",
+                "required": "required",
+                "null": true
+            },
+            "message": {
+                "type": "text",
+                "required": "required",
+                "null": true
+            },
+            "details": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "label": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "value": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            },
+            "hasdetails": {
+                "type": "bool",
+                "required": "required",
+                "null": true
+            },
+            "warnings": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "text": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            },
+            "haswarnings": {
+                "type": "bool",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

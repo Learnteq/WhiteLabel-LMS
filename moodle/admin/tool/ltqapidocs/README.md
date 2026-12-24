@@ -79,5 +79,5 @@ Die verwendeten Kern-APIs sind in 5.1, 5.2 und 5.3 vorhanden und für diesen Zwe
 ## Abgrenzungen
 
 - Dokumentiert werden die klassischen externen Funktionen. Die Routing-Schicht des Kerns (`/r.php`) nutzt die Suite im MVP nicht (ADR-0024).
-- Die Signaturdateien je Funktion mit Vergleich gegen den letzten Release-Stand (07, Abschnitt 6.3, Zeile „Vertrag“) sind nicht Teil dieser Version.
+- Die Signaturdateien je Funktion (07, Abschnitt 6.3, Zeile „Vertrag“) liegen nicht im Plugin, sondern in `tests/signatures/`; die CI prüft sie mit `.github/scripts/check-signatures.php` (nach gewollter Änderung `--update`). Der Vergleich gegen den letzten Release-Stand mit Prüfung auf kompatible Änderungen fehlt noch (OP-7.D06).
 - Die Prüfung auf undokumentierte Funktionen deckt in den Einträgen für 5.1 und 5.2 nur die installierten Plugins ab (`local_ltqconsole` und dieses Plugin); über die ganze Suite läuft sie im Eintrag MOODLE_503_STABLE mit PostgreSQL (OP-7.D02). Eine Prüfung des Dokuments mit einem OpenAPI-Validator in der Pipeline steht aus (lokal `@redocly/cli`).

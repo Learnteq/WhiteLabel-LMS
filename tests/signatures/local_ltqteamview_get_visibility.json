@@ -1,0 +1,108 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqteamview:viewvisibility",
+    "parameters": {},
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "hasmanager": {
+                "type": "bool",
+                "required": "required",
+                "null": true
+            },
+            "message": {
+                "type": "text",
+                "required": "required",
+                "null": true
+            },
+            "managers": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "fullname": {
+                            "type": "notags",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            },
+            "views": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "key": {
+                            "type": "alpha",
+                            "required": "required",
+                            "null": true
+                        },
+                        "title": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "datatypes": {
+                            "type": "list",
+                            "required": "required",
+                            "null": false,
+                            "content": {
+                                "type": "text",
+                                "required": "required",
+                                "null": true
+                            }
+                        }
+                    }
+                }
+            },
+            "legalbasis": {
+                "type": "text",
+                "required": "required",
+                "null": true
+            },
+            "approvedat": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "roles": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "name": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "count": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            },
+            "admins": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

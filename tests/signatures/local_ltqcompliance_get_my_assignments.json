@@ -1,0 +1,62 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqcompliance:viewown",
+    "parameters": {},
+    "returns": {
+        "type": "list",
+        "required": "required",
+        "null": false,
+        "content": {
+            "type": "object",
+            "required": "required",
+            "null": false,
+            "keys": {
+                "id": {
+                    "type": "int",
+                    "required": "required",
+                    "null": true
+                },
+                "ruleidnumber": {
+                    "type": "raw",
+                    "required": "required",
+                    "null": true
+                },
+                "training": {
+                    "type": "text",
+                    "required": "required",
+                    "null": true
+                },
+                "courseid": {
+                    "type": "int",
+                    "required": "required",
+                    "null": true
+                },
+                "cycle": {
+                    "type": "int",
+                    "required": "required",
+                    "null": true
+                },
+                "status": {
+                    "type": "alpha",
+                    "required": "required",
+                    "null": true
+                },
+                "timedue": {
+                    "type": "int",
+                    "required": "required",
+                    "null": true
+                },
+                "timecompleted": {
+                    "type": "int",
+                    "required": "required",
+                    "null": true
+                },
+                "timeexpires": {
+                    "type": "int",
+                    "required": "required",
+                    "null": true
+                }
+            }
+        }
+    }
+}

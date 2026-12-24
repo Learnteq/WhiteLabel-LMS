@@ -1,0 +1,111 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqbuilder:edit",
+    "parameters": {
+        "contextid": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "types": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "name": {
+                            "type": "alphanumext",
+                            "required": "required",
+                            "null": true
+                        },
+                        "component": {
+                            "type": "component",
+                            "required": "required",
+                            "null": true
+                        },
+                        "version": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "category": {
+                            "type": "alpha",
+                            "required": "required",
+                            "null": true
+                        },
+                        "title": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "icon": {
+                            "type": "raw",
+                            "required": "required",
+                            "null": true
+                        },
+                        "dynamic": {
+                            "type": "bool",
+                            "required": "required",
+                            "null": true
+                        },
+                        "rules": {
+                            "type": "list",
+                            "required": "required",
+                            "null": false,
+                            "content": {
+                                "type": "alphanumext",
+                                "required": "required",
+                                "null": true
+                            }
+                        },
+                        "schema": {
+                            "type": "raw",
+                            "required": "required",
+                            "null": true
+                        },
+                        "labels": {
+                            "type": "raw",
+                            "required": "required",
+                            "null": true
+                        },
+                        "richtext": {
+                            "type": "list",
+                            "required": "required",
+                            "null": false,
+                            "content": {
+                                "type": "alphanumext",
+                                "required": "required",
+                                "null": true
+                            }
+                        },
+                        "provides": {
+                            "type": "list",
+                            "required": "required",
+                            "null": false,
+                            "content": {
+                                "type": "alphanumext",
+                                "required": "required",
+                                "null": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

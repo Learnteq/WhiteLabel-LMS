@@ -1,0 +1,68 @@
+{
+    "type": "write",
+    "capabilities": "tool/ltqexport:export",
+    "parameters": {
+        "kind": {
+            "type": "alpha",
+            "required": "default",
+            "null": true,
+            "default": "coursebackup"
+        },
+        "categoryid": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "includesubcategories": {
+            "type": "bool",
+            "required": "default",
+            "null": true,
+            "default": true
+        },
+        "courseids": {
+            "type": "list",
+            "required": "default",
+            "null": false,
+            "default": [],
+            "content": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        },
+        "userdata": {
+            "type": "bool",
+            "required": "default",
+            "null": true,
+            "default": false
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "id": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "uuid": {
+                "type": "alphanumext",
+                "required": "required",
+                "null": true
+            },
+            "status": {
+                "type": "alpha",
+                "required": "required",
+                "null": true
+            },
+            "itemcount": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

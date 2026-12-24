@@ -1,0 +1,103 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqcontent:read",
+    "parameters": {
+        "courseid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "cmids": {
+            "type": "list",
+            "required": "default",
+            "null": false,
+            "default": [],
+            "content": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        },
+        "page": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "perpage": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 50
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "total": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "page": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "perpage": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "maxlength": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "items": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "id": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "section": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "title": {
+                            "type": "text",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "type": {
+                            "type": "plugin",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "text": {
+                            "type": "raw",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "truncated": {
+                            "type": "bool",
+                            "required": "optional",
+                            "null": true
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

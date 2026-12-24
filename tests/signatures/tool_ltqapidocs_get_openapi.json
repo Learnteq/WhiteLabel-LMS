@@ -1,0 +1,39 @@
+{
+    "type": "read",
+    "capabilities": "tool/ltqapidocs:view",
+    "parameters": {
+        "component": {
+            "type": "component",
+            "required": "default",
+            "null": true,
+            "default": ""
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "openapi": {
+                "type": "raw",
+                "required": "required",
+                "null": true
+            },
+            "functions": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "undocumented": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "sha256": {
+                "type": "alphanum",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}
