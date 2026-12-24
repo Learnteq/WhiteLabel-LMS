@@ -62,7 +62,7 @@ final class learning_path_test extends \advanced_testcase {
     private function activity(\stdClass $course, string $name, array $options = []): \stdClass {
         return $this->getDataGenerator()->create_module(
             'page',
-            ['course' => $course->id, 'name' => $name, 'section' => 1] + $options,
+            ['course' => $course->id, 'name' => $name] + $options + ['section' => 1],
             ['completion' => COMPLETION_TRACKING_MANUAL]
         );
     }

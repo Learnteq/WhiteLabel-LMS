@@ -19,10 +19,10 @@ Feature: Change log of the configuration
     And I should see "Settings" in the "core | forceloginforprofileimage" "table_row"
     And I should see "Admin User" in the "core | forceloginforprofileimage" "table_row"
     And I set the field "Kind" to "Roles and capabilities"
-    And I press "Show"
+    And I click on ".local-ltqaudit-changes button[type=submit]" "css_element"
     And I should not see "core | forceloginforprofileimage"
     And I set the field "Kind" to "Settings"
-    And I press "Show"
+    And I click on ".local-ltqaudit-changes button[type=submit]" "css_element"
     And I should see "core | forceloginforprofileimage" in the "local-ltqaudit-changes" "table"
 
   Scenario: An auditor with access reads the change log
