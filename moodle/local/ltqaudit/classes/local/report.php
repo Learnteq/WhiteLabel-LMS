@@ -168,6 +168,12 @@ final class report {
         if ($eventname === catalogue::DATAPROTECTION_VIEWED) {
             return get_string('event:dataprotectionviewed', 'local_ltqaudit');
         }
+        if ($eventname === catalogue::SOURCE_DOWNLOADED) {
+            return get_string('event:sourcedownloaded', 'local_ltqaudit');
+        }
+        if ($eventname === catalogue::SOURCE_VIEWED) {
+            return get_string('event:sourceviewed', 'local_ltqaudit');
+        }
         if ($eventname === catalogue::AUDITOR_GRANTED) {
             return get_string('event:auditorgranted', 'local_ltqaudit');
         }

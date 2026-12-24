@@ -77,6 +77,24 @@ final class compat {
     }
 
     /**
+     * Whether the feature key of a report source is switched on. A source without a key is always on; an unknown key
+     * is off.
+     *
+     * @param string|null $feature Feature key of the source.
+     * @return bool
+     */
+    public static function source_enabled(?string $feature): bool {
+        if ($feature === null) {
+            return true;
+        }
+        $class = '\\local_ltqconsole\\api\\features';
+        if (!class_exists($class) || !$class::is_declared($feature)) {
+            return false;
+        }
+        return $class::enabled($feature, \context_system::instance());
+    }
+
+    /**
      * UUID of the instance from local_ltqplatform (forced by the platform in config.php), null without that plugin
      * or without a valid value.
      *

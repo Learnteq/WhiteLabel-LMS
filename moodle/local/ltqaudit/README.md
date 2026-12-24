@@ -1,6 +1,6 @@
 # local_ltqaudit: Audit-Zentrale (Teilfunktion Sicherheitsprotokoll)
 
-Lokales Plugin für Moodle 5.1 bis 5.3 (Epic E19, später E25). Version 0.1.0 enthält die MVP-Teilfunktion Sicherheitsprotokoll nach US-E19-010 (0.2.0 ergänzt die Prüferrolle, 0.3.0 das Änderungsprotokoll der Konfiguration, siehe unten): Anmeldungen, Rollen- und Rechteänderungen, Konfigurationsänderungen, Datenexporte sowie Konto- und Authentifizierungsereignisse werden in eine unveränderliche Tabelle geschrieben, im Format `ltq-seclog` 1.0.0 an das zentrale Logging weitergeleitet und nach der Fristregel der Kategorie Audit-Protokoll gelöscht. Die übrigen Funktionen der Audit-Zentrale (registrierbare Berichtsquellen, Änderungsprotokoll, Prüferzugänge, US-E25-001 bis 008, US-E28-008) folgen in späteren Inkrementen.
+Lokales Plugin für Moodle 5.1 bis 5.3 (Epic E19, später E25). Version 0.1.0 enthält die MVP-Teilfunktion Sicherheitsprotokoll nach US-E19-010 (0.2.0 ergänzt die Prüferrolle, 0.3.0 das Änderungsprotokoll der Konfiguration, siehe unten): Anmeldungen, Rollen- und Rechteänderungen, Konfigurationsänderungen, Datenexporte sowie Konto- und Authentifizierungsereignisse werden in eine unveränderliche Tabelle geschrieben, im Format `ltq-seclog` 1.0.0 an das zentrale Logging weitergeleitet und nach der Fristregel der Kategorie Audit-Protokoll gelöscht. Registrierbare Berichtsquellen (US-E28-008) stehen weiter unten; die übrigen Funktionen der Audit-Zentrale aus E25 folgen in späteren Inkrementen.
 
 Version 0.1.0 (2026121800), MATURITY_ALPHA. Harte Abhängigkeit: `local_ltqconsole` ab 2026113001 (Feature-Schlüssel, Bereinigung bei der Deinstallation). Schwache Abhängigkeiten nur über Feature Detection in `classes/local/compat.php` und `classes/local/catalogue.php`: `local_ltqplatform` (Instanzkennung im weitergeleiteten Eintrag), Ereignisse von `tool_mfa`, `tool_ltqpresets`, `tool_ltqexport`, `factor_ltqrecovery` und `local_ltqsso` (Beobachter auf nicht installierte Klassen bleiben wirkungslos).
 
@@ -79,6 +79,31 @@ Website-Administration > Berichte > Datenschutznachweise (`dataprotection.php`, 
 - **Richtlinienversionen** (AK2, nur teilweise): je Version Status, Anlagedatum, erste und letzte Zustimmung und Anzahl der Zustimmungen (nur `status` 1). Einen Gültigkeitszeitraum speichert `tool_policy` nicht.
 - **Privacy Provider** (AK3): jedes installierte Plugin mit „Privacy Provider vorhanden“ oder „fehlt“, fehlende zuerst, geprüft mit `\core_privacy\manager::component_is_compliant()`. Die ausführliche Ansicht des Kerns (`admin/tool/dataprivacy/pluginregistry.php`) bleibt den Datenschutzbeauftragten vorbehalten.
 
+## Berichtsquellen registrieren (US-E28-008, EP-11)
+
+Andere Plugins zeigen eigene Berichte in der Audit-Zentrale (Website-Administration > Berichte > Berichte der Audit-Zentrale, `sources.php`). Eine Quelle besteht aus zwei Teilen:
+
+1. Ein Systembericht des Report Builders im eigenen Namensraum, abgeleitet von `\local_ltqaudit\reportbuilder\local\systemreports\source_report`, mit `initialise()` und Entitäten des Report Builders.
+2. Ein Callback zum Hook `\local_ltqaudit\hook\report_sources` in `db/hooks.php`.
+
+```php
+public static function register(\local_ltqaudit\hook\report_sources $hook): void {
+    $hook->add(
+        new \lang_string('report_usage', 'local_ltqexample'),
+        \local_ltqexample\reportbuilder\local\systemreports\usage::class,
+        'local/ltqexample:view'
+    );
+}
+```
+
+- Ohne vorhandenes Recht, mit einer fremden Klasse oder einer Klasse, die nicht von `source_report` abgeleitet ist, wird die Registrierung mit einer Entwicklerwarnung abgewiesen.
+- Sichtbar ist eine Quelle nur mit `local/ltqaudit:viewsecuritylog` und dem Recht der Quelle, beide im Systemkontext, und bei eingeschaltetem Feature-Schlüssel `local_ltqaudit` (sowie dem optionalen vierten Parameter, einem Feature-Schlüssel der Quelle). Die Prüfung ist in `source_report` final und gilt damit auch für Blättern, Filtern und Download. Die Prüferrolle hat das Recht der Quelle nicht von selbst.
+- Berichtsparameter kommen vom Browser und sind nicht vertrauenswürdig. Die Quelle zeigt keine Daten, die ihr Recht nicht deckt, und stützt sich nicht auf den übergebenen Kontext.
+- Wirft eine Quelle beim Laden einen Fehler, steht an ihrer Stelle „Bericht derzeit nicht verfügbar“; der Fehler wird mit dem Klassennamen protokolliert.
+- Jede Ansicht durch eine Person mit aktiver Prüfer-Erteilung steht als `local_ltqaudit:source_viewed` im Sicherheitsprotokoll, ein Download als `local_ltqaudit:source_downloaded`.
+- Nach der Deinstallation eines Plugins verschwinden Bericht und Menüpunkt, weil nichts Eigenes gespeichert wird. Der Kern legt je Systembericht eine technische Zeile in `reportbuilder_report` an, die stehen bleibt und nirgends angezeigt wird.
+- Für frei zusammenstellbare Berichte im Report Builder liefert das Plugin zusätzlich eine `reportbuilder\datasource`-Klasse; diese findet der Kern selbst, und dort gelten die Rechte des Report Builders, nicht die der Audit-Zentrale.
+
 ## Web Service
 
 `local_ltqaudit_get_security_log`: Filter `category`, `userid`, `timefrom`, `timeto`, `sinceid` (aufsteigend ab dieser ID, für Abrufe in Abständen), `page`, `perpage` (höchstens 500). Antwort `total` und `items` mit Kennungen, IP, Nutzlast (JSON) und Zeit. Prüft Kontext, Recht, Feature-Schlüssel (`featuredisabled`) und Kategorie. Jeder Abruf wird nach der Suche protokolliert (`local_ltqaudit:log_read`, Kategorie Datenexport), ein Abruf mit `sinceid` liefert daher den Eintrag des vorigen Abrufs mit.
@@ -97,6 +122,8 @@ Entfernt die Tabellen, die Einstellungen und über `\local_ltqconsole\api\lifecy
 
 ## Abweichungen von der Spezifikation
 
+- EP-11 nennt für die Registrierung eine `datasource`-Klasse. Gebaut ist ein Systembericht: Eine Datenquelle lässt sich nur als gespeicherter eigener Bericht anzeigen, dessen Zugriff der Kern über Zielgruppen und `moodle/reportbuilder:view` regelt und nicht über das deklarierte Recht (US-E28-008 AK4). Die Komponente wird aus dem Callback bestimmt, der Feature-Schlüssel ist optional.
+- Die Audit-Zentrale verlangt `local/ltqaudit:viewsecuritylog` statt eines eigenen Rechts `local/ltqaudit:view`. Der Web Service `local_ltqaudit_get_report_sources` und die Aufbewahrungskategorien (EP-12) sind nicht gebaut.
 - Die Aufbewahrungsfrist steht in der Einstellung `retention`; die Tabelle `local_ltqaudit_retention` mit Fristregeln je Kategorie folgt mit US-E25-008 (R1.5).
 - Ein Recht für alle Leseeinstiege, keinem Archetyp zugewiesen. Die Prüferrolle (US-E25-001) kommt mit 0.2.0; die weiteren Storys aus E25 (Stichtagsbericht, Änderungsprotokoll, Datenschutznachweise) folgen.
 - US-E25-001 nennt die „Audit-Zentrale“; in 0.2.0 besteht sie aus dem Sicherheitsprotokoll. Weitere Bereiche bekommen eigene Leserechte, die die Rolle dann zusätzlich erhält.
