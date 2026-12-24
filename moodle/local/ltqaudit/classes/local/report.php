@@ -171,6 +171,15 @@ final class report {
         if ($eventname === catalogue::AUDITOR_ENDED) {
             return get_string('event:auditorended', 'local_ltqaudit');
         }
+        if ($eventname === catalogue::PLUGIN_INSTALLED) {
+            return get_string('event:plugininstalled', 'local_ltqaudit');
+        }
+        if ($eventname === catalogue::PLUGIN_UPDATED) {
+            return get_string('event:pluginupdated', 'local_ltqaudit');
+        }
+        if ($eventname === catalogue::PLUGIN_REMOVED) {
+            return get_string('event:pluginremoved', 'local_ltqaudit');
+        }
         $class = ltrim($eventname, '\\');
         if (class_exists($class) && is_subclass_of($class, \core\event\base::class)) {
             try {

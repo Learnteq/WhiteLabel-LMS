@@ -36,6 +36,12 @@ $ADMIN->add('reports', new admin_externalpage(
     new moodle_url('/local/ltqaudit/auditors.php'),
     'local/ltqaudit:manageauditors'
 ));
+$ADMIN->add('reports', new admin_externalpage(
+    'local_ltqaudit_changes',
+    new lang_string('changes', 'local_ltqaudit'),
+    new moodle_url('/local/ltqaudit/changes.php'),
+    'local/ltqaudit:viewsecuritylog'
+));
 
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_ltqaudit', new lang_string('pluginname', 'local_ltqaudit'));

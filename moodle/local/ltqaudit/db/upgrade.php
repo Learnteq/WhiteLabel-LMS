@@ -53,5 +53,10 @@ function xmldb_local_ltqaudit_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026122304, 'local', 'ltqaudit');
     }
 
+    if ($oldversion < 2026122306) {
+        // Change log of the configuration (US-E25-003): a new page and a new scheduled task, no change of the schema.
+        upgrade_plugin_savepoint(true, 2026122306, 'local', 'ltqaudit');
+    }
+
     return true;
 }
