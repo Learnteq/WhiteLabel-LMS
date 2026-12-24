@@ -316,6 +316,8 @@ final class command {
                 'name' => $preset->get_name(),
                 'changes' => $plan->changes,
             ]);
+            // What an undo cannot bring back is said before the answer, not only after the run.
+            $prompt = implode(' ', [...engine::warnings($plan->entries), $prompt]);
             if ($json || $confirm === null || !$confirm($prompt)) {
                 return self::output(
                     'apply',

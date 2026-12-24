@@ -151,6 +151,24 @@ final class command_test extends \advanced_testcase {
     }
 
     /**
+     * The confirmation names what an undo cannot bring back, before the answer is given.
+     *
+     * @return void
+     */
+    public function test_confirmation_shows_warnings(): void {
+        set_config('deleteunconfirmed', 168);
+        $file = $this->preset_file(['settings' => [['component' => 'core', 'name' => 'deleteunconfirmed', 'value' => '24']]]);
+        $asked = '';
+        $options = array_merge(command::long_options('apply'), ['file' => $file]);
+        command::run('apply', $options, [], function (string $prompt) use (&$asked): bool {
+            $asked = $prompt;
+            return false;
+        });
+        $this->assertStringContainsString(get_string('warning_deleteunconfirmed', 'tool_ltqpresets'), $asked);
+        $this->assertSame('168', get_config('core', 'deleteunconfirmed'));
+    }
+
+    /**
      * Dry run writes nothing; apply asks for confirmation; a second run reports 0 changes (US-E14-008 AK1, AK3).
      *
      * @return void

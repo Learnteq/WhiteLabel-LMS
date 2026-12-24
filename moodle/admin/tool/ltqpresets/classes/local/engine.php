@@ -413,6 +413,9 @@ final class engine {
             return $result;
         }
         if ($dryrun) {
+            foreach (self::warnings($entries) as $warning) {
+                $result->messages[] = $warning;
+            }
             $result->messages[] = get_string('undo_preview', 'tool_ltqpresets', (object) [
                 'name' => $run->presetname ?: $run->presetid,
                 'changes' => $result->changes,
@@ -1401,6 +1404,11 @@ final class engine {
             $entry['newdisplay'] = settings_index::display($setting, $change->oldvalue);
             if (settings_index::canonical($setting, $current) !== settings_index::canonical($setting, $change->newvalue)) {
                 return $this->invalid($entry, get_string('reason_changedsince', 'tool_ltqpresets'));
+            }
+            // Restoring a shorter period deletes data just as setting one does.
+            $warning = allowlist::irreversible_warning($component, $name);
+            if ($warning !== null && self::shortens_lifetime($current, (string) $change->oldvalue)) {
+                $entry['warning'] = get_string($warning, 'tool_ltqpresets');
             }
             return $entry;
         }
