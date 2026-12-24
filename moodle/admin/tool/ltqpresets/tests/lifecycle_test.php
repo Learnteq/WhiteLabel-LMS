@@ -65,28 +65,32 @@ final class lifecycle_test extends \advanced_testcase {
         $this->assertNotEmpty(get_capability_info('tool/ltqpresets:manage'));
         $this->assertTrue($DB->record_exists('task_scheduled', ['component' => $component]));
 
-        ob_start();
-        uninstall_plugin('tool', 'ltqpresets');
-        ob_end_clean();
+        try {
+            ob_start();
+            uninstall_plugin('tool', 'ltqpresets');
+            ob_end_clean();
 
-        $after = $DB->get_tables(false);
-        $this->assertSame(array_values(array_diff(array_keys($before), $tables)), array_values(array_keys($after)));
-        foreach (['config_plugins' => 'plugin', 'files' => 'component', 'capabilities' => 'component',
-                'task_scheduled' => 'component', 'task_adhoc' => 'component'] as $table => $column) {
-            $this->assertFalse($DB->record_exists($table, [$column => $component]), $table);
+            $after = $DB->get_tables(false);
+            $this->assertEqualsCanonicalizing(array_diff(array_keys($before), $tables), array_keys($after));
+            foreach (['config_plugins' => 'plugin', 'files' => 'component', 'capabilities' => 'component',
+                    'task_scheduled' => 'component', 'task_adhoc' => 'component'] as $table => $column) {
+                $this->assertFalse($DB->record_exists($table, [$column => $component]), $table);
+            }
+            $this->assertFalse($DB->record_exists('role_capabilities', ['capability' => 'tool/ltqpresets:manage']));
+            // The setting applied by the preset belongs to the core and stays.
+            $this->assertSame('1', get_config('core', 'enablegravatar'));
+        } finally {
+            // Restore the plugin so that the following tests find it installed.
+            if (!$DB->get_manager()->table_exists($tables[0])) {
+                $DB->get_manager()->install_from_xmldb_file(__DIR__ . '/../db/install.xml');
+            }
+            update_capabilities($component);
+            \core\task\manager::reset_scheduled_tasks_for_component($component);
+            set_config('version', $version, $component);
+            \core_plugin_manager::reset_caches();
+            purge_all_caches();
         }
-        $this->assertFalse($DB->record_exists('role_capabilities', ['capability' => 'tool/ltqpresets:manage']));
-        // The setting applied by the preset belongs to the core and stays.
-        $this->assertSame('1', get_config('core', 'enablegravatar'));
-
-        // Restore the plugin so that the following tests find it installed.
-        $DB->get_manager()->install_from_xmldb_file(__DIR__ . '/../db/install.xml');
-        update_capabilities($component);
-        \core\task\manager::reset_scheduled_tasks_for_component($component);
-        set_config('version', $version, $component);
-        \core_plugin_manager::reset_caches();
-        purge_all_caches();
-        $this->assertEquals($before, $DB->get_tables(false));
+        $this->assertEqualsCanonicalizing($before, $DB->get_tables(false));
         $this->assertSame(0, $DB->count_records('tool_ltqpresets_run'));
     }
 }

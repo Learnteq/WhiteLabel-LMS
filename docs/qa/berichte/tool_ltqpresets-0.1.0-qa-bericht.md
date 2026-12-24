@@ -82,3 +82,12 @@ Keine Freigabe: Inkrement 5, kein Release. Merge und Vorabversion (Alpha) sind a
 
 - CI-Lauf (OP-7.P02): `accessibility.feature` (`@javascript`, Hell und Dunkel jetzt mit `theme_ltq` in den PostgreSQL-Einträgen), Matrix 5.1 und 5.2 mit PostgreSQL und MariaDB; lokal nur 5.3, ersatzweise Playwright mit derselben axe-Version und denselben Tags. Kern-APIs der Umsetzung in 5.1 bis 5.3 geprüft: `filter_get_global_states()`, `filter_get_string_filters()`, `filter_set_applies_to_strings()`, `core\plugininfo\filter::enable_plugin()` mit `TEXTFILTER_OFF`, `editor_tiny\plugininfo\tiny::enable_plugin()`, `core\plugininfo\auth::enable_plugin()` (setzt `registerauth` zurück), Auswahl von `hiddenuserfields` (`moodlenetprofile` nur in 5.1, `suspended` in allen).
 - R1.5-Presets US-E04-005, US-E05-010, US-E08-001 (OP-7.P01), Web Services (OP-7.P03), Format-Erweiterung (OP-7.P04), MathJax-Quelle (OP-7.P05), Signierung in der SaaS-Schicht (OP-7.P06), Einbindung in die Steuerkonsole (OP-7.P07), MFA für Admins im Preset „Souverän“ (OP-7.P08).
+
+## Nachtrag 2026-12-24: Deinstallationstest (US-E29-010)
+
+Quelle: Review des Zweigs `test/deinstallation-metrics-presets`. Ausgeführt wurde nur `php -l`. PHPUnit und CI: nicht ausgeführt.
+
+| ID | Schwere | Befund | Reparatur | Test | Stand |
+|---|---|---|---|---|---|
+| QA-P0.1.0-026 | niedrig | `lifecycle_test` stellte die Tabellen nach der Deinstallation nur wieder her, wenn alle Prüfungen davor bestanden; die Folgetests fanden das Plugin sonst nicht installiert | Wiederherstellung in `finally` | kein eigener Test, die Änderung betrifft den Test selbst | behoben, Nachtest nicht ausgeführt |
+| QA-P0.1.0-027 | niedrig | Der Vergleich der Tabellenlisten hing von der Reihenfolge ab, die die Datenbank liefert | Vergleich ohne Reihenfolge (`assertEqualsCanonicalizing`) | `lifecycle_test::test_uninstall_leaves_no_data` | behoben, Nachtest nicht ausgeführt |
