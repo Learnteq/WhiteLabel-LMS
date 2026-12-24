@@ -77,8 +77,8 @@ final class sso_login_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
         $issuer = new \core\oauth2\issuer(0, (object) [
-            'name' => 'Staff account',
-            'loginpagename' => 'Staff account',
+            'name' => 'R&D account',
+            'loginpagename' => 'R&D account',
             'baseurl' => 'https://idp.example.org/',
             'clientid' => 'lms',
             'clientsecret' => 'test-secret-value',
@@ -86,24 +86,37 @@ final class sso_login_test extends \advanced_testcase {
         ]);
         $issuer->create();
         $id = (int) $issuer->get('id');
+        $_GET['id'] = $id;
         set_config('supportemail', 'help@example.com');
         set_config('supportpage', '');
         set_config('supportavailability', CONTACT_SUPPORT_AUTHENTICATED);
         $code = 'oauth2upgradetokenerror';
 
-        $message = sso_login::outage_message(sso_login::OAUTH2_SCRIPT, $code, $id);
-        $this->assertStringContainsString('Staff account', $message);
+        $message = sso_login::outage_message(sso_login::OAUTH2_SCRIPT, $code);
+        // Plain text, not escaped a second time.
+        $this->assertStringContainsString('R&D account', $message);
         $this->assertStringContainsString(get_string('ssocontactfallback', 'theme_ltq'), $message);
         $this->assertStringNotContainsString('help@example.com', $message);
 
         set_config('supportavailability', CONTACT_SUPPORT_ANYONE);
         $this->assertStringContainsString(
             'help@example.com',
-            sso_login::outage_message(sso_login::OAUTH2_SCRIPT, $code, $id)
+            sso_login::outage_message(sso_login::OAUTH2_SCRIPT, $code)
         );
 
-        $this->assertNull(sso_login::outage_message('/login/index.php', $code, $id));
-        $this->assertNull(sso_login::outage_message(sso_login::OAUTH2_SCRIPT, 'invalidsesskey', $id));
-        $this->assertNull(sso_login::outage_message(sso_login::OAUTH2_SCRIPT, $code, $id + 1));
+        $this->assertNull(sso_login::outage_message('/login/index.php', $code));
+        $this->assertNull(sso_login::outage_message(sso_login::OAUTH2_SCRIPT, 'invalidsesskey'));
+        $_GET['id'] = $id + 1;
+        $this->assertNull(sso_login::outage_message(sso_login::OAUTH2_SCRIPT, $code));
+    }
+
+    /**
+     * Every other error page ignores the parameter id, also when a request sends it as array.
+     */
+    public function test_outage_message_ignores_array_id(): void {
+        $this->resetAfterTest();
+        $_GET['id'] = ['1'];
+        $this->assertNull(sso_login::outage_message('/login/index.php', 'oauth2upgradetokenerror'));
+        $this->assertNull(sso_login::outage_message(sso_login::OAUTH2_SCRIPT, 'invalidsesskey'));
     }
 }

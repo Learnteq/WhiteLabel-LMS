@@ -36,19 +36,20 @@ final class sso_login {
      *
      * @param string $script Running script, $SCRIPT.
      * @param string $errorcode Error code of the exception.
-     * @param int $issuerid OAuth 2 issuer of the request.
      * @return string|null Plain text, or null to keep the message of the core.
      */
-    public static function outage_message(string $script, string $errorcode, int $issuerid): ?string {
+    public static function outage_message(string $script, string $errorcode): ?string {
         if ($script !== self::OAUTH2_SCRIPT || $errorcode !== 'oauth2upgradetokenerror') {
             return null;
         }
-        $issuer = \core\oauth2\issuer::get_record(['id' => $issuerid]);
+        // Read only here: this runs on every fatal error page, where a parameter like ?id[]=1 must not throw.
+        $issuer = \core\oauth2\issuer::get_record(['id' => optional_param('id', 0, PARAM_INT)]);
         if (!$issuer) {
             return null;
         }
         return get_string('ssounreachable', 'theme_ltq', (object) [
-            'name' => $issuer->get_display_name(),
+            // From 5.3 the name arrives escaped. The message is plain text which fatal_error() of the core escapes.
+            'name' => html_entity_decode($issuer->get_display_name(), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
             'contact' => self::contact(),
         ]);
     }

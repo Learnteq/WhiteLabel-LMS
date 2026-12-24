@@ -51,3 +51,12 @@ Keine.
 ## 7 Freigabe
 
 Keine Freigabe (Inkrement). Merge nach grünem CI-Lauf.
+
+## Nachtrag 2026-12-24: Single Sign-on auf der Login-Seite (0.6.0, US-E01-002)
+
+Quelle: Review des Zweigs `feature/login-sso-oben`, gegen den Kern 5.1 und 5.3 gelesen. Ausgeführt wurde nur `php -l`. PHPUnit, Behat, Lighthouse, axe und CI: nicht ausgeführt.
+
+| ID | Schwere | Befund | Reparatur | Test | Stand |
+|---|---|---|---|---|---|
+| QA-TH0.6.0-001 | mittel | Jede Fehlerseite las den Parameter `id`; bei `?id[]=1` brach deshalb die Fehlerseite selbst ab | `id` erst lesen, wenn Skript und Fehlercode passen | `sso_login_test::test_outage_message_ignores_array_id` | behoben, Nachtest nicht ausgeführt |
+| QA-TH0.6.0-002 | niedrig | Ab 5.3 erschien ein Anbietername wie „R&D“ in der Meldung als „R&amp;D“ (doppelt maskiert) | Name als reinen Text übergeben, die Maskierung macht `fatal_error()` des Kerns | `sso_login_test::test_outage_message` (schlägt vorher nur unter 5.3 fehl) | behoben, Nachtest nicht ausgeführt |

@@ -91,7 +91,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
      */
     public function fatal_error($message, $moreinfourl, $link, $backtrace, $debuginfo = null, $errorcode = '') {
         global $SCRIPT;
-        $outage = sso_login::outage_message((string) $SCRIPT, (string) $errorcode, optional_param('id', 0, PARAM_INT));
+        $outage = sso_login::outage_message((string) $SCRIPT, (string) $errorcode);
         if ($outage === null) {
             return parent::fatal_error($message, $moreinfourl, $link, $backtrace, $debuginfo, $errorcode);
         }
