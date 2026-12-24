@@ -50,8 +50,10 @@ final class lifecycle_test extends \advanced_testcase {
         uninstall_plugin('tool', 'ltqmetrics');
         ob_end_clean();
 
-        foreach (['config_plugins' => 'plugin', 'files' => 'component', 'capabilities' => 'component',
-                'task_scheduled' => 'component', 'task_adhoc' => 'component'] as $table => $column) {
+        foreach (
+            ['config_plugins' => 'plugin', 'files' => 'component', 'capabilities' => 'component',
+            'task_scheduled' => 'component', 'task_adhoc' => 'component'] as $table => $column
+        ) {
             $this->assertFalse($DB->record_exists($table, [$column => $component]), $table);
         }
         $this->assertEquals($before, $DB->get_tables(false));

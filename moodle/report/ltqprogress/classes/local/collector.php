@@ -183,8 +183,10 @@ final class collector {
         $relevant = [];
         foreach ($cms as $instanceid => $cm) {
             $assign = $assigns[$instanceid] ?? null;
-            if (!$assign || !$cm->visible || $cm->deletioninprogress || $assign->nosubmissions
-                    || $assign->allowsubmissionsfromdate > $now) {
+            if (
+                !$assign || !$cm->visible || $cm->deletioninprogress || $assign->nosubmissions
+                || $assign->allowsubmissionsfromdate > $now
+            ) {
                 continue;
             }
             $relevant[$instanceid] = $cm;

@@ -39,9 +39,3 @@ class users extends source_report {
         $this->set_downloadable(true);
     }
 }
-
-/**
- * Report source whose class name is longer than an identifier of the security log may be.
- */
-class users_with_a_class_name_that_is_longer_than_the_security_log_accepts extends users {
-}

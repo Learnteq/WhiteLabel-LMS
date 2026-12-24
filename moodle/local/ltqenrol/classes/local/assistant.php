@@ -51,8 +51,10 @@ final class assistant {
             return $methods;
         }
         foreach (self::METHODS as $type) {
-            if (enrol_is_enabled($type) && has_capability("enrol/$type:config", $context)
-                    && ($plugin = enrol_get_plugin($type))) {
+            if (
+                enrol_is_enabled($type) && has_capability("enrol/$type:config", $context)
+                && ($plugin = enrol_get_plugin($type))
+            ) {
                 $methods[$type] = $plugin;
             }
         }

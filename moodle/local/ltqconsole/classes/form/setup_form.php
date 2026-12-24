@@ -88,8 +88,12 @@ class setup_form extends \moodleform {
      * @param \MoodleQuickForm $mform Form.
      */
     private function step_language(\MoodleQuickForm $mform): void {
-        $mform->addElement('select', 'lang', get_string('setuplanguage', 'local_ltqconsole'),
-            get_string_manager()->get_list_of_translations());
+        $mform->addElement(
+            'select',
+            'lang',
+            get_string('setuplanguage', 'local_ltqconsole'),
+            get_string_manager()->get_list_of_translations(),
+        );
         $this->link('/admin/tool/langimport/index.php', [], 'setuplangpacks');
     }
 

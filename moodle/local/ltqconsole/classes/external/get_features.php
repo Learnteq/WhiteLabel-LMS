@@ -106,10 +106,14 @@ class get_features extends external_api {
             'title' => new external_value(PARAM_TEXT, 'Title'),
             'description' => new external_value(PARAM_TEXT, 'Description'),
             'defaultstate' => new external_value(PARAM_BOOL, 'Declared default'),
-            'levels' => new external_multiple_structure(new external_value(PARAM_ALPHA, 'system, category or course'),
-                'Levels on which the feature can be switched'),
-            'dependencies' => new external_multiple_structure(new external_value(PARAM_RAW, 'Feature key'),
-                'Features this feature needs'),
+            'levels' => new external_multiple_structure(
+                new external_value(PARAM_ALPHA, 'system, category or course'),
+                'Levels on which the feature can be switched',
+            ),
+            'dependencies' => new external_multiple_structure(
+                new external_value(PARAM_RAW, 'Feature key'),
+                'Features this feature needs',
+            ),
             'requiresapproval' => new external_value(PARAM_BOOL, 'Personal evaluation that needs an approval'),
             'approved' => new external_value(PARAM_BOOL, 'Valid approval exists or none is needed'),
             'packageallowed' => new external_value(PARAM_BOOL, 'Included in the booked package'),

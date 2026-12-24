@@ -61,8 +61,10 @@ abstract class base extends external_api {
         return new external_single_structure([
             'errors' => new external_value(PARAM_INT, 'Number of errors'),
             'warnings' => new external_value(PARAM_INT, 'Number of warnings'),
-            'passed' => new external_multiple_structure(new external_value(PARAM_ALPHANUMEXT, 'Rule without findings'),
-                'Rules the page passes'),
+            'passed' => new external_multiple_structure(
+                new external_value(PARAM_ALPHANUMEXT, 'Rule without findings'),
+                'Rules the page passes',
+            ),
             'findings' => new external_multiple_structure(new external_single_structure([
                 'rule' => new external_value(PARAM_ALPHANUMEXT, 'Rule R01 to R11 or UNAVAILABLE'),
                 'severity' => new external_value(PARAM_ALPHA, 'error or warning'),

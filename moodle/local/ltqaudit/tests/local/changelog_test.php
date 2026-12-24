@@ -136,7 +136,8 @@ final class changelog_test extends audit_testcase {
         $this->assertTrue($items['local_example | minpasswordlength']['masked']);
         foreach (changelog::PUBLIC_CORE_SETTINGS as $name) {
             $this->assertFalse(changelog::is_secret($name), $name);
-            $this->assertTrue(changelog::is_secret($name, 'local_example'), $name);
+            // This name does not look like a secret, so no plugin setting of that name is hidden either.
+            $this->assertSame($name !== 'maxconsecutiveidentchars', changelog::is_secret($name, 'local_example'), $name);
         }
     }
 

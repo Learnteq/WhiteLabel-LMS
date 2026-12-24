@@ -176,8 +176,11 @@ final class changelog {
         $logs = $logids ? $DB->get_records_list('config_log', 'id', array_unique($logids), '', 'id, plugin, name, value, oldvalue')
             : [];
         $roleids = array_filter(array_unique($roleids));
-        $roles = $roleids ? role_fix_names($DB->get_records_list('role', 'id', $roleids), \context_system::instance(),
-            ROLENAME_ORIGINAL) : [];
+        $roles = $roleids ? role_fix_names(
+            $DB->get_records_list('role', 'id', $roleids),
+            \context_system::instance(),
+            ROLENAME_ORIGINAL,
+        ) : [];
 
         $items = [];
         foreach ($records as $index => $record) {

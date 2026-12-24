@@ -22,8 +22,6 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Remove what the core does not remove on its own: the customisations the plugin wrote into the local language pack
  * (01, section 8.3) and the flags of the control console. Customisations of others stay.

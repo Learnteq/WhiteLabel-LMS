@@ -72,8 +72,10 @@ final class lifecycle_test extends \advanced_testcase {
 
             $after = $DB->get_tables(false);
             $this->assertEqualsCanonicalizing(array_diff(array_keys($before), $tables), array_keys($after));
-            foreach (['config_plugins' => 'plugin', 'files' => 'component', 'capabilities' => 'component',
-                    'task_scheduled' => 'component', 'task_adhoc' => 'component'] as $table => $column) {
+            foreach (
+                ['config_plugins' => 'plugin', 'files' => 'component', 'capabilities' => 'component',
+                'task_scheduled' => 'component', 'task_adhoc' => 'component'] as $table => $column
+            ) {
                 $this->assertFalse($DB->record_exists($table, [$column => $component]), $table);
             }
             $this->assertFalse($DB->record_exists('role_capabilities', ['capability' => 'tool/ltqpresets:manage']));

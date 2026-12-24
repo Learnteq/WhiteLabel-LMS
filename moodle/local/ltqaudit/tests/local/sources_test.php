@@ -23,6 +23,7 @@ use local_ltqaudit\tests\audit_testcase;
 use local_ltqfixture\registration;
 use local_ltqfixture\reportbuilder\local\systemreports\broken;
 use local_ltqfixture\reportbuilder\local\systemreports\users;
+// phpcs:ignore moodle.Files.LineLength.TooLong
 use local_ltqfixture\reportbuilder\local\systemreports\users_with_a_class_name_that_is_longer_than_the_security_log_accepts as longname;
 
 defined('MOODLE_INTERNAL') || die();
@@ -49,6 +50,7 @@ final class sources_test extends audit_testcase {
         parent::setUp();
         $fixtures = __DIR__ . '/../fixtures/';
         require_once($fixtures . 'sources_report.php');
+        require_once($fixtures . 'sources_report_long.php');
         require_once($fixtures . 'sources_broken.php');
         require_once($fixtures . 'sources_registration.php');
         $this->install_test_plugin(['local_ltqfixture' => $fixtures . 'sources_hooks.php']);

@@ -270,7 +270,10 @@ final class setup {
                 }
                 break;
             case 'starter':
-                if (!empty($data->starter) && self::has_builder() && \local_ltqbuilder\local\starter\installer::installed() === null) {
+                if (
+                    !empty($data->starter) && self::has_builder()
+                        && \local_ltqbuilder\local\starter\installer::installed() === null
+                ) {
                     if (!\local_ltqbuilder\local\feature::enabled(\context_system::instance())) {
                         throw new \moodle_exception('setupbuilderoff', 'local_ltqconsole');
                     }

@@ -3,10 +3,12 @@
 // Usage, from the Moodle root with an installed site: php check-uninstall.php <plugin source directory>.
 
 define('CLI_SCRIPT', true);
+// Resolved before config.php: setting up Moodle changes the working directory.
+$source = realpath($argv[1] ?? '');
 require(getcwd() . '/config.php');
 
 $plugin = new stdClass();
-require(rtrim($argv[1], '/') . '/version.php');
+require($source . '/version.php');
 $component = $plugin->component;
 [$type, $name] = explode('_', $component, 2);
 

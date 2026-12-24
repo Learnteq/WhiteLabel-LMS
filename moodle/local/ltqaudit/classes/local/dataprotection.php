@@ -148,7 +148,7 @@ final class dataprotection {
     /**
      * Sort by component, then the ones without provider first (the sort of PHP is stable).
      *
-     * @param array<string, bool> $providers Component to whether the provider is present.
+     * @param array $providers Component to whether the provider is present.
      * @return array<string, bool>
      */
     public static function missing_first(array $providers): array {

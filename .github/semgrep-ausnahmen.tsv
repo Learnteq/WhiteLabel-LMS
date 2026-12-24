@@ -8,3 +8,8 @@ javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prot
 javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp	design/tools/build-tokens.mjs	Nur feste Namen, Werkzeug läuft lokal.
 javascript.playwright.security.audit.playwright-evaluate-code-injection.playwright-evaluate-code-injection	design/tools/qa.mjs	Lokales Prüfwerkzeug mit fester Funktion.
 javascript.playwright.security.audit.playwright-goto-injection.playwright-goto-injection	design/tools/qa.mjs	Lokales Prüfwerkzeug, nur file-Adressen aus design/screens.
+php.lang.security.unlink-use.unlink-use	.github/scripts/check-signatures.php	Prüfskript löscht nur eigene Signaturdateien im Repository.
+php.lang.security.exec-use.exec-use	.github/scripts/test-check-inline-script.php	Selbsttest ruft nur das eigene Prüfskript auf.
+php.lang.security.unlink-use.unlink-use	.github/scripts/test-check-inline-script.php	Selbsttest entfernt nur die eigene temporäre Datei.
+php.lang.security.exec-use.exec-use	moodle/local/ltqaudit/classes/local/sources.php	Fehlalarm: output() eines Berichts, kein Aufruf der Shell.
+php.lang.security.unlink-use.unlink-use	moodle/local/ltqterms/classes/local/localpack.php	Pfad aus Sprachcode und eigener Komponente im lokalen Sprachpaket.

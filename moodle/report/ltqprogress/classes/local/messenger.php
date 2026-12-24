@@ -74,8 +74,10 @@ final class messenger {
         $refused = [];
         foreach (self::recipients($course, $userids) as $userid => $participant) {
             $recipient = \core_user::get_user($userid);
-            if (!$recipient || !\core_message\api::can_send_message($userid, $USER->id)
-                    || !message_post_message($USER, $recipient, $text, FORMAT_PLAIN)) {
+            if (
+                !$recipient || !\core_message\api::can_send_message($userid, $USER->id)
+                || !message_post_message($USER, $recipient, $text, FORMAT_PLAIN)
+            ) {
                 $refused[] = fullname($participant, $viewfullnames);
                 continue;
             }

@@ -101,8 +101,10 @@ final class access {
             return;
         }
         $visible = self::visible_groups($course, $context);
-        if (!groups_group_exists($groupid) || groups_get_group($groupid, 'id, courseid')->courseid != $course->id
-                || ($visible !== null && !in_array($groupid, $visible, true))) {
+        if (
+            !groups_group_exists($groupid) || groups_get_group($groupid, 'id, courseid')->courseid != $course->id
+            || ($visible !== null && !in_array($groupid, $visible, true))
+        ) {
             throw new \moodle_exception('groupnotvisible', 'report_ltqprogress');
         }
     }

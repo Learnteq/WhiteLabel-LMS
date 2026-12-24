@@ -536,7 +536,9 @@ final class creator_test extends core_reportbuilder_testcase {
         $this->assertSame('a\\b', $template['source']);
         $this->assertSame(1, $template['version']);
         $this->assertSame([], $template['conditions']);
-        $this->assertSame([['id' => 'user:fullname', 'aggregation' => null, 'heading' => null, 'sort' => null]],
-            $template['columns']);
+        $this->assertSame(
+            [['id' => 'user:fullname', 'aggregation' => null, 'heading' => null, 'sort' => null]],
+            $template['columns'],
+        );
     }
 }

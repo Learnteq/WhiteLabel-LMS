@@ -48,8 +48,12 @@ if ($data = $form->get_data()) {
         redirect($stepurl, $e->getMessage(), null, \core\output\notification::NOTIFY_ERROR);
     }
     if ($index === count(setup::STEPS) - 1) {
-        redirect(new moodle_url('/admin/search.php'), get_string('setupdone', 'local_ltqconsole'), null,
-            \core\output\notification::NOTIFY_SUCCESS);
+        redirect(
+            new moodle_url('/admin/search.php'),
+            get_string('setupdone', 'local_ltqconsole'),
+            null,
+            \core\output\notification::NOTIFY_SUCCESS,
+        );
     }
     redirect(new moodle_url($url, ['step' => $index + 1 < setup::current_step() ? $index + 1 : -1]));
 }
