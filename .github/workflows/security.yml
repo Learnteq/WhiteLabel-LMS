@@ -36,7 +36,7 @@ jobs:
           if [ "$TIER" = quick ] || [ "$TIER" = docs ]; then mode=dir; fi
           cfg=""; [ -f .gitleaks.toml ] && cfg="--config .gitleaks.toml"
           # shellcheck disable=SC2086
-          ./gitleaks $mode --redact --no-banner --exit-code 1 $cfg .
+          ./gitleaks $mode --redact --verbose --no-banner --exit-code 1 $cfg .
 
   sast:
     if: inputs.tier != 'docs'
