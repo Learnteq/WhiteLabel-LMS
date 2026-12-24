@@ -215,6 +215,10 @@ jobs:
         run: moodle-plugin-ci savepoints
       - name: Mustache-Lint
         if: ${{ !cancelled() }}
+        # item.mustache überschreibt eine Kern-Vorlage mit role="menuitem"; allein gerendert fehlt das Menü
+        # drumherum, deshalb meldet die HTML-Prüfung eine Warnung, die nur am Beispielkontext liegt.
+        env:
+          MUSTACHE_IGNORE_NAMES: item.mustache
         run: moodle-plugin-ci mustache
       - name: Grunt (AMD-Build, ESLint, Stylelint)
         if: ${{ !cancelled() }}
