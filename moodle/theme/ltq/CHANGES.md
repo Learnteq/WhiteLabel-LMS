@@ -2,6 +2,23 @@
 
 ## 0.5.0 (unveröffentlicht)
 
+Version 2026122400: Ankündigungen im Kurs-Header (US-E09-005, OP-7.V09 teilweise). `requires` und `supported` unverändert, keine Datenbankänderung, keine neuen Einstellungen, kein Template-Override.
+
+### Neu
+
+- Schaltfläche „Ankündigung“ im Kurs-Header für Personen mit `mod/forum:addnews`, die nach der Prüfung des Kerns (einschließlich Gruppenmodus) tatsächlich schreiben dürfen. Sie öffnet das Formular im Ankündigungsforum des Kerns.
+- Hinweis auf die zuletzt veröffentlichte, gerade sichtbare Ankündigung bis zum Schließen. Zeitgesteuerte Beiträge zählen ab ihrem Anzeigebeginn. Wird die neueste gelöscht oder läuft sie ab, kann eine früher geschlossene ältere wieder erscheinen. Der Stand liegt je Kurs in der Nutzerpräferenz `theme_ltq_announcement_<Kurs>` und ist im Datenschutz-Provider beschrieben.
+- Feature-Schlüssel `theme_ltq:announcements` (Standard an; Instanz, Kategorie, Kurs).
+
+### Nicht enthalten
+
+- Versand und Versandzeit bleiben Kernfunktion: Auswahl zum sofortigen Senden im Forumsformular (nur mit `moodle/course:manageactivities`) und Cron mindestens alle 5 Minuten.
+- Die übrigen Anteile von OP-7.V09.
+
+### Tests
+
+- PHPUnit: `tests/local/announcement_test.php`, Ergänzung in `tests/privacy/provider_test.php`.
+
 Version 2026122302: Ausgaberegion auf der Kursseite (US-E28-001, EP-01). `requires` und `supported` unverändert, keine Datenbankänderung, keine neuen Einstellungen, kein Template-Override.
 
 ### Neu

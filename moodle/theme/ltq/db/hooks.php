@@ -26,6 +26,10 @@ defined('MOODLE_INTERNAL') || die();
 
 $callbacks = [
     [
+        'hook' => \local_ltqconsole\hook\feature_registration::class,
+        'callback' => [\theme_ltq\local\hook_callbacks::class, 'declare_features'],
+    ],
+    [
         'hook' => \core\hook\output\before_html_attributes::class,
         'callback' => [\theme_ltq\local\hook_callbacks::class, 'before_html_attributes'],
     ],

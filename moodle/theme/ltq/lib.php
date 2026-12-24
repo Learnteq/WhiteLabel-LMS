@@ -98,6 +98,13 @@ function theme_ltq_pluginfile($course, $cm, $context, $filearea, $args, $forcedo
  */
 function theme_ltq_user_preferences(): array {
     return \theme_ltq\local\appearance::user_preferences() + [
+        '/^' . \theme_ltq\local\announcement::PREFERENCE_PREFIX . '\d+$/' => [
+            'isregex' => true,
+            'type' => PARAM_INT,
+            'null' => NULL_NOT_ALLOWED,
+            'default' => 0,
+            'permissioncallback' => [core_user::class, 'is_current_user'],
+        ],
         \theme_ltq\local\compat::OWN_COLOUR_PREFERENCE => [
             'type' => PARAM_ALPHA,
             'null' => NULL_NOT_ALLOWED,

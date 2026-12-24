@@ -37,10 +37,11 @@ final class provider_test extends provider_testcase {
     public function test_get_metadata(): void {
         $collection = provider::get_metadata(new collection('theme_ltq'));
         $items = $collection->get_collection();
-        $this->assertCount(4, $items);
+        $this->assertCount(5, $items);
         $names = array_map(fn($item) => $item->get_name(), $items);
         $this->assertSame(
-            [compat::OWN_COLOUR_PREFERENCE, appearance::PREF_FONTSCALE, appearance::PREF_READABLEFONT, appearance::PREF_MOTION],
+            [compat::OWN_COLOUR_PREFERENCE, appearance::PREF_FONTSCALE, appearance::PREF_READABLEFONT, appearance::PREF_MOTION,
+                \theme_ltq\local\announcement::PREFERENCE_PREFIX],
             $names
         );
         $this->assertSame('privacy:metadata:preference:colourmode', $items[0]->get_summary());
