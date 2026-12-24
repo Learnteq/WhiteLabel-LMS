@@ -1,0 +1,24 @@
+{
+    "type": "write",
+    "capabilities": "local/ltqcompliance:viewteam",
+    "parameters": {
+        "userid": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "sent": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

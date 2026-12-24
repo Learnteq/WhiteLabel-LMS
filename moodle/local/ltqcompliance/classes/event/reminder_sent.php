@@ -23,7 +23,7 @@ namespace local_ltqcompliance\event;
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class reminder_sent extends assignment_base {
+class reminder_sent extends assignment_base implements \local_ltqconsole\event\documented {
     /**
      * Object table, kind of change and education level.
      *
@@ -51,5 +51,32 @@ class reminder_sent extends assignment_base {
      */
     public function get_description() {
         return "A reminder about the assignment with id '{$this->objectid}' was sent to the user with id '{$this->relateduserid}'.";
+    }
+
+    /**
+     * JSON Schema of other (ADR-0024 decision 4).
+     *
+     * @return array
+     */
+    public static function get_other_schema(): array {
+        return [
+            '$schema' => 'https://json-schema.org/draft/2020-12/schema',
+            'type' => 'object',
+            'required' => ['ruleidnumber', 'offsetdays'],
+            'properties' => [
+                'ruleidnumber' => ['type' => 'string', 'maxLength' => 100],
+                'offsetdays' => ['type' => 'integer'],
+            ],
+            'additionalProperties' => false,
+        ];
+    }
+
+    /**
+     * Catalogue information.
+     *
+     * @return array
+     */
+    public static function get_catalog_info(): array {
+        return ['personaldata' => true, 'auditcategory' => '', 'since' => '0.1.0'];
     }
 }

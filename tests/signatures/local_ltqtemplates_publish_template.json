@@ -1,0 +1,77 @@
+{
+    "type": "write",
+    "capabilities": "local/ltqtemplates:manage, moodle/backup:backupcourse",
+    "parameters": {
+        "courseid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "name": {
+            "type": "text",
+            "required": "required",
+            "null": true
+        },
+        "description": {
+            "type": "text",
+            "required": "default",
+            "null": true,
+            "default": ""
+        },
+        "categoryids": {
+            "type": "list",
+            "required": "required",
+            "null": false,
+            "content": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        },
+        "includesub": {
+            "type": "bool",
+            "required": "default",
+            "null": true,
+            "default": true
+        },
+        "status": {
+            "type": "alpha",
+            "required": "default",
+            "null": true,
+            "default": "published"
+        },
+        "changelog": {
+            "type": "text",
+            "required": "default",
+            "null": true,
+            "default": ""
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "templateid": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "uuid": {
+                "type": "alphanumext",
+                "required": "required",
+                "null": true
+            },
+            "version": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "status": {
+                "type": "alpha",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

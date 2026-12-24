@@ -320,6 +320,15 @@ final class publisher_test extends templates_testcase {
         $this->assertTrue(access::can_release_change([(int) $cata->id], [(int) $cata->id], repository::DRAFT));
         $this->assertArrayHasKey((int) $cata->id, access::category_options([(int) $cata->id]));
 
+        // Neither can the course manager replace the released template by a draft, retire or delete it.
+        $this->assert_refused(
+            fn() => publisher::publish($course, $data([(int) $cata->id], repository::DRAFT)),
+            'A draft that takes a released template offline'
+        );
+        $this->assert_refused(fn() => access::require_change($template), 'Retire or delete');
+        $this->setUser($categorymanager);
+        access::require_change($template);
+
         // The site administration releases for all categories.
         $this->setAdminUser();
         $this->assertArrayHasKey(0, access::releasable_categories());

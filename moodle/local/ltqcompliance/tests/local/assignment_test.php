@@ -101,6 +101,7 @@ final class assignment_test extends compliance_testcase {
             $sink->get_events(),
             fn($e) => $e instanceof \local_ltqcompliance\event\assignment_overdue
         ));
+        $this->assert_other_matches_schema($sink->get_events(), \local_ltqcompliance\event\assignment_overdue::class);
         $sink->close();
         $this->assertSame(1, $stats['overdue']);
         $this->assertCount(1, $events);
@@ -166,6 +167,7 @@ final class assignment_test extends compliance_testcase {
             $sink->get_events(),
             fn($e) => $e instanceof \local_ltqcompliance\event\assignment_completed
         ));
+        $this->assert_other_matches_schema($sink->get_events(), \local_ltqcompliance\event\assignment_completed::class);
         $sink->close();
         $asg = $this->current($rule, $user);
         $this->assertSame(assignment::COMPLETED, $asg->status);
@@ -214,6 +216,7 @@ final class assignment_test extends compliance_testcase {
         $sink = $this->redirectEvents();
         $stats = deadlines::process();
         $names = array_map(fn($e) => $e->eventname, $sink->get_events());
+        $this->assert_other_matches_schema($sink->get_events(), \local_ltqcompliance\event\assignment_expired::class);
         $sink->close();
         $this->assertSame(1, $stats['expired']);
         $this->assertContains('\\local_ltqcompliance\\event\\assignment_expired', $names);

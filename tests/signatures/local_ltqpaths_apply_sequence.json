@@ -1,0 +1,44 @@
+{
+    "type": "write",
+    "capabilities": "local/ltqpaths:manage, moodle/course:manageactivities",
+    "parameters": {
+        "courseid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "overwrite": {
+            "type": "bool",
+            "required": "default",
+            "null": true,
+            "default": false
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "set": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "replaced": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "kept": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "unchanged": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

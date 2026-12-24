@@ -23,6 +23,7 @@ use core_privacy\local\request\contextlist;
 use core_privacy\local\request\transform;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
+use local_ltqaudit\local\auditors;
 use local_ltqaudit\local\seclog;
 
 /**
@@ -46,6 +47,9 @@ class provider implements
     \core_privacy\local\metadata\provider,
     \core_privacy\local\request\core_userlist_provider,
     \core_privacy\local\request\plugin\provider {
+    /** @var string Grants a person takes part in: as auditor, as the person who granted or who ended the access. */
+    private const GRANT_WHERE = 'userid = :guser OR grantedby = :ggrantedby OR endedby = :gendedby';
+
     /**
      * Describe the stored personal data.
      *
@@ -63,6 +67,15 @@ class provider implements
             'payload' => 'privacy:metadata:seclog:payload',
             'timecreated' => 'privacy:metadata:seclog:timecreated',
         ], 'privacy:metadata:seclog');
+        $collection->add_database_table(auditors::TABLE, [
+            'userid' => 'privacy:metadata:grant:userid',
+            'timeexpires' => 'privacy:metadata:grant:timeexpires',
+            'grantedby' => 'privacy:metadata:grant:grantedby',
+            'timecreated' => 'privacy:metadata:grant:timecreated',
+            'timeended' => 'privacy:metadata:grant:timeended',
+            'endreason' => 'privacy:metadata:grant:endreason',
+            'endedby' => 'privacy:metadata:grant:endedby',
+        ], 'privacy:metadata:grant');
         $collection->add_external_location_link('centrallogging', [
             'actor' => 'privacy:metadata:centrallogging:actor',
             'related' => 'privacy:metadata:centrallogging:related',
@@ -85,6 +98,7 @@ class provider implements
         if (
             $DB->record_exists(seclog::TABLE, ['actorid' => $userid])
                 || $DB->record_exists(seclog::TABLE, ['relateduserid' => $userid])
+                || $DB->record_exists_select(auditors::TABLE, self::GRANT_WHERE, self::grant_params($userid))
         ) {
             $contextlist->add_system_context();
         }
@@ -107,6 +121,9 @@ class provider implements
             'SELECT relateduserid FROM {local_ltqaudit_seclog} WHERE relateduserid > 0',
             []
         );
+        foreach (['userid', 'grantedby', 'endedby'] as $field) {
+            $userlist->add_from_sql($field, "SELECT $field FROM {local_ltqaudit_grant} WHERE $field > 0", []);
+        }
     }
 
     /**
@@ -151,6 +168,26 @@ class provider implements
                     (object) ['entries' => $entries]
                 );
             }
+            $grants = [];
+            $rows = $DB->get_records_select(auditors::TABLE, self::GRANT_WHERE, self::grant_params($userid), 'id ASC');
+            foreach ($rows as $grant) {
+                // Other persons of the grant are not exported, only the part this person had in it.
+                $grants[] = [
+                    'auditor' => transform::yesno((int) $grant->userid === $userid),
+                    'grantedbyyou' => transform::yesno((int) $grant->grantedby === $userid),
+                    'endedbyyou' => transform::yesno((int) $grant->endedby === $userid),
+                    'granted' => transform::datetime((int) $grant->timecreated),
+                    'expires' => transform::datetime((int) $grant->timeexpires),
+                    'ended' => (int) $grant->timeended ? transform::datetime((int) $grant->timeended) : null,
+                    'reason' => $grant->endreason,
+                ];
+            }
+            if ($grants) {
+                writer::with_context($context)->export_data(
+                    [get_string('pluginname', 'local_ltqaudit'), get_string('auditors', 'local_ltqaudit')],
+                    (object) ['grants' => $grants]
+                );
+            }
         }
     }
 
@@ -167,7 +204,10 @@ class provider implements
         }
         $userids = array_unique(array_merge(
             $DB->get_fieldset_select(seclog::TABLE, 'DISTINCT actorid', 'actorid > 0'),
-            $DB->get_fieldset_select(seclog::TABLE, 'DISTINCT relateduserid', 'relateduserid > 0')
+            $DB->get_fieldset_select(seclog::TABLE, 'DISTINCT relateduserid', 'relateduserid > 0'),
+            $DB->get_fieldset_select(auditors::TABLE, 'DISTINCT userid', 'userid > 0'),
+            $DB->get_fieldset_select(auditors::TABLE, 'DISTINCT grantedby', 'grantedby > 0'),
+            $DB->get_fieldset_select(auditors::TABLE, 'DISTINCT endedby', 'endedby > 0')
         ));
         foreach ($userids as $userid) {
             self::pseudonymise((int) $userid);
@@ -247,6 +287,12 @@ class provider implements
             return;
         }
         $pseudonym = 'p-' . bin2hex(random_bytes(8));
+        // An active access of the person as auditor ends first and outside of the transaction: the core holds back
+        // the event of the role assignment until a transaction is committed, and its log entry has to exist before
+        // the entries are pseudonymised below.
+        foreach ($DB->get_records(auditors::TABLE, ['userid' => $userid, 'timeended' => 0], 'id ASC', 'id') as $grant) {
+            auditors::revoke((int) $grant->id);
+        }
         $transaction = $DB->start_delegated_transaction();
         $usercontextids = self::user_contextids($userid);
         $records = $DB->get_recordset_select(
@@ -279,6 +325,20 @@ class provider implements
             $DB->update_record(seclog::TABLE, $update);
         }
         $records->close();
+        // Grants of the auditor role stay as evidence without the person.
+        foreach (['userid', 'grantedby', 'endedby'] as $field) {
+            $DB->set_field(auditors::TABLE, $field, 0, [$field => $userid]);
+        }
         $transaction->allow_commit();
+    }
+
+    /**
+     * Parameters for GRANT_WHERE.
+     *
+     * @param int $userid Person.
+     * @return array
+     */
+    private static function grant_params(int $userid): array {
+        return ['guser' => $userid, 'ggrantedby' => $userid, 'gendedby' => $userid];
     }
 }

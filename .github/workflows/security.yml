@@ -36,7 +36,7 @@ jobs:
           if [ "$TIER" = quick ] || [ "$TIER" = docs ]; then mode=dir; fi
           cfg=""; [ -f .gitleaks.toml ] && cfg="--config .gitleaks.toml"
           # shellcheck disable=SC2086
-          ./gitleaks $mode --redact --no-banner --exit-code 1 $cfg .
+          ./gitleaks $mode --redact --verbose --no-banner --exit-code 1 $cfg .
 
   sast:
     if: inputs.tier != 'docs'
@@ -53,12 +53,13 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           pipx install "semgrep==${SEMGREP_VERSION}" >/dev/null
-          set -- --config p/default --error --metrics=off --quiet
+          set -- --config p/default --metrics=off --quiet --json --output semgrep.json
           [ -d .semgrep ] && set -- "$@" --config .semgrep
           if [ "$TIER" = quick ] && [ "$EVENT" = pull_request ]; then
             set -- "$@" --baseline-commit "$(git rev-parse HEAD^1)"
           fi
           semgrep scan "$@"
+          python3 .github/scripts/semgrep-filter.py semgrep.json .github/semgrep-ausnahmen.tsv
 
   deps:
     if: inputs.tier != 'docs'

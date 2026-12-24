@@ -161,7 +161,7 @@ class get_my_feedback extends external_api {
                 'grader' => new external_value(PARAM_TEXT, 'Name of the grader if the activity shows it, else empty'),
                 'time' => new external_value(PARAM_INT, 'Time of the grade or feedback (Unix time, UTC)'),
                 'isnew' => new external_value(PARAM_BOOL, 'Whether the entry is newer than the last visit of the page'),
-            ])),
+            ]), 'Feedback entries'),
         ]);
     }
 }

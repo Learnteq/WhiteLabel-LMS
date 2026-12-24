@@ -67,6 +67,17 @@ if ($ADMIN->fulltree) {
     $setting->set_updatedcallback('theme_reset_all_caches');
     $page->add($setting);
 
+    $setting = new admin_setting_configstoredfile(
+        'theme_ltq/loginbackground',
+        get_string('loginbackground', 'theme_ltq'),
+        get_string('loginbackground_desc', 'theme_ltq'),
+        \theme_ltq\local\login_background::SOURCE_AREA,
+        0,
+        ['maxfiles' => 1, 'accepted_types' => ['.jpg', '.jpeg', '.png', '.webp']]
+    );
+    $setting->set_updatedcallback('theme_ltq_loginbackground_updated');
+    $page->add($setting);
+
     $choices = [];
     foreach (array_keys(\theme_ltq\local\scss::FONTS) as $font) {
         $choices[$font] = get_string('font:' . $font, 'theme_ltq');

@@ -164,6 +164,8 @@ final class rule_test extends compliance_testcase {
         $this->assertInstanceOf(\local_ltqcompliance\event\rule_created::class, $events[0]);
         $this->assertSame('GEF-01', $events[0]->other['ruleidnumber']);
         $this->assertInstanceOf(\local_ltqcompliance\event\rule_updated::class, $events[1]);
+        $this->assert_other_matches_schema($events, \local_ltqcompliance\event\rule_created::class);
+        $this->assert_other_matches_schema($events, \local_ltqcompliance\event\rule_updated::class);
         $this->assertEqualsCanonicalizing(['name', 'dueoffsetdays', 'escalation'], $events[1]->other['changedfields']);
         $this->assertSame('GEF-01', rule::get((int) $rule->id)->idnumber);
 
@@ -182,6 +184,7 @@ final class rule_test extends compliance_testcase {
         $sink = $this->redirectEvents();
         rule::delete((int) $rule->id);
         $this->assertInstanceOf(\local_ltqcompliance\event\rule_deleted::class, $sink->get_events()[0]);
+        $this->assert_other_matches_schema($sink->get_events(), \local_ltqcompliance\event\rule_deleted::class);
         $sink->close();
         $this->assertNull(rule::get((int) $rule->id));
 

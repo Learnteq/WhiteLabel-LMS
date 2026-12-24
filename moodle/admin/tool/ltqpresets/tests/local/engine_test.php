@@ -140,6 +140,7 @@ final class engine_test extends \advanced_testcase {
         $events = array_values(array_filter($sink->get_events(), fn($e) => $e instanceof preset_applied));
         $this->assertCount(1, $events);
         $this->assertSame($run->uuid, $events[0]->other['runuuid']);
+        $this->assert_other_matches_schema($sink->get_events(), preset_applied::class);
         $sink->close();
 
         $second = (new engine())->dry_run($this->sample_preset());
@@ -178,6 +179,7 @@ final class engine_test extends \advanced_testcase {
         $this->assertSame((string) $applied->runid, (string) $undorun->targetrunid);
         $this->assertSame(4, $DB->count_records('tool_ltqpresets_change', ['runid' => $undorun->id, 'result' => 'reverted']));
         $this->assertCount(1, array_filter($sink->get_events(), fn($e) => $e instanceof preset_undone));
+        $this->assert_other_matches_schema($sink->get_events(), preset_undone::class);
         $sink->close();
 
         // Nothing left to undo is no error, so that a repeated call stays idempotent (QA-P0.1.0-008).
@@ -230,6 +232,7 @@ final class engine_test extends \advanced_testcase {
         $this->assertSame(0, $DB->count_records('tool_ltqpresets_change', ['runid' => $run->id]));
         $this->assertNull(engine::get_undoable_run());
         $this->assertCount(1, array_filter($sink->get_events(), fn($e) => $e instanceof preset_failed));
+        $this->assert_other_matches_schema($sink->get_events(), preset_failed::class);
         $sink->close();
     }
 

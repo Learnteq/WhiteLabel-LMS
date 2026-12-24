@@ -1,0 +1,29 @@
+{
+    "type": "write",
+    "capabilities": "local/ltqbuilder:edit",
+    "parameters": {
+        "pageid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "takeover": {
+            "type": "bool",
+            "required": "default",
+            "null": true,
+            "default": false
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "timeexpires": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

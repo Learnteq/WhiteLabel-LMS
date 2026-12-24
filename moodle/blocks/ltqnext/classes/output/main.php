@@ -18,6 +18,7 @@ namespace block_ltqnext\output;
 
 use block_ltqnext\local\compat;
 use block_ltqnext\local\finder;
+use block_ltqnext\local\goals;
 use block_ltqnext\local\preferences;
 
 /**
@@ -107,6 +108,7 @@ class main implements \renderable, \templatable {
             ];
         }
         $context['form'] = $this->export_form($count);
+        $context['goal'] = $isdashboard ? null : $this->export_goal(reset($courses) ?: null);
         return $context;
     }
 
@@ -176,6 +178,38 @@ class main implements \renderable, \templatable {
             'counttext' => get_string('progresscount', 'block_ltqnext', $a),
             'label' => get_string('progresslabel', 'block_ltqnext', $a),
         ];
+    }
+
+    /**
+     * Own target date of the course with "on plan" or "x activities behind your plan" (US-E08-005 AK4, AK5). Null
+     * without activity completion and while somebody is logged in as the person (AK6).
+     *
+     * @param array|null $course Course summary.
+     * @return array|null
+     */
+    protected function export_goal(?array $course): ?array {
+        if (!$course || empty($course['tracking']) || !goals::is_private_view()) {
+            return null;
+        }
+        $courseid = (int) $course['courseid'];
+        $goal = [
+            'courseid' => $courseid,
+            'min' => userdate(compat::now(), '%Y-%m-%d', 99, false),
+            'value' => '',
+            'status' => null,
+        ];
+        $target = goals::get_target($courseid);
+        if ($target) {
+            $behind = goals::behind($target, $course['total'] - $course['completed'], compat::now());
+            $key = $behind === 0 ? 'planontrack' : ($behind === 1 ? 'planbehindone' : 'planbehind');
+            $date = userdate($target['date'], get_string('strftimedate', 'langconfig'));
+            $goal['value'] = userdate($target['date'], '%Y-%m-%d', 99, false);
+            $goal['status'] = [
+                'text' => get_string($key, 'block_ltqnext', $behind),
+                'date' => get_string('targetdate', 'block_ltqnext', $date),
+            ];
+        }
+        return $goal;
     }
 
     /**

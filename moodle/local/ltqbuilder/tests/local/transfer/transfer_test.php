@@ -36,6 +36,8 @@ require_once(__DIR__ . '/../../fixtures/builder_setup.php');
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(exporter::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(importer::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_ltqbuilder\event\pages_imported::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_ltqbuilder\event\page_deleted::class)]
 final class transfer_test extends \advanced_testcase {
     use builder_setup;
 
@@ -148,8 +150,23 @@ final class transfer_test extends \advanced_testcase {
 
         // Without the test plugin the quote type is unknown: it is kept, not deleted (R-CC-02).
         $this->use_hooks(null);
+        $pageid = (int) $page->get('id');
+        $sink = $this->redirectEvents();
         page_manager::delete_page($page, $admin);
+        $events = $sink->get_events();
+        $this->assertInstanceOf(\local_ltqbuilder\event\page_deleted::class, end($events));
+        $this->assertSame($pageid, (int) end($events)->objectid);
+        $sink->clear();
         $imported = importer::import($path, null, $admin);
+        $events = array_values(array_filter(
+            $sink->get_events(),
+            fn($event) => $event instanceof \local_ltqbuilder\event\pages_imported
+        ));
+        $this->assert_other_matches_schema($sink->get_events(), \local_ltqbuilder\event\pages_imported::class);
+        $sink->close();
+        $this->assertCount(1, $events);
+        $this->assertSame((int) $imported->get('id'), (int) $events[0]->objectid);
+        $this->assertSame(['pagecount' => 1, 'schemaversion' => document::SCHEMA_VERSION], $events[0]->other);
         $this->assertSame('frontpage', $imported->get('kind'));
         $doc = page_manager::load_document(page_manager::get_draft($imported));
         $types = array_map(fn($entry) => $entry['block']->type, document::blocks($doc));

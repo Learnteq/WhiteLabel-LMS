@@ -1,0 +1,315 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqcontent:read",
+    "parameters": {
+        "courseid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "page": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "perpage": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 50
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "course": {
+                "type": "object",
+                "required": "required",
+                "null": false,
+                "keys": {
+                    "id": {
+                        "type": "int",
+                        "required": "required",
+                        "null": true
+                    },
+                    "title": {
+                        "type": "text",
+                        "required": "optional",
+                        "null": true
+                    },
+                    "visible": {
+                        "type": "bool",
+                        "required": "optional",
+                        "null": true
+                    },
+                    "url": {
+                        "type": "url",
+                        "required": "optional",
+                        "null": true
+                    },
+                    "summary": {
+                        "type": "raw",
+                        "required": "optional",
+                        "null": true
+                    },
+                    "summarytruncated": {
+                        "type": "bool",
+                        "required": "optional",
+                        "null": true
+                    },
+                    "competencies": {
+                        "type": "list",
+                        "required": "optional",
+                        "null": false,
+                        "content": {
+                            "type": "object",
+                            "required": "required",
+                            "null": false,
+                            "keys": {
+                                "idnumber": {
+                                    "type": "raw",
+                                    "required": "required",
+                                    "null": true
+                                },
+                                "framework": {
+                                    "type": "raw",
+                                    "required": "required",
+                                    "null": true
+                                }
+                            }
+                        }
+                    },
+                    "objective": {
+                        "type": "text",
+                        "required": "optional",
+                        "null": true
+                    },
+                    "level": {
+                        "type": "alphanumext",
+                        "required": "optional",
+                        "null": true
+                    },
+                    "duration": {
+                        "type": "int",
+                        "required": "optional",
+                        "null": true
+                    },
+                    "lang": {
+                        "type": "alphanumext",
+                        "required": "optional",
+                        "null": true
+                    },
+                    "license": {
+                        "type": "text",
+                        "required": "optional",
+                        "null": true
+                    },
+                    "provenance": {
+                        "type": "alphanumext",
+                        "required": "optional",
+                        "null": true
+                    },
+                    "provenancemethod": {
+                        "type": "text",
+                        "required": "optional",
+                        "null": true
+                    },
+                    "reviewerrole": {
+                        "type": "alphanumext",
+                        "required": "optional",
+                        "null": true
+                    },
+                    "timereviewed": {
+                        "type": "int",
+                        "required": "optional",
+                        "null": true
+                    },
+                    "timemodified": {
+                        "type": "int",
+                        "required": "optional",
+                        "null": true
+                    }
+                }
+            },
+            "sections": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "id": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "number": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "parent": {
+                            "type": "int",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "title": {
+                            "type": "text",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "visible": {
+                            "type": "bool",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "summary": {
+                            "type": "raw",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "summarytruncated": {
+                            "type": "bool",
+                            "required": "optional",
+                            "null": true
+                        }
+                    }
+                }
+            },
+            "total": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "page": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "perpage": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "items": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "id": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "section": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "title": {
+                            "type": "text",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "type": {
+                            "type": "plugin",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "visible": {
+                            "type": "bool",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "url": {
+                            "type": "url",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "competencies": {
+                            "type": "list",
+                            "required": "optional",
+                            "null": false,
+                            "content": {
+                                "type": "object",
+                                "required": "required",
+                                "null": false,
+                                "keys": {
+                                    "idnumber": {
+                                        "type": "raw",
+                                        "required": "required",
+                                        "null": true
+                                    },
+                                    "framework": {
+                                        "type": "raw",
+                                        "required": "required",
+                                        "null": true
+                                    }
+                                }
+                            }
+                        },
+                        "objective": {
+                            "type": "text",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "level": {
+                            "type": "alphanumext",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "duration": {
+                            "type": "int",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "lang": {
+                            "type": "alphanumext",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "license": {
+                            "type": "text",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "provenance": {
+                            "type": "alphanumext",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "provenancemethod": {
+                            "type": "text",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "reviewerrole": {
+                            "type": "alphanumext",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "timereviewed": {
+                            "type": "int",
+                            "required": "optional",
+                            "null": true
+                        },
+                        "timemodified": {
+                            "type": "int",
+                            "required": "optional",
+                            "null": true
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

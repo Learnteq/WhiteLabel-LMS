@@ -228,6 +228,8 @@ final class hardening_test extends \advanced_testcase {
         $applied = array_values(array_filter($sink->get_events(), fn($e) => $e instanceof preset_applied));
         $this->assertSame('host:7', $applied[0]->other['processid']);
         $this->assertSame('1.0.0', $applied[0]->other['schemaversion']);
+        $this->assert_other_matches_schema($sink->get_events(), preset_deleted::class);
+        $this->assert_other_matches_schema($sink->get_events(), preset_exported::class);
         $sink->close();
     }
 
@@ -246,6 +248,23 @@ final class hardening_test extends \advanced_testcase {
         $this->assertSame(
             get_string('note_itemsdropped', 'tool_ltqpresets', 'notafield'),
             $result->entries[0]['reasontext']
+        );
+    }
+
+    /**
+     * An undo that restores a shorter period for unconfirmed accounts warns as well.
+     *
+     * @return void
+     */
+    public function test_undo_that_shortens_a_period_is_warned(): void {
+        set_config('deleteunconfirmed', 6);
+        $preset = $this->make_preset(['settings' => [['component' => 'core', 'name' => 'deleteunconfirmed', 'value' => '24']]]);
+        $engine = new engine();
+        $this->assertSame(result::EXIT_OK, $engine->apply($preset, engine::ORIGIN_CLI)->exitcode);
+        $preview = $engine->undo(engine::ORIGIN_CLI, '', 0, true);
+        $this->assertContains(
+            'core/deleteunconfirmed: ' . get_string('warning_deleteunconfirmed', 'tool_ltqpresets'),
+            $preview->messages
         );
     }
 
@@ -414,5 +433,17 @@ final class hardening_test extends \advanced_testcase {
             'expected' => 'string',
             'actual' => 'integer',
         ]), $type['message']);
+    }
+    /**
+     * A preset may choose the rules of the accessibility hints of the editor (OP-7.H02).
+     *
+     * @return void
+     */
+    public function test_editor_rules_are_allowed(): void {
+        $this->assertTrue(allowlist::allows_setting('tiny_ltqa11yhint', 'rules'));
+        $errors = preset_validator::validate($this->make_preset(['settings' => [
+            ['component' => 'tiny_ltqa11yhint', 'name' => 'rules', 'value' => 'imagealt'],
+        ]]))['errors'];
+        $this->assertSame([], $errors);
     }
 }

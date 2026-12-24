@@ -52,14 +52,15 @@ class get_metadata extends external_api {
      */
     public static function execute(int $contextid): array {
         $params = self::validate_parameters(self::execute_parameters(), ['contextid' => $contextid]);
+        // The key exists on instance level only: check it before the record is loaded (US-E17-011 AK4).
+        if (!compat::feature_enabled(content::FEATURE)) {
+            throw new \moodle_exception('featuredisabled', 'local_ltqconsole');
+        }
         $context = self::get_context_from_params(['contextid' => $params['contextid']]);
         if (!metadata::is_supported_context($context)) {
             throw new \invalid_parameter_exception('The context is neither a course nor an activity.');
         }
         self::validate_context($context);
-        if (!compat::feature_enabled(content::FEATURE)) {
-            throw new \moodle_exception('featuredisabled', 'local_ltqconsole');
-        }
         require_capability('local/ltqcontent:read', $context);
         if ($context->contextlevel == CONTEXT_MODULE) {
             [$course, $cm] = get_course_and_cm_from_cmid((int) $context->instanceid);

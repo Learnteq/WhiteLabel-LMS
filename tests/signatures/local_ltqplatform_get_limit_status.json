@@ -1,0 +1,69 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqplatform:viewlimits",
+    "parameters": {},
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "time": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "complete": {
+                "type": "bool",
+                "required": "required",
+                "null": true
+            },
+            "limits": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "key": {
+                            "type": "alphanum",
+                            "required": "required",
+                            "null": true
+                        },
+                        "name": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "value": {
+                            "type": "float",
+                            "required": "required",
+                            "null": true
+                        },
+                        "max": {
+                            "type": "float",
+                            "required": "required",
+                            "null": true
+                        },
+                        "ratio": {
+                            "type": "float",
+                            "required": "required",
+                            "null": true
+                        },
+                        "level": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "timereached": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,23 @@
+/* Settings search of the control console (US-E14-002). */
+.ltq-settingsearch-input {
+    flex: 1 1 16rem;
+    min-height: 48px;
+}
+
+/* The setting a hit of the search led to: marked as a surface with a frame, not by colour alone. */
+.path-admin .form-item.ltq-settingfound,
+.path-admin .form-item[id^="admin-"]:target {
+    outline: 3px solid var(--bs-primary, #0f6cbf);
+    outline-offset: 4px;
+    background-color: var(--bs-tertiary-bg, #f8f9fa);
+}
+
+/* Settings by task (US-E14-003): a changed setting is marked by a bar and a badge, not by colour alone. */
+.ltq-settingsareas-changed {
+    border-inline-start: 4px solid var(--bs-primary, #0f6cbf);
+    padding-inline-start: 0.75rem;
+}
+
+.ltq-settingsareas-tier {
+    min-height: 44px;
+}

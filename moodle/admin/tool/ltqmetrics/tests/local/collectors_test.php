@@ -18,6 +18,7 @@ namespace tool_ltqmetrics\local;
 
 use tool_ltqmetrics\local\collectors\adhoc;
 use tool_ltqmetrics\local\collectors\build;
+use tool_ltqmetrics\local\collectors\coreai;
 use tool_ltqmetrics\local\collectors\courses;
 use tool_ltqmetrics\local\collectors\cron;
 use tool_ltqmetrics\local\collectors\features;
@@ -48,6 +49,7 @@ require_once(__DIR__ . '/../fixtures/metrics_setup.php');
 #[\PHPUnit\Framework\Attributes\CoversClass(\tool_ltqmetrics\local\collectors\users::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\tool_ltqmetrics\local\collectors\courses::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\tool_ltqmetrics\local\collectors\site::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\tool_ltqmetrics\local\collectors\coreai::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\tool_ltqmetrics\local\collectors\features::class)]
 final class collectors_test extends \advanced_testcase {
     use \tool_ltqmetrics\metrics_setup;
@@ -105,7 +107,7 @@ final class collectors_test extends \advanced_testcase {
         $inventory = compat::plugin_inventory();
         $this->assertSame('suite', $inventory['tool_ltqmetrics']['source']);
         $this->assertSame((string) get_config('tool_ltqmetrics', 'version'), $inventory['tool_ltqmetrics']['version']);
-        $this->assertSame('0.1.0', $inventory['tool_ltqmetrics']['release']);
+        $this->assertSame('0.2.0', $inventory['tool_ltqmetrics']['release']);
         $this->assertArrayNotHasKey('tool_task', $inventory);
         $manager = \core_plugin_manager::instance();
         foreach ($inventory as $component => $plugin) {
@@ -120,7 +122,7 @@ final class collectors_test extends \advanced_testcase {
         $family = $this->find_family((new plugins())->collect(time()), 'ltq_plugin_info');
         $own = array_values(array_filter($family->get_samples(), fn($s) => $s['labels']['component'] === 'tool_ltqmetrics'));
         $this->assertSame(
-            ['component' => 'tool_ltqmetrics', 'version' => $inventory['tool_ltqmetrics']['version'], 'release' => '0.1.0',
+            ['component' => 'tool_ltqmetrics', 'version' => $inventory['tool_ltqmetrics']['version'], 'release' => '0.2.0',
                 'source' => 'suite'],
             $own[0]['labels']
         );
@@ -398,6 +400,56 @@ final class collectors_test extends \advanced_testcase {
         }
         $this->assertSame(1, $this->sample_value($families, 'ltq_maintenance_mode', ['mode' => 'web']));
         $this->assertSame(1, $this->sample_value($families, 'ltq_maintenance_mode', ['mode' => 'cli']));
+    }
+
+    /**
+     * Provider instances and placements of the AI subsystem of the core (US-E19-014 AK5): counted, with forced
+     * settings taken into account, and without names of instances.
+     */
+    public function test_coreai(): void {
+        global $CFG, $DB;
+        $now = time();
+        $before = (new coreai())->collect($now);
+        $this->assertSame(0, $this->sample_value($before, 'ltq_core_ai_provider_instances', ['state' => 'enabled']));
+        $this->assertSame(0, $this->sample_value($before, 'ltq_core_ai_provider_instances', ['state' => 'disabled']));
+        $this->assertSame(0, $this->sample_value($before, 'ltq_core_ai_placements_enabled'));
+        $this->assertSame(0, $this->sample_value($before, 'ltq_core_ai_placement_enabled', ['component' => 'aiplacement_editor']));
+        $this->assertSame(
+            0,
+            $this->sample_value($before, 'ltq_core_ai_placement_enabled', ['component' => 'aiplacement_courseassist'])
+        );
+
+        foreach ([1, 1, 0] as $number => $enabled) {
+            $DB->insert_record('ai_providers', [
+                'name' => 'Secret instance ' . $number,
+                'provider' => 'aiprovider_openai\\provider',
+                'enabled' => $enabled,
+                'config' => '{"apikey":"secret4711"}',
+            ]);
+        }
+        set_config('enabled', 1, 'aiplacement_editor');
+        $after = (new coreai())->collect($now);
+        $this->assertSame(2, $this->sample_value($after, 'ltq_core_ai_provider_instances', ['state' => 'enabled']));
+        $this->assertSame(1, $this->sample_value($after, 'ltq_core_ai_provider_instances', ['state' => 'disabled']));
+        $this->assertSame(1, $this->sample_value($after, 'ltq_core_ai_placements_enabled'));
+        $this->assertSame(1, $this->sample_value($after, 'ltq_core_ai_placement_enabled', ['component' => 'aiplacement_editor']));
+        $this->assertSame(
+            0,
+            $this->sample_value($after, 'ltq_core_ai_placement_enabled', ['component' => 'aiplacement_courseassist'])
+        );
+        foreach ($after as $family) {
+            $this->assertStringNotContainsString('ecret', json_encode($family->get_samples()));
+        }
+
+        // A value forced in config.php wins over the database: the placement stays off.
+        $CFG->forced_plugin_settings['aiplacement_editor'] = ['enabled' => 0];
+        $forced = (new coreai())->collect($now);
+        $this->assertSame(0, $this->sample_value($forced, 'ltq_core_ai_placements_enabled'));
+        $this->assertSame(0, $this->sample_value($forced, 'ltq_core_ai_placement_enabled', ['component' => 'aiplacement_editor']));
+        // Instances can not be locked that way and are still counted.
+        $this->assertSame(2, $this->sample_value($forced, 'ltq_core_ai_provider_instances', ['state' => 'enabled']));
+
+        $this->assertContains('coreai', array_map(fn($c) => $c->get_name(), registry::collectors()));
     }
 
     /**

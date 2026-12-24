@@ -61,6 +61,7 @@ final class allowlist {
         'core/profilesforenrolledusersonly' => ['1'],
         // Self-registration with consent (US-E01-004). Only the email based self-registration can be chosen.
         'core/allowaccountssameemail' => ['0'],
+        'core/deleteunconfirmed' => ['24'],
         'core/emailchangeconfirmation' => ['1'],
         'core/passwordpolicy' => ['1'],
         'core/registerauth' => ['', 'email'],
@@ -70,6 +71,8 @@ final class allowlist {
         // General settings shown in the design of the control console.
         'core/enablebadges' => null,
         'core/enablecompletion' => null,
+        // Rules of the accessibility hints in the editor (OP-7.H02).
+        'tiny_ltqa11yhint/rules' => null,
     ];
 
     /**
@@ -84,12 +87,14 @@ final class allowlist {
     /**
      * Settings whose change can have effects that an undo cannot revert, mapped to the language string of the warning.
      *
-     * The standard log store deletes older entries on the next cron run when the lifetime is shortened.
+     * The standard log store deletes older entries on the next cron run when the lifetime is shortened, and the
+     * core deletes older unconfirmed accounts when their period is shortened.
      *
      * @var string[]
      */
     private const IRREVERSIBLE = [
         'logstore_standard/loglifetime' => 'warning_loglifetime',
+        'core/deleteunconfirmed' => 'warning_deleteunconfirmed',
     ];
 
     /** @var string[] Plugins that presets may switch through the plugin management of the core. */

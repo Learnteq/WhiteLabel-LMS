@@ -1,0 +1,43 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqtemplates:use",
+    "parameters": {
+        "courseid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "status": {
+                "type": "alpha",
+                "required": "required",
+                "null": true
+            },
+            "courseid": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "tpluuid": {
+                "type": "raw",
+                "required": "required",
+                "null": true
+            },
+            "version": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "timecreated": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

@@ -87,7 +87,7 @@ class get_media extends base {
                 'width' => new external_value(PARAM_INT, 'Width in pixels, 0 if unknown'),
                 'height' => new external_value(PARAM_INT, 'Height in pixels, 0 if unknown'),
                 'contenthash' => new external_value(PARAM_ALPHANUM, 'SHA-1 of the content'),
-            ])),
+            ]), 'Media files of the page'),
         ]);
     }
 }

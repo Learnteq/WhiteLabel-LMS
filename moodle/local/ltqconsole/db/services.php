@@ -32,6 +32,13 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/ltqconsole:view',
     ],
+    'local_ltqconsole_search_settings' => [
+        'classname' => \local_ltqconsole\external\search_settings::class,
+        'description' => 'Search the settings and pages of the site administration and the feature keys.',
+        'type' => 'read',
+        'ajax' => true,
+        'capabilities' => 'local/ltqconsole:view',
+    ],
     'local_ltqconsole_set_feature_state' => [
         'classname' => \local_ltqconsole\external\set_feature_state::class,
         'description' => 'Switch a feature on or off in a context or let it inherit.',

@@ -90,7 +90,7 @@ class get_limit_status extends external_api {
                 'ratio' => new external_value(PARAM_FLOAT, 'Usage as a ratio, 1 is 100 percent'),
                 'level' => new external_value(PARAM_INT, 'Reached warning level in percent, 0 for none'),
                 'timereached' => new external_value(PARAM_INT, 'Time the level was reached, 0 for none'),
-            ])),
+            ]), 'Limits of the instance with their use'),
         ]);
     }
 }

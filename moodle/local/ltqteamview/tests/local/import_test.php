@@ -94,6 +94,7 @@ final class import_test extends teamview_testcase {
             $sink->get_events(),
             fn($event) => $event instanceof \core\event\user_updated
         )));
+        $this->assert_other_matches_schema($sink->get_events(), \local_ltqteamview\event\relations_imported::class);
         $sink->close();
         // Every written profile field leaves user_updated for the log and the observers (QA-TV0.1.0-013).
         $this->assertEqualsCanonicalizing([(int) $a['E-1']->id, (int) $a['E-2']->id, (int) $a['E-3']->id], $updated);

@@ -1,0 +1,15 @@
+# Begründete Semgrep-Ausnahmen (geprüft 2026-12-24): Regel, Pfad, Begründung, durch Tabulator getrennt.
+javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape	moodle/*/templates/*.mustache	Moodle übergibt fertig bereinigtes HTML (format_text, format_string, Renderer) mit drei Klammern.
+generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash	moodle/admin/tool/mfa/factor/ltqrecovery/classes/local/code_manager.php	Platzhalter-Hash für gleiche Laufzeit, kein Kennwort.
+php.lang.security.injection.tainted-filename.tainted-filename	moodle/local/ltqbuilder/font.php	Signiertes Token, strenges Namensmuster, Liste der Schriften und realpath-Eingrenzung.
+php.lang.security.unlink-use.unlink-use	moodle/local/ltqbuilder/import.php	Gelöscht wird nur die temporäre Datei aus save_temp_file().
+javascript.browser.security.wildcard-postmessage-configuration.wildcard-postmessage-configuration	moodle/local/ltqbuilder/amd/src/preview_host.js	Sandbox-Rahmen hat keinen Ursprung; Gegenseite prüft Quelle, Ursprung und Token.
+javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop	moodle/local/ltqbuilder/amd/src/local/editor/model.js	Schlüssel kommen aus Block-Schemata und Array-Indizes.
+javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp	design/tools/build-tokens.mjs	Nur feste Namen, Werkzeug läuft lokal.
+javascript.playwright.security.audit.playwright-evaluate-code-injection.playwright-evaluate-code-injection	design/tools/qa.mjs	Lokales Prüfwerkzeug mit fester Funktion.
+javascript.playwright.security.audit.playwright-goto-injection.playwright-goto-injection	design/tools/qa.mjs	Lokales Prüfwerkzeug, nur file-Adressen aus design/screens.
+php.lang.security.unlink-use.unlink-use	.github/scripts/check-signatures.php	Prüfskript löscht nur eigene Signaturdateien im Repository.
+php.lang.security.exec-use.exec-use	.github/scripts/test-check-inline-script.php	Selbsttest ruft nur das eigene Prüfskript auf.
+php.lang.security.unlink-use.unlink-use	.github/scripts/test-check-inline-script.php	Selbsttest entfernt nur die eigene temporäre Datei.
+php.lang.security.exec-use.exec-use	moodle/local/ltqaudit/classes/local/sources.php	Fehlalarm: output() eines Berichts, kein Aufruf der Shell.
+php.lang.security.unlink-use.unlink-use	moodle/local/ltqterms/classes/local/localpack.php	Pfad aus Sprachcode und eigener Komponente im lokalen Sprachpaket.

@@ -1,0 +1,88 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqteamview:view",
+    "parameters": {
+        "userid": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "members": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "userid": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "fullname": {
+                            "type": "notags",
+                            "required": "required",
+                            "null": true
+                        },
+                        "courses": {
+                            "type": "list",
+                            "required": "required",
+                            "null": false,
+                            "content": {
+                                "type": "object",
+                                "required": "required",
+                                "null": false,
+                                "keys": {
+                                    "courseid": {
+                                        "type": "int",
+                                        "required": "required",
+                                        "null": true
+                                    },
+                                    "coursename": {
+                                        "type": "text",
+                                        "required": "required",
+                                        "null": true
+                                    },
+                                    "origin": {
+                                        "type": "alpha",
+                                        "required": "required",
+                                        "null": true
+                                    },
+                                    "status": {
+                                        "type": "alpha",
+                                        "required": "required",
+                                        "null": true
+                                    },
+                                    "timedue": {
+                                        "type": "int",
+                                        "required": "required",
+                                        "null": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "visiblefields": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "alphanumext",
+                    "required": "required",
+                    "null": true
+                }
+            }
+        }
+    }
+}

@@ -1,5 +1,11 @@
 # Änderungen local_ltqbuilder
 
+## 0.2.1 (2026-12-23, Alpha)
+
+### Behoben
+
+- Fehlende Ereignisse nach US-E28-002 AK1 (07, Abschnitt 7.2): `page_unpublished` beim Zurücknehmen der Veröffentlichung, `pages_imported` beim Import eines Seitenpakets, `starter_installed` bei der Installation einer Starter-Site.
+
 ## 0.2.0 (2026-12-02, Alpha)
 
 Inkrement 4, Teil A: visueller Editor (OP-7.B03) und Schriften in der Vorschau (OP-7.B01). Teil B: restliche MVP-Blocktypen (OP-7.B02), Login-Slot, Starter-Sites, Export und Import.
@@ -42,7 +48,7 @@ Inkrement 4, Teil A: visueller Editor (OP-7.B03) und Schriften in der Vorschau (
 
 - `preview_frame` und `preview_host`: Schreibrichtung und Auswahl per `postMessage`, Klick auf einen Block meldet ihn dem Editor, Links navigieren in der Vorschau nicht; `preview_host::connect()` für den Editor.
 - `page_html::render()` mit Betrachter für die Vorschau, neu `render_document()`.
-
+- US-E17-011 AK4 (OP-7.D07): Die Web Services melden bei ausgeschaltetem Modul `featuredisabled`, bevor sie Seite oder Kontext laden (vorher bei unbekannter ID `invalidpage` bzw. ein Fehler des Kerns).
 
 ## 0.1.0 (2026-12-01, Alpha)
 

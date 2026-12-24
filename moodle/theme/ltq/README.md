@@ -36,6 +36,7 @@ theme/ltq/
     form/colourmode_form.php          Seite „Darstellung“ (Schriftgröße, Farbmodus, Schrift, Bewegung)
     output/core_renderer.php          der eine Renderer des Themes: Slots, Kurs-Header, Aktivitätsnavigation, Kursbild-Farbe,
                                       Bereiche der Aufgabe
+    hook/region_extend.php            Hook für Ausgaberegionen (course_after_sections)
     hook/slot_content.php             Hook für Slots (frontpage und login)
     api/palette.php                   öffentlicher Lesezugriff auf die Farb-Tokens inklusive Markenfarbe
     privacy/provider.php              Nutzerpräferenzen Farbmodus, Schriftgröße, Schrift, Bewegung
@@ -62,6 +63,7 @@ Website-Administration, Darstellung, Themes, LTQ. Die Einstellungen sind in Stuf
 | Reiter | Einstellung | Wirkung |
 |---|---|---|
 | Grundlagen | Logo (SVG oder PNG) | Kopfleiste und Login; SVG wird per Erlaubnisliste bereinigt: nur Zeichenelemente, keine Skripte, Animationen, Links, Ereignis-Attribute, externen Verweise oder Stylesheets mit `@import` (US-E15-001 AK3) |
+| Grundlagen | Hintergrundbild der Login-Seite | JPEG, PNG oder WebP; beim Speichern als WebP in 768, 1280 und 1920 Pixel Breite erzeugt (ohne Vergrößern), ausgeliefert ab 992, 1200 und 1400 Pixel Fensterbreite in der Markenfläche, darunter nicht geladen; Panel-Text auf deckender Fläche `primary-950` mit Weiß (US-E15-004 AK1, AK2) |
 | Grundlagen | Alternativtext des Logos | Pflicht, sobald ein Logo gesetzt ist (US-E15-001 AK4); ohne Logo gilt der Name der Website |
 | Grundlagen | Markenfarbe | Tonleiter und Markenschicht, Kontrastprüfung beim Speichern (siehe unten) |
 | Grundlagen | Schrift | Inter (Standard), Atkinson Hyperlegible, Noto Sans (von Moodle ab 5.3 bereitgestellt, auf 5.1 und 5.2 Systemschrift), Systemschrift |
@@ -102,6 +104,10 @@ Die Markenschicht enthält nur Custom Properties (etwa 0,5 KB gzip) und wird üb
 - `_status.scss` bindet Status-, Feedback- und Ergebnisfarben des Kerns, die Boost und die Plugin-Stylesheets als feste Werte kompilieren, im Dunkelmodus an die Feedback- und Flächen-Tokens (alle Zweige, OP-7.T03): Bedingungen des automatischen Abschlusses, Abschlussstatus im Kursindex, Abgabe- und Bewertungsstatus sowie Bewertungstabelle von `mod_assign`, bewerteter Versuch und Bericht von `mod_quiz`, bestanden und nicht bestanden sowie Nutzerbericht der Bewertungen, Textlinks in Hinweisen; Schaltflächen in Hinweisen behalten in beiden Modi ihre eigenen Farben. Badges und `.text-bg-*` der Theme-Farben, Umriss-Schaltflächen für Erfolg, Warnung und Info sowie die aktuelle Seite im Kursindex folgen in beiden Modi den Tokens, die Subtle-Schaltflächen (darunter die Abschlussknöpfe „Erledigt“ und „Als erledigt markieren“) im Dunkelmodus beim Hover und Fokus (`_boost.scss`). Boost 5.1 und 5.2 haben zusätzlich feste helle Flächen im Aktivitätskopf (5.1 `.activity-header`, 5.2 `.activity-details`), bei verborgenen Aktivitäten auf der Kursseite, in den Fragen und in der Testauswertung; sie stehen in `_boost-dark.scss`.
 - Regeln im eigenen SCSS: Farben nur aus Tokens, nur logische Eigenschaften (RTL), Bewegung nur mit Motion-Tokens; bei `prefers-reduced-motion: reduce` dauern Übergänge und Animationen höchstens 0,01 s.
 
+## Deinstallation
+
+`db/uninstall.php` entfernt die Nutzerpräferenzen des Themes (Name beginnt mit `theme_ltq_`), weil der Kern Präferenzen eines deinstallierten Plugins liegen lässt (US-E29-010). Die Präferenz `theme_boost_colourmode` gehört dem Kern und bleibt.
+
 ## Farbmodus (US-E12-003)
 
 | AK | Umsetzung |
@@ -119,6 +125,12 @@ Schichten: Ist der Kern-Farbmodus vorhanden und eingeschaltet (5.3, `theme_boost
 Das Modul `theme_ltq/colourmode` wird auf jeder Seite initialisiert, auch wenn der Kopfleisten-Umschalter ausgeblendet ist, damit die Präferenz angemeldeter Personen ins Cookie gespiegelt wird und die Login-Seite nach dem Abmelden den gewählten Modus zeigt.
 
 Startskript und CSP ab 5.3: Nutzt das Theme den Kern-Farbmodus, setzt der Kern für „System“ ein Inline-Skript in den Kopf, und das Theme fügt kein eigenes hinzu. Ohne Inline-Skript (CSP, ADR-0014 Nr. 6) wird der Kern-Callback `theme_boost\hook_listener::before_standard_head_html_generation_listener` über `$CFG->hooks_callback_overrides` abgeschaltet; das Theme erkennt das (Feature Detection in `compat::core_start_script_active()`) und bindet dann sein statisches Startskript ein. CSP-Konformität ab 5.3 setzt diese Konfiguration voraus.
+
+## Ausgaberegionen für andere Plugins (EP-01, ADR-0016)
+
+Über den Hook `\theme_ltq\hook\region_extend` ergänzen Plugins Inhalte, ohne Ausgaben des Kerns zu ersetzen. Bisher gibt es eine Region: `course_after_sections` auf der Kursseite (Seitentyp `course-view-*`, nicht die Seite eines einzelnen Abschnitts), im Hauptbereich unter der Abschnittsliste.
+
+Ein Plugin registriert einen Rückruf in `db/hooks.php`, prüft selbst Rechte und Feature-Flag und meldet mit `add($component, $priority, $factory)` eine Fabrik an, die ein `renderable` oder `null` liefert. Gerendert wird mit dem Kern-Renderer des Themes, ein eigenes Objekt braucht deshalb `templatable`. Höhere Priorität steht zuerst. Die eigentliche Arbeit gehört in die Fabrik: Ein Fehler dort entfernt nur diesen Beitrag. Wirft der Rückruf selbst, entfallen auch die Beiträge später aufgerufener Rückrufe. Fehler stehen im Fehlerprotokoll des Servers. Ohne Ausgabe entsteht kein Element; mit Ausgabe umschließt `<div data-ltq-region="course_after_sections">` alle Beiträge.
 
 ## Slots für andere Plugins (ADR-0015 Entscheidung 1)
 
@@ -153,7 +165,7 @@ Jeder Override trägt im Template-Kopf einen Upstream-Vermerk (Kern-Datei, Zweig
 |---|---|---|---|
 | T01 | `theme_boost/navbar` | `public/theme/boost/templates/navbar.mustache` (je Zweig verschieden) | Logo mit Alternativtext, Farbmodus-Umschalter statt Kern-Menü, Navigation je Zweig |
 | T03 | `theme_boost/footer` | `public/theme/boost/templates/footer.mustache` (je Zweig verschieden) | Farben aus Tokens, Kommunikationsraum als Link statt Inline-Klick-Handler |
-| T04 | `theme_boost/login` | `public/theme/boost/templates/login.mustache` (5.1; 5.2 = 5.3) | Markenleiste mit Umschalter ohne Anmeldung, Markenfläche aus Tokens statt Hintergrundbild |
+| T04 | `theme_boost/login` | `public/theme/boost/templates/login.mustache` (5.1; 5.2 = 5.3) | Markenleiste mit Umschalter ohne Anmeldung, Markenfläche aus Tokens, optional mit Hintergrundbild aus der Theme-Einstellung (generiertes CSS) |
 | T11 | `core/full_header` | `public/lib/templates/full_header.mustache` (5.1 ohne `headerextras`; 5.2 = 5.3) | Seitenkopf des Design-Systems, eigene Zeile für den Kurs-Header unter dem Titel (US-E03-001) |
 | | `theme_boost/admin_setting_tabs` | `public/theme/boost/templates/admin_setting_tabs.mustache` (gleich) | Tab-Semantik für assistive Technik |
 | T15 | `core_courseformat/local/content/cm/completion` | `public/course/format/templates/local/content/cm/completion.mustache` (gleich) | Abschlussbedingungen für Lernende als sichtbare Liste mit Status „Done:“, „To do:“, „Failed:“ statt Dropdown (US-E03-003); Lehrende behalten das Dropdown, manueller Abschlussknopf bleibt Kern |
@@ -181,7 +193,10 @@ Renderer-Methoden im vorhandenen `theme_ltq\output\core_renderer` (kein weiterer
 | `render_local__linearnavigation__footer_content()` | nur ab 5.3 aufgerufen (der Kern rendert die Fußleiste der linearen Navigation über diese Methode, wenn sie existiert): Steht die Aktivitätsnavigation des Themes auf der Seite, setzt sie `ltqactivitynavigation` und `ltqcourseurl`, damit die Fußleiste ohne „Previous“ und „Next“ erscheint (QA-TH0.2.0-003); `ltq_has_activity_navigation()` meldet das |
 | `get_generated_color_for_id()` | Muster für Kurse ohne Bild in der Primärfarbe des Themes einschließlich Markenfarbe (`api\palette`) |
 | `standard_head_html()` | lädt zusätzlich `theme_ltq/navigation` und `theme_ltq/table_region` einmal je Seite; `table_region` prüft die Tabellen beim Laden, nach Größenänderungen, nach dem Kern-Ereignis `tableContentRefreshed` und nach jeder Änderung des Hauptbereichs mit neuen Tabellen erneut (QA-TH0.2.0-002); ab 0.3.0 für angemeldete Personen `theme_ltq/appearance` und im Bearbeitungsmodus der Kursseite `theme_ltq/course_editor` |
-| `main_content()` | ab 0.3.0 auf der Hauptseite einer Aufgabe (`mod-assign-view` ohne `action`) vor der Ausgabe des Kerns: Bewertungsfortschritt für Personen mit `mod/assign:grade` und Abgabestatus für Lernende (`ltq_assign_areas()`); Startseite und Login-Seite wie bisher mit Slots |
+| `main_content()` | ab 0.3.0 auf der Hauptseite einer Aufgabe (`mod-assign-view` ohne `action`) vor der Ausgabe des Kerns: Bewertungsfortschritt für Personen mit `mod/assign:grade` und Abgabestatus für Lernende (`ltq_assign_areas()`); Startseite und Login-Seite wie bisher mit Slots; ab 0.5.0 auf der Kursseite nach der Ausgabe des Kerns die Region `course_after_sections` (`ltq_region()`) |
+
+| `render_login()` | ab 0.6.0: Schaltflächen der Identitätsanbieter über dem lokalen Anmeldeformular (US-E01-002 AK1); der Kern rendert das Formular ohne Anbieter, `theme_ltq/login_identityproviders` wird davor eingesetzt. Ohne lokales Formular bleibt die Ausgabe des Kerns |
+| `fatal_error()` | ab 0.6.0: schlägt nach der Rückkehr vom OAuth-2-Anbieter der Token-Abruf fehl, steht eine Meldung mit Name des Anbieters und Support-Adresse als Live-Region ohne Stacktrace (`local/sso_login.php`, Teil von AK4) |
 | `ltq_assign_areas()` | rendert `theme_ltq/assign_grading_progress` (Daten aus `local/assign_progress.php`) und `theme_ltq/assign_submission_status` (Daten aus `local/assign_status.php`); ein Fehler bricht die Seite nicht ab, die Ausgabe des Kerns bleibt |
 
 Statusbereiche der Aufgabe statt Renderer-Override (Entscheidung zu OP-7.T12, 02 Abschnitt 3.4 Ergänzung): Abgabestatus und Bewertungszusammenfassung des Kerns sind `html_table` in `mod_assign\output\renderer` ohne Template. Das Theme überschreibt diesen Renderer nicht, sondern stellt über die vorhandene Methode `main_content()` eigene Bereiche darüber; die Tabellen des Kerns bleiben darunter unverändert.
@@ -199,7 +214,7 @@ Statusbereiche der Aufgabe statt Renderer-Override (Entscheidung zu OP-7.T12, 02
 
 Abschnitte (US-E03-002): Beim ersten Aufruf eines Kurses durch eine Lernende ohne gespeicherte Präferenz setzt das Theme die Kern-Präferenz `coursesectionspreferences_<Kurs-ID>` (Eintrag `contentcollapsed`, `\core_courseformat\base::set_sections_preference()`, in 5.1, 5.2 und 5.3 vorhanden): offen bleibt der aktuelle Abschnitt (Markierung bzw. aktuelle Woche), sonst der erste mit offener Aktivität, sonst der erste. Eine vorhandene Präferenz wird nie überschrieben, Bearbeitende und der Bearbeitungsmodus bleiben unberührt. Die Präferenz gehört dem Kern; das Theme speichert nichts Eigenes. Kein Template-Override, weil `section.mustache` in 5.3 abweicht und der reaktive Kurseditor es rendert.
 
-Feature-Flags: `theme_ltq` nutzt kein Flag von `local_ltqconsole`. Die Overrides sind immer aktiv, Rückfall ist das Verhalten von Boost. Der Kurs-Header folgt dem Feature `block_ltqnext`, das der Block selbst prüft.
+Feature-Flags: Nur der Lernpfad (unten) hat ein eigenes Flag. Die Overrides sind immer aktiv, Rückfall ist das Verhalten von Boost. Der Kurs-Header folgt dem Feature `block_ltqnext`, das der Block selbst prüft.
 
 Primäre Aktionen (US-E04-002 AK3): `classes/local/primary_actions.php` listet die Selektoren (eigene Markierung `ltq-primary-action`, Anmelden `#loginbtn`, Abgeben in `mod_assign`, „Nächste Seite“ und „Abgabe beenden“ in `mod_quiz`); `scss/ltq/_responsive.scss` gibt genau diesen Selektoren 44 x 44 px (`--ltq-size-target-touch`), der Test prüft die Übereinstimmung.
 
@@ -226,6 +241,14 @@ Die Richtung ist in [ADR-0030](../../../docs/adr/0030-visuelle-richtung-theme.md
 - Kursbilder: Der Kern erzeugt ohne hochgeladenes Bild ein Muster als SVG-Daten-URI im Inline-Stil. Nur diese Muster ersetzt das Theme durch ein Feld aus der Markenfarbe des Mandanten (Primär- und Akzentskala, drei Varianten im Wechsel); hochgeladene Bilder bleiben. Dafür ist `!important` nötig, weil der Kern das Muster im `style`-Attribut setzt.
 - Bedienelemente: Schaltflächen, Formularfelder mit Fokusring (3 px, Primär 500 mit 22 %), Aufklappmenüs, Reiter, Fortschrittsbalken und Tabellen sind an die Tokens gebunden; Zielgrößen und Fokusreihenfolge des Kerns bleiben.
 - Barrierefreiheit: Farben nur aus Tokens (Test `surfaces_styles_test`), Kontraste in beiden Modi mit axe geprüft, im Modus erzwungener Farben kehren die Rahmen zurück. Bewegung (Anheben der Kurskarten um 1 px) folgt der Einstellung „Bewegung reduzieren“ über `_motion.scss`.
+
+## Lernpfad im Kurs (0.5.0, US-E07-003)
+
+Feature-Schlüssel `theme_ltq:learningpath`, Standard aus; einschalten in der Steuerkonsole je Instanz, Kategorie oder Kurs. Lernende sehen ihn auf der Kursseite (nicht im Bearbeitungsmodus), wenn der Kurs die Abschlussverfolgung nutzt.
+
+- Stationen sind die Aktivitäten mit Abschlussverfolgung in Kursreihenfolge, einschließlich Unterabschnitten. Ein gesperrter Abschnitt oder Unterabschnitt ist eine Station mit seinem Namen, weil der Kern dessen Aktivitäten nicht zeigt. Verborgenes ohne Verfügbarkeitshinweis fehlt.
+- Status aus Core Completion und Availability: abgeschlossen, gesperrt, aktuell (erste verfügbare, nicht abgeschlossene Station), offen (weitere verfügbare Stationen in Kursen ohne lineare Reihenfolge).
+- Der Lernpfad zeigt den Stand beim Laden der Seite; manuelles Abschließen aktualisiert ihn erst beim nächsten Laden.
 
 ## Schriften
 

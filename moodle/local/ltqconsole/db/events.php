@@ -26,6 +26,11 @@ defined('MOODLE_INTERNAL') || die();
 
 $observers = [
     [
+        // A switched feature key changes which pages the administration has: the index of the search starts anew.
+        'eventname' => '\local_ltqconsole\event\feature_state_updated',
+        'callback' => '\local_ltqconsole\observer::feature_state_updated',
+    ],
+    [
         'eventname' => '\core\event\course_deleted',
         'callback' => '\local_ltqconsole\observer::context_deleted',
     ],

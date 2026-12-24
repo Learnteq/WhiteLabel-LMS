@@ -162,6 +162,33 @@ final class report {
         if ($eventname === catalogue::LOG_READ) {
             return get_string('event:logread', 'local_ltqaudit');
         }
+        if ($eventname === catalogue::LOG_VIEWED) {
+            return get_string('event:logviewed', 'local_ltqaudit');
+        }
+        if ($eventname === catalogue::DATAPROTECTION_VIEWED) {
+            return get_string('event:dataprotectionviewed', 'local_ltqaudit');
+        }
+        if ($eventname === catalogue::SOURCE_DOWNLOADED) {
+            return get_string('event:sourcedownloaded', 'local_ltqaudit');
+        }
+        if ($eventname === catalogue::SOURCE_VIEWED) {
+            return get_string('event:sourceviewed', 'local_ltqaudit');
+        }
+        if ($eventname === catalogue::AUDITOR_GRANTED) {
+            return get_string('event:auditorgranted', 'local_ltqaudit');
+        }
+        if ($eventname === catalogue::AUDITOR_ENDED) {
+            return get_string('event:auditorended', 'local_ltqaudit');
+        }
+        if ($eventname === catalogue::PLUGIN_INSTALLED) {
+            return get_string('event:plugininstalled', 'local_ltqaudit');
+        }
+        if ($eventname === catalogue::PLUGIN_UPDATED) {
+            return get_string('event:pluginupdated', 'local_ltqaudit');
+        }
+        if ($eventname === catalogue::PLUGIN_REMOVED) {
+            return get_string('event:pluginremoved', 'local_ltqaudit');
+        }
         $class = ltrim($eventname, '\\');
         if (class_exists($class) && is_subclass_of($class, \core\event\base::class)) {
             try {

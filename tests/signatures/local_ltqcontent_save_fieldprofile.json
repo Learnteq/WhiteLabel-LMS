@@ -1,0 +1,108 @@
+{
+    "type": "write",
+    "capabilities": "local/ltqcontent:managefieldprofiles",
+    "parameters": {
+        "id": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "shortname": {
+            "type": "alphanumext",
+            "required": "required",
+            "null": true
+        },
+        "name": {
+            "type": "text",
+            "required": "required",
+            "null": true
+        },
+        "fields": {
+            "type": "list",
+            "required": "required",
+            "null": false,
+            "content": {
+                "type": "alphanumext",
+                "required": "required",
+                "null": true
+            }
+        },
+        "isdefault": {
+            "type": "bool",
+            "required": "default",
+            "null": true,
+            "default": false
+        },
+        "services": {
+            "type": "list",
+            "required": "default",
+            "null": false,
+            "default": [],
+            "content": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        },
+        "users": {
+            "type": "list",
+            "required": "default",
+            "null": false,
+            "default": [],
+            "content": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        },
+        "components": {
+            "type": "list",
+            "required": "default",
+            "null": false,
+            "default": [],
+            "content": {
+                "type": "component",
+                "required": "required",
+                "null": true
+            }
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "id": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "shortname": {
+                "type": "alphanumext",
+                "required": "required",
+                "null": true
+            },
+            "fields": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "alphanumext",
+                    "required": "required",
+                    "null": true
+                }
+            },
+            "isdefault": {
+                "type": "bool",
+                "required": "required",
+                "null": true
+            },
+            "preview": {
+                "type": "raw",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

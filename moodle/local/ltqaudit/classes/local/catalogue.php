@@ -63,6 +63,33 @@ final class catalogue {
     /** @var string Name of the own record for a read of the security log through the web service. */
     public const LOG_READ = 'local_ltqaudit:log_read';
 
+    /** @var string Own record: an auditor opened the security log in the browser (US-E25-001 AK3). */
+    public const LOG_VIEWED = 'local_ltqaudit:log_viewed';
+
+    /** @var string Own record: an auditor opened the data protection evidence (US-E25-004). */
+    public const DATAPROTECTION_VIEWED = 'local_ltqaudit:dataprotection_viewed';
+
+    /** @var string Own record: an auditor opened a report source of the audit centre (US-E28-008). */
+    public const SOURCE_VIEWED = 'local_ltqaudit:source_viewed';
+
+    /** @var string Own record: an auditor downloaded a report source of the audit centre (US-E28-008). */
+    public const SOURCE_DOWNLOADED = 'local_ltqaudit:source_downloaded';
+
+    /** @var string Own record: read access for an auditor granted until a date (US-E25-001). */
+    public const AUDITOR_GRANTED = 'local_ltqaudit:auditor_granted';
+
+    /** @var string Own record: read access of an auditor ended (expired, revoked, replaced or removed). */
+    public const AUDITOR_ENDED = 'local_ltqaudit:auditor_ended';
+
+    /** @var string Name of the own record written when a plugin was found that was not installed before. */
+    public const PLUGIN_INSTALLED = 'local_ltqaudit:plugin_installed';
+
+    /** @var string Name of the own record written when the version of a plugin or of the core has changed. */
+    public const PLUGIN_UPDATED = 'local_ltqaudit:plugin_updated';
+
+    /** @var string Name of the own record written when a plugin is no longer installed. */
+    public const PLUGIN_REMOVED = 'local_ltqaudit:plugin_removed';
+
     /** @var string Name of the own record written before the uninstallation deletes the security log. */
     public const LOG_UNINSTALLED = 'local_ltqaudit:log_uninstalled';
 
@@ -122,7 +149,7 @@ final class catalogue {
                 'originalcourseid']],
             '\local_ltqconsole\event\feature_state_updated' => [self::CONFIG, ['feature', 'oldstate', 'newstate', 'level']],
             '\local_ltqconsole\event\approval_recorded' => [self::CONFIG, ['feature']],
-            '\local_ltqconsole\event\approval_revoked' => [self::CONFIG, ['feature']],
+            '\local_ltqconsole\event\approval_revoked' => [self::CONFIG, ['feature', 'reason']],
             '\tool_ltqpresets\event\preset_applied' => [self::CONFIG, ['presetid', 'runuuid', 'changecount', 'origin']],
             '\tool_ltqpresets\event\preset_undone' => [self::CONFIG, ['presetid', 'undonerunuuid', 'changecount']],
             '\tool_ltqpresets\event\preset_imported' => [self::CONFIG, ['presetid', 'presetversion']],

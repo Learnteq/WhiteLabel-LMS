@@ -1,0 +1,130 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqbuilder:edit",
+    "parameters": {
+        "pageid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "document": {
+            "type": "raw",
+            "required": "default",
+            "null": true,
+            "default": ""
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "revisionid": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "check": {
+                "type": "object",
+                "required": "required",
+                "null": false,
+                "keys": {
+                    "errors": {
+                        "type": "int",
+                        "required": "required",
+                        "null": true
+                    },
+                    "warnings": {
+                        "type": "int",
+                        "required": "required",
+                        "null": true
+                    },
+                    "passed": {
+                        "type": "list",
+                        "required": "required",
+                        "null": false,
+                        "content": {
+                            "type": "alphanumext",
+                            "required": "required",
+                            "null": true
+                        }
+                    },
+                    "findings": {
+                        "type": "list",
+                        "required": "required",
+                        "null": false,
+                        "content": {
+                            "type": "object",
+                            "required": "required",
+                            "null": false,
+                            "keys": {
+                                "rule": {
+                                    "type": "alphanumext",
+                                    "required": "required",
+                                    "null": true
+                                },
+                                "severity": {
+                                    "type": "alpha",
+                                    "required": "required",
+                                    "null": true
+                                },
+                                "message": {
+                                    "type": "text",
+                                    "required": "required",
+                                    "null": true
+                                },
+                                "blockid": {
+                                    "type": "raw",
+                                    "required": "required",
+                                    "null": true
+                                },
+                                "blocktype": {
+                                    "type": "alphanumext",
+                                    "required": "required",
+                                    "null": true
+                                },
+                                "section": {
+                                    "type": "int",
+                                    "required": "required",
+                                    "null": true
+                                },
+                                "position": {
+                                    "type": "int",
+                                    "required": "required",
+                                    "null": true
+                                },
+                                "pointer": {
+                                    "type": "raw",
+                                    "required": "required",
+                                    "null": true
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "documenterrors": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "path": {
+                            "type": "raw",
+                            "required": "required",
+                            "null": true
+                        },
+                        "message": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

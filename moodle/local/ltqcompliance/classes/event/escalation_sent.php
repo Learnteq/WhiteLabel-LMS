@@ -23,7 +23,7 @@ namespace local_ltqcompliance\event;
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class escalation_sent extends assignment_base {
+class escalation_sent extends assignment_base implements \local_ltqconsole\event\documented {
     /**
      * Object table, kind of change and education level.
      *
@@ -51,5 +51,33 @@ class escalation_sent extends assignment_base {
      */
     public function get_description() {
         return "The overdue assignment with id '{$this->objectid}' of the user with id '{$this->relateduserid}' was escalated.";
+    }
+
+    /**
+     * JSON Schema of other (ADR-0024 decision 4).
+     *
+     * @return array
+     */
+    public static function get_other_schema(): array {
+        return [
+            '$schema' => 'https://json-schema.org/draft/2020-12/schema',
+            'type' => 'object',
+            'required' => ['ruleidnumber', 'level', 'recipientcount'],
+            'properties' => [
+                'ruleidnumber' => ['type' => 'string', 'maxLength' => 100],
+                'level' => ['type' => 'integer'],
+                'recipientcount' => ['type' => 'integer'],
+            ],
+            'additionalProperties' => false,
+        ];
+    }
+
+    /**
+     * Catalogue information.
+     *
+     * @return array
+     */
+    public static function get_catalog_info(): array {
+        return ['personaldata' => true, 'auditcategory' => 'compliance', 'since' => '0.1.0'];
     }
 }

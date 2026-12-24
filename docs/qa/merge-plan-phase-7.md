@@ -90,7 +90,7 @@ PR 55 baut auf PR 29 auf.
 - PR 59 erhöht `theme_ltq` auf 0.5.0; Versionsnummer mit dem Theme-Zweig zur Deinstallation abgleichen.
 - PR 60 prüft Signaturen der Erweiterungspunkte: nach PRs mit geänderten Hooks oder Web Services `php docs/tools/check_extension_points.php --update` und die Entwicklerseite nachführen.
 - PR 58 und PR 59, 61 ergänzen Sprachdateien und CHANGES; Konflikte dort beidseitig übernehmen.
-- PR 37 erst nach neu erzeugtem AMD-Build (`grunt amd`) mergen.
+- PR 37: AMD-Quellkarte am 2026-12-24 mit `grunt amd` neu erzeugt (Commit 3bbf870); aus dem Build kommt kein Hindernis mehr.
 - PR 60 zusammen mit PR 29: die sechs Zeilen für `../devkit/local/ltqexample` aus `moodle-ci.yml` in `.github/moodle-matrix.txt` übernehmen und den Schritt `php docs/tools/check_extension_points.php` in den Job `docs` setzen.
 - Nach PR 53 im Skript `check_extension_points.php` den Vergleich der Web-Service-Parameter und Rückgaben entfernen; dafür ist dann allein `check-signatures.php` zuständig.
 - Probe vom 2026-12-23 mit allen 35 offenen PRs: Konflikte außerhalb der Doku nur in `moodle-ci.yml` und `TESTING.md`. Danach schlagen beide Signaturprüfungen erwartungsgemäß an (neue Funktionen aus PR 28, 30, 33 und 37, neue Feldbeschreibungen aus PR 50): beide Skripte einmal mit `--update` ausführen.

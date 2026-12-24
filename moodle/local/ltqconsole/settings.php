@@ -24,12 +24,32 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+if ($hassiteconfig) {
+    $ADMIN->add('root', new admin_externalpage(
+        'local_ltqconsole_setup',
+        new lang_string('setup', 'local_ltqconsole'),
+        new moodle_url('/local/ltqconsole/setup.php'),
+        'moodle/site:config',
+    ));
+}
 if ($hassiteconfig || has_capability('local/ltqconsole:view', context_system::instance())) {
     $ADMIN->add('root', new admin_category('local_ltqconsole', new lang_string('console', 'local_ltqconsole')));
     $ADMIN->add('local_ltqconsole', new admin_externalpage(
         'local_ltqconsole_features',
         new lang_string('featureflags', 'local_ltqconsole'),
         new moodle_url('/local/ltqconsole/index.php'),
+        'local/ltqconsole:view',
+    ));
+    $ADMIN->add('local_ltqconsole', new admin_externalpage(
+        'local_ltqconsole_search',
+        new lang_string('search', 'local_ltqconsole'),
+        new moodle_url('/local/ltqconsole/search.php'),
+        'local/ltqconsole:view',
+    ));
+    $ADMIN->add('local_ltqconsole', new admin_externalpage(
+        'local_ltqconsole_areas',
+        new lang_string('areas', 'local_ltqconsole'),
+        new moodle_url('/local/ltqconsole/areas.php'),
         'local/ltqconsole:view',
     ));
     $ADMIN->add('local_ltqconsole', new admin_externalpage(

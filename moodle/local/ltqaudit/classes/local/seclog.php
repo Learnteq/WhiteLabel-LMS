@@ -112,7 +112,8 @@ final class seclog {
      * never the filter values (an account or an IP address typed into the filter). In a "log in as" session the real
      * person is the actor. Never throws.
      *
-     * @param string $eventname catalogue::LOG_DOWNLOADED or catalogue::LOG_READ.
+     * @param string $eventname catalogue::LOG_DOWNLOADED, LOG_READ, LOG_VIEWED, DATAPROTECTION_VIEWED, SOURCE_VIEWED or
+     *      SOURCE_DOWNLOADED.
      * @param array $other Flags and numbers, see catalogue::is_safe_value().
      * @return \stdClass|null The stored record, null on failure.
      */
@@ -219,6 +220,11 @@ final class seclog {
         if (!empty($filters['timeto'])) {
             $where[] = 'timecreated <= :timeto';
             $params['timeto'] = (int) $filters['timeto'];
+        }
+        if (!empty($filters['eventnames']) && is_array($filters['eventnames'])) {
+            [$insql, $inparams] = $DB->get_in_or_equal(array_values($filters['eventnames']), SQL_PARAMS_NAMED, 'event');
+            $where[] = 'eventname ' . $insql;
+            $params += $inparams;
         }
         if (!empty($filters['sinceid'])) {
             $where[] = 'id > :sinceid';

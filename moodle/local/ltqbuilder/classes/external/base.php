@@ -42,6 +42,8 @@ abstract class base extends external_api {
      * @return page
      */
     protected static function require_page(int $pageid, string $capability): page {
+        // The key exists on instance level only: check it before the page is loaded (US-E17-011 AK4).
+        feature::require_enabled(\context_system::instance());
         $page = page_manager::get_page($pageid);
         $context = $page->get_context();
         self::validate_context($context);
@@ -59,7 +61,10 @@ abstract class base extends external_api {
         return new external_single_structure([
             'errors' => new external_value(PARAM_INT, 'Number of errors'),
             'warnings' => new external_value(PARAM_INT, 'Number of warnings'),
-            'passed' => new external_multiple_structure(new external_value(PARAM_ALPHANUMEXT, 'Rule without findings')),
+            'passed' => new external_multiple_structure(
+                new external_value(PARAM_ALPHANUMEXT, 'Rule without findings'),
+                'Rules the page passes',
+            ),
             'findings' => new external_multiple_structure(new external_single_structure([
                 'rule' => new external_value(PARAM_ALPHANUMEXT, 'Rule R01 to R11 or UNAVAILABLE'),
                 'severity' => new external_value(PARAM_ALPHA, 'error or warning'),
@@ -69,8 +74,8 @@ abstract class base extends external_api {
                 'section' => new external_value(PARAM_INT, 'Section number from 1, 0 for the page'),
                 'position' => new external_value(PARAM_INT, 'Block position on the page from 1'),
                 'pointer' => new external_value(PARAM_RAW, 'JSON pointer of the field'),
-            ])),
-        ]);
+            ]), 'Findings of the check'),
+        ], 'Result of the accessibility check');
     }
 
     /**
@@ -114,7 +119,7 @@ abstract class base extends external_api {
             'checksum' => new external_value(PARAM_ALPHANUM, 'SHA-256 of the document'),
             'userid' => new external_value(PARAM_INT, 'Author, 0 for system revisions'),
             'timecreated' => new external_value(PARAM_INT, 'Time of creation'),
-        ]);
+        ], 'Revision of the page');
     }
 
     /**

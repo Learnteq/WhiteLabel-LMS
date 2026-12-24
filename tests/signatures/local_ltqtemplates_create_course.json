@@ -1,0 +1,64 @@
+{
+    "type": "write",
+    "capabilities": "local/ltqtemplates:use, moodle/course:create",
+    "parameters": {
+        "templateid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "categoryid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "fullname": {
+            "type": "text",
+            "required": "required",
+            "null": true
+        },
+        "shortname": {
+            "type": "text",
+            "required": "default",
+            "null": true,
+            "default": ""
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "status": {
+                "type": "alpha",
+                "required": "required",
+                "null": true
+            },
+            "courseid": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "shortname": {
+                "type": "text",
+                "required": "required",
+                "null": true
+            },
+            "version": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "sections": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "activities": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

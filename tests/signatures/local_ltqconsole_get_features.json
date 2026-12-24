@@ -1,0 +1,121 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqconsole:view",
+    "parameters": {
+        "contextid": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "contextid": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "level": {
+                "type": "alpha",
+                "required": "required",
+                "null": true
+            },
+            "features": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "key": {
+                            "type": "raw",
+                            "required": "required",
+                            "null": true
+                        },
+                        "component": {
+                            "type": "component",
+                            "required": "required",
+                            "null": true
+                        },
+                        "title": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "defaultstate": {
+                            "type": "bool",
+                            "required": "required",
+                            "null": true
+                        },
+                        "levels": {
+                            "type": "list",
+                            "required": "required",
+                            "null": false,
+                            "content": {
+                                "type": "alpha",
+                                "required": "required",
+                                "null": true
+                            }
+                        },
+                        "dependencies": {
+                            "type": "list",
+                            "required": "required",
+                            "null": false,
+                            "content": {
+                                "type": "raw",
+                                "required": "required",
+                                "null": true
+                            }
+                        },
+                        "requiresapproval": {
+                            "type": "bool",
+                            "required": "required",
+                            "null": true
+                        },
+                        "approved": {
+                            "type": "bool",
+                            "required": "required",
+                            "null": true
+                        },
+                        "packageallowed": {
+                            "type": "bool",
+                            "required": "required",
+                            "null": true
+                        },
+                        "levelallowed": {
+                            "type": "bool",
+                            "required": "required",
+                            "null": true
+                        },
+                        "ownstate": {
+                            "type": "alpha",
+                            "required": "required",
+                            "null": true
+                        },
+                        "inheritedstate": {
+                            "type": "bool",
+                            "required": "required",
+                            "null": true
+                        },
+                        "enabled": {
+                            "type": "bool",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

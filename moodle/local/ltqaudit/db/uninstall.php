@@ -33,6 +33,9 @@
  */
 function xmldb_local_ltqaudit_uninstall() {
     global $DB, $USER;
+    // Auditors lose their access first, so that the security log still records it. The role itself stays, without
+    // capabilities, like other roles of the suite.
+    role_unassign_all(['component' => 'local_ltqaudit']);
     try {
         $count = $DB->count_records(\local_ltqaudit\local\seclog::TABLE);
         $entry = (object) [

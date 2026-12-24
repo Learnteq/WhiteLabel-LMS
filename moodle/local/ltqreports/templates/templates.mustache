@@ -1,0 +1,88 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqreports/templates
+
+    Report templates: every template with its description and a button that creates a custom report of the core.
+
+    Context variables required for this template:
+    * enabled - Whether the feature and the custom reports of the core are switched on
+    * rows - Templates with key, name, description, available, canadd (the limit of custom reports is not reached), reports (number of reports from it) and createlabel
+    * actionurl - Address the buttons post to
+    * sesskey - Session key
+    * reportsurl - Address of the custom reports of the core
+
+    Example context (json):
+    {
+        "enabled": true,
+        "rows": [
+            { "key": "coursecompletion", "name": "Course completion by course",
+              "description": "Every participant of every course with the completion state.", "available": true, "canadd": true,
+              "reports": 2, "createlabel": "Create report from the template Course completion by course" }
+        ],
+        "actionurl": "https://example.com/local/ltqreports/index.php",
+        "sesskey": "abcdefg123",
+        "reportsurl": "https://example.com/reportbuilder/index.php"
+    }
+}}
+<div id="local-ltqreports">
+    {{^enabled}}
+        <div class="alert alert-info" role="status">{{#str}} disabled, local_ltqreports {{/str}}</div>
+    {{/enabled}}
+    {{#enabled}}
+        <p>{{#str}} intro, local_ltqreports {{/str}}</p>
+        <div class="table-responsive">
+            <table class="table generaltable" id="local-ltqreports-templates">
+                <caption class="visually-hidden">{{#str}} templates, local_ltqreports {{/str}}</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">{{#str}} template, local_ltqreports {{/str}}</th>
+                        <th scope="col">{{#str}} description, local_ltqreports {{/str}}</th>
+                        <th scope="col">{{#str}} reportsfrom, local_ltqreports {{/str}}</th>
+                        <th scope="col">{{#str}} action, local_ltqreports {{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#rows}}
+                        <tr>
+                            <th scope="row">{{name}}</th>
+                            <td>{{description}}</td>
+                            <td>{{reports}}</td>
+                            <td>
+                                {{#available}}
+                                    {{#canadd}}
+                                        <form method="post" action="{{actionurl}}">
+                                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                            <input type="hidden" name="template" value="{{key}}">
+                                            <button type="submit" class="btn btn-secondary" aria-label="{{createlabel}}">
+                                                {{#str}} create, local_ltqreports {{/str}}
+                                            </button>
+                                        </form>
+                                    {{/canadd}}
+                                {{/available}}
+                                {{^available}}
+                                    {{#str}} unavailable, local_ltqreports {{/str}}
+                                {{/available}}
+                            </td>
+                        </tr>
+                    {{/rows}}
+                </tbody>
+            </table>
+        </div>
+        <p><a href="{{reportsurl}}">{{#str}} toreports, local_ltqreports {{/str}}</a></p>
+    {{/enabled}}
+</div>

@@ -30,6 +30,34 @@ $ADMIN->add('reports', new admin_externalpage(
     new moodle_url('/local/ltqaudit/index.php'),
     'local/ltqaudit:viewsecuritylog'
 ));
+$ADMIN->add('reports', new admin_externalpage(
+    'local_ltqaudit_auditors',
+    new lang_string('auditors', 'local_ltqaudit'),
+    new moodle_url('/local/ltqaudit/auditors.php'),
+    'local/ltqaudit:manageauditors'
+));
+$ADMIN->add('reports', new admin_externalpage(
+    'local_ltqaudit_changes',
+    new lang_string('changes', 'local_ltqaudit'),
+    new moodle_url('/local/ltqaudit/changes.php'),
+    'local/ltqaudit:viewsecuritylog'
+));
+
+$ADMIN->add('reports', new admin_externalpage(
+    'local_ltqaudit_dataprotection',
+    new lang_string('dataprotection', 'local_ltqaudit'),
+    new moodle_url('/local/ltqaudit/dataprotection.php'),
+    'local/ltqaudit:viewsecuritylog'
+));
+
+// Without a visible report source there is no menu entry; the page stays reachable to answer direct calls.
+$ADMIN->add('reports', new admin_externalpage(
+    'local_ltqaudit_sources',
+    new lang_string('sources', 'local_ltqaudit'),
+    new moodle_url('/local/ltqaudit/sources.php'),
+    'local/ltqaudit:viewsecuritylog',
+    !\local_ltqaudit\local\sources::visible()
+));
 
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_ltqaudit', new lang_string('pluginname', 'local_ltqaudit'));

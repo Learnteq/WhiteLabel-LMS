@@ -1,0 +1,152 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqbuilder:edit",
+    "parameters": {
+        "pageid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "id": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "uuid": {
+                "type": "alphanumext",
+                "required": "required",
+                "null": true
+            },
+            "kind": {
+                "type": "alpha",
+                "required": "required",
+                "null": true
+            },
+            "lang": {
+                "type": "raw",
+                "required": "required",
+                "null": true
+            },
+            "visibility": {
+                "type": "alpha",
+                "required": "required",
+                "null": true
+            },
+            "document": {
+                "type": "raw",
+                "required": "required",
+                "null": true
+            },
+            "revision": {
+                "type": "object",
+                "required": "required",
+                "null": false,
+                "keys": {
+                    "id": {
+                        "type": "int",
+                        "required": "required",
+                        "null": true
+                    },
+                    "status": {
+                        "type": "alpha",
+                        "required": "required",
+                        "null": true
+                    },
+                    "schemaversion": {
+                        "type": "raw",
+                        "required": "required",
+                        "null": true
+                    },
+                    "checksum": {
+                        "type": "alphanum",
+                        "required": "required",
+                        "null": true
+                    },
+                    "userid": {
+                        "type": "int",
+                        "required": "required",
+                        "null": true
+                    },
+                    "timecreated": {
+                        "type": "int",
+                        "required": "required",
+                        "null": true
+                    }
+                }
+            },
+            "publishedrevisionid": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "lockedby": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "lockexpires": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "canpublish": {
+                "type": "bool",
+                "required": "required",
+                "null": true
+            },
+            "canmanage": {
+                "type": "bool",
+                "required": "required",
+                "null": true
+            },
+            "lockedbyname": {
+                "type": "text",
+                "required": "required",
+                "null": true
+            },
+            "locksince": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "title": {
+                "type": "text",
+                "required": "required",
+                "null": true
+            },
+            "contextid": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "viewers": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "value": {
+                            "type": "raw",
+                            "required": "required",
+                            "null": true
+                        },
+                        "name": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

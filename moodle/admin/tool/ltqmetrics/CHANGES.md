@@ -1,5 +1,12 @@
 # Änderungen tool_ltqmetrics
 
+## 0.2.0 (unveröffentlicht)
+
+Version 2026122300, Inkrement 32 der Phase 7 (US-E19-014 AK5, ADR-0006). Ohne Datenbankänderung und ohne Upgrade-Schritt.
+
+- Neuer Sammler `coreai`: `ltq_core_ai_provider_instances` (Provider-Instanzen des AI Subsystems im Kern nach Zustand), `ltq_core_ai_placement_enabled` (je Placement) und `ltq_core_ai_placements_enabled` (Zahl der eingeschalteten Placements). Gezählt wird nur; Namen und Konfiguration der Instanzen werden nicht gelesen.
+- README: Beispielregel `LtqCoreAiWithoutPackage` für die Betriebsprüfung auf Instanzen ohne KI-Paket.
+- Tests: PHPUnit `collectors_test::test_coreai` geschrieben, bisher nicht ausgeführt.
 ## 0.1.0 (2026-12-04, Inkrement 6, Schritt 3a)
 
 - Endpunkt `metrics.php` im Prometheus-Textformat 0.0.4 ohne Sitzung: standardmäßig aus, Bearer-Token aus Datei (`tokenfile`, nur `config.php`) oder verschlüsselter Einstellung, zeitkonstanter Vergleich, optionale Erlaubnisliste von Netzen, Statuscodes 404, 405, 403, 401, 503 und 500 ohne Inhalt, `Cache-Control: no-store`.

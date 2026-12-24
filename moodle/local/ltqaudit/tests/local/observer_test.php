@@ -432,6 +432,26 @@ final class observer_test extends audit_testcase {
     }
 
     /**
+     * A revocation on uninstallation keeps its reason in the security log (OP-7.N20-03).
+     *
+     * @return void
+     */
+    public function test_approval_revoked_keeps_reason(): void {
+        $this->clear_log();
+        \local_ltqconsole\event\approval_revoked::create([
+            'context' => \context_system::instance(),
+            'objectid' => 1,
+            'other' => ['feature' => 'local_ltqcompliance', 'reason' => 'uninstall'],
+        ])->trigger();
+        $entries = $this->entries('\local_ltqconsole\event\approval_revoked');
+        $this->assertCount(1, $entries);
+        $this->assertSame(
+            ['feature' => 'local_ltqcompliance', 'reason' => 'uninstall'],
+            seclog::decode_payload($entries[0]->payload)['other']
+        );
+    }
+
+    /**
      * An event inside a transaction that is rolled back is not logged (observers are not internal).
      */
     public function test_rolled_back_transaction(): void {

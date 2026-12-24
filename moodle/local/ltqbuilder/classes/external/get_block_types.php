@@ -48,6 +48,8 @@ class get_block_types extends base {
      */
     public static function execute(int $contextid = 0): array {
         $params = self::validate_parameters(self::execute_parameters(), ['contextid' => $contextid]);
+        // The key exists on instance level only: check it before the context is loaded (US-E17-011 AK4).
+        \local_ltqbuilder\local\feature::require_enabled(\context_system::instance());
         $context = $params['contextid'] ? \context::instance_by_id($params['contextid']) : \context_system::instance();
         self::validate_context($context);
         require_capability('local/ltqbuilder:edit', $context);
@@ -92,16 +94,22 @@ class get_block_types extends base {
                 'description' => new external_value(PARAM_TEXT, 'Localised description'),
                 'icon' => new external_value(PARAM_RAW, 'Pix icon of the core'),
                 'dynamic' => new external_value(PARAM_BOOL, 'Whether the block is rendered per request'),
-                'rules' => new external_multiple_structure(new external_value(PARAM_ALPHANUMEXT, 'Rule')),
+                'rules' => new external_multiple_structure(
+                    new external_value(PARAM_ALPHANUMEXT, 'Rule'),
+                    'Rules of the accessibility check that apply',
+                ),
                 'schema' => new external_value(PARAM_RAW, 'JSON Schema of the properties'),
                 'labels' => new external_value(PARAM_RAW, 'JSON object with localised names of properties (prop:name) and values '
                     . '(value:value)'),
-                'richtext' => new external_multiple_structure(new external_value(PARAM_ALPHANUMEXT, 'Property with rich text')),
+                'richtext' => new external_multiple_structure(
+                    new external_value(PARAM_ALPHANUMEXT, 'Property with rich text'),
+                    'Properties that hold rich text',
+                ),
                 'provides' => new external_multiple_structure(new external_value(
                     PARAM_ALPHANUMEXT,
                     'Function the block provides for page checks, for example loginform (mandatory login block)'
-                )),
-            ])),
+                ), 'Functions the block provides for page checks'),
+            ]), 'Block types of the editor'),
         ]);
     }
 

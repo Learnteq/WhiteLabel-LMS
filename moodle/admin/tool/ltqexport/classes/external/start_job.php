@@ -102,6 +102,10 @@ class start_job extends external_api {
         if ($params['kind'] !== 'coursebackup') {
             throw new \invalid_parameter_exception('Unsupported kind of export.');
         }
+        // The key exists on instance level only: check it before the category is loaded (US-E17-011 AK4).
+        if (!compat::feature_enabled()) {
+            throw new \moodle_exception('featuredisabled', 'tool_ltqexport');
+        }
         $list = !empty($params['courseids']);
         $context = $list ? \context_system::instance() : self::category_context($params['categoryid']);
         self::validate_context($context);
@@ -113,9 +117,6 @@ class start_job extends external_api {
             if ($params['userdata']) {
                 require_capability(access::CAP_USERDATA, $context);
             }
-        }
-        if (!compat::feature_enabled()) {
-            throw new \moodle_exception('featuredisabled', 'tool_ltqexport');
         }
         $request = (object) [
             'scope' => $list ? access::SCOPE_LIST : access::SCOPE_CATEGORY,

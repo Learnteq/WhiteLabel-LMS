@@ -22,6 +22,7 @@ use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
 use local_ltqcontent\api\content;
+use local_ltqcontent\local\compat;
 
 /**
  * Web service local_ltqcontent_get_course_structure (EP-06, US-E28-003, US-E28-006).
@@ -63,6 +64,10 @@ class get_course_structure extends external_api {
             'page' => $page,
             'perpage' => $perpage,
         ]);
+        // The key exists on instance level only: check it before the record is loaded (US-E17-011 AK4).
+        if (!compat::feature_enabled(content::FEATURE)) {
+            throw new \moodle_exception('featuredisabled', 'local_ltqconsole');
+        }
         $context = \context_course::instance($params['courseid']);
         self::validate_context($context);
         return content::get_course_structure(

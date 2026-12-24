@@ -1,5 +1,15 @@
 # Änderungen tool_ltqpresets
 
+## 0.2.0 (2026-12-23, nicht veröffentlicht)
+
+- Einführungstour für das Dashboard (US-E01-005): vier übersetzte Schritte als Tour von `tool_usertours`, Feature-Schlüssel `tool_ltqpresets:onboardingtour` (Standard an) in der Steuerkonsole. Die Tour wird nach Installation oder Upgrade beim nächsten Cron-Lauf angelegt.
+
+## 0.1.1 (2026-12-22, Inkrement 33, nicht veröffentlicht)
+
+- Die Prüfregeln des Editors (`tiny_ltqa11yhint/rules`) stehen auf der Erlaubnisliste (OP-7.H02).
+- Preset `self-registration-consent` 1.1.0: `deleteunconfirmed` = 24 Stunden (US-E16-004 AK1), mit Warnung vor der Löschung wartender Konten.
+- Die Bestätigung auf der Kommandozeile und die Vorschau von Rückgängig nennen, was sich nicht zurückholen lässt.
+
 ## 0.1.0 (2026-12-03, Inkrement 5, Schritt 3a)
 
 - Preset-Format `ltq-preset` 1.0.0 mit JSON Schema (`schema/ltq-preset-1.0.0.schema.json`): Metadaten, Kern- und Plugin-Einstellungen aus einer Erlaubnisliste, Plugin-Schalter, Feature-Flags von `local_ltqconsole` (System, Kategorie und Kurs über `idnumber`), Einstellungen von `theme_ltq`, optionale Abhängigkeiten.

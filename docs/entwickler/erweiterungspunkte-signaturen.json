@@ -1,0 +1,644 @@
+{
+    "php:admin/tool/ltqmetrics/classes/hook/metrics_collection.php": [
+        "final class metrics_collection",
+        "public const MAX_SERIES = 200",
+        "public const MAX_LABELS = 5",
+        "public const MAX_LABEL_VALUE_LENGTH = 100",
+        "public const MAX_NAME_LENGTH = 100",
+        "public const DENIED_LABELS = [ 'address' , 'city' , 'course' , 'courseid' , 'coursename' , 'email' , 'firstname' , 'fullname' , 'id' , 'idnumber' , 'ip' , 'ipaddress' , 'lastname' , 'mail' , 'name' , 'password' , 'person' , 'phone' , 'session' , 'shortname' , 'token' , 'user' , 'userid' , 'username' , ]",
+        "public const DENIED_LABEL_PATTERN = '/(user|person|learner|student|teacher|pupil|participant|member|author|owner|' . 'mail|name|course|phone|session|token|password|address|account|login|cohort|group)|(^|_)(ip|id|uid|idnumber)($|_)/'",
+        "public function __construct ( public readonly int $now , public readonly string $component = '' , )",
+        "public function gauge ( string $name , string $help , int | float $value , array $labels = [ ] ) : bool",
+        "public function counter ( string $name , string $help , int | float $value , array $labels = [ ] ) : bool",
+        "public function get_families ( ) : array",
+        "public function get_rejected ( ) : array"
+    ],
+    "php:admin/tool/ltqpresets/classes/hook/offonly_registration.php": [
+        "final class offonly_registration",
+        "public function add_offonly ( string $componentorkey ) : void",
+        "public function get_entries ( ) : array"
+    ],
+    "php:blocks/ltqgrading/classes/hook/source_registration.php": [
+        "final class source_registration",
+        "public function set_component ( ? string $component ) : void",
+        "public function add_source ( source $source ) : bool",
+        "public function get_sources ( ) : array"
+    ],
+    "php:blocks/ltqgrading/classes/local/source/source.php": [
+        "abstract class source",
+        "public const UNIT_SUBMISSIONS = 'submissions'",
+        "public const UNIT_ATTEMPTS = 'attempts'",
+        "public const UNIT_PARTICIPANTS = 'participants'",
+        "abstract public function get_modname ( ) : string",
+        "abstract public function get_capability ( ) : string",
+        "abstract public function get_unit ( ) : string",
+        "abstract public function count_open ( array $cmids , array $restrictedcmids , int $userid ) : array",
+        "abstract public function get_grading_url ( \\cm_info $cm , bool $restricted , int $userid ) : \\moodle_url",
+        "public function set_component ( string $component ) : void",
+        "public function get_component ( ) : string",
+        "protected static function param_prefix ( ) : string",
+        "protected function cm_sql ( array $cmids ) : array",
+        "protected function enrolled_sql ( string $userfield , string $coursefield ) : array",
+        "protected function not_grader_sql ( string $userfield , string $coursefield ) : array",
+        "protected function group_sql ( string $userfield , string $coursefield , array $restrictedcmids , int $userid ) : array",
+        "protected function team_group_sql ( string $groupfield , string $coursefield , array $restrictedcmids , int $userid ) : array"
+    ],
+    "php:local/ltqa11y/classes/hook/known_limitations.php": [
+        "final class known_limitations",
+        "public function __construct ( string $lang )",
+        "public function get_lang ( ) : string",
+        "public function add_limitation ( string $component , string $title , string $description , string $reason = 'noncompliance' , string $alternative = '' , ) : bool",
+        "public function get_limitations ( ) : array"
+    ],
+    "php:local/ltqaudit/classes/hook/report_sources.php": [
+        "final class report_sources",
+        "public function set_component ( string $component ) : void",
+        "public function add ( \\lang_string $title , string $report , string $capability = '' , ? string $feature = null ) : bool",
+        "public function get_sources ( ) : array"
+    ],
+    "php:local/ltqbuilder/classes/block/base.php": [
+        "abstract class base",
+        "public const CATEGORIES = [ 'head' , 'content' , 'media' , 'structure' , 'data' , 'action' , 'system' ]",
+        "abstract public function get_name ( ) : string",
+        "abstract public function get_version ( ) : int",
+        "abstract public function get_category ( ) : string",
+        "abstract public function get_props_schema ( ) : array",
+        "abstract public function export_for_template ( \\stdClass $props , render_context $context ) : array",
+        "public function get_component ( ) : string",
+        "public function get_title ( ) : string",
+        "public function get_description ( ) : string",
+        "public function get_icon ( ) : string",
+        "public function get_template ( ) : string",
+        "public function get_amd_module ( ) : ? string",
+        "public function get_richtext_fields ( ) : array",
+        "public function is_dynamic ( ) : bool",
+        "public function is_heavy ( ) : bool",
+        "public function provides ( ) : array",
+        "public function get_rules ( ) : array",
+        "public function migrate ( int $from , \\stdClass $props ) : \\stdClass",
+        "public function validate ( \\stdClass $props ) : array",
+        "public function sanitise ( \\stdClass $props , \\context $context ) : \\stdClass",
+        "public function get_headings ( \\stdClass $props , int $headingstart ) : array",
+        "public function get_images ( \\stdClass $props ) : array",
+        "public function get_files ( \\stdClass $props ) : array",
+        "public function get_links ( \\stdClass $props ) : array",
+        "public function get_media ( \\stdClass $props ) : array",
+        "public function get_motion ( \\stdClass $props ) : array",
+        "public function get_text_on_image ( \\stdClass $props ) : array",
+        "public function get_colour_pairs ( \\stdClass $props , string $background ) : array",
+        "protected function get_text ( string $identifier ) : ? string",
+        "protected static function image_schema ( ) : array",
+        "protected static function file_properties ( string $mediatype ) : array",
+        "protected static function heading_properties ( ) : array",
+        "protected static function heading_levels ( \\stdClass $props ) : array",
+        "protected static function has_heading ( \\stdClass $props ) : bool",
+        "protected static function block_heading ( \\stdClass $props ) : array",
+        "protected static function export_file ( ? \\stdClass $reference , render_context $context ) : ? array",
+        "protected static function url_schema ( ) : array",
+        "protected static function export_image ( ? \\stdClass $image , render_context $context , bool $lazy = true ) : ? array",
+        "protected static function export_url ( string $url ) : string"
+    ],
+    "php:local/ltqbuilder/classes/external/base.php": [
+        "abstract class base extends external_api",
+        "protected static function require_page ( int $pageid , string $capability ) : page feature :: require_enabled ( \\context_system :: instance ( ) ) ; $page = page_manager :: get_page ( $pageid ) ; $context = $page -> get_context ( ) ; self :: validate_context ( $context ) ; require_capability ( $capability , $context ) ; feature :: require_enabled ( $context ) ; return $page ;",
+        "protected static function check_structure ( ) : external_single_structure return new external_single_structure ( [ 'errors' => new external_value ( PARAM_INT , 'Number of errors' ) , 'warnings' => new external_value ( PARAM_INT , 'Number of warnings' ) , 'passed' => new external_multiple_structure ( new external_value ( PARAM_ALPHANUMEXT , 'Rule without findings' ) , 'Rules the page passes' , ) , 'findings' => new external_multiple_structure ( new external_single_structure ( [ 'rule' => new external_value ( PARAM_ALPHANUMEXT , 'Rule R01 to R11 or UNAVAILABLE' ) , 'severity' => new external_value ( PARAM_ALPHA , 'error or warning' ) , 'message' => new external_value ( PARAM_TEXT , 'Localised message' ) , 'blockid' => new external_value ( PARAM_RAW , 'Block id, empty for the page' ) , 'blocktype' => new external_value ( PARAM_ALPHANUMEXT , 'Block type' ) , 'section' => new external_value ( PARAM_INT , 'Section number from 1, 0 for the page' ) , 'position' => new external_value ( PARAM_INT , 'Block position on the page from 1' ) , 'pointer' => new external_value ( PARAM_RAW , 'JSON pointer of the field' ) , ] ) , 'Findings of the check' ) , ] , 'Result of the accessibility check' ) ;",
+        "protected static function export_check ( result $result ) : array $findings = [ ] ; foreach ( $result -> get_findings ( ) as $finding ) { $findings [ ] = [ 'rule' => $finding [ 'rule' ] , 'severity' => $finding [ 'severity' ] , 'message' => result :: message ( $finding ) , 'blockid' => $finding [ 'blockid' ] , 'blocktype' => $finding [ 'blocktype' ] , 'section' => $finding [ 'section' ] , 'position' => $finding [ 'position' ] , 'pointer' => $finding [ 'pointer' ] , ] ; } return [ 'errors' => $result -> count_errors ( ) , 'warnings' => $result -> count_warnings ( ) , 'passed' => $result -> get_passed_rules ( ) , 'findings' => $findings , ] ;",
+        "protected static function revision_structure ( ) : external_single_structure return new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Revision id' ) , 'status' => new external_value ( PARAM_ALPHA , 'draft, published, archived or scheduled' ) , 'schemaversion' => new external_value ( PARAM_RAW , 'Schema version' ) , 'checksum' => new external_value ( PARAM_ALPHANUM , 'SHA-256 of the document' ) , 'userid' => new external_value ( PARAM_INT , 'Author, 0 for system revisions' ) , 'timecreated' => new external_value ( PARAM_INT , 'Time of creation' ) , ] , 'Revision of the page' ) ;",
+        "protected static function export_revision ( revision $revision ) : array return [ 'id' => (int) $revision -> get ( 'id' ) , 'status' => $revision -> get ( 'status' ) , 'schemaversion' => $revision -> get ( 'schemaversion' ) , 'checksum' => $revision -> get ( 'checksum' ) , 'userid' => (int) $revision -> get ( 'userid' ) , 'timecreated' => (int) $revision -> get ( 'timecreated' ) , ] ;"
+    ],
+    "php:local/ltqbuilder/classes/hook/block_registration.php": [
+        "final class block_registration",
+        "public const NAME_PATTERN = '/^[a-z][a-z0-9_]*$/'",
+        "public function set_component ( ? string $component ) : void",
+        "public function add_block_type ( base $type ) : bool",
+        "public function get_block_types ( ) : array"
+    ],
+    "php:local/ltqcompliance/classes/api.php": [
+        "final class api",
+        "public static function get_validity ( int $userid , int $courseid ) : ? array",
+        "public const TEAM_STATUSES = [ assignment :: ASSIGNED , assignment :: INPROGRESS , assignment :: COMPLETED , assignment :: OVERDUE ]",
+        "public static function get_team_assignments ( array $userids , int $now ) : array"
+    ],
+    "php:local/ltqcompliance/classes/external/structures.php": [
+        "final class structures",
+        "public static function condition ( bool $input ) : external_single_structure $optional = $input ? VALUE_DEFAULT : VALUE_REQUIRED ; return new external_single_structure ( [ 'groupno' => new external_value ( PARAM_INT , 'Condition group, conditions of a group are combined with AND' , $optional , 1 ) , 'source' => new external_value ( PARAM_ALPHA , 'profile, cohort or role' ) , 'field' => new external_value ( PARAM_ALPHANUMEXT , 'Field of the account or profile_field_ plus short name' , $optional , '' ) , 'operator' => new external_value ( PARAM_ALPHA , 'eq, neq, in or contains' , $optional , 'eq' ) , 'value' => new external_value ( PARAM_TEXT , 'Compared value; for in a comma separated list' , $optional , '' ) , 'cohortid' => new external_value ( PARAM_INT , 'Cohort for the source cohort' , $optional , 0 ) , 'roleid' => new external_value ( PARAM_INT , 'Role in the system context for the source role' , $optional , 0 ) , ] ) ;",
+        "public static function rule_fields ( bool $input ) : array $optional = $input ? VALUE_DEFAULT : VALUE_REQUIRED ; return [ 'idnumber' => new external_value ( PARAM_RAW_TRIMMED , 'ID number for presets and export' , $optional , '' ) , 'name' => new external_value ( PARAM_TEXT , 'Name' ) , 'description' => new external_value ( PARAM_TEXT , 'Description' , $optional , '' ) , 'courseid' => new external_value ( PARAM_INT , 'Course of the mandatory training' ) , 'enabled' => new external_value ( PARAM_BOOL , 'Whether the rule assigns' , $optional , false ) , 'priority' => new external_value ( PARAM_INT , 'Order, lower first' , $optional , 0 ) , 'matchmode' => new external_value ( PARAM_ALPHA , 'all or any condition group' , $optional , 'all' ) , 'duemode' => new external_value ( PARAM_ALPHA , 'afterassign, afterhire or fixed' , $optional , 'afterassign' ) , 'dueoffsetdays' => new external_value ( PARAM_INT , 'Days after the assignment or hire date' , $optional , 30 ) , 'duedate' => new external_value ( PARAM_INT , 'Fixed deadline as Unix time' , $optional , 0 ) , 'hirefield' => new external_value ( PARAM_ALPHANUMEXT , 'Short name of the profile field with the hire date' , $optional , '' ) , 'recurmonths' => new external_value ( PARAM_INT , 'Validity in months, 0 for no cycle' , $optional , 0 ) , 'recurbase' => new external_value ( PARAM_ALPHA , 'completion or duedate' , $optional , 'completion' ) , 'recurwindowdays' => new external_value ( PARAM_INT , 'Days before the expiry from which the renewal starts' , $optional , 0 ) , 'reminderdays' => new external_value ( PARAM_SEQUENCE , 'Days before the deadline, for example 14,7,1' , $optional , '' ) , 'escalation1days' => new external_value ( PARAM_INT , 'Days after the deadline for the line manager, 0 for none' , $optional , 0 ) , 'escalation2days' => new external_value ( PARAM_INT , 'Days after the deadline for the configured role, 0 for none' , $optional , 0 ) , ] ;",
+        "public static function rule ( ) : external_single_structure return new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Rule' ) , 'uuid' => new external_value ( PARAM_ALPHANUMEXT , 'Stable identifier' ) , ] + self :: rule_fields ( false ) + [ 'timemodified' => new external_value ( PARAM_INT , 'Time of the last change' ) , 'conditions' => new external_multiple_structure ( self :: condition ( false ) , 'Conditions' ) , ] ) ;",
+        "public static function rule_data ( array $params ) : \\stdClass $data = (object) $params ; $data -> conditions = array_map ( fn ( $cond ) => (object) $cond , $params [ 'conditions' ] ?? [ ] ) ; return $data ;"
+    ],
+    "php:local/ltqconsole/classes/api/features.php": [
+        "final class features",
+        "public static function enabled ( string $feature , ? \\context $context = null ) : bool",
+        "public static function get_declarations ( ) : array",
+        "public static function get_declaration ( string $feature ) : ? declaration",
+        "public static function is_declared ( string $feature ) : bool",
+        "public static function set_state ( string $feature , \\context $context , ? bool $state , string $reason = '' ) : bool",
+        "public static function get_own_state ( string $feature , \\context $context ) : ? bool",
+        "public static function get_inherited_state ( string $feature , \\context $context ) : bool",
+        "public static function has_valid_approval ( string $feature , \\context $context ) : bool",
+        "public static function is_package_allowed ( string $feature ) : bool",
+        "public static function record_approval ( string $feature , \\context $context , string $legalbasis , string $responsible , string $documentref = '' , int $approvedat = 0 , array $scope = [ ] , ) : approval",
+        "public static function revoke_approval ( int $approvalid ) : approval",
+        "public static function get_approvals ( ? string $feature = null ) : array",
+        "public static function get_deviations ( ) : array",
+        "public static function count_data ( string $feature , \\context $context ) : ? int",
+        "public static function invalidate ( string $feature ) : void",
+        "public static function reset_caches ( ) : void"
+    ],
+    "php:local/ltqconsole/classes/event/documented.php": [
+        "interface documented",
+        "public static function get_other_schema ( ) : array",
+        "public static function get_catalog_info ( ) : array"
+    ],
+    "php:local/ltqconsole/classes/hook/feature_registration.php": [
+        "final class feature_registration",
+        "public function set_component ( ? string $component ) : void",
+        "public function add_feature ( string $key , bool $default = false , array $levels = [ CONTEXT_SYSTEM ] , array $dependencies = [ ] , string $title = '' , string $description = '' , bool $requiresapproval = false , ? callable $datacounter = null , ) : bool",
+        "public function get_declarations ( ) : array"
+    ],
+    "php:local/ltqcontent/classes/api/content.php": [
+        "final class content",
+        "public const FEATURE = 'local_ltqcontent:contentapi'",
+        "public const PERPAGE_DEFAULT = 50",
+        "public const PERPAGE_MAX = 500",
+        "public const MAXTEXT_DEFAULT = 20000",
+        "public const MAXTEXT_MIN = 1000",
+        "public const MAXTEXT_MAX = 100000",
+        "public const RESPONSE_TEXT_BUDGET = 2000000",
+        "public const CONTENT_MODULES = [ 'page' ]",
+        "public static function get_course_structure ( int $courseid , int $page = 0 , int $perpage = self :: PERPAGE_DEFAULT , string $component = '' , string $function = '' ) : array",
+        "public static function get_content_text ( int $courseid , array $cmids = [ ] , int $page = 0 , int $perpage = self :: PERPAGE_DEFAULT , string $component = '' , string $function = '' ) : array",
+        "public static function course_competencies ( int $courseid ) : array",
+        "public static function module_competencies ( array $cmids ) : array",
+        "public static function plain_text ( string $text , int $format , \\context $context ) : string",
+        "public static function max_text_length ( ) : int"
+    ],
+    "php:local/ltqcontent/classes/api/fieldprofile.php": [
+        "final class fieldprofile",
+        "public const TABLE = 'local_ltqcontent_profile'",
+        "public const MAP_TABLE = 'local_ltqcontent_profmap'",
+        "public const SUBJECT_SERVICE = 'service'",
+        "public const SUBJECT_USER = 'user'",
+        "public const SUBJECT_COMPONENT = 'component'",
+        "public const DEFAULT_CONTENT = 'contentonly'",
+        "public const DEFAULT_STRUCTURE = 'structureonly'",
+        "public const STRUCTURAL = [ 'id' , 'section' , 'number' , 'parent' ]",
+        "public const FIELDS = [ 'title' , 'type' , 'visible' , 'url' , 'summary' , 'text' , 'objective' , 'level' , 'duration' , 'lang' , 'license' , 'provenance' , 'provenancemethod' , 'reviewerrole' , 'timereviewed' , 'competencies' , 'timemodified' ]",
+        "public const STRUCTURE_FIELDS = [ 'title' , 'type' , 'visible' ]",
+        "public const EMPTY_PROFILE = ''",
+        "public const SHORTNAME_PATTERN = '/^[a-z][a-z0-9_]{1,99}$/'",
+        "public static function install_defaults ( ) : void",
+        "public static function field_name ( string $field ) : string",
+        "public static function get_fields ( \\stdClass $profile ) : array",
+        "public static function get_all ( ) : array",
+        "public static function get ( int $id ) : ? \\stdClass",
+        "public static function get_by_shortname ( string $shortname ) : ? \\stdClass",
+        "public static function get_default ( ) : \\stdClass",
+        "public static function get_empty ( ) : \\stdClass",
+        "public static function resolve ( int $userid = 0 , int $serviceid = 0 , string $component = '' , ? \\stdClass $fallback = null ) : \\stdClass",
+        "public static function for_request ( ) : \\stdClass",
+        "public static function for_component ( string $component ) : \\stdClass",
+        "public static function apply ( $profile , array $data ) : array",
+        "public static function allows ( \\stdClass $profile , string $field ) : bool",
+        "public static function get_assignments ( int $profileid ) : array",
+        "public static function validate ( array $data ) : array",
+        "public static function save ( array $data ) : \\stdClass",
+        "public static function delete ( int $id ) : void",
+        "public static function example ( $profile ) : array",
+        "public static function remove_service ( int $serviceid ) : void",
+        "public static function remove_user ( int $userid ) : void"
+    ],
+    "php:local/ltqcontent/classes/api/metadata.php": [
+        "final class metadata",
+        "public const TABLE = 'local_ltqcontent_meta'",
+        "public const COMPONENT = 'core_course'",
+        "public const ITEM_COURSE = 'course'",
+        "public const ITEM_MODULE = 'module'",
+        "public const FIELDS = [ 'objective' , 'level' , 'durationmin' , 'lang' , 'license' , 'provenance' , 'provenancemethod' , 'reviewerrole' , 'timereviewed' ]",
+        "public const LEVELS = [ 'introductory' , 'intermediate' , 'advanced' ]",
+        "public const MAX_OBJECTIVE = 2000",
+        "public const MAX_METHOD = 255",
+        "public const MAX_DURATION = 99999",
+        "public static function item_for_context ( \\context $context ) : array",
+        "public static function is_supported_context ( \\context $context ) : bool",
+        "public static function get ( \\context $context ) : ? \\stdClass",
+        "public static function get_for_cms ( array $cmids ) : array",
+        "public static function normalise ( $data ) : array",
+        "public static function from_backup ( $data ) : array",
+        "public static function validate ( array $data , ? \\stdClass $stored = null ) : array",
+        "public static function set ( \\context $context , $data , ? int $userid = null ) : ? \\stdClass",
+        "public static function set_provenance ( \\context $context , string $value , string $method = '' , string $reviewerrole = '' , int $timereviewed = 0 , ? int $userid = null ) : ? \\stdClass",
+        "public static function delete ( \\context $context ) : void",
+        "public static function delete_for_cm ( int $cmid ) : void",
+        "public static function delete_for_course ( int $courseid ) : void",
+        "public static function export ( ? \\stdClass $record ) : array",
+        "public static function level_options ( ) : array",
+        "public static function language_options ( ) : array",
+        "public static function license_options ( ) : array",
+        "public static function role_options ( ) : array",
+        "public static function role_name ( string $shortname ) : string"
+    ],
+    "php:local/ltqcontent/classes/api/provenance.php": [
+        "final class provenance",
+        "public const MANUAL = 'manual'",
+        "public const IMPORTED = 'imported'",
+        "public const TEMPLATE = 'template'",
+        "public const MACHINE = 'machine'",
+        "public const MACHINE_EDITED = 'machine_edited'",
+        "public static function values ( ) : array",
+        "public static function reset ( ) : void",
+        "public static function is_registered ( string $value ) : bool",
+        "public static function get ( string $value ) : ? array",
+        "public static function title ( string $value ) : string",
+        "public static function options ( ) : array",
+        "public static function requires_review ( string $value ) : bool",
+        "public static function is_displayed ( string $value ) : bool"
+    ],
+    "php:local/ltqcontent/classes/external/structures.php": [
+        "final class structures",
+        "public const PLAIN_TEXT = 'Plain text, not HTML; it may contain < and > and must be escaped for HTML output. '",
+        "public static function metadata_fields ( ) : array return [ 'objective' => new external_value ( PARAM_TEXT , 'Learning objectives, one per line' , VALUE_OPTIONAL ) , 'level' => new external_value ( PARAM_ALPHANUMEXT , 'Level: introductory, intermediate, advanced or empty' , VALUE_OPTIONAL ) , 'duration' => new external_value ( PARAM_INT , 'Typical learning time in minutes, 0 if not set' , VALUE_OPTIONAL ) , 'lang' => new external_value ( PARAM_ALPHANUMEXT , 'Language code of the content, empty if not set' , VALUE_OPTIONAL ) , 'license' => new external_value ( PARAM_TEXT , 'Short name of the licence, empty if not set' , VALUE_OPTIONAL ) , 'provenance' => new external_value ( PARAM_ALPHANUMEXT , 'Origin of the content, empty if not set' , VALUE_OPTIONAL ) , 'provenancemethod' => new external_value ( PARAM_TEXT , 'Method of creation as free text' , VALUE_OPTIONAL ) , 'reviewerrole' => new external_value ( PARAM_ALPHANUMEXT , 'Short name of the reviewing role' , VALUE_OPTIONAL ) , 'timereviewed' => new external_value ( PARAM_INT , 'Date of the review, 0 if none' , VALUE_OPTIONAL ) , 'timemodified' => new external_value ( PARAM_INT , 'Last change of the metadata, 0 if none' , VALUE_OPTIONAL ) , ] ;",
+        "public static function competencies ( ) : external_multiple_structure return new external_multiple_structure ( new external_single_structure ( [ 'idnumber' => new external_value ( PARAM_RAW , 'Id number of the competency' ) , 'framework' => new external_value ( PARAM_RAW , 'Short name of the competency framework' ) , ] ) , 'Competency identifiers, empty list if none' , VALUE_OPTIONAL ) ;",
+        "public static function course ( ) : external_single_structure return new external_single_structure ( array_merge ( [ 'id' => new external_value ( PARAM_INT , 'Course id' ) , 'title' => new external_value ( PARAM_TEXT , 'Full name' , VALUE_OPTIONAL ) , 'visible' => new external_value ( PARAM_BOOL , 'Whether the course is visible' , VALUE_OPTIONAL ) , 'url' => new external_value ( PARAM_URL , 'Address of the course page' , VALUE_OPTIONAL ) , 'summary' => new external_value ( PARAM_RAW , self :: PLAIN_TEXT . 'Summary as plain text' , VALUE_OPTIONAL ) , 'summarytruncated' => new external_value ( PARAM_BOOL , 'Whether the summary was shortened to the highest length' , VALUE_OPTIONAL ) , 'competencies' => self :: competencies ( ) , ] , self :: metadata_fields ( ) ) , 'Course with its metadata' ) ;",
+        "public static function section ( ) : external_single_structure return new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Section id' ) , 'number' => new external_value ( PARAM_INT , 'Section number' ) , 'parent' => new external_value ( PARAM_INT , 'Id of the parent section of a subsection, 0 for a section of the course' , VALUE_OPTIONAL ) , 'title' => new external_value ( PARAM_TEXT , 'Name of the section' , VALUE_OPTIONAL ) , 'visible' => new external_value ( PARAM_BOOL , 'Whether the section is visible' , VALUE_OPTIONAL ) , 'summary' => new external_value ( PARAM_RAW , self :: PLAIN_TEXT . 'Summary as plain text' , VALUE_OPTIONAL ) , 'summarytruncated' => new external_value ( PARAM_BOOL , 'Whether the summary was shortened to the highest length' , VALUE_OPTIONAL ) , ] ) ;",
+        "public static function activity ( ) : external_single_structure return new external_single_structure ( array_merge ( [ 'id' => new external_value ( PARAM_INT , 'Course module id' ) , 'section' => new external_value ( PARAM_INT , 'Section id' ) , 'title' => new external_value ( PARAM_TEXT , 'Name of the activity' , VALUE_OPTIONAL ) , 'type' => new external_value ( PARAM_PLUGIN , 'Module name, for example page' , VALUE_OPTIONAL ) , 'visible' => new external_value ( PARAM_BOOL , 'Whether the activity is visible' , VALUE_OPTIONAL ) , 'url' => new external_value ( PARAM_URL , 'Address of the activity, empty if it has no page' , VALUE_OPTIONAL ) , 'competencies' => self :: competencies ( ) , ] , self :: metadata_fields ( ) ) ) ;",
+        "public static function metadata ( ) : external_single_structure return new external_single_structure ( array_merge ( [ 'contextid' => new external_value ( PARAM_INT , 'Context of the course or the activity' ) , 'itemtype' => new external_value ( PARAM_ALPHA , 'course or module' ) , 'itemid' => new external_value ( PARAM_INT , 'Course id or course module id' ) , 'competencies' => self :: competencies ( ) , ] , self :: metadata_fields ( ) ) ) ;",
+        "public static function export_metadata ( \\context $context , \\stdClass $profile ) : array [ $itemtype , $itemid ] = \\local_ltqcontent\\api\\metadata :: item_for_context ( $context ) ; $competencies = $itemtype === \\local_ltqcontent\\api\\metadata :: ITEM_COURSE ? \\local_ltqcontent\\api\\content :: course_competencies ( $itemid ) : ( \\local_ltqcontent\\api\\content :: module_competencies ( [ $itemid ] ) [ $itemid ] ?? [ ] ) ; $data = array_merge ( \\local_ltqcontent\\api\\metadata :: export ( \\local_ltqcontent\\api\\metadata :: get ( $context ) ) , [ 'competencies' => $competencies ] ) ; return [ 'contextid' => (int) $context -> id , 'itemtype' => $itemtype , 'itemid' => $itemid ] + \\local_ltqcontent\\api\\fieldprofile :: apply ( $profile , $data ) ;"
+    ],
+    "php:local/ltqcontent/classes/hook/provenance_values.php": [
+        "final class provenance_values",
+        "public const VALUE_PATTERN = '/^[a-z][a-z0-9_]{1,49}$/'",
+        "public function set_component ( ? string $component ) : void",
+        "public function add_value ( string $value , string $title , bool $displayed = false , bool $requiresreview = false ) : bool",
+        "public function get_values ( ) : array"
+    ],
+    "php:local/ltqteamview/classes/api/relations.php": [
+        "final class relations",
+        "public const COMPONENT = 'local_ltqteamview'",
+        "public const ROLE_SHORTNAME = 'ltqlinemanager'",
+        "public const MATCH_COLUMNS = [ 'username' , 'idnumber' , 'email' ]",
+        "public static function install_role ( ) : int",
+        "public static function role_id ( ) : int",
+        "public static function field ( ) : string",
+        "public static function match_column ( ) : string",
+        "public static function revoke_manual ( ) : bool",
+        "public static function user_field_locked ( string $field ) : bool",
+        "public static function profile_field_locked ( string $shortname ) : bool",
+        "public static function match_column_safe ( string $column ) : bool",
+        "public static function source_problem ( ) : string",
+        "public static function source_safe ( ) : bool",
+        "public static function managers_of ( int $userid ) : array",
+        "public static function members_of ( int $managerid ) : array",
+        "public static function is_member ( int $managerid , int $userid ) : bool",
+        "public static function can_view_member ( int $managerid , int $userid ) : bool",
+        "public static function visible_members_of ( int $managerid ) : array",
+        "public static function visible_managers_of ( int $userid ) : array",
+        "public static function profile_value ( int $userid ) : string",
+        "public static function resolve ( string $value , int $userid , bool $ignoreretired = false ) : int",
+        "public static function retired_values ( ) : array",
+        "public static function retire_account ( array $values , int $time ) : bool",
+        "public static function release_value ( string $value ) : void",
+        "public static function derive ( int $userid ) : array",
+        "public static function targets ( ) : array",
+        "public static function derive_all ( int $timelimit = 0 , ? callable $progress = null ) : array",
+        "public static function remove_derived ( ) : int",
+        "public static function revoke_manager ( int $managerid , ? bool $includemanual = null ) : int",
+        "public static function revoke_suspended ( ) : int",
+        "public static function count_assignments ( bool $derived ) : int"
+    ],
+    "php:theme/ltq/classes/hook/region_extend.php": [
+        "final class region_extend",
+        "public const COURSE_AFTER_SECTIONS = 'course_after_sections'",
+        "public const REGIONS = [ self :: COURSE_AFTER_SECTIONS ]",
+        "public function __construct ( public readonly string $region , public readonly \\context $context , public readonly string $pagetype , )",
+        "public function add ( string $component , int $priority , callable $factory ) : void",
+        "public function get_contributions ( ) : array"
+    ],
+    "php:theme/ltq/classes/hook/slot_content.php": [
+        "final class slot_content",
+        "public const FRONTPAGE = 'frontpage'",
+        "public const LOGIN = 'login'",
+        "public const CORE_MARKER = '<!--ltq-slot:core-->'",
+        "public const SLOTS = [ self :: FRONTPAGE , self :: LOGIN ]",
+        "public function __construct ( public readonly string $slot , public readonly \\moodle_page $page , )",
+        "public function add_content ( string $html , string $component , int $priority = 100 ) : void",
+        "public function has_content ( ) : bool",
+        "public function get_components ( ) : array",
+        "public function get_content ( ) : string"
+    ],
+    "service:ltq_integration": [
+        "{\"functions\":[\"local_ltqcontent_get_course_structure\",\"local_ltqcontent_get_content_text\",\"local_ltqcontent_get_metadata\",\"local_ltqcontent_set_metadata\"],\"shortname\":\"ltq_integration\",\"restrictedusers\":1,\"enabled\":0,\"downloadfiles\":0,\"uploadfiles\":0}"
+    ],
+    "ws:block_ltqgrading_get_items": [
+        "definition {\"ajax\":true,\"capabilities\":\"\",\"classname\":\"block_ltqgrading\\\\external\\\\get_items\",\"loginrequired\":true,\"readonlysession\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'page' => new external_value ( PARAM_INT , 'Page, starting at 0' , VALUE_DEFAULT , 0 ) , 'perpage' => new external_value ( PARAM_INT , 'Entries per page, 1 to ' . self :: MAX_PERPAGE , VALUE_DEFAULT , self :: PERPAGE_DEFAULT ) , ] ) ; }",
+        "public static function execute ( int $page = 0 , int $perpage = self :: PERPAGE_DEFAULT ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'state' => new external_value ( PARAM_ALPHA , 'items, empty or notgrader (no grading capability in any course)' ) , 'total' => new external_value ( PARAM_INT , 'Number of all open submissions, attempts and participants' ) , 'activities' => new external_value ( PARAM_INT , 'Number of all activities with open grading' ) , 'items' => new external_multiple_structure ( new external_single_structure ( [ 'cmid' => new external_value ( PARAM_INT , 'Course module id' ) , 'courseid' => new external_value ( PARAM_INT , 'Course id' ) , 'coursename' => new external_value ( PARAM_TEXT , 'Course name as plain text' ) , 'name' => new external_value ( PARAM_TEXT , 'Name of the activity as plain text' ) , 'modname' => new external_value ( PARAM_PLUGIN , 'Module name' ) , 'unit' => new external_value ( PARAM_ALPHA , 'Unit of the count: submissions, attempts or participants' ) , 'count' => new external_value ( PARAM_INT , 'Number of open submissions, attempts or participants' ) , 'oldest' => new external_value ( PARAM_INT , 'Time of the oldest open submission (Unix time, UTC)' ) , 'timedue' => new external_value ( PARAM_INT , 'Deadline of the activity (Unix time, UTC), 0 for none' ) , 'visible' => new external_value ( PARAM_BOOL , 'Whether the activity is visible to participants' ) , 'url' => new external_value ( PARAM_URL , 'Link that opens the grading view of the first open submission' ) , ] ) , 'Entries of the grading queue' ) , ] ) ; }"
+    ],
+    "ws:block_ltqnext_get_items": [
+        "definition {\"ajax\":true,\"capabilities\":\"\",\"classname\":\"block_ltqnext\\\\external\\\\get_items\",\"loginrequired\":true,\"readonlysession\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'courseid' => new external_value ( PARAM_INT , 'Course id for the entries of a course page, 0 for the dashboard' , VALUE_DEFAULT , 0 ) , 'page' => new external_value ( PARAM_INT , 'Page, starting at 0' , VALUE_DEFAULT , 0 ) , 'perpage' => new external_value ( PARAM_INT , 'Entries per page, 1 to ' . self :: MAX_PERPAGE , VALUE_DEFAULT , self :: PERPAGE_DEFAULT ) , ] ) ; }",
+        "public static function execute ( int $courseid = 0 , int $page = 0 , int $perpage = self :: PERPAGE_DEFAULT ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'mode' => new external_value ( PARAM_ALPHA , 'dashboard or course' ) , 'state' => new external_value ( PARAM_ALPHA , 'items, alldone, nocourses, nolearning or empty' ) , 'total' => new external_value ( PARAM_INT , 'Number of all entries' ) , 'items' => new external_multiple_structure ( new external_single_structure ( [ 'cmid' => new external_value ( PARAM_INT , 'Course module id' ) , 'courseid' => new external_value ( PARAM_INT , 'Course id' ) , 'name' => new external_value ( PARAM_TEXT , 'Name of the activity as plain text' ) , 'modname' => new external_value ( PARAM_PLUGIN , 'Module name' ) , 'url' => new external_value ( PARAM_URL , 'Link to the activity' ) , 'timedue' => new external_value ( PARAM_INT , 'Deadline (Unix time, UTC), 0 for none' ) , 'overdue' => new external_value ( PARAM_BOOL , 'Whether the deadline has passed' ) , 'actionname' => new external_value ( PARAM_TEXT , 'Next step from the calendar, empty for none' ) , 'source' => new external_value ( PARAM_ALPHA , 'deadline, continue, start or next' ) , ] ) , 'Next activities of the user' ) , 'courses' => new external_multiple_structure ( new external_single_structure ( [ 'courseid' => new external_value ( PARAM_INT , 'Course id' ) , 'fullname' => new external_value ( PARAM_TEXT , 'Course name as plain text' ) , 'shortname' => new external_value ( PARAM_TEXT , 'Short name as plain text' ) , 'tracking' => new external_value ( PARAM_BOOL , 'Whether activity completion applies' ) , 'percent' => new external_value ( PARAM_INT , 'Completed activities in percent, 0 without completion' ) , 'completed' => new external_value ( PARAM_INT , 'Completed activities' ) , 'total' => new external_value ( PARAM_INT , 'Activities with completion' ) , ] ) , 'Courses with their progress' ) , 'nextdue' => new external_value ( PARAM_INT , 'Course module of the next deadline of the course, 0 for none' ) , 'nextduetime' => new external_value ( PARAM_INT , 'Time of the next deadline of the course, 0 for none' ) , ] ) ; }"
+    ],
+    "ws:local_ltqa11y_submit_report": [
+        "definition {\"ajax\":true,\"classname\":\"local_ltqa11y\\\\external\\\\submit_report\",\"loginrequired\":false,\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'token' => new external_value ( PARAM_RAW_TRIMMED , 'Form token of the report page' ) , 'description' => new external_value ( PARAM_TEXT , 'Description of the barrier' ) , 'page' => new external_value ( PARAM_RAW_TRIMMED , 'Address of the concerned page of this site' , VALUE_DEFAULT , '' ) , 'pagetype' => new external_value ( PARAM_ALPHANUMEXT , 'Page type of the concerned page' , VALUE_DEFAULT , '' ) , 'contactname' => new external_value ( PARAM_TEXT , 'Optional name' , VALUE_DEFAULT , '' ) , 'contactemail' => new external_value ( PARAM_RAW_TRIMMED , 'Optional e-mail address' , VALUE_DEFAULT , '' ) , 'consent' => new external_value ( PARAM_BOOL , 'Consent to the storage of the contact details' , VALUE_DEFAULT , false ) , 'anonymous' => new external_value ( PARAM_BOOL , 'Report without the account' , VALUE_DEFAULT , false ) , 'website' => new external_value ( PARAM_RAW , 'Honeypot, must be empty' , VALUE_DEFAULT , '' ) , 'answer' => new external_value ( PARAM_RAW_TRIMMED , 'Answer of the arithmetic task' , VALUE_DEFAULT , '' ) , ] ) ; }",
+        "public static function execute ( string $token , string $description , string $page = '' , string $pagetype = '' , string $contactname = '' , string $contactemail = '' , bool $consent = false , bool $anonymous = false , string $website = '' , string $answer = '' ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'reference' => new external_value ( PARAM_ALPHANUMEXT , 'Reference number of the report' ) , ] ) ; }"
+    ],
+    "ws:local_ltqa11y_update_report": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqa11y:managereports\",\"classname\":\"local_ltqa11y\\\\external\\\\update_report\",\"loginrequired\":true,\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'id' => new external_value ( PARAM_INT , 'Report' ) , 'status' => new external_value ( PARAM_ALPHA , 'new, inprogress, resolved or rejected' ) , 'resolution' => new external_value ( PARAM_TEXT , 'Answer to the reporting person' , VALUE_DEFAULT , '' ) , 'notify' => new external_value ( PARAM_BOOL , 'Send status and answer to the reporting person' , VALUE_DEFAULT , false ) , ] ) ; }",
+        "public static function execute ( int $id , string $status , string $resolution = '' , bool $notify = false ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'reference' => new external_value ( PARAM_ALPHANUMEXT , 'Reference number' ) , 'status' => new external_value ( PARAM_ALPHA , 'Status of the report' ) , 'timeresolved' => new external_value ( PARAM_INT , 'Time of the completion, 0 while open' ) , ] ) ; }"
+    ],
+    "ws:local_ltqassessment_apply_gradescheme": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqassessment:managegradescheme, moodle/grade:manage\",\"classname\":\"local_ltqassessment\\\\external\\\\apply_gradescheme\",\"loginrequired\":true,\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'courseid' => new external_value ( PARAM_INT , 'Course id' ) , 'type' => new external_value ( PARAM_ALPHA , 'Type of the scheme: natural, weighted or passfail' ) , 'letters' => new external_value ( PARAM_ALPHANUM , 'Grade letters: keep, inherit, university, ihk, points15 or ' . 'passfail' , VALUE_DEFAULT , letters :: KEEP ) , 'passpercent' => new external_value ( PARAM_FLOAT , 'Pass mark in percent' , VALUE_DEFAULT , 50 ) , 'categories' => new external_multiple_structure ( new external_single_structure ( [ 'name' => new external_value ( PARAM_TEXT , 'Name of the category' ) , 'weight' => new external_value ( PARAM_FLOAT , 'Weight in percent, for weighted categories' , VALUE_DEFAULT , 0 ) , ] ) , 'Categories below the course total, at most ' . scheme :: MAX_CATEGORIES , VALUE_DEFAULT , [ ] ) , 'items' => new external_multiple_structure ( new external_single_structure ( [ 'itemid' => new external_value ( PARAM_INT , 'Grade item id' ) , 'category' => new external_value ( PARAM_INT , 'Index of the category in categories, -1 for none' ) , ] ) , 'Assignment of grade items to categories; items not listed have no category' , VALUE_DEFAULT , [ ] ) , 'confirm' => new external_value ( PARAM_BOOL , 'Write the scheme to the gradebook' , VALUE_DEFAULT , false ) , ] ) ; }",
+        "public static function execute ( int $courseid , string $type , string $letters = letters :: KEEP , float $passpercent = 50 , array $categories = [ ] , array $items = [ ] , bool $confirm = false ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'applied' => new external_value ( PARAM_BOOL , 'Whether the scheme was written to the gradebook' ) , 'affected' => new external_value ( PARAM_INT , 'Participants whose final grade would change' ) , 'graded' => new external_value ( PARAM_INT , 'Participants with grades' ) , 'examples' => new external_multiple_structure ( new external_single_structure ( [ 'label' => new external_value ( PARAM_TEXT , 'Name of the example' ) , 'calculation' => new external_value ( PARAM_TEXT , 'Calculation as text' ) , 'final' => new external_value ( PARAM_TEXT , 'Final grade in percent' ) , 'result' => new external_value ( PARAM_TEXT , 'Grade letter or result' ) , ] ) , 'Three fictitious results' ) , 'errors' => new external_multiple_structure ( new external_single_structure ( [ 'field' => new external_value ( PARAM_ALPHANUMEXT , 'Field: category_N, item_ID, weight_N, passpercent or items' ) , 'message' => new external_value ( PARAM_TEXT , 'Message that names the affected category or activity' ) , ] ) , 'Errors; the gradebook is unchanged when there are any' ) , ] ) ; }"
+    ],
+    "ws:local_ltqaudit_get_security_log": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqaudit:viewsecuritylog\",\"classname\":\"local_ltqaudit\\\\external\\\\get_security_log\",\"loginrequired\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'category' => new external_value ( PARAM_ALPHA , 'Only this category (login, role, config, export, auth), empty for all' , VALUE_DEFAULT , '' ) , 'userid' => new external_value ( PARAM_INT , 'Only entries with this person as actor or affected, 0 for all' , VALUE_DEFAULT , 0 ) , 'timefrom' => new external_value ( PARAM_INT , 'Only entries from this Unix time, 0 for no limit' , VALUE_DEFAULT , 0 ) , 'timeto' => new external_value ( PARAM_INT , 'Only entries up to this Unix time, 0 for no limit' , VALUE_DEFAULT , 0 ) , 'sinceid' => new external_value ( PARAM_INT , 'Only entries after this id, oldest first, 0 for newest first' , VALUE_DEFAULT , 0 ) , 'page' => new external_value ( PARAM_INT , 'Page, from 0' , VALUE_DEFAULT , 0 ) , 'perpage' => new external_value ( PARAM_INT , 'Entries per page, at most 500' , VALUE_DEFAULT , 50 ) , ] ) ; }",
+        "public static function execute ( string $category = '' , int $userid = 0 , int $timefrom = 0 , int $timeto = 0 , int $sinceid = 0 , int $page = 0 , int $perpage = 50 ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'total' => new external_value ( PARAM_INT , 'Number of matching entries' ) , 'items' => new external_multiple_structure ( new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Entry' ) , 'eventname' => new external_value ( PARAM_RAW , 'Event class or name of an own record' ) , 'category' => new external_value ( PARAM_ALPHA , 'Category' ) , 'actorid' => new external_value ( PARAM_INT , 'Person who acted, 0 for none or pseudonymised' ) , 'relateduserid' => new external_value ( PARAM_INT , 'Person affected, 0 for none or pseudonymised' ) , 'contextid' => new external_value ( PARAM_INT , 'Context' ) , 'ip' => new external_value ( PARAM_RAW , 'IP address, empty for command line and tasks' ) , 'payload' => new external_value ( PARAM_RAW , 'JSON ltq-seclog 1.x without names' ) , 'timecreated' => new external_value ( PARAM_INT , 'Time of the event' ) , ] ) , 'Entries' ) , ] ) ; }"
+    ],
+    "ws:local_ltqbuilder_acquire_lock": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqbuilder:edit\",\"classname\":\"local_ltqbuilder\\\\external\\\\acquire_lock\",\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'pageid' => new external_value ( PARAM_INT , 'Page id' ) , 'takeover' => new external_value ( PARAM_BOOL , 'Take over the lock of another person; requires local/ltqbuilder:managepages' , VALUE_DEFAULT , false ) , ] ) ; }",
+        "public static function execute ( int $pageid , bool $takeover = false ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'timeexpires' => new external_value ( PARAM_INT , 'Expiry of the lock' ) , ] ) ; }"
+    ],
+    "ws:local_ltqbuilder_check_page": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqbuilder:edit\",\"classname\":\"local_ltqbuilder\\\\external\\\\check_page\",\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'pageid' => new external_value ( PARAM_INT , 'Page id' ) , 'document' => new external_value ( PARAM_RAW , 'Unsaved JSON document of the editor to check instead of the latest revision, empty for none' , VALUE_DEFAULT , '' ) , ] ) ; }",
+        "public static function execute ( int $pageid , string $document = '' ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'revisionid' => new external_value ( PARAM_INT , 'Latest revision of the page' ) , 'check' => self :: check_structure ( ) , 'documenterrors' => new external_multiple_structure ( new external_single_structure ( [ 'path' => new external_value ( PARAM_RAW , 'JSON pointer' ) , 'message' => new external_value ( PARAM_TEXT , 'Message of the validator' ) , ] ) , 'Schema errors of an unsaved document, empty if it follows the schema' ) , ] ) ; }"
+    ],
+    "ws:local_ltqbuilder_compare_revisions": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqbuilder:edit\",\"classname\":\"local_ltqbuilder\\\\external\\\\compare_revisions\",\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'pageid' => new external_value ( PARAM_INT , 'Page id' ) , 'fromid' => new external_value ( PARAM_INT , 'Older revision' ) , 'toid' => new external_value ( PARAM_INT , 'Newer revision' ) , ] ) ; }",
+        "public static function execute ( int $pageid , int $fromid , int $toid ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'entries' => new external_multiple_structure ( new external_single_structure ( [ 'kind' => new external_value ( PARAM_ALPHA , 'added, removed or changed' ) , 'blockid' => new external_value ( PARAM_RAW , 'Block id' ) , 'type' => new external_value ( PARAM_ALPHANUMEXT , 'Block type' ) , 'typename' => new external_value ( PARAM_TEXT , 'Localised name of the block type' ) , 'label' => new external_value ( PARAM_TEXT , 'First text of the block' ) , 'section' => new external_value ( PARAM_INT , 'Section from 1' ) , 'position' => new external_value ( PARAM_INT , 'Position on the page from 1' ) , 'fields' => new external_multiple_structure ( new external_single_structure ( [ 'name' => new external_value ( PARAM_RAW , 'Field, for example props.heading or position' ) , 'label' => new external_value ( PARAM_TEXT , 'Localised name of the field' ) , 'old' => new external_value ( PARAM_TEXT , 'Old text of a text field, empty otherwise' ) , 'new' => new external_value ( PARAM_TEXT , 'New text of a text field, empty otherwise' ) , ] ) , 'Fields of the block that differ' ) , ] ) , 'Blocks that differ between the two revisions' ) , 'unchanged' => new external_value ( PARAM_INT , 'Number of unchanged blocks' ) , ] ) ; }"
+    ],
+    "ws:local_ltqbuilder_get_block_types": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqbuilder:edit\",\"classname\":\"local_ltqbuilder\\\\external\\\\get_block_types\",\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'contextid' => new external_value ( PARAM_INT , 'Context of the page, 0 for the system' , VALUE_DEFAULT , 0 ) , ] ) ; }",
+        "public static function execute ( int $contextid = 0 ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'types' => new external_multiple_structure ( new external_single_structure ( [ 'name' => new external_value ( PARAM_ALPHANUMEXT , 'Type name' ) , 'component' => new external_value ( PARAM_COMPONENT , 'Providing component' ) , 'version' => new external_value ( PARAM_INT , 'Current version' ) , 'category' => new external_value ( PARAM_ALPHA , 'Category of the library' ) , 'title' => new external_value ( PARAM_TEXT , 'Localised name' ) , 'description' => new external_value ( PARAM_TEXT , 'Localised description' ) , 'icon' => new external_value ( PARAM_RAW , 'Pix icon of the core' ) , 'dynamic' => new external_value ( PARAM_BOOL , 'Whether the block is rendered per request' ) , 'rules' => new external_multiple_structure ( new external_value ( PARAM_ALPHANUMEXT , 'Rule' ) , 'Rules of the accessibility check that apply' , ) , 'schema' => new external_value ( PARAM_RAW , 'JSON Schema of the properties' ) , 'labels' => new external_value ( PARAM_RAW , 'JSON object with localised names of properties (prop:name) and values ' . '(value:value)' ) , 'richtext' => new external_multiple_structure ( new external_value ( PARAM_ALPHANUMEXT , 'Property with rich text' ) , 'Properties that hold rich text' , ) , 'provides' => new external_multiple_structure ( new external_value ( PARAM_ALPHANUMEXT , 'Function the block provides for page checks, for example loginform (mandatory login block)' ) , 'Functions the block provides for page checks' ) , ] ) , 'Block types of the editor' ) , ] ) ; }"
+    ],
+    "ws:local_ltqbuilder_get_media": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqbuilder:edit\",\"classname\":\"local_ltqbuilder\\\\external\\\\get_media\",\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'pageid' => new external_value ( PARAM_INT , 'Page id' ) , ] ) ; }",
+        "public static function execute ( int $pageid ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'files' => new external_multiple_structure ( new external_single_structure ( [ 'filename' => new external_value ( PARAM_FILE , 'File name' ) , 'url' => new external_value ( PARAM_URL , 'Address of the file in the working area' ) , 'size' => new external_value ( PARAM_INT , 'Size in bytes' ) , 'mimetype' => new external_value ( PARAM_RAW , 'Media type' ) , 'width' => new external_value ( PARAM_INT , 'Width in pixels, 0 if unknown' ) , 'height' => new external_value ( PARAM_INT , 'Height in pixels, 0 if unknown' ) , 'contenthash' => new external_value ( PARAM_ALPHANUM , 'SHA-1 of the content' ) , ] ) , 'Media files of the page' ) , ] ) ; }"
+    ],
+    "ws:local_ltqbuilder_get_page": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqbuilder:edit\",\"classname\":\"local_ltqbuilder\\\\external\\\\get_page\",\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'pageid' => new external_value ( PARAM_INT , 'Page id' ) , ] ) ; }",
+        "public static function execute ( int $pageid ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Page id' ) , 'uuid' => new external_value ( PARAM_ALPHANUMEXT , 'Portable id' ) , 'kind' => new external_value ( PARAM_ALPHA , 'Kind of the page' ) , 'lang' => new external_value ( PARAM_RAW , 'Language, empty for all' ) , 'visibility' => new external_value ( PARAM_ALPHA , 'public, loggedin or role' ) , 'document' => new external_value ( PARAM_RAW , 'JSON document of the latest revision in the current schema version' ) , 'revision' => self :: revision_structure ( ) , 'publishedrevisionid' => new external_value ( PARAM_INT , 'Published revision, 0 if none' ) , 'lockedby' => new external_value ( PARAM_INT , 'User who holds the lock, 0 if free or held by the caller' ) , 'lockexpires' => new external_value ( PARAM_INT , 'Expiry of the lock, 0 if none' ) , 'canpublish' => new external_value ( PARAM_BOOL , 'Whether the caller may publish' ) , 'canmanage' => new external_value ( PARAM_BOOL , 'Whether the caller may manage pages and take over locks' ) , 'lockedbyname' => new external_value ( PARAM_TEXT , 'Name of the person who holds the lock, empty if free or the caller' ) , 'locksince' => new external_value ( PARAM_INT , 'Time the other person acquired the lock, 0 if none' ) , 'title' => new external_value ( PARAM_TEXT , 'Title of the page from the document' ) , 'contextid' => new external_value ( PARAM_INT , 'Context of the page' ) , 'viewers' => new external_multiple_structure ( new external_single_structure ( [ 'value' => new external_value ( PARAM_RAW , 'guest, loggedin or role:shortname' ) , 'name' => new external_value ( PARAM_TEXT , 'Localised name' ) , ] ) , 'Viewers the preview can show the page for' ) , ] ) ; }"
+    ],
+    "ws:local_ltqbuilder_get_preview_url": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqbuilder:edit\",\"classname\":\"local_ltqbuilder\\\\external\\\\get_preview_url\",\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'pageid' => new external_value ( PARAM_INT , 'Page id' ) , 'revisionid' => new external_value ( PARAM_INT , 'Revision, 0 for the latest' , VALUE_DEFAULT , 0 ) , 'document' => new external_value ( PARAM_RAW , 'Unsaved JSON document of the editor to preview instead of the revision (live preview), empty for none' , VALUE_DEFAULT , '' ) , 'viewas' => new external_value ( PARAM_RAW , 'Viewer the preview shows the page for: guest, loggedin or role:shortname (US-E13-010 AK3)' , VALUE_DEFAULT , 'guest' ) , ] ) ; }",
+        "public static function execute ( int $pageid , int $revisionid = 0 , string $document = '' , string $viewas = 'guest' ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'url' => new external_value ( PARAM_URL , 'Preview address for an iframe with the sandbox value allow-scripts' ) , 'expires' => new external_value ( PARAM_INT , 'Expiry of the address' ) , 'viewers' => new external_multiple_structure ( new external_single_structure ( [ 'value' => new external_value ( PARAM_RAW , 'guest, loggedin or role:shortname' ) , 'name' => new external_value ( PARAM_TEXT , 'Localised name' ) , ] ) , 'Viewers the preview can show the page for' ) , ] ) ; }"
+    ],
+    "ws:local_ltqbuilder_get_revisions": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqbuilder:edit\",\"classname\":\"local_ltqbuilder\\\\external\\\\get_revisions\",\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'pageid' => new external_value ( PARAM_INT , 'Page id' ) , ] ) ; }",
+        "public static function execute ( int $pageid ) : array",
+        "public static function execute_returns ( ) : external_single_structure { $fields = self :: revision_structure ( ) -> keys + [ 'person' => new external_value ( PARAM_TEXT , 'Name of the author' ) , 'statusname' => new external_value ( PARAM_TEXT , 'Localised status' ) , 'restoredfrom' => new external_value ( PARAM_INT , 'Restored revision, 0 if none' ) , 'timename' => new external_value ( PARAM_TEXT , 'Localised time of creation' ) , ] ; return new external_single_structure ( [ 'revisions' => new external_multiple_structure ( new external_single_structure ( $fields ) , 'Revisions of the page' ) , 'draftrevisionid' => new external_value ( PARAM_INT , 'Latest revision' ) , 'publishedrevisionid' => new external_value ( PARAM_INT , 'Published revision, 0 if none' ) , 'canrestore' => new external_value ( PARAM_BOOL , 'Whether the caller may restore revisions' ) , ] ) ; }"
+    ],
+    "ws:local_ltqbuilder_publish_page": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqbuilder:publish\",\"classname\":\"local_ltqbuilder\\\\external\\\\publish_page\",\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'pageid' => new external_value ( PARAM_INT , 'Page id' ) , 'revisionid' => new external_value ( PARAM_INT , 'Revision the person checked; publishing fails with conflict if the page has another latest revision' ) , ] ) ; }",
+        "public static function execute ( int $pageid , int $revisionid ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'revision' => self :: revision_structure ( ) , ] ) ; }"
+    ],
+    "ws:local_ltqbuilder_release_lock": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqbuilder:edit\",\"classname\":\"local_ltqbuilder\\\\external\\\\release_lock\",\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'pageid' => new external_value ( PARAM_INT , 'Page id' ) , ] ) ; }",
+        "public static function execute ( int $pageid ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'released' => new external_value ( PARAM_BOOL , 'Whether a lock was released' ) , ] ) ; }"
+    ],
+    "ws:local_ltqbuilder_restore_revision": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqbuilder:publish\",\"classname\":\"local_ltqbuilder\\\\external\\\\restore_revision\",\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'pageid' => new external_value ( PARAM_INT , 'Page id' ) , 'revisionid' => new external_value ( PARAM_INT , 'Revision to restore' ) , ] ) ; }",
+        "public static function execute ( int $pageid , int $revisionid ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'revision' => self :: revision_structure ( ) , ] ) ; }"
+    ],
+    "ws:local_ltqbuilder_save_draft": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqbuilder:edit\",\"classname\":\"local_ltqbuilder\\\\external\\\\save_draft\",\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'pageid' => new external_value ( PARAM_INT , 'Page id' ) , 'document' => new external_value ( PARAM_RAW , 'JSON document following ltq-page' ) , 'baserevisionid' => new external_value ( PARAM_INT , 'Revision the editor started from; saving fails with conflict if the page has another latest revision' ) , ] ) ; }",
+        "public static function execute ( int $pageid , string $document , int $baserevisionid ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'revision' => self :: revision_structure ( ) , 'check' => self :: check_structure ( ) , ] ) ; }"
+    ],
+    "ws:local_ltqcalendar_reset_token": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqcalendar:subscribe\",\"classname\":\"local_ltqcalendar\\\\external\\\\reset_token\",\"loginrequired\":true,\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ ] ) ; }",
+        "public static function execute ( ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'url' => new external_value ( PARAM_URL , 'Subscription address in the iCalendar format; it cannot be read again later' ) , 'timecreated' => new external_value ( PARAM_INT , 'Time of the creation (Unix time, UTC)' ) , ] ) ; }"
+    ],
+    "ws:local_ltqcompliance_get_assignments": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqcompliance:viewall\",\"classname\":\"local_ltqcompliance\\\\external\\\\get_assignments\",\"loginrequired\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'asof' => new external_value ( PARAM_INT , 'Key date as Unix time, 0 for the current state' , VALUE_DEFAULT , 0 ) , 'ruleid' => new external_value ( PARAM_INT , 'Only this rule, 0 for all' , VALUE_DEFAULT , 0 ) , 'userid' => new external_value ( PARAM_INT , 'Only this person, 0 for all' , VALUE_DEFAULT , 0 ) , 'status' => new external_value ( PARAM_ALPHA , 'Only this state, empty for all' , VALUE_DEFAULT , '' ) , 'limitfrom' => new external_value ( PARAM_INT , 'First record' , VALUE_DEFAULT , 0 ) , 'limitnum' => new external_value ( PARAM_INT , 'Number of records, at most 1000' , VALUE_DEFAULT , 100 ) , ] ) ; }",
+        "public static function execute ( int $asof = 0 , int $ruleid = 0 , int $userid = 0 , string $status = '' , int $limitfrom = 0 , int $limitnum = 100 ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'total' => new external_value ( PARAM_INT , 'Number of matching records' ) , 'asof' => new external_value ( PARAM_INT , 'Key date of the values' ) , 'assignments' => new external_multiple_structure ( new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Assignment' ) , 'ruleid' => new external_value ( PARAM_INT , 'Rule' ) , 'ruleidnumber' => new external_value ( PARAM_RAW , 'ID number of the rule' ) , 'userid' => new external_value ( PARAM_INT , 'Person' ) , 'courseid' => new external_value ( PARAM_INT , 'Course' ) , 'cycle' => new external_value ( PARAM_INT , 'Cycle' ) , 'status' => new external_value ( PARAM_ALPHA , 'State on the key date' ) , 'timeassigned' => new external_value ( PARAM_INT , 'Assignment' ) , 'timedue' => new external_value ( PARAM_INT , 'Deadline on the key date' ) , 'timecompleted' => new external_value ( PARAM_INT , 'Completion, 0 if not completed on the key date' ) , 'timeexpires' => new external_value ( PARAM_INT , 'End of the validity on the key date' ) , ] ) , 'Assignments' ) , ] ) ; }"
+    ],
+    "ws:local_ltqcompliance_get_my_assignments": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqcompliance:viewown\",\"classname\":\"local_ltqcompliance\\\\external\\\\get_my_assignments\",\"loginrequired\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ ] ) ; }",
+        "public static function execute ( ) : array",
+        "public static function execute_returns ( ) : external_multiple_structure { return new external_multiple_structure ( new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Assignment' ) , 'ruleidnumber' => new external_value ( PARAM_RAW , 'ID number of the rule' ) , 'training' => new external_value ( PARAM_TEXT , 'Name of the training' ) , 'courseid' => new external_value ( PARAM_INT , 'Course' ) , 'cycle' => new external_value ( PARAM_INT , 'Cycle' ) , 'status' => new external_value ( PARAM_ALPHA , 'assigned, inprogress, completed, overdue or expired' ) , 'timedue' => new external_value ( PARAM_INT , 'Deadline' ) , 'timecompleted' => new external_value ( PARAM_INT , 'Completion, 0 if open' ) , 'timeexpires' => new external_value ( PARAM_INT , 'End of the validity, 0 without cycle' ) , ] ) , 'Own mandatory trainings' ) ; }"
+    ],
+    "ws:local_ltqcompliance_get_rules": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqcompliance:managerules\",\"classname\":\"local_ltqcompliance\\\\external\\\\get_rules\",\"loginrequired\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'onlyenabled' => new external_value ( PARAM_BOOL , 'Only enabled rules' , VALUE_DEFAULT , false ) , ] ) ; }",
+        "public static function execute ( bool $onlyenabled = false ) : array",
+        "public static function execute_returns ( ) : external_multiple_structure { return new external_multiple_structure ( structures :: rule ( ) , 'Rules' ) ; }"
+    ],
+    "ws:local_ltqcompliance_preview_rule": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqcompliance:managerules\",\"classname\":\"local_ltqcompliance\\\\external\\\\preview_rule\",\"loginrequired\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'matchmode' => new external_value ( PARAM_ALPHA , 'all or any condition group' , VALUE_DEFAULT , 'all' ) , 'conditions' => new external_multiple_structure ( structures :: condition ( true ) , 'Conditions' ) , ] ) ; }",
+        "public static function execute ( string $matchmode , array $conditions ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'count' => new external_value ( PARAM_INT , 'Number of matching persons' ) , ] ) ; }"
+    ],
+    "ws:local_ltqcompliance_remind_team": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqcompliance:viewteam\",\"classname\":\"local_ltqcompliance\\\\external\\\\remind_team\",\"loginrequired\":true,\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'userid' => new external_value ( PARAM_INT , 'Only this member, 0 for all overdue and soon due members' , VALUE_DEFAULT , 0 ) , ] ) ; }",
+        "public static function execute ( int $userid = 0 ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'sent' => new external_value ( PARAM_INT , 'Number of sent reminders' ) , ] ) ; }"
+    ],
+    "ws:local_ltqcompliance_save_rule": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqcompliance:managerules\",\"classname\":\"local_ltqcompliance\\\\external\\\\save_rule\",\"loginrequired\":true,\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'rule' => new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Rule, 0 for a new rule' , VALUE_DEFAULT , 0 ) , ] + structures :: rule_fields ( true ) + [ 'conditions' => new external_multiple_structure ( structures :: condition ( true ) , 'Conditions' ) , ] , 'Rule to create or change' ) , ] ) ; }",
+        "public static function execute ( array $rule ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return structures :: rule ( ) ; }"
+    ],
+    "ws:local_ltqcompliance_set_completion": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqcompliance:manageassignments\",\"classname\":\"local_ltqcompliance\\\\external\\\\set_completion\",\"loginrequired\":true,\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'id' => new external_value ( PARAM_INT , 'Assignment' ) , 'timecompleted' => new external_value ( PARAM_INT , 'Time of the completion, 0 for now' , VALUE_DEFAULT , 0 ) , 'source' => new external_value ( PARAM_ALPHA , 'manual or import' , VALUE_DEFAULT , 'manual' ) , ] ) ; }",
+        "public static function execute ( int $id , int $timecompleted = 0 , string $source = 'manual' ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Assignment' ) , 'status' => new external_value ( PARAM_ALPHA , 'New state' ) , 'timecompleted' => new external_value ( PARAM_INT , 'Completion' ) , 'timeexpires' => new external_value ( PARAM_INT , 'End of the validity, 0 without cycle' ) , ] ) ; }"
+    ],
+    "ws:local_ltqconsole_get_features": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqconsole:view\",\"classname\":\"local_ltqconsole\\\\external\\\\get_features\",\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'contextid' => new external_value ( PARAM_INT , 'System, category or course context, 0 for the system' , VALUE_DEFAULT , 0 ) , ] ) ; }",
+        "public static function execute ( int $contextid = 0 ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'contextid' => new external_value ( PARAM_INT , 'Context id' ) , 'level' => new external_value ( PARAM_ALPHA , 'system, category or course' ) , 'features' => new external_multiple_structure ( self :: feature_structure ( ) , 'Features of the catalogue' ) , ] ) ; }"
+    ],
+    "ws:local_ltqconsole_record_approval": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqconsole:approve\",\"classname\":\"local_ltqconsole\\\\external\\\\record_approval\",\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'feature' => new external_value ( PARAM_RAW , 'Feature key' ) , 'contextid' => new external_value ( PARAM_INT , 'Context of the approval, 0 for the system' , VALUE_DEFAULT , 0 ) , 'legalbasis' => new external_value ( PARAM_TEXT , 'Legal basis, for example a works agreement' ) , 'responsible' => new external_value ( PARAM_TEXT , 'Function of the responsible body' ) , 'documentref' => new external_value ( PARAM_TEXT , 'Reference to the approval document' , VALUE_DEFAULT , '' ) , 'approvedat' => new external_value ( PARAM_INT , 'Date of the approval, now if 0' , VALUE_DEFAULT , 0 ) , 'scope' => new external_multiple_structure ( new external_value ( PARAM_ALPHANUMEXT , 'Identifier of a field the approval makes visible' ) , 'Visible fields' , VALUE_DEFAULT , [ ] , ) , ] ) ; }",
+        "public static function execute ( string $feature , int $contextid , string $legalbasis , string $responsible , string $documentref = '' , int $approvedat = 0 , array $scope = [ ] , ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Approval id' ) , ] ) ; }"
+    ],
+    "ws:local_ltqconsole_revoke_approval": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqconsole:approve\",\"classname\":\"local_ltqconsole\\\\external\\\\revoke_approval\",\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'approvalid' => new external_value ( PARAM_INT , 'Approval id' ) , ] ) ; }",
+        "public static function execute ( int $approvalid ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'revokedat' => new external_value ( PARAM_INT , 'Time of the revocation' ) , ] ) ; }"
+    ],
+    "ws:local_ltqconsole_search_settings": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqconsole:view\",\"classname\":\"local_ltqconsole\\\\external\\\\search_settings\",\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'query' => new external_value ( PARAM_RAW , 'What to look for, at least two characters' ) , ] ) ; }",
+        "public static function execute ( string $query ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'query' => new external_value ( PARAM_RAW , 'Query that was searched, as typed; put out escaped' ) , 'status' => new external_value ( PARAM_RAW , 'Status line: number of hits, no hits, or the hint; put out escaped' ) , 'hashits' => new external_value ( PARAM_BOOL , 'Whether there are hits' ) , 'hits' => new external_multiple_structure ( new external_single_structure ( [ 'type' => new external_value ( PARAM_ALPHA , 'setting, page or feature' ) , 'typelabel' => new external_value ( PARAM_TEXT , 'Kind of hit in words' ) , 'title' => new external_value ( PARAM_TEXT , 'Title' ) , 'path' => new external_value ( PARAM_TEXT , 'Place in the site administration' ) , 'description' => new external_value ( PARAM_TEXT , 'Description, shortened' ) , 'shortname' => new external_value ( PARAM_TEXT , 'Short name of a setting, empty otherwise' ) , 'url' => new external_value ( PARAM_LOCALURL , 'Address of the hit' ) , 'moduleoff' => new external_value ( PARAM_BOOL , 'Whether the module of the hit is switched off' ) , 'flagurl' => new external_value ( PARAM_LOCALURL , 'Address of the feature flag, empty when not needed' ) , ] ) ) , ] ) ; }"
+    ],
+    "ws:local_ltqconsole_set_feature_state": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqconsole:manageflags\",\"classname\":\"local_ltqconsole\\\\external\\\\set_feature_state\",\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'feature' => new external_value ( PARAM_RAW , 'Feature key' ) , 'contextid' => new external_value ( PARAM_INT , 'System, category or course context, 0 for the system' ) , 'state' => new external_value ( PARAM_ALPHA , 'on, off or inherit' ) , 'reason' => new external_value ( PARAM_TEXT , 'Optional reason' , VALUE_DEFAULT , '' ) , ] ) ; }",
+        "public static function execute ( string $feature , int $contextid , string $state , string $reason = '' ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'changed' => new external_value ( PARAM_BOOL , 'Whether the stored value changed' ) , 'ownstate' => new external_value ( PARAM_ALPHA , 'Stored state in this context: on, off or inherit' ) , 'enabled' => new external_value ( PARAM_BOOL , 'Effective state after the change' ) , ] ) ; }"
+    ],
+    "ws:local_ltqcontent_get_content_text": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqcontent:read\",\"classname\":\"local_ltqcontent\\\\external\\\\get_content_text\",\"loginrequired\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'courseid' => new external_value ( PARAM_INT , 'Course id' ) , 'cmids' => new external_multiple_structure ( new external_value ( PARAM_INT , 'Course module id' ) , 'Restrict to these activities, at most 500; empty for all' , VALUE_DEFAULT , [ ] ) , 'page' => new external_value ( PARAM_INT , 'Page of the activities, from 0' , VALUE_DEFAULT , 0 ) , 'perpage' => new external_value ( PARAM_INT , 'Activities per page, 1 to 500' , VALUE_DEFAULT , content :: PERPAGE_DEFAULT ) , ] ) ; }",
+        "public static function execute ( int $courseid , array $cmids = [ ] , int $page = 0 , int $perpage = content :: PERPAGE_DEFAULT ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'total' => new external_value ( PARAM_INT , 'Number of activities the caller may see' ) , 'page' => new external_value ( PARAM_INT , 'Page' ) , 'perpage' => new external_value ( PARAM_INT , 'Activities per page' ) , 'maxlength' => new external_value ( PARAM_INT , 'Highest length of a text in characters' ) , 'items' => new external_multiple_structure ( new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Course module id' ) , 'section' => new external_value ( PARAM_INT , 'Section id' ) , 'title' => new external_value ( PARAM_TEXT , 'Name of the activity' , VALUE_OPTIONAL ) , 'type' => new external_value ( PARAM_PLUGIN , 'Module name' , VALUE_OPTIONAL ) , 'text' => new external_value ( PARAM_RAW , structures :: PLAIN_TEXT . 'Text of description and content' , VALUE_OPTIONAL ) , 'truncated' => new external_value ( PARAM_BOOL , 'Whether the text was shortened or left out because of a size limit' , VALUE_OPTIONAL ) , ] ) , 'Activities of the page' ) , ] ) ; }"
+    ],
+    "ws:local_ltqcontent_get_course_structure": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqcontent:read\",\"classname\":\"local_ltqcontent\\\\external\\\\get_course_structure\",\"loginrequired\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'courseid' => new external_value ( PARAM_INT , 'Course id' ) , 'page' => new external_value ( PARAM_INT , 'Page of the activities, from 0' , VALUE_DEFAULT , 0 ) , 'perpage' => new external_value ( PARAM_INT , 'Activities per page, 1 to 500' , VALUE_DEFAULT , content :: PERPAGE_DEFAULT ) , ] ) ; }",
+        "public static function execute ( int $courseid , int $page = 0 , int $perpage = content :: PERPAGE_DEFAULT ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'course' => structures :: course ( ) , 'sections' => new external_multiple_structure ( structures :: section ( ) , 'Sections the caller may see' ) , 'total' => new external_value ( PARAM_INT , 'Number of activities the caller may see' ) , 'page' => new external_value ( PARAM_INT , 'Page' ) , 'perpage' => new external_value ( PARAM_INT , 'Activities per page' ) , 'items' => new external_multiple_structure ( structures :: activity ( ) , 'Activities of the page' ) , ] ) ; }"
+    ],
+    "ws:local_ltqcontent_get_metadata": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqcontent:read\",\"classname\":\"local_ltqcontent\\\\external\\\\get_metadata\",\"loginrequired\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'contextid' => new external_value ( PARAM_INT , 'Context of a course or an activity' ) , ] ) ; }",
+        "public static function execute ( int $contextid ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return structures :: metadata ( ) ; }"
+    ],
+    "ws:local_ltqcontent_save_fieldprofile": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqcontent:managefieldprofiles\",\"classname\":\"local_ltqcontent\\\\external\\\\save_fieldprofile\",\"loginrequired\":true,\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'id' => new external_value ( PARAM_INT , 'Profile id, 0 for a new profile' , VALUE_DEFAULT , 0 ) , 'shortname' => new external_value ( PARAM_ALPHANUMEXT , 'Short name' ) , 'name' => new external_value ( PARAM_TEXT , 'Name' ) , 'fields' => new external_multiple_structure ( new external_value ( PARAM_ALPHANUMEXT , 'Field key' ) , 'Allowed fields' ) , 'isdefault' => new external_value ( PARAM_BOOL , 'Whether this is the default profile' , VALUE_DEFAULT , false ) , 'services' => new external_multiple_structure ( new external_value ( PARAM_INT , 'Service id' ) , 'Assigned external services' , VALUE_DEFAULT , [ ] ) , 'users' => new external_multiple_structure ( new external_value ( PARAM_INT , 'User id' ) , 'Assigned service users' , VALUE_DEFAULT , [ ] ) , 'components' => new external_multiple_structure ( new external_value ( PARAM_COMPONENT , 'Component' ) , 'Assigned calling components' , VALUE_DEFAULT , [ ] ) , ] ) ; }",
+        "public static function execute ( int $id , string $shortname , string $name , array $fields , bool $isdefault = false , array $services = [ ] , array $users = [ ] , array $components = [ ] ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Profile id' ) , 'shortname' => new external_value ( PARAM_ALPHANUMEXT , 'Short name' ) , 'fields' => new external_multiple_structure ( new external_value ( PARAM_ALPHANUMEXT , 'Field key' ) , 'Allowed fields' ) , 'isdefault' => new external_value ( PARAM_BOOL , 'Whether this is the default profile' ) , 'preview' => new external_value ( PARAM_RAW , 'Example response of the course structure as JSON' ) , ] ) ; }"
+    ],
+    "ws:local_ltqcontent_set_metadata": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqcontent:editmetadata\",\"classname\":\"local_ltqcontent\\\\external\\\\set_metadata\",\"loginrequired\":true,\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'contextid' => new external_value ( PARAM_INT , 'Context of a course or an activity' ) , 'metadata' => new external_single_structure ( [ 'objective' => new external_value ( PARAM_TEXT , 'Learning objectives, one per line' , VALUE_OPTIONAL ) , 'level' => new external_value ( PARAM_ALPHANUMEXT , 'introductory, intermediate, advanced or empty' , VALUE_OPTIONAL ) , 'duration' => new external_value ( PARAM_INT , 'Learning time in minutes, 0 to clear' , VALUE_OPTIONAL ) , 'lang' => new external_value ( PARAM_RAW_TRIMMED , 'Language code, empty to clear' , VALUE_OPTIONAL ) , 'license' => new external_value ( PARAM_RAW_TRIMMED , 'Short name of a licence, empty to clear' , VALUE_OPTIONAL ) , 'provenance' => new external_value ( PARAM_ALPHANUMEXT , 'Registered origin, empty to clear' , VALUE_OPTIONAL ) , 'provenancemethod' => new external_value ( PARAM_TEXT , 'Method as free text' , VALUE_OPTIONAL ) , 'reviewerrole' => new external_value ( PARAM_ALPHANUMEXT , 'Short name of the reviewing role' , VALUE_OPTIONAL ) , 'timereviewed' => new external_value ( PARAM_INT , 'Date of the review, 0 to clear' , VALUE_OPTIONAL ) , ] , 'Metadata to store' ) , ] ) ; }",
+        "public static function execute ( int $contextid , array $metadata ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return structures :: metadata ( ) ; }"
+    ],
+    "ws:local_ltqexam_extend_session": [
+        "definition {\"ajax\":true,\"capabilities\":\"mod/quiz:attempt\",\"classname\":\"local_ltqexam\\\\external\\\\extend_session\",\"loginrequired\":true,\"readonlysession\":true,\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'attemptid' => new external_value ( PARAM_INT , 'Id of the own running quiz attempt' ) , 'reason' => new external_value ( PARAM_ALPHA , 'auto (extension by the page), manual (button \"Extend session\") or warning (record the shown warning)' , VALUE_DEFAULT , session_guard :: MANUAL ) , ] ) ; }",
+        "public static function execute ( int $attemptid , string $reason = session_guard :: MANUAL ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'status' => new external_value ( PARAM_ALPHA , 'extended, notneeded (the session does not end soon, nothing changed) or recorded (warning)' ) , 'protecteduntil' => new external_value ( PARAM_INT , 'End of the protection window, 0 without an end of the attempt' ) , 'attemptend' => new external_value ( PARAM_INT , 'End of the attempt, 0 without an end' ) , 'sessionexpires' => new external_value ( PARAM_INT , 'Time at which the session ends after an extension or without the need of one, 0 for a warning' ) , ] ) ; }"
+    ],
+    "ws:local_ltqfeedback_get_my_feedback": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqfeedback:view\",\"classname\":\"local_ltqfeedback\\\\external\\\\get_my_feedback\",\"loginrequired\":true,\"readonlysession\":true,\"services\":[\"moodle_mobile_app\"],\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'courseid' => new external_value ( PARAM_INT , 'Course id to filter by, 0 for all courses' , VALUE_DEFAULT , 0 ) , 'timefrom' => new external_value ( PARAM_INT , 'Start of the period (Unix time, UTC), 0 without start' , VALUE_DEFAULT , 0 ) , 'timeto' => new external_value ( PARAM_INT , 'End of the period (Unix time, UTC), 0 without end' , VALUE_DEFAULT , 0 ) , 'page' => new external_value ( PARAM_INT , 'Page, starting at 0' , VALUE_DEFAULT , 0 ) , 'perpage' => new external_value ( PARAM_INT , 'Entries per page, 1 to ' . listing :: MAX_PERPAGE , VALUE_DEFAULT , listing :: PERPAGE_DEFAULT ) , ] ) ; }",
+        "public static function execute ( int $courseid = 0 , int $timefrom = 0 , int $timeto = 0 , int $page = 0 , int $perpage = listing :: PERPAGE_DEFAULT ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'total' => new external_value ( PARAM_INT , 'Number of all entries that match the filters' ) , 'newcount' => new external_value ( PARAM_INT , 'Number of new entries that match the filters' ) , 'lastseen' => new external_value ( PARAM_INT , 'Time of the last visit of the page (Unix time, UTC), 0 for never' ) , 'courses' => new external_multiple_structure ( new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Course id' ) , 'name' => new external_value ( PARAM_TEXT , 'Course name as plain text' ) , ] ) , 'Courses with entries, for the course filter' ) , 'items' => new external_multiple_structure ( new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Id of the grade in the gradebook' ) , 'courseid' => new external_value ( PARAM_INT , 'Course id' ) , 'coursename' => new external_value ( PARAM_TEXT , 'Course name as plain text' ) , 'cmid' => new external_value ( PARAM_INT , 'Course module id, 0 for a grade item of the gradebook' ) , 'modname' => new external_value ( PARAM_ALPHANUMEXT , 'Module name, empty for a grade item of the gradebook' ) , 'typename' => new external_value ( PARAM_TEXT , 'Type of the activity or grade item as plain text' ) , 'name' => new external_value ( PARAM_TEXT , 'Name of the activity or grade item as plain text' ) , 'url' => new external_value ( PARAM_URL , 'Link to the activity or to the grades of the course' ) , 'grade' => new external_value ( PARAM_TEXT , 'Grade as text as the gradebook shows it, empty without grade' ) , 'feedback' => new external_value ( PARAM_RAW , 'Feedback as HTML, filtered and cleaned, empty without feedback' ) , 'files' => new external_multiple_structure ( new external_single_structure ( [ 'filename' => new external_value ( PARAM_FILE , 'File name' ) , 'url' => new external_value ( PARAM_URL , 'Link to the file' ) , 'filesize' => new external_value ( PARAM_INT , 'Size in bytes' ) , 'mimetype' => new external_value ( PARAM_RAW , 'Media type' ) , 'timemodified' => new external_value ( PARAM_INT , 'Time of the last change (Unix time, UTC)' ) , ] ) , 'Feedback files of an assignment' ) , 'grader' => new external_value ( PARAM_TEXT , 'Name of the grader if the activity shows it, else empty' ) , 'time' => new external_value ( PARAM_INT , 'Time of the grade or feedback (Unix time, UTC)' ) , 'isnew' => new external_value ( PARAM_BOOL , 'Whether the entry is newer than the last visit of the page' ) , ] ) , 'Feedback entries' ) , ] ) ; }"
+    ],
+    "ws:local_ltqpaths_apply_sequence": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqpaths:manage, moodle/course:manageactivities\",\"classname\":\"local_ltqpaths\\\\external\\\\apply_sequence\",\"loginrequired\":true,\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'courseid' => new external_value ( PARAM_INT , 'Id of the course' ) , 'overwrite' => new external_value ( PARAM_BOOL , 'Replace restrictions of activities that differ from the path; without it they stay' , VALUE_DEFAULT , false ) , ] ) ; }",
+        "public static function execute ( int $courseid , bool $overwrite = false ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'set' => new external_value ( PARAM_INT , 'Number of activities that got the restriction of the path' ) , 'replaced' => new external_value ( PARAM_INT , 'Number of activities whose other restriction was replaced' ) , 'kept' => new external_value ( PARAM_INT , 'Number of activities whose other restriction stayed' ) , 'unchanged' => new external_value ( PARAM_INT , 'Number of activities that already had the restriction of the path' ) , ] ) ; }"
+    ],
+    "ws:local_ltqplatform_get_limit_status": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqplatform:viewlimits\",\"classname\":\"local_ltqplatform\\\\external\\\\get_limit_status\",\"loginrequired\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ ] ) ; }",
+        "public static function execute ( ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'time' => new external_value ( PARAM_INT , 'Time of the calculation' ) , 'complete' => new external_value ( PARAM_BOOL , 'Whether every limit was calculated; false while a recalculation is queued' ) , 'limits' => new external_multiple_structure ( new external_single_structure ( [ 'key' => new external_value ( PARAM_ALPHANUM , 'Limit key, for example users' ) , 'name' => new external_value ( PARAM_TEXT , 'Readable name' ) , 'value' => new external_value ( PARAM_FLOAT , 'Usage' ) , 'max' => new external_value ( PARAM_FLOAT , 'Limit' ) , 'ratio' => new external_value ( PARAM_FLOAT , 'Usage as a ratio, 1 is 100 percent' ) , 'level' => new external_value ( PARAM_INT , 'Reached warning level in percent, 0 for none' ) , 'timereached' => new external_value ( PARAM_INT , 'Time the level was reached, 0 for none' ) , ] ) , 'Limits of the instance with their use' ) , ] ) ; }"
+    ],
+    "ws:local_ltqplatform_request_exam_capacity": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqplatform:reserveexam\",\"classname\":\"local_ltqplatform\\\\external\\\\request_exam_capacity\",\"loginrequired\":true,\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'cmid' => new external_value ( PARAM_INT , 'Course module id of the quiz' ) , 'timestart' => new external_value ( PARAM_INT , 'Start of the exam' ) , 'duration' => new external_value ( PARAM_INT , 'Duration in minutes' ) , 'participants' => new external_value ( PARAM_INT , 'Expected number of participants' ) , ] ) ; }",
+        "public static function execute ( int $cmid , int $timestart , int $duration , int $participants ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'status' => new external_value ( PARAM_ALPHA , 'confirmed, rejected or unconfirmed' ) , 'statustext' => new external_value ( PARAM_TEXT , 'Readable state' ) , 'maxallowed' => new external_value ( PARAM_INT , 'Largest reservable number of a refusal' , VALUE_OPTIONAL , null , NULL_ALLOWED ) , 'earliest' => new external_value ( PARAM_INT , 'Earliest reservable start of a refusal' , VALUE_OPTIONAL , null , NULL_ALLOWED ) , ] ) ; }"
+    ],
+    "ws:local_ltqsso_test_connection": [
+        "definition {\"ajax\":true,\"capabilities\":\"moodle/site:config\",\"classname\":\"local_ltqsso\\\\external\\\\test_connection\",\"loginrequired\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'protocol' => new external_value ( PARAM_ALPHA , 'Protocol: oidc or saml' ) , 'source' => new external_value ( PARAM_RAW , 'Issuer or discovery address (oidc), metadata address or XML (saml)' ) , 'clientid' => new external_value ( PARAM_RAW_TRIMMED , 'Client ID (oidc), empty to skip the check of the client' , VALUE_DEFAULT , '' ) , 'clientsecret' => new external_value ( PARAM_RAW , 'Client secret (oidc), empty for the stored secret' , VALUE_DEFAULT , '' ) , 'claims' => new external_multiple_structure ( new external_value ( PARAM_RAW_TRIMMED , 'Claim of the mapping' ) , 'Claims of the mapping, to report which the provider names' , VALUE_DEFAULT , [ ] ) , ] ) ; }",
+        "public static function execute ( string $protocol , string $source , string $clientid = '' , string $clientsecret = '' , array $claims = [ ] ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'ok' => new external_value ( PARAM_BOOL , 'Whether the provider answered as expected' ) , 'severity' => new external_value ( PARAM_ALPHA , 'success, warning or danger' ) , 'code' => new external_value ( PARAM_ALPHANUMEXT , 'Result code' ) , 'title' => new external_value ( PARAM_TEXT , 'Title of the result' ) , 'message' => new external_value ( PARAM_TEXT , 'Explanation of the result' ) , 'details' => new external_multiple_structure ( new external_single_structure ( [ 'label' => new external_value ( PARAM_TEXT , 'Label' ) , 'value' => new external_value ( PARAM_TEXT , 'Value' ) , ] ) , 'Details of the answer' ) , 'hasdetails' => new external_value ( PARAM_BOOL , 'Whether there are details' ) , 'warnings' => new external_multiple_structure ( new external_single_structure ( [ 'text' => new external_value ( PARAM_TEXT , 'Warning' ) , ] ) , 'Warnings' ) , 'haswarnings' => new external_value ( PARAM_BOOL , 'Whether there are warnings' ) , ] ) ; }"
+    ],
+    "ws:local_ltqteamview_get_team_status": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqteamview:view\",\"classname\":\"local_ltqteamview\\\\external\\\\get_team_status\",\"loginrequired\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'userid' => new external_value ( PARAM_INT , 'Only this member, 0 for the whole team' , VALUE_DEFAULT , 0 ) , ] ) ; }",
+        "public static function execute ( int $userid = 0 ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'members' => new external_multiple_structure ( new external_single_structure ( [ 'userid' => new external_value ( PARAM_INT , 'Member' ) , 'fullname' => new external_value ( PARAM_NOTAGS , 'Full name' ) , 'courses' => new external_multiple_structure ( new external_single_structure ( [ 'courseid' => new external_value ( PARAM_INT , 'Course' ) , 'coursename' => new external_value ( PARAM_TEXT , 'Name of the course' ) , 'origin' => new external_value ( PARAM_ALPHA , 'compliance (mandatory training) or enrolment' ) , 'status' => new external_value ( PARAM_ALPHA , 'assigned, inprogress, completed or overdue' ) , 'timedue' => new external_value ( PARAM_INT , 'Deadline, 0 without one or without the field duedate' ) , ] ) , 'Duty trainings, empty without the field completionstate' ) , ] ) , 'Members of the team' ) , 'visiblefields' => new external_multiple_structure ( new external_value ( PARAM_ALPHANUMEXT , 'Field of the approval' ) , 'Fields the approval makes visible' ) , ] ) ; }"
+    ],
+    "ws:local_ltqteamview_get_visibility": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqteamview:viewvisibility\",\"classname\":\"local_ltqteamview\\\\external\\\\get_visibility\",\"loginrequired\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ ] ) ; }",
+        "public static function execute ( ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'hasmanager' => new external_value ( PARAM_BOOL , 'Whether a line manager sees learning data' ) , 'message' => new external_value ( PARAM_TEXT , 'Text without line manager (or a neutral notice if the source of ' . 'local_ltqcompliance cannot be read), empty otherwise' ) , 'managers' => new external_multiple_structure ( new external_single_structure ( [ 'fullname' => new external_value ( PARAM_NOTAGS , 'Name of the line manager' ) , ] ) , 'Line managers of the user' ) , 'views' => new external_multiple_structure ( new external_single_structure ( [ 'key' => new external_value ( PARAM_ALPHA , 'teamview, complianceteam or escalation' ) , 'title' => new external_value ( PARAM_TEXT , 'Name of the view' ) , 'datatypes' => new external_multiple_structure ( new external_value ( PARAM_TEXT , 'Kind of data in plain text' ) , 'Kinds of data in plain text' , ) , ] ) , 'Who sees which data' ) , 'legalbasis' => new external_value ( PARAM_TEXT , 'Legal basis of the approval of the team view, empty if none' ) , 'approvedat' => new external_value ( PARAM_INT , 'Date of the approval, 0 if none' ) , 'roles' => new external_multiple_structure ( new external_single_structure ( [ 'name' => new external_value ( PARAM_TEXT , 'Role of the education management' ) , 'count' => new external_value ( PARAM_INT , 'Number of persons with the role' ) , ] ) , 'Roles that see the data' ) , 'admins' => new external_value ( PARAM_INT , 'Number of site administrators, who can open all data' ) , ] ) ; }"
+    ],
+    "ws:local_ltqtemplates_create_course": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqtemplates:use, moodle/course:create\",\"classname\":\"local_ltqtemplates\\\\external\\\\create_course\",\"loginrequired\":true,\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'templateid' => new external_value ( PARAM_INT , 'Template id' ) , 'categoryid' => new external_value ( PARAM_INT , 'Target category' ) , 'fullname' => new external_value ( PARAM_TEXT , 'Full name of the new course' ) , 'shortname' => new external_value ( PARAM_TEXT , 'Short name, empty to derive it from the full name' , VALUE_DEFAULT , '' ) , ] ) ; }",
+        "public static function execute ( int $templateid , int $categoryid , string $fullname , string $shortname = '' ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'status' => new external_value ( PARAM_ALPHA , 'done' ) , 'courseid' => new external_value ( PARAM_INT , 'Id of the new course' ) , 'shortname' => new external_value ( PARAM_TEXT , 'Short name of the new course' ) , 'version' => new external_value ( PARAM_INT , 'Version of the template' ) , 'sections' => new external_value ( PARAM_INT , 'Number of sections without the general section' ) , 'activities' => new external_value ( PARAM_INT , 'Number of activities' ) , ] ) ; }"
+    ],
+    "ws:local_ltqtemplates_get_job_status": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqtemplates:use\",\"classname\":\"local_ltqtemplates\\\\external\\\\get_job_status\",\"loginrequired\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'courseid' => new external_value ( PARAM_INT , 'Id of the course returned by local_ltqtemplates_create_course' ) , ] ) ; }",
+        "public static function execute ( int $courseid ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'status' => new external_value ( PARAM_ALPHA , 'done for a course created from a template, none otherwise' ) , 'courseid' => new external_value ( PARAM_INT , 'Course id' ) , 'tpluuid' => new external_value ( PARAM_RAW , 'Portable identifier of the template, empty if deleted or none' ) , 'version' => new external_value ( PARAM_INT , 'Version of the template, 0 if unknown' ) , 'timecreated' => new external_value ( PARAM_INT , 'Time of the creation, 0 if none' ) , ] ) ; }"
+    ],
+    "ws:local_ltqtemplates_get_templates": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqtemplates:use\",\"classname\":\"local_ltqtemplates\\\\external\\\\get_templates\",\"loginrequired\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'categoryid' => new external_value ( PARAM_INT , 'Target category, 0 for all categories of the person' , VALUE_DEFAULT , 0 ) , ] ) ; }",
+        "public static function execute ( int $categoryid = 0 ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'templates' => new external_multiple_structure ( new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Template id' ) , 'uuid' => new external_value ( PARAM_ALPHANUMEXT , 'Portable identifier' ) , 'idnumber' => new external_value ( PARAM_RAW , 'Id number, empty without one' ) , 'name' => new external_value ( PARAM_TEXT , 'Name' ) , 'description' => new external_value ( PARAM_TEXT , 'Description as plain text' ) , 'version' => new external_value ( PARAM_INT , 'Current version' ) , 'sections' => new external_value ( PARAM_INT , 'Number of sections without the general section' ) , 'activities' => new external_value ( PARAM_INT , 'Number of activities' ) , 'previewurl' => new external_value ( PARAM_URL , 'URL of the preview image, empty without one' ) , 'previewalt' => new external_value ( PARAM_TEXT , 'Alternative text, empty for a decorative image' ) , 'categoryids' => new external_multiple_structure ( new external_value ( PARAM_INT , 'Category id' ) , 'Categories of the person for which the template is released' ) , ] ) , 'Released course templates' ) , ] ) ; }"
+    ],
+    "ws:local_ltqtemplates_publish_template": [
+        "definition {\"ajax\":true,\"capabilities\":\"local/ltqtemplates:manage, moodle/backup:backupcourse\",\"classname\":\"local_ltqtemplates\\\\external\\\\publish_template\",\"loginrequired\":true,\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'courseid' => new external_value ( PARAM_INT , 'Source course' ) , 'name' => new external_value ( PARAM_TEXT , 'Name of the template' ) , 'description' => new external_value ( PARAM_TEXT , 'Description as plain text' , VALUE_DEFAULT , '' ) , 'categoryids' => new external_multiple_structure ( new external_value ( PARAM_INT , 'Category id, 0 for all categories' ) , 'Target categories; at least one for the status published' ) , 'includesub' => new external_value ( PARAM_BOOL , 'Release also for subcategories' , VALUE_DEFAULT , true ) , 'status' => new external_value ( PARAM_ALPHA , 'published or draft' , VALUE_DEFAULT , repository :: PUBLISHED ) , 'changelog' => new external_value ( PARAM_TEXT , 'Changes in this version' , VALUE_DEFAULT , '' ) , ] ) ; }",
+        "public static function execute ( int $courseid , string $name , string $description , array $categoryids , bool $includesub = true , string $status = repository :: PUBLISHED , string $changelog = '' ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'templateid' => new external_value ( PARAM_INT , 'Template id' ) , 'uuid' => new external_value ( PARAM_ALPHANUMEXT , 'Portable identifier' ) , 'version' => new external_value ( PARAM_INT , 'Number of the new version' ) , 'status' => new external_value ( PARAM_ALPHA , 'Status of the template' ) , ] ) ; }"
+    ],
+    "ws:report_ltqprogress_get_course_progress": [
+        "definition {\"ajax\":true,\"capabilities\":\"report/ltqprogress:view, moodle/course:viewparticipants\",\"classname\":\"report_ltqprogress\\\\external\\\\get_course_progress\",\"loginrequired\":true,\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'courseid' => new external_value ( PARAM_INT , 'Id of the course' ) , 'inactiveonly' => new external_value ( PARAM_BOOL , 'Only participants without access to the course for more than the number of days in inactivedays' , VALUE_DEFAULT , false ) , 'groupid' => new external_value ( PARAM_INT , 'Id of a group of the course, 0 for all visible groups' , VALUE_DEFAULT , 0 ) , ] ) ; }",
+        "public static function execute ( int $courseid , bool $inactiveonly = false , int $groupid = 0 ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'inactivedays' => new external_value ( PARAM_INT , 'Days without access after which a participant counts as inactive' ) , 'completionenabled' => new external_value ( PARAM_BOOL , 'Whether completion tracking is on in the course' ) , 'participants' => new external_multiple_structure ( new external_single_structure ( [ 'userid' => new external_value ( PARAM_INT , 'Id of the participant' ) , 'fullname' => new external_value ( PARAM_TEXT , 'Full name of the participant' ) , 'completed' => new external_value ( PARAM_INT , 'Number of completed activities' ) , 'total' => new external_value ( PARAM_INT , 'Number of activities with completion tracking' ) , 'percent' => new external_value ( PARAM_INT , 'Completion rate in percent, rounded down; null without activities with completion tracking' , VALUE_REQUIRED , null , NULL_ALLOWED ) , 'opensubmissions' => new external_value ( PARAM_INT , 'Number of open assignments not yet submitted' ) , 'lastaccess' => new external_value ( PARAM_INT , 'Last access to the course (Unix time, UTC), 0 for never' ) , 'inactive' => new external_value ( PARAM_BOOL , 'Whether the participant counts as inactive' ) , ] , 'Row of a participant' ) , 'Participants sorted by last name and first name' ) , ] ) ; }"
+    ],
+    "ws:tool_ltqapidocs_get_openapi": [
+        "definition {\"ajax\":true,\"capabilities\":\"tool/ltqapidocs:view\",\"classname\":\"tool_ltqapidocs\\\\external\\\\get_openapi\",\"loginrequired\":true,\"ltqfeature\":\"tool_ltqapidocs\",\"ltqpersonaldata\":false,\"ltqsince\":\"0.1.0\",\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'component' => new external_value ( PARAM_COMPONENT , 'Only the functions of this component of the suite, empty for all' , VALUE_DEFAULT , '' ) , ] ) ; }",
+        "public static function execute ( string $component = '' ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'openapi' => new external_value ( PARAM_RAW , 'OpenAPI 3.1 document as JSON text' ) , 'functions' => new external_value ( PARAM_INT , 'Number of described functions' ) , 'undocumented' => new external_value ( PARAM_INT , 'Number of functions with missing descriptions' ) , 'sha256' => new external_value ( PARAM_ALPHANUM , 'SHA-256 checksum of the JSON text' ) , ] , 'OpenAPI document and its key figures' ) ; }"
+    ],
+    "ws:tool_ltqexport_get_jobs": [
+        "definition {\"ajax\":true,\"capabilities\":\"tool/ltqexport:export\",\"classname\":\"tool_ltqexport\\\\external\\\\get_jobs\",\"loginrequired\":true,\"ltqfeature\":\"tool_ltqexport\",\"type\":\"read\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'id' => new external_value ( PARAM_INT , 'One job, 0 for all jobs of the current person' , VALUE_DEFAULT , 0 ) , 'includeitems' => new external_value ( PARAM_BOOL , 'Include the status of every course' , VALUE_DEFAULT , false ) , 'page' => new external_value ( PARAM_INT , 'Page, from 0' , VALUE_DEFAULT , 0 ) , 'perpage' => new external_value ( PARAM_INT , 'Jobs per page, at most 500' , VALUE_DEFAULT , self :: PERPAGE ) , ] ) ; }",
+        "public static function execute ( int $id = 0 , bool $includeitems = false , int $page = 0 , int $perpage = self :: PERPAGE ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'total' => new external_value ( PARAM_INT , 'Number of jobs' ) , 'items' => new external_multiple_structure ( new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Job id' ) , 'uuid' => new external_value ( PARAM_ALPHANUMEXT , 'Portable identifier of the job' ) , 'kind' => new external_value ( PARAM_ALPHA , 'Kind of the export' ) , 'status' => new external_value ( PARAM_ALPHA , 'queued, running, done, failed or expired' ) , 'progress' => new external_value ( PARAM_INT , 'Finished share of the courses in percent' ) , 'itemcount' => new external_value ( PARAM_INT , 'Number of courses' ) , 'queued' => new external_value ( PARAM_INT , 'Courses that wait or run' ) , 'done' => new external_value ( PARAM_INT , 'Exported courses' ) , 'skipped' => new external_value ( PARAM_INT , 'Skipped courses' ) , 'failed' => new external_value ( PARAM_INT , 'Courses with an error' ) , 'filecount' => new external_value ( PARAM_INT , 'Files in the package' ) , 'userdata' => new external_value ( PARAM_BOOL , 'Whether the package has user data' ) , 'sha256' => new external_value ( PARAM_ALPHANUM , 'SHA-256 checksum of the manifest' ) , 'packagesha256' => new external_value ( PARAM_ALPHANUM , 'SHA-256 checksum of the package' ) , 'packagesize' => new external_value ( PARAM_INT , 'Size of the package in bytes' ) , 'fileurl' => new external_value ( PARAM_URL , 'Address of the package while it is available, else empty. Called as a web service, the address uses ' . 'webservice/pluginfile.php and needs the token as parameter (the service must allow file downloads); ' . 'from the browser session it uses pluginfile.php' ) , 'timecreated' => new external_value ( PARAM_INT , 'Time of the start' ) , 'timestarted' => new external_value ( PARAM_INT , 'Start of the first course, 0 while queued' ) , 'timefinished' => new external_value ( PARAM_INT , 'End of the job, 0 while it runs' ) , 'timeexpires' => new external_value ( PARAM_INT , 'End of the availability of the package' ) , 'timedownloaded' => new external_value ( PARAM_INT , 'First complete download, 0 if none' ) , 'courses' => new external_multiple_structure ( new external_single_structure ( [ 'courseid' => new external_value ( PARAM_INT , 'Course id' ) , 'status' => new external_value ( PARAM_ALPHA , 'queued, running, done, skipped or failed' ) , 'message' => new external_value ( PARAM_TEXT , 'Reason or notes in the language of the current person' ) , 'messagecodes' => new external_multiple_structure ( new external_value ( PARAM_ALPHANUMEXT , 'Key of a reason or note' ) , 'Stable keys of the reason or notes, for example skip_nobackupright' ) , 'userdata' => new external_value ( PARAM_BOOL , 'Whether the backup of the course holds user data' ) , 'filename' => new external_value ( PARAM_PATH , 'Path of the backup in the package' ) , 'sha256' => new external_value ( PARAM_ALPHANUM , 'SHA-256 checksum of the backup' ) , 'filesize' => new external_value ( PARAM_INT , 'Size of the backup in bytes' ) , ] ) , 'Courses, only with includeitems' ) , ] ) , 'Jobs of the current person, newest first' ) , ] ) ; }"
+    ],
+    "ws:tool_ltqexport_start_job": [
+        "definition {\"ajax\":true,\"capabilities\":\"tool/ltqexport:export\",\"classname\":\"tool_ltqexport\\\\external\\\\start_job\",\"loginrequired\":true,\"ltqfeature\":\"tool_ltqexport\",\"type\":\"write\"}",
+        "public static function execute_parameters ( ) : external_function_parameters { return new external_function_parameters ( [ 'kind' => new external_value ( PARAM_ALPHA , 'Kind of the export, only coursebackup in this version' , VALUE_DEFAULT , 'coursebackup' ) , 'categoryid' => new external_value ( PARAM_INT , 'Category whose courses are exported, 0 for all courses' , VALUE_DEFAULT , 0 ) , 'includesubcategories' => new external_value ( PARAM_BOOL , 'Include the courses of subcategories' , VALUE_DEFAULT , true ) , 'courseids' => new external_multiple_structure ( new external_value ( PARAM_INT , 'Course id' ) , 'Courses to export instead of a category' , VALUE_DEFAULT , [ ] ) , 'userdata' => new external_value ( PARAM_BOOL , 'Include user data (needs tool/ltqexport:exportuserdata)' , VALUE_DEFAULT , false ) , ] ) ; }",
+        "public static function execute ( string $kind = 'coursebackup' , int $categoryid = 0 , bool $includesubcategories = true , array $courseids = [ ] , bool $userdata = false ) : array",
+        "public static function execute_returns ( ) : external_single_structure { return new external_single_structure ( [ 'id' => new external_value ( PARAM_INT , 'Job id' ) , 'uuid' => new external_value ( PARAM_ALPHANUMEXT , 'Portable identifier of the job' ) , 'status' => new external_value ( PARAM_ALPHA , 'Status of the job' ) , 'itemcount' => new external_value ( PARAM_INT , 'Number of courses' ) , ] ) ; }"
+    ]
+}

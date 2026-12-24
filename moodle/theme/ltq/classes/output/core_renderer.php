@@ -17,13 +17,17 @@
 namespace theme_ltq\output;
 
 use theme_ltq\api\palette;
+use theme_ltq\hook\region_extend;
 use theme_ltq\hook\slot_content;
+use theme_ltq\local\announcement;
 use theme_ltq\local\assign_progress;
 use theme_ltq\local\assign_status;
 use theme_ltq\local\colour_mode;
 use theme_ltq\local\compat;
 use theme_ltq\local\course_header;
 use theme_ltq\local\course_sections;
+use theme_ltq\local\learning_path;
+use theme_ltq\local\sso_login;
 
 /**
  * The one renderer of theme_ltq (ADR-0014 decision 1).
@@ -46,6 +50,57 @@ class core_renderer extends \theme_boost\output\core_renderer {
 
     /** @var bool Whether the activity navigation of the theme is shown on this page. */
     private bool $ltqactivitynavigation = false;
+
+    /**
+     * Login form with the buttons of the identity providers above the local login (US-E01-002 AK1).
+     *
+     * The core template has no way to change the order, and its copy would differ per branch. So the core renders the
+     * form without the providers and the buttons are inserted before the form, which keeps the order of reading and
+     * focus. Without local login form, or if the form of the core is not found, the output of the core stays as it is.
+     *
+     * @param \core_auth\output\login $form Login page.
+     * @return string HTML.
+     */
+    public function render_login(\core_auth\output\login $form) {
+        $providers = $form->identityproviders;
+        $showform = get_config('core', 'showloginform') === false || get_config('core', 'showloginform');
+        if (empty($providers) || !$showform) {
+            return parent::render_login($form);
+        }
+        $form->identityproviders = [];
+        $html = parent::render_login($form);
+        $form->identityproviders = $providers;
+        $position = strpos($html, '<form class="login-form"');
+        if ($position === false) {
+            return parent::render_login($form);
+        }
+        $buttons = $this->render_from_template('theme_ltq/login_identityproviders', [
+            'identityproviders' => \auth_plugin_base::prepare_identity_providers_for_output($providers, $this),
+        ]);
+        return substr_replace($html, $buttons, $position, 0);
+    }
+
+    /**
+     * Error page. A failed sign-in because of the identity provider gets a plain message as live region, without
+     * debugging information and stack trace (US-E01-002 AK4).
+     *
+     * @param string $message Message.
+     * @param string $moreinfourl More information.
+     * @param string $link Link to continue.
+     * @param array $backtrace Back trace.
+     * @param string|null $debuginfo Debugging information.
+     * @param string $errorcode Error code.
+     * @return string HTML.
+     */
+    public function fatal_error($message, $moreinfourl, $link, $backtrace, $debuginfo = null, $errorcode = '') {
+        global $SCRIPT;
+        $outage = sso_login::outage_message((string) $SCRIPT, (string) $errorcode);
+        if ($outage === null) {
+            return parent::fatal_error($message, $moreinfourl, $link, $backtrace, $debuginfo, $errorcode);
+        }
+        $html = parent::fatal_error($outage, $moreinfourl, $link, null, null, $errorcode);
+        return str_replace('data-rel="fatalerror"', 'data-rel="fatalerror" role="alert"', $html);
+    }
 
     /**
      * One click toggle between light and dark mode (US-E12-003 AK4, AK5, AK7, AK8).
@@ -130,7 +185,23 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return string HTML.
      */
     public function course_header() {
-        return parent::course_header() . $this->ltq_course_header();
+        return parent::course_header() . $this->ltq_announcement() . $this->ltq_course_header();
+    }
+
+    /**
+     * Announcement button and notice of the current course (US-E09-005).
+     *
+     * @return string HTML, or an empty string.
+     */
+    public function ltq_announcement(): string {
+        $context = announcement::export($this->page);
+        if ($context === null) {
+            return '';
+        }
+        if ($context['notice'] !== null) {
+            $this->page->requires->js_call_amd('theme_ltq/announcement', 'init');
+        }
+        return $this->render_from_template('theme_ltq/announcement', $context);
     }
 
     /**
@@ -380,22 +451,24 @@ class core_renderer extends \theme_boost\output\core_renderer {
     /**
      * Main region of the page.
      *
+     * On the course page the region "course_after_sections" follows below the content of the core (EP-01).
      * On the site front page the slot "frontpage" comes first, the core front page content follows below it. On the
      * login page (page type login-index; other pages with the layout login, such as sign-up, forgotten password or
      * MFA, stay unchanged) the slot "login" surrounds the output of the core: the content of the slot is placed around
      * {@see slot_content::CORE_MARKER}, where the login form of the core appears unchanged; without the marker the
      * content of the slot comes first. Without content in the slot the core output stays unchanged.
      * On the main page of an assignment the grading progress (people who grade) and the submission status
-     * (learners) come first, above the output of the core (packages 2a and 2b, decision on OP-7.T12).
+     * (learners) come first, above the output of the core (packages 2a and 2b, decision on OP-7.T12). On the course
+     * page the learning path comes first in the same way (US-E07-003).
      *
      * @return string HTML fragment.
      */
     public function main_content() {
-        $main = parent::main_content();
-        $assign = $this->ltq_assign_areas();
+        $main = $this->ltq_add_course_region(parent::main_content());
+        $areas = $this->ltq_assign_areas() . $this->ltq_learning_path();
         $opening = '<div role="main">';
-        if ($assign !== '' && str_starts_with($main, $opening)) {
-            return $opening . $assign . substr($main, strlen($opening));
+        if ($areas !== '' && str_starts_with($main, $opening)) {
+            return $opening . $areas . substr($main, strlen($opening));
         }
         $slotname = match ($this->page->pagelayout) {
             'frontpage' => slot_content::FRONTPAGE,
@@ -425,6 +498,89 @@ class core_renderer extends \theme_boost\output\core_renderer {
         $slot = str_replace(slot_content::CORE_MARKER, '', $slot);
         $wrapped = \html_writer::div($slot, 'ltq-slot ltq-slot-' . $slotname, ['data-ltq-slot' => $slotname]);
         return $opening . $wrapped . $core . $closing;
+    }
+
+    /**
+     * Learning path of the current course for learners (US-E07-003).
+     *
+     * A failure must not break the page of the core: it is reported as debugging message and nothing is added.
+     *
+     * @return string HTML, or an empty string.
+     */
+    public function ltq_learning_path(): string {
+        try {
+            $context = learning_path::export($this->page);
+            return $context === null ? '' : $this->render_from_template('theme_ltq/learning_path', $context);
+        } catch (\Throwable $e) {
+            debugging('The learning path could not be shown: ' . $e->getMessage(), DEBUG_DEVELOPER);
+            return '';
+        }
+    }
+
+    /**
+     * Add the region below the list of sections to the main region of the course page (US-E28-001 AK1).
+     *
+     * The page of a single section (course-view-section-*) has no list of sections and gets no region.
+     *
+     * @param string $main Main region of the core.
+     * @return string
+     */
+    private function ltq_add_course_region(string $main): string {
+        $pagetype = (string) $this->page->pagetype;
+        if (
+            $this->page->pagelayout !== 'course' || !str_starts_with($pagetype, 'course-view-')
+                || str_starts_with($pagetype, 'course-view-section-') || !str_ends_with($main, '</div>')
+        ) {
+            return $main;
+        }
+        $region = $this->ltq_region(region_extend::COURSE_AFTER_SECTIONS);
+        return $region === '' ? $main : substr($main, 0, -strlen('</div>')) . $region . '</div>';
+    }
+
+    /**
+     * Content of an output region, collected through the hook {@see region_extend}.
+     *
+     * Every factory is called and rendered on its own, so a failure only loses that contribution (US-E28-001 AK3).
+     * A callback that fails itself ends the dispatch; contributions registered before it are still shown.
+     *
+     * @param string $region Region name.
+     * @return string HTML in a wrapper, or an empty string without any output (US-E28-001 AK2).
+     */
+    public function ltq_region(string $region): string {
+        $hook = new region_extend($region, $this->page->context, (string) $this->page->pagetype);
+        try {
+            \core\di::get(\core\hook\manager::class)->dispatch($hook);
+        } catch (\Throwable $e) {
+            $this->ltq_log_region_failure($region, 'a callback', $e);
+        }
+        $html = '';
+        foreach ($hook->get_contributions() as $contribution) {
+            try {
+                $renderable = $contribution['factory']();
+                if ($renderable !== null) {
+                    $html .= $this->render($renderable);
+                }
+            } catch (\Throwable $e) {
+                $this->ltq_log_region_failure($region, $contribution['component'], $e);
+            }
+        }
+        return trim($html) === '' ? '' : \html_writer::div($html, '', ['data-ltq-region' => $region]);
+    }
+
+    /**
+     * Log a failed contribution to a region, also on sites without debugging.
+     *
+     * @param string $region Region name.
+     * @param string $source Component, or a description of the source.
+     * @param \Throwable $e The failure.
+     */
+    private function ltq_log_region_failure(string $region, string $source, \Throwable $e): void {
+        $message = "theme_ltq: region {$region}: {$source} failed: " . get_class($e) . ': ' . $e->getMessage();
+        debugging($message, DEBUG_DEVELOPER);
+        if (!PHPUNIT_TEST) {
+            // phpcs:ignore moodle.PHP.ForbiddenFunctions.FoundWithAlternative
+            error_log($message);
+        }
     }
 
     /**

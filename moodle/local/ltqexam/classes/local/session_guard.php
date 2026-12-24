@@ -92,6 +92,10 @@ final class session_guard {
         $quizobj = core_quiz_settings::create((int) $attempt->quiz, (int) $attempt->userid);
         $context = $quizobj->get_context();
         \core_external\external_api::validate_context($context);
+        $coursecontext = \context_course::instance((int) $quizobj->get_courseid());
+        if (!compat::feature_enabled(hook_callbacks::FEATURE, $coursecontext)) {
+            throw new \moodle_exception('featuredisabled', 'local_ltqconsole');
+        }
         require_capability(!empty($attempt->preview) ? 'mod/quiz:preview' : 'mod/quiz:attempt', $context);
         if (!in_array($attempt->state, self::RUNNING_STATES, true)) {
             throw new \moodle_exception('attemptnotrunning', 'local_ltqexam');

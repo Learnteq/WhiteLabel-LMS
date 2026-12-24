@@ -1,0 +1,160 @@
+{
+    "type": "read",
+    "capabilities": "",
+    "parameters": {
+        "courseid": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "page": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "perpage": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 50
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "mode": {
+                "type": "alpha",
+                "required": "required",
+                "null": true
+            },
+            "state": {
+                "type": "alpha",
+                "required": "required",
+                "null": true
+            },
+            "total": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "items": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "cmid": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "courseid": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "name": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "modname": {
+                            "type": "plugin",
+                            "required": "required",
+                            "null": true
+                        },
+                        "url": {
+                            "type": "url",
+                            "required": "required",
+                            "null": true
+                        },
+                        "timedue": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "overdue": {
+                            "type": "bool",
+                            "required": "required",
+                            "null": true
+                        },
+                        "actionname": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "source": {
+                            "type": "alpha",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            },
+            "courses": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "courseid": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "fullname": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "shortname": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "tracking": {
+                            "type": "bool",
+                            "required": "required",
+                            "null": true
+                        },
+                        "percent": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "completed": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "total": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            },
+            "nextdue": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "nextduetime": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            }
+        }
+    }
+}

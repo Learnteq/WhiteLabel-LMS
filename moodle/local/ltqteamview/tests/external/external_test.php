@@ -49,6 +49,30 @@ final class external_test extends teamview_testcase {
     }
 
     /**
+     * Without the declared capability both services refuse and return nothing (US-E19-003 AK2).
+     *
+     * @return void
+     */
+    public function test_refused_without_capability(): void {
+        global $DB;
+        $this->enable(compat::FEATURE);
+        [$manager] = $this->create_team(1);
+        $roleid = (int) $DB->get_field('role', 'id', ['shortname' => 'user'], MUST_EXIST);
+        $system = \context_system::instance();
+        assign_capability('local/ltqteamview:view', CAP_PROHIBIT, $roleid, $system->id, true);
+        assign_capability('local/ltqteamview:viewvisibility', CAP_PROHIBIT, $roleid, $system->id, true);
+        $this->setUser($manager);
+        foreach ([fn() => get_team_status::execute(), fn() => get_visibility::execute()] as $call) {
+            try {
+                $call();
+                $this->fail('Exception expected.');
+            } catch (\required_capability_exception $e) {
+                $this->assertSame('nopermissions', $e->errorcode);
+            }
+        }
+    }
+
+    /**
      * With the key off (also without approval) the service refuses with featuredisabled (ADR-0013, point 6;
      * US-E19-015 AK1).
      */
@@ -101,6 +125,7 @@ final class external_test extends teamview_testcase {
             $sink->get_events(),
             fn($event) => $event instanceof \local_ltqteamview\event\team_status_viewed
         ));
+        $this->assert_other_matches_schema($sink->get_events(), \local_ltqteamview\event\team_status_viewed::class);
         $sink->close();
         $this->assertCount(2, $events);
         $this->assertSame(['teamsize' => 1, 'via' => 'ws'], $events[0]->other);
@@ -160,6 +185,7 @@ final class external_test extends teamview_testcase {
             $sink->get_events(),
             fn($event) => $event instanceof \local_ltqteamview\event\member_access_denied
         ));
+        $this->assert_other_matches_schema($sink->get_events(), \local_ltqteamview\event\member_access_denied::class);
         $sink->close();
         $this->assertCount(1, $events);
         $this->assertSame('ws', $events[0]->other['action']);

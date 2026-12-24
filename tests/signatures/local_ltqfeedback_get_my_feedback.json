@@ -1,0 +1,194 @@
+{
+    "type": "read",
+    "capabilities": "local/ltqfeedback:view",
+    "parameters": {
+        "courseid": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "timefrom": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "timeto": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "page": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "perpage": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 50
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "total": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "newcount": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "lastseen": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "courses": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "id": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "name": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            },
+            "items": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "id": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "courseid": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "coursename": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "cmid": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "modname": {
+                            "type": "alphanumext",
+                            "required": "required",
+                            "null": true
+                        },
+                        "typename": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "name": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "url": {
+                            "type": "url",
+                            "required": "required",
+                            "null": true
+                        },
+                        "grade": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "feedback": {
+                            "type": "raw",
+                            "required": "required",
+                            "null": true
+                        },
+                        "files": {
+                            "type": "list",
+                            "required": "required",
+                            "null": false,
+                            "content": {
+                                "type": "object",
+                                "required": "required",
+                                "null": false,
+                                "keys": {
+                                    "filename": {
+                                        "type": "file",
+                                        "required": "required",
+                                        "null": true
+                                    },
+                                    "url": {
+                                        "type": "url",
+                                        "required": "required",
+                                        "null": true
+                                    },
+                                    "filesize": {
+                                        "type": "int",
+                                        "required": "required",
+                                        "null": true
+                                    },
+                                    "mimetype": {
+                                        "type": "raw",
+                                        "required": "required",
+                                        "null": true
+                                    },
+                                    "timemodified": {
+                                        "type": "int",
+                                        "required": "required",
+                                        "null": true
+                                    }
+                                }
+                            }
+                        },
+                        "grader": {
+                            "type": "text",
+                            "required": "required",
+                            "null": true
+                        },
+                        "time": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "isnew": {
+                            "type": "bool",
+                            "required": "required",
+                            "null": true
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

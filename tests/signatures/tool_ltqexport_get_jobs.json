@@ -1,0 +1,216 @@
+{
+    "type": "read",
+    "capabilities": "tool/ltqexport:export",
+    "parameters": {
+        "id": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "includeitems": {
+            "type": "bool",
+            "required": "default",
+            "null": true,
+            "default": false
+        },
+        "page": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 0
+        },
+        "perpage": {
+            "type": "int",
+            "required": "default",
+            "null": true,
+            "default": 50
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "total": {
+                "type": "int",
+                "required": "required",
+                "null": true
+            },
+            "items": {
+                "type": "list",
+                "required": "required",
+                "null": false,
+                "content": {
+                    "type": "object",
+                    "required": "required",
+                    "null": false,
+                    "keys": {
+                        "id": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "uuid": {
+                            "type": "alphanumext",
+                            "required": "required",
+                            "null": true
+                        },
+                        "kind": {
+                            "type": "alpha",
+                            "required": "required",
+                            "null": true
+                        },
+                        "status": {
+                            "type": "alpha",
+                            "required": "required",
+                            "null": true
+                        },
+                        "progress": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "itemcount": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "queued": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "done": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "skipped": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "failed": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "filecount": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "userdata": {
+                            "type": "bool",
+                            "required": "required",
+                            "null": true
+                        },
+                        "sha256": {
+                            "type": "alphanum",
+                            "required": "required",
+                            "null": true
+                        },
+                        "packagesha256": {
+                            "type": "alphanum",
+                            "required": "required",
+                            "null": true
+                        },
+                        "packagesize": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "fileurl": {
+                            "type": "url",
+                            "required": "required",
+                            "null": true
+                        },
+                        "timecreated": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "timestarted": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "timefinished": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "timeexpires": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "timedownloaded": {
+                            "type": "int",
+                            "required": "required",
+                            "null": true
+                        },
+                        "courses": {
+                            "type": "list",
+                            "required": "required",
+                            "null": false,
+                            "content": {
+                                "type": "object",
+                                "required": "required",
+                                "null": false,
+                                "keys": {
+                                    "courseid": {
+                                        "type": "int",
+                                        "required": "required",
+                                        "null": true
+                                    },
+                                    "status": {
+                                        "type": "alpha",
+                                        "required": "required",
+                                        "null": true
+                                    },
+                                    "message": {
+                                        "type": "text",
+                                        "required": "required",
+                                        "null": true
+                                    },
+                                    "messagecodes": {
+                                        "type": "list",
+                                        "required": "required",
+                                        "null": false,
+                                        "content": {
+                                            "type": "alphanumext",
+                                            "required": "required",
+                                            "null": true
+                                        }
+                                    },
+                                    "userdata": {
+                                        "type": "bool",
+                                        "required": "required",
+                                        "null": true
+                                    },
+                                    "filename": {
+                                        "type": "path",
+                                        "required": "required",
+                                        "null": true
+                                    },
+                                    "sha256": {
+                                        "type": "alphanum",
+                                        "required": "required",
+                                        "null": true
+                                    },
+                                    "filesize": {
+                                        "type": "int",
+                                        "required": "required",
+                                        "null": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

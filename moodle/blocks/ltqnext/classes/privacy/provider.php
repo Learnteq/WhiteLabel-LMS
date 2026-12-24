@@ -16,6 +16,7 @@
 
 namespace block_ltqnext\privacy;
 
+use block_ltqnext\local\goals;
 use block_ltqnext\local\preferences;
 use block_ltqnext\local\store;
 use core_privacy\local\metadata\collection;
@@ -29,9 +30,10 @@ use core_privacy\local\request\writer;
 /**
  * Privacy provider of block_ltqnext (pattern P1, 05 section 9.3).
  *
- * The block keeps no tables. It stores two user preferences (list collapsed, number of entries) and keeps the
- * computed entries of a person in the cache of the application; they are derived from completion, calendar and log
- * data of the core and expire. Preferences are exported and deleted in the user context.
+ * The block keeps no tables. It stores user preferences (list collapsed, number of entries, per course the own
+ * target date and the highest milestone reported) and keeps the computed entries of a person in the cache of the
+ * application; they are derived from completion, calendar and log data of the core and expire. Preferences are
+ * exported and deleted in the user context.
  *
  * @package    block_ltqnext
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
@@ -51,6 +53,8 @@ class provider implements
     public static function get_metadata(collection $collection): collection {
         $collection->add_user_preference(preferences::COLLAPSED, 'privacy:metadata:preference:collapsed');
         $collection->add_user_preference(preferences::COUNT, 'privacy:metadata:preference:count');
+        $collection->add_user_preference(goals::TARGET, 'privacy:metadata:preference:target');
+        $collection->add_user_preference(goals::MILESTONE, 'privacy:metadata:preference:milestone');
         $collection->add_subsystem_link('core_completion', [], 'privacy:metadata:core_completion');
         $collection->add_subsystem_link('core_calendar', [], 'privacy:metadata:core_calendar');
         $collection->add_subsystem_link('core_cache', [], 'privacy:metadata:core_cache');
@@ -81,6 +85,25 @@ class provider implements
                 (int) $stored[preferences::COUNT],
                 get_string('privacy:preference:count', 'block_ltqnext')
             );
+        }
+        foreach ($stored as $name => $value) {
+            if (str_starts_with($name, goals::TARGET)) {
+                $courseid = (int) substr($name, strlen(goals::TARGET));
+                writer::export_user_preference(
+                    'block_ltqnext',
+                    $name,
+                    transform::date((int) explode(':', $value)[0]),
+                    get_string('privacy:preference:target', 'block_ltqnext', $courseid)
+                );
+            } else if (str_starts_with($name, goals::MILESTONE)) {
+                $courseid = (int) substr($name, strlen(goals::MILESTONE));
+                writer::export_user_preference(
+                    'block_ltqnext',
+                    $name,
+                    (int) $value,
+                    get_string('privacy:preference:milestone', 'block_ltqnext', $courseid)
+                );
+            }
         }
     }
 

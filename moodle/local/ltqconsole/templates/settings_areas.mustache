@@ -1,0 +1,148 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqconsole/settings_areas
+
+    Settings of the site administration ordered by task and level of detail (US-E14-003).
+
+    Context variables required for this template:
+    * areas - Areas with id, name, url, current and changedtext
+    * areaid - Identifier of the area shown
+    * areaname - Name of the area shown
+    * areadescription - What the area is about
+    * tiers - Levels of detail with id, name, current, pressed (true or false as text) and buttonclass
+    * actionurl - Address the chosen level is sent to
+    * sesskey - Session key
+    * groups - Groups with id, name, settings, hassettings, changedtext and hiddentext; settings with title,
+      description, defaulttext, changed, changedlabel, tierlabel, shortname, url and edittext
+    * hasgroups - Whether the area has groups for this person
+    * classicurl - Address of the classic administration
+    * searchurl - Address of the settings search
+
+    Example context (json):
+    {
+        "areas": [
+            { "id": "accounts", "name": "Login and accounts", "current": true, "changedtext": "2 changed",
+              "url": "https://example.com/local/ltqconsole/areas.php?area=accounts" },
+            { "id": "language", "name": "Language and region", "current": false, "changedtext": "",
+              "url": "https://example.com/local/ltqconsole/areas.php?area=language" }
+        ],
+        "areaid": "accounts",
+        "areaname": "Login and accounts",
+        "areadescription": "How people log in, how strong passwords must be and how long a session lasts.",
+        "tiers": [
+            { "id": "basic", "name": "Basic", "current": true, "pressed": "true", "buttonclass": "btn-primary" },
+            { "id": "advanced", "name": "Advanced", "current": false, "pressed": "false",
+              "buttonclass": "btn-outline-secondary" },
+            { "id": "expert", "name": "Expert", "current": false, "pressed": "false",
+              "buttonclass": "btn-outline-secondary" }
+        ],
+        "actionurl": "https://example.com/local/ltqconsole/areas.php",
+        "sesskey": "abcdefghij",
+        "groups": [
+            { "id": "passwordrules", "name": "Password rules", "hassettings": true, "changedtext": "1 changed",
+              "hiddentext": "1 changed setting is hidden at this level of detail.",
+              "settings": [
+                  { "title": "Password length", "description": "Passwords must be at least this long.",
+                    "defaulttext": "Default: 8", "changed": true, "changedlabel": "Changed", "tierlabel": "",
+                    "shortname": "", "edittext": "Change: Password length",
+                    "url": "https://example.com/admin/settings.php?section=sitepolicies#admin-minpasswordlength" },
+                  { "title": "Account lockout threshold", "description": "Failed logins before the account is locked.",
+                    "defaulttext": "Default: No", "changed": false, "changedlabel": "", "tierlabel": "Advanced",
+                    "shortname": "lockoutthreshold", "edittext": "Change: Account lockout threshold",
+                    "url": "https://example.com/admin/settings.php?section=sitepolicies#admin-lockoutthreshold" }
+              ] }
+        ],
+        "hasgroups": true,
+        "classicurl": "https://example.com/admin/search.php",
+        "searchurl": "https://example.com/local/ltqconsole/search.php"
+    }
+}}
+<div class="ltq-settingsareas" data-region="ltq-settingsareas">
+    <p>{{#str}} areasintro, local_ltqconsole {{/str}}</p>
+    <nav aria-label="{{#cleanstr}} areasnav, local_ltqconsole {{/cleanstr}}" class="mb-3">
+        <ul class="nav nav-pills ltq-settingsareas-nav">
+            {{#areas}}
+                <li class="nav-item">
+                    <a class="nav-link{{#current}} active{{/current}}" href="{{url}}" data-area="{{id}}"
+                            {{#current}}aria-current="page"{{/current}}>{{name}}{{#changedtext}}
+                        <span class="badge text-bg-light ms-1">{{changedtext}}</span>{{/changedtext}}</a>
+                </li>
+            {{/areas}}
+        </ul>
+    </nav>
+
+    <form method="post" action="{{actionurl}}" class="mb-3" data-region="ltq-settingsareas-tiers">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="area" value="{{areaid}}">
+        <div role="group" aria-labelledby="ltq-settingsareas-tierlabel" class="d-flex flex-wrap align-items-center gap-2">
+            <span id="ltq-settingsareas-tierlabel" class="fw-bold">{{#str}} tierlabel, local_ltqconsole {{/str}}</span>
+            {{#tiers}}
+                <button type="submit" name="tier" value="{{id}}" aria-pressed="{{pressed}}"
+                        class="btn {{buttonclass}} ltq-settingsareas-tier">{{name}}</button>
+            {{/tiers}}
+        </div>
+    </form>
+
+    <section aria-labelledby="ltq-settingsareas-area" data-area="{{areaid}}">
+        <h3 id="ltq-settingsareas-area">{{areaname}}</h3>
+        <p>{{areadescription}}</p>
+        {{^hasgroups}}
+            <p class="alert alert-info">{{#str}} areasnone, local_ltqconsole {{/str}}</p>
+        {{/hasgroups}}
+        {{#groups}}
+            <section class="card mb-3 ltq-settingsareas-group" data-group="{{id}}"
+                    aria-labelledby="ltq-settingsareas-group-{{id}}">
+                <div class="card-body">
+                    <h4 id="ltq-settingsareas-group-{{id}}" class="h5">{{name}}{{#changedtext}}
+                        <span class="badge text-bg-primary ms-1">{{changedtext}}</span>{{/changedtext}}</h4>
+                    {{#hassettings}}
+                        <ul class="list-unstyled mb-0">
+                            {{#settings}}
+                                <li class="border-top py-2 ltq-settingsareas-setting{{#changed}}
+                                        ltq-settingsareas-changed{{/changed}}">
+                                    <div>
+                                        <span class="fw-bold">{{title}}</span>
+                                        {{#changed}}
+                                            <span class="badge text-bg-primary">{{changedlabel}}</span>
+                                        {{/changed}}
+                                        {{#tierlabel}}<span class="badge text-bg-secondary">{{tierlabel}}</span>{{/tierlabel}}
+                                    </div>
+                                    {{#description}}<div class="small">{{description}}</div>{{/description}}
+                                    <div class="small">{{defaulttext}}</div>
+                                    {{#shortname}}<div class="small"><code>{{shortname}}</code></div>{{/shortname}}
+                                    <div class="small">
+                                        <a href="{{url}}">{{edittext}}</a>
+                                    </div>
+                                </li>
+                            {{/settings}}
+                        </ul>
+                    {{/hassettings}}
+                    {{#hiddentext}}
+                        <p class="alert alert-warning mt-2 mb-0 ltq-settingsareas-hidden">{{hiddentext}}</p>
+                    {{/hiddentext}}
+                </div>
+            </section>
+        {{/groups}}
+    </section>
+
+    <p class="small">
+        <a href="{{searchurl}}">{{#str}} search, local_ltqconsole {{/str}}</a>
+        ·
+        <a href="{{classicurl}}">{{#str}} areasclassic, local_ltqconsole {{/str}}</a>
+    </p>
+</div>

@@ -19,6 +19,7 @@ White-Label-LMS der Learnteq UG auf unverändertem Moodle 5.1 bis 5.3 LTS. Docs-
 
 ## Qualitätssicherung
 - Kernseiten für Tests: [qa/referenzseiten.md](qa/referenzseiten.md)
+- Entwickler: [Erweiterungspunkte](entwickler/erweiterungspunkte.md), Vertragsprüfung `php tools/check_extension_points.php`
 - QA-Prozess je Release: [qa/qa-prozess.md](qa/qa-prozess.md), Vorlage QA-Bericht: [qa/qa-bericht-vorlage.md](qa/qa-bericht-vorlage.md), Berichte: `qa/berichte/`
 - Gesamtprüfung: `python3 -I tools/check_all.py` (Stories, Plugin-Matrix, Linter, Links, ADR-Register, Anforderungsabdeckung)
 - Einzelwerkzeuge: `phase-1/tools/build_index.py`, `phase-2/tools/build_matrix.py`, `phase-2/tools/plugin_evidence.py`, `tools/lint_docs.py`

@@ -1,0 +1,63 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqconsole/settings_search
+
+    Search over the settings of the site administration: form, status line and hits. Works without JavaScript
+    as a form sent by GET; with JavaScript the hits follow the typing.
+
+    Context variables required for this template:
+    * actionurl - Address of the form
+    * maxlength - Longest query
+    * query - Query that was searched
+    * status - Status line: number of hits, no hits, or the hint
+    * hashits - Whether there are hits
+    * hits - Hits, see local_ltqconsole/settings_results
+
+    Example context (json):
+    {
+        "actionurl": "https://example.com/local/ltqconsole/search.php",
+        "maxlength": 100,
+        "query": "password",
+        "status": "Hits: 1",
+        "hashits": true,
+        "hits": [
+            { "type": "setting", "typelabel": "Setting", "title": "Password policy",
+              "path": "Security > Site security settings", "description": "Checks passwords against rules.",
+              "shortname": "passwordpolicy",
+              "url": "https://example.com/admin/settings.php?section=sitepolicies#admin-passwordpolicy",
+              "moduleoff": false, "flagurl": "" }
+        ]
+    }
+}}
+<div class="ltq-settingsearch" data-region="ltq-settingsearch">
+    <p>{{#str}} searchintro, local_ltqconsole {{/str}}</p>
+    <form method="get" action="{{actionurl}}" role="search" class="mb-3"
+            aria-label="{{#cleanstr}} search, local_ltqconsole {{/cleanstr}}">
+        <label for="ltq-settingsearch-q" class="form-label">{{#str}} searchlabel, local_ltqconsole {{/str}}</label>
+        <div class="d-flex flex-wrap gap-2">
+            <input type="search" id="ltq-settingsearch-q" name="q" value="{{query}}" maxlength="{{maxlength}}"
+                class="form-control form-control-lg ltq-settingsearch-input" autocomplete="off"
+                aria-describedby="ltq-settingsearch-status">
+            <button type="submit" class="btn btn-primary btn-lg">{{#str}} searchsubmit, local_ltqconsole {{/str}}</button>
+        </div>
+    </form>
+    <p id="ltq-settingsearch-status" role="status" data-region="ltq-settingsearch-status">{{status}}</p>
+    <div data-region="ltq-settingsearch-results">
+        {{> local_ltqconsole/settings_results }}
+    </div>
+</div>

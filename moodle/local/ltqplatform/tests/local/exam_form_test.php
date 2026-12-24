@@ -248,6 +248,8 @@ final class exam_form_test extends platform_testcase {
         $names = array_map(fn($e) => $e->eventname, $events->get_events());
         $this->assertContains('\\local_ltqplatform\\event\\exam_capacity_requested', $names);
         $this->assertContains('\\local_ltqplatform\\event\\exam_capacity_answered', $names);
+        $this->assert_other_matches_schema($events->get_events(), \local_ltqplatform\event\exam_capacity_requested::class);
+        $this->assert_other_matches_schema($events->get_events(), \local_ltqplatform\event\exam_capacity_answered::class);
         $this->assertSame(1, $DB->count_records(reservations::TABLE));
 
         // Saving unchanged does not ask again.

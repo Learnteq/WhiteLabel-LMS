@@ -104,4 +104,34 @@ class preset_undone extends \core\event\base {
     public static function get_other_mapping() {
         return false;
     }
+
+    /**
+     * JSON Schema of other (ADR-0024 decision 4).
+     *
+     * @return array
+     */
+    public static function get_other_schema(): array {
+        return [
+            '$schema' => 'https://json-schema.org/draft/2020-12/schema',
+            'type' => 'object',
+            'required' => ['runuuid', 'undonerunuuid', 'presetid', 'origin', 'changecount'],
+            'properties' => [
+                'runuuid' => ['type' => 'string', 'maxLength' => 36],
+                'undonerunuuid' => ['type' => 'string', 'maxLength' => 36],
+                'presetid' => ['type' => 'string', 'maxLength' => 64],
+                'origin' => ['type' => 'string', 'enum' => ['ui', 'cli']],
+                'changecount' => ['type' => 'integer'],
+            ],
+            'additionalProperties' => false,
+        ];
+    }
+
+    /**
+     * Catalogue information.
+     *
+     * @return array
+     */
+    public static function get_catalog_info(): array {
+        return ['personaldata' => false, 'auditcategory' => 'preset', 'since' => '0.1.0'];
+    }
 }

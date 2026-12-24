@@ -1,0 +1,14 @@
+{
+    "version": 2,
+    "order": 20,
+    "source": "core_course\\reportbuilder\\datasource\\participants",
+    "columns": [
+        {"id": "course:fullname", "sort": "asc"},
+        {"id": "user:username", "aggregation": "count", "heading": "heading_enrolments"},
+        {"id": "completion:timecompleted", "aggregation": "count", "heading": "heading_completed"},
+        {"id": "completion:completed", "aggregation": "percent", "heading": "heading_share"}
+    ],
+    "conditions": ["enrolment:status", "user:suspended"],
+    "conditionvalues": {"enrolment:status_operator": 1, "enrolment:status_value": 0, "user:suspended_operator": 2},
+    "filters": ["course:courseselector"]
+}

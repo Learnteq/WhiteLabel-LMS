@@ -1,5 +1,80 @@
 # Änderungen theme_ltq
 
+## 0.6.0 (unveröffentlicht)
+
+Version 2026122400 (US-E01-002). `requires` und `supported` unverändert, keine Datenbankänderung, keine neuen Einstellungen. 0.5.0 (Hintergrundbild der Login-Seite) liegt in einem eigenen Zweig.
+
+### Geändert
+
+- Die Schaltflächen der Identitätsanbieter stehen auf der Login-Seite über dem lokalen Anmeldeformular, auch in der Reihenfolge von Vorlesen und Fokus (AK1). Die Renderer-Methode `render_login()` lässt den Kern das Formular ohne Anbieter rendern und setzt die Schaltflächen davor; ein Template des Kerns wird nicht kopiert. Bei „Nur Single Sign-on“ bleibt die Ausgabe des Kerns.
+- Kann die Plattform nach der Rückkehr vom OAuth-2-Anbieter kein Token abrufen, zeigt die Fehlerseite statt der technischen Meldung den Namen des Anbieters und die Support-Adresse der Website als Live-Region, ohne Stacktrace (Teil von AK4). Die Adresse erscheint nur, wenn der Support für alle sichtbar ist (`supportavailability`), sonst „Ihre Ansprechstelle“.
+
+### Grenzen
+
+- Erreicht schon der Browser den Anbieter nicht, kommt er nicht zur Plattform zurück; dann gibt es keine Meldung. Fehler beim Abruf der Nutzerdaten und SAML 2.0 (`auth_saml2`) zeigen weiter die Meldung des Kerns beziehungsweise des Plugins.
+
+## 0.5.0 (unveröffentlicht)
+
+Version 2026122400: Ankündigungen im Kurs-Header (US-E09-005, OP-7.V09 teilweise). `requires` und `supported` unverändert, keine Datenbankänderung, keine neuen Einstellungen, kein Template-Override.
+
+### Neu
+
+- Schaltfläche „Ankündigung“ im Kurs-Header für Personen mit `mod/forum:addnews`, die nach der Prüfung des Kerns (einschließlich Gruppenmodus) tatsächlich schreiben dürfen. Sie öffnet das Formular im Ankündigungsforum des Kerns.
+- Hinweis auf die zuletzt veröffentlichte, gerade sichtbare Ankündigung bis zum Schließen. Zeitgesteuerte Beiträge zählen ab ihrem Anzeigebeginn. Wird die neueste gelöscht oder läuft sie ab, kann eine früher geschlossene ältere wieder erscheinen. Der Stand liegt je Kurs in der Nutzerpräferenz `theme_ltq_announcement_<Kurs>` und ist im Datenschutz-Provider beschrieben.
+- Feature-Schlüssel `theme_ltq:announcements` (Standard an; Instanz, Kategorie, Kurs).
+
+### Nicht enthalten
+
+- Versand und Versandzeit bleiben Kernfunktion: Auswahl zum sofortigen Senden im Forumsformular (nur mit `moodle/course:manageactivities`) und Cron mindestens alle 5 Minuten.
+- Die übrigen Anteile von OP-7.V09.
+
+### Tests
+
+- PHPUnit: `tests/local/announcement_test.php`, Ergänzung in `tests/privacy/provider_test.php`.
+
+Version 2026122302: Ausgaberegion auf der Kursseite (US-E28-001, EP-01). `requires` und `supported` unverändert, keine Datenbankänderung, keine neuen Einstellungen, kein Template-Override.
+
+### Neu
+
+- Hook `theme_ltq\hook\region_extend` mit der Region `course_after_sections` unter der Abschnittsliste der Kursseite, ausgegeben über `core_renderer::main_content()`. Jeder Beitrag wird einzeln erzeugt und gerendert; ohne Ausgabe bleibt die Seite unverändert.
+
+### Nicht enthalten
+
+- Die übrigen Regionen aus EP-01, die Punkte auf Dashboard, Aktivitätsseite und in der Editor-Werkzeugleiste, das Beispiel-Plugin und die Signaturdatei mit Vertragstest.
+- Die Pflicht zur Angabe von Recht und Feature-Schlüssel je Registrierung (ADR-0016 Entscheidung 5) erzwingt der Hook nicht; der Rückruf prüft beides selbst.
+
+### Tests
+
+- PHPUnit: `tests/hook/region_extend_test.php`.
+
+Version 2026122301: Hintergrundbild der Login-Seite (US-E01-001 AK1, US-E15-004 AK1 und AK2). `requires` und `supported` unverändert, keine Datenbankänderung, keine Template-Änderung an der Auszeichnung.
+
+### Neu
+
+- Einstellung „Hintergrundbild der Login-Seite“ (Grundlagen). Das Bild wird beim Speichern mit der Bildbearbeitung des Kerns (GD) als WebP in 768, 1280 und 1920 Pixel Breite erzeugt und ab 992, 1200 und 1400 Pixel Fensterbreite in der Markenfläche gezeigt (`classes/local/login_background.php`). Der Panel-Text steht dann auf einer deckenden Fläche (`primary-950`, Weiß), sein Kontrast hängt nicht vom Bild ab. Ohne Bild bleibt die Login-Seite unverändert.
+- JPEG-Fotos mit EXIF-Drehung werden vor dem Umwandeln aufgerichtet. Nach einer fehlgeschlagenen Umwandlung versucht erneutes Speichern derselben Datei es wieder.
+
+### Nicht erfüllt oder nicht geprüft
+
+- Unter 992 Pixel gibt es keine Markenfläche und damit kein Bild.
+- Lighthouse Performance (US-E15-004 AK1) und axe-core (AK2) wurden nicht gemessen. Die Zielgröße von 150 KB bis 1280 Pixel wird durch Senken der Qualität bis 50 angestrebt, nicht erzwungen.
+- Die EXIF-Drehung von JPEG-Fotos wird nur mit der PHP-Erweiterung `exif` angewendet (Kern-Methode `stored_file::rotate_image()`: 90, 180 und 270 Grad, keine Spiegelungen, nur mit EXIF-Bildmaßen).
+
+### Tests
+
+- PHPUnit: `tests/local/login_background_test.php`.
+
+Version 2026122300: Lernpfad im Kurs (US-E07-003, `neu:theme_lernpfad`, OP-7.V10). `requires` und `supported` unverändert, keine Datenbankänderung, kein neuer Template-Override.
+
+### Neu
+
+- Feature-Schlüssel `theme_ltq:learningpath` („Lernpfad-Layout“) in der Steuerkonsole, Standard aus, schaltbar je Instanz, Kategorie und Kurs (ADR-0013). Ohne `local_ltqconsole` erscheint kein Lernpfad.
+- Kursseite für Lernende: geordnete Liste der Stationen über den Kursinhalten mit „Schritt n von m“, Status als Text und Symbol, aktuelle Station hervorgehoben (`aria-current="step"`), senkrecht ohne waagerechtes Scrollen. Klasse `local/learning_path.php`, Template `theme_ltq/learning_path`, Ausgabe über `core_renderer::main_content()`, Regeln in `scss/ltq/_course.scss`.
+
+### Tests
+
+- PHPUnit: `tests/local/learning_path_test.php`.
+
 ## 0.4.0 (unveröffentlicht)
 
 Version 2026122100, Inkrement 21 der Phase 7: Überarbeitung der Oberfläche nach [ADR-0030](../../../docs/adr/0030-visuelle-richtung-theme.md) (Richtung „Premium-SaaS-Standard“). `requires` und `supported` unverändert, keine Datenbankänderung, keine neuen Einstellungen, keine Template-Änderung.
@@ -24,6 +99,9 @@ Version 2026122100, Inkrement 21 der Phase 7: Überarbeitung der Oberfläche nac
 ### Tests
 
 - PHPUnit: `tests/local/surfaces_styles_test.php` (6 Tests: Position des Partials mit und ohne Farbmodus des Kerns, Farben nur aus Tokens, `!important` nur gegen Inline-Stil und Utility-Klassen von Boost, Ersatz nur der erzeugten Muster, Kontrastkorrekturen im kompilierten CSS, Modus erzwungener Farben).
+- US-E12-001 AK1: `tests/local/token_colours_test.php` schlägt fehl, sobald ein Theme-SCSS außerhalb von `_tokens.scss` einen Hex-Farbwert enthält (PHPUnit-Prüfung anstelle einer Stylelint-Regel).
+- US-E12-010 AK1, AK5: `tests/local/static_analysis_test.php` prüft Versionsvergleiche außerhalb der Kompatibilitätsschicht und Klassen oder Attribute der Bootstrap-4-Schicht. Einziger Fund war der Selektor `.sr-only-focusable` in `_base.scss`; er ist entfernt, die Sprunglinks verwenden seit 5.1 `.visually-hidden-focusable`.
+- US-E12-009 AK1: `tests/local/size_budget_test.php` schlägt fehl, wenn das kompilierte CSS von `theme_ltq` mit gzip mehr als 60 KB größer als das von Boost ist oder das JavaScript des Themes 40 KB überschreitet.
 
 ## 0.3.1 (unveröffentlicht)
 

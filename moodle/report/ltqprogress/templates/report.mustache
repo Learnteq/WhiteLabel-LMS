@@ -1,0 +1,151 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template report_ltqprogress/report
+
+    Course report: participants with completion rate, open submissions and last access (US-E10-002).
+
+    Context variables required for this template:
+    * courseid - Id of the course
+    * rows - Participants of the current page
+    * hasrows - Whether there are participants
+    * total - Number of participants on all pages
+    * inactiveonly - Whether the filter "inactive" is set
+    * inactivedays - Days without access after which a participant counts as inactive
+    * allurl, inactiveurl - Links of the filter
+    * completionenabled - Whether completion tracking is on in the course
+    * canmessage - Whether the bulk message is offered
+    * messageurl - Target of the bulk message
+    * selectall - Checkbox that selects all participants of the page (HTML of the core)
+    * groupmenu - Group menu of the core (HTML)
+    * pagingbar - Paging bar of the core (HTML)
+
+    Example context (json):
+    {
+        "courseid": 5,
+        "hasrows": true,
+        "total": 2,
+        "inactiveonly": false,
+        "inactivedays": 14,
+        "allurl": "https://example.com/report/ltqprogress/index.php?id=5",
+        "inactiveurl": "https://example.com/report/ltqprogress/index.php?id=5&inactive=1",
+        "completionenabled": true,
+        "canmessage": false,
+        "messageurl": "https://example.com/report/ltqprogress/message.php",
+        "selectall": "",
+        "groupmenu": "",
+        "pagingbar": "",
+        "rows": [
+            {
+                "userid": 11,
+                "fullname": "Lea Learner",
+                "profileurl": "https://example.com/user/view.php?id=11&course=5",
+                "haspercent": true,
+                "percent": 50,
+                "completed": 1,
+                "total": 2,
+                "opensubmissions": 1,
+                "hasaccess": true,
+                "lastaccess": "7/12/26, 08:00",
+                "inactive": false,
+                "checkbox": ""
+            },
+            {
+                "userid": 12,
+                "fullname": "Sam Sleeper",
+                "profileurl": "https://example.com/user/view.php?id=12&course=5",
+                "haspercent": true,
+                "percent": 0,
+                "completed": 0,
+                "total": 2,
+                "opensubmissions": 2,
+                "hasaccess": false,
+                "lastaccess": "",
+                "inactive": true,
+                "checkbox": ""
+            }
+        ]
+    }
+}}
+<div class="report-ltqprogress" id="report-ltqprogress" data-region="report-ltqprogress">
+    <h2>{{#str}} pluginname, report_ltqprogress {{/str}}</h2>
+    <p>{{#str}} intro, report_ltqprogress, {{inactivedays}} {{/str}}</p>
+    {{^completionenabled}}
+        <div class="alert alert-info" role="status">{{#str}} completiondisabled, report_ltqprogress {{/str}}</div>
+    {{/completionenabled}}
+    {{{groupmenu}}}
+    <nav aria-label="{{#str}} filterlabel, report_ltqprogress {{/str}}" class="mb-3">
+        <ul class="nav nav-pills">
+            <li class="nav-item">
+                <a class="nav-link{{^inactiveonly}} active{{/inactiveonly}}" href="{{allurl}}"
+                    {{^inactiveonly}}aria-current="page"{{/inactiveonly}}>{{#str}} filterall, report_ltqprogress {{/str}}</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link{{#inactiveonly}} active{{/inactiveonly}}" href="{{inactiveurl}}"
+                    {{#inactiveonly}}aria-current="page"{{/inactiveonly}}>{{#str}} filterinactive, report_ltqprogress {{/str}}</a>
+            </li>
+        </ul>
+    </nav>
+    <p role="status" data-region="report-ltqprogress-count">
+        {{#inactiveonly}}{{#str}} inactivecount, report_ltqprogress, {"count": {{total}}, "days": {{inactivedays}} } {{/str}}{{/inactiveonly}}
+        {{^inactiveonly}}{{#str}} participantcount, report_ltqprogress, {{total}} {{/str}}{{/inactiveonly}}
+    </p>
+    {{#hasrows}}
+        <form method="post" action="{{messageurl}}">
+            <input type="hidden" name="id" value="{{courseid}}">
+            {{#inactiveonly}}<input type="hidden" name="inactive" value="1">{{/inactiveonly}}
+            <div class="table-responsive">
+                <table class="table generaltable">
+                    <caption class="visually-hidden">{{#str}} tablecaption, report_ltqprogress {{/str}}</caption>
+                    <thead>
+                        <tr>
+                            {{#canmessage}}<th scope="col">{{{selectall}}}</th>{{/canmessage}}
+                            <th scope="col">{{#str}} colname, report_ltqprogress {{/str}}</th>
+                            <th scope="col">{{#str}} colcompletion, report_ltqprogress {{/str}}</th>
+                            <th scope="col">{{#str}} colopen, report_ltqprogress {{/str}}</th>
+                            <th scope="col">{{#str}} collastaccess, report_ltqprogress {{/str}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#rows}}
+                            <tr data-region="report-ltqprogress-row" data-userid="{{userid}}">
+                                {{#canmessage}}<td>{{{checkbox}}}</td>{{/canmessage}}
+                                <th scope="row"><a href="{{profileurl}}">{{fullname}}</a></th>
+                                <td>
+                                    {{#haspercent}}
+                                        {{#str}} percentof, report_ltqprogress, {"percent": {{percent}}, "completed": {{completed}}, "total": {{total}} } {{/str}}
+                                    {{/haspercent}}
+                                    {{^haspercent}}{{#str}} nottracked, report_ltqprogress {{/str}}{{/haspercent}}
+                                </td>
+                                <td>{{opensubmissions}}</td>
+                                <td>
+                                    {{#hasaccess}}{{lastaccess}}{{/hasaccess}}
+                                    {{^hasaccess}}{{#str}} never, report_ltqprogress {{/str}}{{/hasaccess}}
+                                    {{#inactive}}<strong>({{#str}} inactive, report_ltqprogress {{/str}})</strong>{{/inactive}}
+                                </td>
+                            </tr>
+                        {{/rows}}
+                    </tbody>
+                </table>
+            </div>
+            {{{pagingbar}}}
+            {{#canmessage}}
+                <button type="submit" class="btn btn-primary">{{#str}} messageselected, report_ltqprogress {{/str}}</button>
+            {{/canmessage}}
+        </form>
+    {{/hasrows}}
+</div>

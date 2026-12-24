@@ -1,0 +1,130 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqaudit/dataprotection
+
+    Data protection evidence (US-E25-004): navigation between data requests, policy versions and privacy providers,
+    and the table of the current part. Read only.
+
+    @copyright  2026 Learnteq UG (haftungsbeschränkt)
+    @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Example context (json):
+    {
+        "views": [
+            {"url": "https://example.org/local/ltqaudit/dataprotection.php?view=requests", "label": "Data requests",
+             "current": true},
+            {"url": "https://example.org/local/ltqaudit/dataprotection.php?view=policies", "label": "Policy versions",
+             "current": false}
+        ],
+        "isrequests": true,
+        "ispolicies": false,
+        "isproviders": false,
+        "total": 1,
+        "hasitems": true,
+        "items": [
+            {"id": 3, "type": "Export all of my personal data", "status": "Complete", "created": "1/02/27, 09:00",
+             "completed": "5/02/27, 09:00", "days": 4, "overdue": "No", "marked": false}
+        ],
+        "pagingbar": ""
+    }
+}}
+<nav aria-label="{{#cleanstr}}dataprotection, local_ltqaudit{{/cleanstr}}">
+    <ul class="nav nav-pills mb-3">
+        {{#views}}
+        <li class="nav-item">
+            <a class="nav-link{{#current}} active{{/current}}" href="{{url}}" {{#current}}aria-current="page"{{/current}}>{{label}}</a>
+        </li>
+        {{/views}}
+    </ul>
+</nav>
+{{#isrequests}}
+<p>{{#str}}dataprotection:requestsnote, local_ltqaudit{{/str}}</p>
+{{/isrequests}}
+{{#ispolicies}}
+<p>{{#str}}dataprotection:policiesnote, local_ltqaudit{{/str}}</p>
+{{/ispolicies}}
+{{#isproviders}}
+<p>{{#str}}dataprotection:providersnote, local_ltqaudit{{/str}}</p>
+{{/isproviders}}
+<p role="status">{{#str}}dataprotection:total, local_ltqaudit, {{total}}{{/str}}</p>
+{{#hasitems}}
+<div class="local-ltqaudit-tablewrap" tabindex="0" role="region" aria-label="{{#cleanstr}}dataprotection:table, local_ltqaudit{{/cleanstr}}">
+    <table class="table generaltable" id="local-ltqaudit-dataprotection">
+        <thead>
+            <tr>
+                {{#isrequests}}
+                <th scope="col">{{#str}}dataprotection:id, local_ltqaudit{{/str}}</th>
+                <th scope="col">{{#str}}dataprotection:type, local_ltqaudit{{/str}}</th>
+                <th scope="col">{{#str}}dataprotection:status, local_ltqaudit{{/str}}</th>
+                <th scope="col">{{#str}}dataprotection:received, local_ltqaudit{{/str}}</th>
+                <th scope="col">{{#str}}dataprotection:completed, local_ltqaudit{{/str}}</th>
+                <th scope="col">{{#str}}dataprotection:days, local_ltqaudit{{/str}}</th>
+                <th scope="col">{{#str}}dataprotection:overdue, local_ltqaudit{{/str}}</th>
+                {{/isrequests}}
+                {{#ispolicies}}
+                <th scope="col">{{#str}}dataprotection:policy, local_ltqaudit{{/str}}</th>
+                <th scope="col">{{#str}}dataprotection:version, local_ltqaudit{{/str}}</th>
+                <th scope="col">{{#str}}dataprotection:status, local_ltqaudit{{/str}}</th>
+                <th scope="col">{{#str}}dataprotection:created, local_ltqaudit{{/str}}</th>
+                <th scope="col">{{#str}}dataprotection:firstaccepted, local_ltqaudit{{/str}}</th>
+                <th scope="col">{{#str}}dataprotection:lastaccepted, local_ltqaudit{{/str}}</th>
+                <th scope="col">{{#str}}dataprotection:acceptances, local_ltqaudit{{/str}}</th>
+                {{/ispolicies}}
+                {{#isproviders}}
+                <th scope="col">{{#str}}dataprotection:plugin, local_ltqaudit{{/str}}</th>
+                <th scope="col">{{#str}}dataprotection:component, local_ltqaudit{{/str}}</th>
+                <th scope="col">{{#str}}dataprotection:status, local_ltqaudit{{/str}}</th>
+                {{/isproviders}}
+            </tr>
+        </thead>
+        <tbody>
+            {{#items}}
+            <tr {{#marked}}class="table-warning"{{/marked}}>
+                {{#isrequests}}
+                <th scope="row">{{id}}</th>
+                <td>{{type}}</td>
+                <td>{{status}}</td>
+                <td>{{created}}</td>
+                <td>{{completed}}</td>
+                <td>{{days}}</td>
+                <td>{{overdue}}</td>
+                {{/isrequests}}
+                {{#ispolicies}}
+                <th scope="row">{{name}}</th>
+                <td>{{revision}}</td>
+                <td>{{status}}</td>
+                <td>{{created}}</td>
+                <td>{{firstaccepted}}</td>
+                <td>{{lastaccepted}}</td>
+                <td>{{acceptances}}</td>
+                {{/ispolicies}}
+                {{#isproviders}}
+                <th scope="row">{{name}}</th>
+                <td>{{component}}</td>
+                <td>{{status}}</td>
+                {{/isproviders}}
+            </tr>
+            {{/items}}
+        </tbody>
+    </table>
+</div>
+{{{pagingbar}}}
+{{/hasitems}}
+{{^hasitems}}
+<p>{{#str}}dataprotection:noentries, local_ltqaudit{{/str}}</p>
+{{/hasitems}}

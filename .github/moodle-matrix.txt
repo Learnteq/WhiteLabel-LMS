@@ -2,11 +2,11 @@
 #   Plugin-Pfad unter moodle/ | Moodle-Zweig | PHP | Datenbank | Zusatz-Plugins (durch Leerzeichen getrennt, optional)
 # PostgreSQL läuft mit der kleinsten, MariaDB mit der größten PHP-Version des Zweigs.
 # Welche Zeilen in welcher Stufe laufen, bestimmt .github/scripts/plan-matrix.sh (siehe TESTING.md).
-local/ltqconsole|MOODLE_501_STABLE|8.2|pgsql|
+local/ltqconsole|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqbuilder
 local/ltqconsole|MOODLE_501_STABLE|8.4|mariadb|
-local/ltqconsole|MOODLE_502_STABLE|8.3|pgsql|
+local/ltqconsole|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqbuilder
 local/ltqconsole|MOODLE_502_STABLE|8.4|mariadb|
-local/ltqconsole|MOODLE_503_STABLE|8.3|pgsql|
+local/ltqconsole|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqbuilder
 local/ltqconsole|MOODLE_503_STABLE|8.4|mariadb|
 theme/ltq|MOODLE_501_STABLE|8.2|pgsql|blocks/ltqnext local/ltqconsole
 theme/ltq|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
@@ -134,3 +134,62 @@ local/ltqteamview|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole local/l
 local/ltqteamview|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
 local/ltqteamview|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole local/ltqcompliance
 local/ltqteamview|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+# local/ltqcalendar hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen; auf
+# PostgreSQL kommt theme_ltq dazu (Kopfaktion im Kalender und Seite des Abos mit der Kopfzeile des Themes), auf
+# MariaDB nicht (Nachweis mit Boost). Schlüssel, Abruf und Kalender im iCalendar-Format laufen auf beiden
+# Datenbanken.
+local/ltqcalendar|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqcalendar|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqcalendar|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqcalendar|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqcalendar|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqcalendar|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+# report/ltqprogress hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen; auf
+# PostgreSQL kommt theme_ltq dazu (Bericht und Nachrichtenformular mit dem Theme), auf MariaDB nicht (Nachweis mit
+# Boost). Abschluss, Abgaben von mod_assign, Gruppen und Nachrichten laufen auf beiden Datenbanken.
+report/ltqprogress|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+report/ltqprogress|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+report/ltqprogress|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+report/ltqprogress|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+report/ltqprogress|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+report/ltqprogress|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+# local/ltqenrol hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen; auf
+# PostgreSQL kommt theme_ltq dazu (Formular mit dem Theme), auf MariaDB nicht (Nachweis mit Boost). Die
+# Einschreibe-Plugins des Kerns (self, guest, cohort, meta) laufen auf beiden Datenbanken.
+local/ltqenrol|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqenrol|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqenrol|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqenrol|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqenrol|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqenrol|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+# local/ltqterms hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen; auf
+# PostgreSQL kommt theme_ltq dazu (Seite mit dem Theme), auf MariaDB nicht (Nachweis mit Boost). Das lokale
+# Sprachpaket liegt im Datenverzeichnis und läuft auf beiden Datenbanken gleich.
+local/ltqterms|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqterms|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqterms|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqterms|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqterms|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqterms|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+# local/ltqpaths hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen; auf
+# PostgreSQL kommt theme_ltq dazu (Seite mit dem Theme), auf MariaDB nicht (Nachweis mit Boost).
+local/ltqpaths|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqpaths|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqpaths|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqpaths|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqpaths|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqpaths|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+# local/ltqreports hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen; auf
+# PostgreSQL läuft zusätzlich theme/ltq mit. Die Berichte aus Vorlagen laufen auf beiden Datenbanken.
+local/ltqreports|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqreports|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqreports|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqreports|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqreports|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqreports|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+../devkit/local/ltqexample|MOODLE_501_STABLE|8.2|pgsql|local/ltqconsole theme/ltq local/ltqbuilder local/ltqcontent local/ltqa11y blocks/ltqgrading admin/tool/ltqmetrics admin/tool/ltqpresets
+../devkit/local/ltqexample|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole theme/ltq local/ltqbuilder local/ltqcontent local/ltqa11y blocks/ltqgrading admin/tool/ltqmetrics admin/tool/ltqpresets
+../devkit/local/ltqexample|MOODLE_502_STABLE|8.3|pgsql|local/ltqconsole theme/ltq local/ltqbuilder local/ltqcontent local/ltqa11y blocks/ltqgrading admin/tool/ltqmetrics admin/tool/ltqpresets
+../devkit/local/ltqexample|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole theme/ltq local/ltqbuilder local/ltqcontent local/ltqa11y blocks/ltqgrading admin/tool/ltqmetrics admin/tool/ltqpresets
+../devkit/local/ltqexample|MOODLE_503_STABLE|8.3|pgsql|local/ltqconsole theme/ltq local/ltqbuilder local/ltqcontent local/ltqa11y blocks/ltqgrading admin/tool/ltqmetrics admin/tool/ltqpresets
+../devkit/local/ltqexample|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole theme/ltq local/ltqbuilder local/ltqcontent local/ltqa11y blocks/ltqgrading admin/tool/ltqmetrics admin/tool/ltqpresets

@@ -18,6 +18,7 @@ namespace theme_ltq\privacy;
 
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\writer;
+use theme_ltq\local\announcement;
 use theme_ltq\local\appearance;
 use theme_ltq\local\colour_mode;
 use theme_ltq\local\compat;
@@ -48,6 +49,7 @@ class provider implements
         $collection->add_user_preference(appearance::PREF_FONTSCALE, 'privacy:metadata:preference:fontscale');
         $collection->add_user_preference(appearance::PREF_READABLEFONT, 'privacy:metadata:preference:readablefont');
         $collection->add_user_preference(appearance::PREF_MOTION, 'privacy:metadata:preference:motion');
+        $collection->add_user_preference(announcement::PREFERENCE_PREFIX, 'privacy:metadata:preference:announcement');
         return $collection;
     }
 
@@ -72,6 +74,18 @@ class provider implements
                     get_string('privacy:preference:' . $key, 'theme_ltq', appearance::label($preference, $value))
                 );
             }
+        }
+        foreach (get_user_preferences(null, null, $userid) as $name => $value) {
+            if (!str_starts_with($name, announcement::PREFERENCE_PREFIX)) {
+                continue;
+            }
+            $courseid = substr($name, strlen(announcement::PREFERENCE_PREFIX));
+            writer::export_user_preference(
+                'theme_ltq',
+                $name,
+                $value,
+                get_string('privacy:preference:announcement', 'theme_ltq', $courseid)
+            );
         }
         $mode = get_user_preferences(compat::OWN_COLOUR_PREFERENCE, null, $userid);
         if (!colour_mode::is_valid($mode)) {

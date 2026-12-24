@@ -93,12 +93,15 @@ class get_security_log extends external_api {
         int $page = 0,
         int $perpage = 50
     ): array {
+        global $USER;
         $params = self::validate_parameters(self::execute_parameters(), [
             'category' => $category, 'userid' => $userid, 'timefrom' => $timefrom, 'timeto' => $timeto,
             'sinceid' => $sinceid, 'page' => $page, 'perpage' => $perpage,
         ]);
         $context = \context_system::instance();
         self::validate_context($context);
+        // The access of an auditor ends with the date of the grant (US-E25-001 AK2).
+        \local_ltqaudit\local\auditors::expire((int) $USER->id);
         require_capability('local/ltqaudit:viewsecuritylog', $context);
         if (!compat::feature_enabled()) {
             throw new \moodle_exception('featuredisabled', 'local_ltqaudit');

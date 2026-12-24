@@ -51,3 +51,21 @@ Keine.
 ## 7 Freigabe
 
 Keine Freigabe (Inkrement). Merge nach grünem CI-Lauf.
+
+## Nachtrag 2026-12-24: Hintergrundbild der Login-Seite (0.5.0, US-E01-001, US-E15-004)
+
+Quelle: Review zum Pull Request 68, Commit b989f59 und Gegenlesen dieses Commits gegen den Kern 5.1 und 5.3. Die Schweren sind nachträglich aus der Änderung eingestuft. PHPUnit, Behat, Lighthouse, axe und CI sind nicht gelaufen.
+
+| ID | Schwere | Befund | Reparatur | Test | Stand |
+|---|---|---|---|---|---|
+| QA-TH0.5.0-001 | mittel | Die EXIF-Drehung von JPEG-Fotos wurde beim Umwandeln nicht angewendet | Bild vor dem Umwandeln aufrichten (b989f59) | `login_background_test::test_exif_orientation` | behoben, Nachtest offen |
+| QA-TH0.5.0-002 | niedrig | Nach einer fehlgeschlagenen Umwandlung löste erneutes Speichern derselben Datei keinen neuen Versuch aus | Einstellung nach dem Fehlschlag leeren (b989f59) | `login_background_test::test_failed_conversion_is_retried` | behoben, Nachtest offen |
+| QA-TH0.5.0-003 | niedrig | Die aufgerichtete Kopie in voller Auflösung lag im ohne Anmeldung ausgelieferten Dateibereich und blieb dort nach einem Abbruch durch fatalen Fehler liegen | eigener, nicht ausgelieferter Dateibereich, der vor jedem Lauf geleert wird | `login_background_test::test_leftover_work_file_removed` | behoben, Nachtest offen |
+## Nachtrag 2026-12-24: Single Sign-on auf der Login-Seite (0.6.0, US-E01-002)
+
+Quelle: Review des Zweigs `feature/login-sso-oben`, gegen den Kern 5.1 und 5.3 gelesen. Ausgeführt wurde nur `php -l`. PHPUnit, Behat, Lighthouse, axe und CI: nicht ausgeführt.
+
+| ID | Schwere | Befund | Reparatur | Test | Stand |
+|---|---|---|---|---|---|
+| QA-TH0.6.0-001 | mittel | Jede Fehlerseite las den Parameter `id`; bei `?id[]=1` brach deshalb die Fehlerseite selbst ab | `id` erst lesen, wenn Skript und Fehlercode passen | `sso_login_test::test_outage_message_ignores_array_id` | behoben, Nachtest nicht ausgeführt |
+| QA-TH0.6.0-002 | niedrig | Ab 5.3 erschien ein Anbietername wie „R&D“ in der Meldung als „R&amp;D“ (doppelt maskiert) | Name als reinen Text übergeben, die Maskierung macht `fatal_error()` des Kerns | `sso_login_test::test_outage_message` (schlägt vorher nur unter 5.3 fehl) | behoben, Nachtest nicht ausgeführt |

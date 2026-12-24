@@ -1,0 +1,60 @@
+{
+    "type": "write",
+    "capabilities": "local/ltqbuilder:publish",
+    "parameters": {
+        "pageid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        },
+        "revisionid": {
+            "type": "int",
+            "required": "required",
+            "null": true
+        }
+    },
+    "returns": {
+        "type": "object",
+        "required": "required",
+        "null": false,
+        "keys": {
+            "revision": {
+                "type": "object",
+                "required": "required",
+                "null": false,
+                "keys": {
+                    "id": {
+                        "type": "int",
+                        "required": "required",
+                        "null": true
+                    },
+                    "status": {
+                        "type": "alpha",
+                        "required": "required",
+                        "null": true
+                    },
+                    "schemaversion": {
+                        "type": "raw",
+                        "required": "required",
+                        "null": true
+                    },
+                    "checksum": {
+                        "type": "alphanum",
+                        "required": "required",
+                        "null": true
+                    },
+                    "userid": {
+                        "type": "int",
+                        "required": "required",
+                        "null": true
+                    },
+                    "timecreated": {
+                        "type": "int",
+                        "required": "required",
+                        "null": true
+                    }
+                }
+            }
+        }
+    }
+}

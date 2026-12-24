@@ -176,6 +176,7 @@ final class limits_test extends platform_testcase {
         $this->assertSame(100, $snapshot['limits']['users']['level']);
         $this->assertTrue($snapshot['complete']);
         $reached = array_filter($events->get_events(), fn($e) => $e instanceof \local_ltqplatform\event\limit_reached);
+        $this->assert_other_matches_schema($events->get_events(), \local_ltqplatform\event\limit_reached::class);
         $this->assertCount(2, $reached);
         $this->assertCount($recipients, $messages->get_messages());
         $this->assertStringContainsString(get_string('limit_users', 'local_ltqplatform'), $messages->get_messages()[0]->subject);

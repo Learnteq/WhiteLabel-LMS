@@ -1,5 +1,71 @@
 # Änderungen local_ltqconsole
 
+## 0.4.0 (unveröffentlicht)
+
+Version 2026122400: Setup-Assistent für die Ersteinrichtung (US-E14-001). Ohne Datenbankänderung und ohne neue Rechte.
+
+### Neu
+
+- Seite `setup.php` (Website-Administration, „Einrichtungsassistent“, `moodle/site:config`) mit sieben Schritten: Organisationstyp, Branding, Sprache, Anmeldung, Module, Starter-Site, Zusammenfassung. Gespeichert wird über die Kerneinstellungen, die Feature-Flags und die Starter-Sites von `local_ltqbuilder`.
+- Nach der Neuinstallation einer Website (Plugin Teil der Moodle-Installation) führt die Anmeldung einer Administratorin oder eines Administrators in den Assistenten, bis er einmal geöffnet wurde. Wird das Plugin einer bestehenden Website hinzugefügt, leitet nichts um.
+- Vorbelegung ohne Nebenwirkung: Das Design ist nur angehakt, wenn es schon aktiv ist, eine Starter-Site ist nicht vorausgewählt, eine gewählte Markenfarbe bleibt auch bei Installation einer Starter-Site.
+- Durch `config.php` erzwungene Einstellungen sind gesperrt und werden beim Speichern übergangen.
+- Der Assistent setzt beim ersten nicht abgeschlossenen Schritt fort.
+
+### Offen
+
+- Der Usability-Test mit 5 Personen (US-E14-001 AK2) hat nicht stattgefunden.
+
+### Tests
+
+- PHPUnit: `tests/setup_test.php`.
+
+## 0.3.0 (unveröffentlicht)
+
+Version 2026122308, Inkrement 31 der Phase 7: Einstellungen nach Aufgaben (US-E14-003). Ohne Datenbankänderung; Upgrade-Schritt nur als Sicherungspunkt. Baut auf 0.2.0 auf.
+
+### Neu
+
+- Seite „Einstellungen nach Aufgaben“: sechs Aufgabenbereiche mit Gruppen, Stufen Basis, Erweitert und Experte (`settingsareas/areas.json`), je Einstellung Beschreibung und Standardwert aus dem Kern.
+- Marke „Geändert“ für Werte, die vom Standard abweichen; Hinweis auf geänderte Einstellungen in ausgeblendeten Stufen.
+- Nutzerpräferenz `local_ltqconsole_settingstier`; im Datenschutz-Provider deklariert und exportiert.
+- Die Seite liest nur: geändert wird auf der Seite der klassischen Administration, zu der ein Klick führt.
+
+### Geändert
+
+- Der Datenschutz-Provider implementiert zusätzlich `user_preference_provider`; `provider_test::test_get_metadata` erwartet drei statt zwei Einträge.
+
+### Tests
+
+- PHPUnit und Behat geschrieben, bisher nicht ausgeführt. Lokal ausgeführt: der Vergleich von Wert und Standard als reine Funktion mit PHP auf der Kommandozeile (siehe QA-Bericht).
+## 0.2.0 (unveröffentlicht)
+
+Version 2026122307, Inkrement 30 der Phase 7: Einstellungssuche (US-E14-002). Ohne Datenbankänderung; Upgrade-Schritt nur als Sicherungspunkt.
+
+### Neu
+
+- Seite „Einstellungen suchen“ in der Steuerkonsole: findet Einstellungen und Seiten der Website-Administration sowie Feature-Schlüssel, auch über Alltagsbegriffe (`settingsterms/de.json`, `en.json`).
+- Treffer führen mit einem Klick zur Einstellung, die markiert und fokussiert wird (Module `settingsearch` und `focussetting`, Hook `before_footer_html_generation`).
+- Marke „Modul aus“ mit Link zum Feature-Schlüssel.
+- Web Service `local_ltqconsole_search_settings` (lesend, AJAX, Recht `local/ltqconsole:view`).
+- Cache `settingsindex`: Index je Person und Sprache, ohne Werte von Einstellungen.
+- `styles.css` (Suchfeld und Markierung der gefundenen Einstellung).
+
+### Nach dem Review (Runde 2)
+
+- „Zum Feature-Flag“ führt zu einem Schlüssel, der sich ohne anderen Schlüssel und ohne Freigabe einschalten lässt.
+- Texte und Anfragen mit spitzen Klammern lassen die Suche beim Tippen nicht mehr scheitern.
+- Alltagsbegriffe mit Füllwörtern gewinnen als ganzer Begriff.
+- Der Index wird beim Schalten eines Feature-Schlüssels verworfen; Rechte werden im Kontext der Seite geprüft.
+- Der Sprung öffnet auf Seiten mit Reitern den richtigen Reiter und fokussiert Einstellungen ohne Feld als Zeile.
+
+### Unverändert
+
+- Flag-Dienst, Freigaben und die bestehenden Seiten und Web Services. Neu ist dort nur ein Beobachter für `feature_state_updated`.
+
+### Tests
+
+- PHPUnit und Behat geschrieben, bisher nicht ausgeführt. Lokal ausgeführt: Rangfolge über einen Näherungsindex aus dem Quelltext von Moodle 5.1 und 5.3, Build und Lint der JavaScript-Module und des CSS mit den Werkzeugen des Kerns (siehe QA-Bericht).
 ## 0.1.1 (unveröffentlicht)
 
 Version 2026122003, Inkrement 20 der Phase 7 (OP-7.Z18, QA-TV0.1.0-010, Review A S-09). Ohne Datenbankänderung und ohne Upgrade-Schritt; neue geplante Aufgabe `pseudonymise_approvals` (wird beim Update registriert).
