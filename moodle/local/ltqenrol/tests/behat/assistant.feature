@@ -39,6 +39,8 @@ Feature: Enrolment assistant of a course
     And I follow "All enrolment methods and further settings"
     And I should see "Self enrolment"
 
+  # A real browser is needed: without JavaScript an unticked checkbox is not submitted at all.
+  @javascript
   Scenario: Guest access is switched on and off again
     Given I log in as "teacher1"
     When I visit the ltq enrolment assistant of "C1"

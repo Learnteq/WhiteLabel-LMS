@@ -73,7 +73,7 @@ final class learning_path_test extends \advanced_testcase {
      * @param int $cmid Course module id of the required activity.
      * @return string Stored JSON.
      */
-    private function requires(int $cmid): string {
+    private function requires_completion(int $cmid): string {
         return json_encode(\core_availability\tree::get_root_json(
             [\availability_completion\condition::get_json($cmid, COMPLETION_COMPLETE)]
         ));
@@ -113,7 +113,7 @@ final class learning_path_test extends \advanced_testcase {
         [$course, $user] = $this->course_with_learner();
         $first = $this->activity($course, 'One');
         $second = $this->activity($course, 'Two');
-        $this->activity($course, 'Three', ['availability' => $this->requires($second->cmid)]);
+        $this->activity($course, 'Three', ['availability' => $this->requires_completion($second->cmid)]);
         $this->activity($course, 'Four');
         $this->getDataGenerator()->create_module('page', ['course' => $course->id, 'section' => 1]);
 
@@ -146,7 +146,7 @@ final class learning_path_test extends \advanced_testcase {
         $DB->set_field(
             'course_sections',
             'availability',
-            $this->requires($first->cmid),
+            $this->requires_completion($first->cmid),
             ['course' => $course->id, 'section' => 2]
         );
         $DB->set_field('course_sections', 'name', 'Exam', ['course' => $course->id, 'section' => 2]);

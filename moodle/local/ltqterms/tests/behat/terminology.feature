@@ -5,7 +5,9 @@ Feature: Terminology of the site
   I need to activate and remove a terminology set in one place
 
   Scenario: An administrator activates a terminology set and removes it again
-    Given I log in as "admin"
+    Given the following config values are set as admin:
+      | enablemycourses | 1 |
+    And I log in as "admin"
     And I should see "My courses"
     When I navigate to "Language > Terminology" in site administration
     And I press "Activate set: Corporate"

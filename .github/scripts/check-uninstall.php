@@ -5,7 +5,10 @@
 define('CLI_SCRIPT', true);
 // Resolved before config.php: setting up Moodle changes the working directory.
 $source = realpath($argv[1] ?? '');
-require(getcwd() . '/config.php');
+$root = getcwd();
+require($root . '/config.php');
+// The CLI scripts are addressed relative to the Moodle root, not to the public directory.
+chdir($root);
 
 $plugin = new stdClass();
 require($source . '/version.php');

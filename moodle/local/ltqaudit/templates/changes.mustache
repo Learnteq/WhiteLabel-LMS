@@ -53,7 +53,7 @@
     <form method="get" action="{{actionurl}}" class="d-flex flex-wrap align-items-end gap-2 mb-3">
         <div>
             <label for="local-ltqaudit-changes-kind" class="form-label">{{#str}} change:kind, local_ltqaudit {{/str}}</label>
-            <select id="local-ltqaudit-changes-kind" name="kind" class="form-select custom-select">
+            <select id="local-ltqaudit-changes-kind" name="kind" class="form-select">
                 {{#kinds}}
                     <option value="{{value}}"{{#selected}} selected{{/selected}}>{{label}}</option>
                 {{/kinds}}
