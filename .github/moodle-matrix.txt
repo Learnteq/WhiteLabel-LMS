@@ -1,0 +1,145 @@
+# Matrix der Moodle-Tests (Ring 1 nach ADR-0023 und ADR-0029). Eine Zeile je Job der Stufe full:
+#   Plugin-Pfad unter moodle/ | Moodle-Zweig | PHP | Datenbank | Zusatz-Plugins (durch Leerzeichen getrennt, optional)
+# PostgreSQL läuft mit der kleinsten, MariaDB mit der größten PHP-Version des Zweigs.
+# Welche Zeilen in welcher Stufe laufen, bestimmt .github/scripts/plan-matrix.sh (siehe TESTING.md).
+local/ltqconsole|MOODLE_501_STABLE|8.2|pgsql|
+local/ltqconsole|MOODLE_501_STABLE|8.4|mariadb|
+local/ltqconsole|MOODLE_502_STABLE|8.3|pgsql|
+local/ltqconsole|MOODLE_502_STABLE|8.4|mariadb|
+local/ltqconsole|MOODLE_503_STABLE|8.3|pgsql|
+local/ltqconsole|MOODLE_503_STABLE|8.4|mariadb|
+theme/ltq|MOODLE_501_STABLE|8.2|pgsql|blocks/ltqnext local/ltqconsole
+theme/ltq|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+theme/ltq|MOODLE_502_STABLE|8.3|pgsql|blocks/ltqnext local/ltqconsole
+theme/ltq|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+theme/ltq|MOODLE_503_STABLE|8.3|pgsql|blocks/ltqnext local/ltqconsole
+theme/ltq|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqbuilder|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqbuilder|MOODLE_501_STABLE|8.4|mariadb|
+local/ltqbuilder|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqbuilder|MOODLE_502_STABLE|8.4|mariadb|
+local/ltqbuilder|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqbuilder|MOODLE_503_STABLE|8.4|mariadb|
+admin/tool/ltqpresets|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+admin/tool/ltqpresets|MOODLE_501_STABLE|8.4|mariadb|
+admin/tool/ltqpresets|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+admin/tool/ltqpresets|MOODLE_502_STABLE|8.4|mariadb|
+admin/tool/ltqpresets|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+admin/tool/ltqpresets|MOODLE_503_STABLE|8.4|mariadb|
+admin/tool/ltqmetrics|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+admin/tool/ltqmetrics|MOODLE_501_STABLE|8.4|mariadb|
+admin/tool/ltqmetrics|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+admin/tool/ltqmetrics|MOODLE_502_STABLE|8.4|mariadb|
+admin/tool/ltqmetrics|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+admin/tool/ltqmetrics|MOODLE_503_STABLE|8.4|mariadb|
+local/ltqplatform|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole admin/tool/ltqmetrics
+local/ltqplatform|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqplatform|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole admin/tool/ltqmetrics
+local/ltqplatform|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqplatform|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole admin/tool/ltqmetrics
+local/ltqplatform|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqcontent|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqcontent|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqcontent|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqcontent|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqcontent|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqcontent|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+blocks/ltqnext|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+blocks/ltqnext|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+blocks/ltqnext|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+blocks/ltqnext|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+blocks/ltqnext|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+blocks/ltqnext|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+blocks/ltqgrading|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+blocks/ltqgrading|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+blocks/ltqgrading|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+blocks/ltqgrading|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+blocks/ltqgrading|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+blocks/ltqgrading|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqfeedback|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqfeedback|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqfeedback|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqfeedback|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqfeedback|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqfeedback|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqassessment|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqassessment|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqassessment|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqassessment|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqassessment|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqassessment|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqexam|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqexam|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqexam|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqexam|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqexam|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqexam|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqtemplates|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqtemplates|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqtemplates|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqtemplates|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqtemplates|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqtemplates|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+lib/editor/tiny/plugins/ltqa11yhint|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+lib/editor/tiny/plugins/ltqa11yhint|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+lib/editor/tiny/plugins/ltqa11yhint|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+lib/editor/tiny/plugins/ltqa11yhint|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+lib/editor/tiny/plugins/ltqa11yhint|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+lib/editor/tiny/plugins/ltqa11yhint|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqsso|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqsso|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqsso|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqsso|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqsso|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqsso|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+admin/tool/mfa/factor/ltqrecovery|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+admin/tool/mfa/factor/ltqrecovery|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+admin/tool/mfa/factor/ltqrecovery|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+admin/tool/mfa/factor/ltqrecovery|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+admin/tool/mfa/factor/ltqrecovery|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+admin/tool/mfa/factor/ltqrecovery|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqa11y|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqa11y|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqa11y|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqa11y|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqa11y|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqa11y|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+admin/tool/ltqexport|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+admin/tool/ltqexport|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+admin/tool/ltqexport|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+admin/tool/ltqexport|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+admin/tool/ltqexport|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+admin/tool/ltqexport|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+admin/tool/ltqapidocs|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+admin/tool/ltqapidocs|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+admin/tool/ltqapidocs|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+admin/tool/ltqapidocs|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+admin/tool/ltqapidocs|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole admin/tool/ltqexport admin/tool/ltqmetrics blocks/ltqgrading blocks/ltqnext local/ltqa11y local/ltqassessment local/ltqbuilder local/ltqcontent local/ltqexam local/ltqfeedback local/ltqplatform local/ltqsso local/ltqtemplates
+admin/tool/ltqapidocs|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqcompliance|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqcompliance|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqcompliance|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqcompliance|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqcompliance|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqcompliance|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqaudit|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqaudit|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqaudit|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqaudit|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqaudit|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqaudit|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqteamview|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole local/ltqcompliance
+local/ltqteamview|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqteamview|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole local/ltqcompliance
+local/ltqteamview|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqteamview|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole local/ltqcompliance
+local/ltqteamview|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+# local/ltqenrol hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen; auf
+# PostgreSQL kommt theme_ltq dazu (Formular mit dem Theme), auf MariaDB nicht (Nachweis mit Boost). Die
+# Einschreibe-Plugins des Kerns (self, guest, cohort, meta) laufen auf beiden Datenbanken.
+local/ltqenrol|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqenrol|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqenrol|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqenrol|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqenrol|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqenrol|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
