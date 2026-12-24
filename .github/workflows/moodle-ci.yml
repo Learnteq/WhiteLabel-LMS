@@ -254,6 +254,8 @@ jobs:
         run: php .github/scripts/check-privacy.php moodle
       - name: Web-Service-Signaturen prüfen
         run: php .github/scripts/check-signatures.php
+      - name: Erweiterungspunkte prüfen (Vertrag ohne Moodle)
+        run: php docs/tools/check_extension_points.php
       - name: Lizenzen der Abhängigkeiten prüfen
         run: php .github/scripts/check-licenses.php .
 
