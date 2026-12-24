@@ -179,3 +179,11 @@ local/ltqpaths|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
 local/ltqpaths|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
 local/ltqpaths|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
 local/ltqpaths|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+# local/ltqreports hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen; auf
+# PostgreSQL läuft zusätzlich theme/ltq mit. Die Berichte aus Vorlagen laufen auf beiden Datenbanken.
+local/ltqreports|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqreports|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqreports|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqreports|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqreports|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqreports|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole

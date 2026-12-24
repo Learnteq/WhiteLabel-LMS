@@ -1,0 +1,16 @@
+{
+    "version": 1,
+    "order": 50,
+    "source": "core_course\\reportbuilder\\datasource\\participants",
+    "columns": [
+        {"id": "course:coursefullnamewithlink"},
+        {"id": "user:fullnamewithlink"},
+        {"id": "enrol:name"},
+        {"id": "enrolment:timecreated", "sort": "desc"}
+    ],
+    "conditions": ["enrolment:timecreated"],
+    "conditionvalues": {
+        "enrolment:timecreated_operator": 4, "enrolment:timecreated_value": 30, "enrolment:timecreated_unit": 1
+    },
+    "filters": ["course:courseselector", "enrolment:timecreated"]
+}
