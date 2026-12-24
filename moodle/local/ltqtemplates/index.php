@@ -68,6 +68,7 @@ if ($action !== '' && $id) {
     if (!access::can_manage_template($template)) {
         throw new required_capability_exception($system, access::CAP_MANAGE, 'nopermissions', '');
     }
+    access::require_change($template);
     $name = format_string($template->name, true, ['context' => $system]);
     if ($action === 'delete' && !optional_param('confirm', 0, PARAM_BOOL)) {
         echo $OUTPUT->header();
@@ -110,41 +111,43 @@ foreach ($templates as $template) {
             : ($categorynames[$categoryid] ?? get_string('unknowncategory', 'local_ltqtemplates', $categoryid));
     }
     $actions = [];
-    $actions[] = ['url' => (new moodle_url('/local/ltqtemplates/edit.php', ['id' => $template->id]))->out(false),
-        'label' => get_string('edittemplate', 'local_ltqtemplates', format_string(
-            $template->name,
-            true,
-            ['context' => $system]
-        )), 'text' => get_string('edit'), 'link' => true];
-    if (
-        $template->status !== repository::PUBLISHED && $template->currentversion
-        && access::can_release_all(array_keys($template->categories))
-    ) {
-        $actions[] = ['url' => (new moodle_url($url, ['action' => 'release', 'id' => $template->id]))->out(false),
-            'text' => get_string('release', 'local_ltqtemplates'), 'sesskey' => sesskey(), 'action' => 'release',
-            'label' => get_string('releasetemplate', 'local_ltqtemplates', format_string(
+    if (access::can_change($template)) {
+        $actions[] = ['url' => (new moodle_url('/local/ltqtemplates/edit.php', ['id' => $template->id]))->out(false),
+            'label' => get_string('edittemplate', 'local_ltqtemplates', format_string(
                 $template->name,
                 true,
                 ['context' => $system]
-            )),
-            'id' => $template->id, 'button' => true];
-    }
-    if ($template->status === repository::PUBLISHED) {
-        $actions[] = ['url' => (new moodle_url($url, ['action' => 'retire', 'id' => $template->id]))->out(false),
-            'text' => get_string('retire', 'local_ltqtemplates'), 'sesskey' => sesskey(), 'action' => 'retire',
-            'label' => get_string('retiretemplate', 'local_ltqtemplates', format_string(
+            )), 'text' => get_string('edit'), 'link' => true];
+        if (
+            $template->status !== repository::PUBLISHED && $template->currentversion
+            && access::can_release_all(array_keys($template->categories))
+        ) {
+            $actions[] = ['url' => (new moodle_url($url, ['action' => 'release', 'id' => $template->id]))->out(false),
+                'text' => get_string('release', 'local_ltqtemplates'), 'sesskey' => sesskey(), 'action' => 'release',
+                'label' => get_string('releasetemplate', 'local_ltqtemplates', format_string(
+                    $template->name,
+                    true,
+                    ['context' => $system]
+                )),
+                'id' => $template->id, 'button' => true];
+        }
+        if ($template->status === repository::PUBLISHED) {
+            $actions[] = ['url' => (new moodle_url($url, ['action' => 'retire', 'id' => $template->id]))->out(false),
+                'text' => get_string('retire', 'local_ltqtemplates'), 'sesskey' => sesskey(), 'action' => 'retire',
+                'label' => get_string('retiretemplate', 'local_ltqtemplates', format_string(
+                    $template->name,
+                    true,
+                    ['context' => $system]
+                )),
+                'id' => $template->id, 'button' => true];
+        }
+        $actions[] = ['url' => (new moodle_url($url, ['action' => 'delete', 'id' => $template->id]))->out(false),
+            'label' => get_string('deletetemplate', 'local_ltqtemplates', format_string(
                 $template->name,
                 true,
                 ['context' => $system]
-            )),
-            'id' => $template->id, 'button' => true];
+            )), 'text' => get_string('delete'), 'link' => true];
     }
-    $actions[] = ['url' => (new moodle_url($url, ['action' => 'delete', 'id' => $template->id]))->out(false),
-        'label' => get_string('deletetemplate', 'local_ltqtemplates', format_string(
-            $template->name,
-            true,
-            ['context' => $system]
-        )), 'text' => get_string('delete'), 'link' => true];
     $source = null;
     if (!empty($template->sourcecourseid)) {
         $source = [

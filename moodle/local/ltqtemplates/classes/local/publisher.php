@@ -96,6 +96,9 @@ final class publisher {
                 ''
             );
         }
+        if ($template) {
+            access::require_change($template);
+        }
         // Releasing needs the right in every target category (QA-T0.1.0-001).
         $old = $template ? array_keys(repository::categories((int) $template->id)) : [];
         $new = isset($data->categoryids) ? (array) $data->categoryids : $old;
