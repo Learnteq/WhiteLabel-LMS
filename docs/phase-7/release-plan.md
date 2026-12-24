@@ -51,3 +51,28 @@ Alle zusammen, zum Entpacken in `public/`:
 ```powershell
 git archive --format=zip -o ltq-alle-plugins.zip main:moodle
 ```
+
+## Stand der Vorbereitung (24.12.2026)
+
+| Paket | Stand |
+|---|---|
+| 0 | Pakete gebaut. Auslieferung blockiert: Secret `DEPLOY_SSH_KEY` fehlt (Lauf `deploy` 51675025728, Aktion `pruefen`); Einrichtung in [DEPLOY.md](../../DEPLOY.md) |
+| 3 | Veraltete CI-Einträge im Register geschlossen; [Zuordnung](#zuordnung-der-übrigen-offenen-einträge-vorschlag) als Vorschlag |
+| 4 | [Entscheidungsvorlage](entscheidungen-vorabversion.md) liegt vor |
+| 7 | [QA-Bericht](../qa/berichte/vorabversion-phase-7-qa-bericht.md) und [Release-Notizen](release-notes-vorabversion.md) als Entwurf |
+
+Seit Pull Request 79 läuft beim Push auf `main` keine CI mehr, der Gesamtlauf läuft monatlich.
+
+## Zuordnung der übrigen offenen Einträge (Vorschlag)
+
+Nach dem Statustext im Register eingeordnet, nicht am Code nachgeprüft. Kennungen ohne `OP-7.`.
+
+| Gruppe | Einträge |
+|---|---|
+| Vor der Vorabversion: Nachweis oder Review | B07, B08, R05 |
+| Vor der Vorabversion: Entscheidung (in der Entscheidungsvorlage) | B09, F02, N22-03, N22-05, N32-01, P05, S02, T06, V15, V16, W03, X08 |
+| Entwicklung offen, Zeitpunkt zu entscheiden | N25-02, N33-02 |
+| Spätere Releases und Folgeinkremente | A03, B04, C02, C03, C05, D08, F03, G04, H03, H06, K02, M04, N28-04, P01, P03, P07, P08, PL-01, R04, S03, S04, S10, T05, T08, V09, V11, V12, X02, Y04, Y06 |
+| Plattform, SaaS und Betrieb | L02, M01, P06, X03, X04, X05 |
+| Moodle-Kern, upstream melden | R03, R06, S08, T09, V17, W01 |
+| Arbeitsumgebung | Q05 |
