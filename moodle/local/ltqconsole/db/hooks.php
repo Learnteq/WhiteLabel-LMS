@@ -29,4 +29,8 @@ $callbacks = [
         'hook' => \core\hook\output\before_footer_html_generation::class,
         'callback' => [\local_ltqconsole\local\hook_callbacks::class, 'focus_found_setting'],
     ],
+    [
+        'hook' => \core_user\hook\after_login_completed::class,
+        'callback' => [\local_ltqconsole\local\setup::class, 'after_login_completed'],
+    ],
 ];

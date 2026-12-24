@@ -2,11 +2,11 @@
 #   Plugin-Pfad unter moodle/ | Moodle-Zweig | PHP | Datenbank | Zusatz-Plugins (durch Leerzeichen getrennt, optional)
 # PostgreSQL läuft mit der kleinsten, MariaDB mit der größten PHP-Version des Zweigs.
 # Welche Zeilen in welcher Stufe laufen, bestimmt .github/scripts/plan-matrix.sh (siehe TESTING.md).
-local/ltqconsole|MOODLE_501_STABLE|8.2|pgsql|
+local/ltqconsole|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqbuilder
 local/ltqconsole|MOODLE_501_STABLE|8.4|mariadb|
-local/ltqconsole|MOODLE_502_STABLE|8.3|pgsql|
+local/ltqconsole|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqbuilder
 local/ltqconsole|MOODLE_502_STABLE|8.4|mariadb|
-local/ltqconsole|MOODLE_503_STABLE|8.3|pgsql|
+local/ltqconsole|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqbuilder
 local/ltqconsole|MOODLE_503_STABLE|8.4|mariadb|
 theme/ltq|MOODLE_501_STABLE|8.2|pgsql|blocks/ltqnext local/ltqconsole
 theme/ltq|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
