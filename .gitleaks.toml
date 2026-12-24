@@ -1,0 +1,10 @@
+# Standardregeln von Gitleaks plus eigene Ausnahmen.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Testdaten und Beispielwerte"
+paths = [
+  '''(^|/)tests?/fixtures/''',
+  '''\.env\.example$''',
+]
