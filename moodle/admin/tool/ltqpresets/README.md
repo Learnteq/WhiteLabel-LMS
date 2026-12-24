@@ -110,6 +110,14 @@ Beispiel für die SaaS-Schicht: `php admin/tool/ltqpresets/cli/apply.php --prese
 
 Es ist reine Konfiguration des Kerns. `youth-protection` schaltet die Selbstregistrierung aus und die Prüfung der digitalen Volljährigkeit ein; wird danach `self-registration-consent` angewendet, bleibt die Prüfung eingeschaltet. Die Grenzen stehen in `agedigitalconsentmap` des Kerns (Voreinstellung: 16 Jahre, also auch für Deutschland, Österreich 14 Jahre) und sind unter Website-Administration je Land änderbar. Gespeichert wird in der Sitzung nur, ob die Person minderjährig ist, kein Geburtsdatum. Den Hinweis für Minderjährige zeigt der Kern mit dem Support-Kontakt der Plattform. Eine Starter-Site Schule gibt es noch nicht; bis dahin wendet der Betrieb `youth-protection` an.
 
+## Einführungstour (US-E01-005)
+
+Die Tour „Onboarding: Dashboard“ (`tours/onboarding.json`) ist eine Tour des Kerns (`tool_usertours`) mit vier Schritten: Willkommen, Meine Kurse, Fristen, Hilfe. Texte kommen aus den Sprachdateien (de, en).
+
+- Anlegen: Installation und Upgrade stellen eine Ad-hoc-Aufgabe ein, die Tour entsteht beim nächsten Cron-Lauf. Sie steht vor allen anderen Touren, weil je Seite nur eine Tour läuft. Danach gehört sie der Website: Anpassen oder Abschalten in der Verwaltung der Benutzertouren; beim Deinstallieren wird sie entfernt. Auf Test-Websites (PHPUnit, Behat) wird sie nicht angelegt.
+- Anzeige: einmal je Person auf dem Dashboard, auch für bestehende Konten beim ersten Besuch nach der Einführung. „Tour überspringen“ und die Schaltfläche zum erneuten Starten in der Fußzeile kommen vom Kern, ebenso die Bedienung mit Tastatur und Screenreader.
+- Schalter: Feature-Schlüssel `tool_ltqpresets:onboardingtour` (Instanz, Standard an). Er wirkt nur auf diese Tour, nicht auf Touren des Kerns oder eigene. Ohne `local_ltqconsole` wird die Tour immer angezeigt.
+
 ## Datenschutz
 
 | Tabelle | Personenbezug | Bei Löschantrag |

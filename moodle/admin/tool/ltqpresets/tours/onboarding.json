@@ -1,0 +1,48 @@
+{
+    "name": "tour_onboarding_name,tool_ltqpresets",
+    "description": "tour_onboarding_desc,tool_ltqpresets",
+    "pathmatch": "MY",
+    "enabled": "1",
+    "sortorder": "0",
+    "endtourlabel": "",
+    "configdata": "{\"placement\":\"bottom\",\"orphan\":\"0\",\"backdrop\":\"1\",\"reflex\":\"0\",\"filtervalues\":{\"cssselector\":[]},\"tool_ltqpresets_onboarding\":1}",
+    "displaystepnumbers": true,
+    "steps": [
+        {
+            "title": "tour_onboarding_welcome_title,tool_ltqpresets",
+            "content": "tour_onboarding_welcome_content,tool_ltqpresets",
+            "contentformat": "1",
+            "targettype": "2",
+            "targetvalue": "",
+            "sortorder": "0",
+            "configdata": "{\"placement\":\"bottom\",\"orphan\":\"1\"}"
+        },
+        {
+            "title": "tour_onboarding_courses_title,tool_ltqpresets",
+            "content": "tour_onboarding_courses_content,tool_ltqpresets",
+            "contentformat": "1",
+            "targettype": "0",
+            "targetvalue": ".navbar a[href*=\"/my/courses.php\"]",
+            "sortorder": "1",
+            "configdata": "{\"placement\":\"bottom\",\"orphan\":\"1\"}"
+        },
+        {
+            "title": "tour_onboarding_deadlines_title,tool_ltqpresets",
+            "content": "tour_onboarding_deadlines_content,tool_ltqpresets",
+            "contentformat": "1",
+            "targettype": "0",
+            "targetvalue": ".block_timeline",
+            "sortorder": "2",
+            "configdata": "{\"placement\":\"top\",\"orphan\":\"1\"}"
+        },
+        {
+            "title": "tour_onboarding_help_title,tool_ltqpresets",
+            "content": "tour_onboarding_help_content,tool_ltqpresets",
+            "contentformat": "1",
+            "targettype": "0",
+            "targetvalue": "#page-footer .btn-footer-popover",
+            "sortorder": "3",
+            "configdata": "{\"placement\":\"left\",\"orphan\":\"1\"}"
+        }
+    ]
+}
