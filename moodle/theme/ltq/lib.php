@@ -63,7 +63,7 @@ function theme_ltq_get_precompiled_css($theme = null) {
 }
 
 /**
- * Serve the files of the theme settings (logo).
+ * Serve the files of the theme settings (logo, converted login background).
  *
  * @param stdClass $course Course object.
  * @param stdClass $cm Course module object.
@@ -75,13 +75,14 @@ function theme_ltq_get_precompiled_css($theme = null) {
  * @return bool False if the file was not found.
  */
 function theme_ltq_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
-    if ($context->contextlevel == CONTEXT_SYSTEM && $filearea === 'logo') {
+    $areas = ['logo', \theme_ltq\local\login_background::SIZED_AREA];
+    if ($context->contextlevel == CONTEXT_SYSTEM && in_array($filearea, $areas, true)) {
         $theme = theme_config::load('ltq');
-        // Logos are public, also on the login page.
+        // Logos and the background are public, also on the login page.
         if (!array_key_exists('cacheability', $options)) {
             $options['cacheability'] = 'public';
         }
-        return $theme->setting_file_serve('logo', $args, $forcedownload, $options);
+        return $theme->setting_file_serve($filearea, $args, $forcedownload, $options);
     }
     send_file_not_found();
 }
@@ -141,6 +142,18 @@ function theme_ltq_extend_navigation_user_settings($navigation, $user, $usercont
  */
 function theme_ltq_logo_updated() {
     \theme_ltq\local\svg_sanitiser::sanitise_setting_file('logo');
+    theme_reset_all_caches();
+}
+
+/**
+ * Called when the background image of the login page changes: converts it to WebP and resets the theme caches.
+ */
+function theme_ltq_loginbackground_updated() {
+    if (!\theme_ltq\local\login_background::update()) {
+        // The core only calls this again for a file that differs from the configured one; forget it to allow a retry.
+        set_config('loginbackground', '', 'theme_ltq');
+        \core\notification::error(get_string('loginbackgrounderror', 'theme_ltq'));
+    }
     theme_reset_all_caches();
 }
 

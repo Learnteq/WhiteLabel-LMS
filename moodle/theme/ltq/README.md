@@ -62,6 +62,7 @@ Website-Administration, Darstellung, Themes, LTQ. Die Einstellungen sind in Stuf
 | Reiter | Einstellung | Wirkung |
 |---|---|---|
 | Grundlagen | Logo (SVG oder PNG) | Kopfleiste und Login; SVG wird per Erlaubnisliste bereinigt: nur Zeichenelemente, keine Skripte, Animationen, Links, Ereignis-Attribute, externen Verweise oder Stylesheets mit `@import` (US-E15-001 AK3) |
+| Grundlagen | Hintergrundbild der Login-Seite | JPEG, PNG oder WebP; beim Speichern als WebP in 768, 1280 und 1920 Pixel Breite erzeugt (ohne Vergrößern), ausgeliefert ab 992, 1200 und 1400 Pixel Fensterbreite in der Markenfläche, darunter nicht geladen; Panel-Text auf deckender Fläche `primary-950` mit Weiß (US-E15-004 AK1, AK2) |
 | Grundlagen | Alternativtext des Logos | Pflicht, sobald ein Logo gesetzt ist (US-E15-001 AK4); ohne Logo gilt der Name der Website |
 | Grundlagen | Markenfarbe | Tonleiter und Markenschicht, Kontrastprüfung beim Speichern (siehe unten) |
 | Grundlagen | Schrift | Inter (Standard), Atkinson Hyperlegible, Noto Sans (von Moodle ab 5.3 bereitgestellt, auf 5.1 und 5.2 Systemschrift), Systemschrift |
@@ -157,7 +158,7 @@ Jeder Override trägt im Template-Kopf einen Upstream-Vermerk (Kern-Datei, Zweig
 |---|---|---|---|
 | T01 | `theme_boost/navbar` | `public/theme/boost/templates/navbar.mustache` (je Zweig verschieden) | Logo mit Alternativtext, Farbmodus-Umschalter statt Kern-Menü, Navigation je Zweig |
 | T03 | `theme_boost/footer` | `public/theme/boost/templates/footer.mustache` (je Zweig verschieden) | Farben aus Tokens, Kommunikationsraum als Link statt Inline-Klick-Handler |
-| T04 | `theme_boost/login` | `public/theme/boost/templates/login.mustache` (5.1; 5.2 = 5.3) | Markenleiste mit Umschalter ohne Anmeldung, Markenfläche aus Tokens statt Hintergrundbild |
+| T04 | `theme_boost/login` | `public/theme/boost/templates/login.mustache` (5.1; 5.2 = 5.3) | Markenleiste mit Umschalter ohne Anmeldung, Markenfläche aus Tokens, optional mit Hintergrundbild aus der Theme-Einstellung (generiertes CSS) |
 | T11 | `core/full_header` | `public/lib/templates/full_header.mustache` (5.1 ohne `headerextras`; 5.2 = 5.3) | Seitenkopf des Design-Systems, eigene Zeile für den Kurs-Header unter dem Titel (US-E03-001) |
 | | `theme_boost/admin_setting_tabs` | `public/theme/boost/templates/admin_setting_tabs.mustache` (gleich) | Tab-Semantik für assistive Technik |
 | T15 | `core_courseformat/local/content/cm/completion` | `public/course/format/templates/local/content/cm/completion.mustache` (gleich) | Abschlussbedingungen für Lernende als sichtbare Liste mit Status „Done:“, „To do:“, „Failed:“ statt Dropdown (US-E03-003); Lehrende behalten das Dropdown, manueller Abschlussknopf bleibt Kern |
