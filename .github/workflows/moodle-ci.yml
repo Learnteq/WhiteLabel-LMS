@@ -314,6 +314,10 @@ jobs:
         run: php .github/scripts/check-signatures.php
       - name: Erweiterungspunkte prüfen (Vertrag ohne Moodle)
         run: php docs/tools/check_extension_points.php
+      - name: Inline-Skripte prüfen
+        run: |
+          php .github/scripts/test-check-inline-script.php
+          php .github/scripts/check-inline-script.php moodle
       - name: Lizenzen der Abhängigkeiten prüfen
         run: php .github/scripts/check-licenses.php .
 
