@@ -21,7 +21,9 @@ use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
+use local_ltqcontent\api\content;
 use local_ltqcontent\api\fieldprofile;
+use local_ltqcontent\local\compat;
 
 /**
  * Web service local_ltqcontent_save_fieldprofile (EP-07, US-E28-004): only for the interface of the instance.
@@ -102,6 +104,9 @@ class save_fieldprofile extends external_api {
         ]);
         $context = \context_system::instance();
         self::validate_context($context);
+        if (!compat::feature_enabled(content::FEATURE)) {
+            throw new \moodle_exception('featuredisabled', 'local_ltqconsole');
+        }
         require_capability('local/ltqcontent:managefieldprofiles', $context);
         $profile = fieldprofile::save($params);
         return [

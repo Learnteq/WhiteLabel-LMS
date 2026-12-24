@@ -317,6 +317,33 @@ final class external_test extends \externallib_advanced_testcase {
         self::call('get_block_types', [0]);
     }
 
+    public function test_feature_disabled_before_record_is_loaded(): void {
+        feature::set_enabled(false);
+        $this->reset_registers();
+        $calls = [
+            ['acquire_lock', [999999]],
+            ['check_page', [999999]],
+            ['compare_revisions', [999999, 1, 1]],
+            ['get_block_types', [999999999]],
+            ['get_media', [999999]],
+            ['get_page', [999999]],
+            ['get_preview_url', [999999]],
+            ['get_revisions', [999999]],
+            ['publish_page', [999999, 1]],
+            ['release_lock', [999999]],
+            ['restore_revision', [999999, 1]],
+            ['save_draft', [999999, '{}', 0]],
+        ];
+        foreach ($calls as [$function, $args]) {
+            try {
+                self::call($function, $args);
+                $this->fail("$function ran with the feature switched off.");
+            } catch (\moodle_exception $e) {
+                $this->assertSame('featuredisabled', $e->errorcode, $function);
+            }
+        }
+    }
+
     public function test_services_are_declared(): void {
         global $CFG;
         $functions = [];

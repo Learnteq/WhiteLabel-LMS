@@ -182,6 +182,20 @@ final class external_test extends export_testcase {
     }
 
     /**
+     * With the feature off an unknown category gives featuredisabled, not an error about the missing record.
+     */
+    public function test_feature_disabled_before_category_is_loaded(): void {
+        $this->setAdminUser();
+        compat::override_for_testing(['feature' => false]);
+        try {
+            $this->start(['coursebackup', 999999]);
+            $this->fail('Exception expected.');
+        } catch (\moodle_exception $e) {
+            $this->assertSame('featuredisabled', $e->errorcode);
+        }
+    }
+
+    /**
      * The services are declared with type, capability and AJAX use.
      */
     public function test_definitions(): void {

@@ -42,6 +42,8 @@ abstract class base extends external_api {
      * @return page
      */
     protected static function require_page(int $pageid, string $capability): page {
+        // The key exists on instance level only: check it before the page is loaded (US-E17-011 AK4).
+        feature::require_enabled(\context_system::instance());
         $page = page_manager::get_page($pageid);
         $context = $page->get_context();
         self::validate_context($context);

@@ -92,7 +92,7 @@ Auf der Versuchsseite und der Zusammenfassung eines laufenden Versuchs im Prüfu
 | `attemptid` | eigener laufender Versuch |
 | `reason` | `auto` (Seite im Schutzfenster), `manual` (Schaltfläche, Standard) oder `warning` (Warnung protokollieren, ohne zu verlängern) |
 
-Rückgabe: `status` (`extended`, `notneeded` wenn die Sitzung nicht bald endet, oder `recorded` für eine Warnung), `protecteduntil`, `attemptend`, `sessionexpires` (Unix-Zeit, 0 bei einer Warnung). Fehlercodes (`moodle_exception`, Komponente `local_ltqexam`): `invalidattempt` (auch für fremde Versuche), `attemptnotrunning`, `notexammode`, `noautoextension`, `protectionended`; dazu die Ausnahmen des Kerns für Rechte, Kontext und ungültige Parameter.
+Rückgabe: `status` (`extended`, `notneeded` wenn die Sitzung nicht bald endet, oder `recorded` für eine Warnung), `protecteduntil`, `attemptend`, `sessionexpires` (Unix-Zeit, 0 bei einer Warnung). Fehlercodes (`moodle_exception`, Komponente `local_ltqexam`): `invalidattempt` (auch für fremde Versuche), `attemptnotrunning`, `notexammode`, `noautoextension`, `protectionended`, außerdem `featuredisabled` (Komponente `local_ltqconsole`) bei ausgeschaltetem Feature-Schlüssel; dazu die Ausnahmen des Kerns für Rechte, Kontext und ungültige Parameter.
 
 ## Für Lehrende: Versuche wiederherstellen
 
