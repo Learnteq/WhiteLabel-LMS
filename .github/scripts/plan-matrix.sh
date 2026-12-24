@@ -83,6 +83,8 @@ if [[ $EVENT == pull_request || $EVENT == merge_group || ( $EVENT == push && $RE
       [[ $file == devkit/* ]] && file="moodle/../$file"
       case $file in
         "$MATRIX_FILE") matrixonly=1 ;;
+        # These do not change how a plugin is tested.
+        .github/dependabot.yml|.github/semgrep-ausnahmen.tsv|.github/workflows/security.yml|.github/workflows/deploy.yml) ;;
         .github/*) scope=all; break ;;
         moodle/*)
           hit=""

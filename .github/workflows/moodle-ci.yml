@@ -4,21 +4,21 @@
 # Ring 1 nach ADR-0023 und ADR-0029, gestuft (siehe TESTING.md):
 #   docs      nur Dokumentation geändert: Doku-Prüfung und Secret-Scan
 #   quick     jede normale PR: betroffene Plugins auf dem neuesten Moodle-Zweig mit PostgreSQL, ohne Behat
-#   standard  Push auf main, riskante Dateien, Label test:standard: dazu Behat und MariaDB auf dem neuesten Zweig
-#   full      Label test:full, manueller Start, montags, Major-Release: die ganze Matrix
+#   standard  riskante Dateien, Label test:standard: dazu Behat und MariaDB auf dem neuesten Zweig
+#   full      Label test:full, manueller Start, monatlich, Major-Release: die ganze Matrix
 # Matrix (.github/moodle-matrix.txt): Moodle 5.1, 5.2, 5.3 x PostgreSQL 17 (kleinste PHP-Version) und MariaDB 11.4
 # (größte PHP-Version). MySQL 8.4 und weitere Kombinationen laufen in Ring 2 (nächtlich, folgt).
 # Pflicht-Check für den Merge ist nur der Job gate.
 name: Moodle-Plugins
 
 on:
+  # Kein Lauf beim Push auf main: der Pull Request hat denselben Stand als Merge-Commit schon geprüft.
   push:
-    branches: [main]
     tags: ['v*']
   pull_request:
     types: [opened, synchronize, reopened, labeled]
   schedule:
-    - cron: '17 2 * * 1'
+    - cron: '17 2 1 * *'
   workflow_dispatch:
     inputs:
       level:
