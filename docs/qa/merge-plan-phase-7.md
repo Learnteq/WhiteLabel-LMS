@@ -99,8 +99,11 @@ PR 55 baut auf PR 29 auf.
 
 ## Nachtrag 2026-12-23: weitere Zweige
 
-- `ci/inline-skript-pruefung` und `ci/gestaltungs-pruefungen` bauen auf PR 29 auf. Beide ergänzen je einen Schritt im Job `docs` von `moodle-ci.yml`; beide Schritte behalten.
-- `feature/berichts-datenquellen` baut auf PR 34 auf. Version von `local_ltqaudit` dort 2026122310: beim Zusammenführen mit PR 36 und PR 63 diese höchste Nummer behalten und die Upgrade-Schritte 2026122306 und 2026122308 beide übernehmen. Eine Instanz, die vorher nur diesen Zweig installiert hat, führt diese Schritte nicht aus und muss neu aufgesetzt werden.
-- `feature/login-hintergrund` und `feature/kursseite-ausgabepunkt` bauen auf `main` auf. Zusammen mit PR 59 und dem Deinstallationszweig erhöhen sie `theme_ltq`: nach dem Zusammenführen eine neue Version setzen, die höher ist als alle beteiligten (mindestens 2026122303), und die CHANGES-Abschnitte zu 0.5.0 vereinen. In `core_renderer::main_content()` die Zeile mit `ltq_add_course_region()` und den Lernpfad-Teil beide behalten.
+- PR 65 (`ci/inline-skript-pruefung`) und PR 66 (`ci/gestaltungs-pruefungen`) bauen auf PR 29 auf. Beide ergänzen je einen Schritt im Job `docs` von `moodle-ci.yml`; beide Schritte behalten.
+- PR 67 (`feature/berichts-datenquellen`) baut auf PR 34 auf. Version von `local_ltqaudit` dort 2026122310: beim Zusammenführen mit PR 36 und PR 63 diese höchste Nummer behalten und die Upgrade-Schritte 2026122306 und 2026122308 beide übernehmen. Eine Instanz, die vorher nur diesen Zweig installiert hat, führt diese Schritte nicht aus und muss neu aufgesetzt werden.
+- PR 68 (`feature/login-hintergrund`) und PR 69 (`feature/kursseite-ausgabepunkt`) bauen auf `main` auf. Zusammen mit PR 59 erhöhen sie `theme_ltq`: nach dem Zusammenführen eine neue Version setzen, die höher ist als alle beteiligten (mindestens 2026122303), und die CHANGES-Abschnitte zu 0.5.0 vereinen. In `core_renderer::main_content()` die Zeile mit `ltq_add_course_region()` und den Lernpfad-Teil beide behalten.
 - PR 64 enthält zusätzlich die vorgezogene Prüfung des Funktionsschlüssels in `local_ltqbuilder`, `local_ltqcontent` und `tool_ltqexport`.
-- Die fünf Zweige ohne PR-Nummer waren nicht Teil der Probe-Zusammenführungen.
+- PR 65 bis 69 waren nicht Teil der beiden Probe-Zusammenführungen aller PRs.
+- Prüfung vom 2026-12-24 mit `check-inline-script.php` (PR 65) und `check-design.php` (PR 66) auf den Ständen aller 43 offenen PRs ohne Dependabot: keine Befunde. Theme-CSS 27507 bis 27654 von 32768 Byte, Theme-JavaScript 9799 von 12288 Byte (gzip).
+- Probe-Zusammenführung der Theme-Zweige auf `main` (PR 41, 42, 59, 64, 68, 69): keine Befunde, 27645 Byte CSS und 9799 Byte JavaScript. Konflikte in `theme_ltq` in `CHANGES.md` und `version.php` (ab PR 68) und in `core_renderer.php` (PR 69); dort auch die Methoden `ltq_learning_path()` und `ltq_add_course_region()` beide behalten.
+- Die Größenprüfung misst nur SCSS, CSS und JavaScript aus Dateien. CSS, das PHP erzeugt (zum Beispiel das Login-Hintergrundbild aus PR 68), zählt nicht mit. PHPUnit und Behat sind dabei nicht gelaufen.
