@@ -144,3 +144,12 @@ local/ltqcalendar|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
 local/ltqcalendar|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
 local/ltqcalendar|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
 local/ltqcalendar|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+# report/ltqprogress hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen; auf
+# PostgreSQL kommt theme_ltq dazu (Bericht und Nachrichtenformular mit dem Theme), auf MariaDB nicht (Nachweis mit
+# Boost). Abschluss, Abgaben von mod_assign, Gruppen und Nachrichten laufen auf beiden Datenbanken.
+report/ltqprogress|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+report/ltqprogress|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+report/ltqprogress|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+report/ltqprogress|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+report/ltqprogress|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+report/ltqprogress|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
