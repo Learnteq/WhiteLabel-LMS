@@ -136,4 +136,4 @@ Statisch gegen den Code und den Moodle-Kern, ohne Ausführung; nicht jede Datei 
 
 Statisch, ohne Ausführung.
 
-- **Mittel, offen:** `amd/build/focussetting.min.js.map` enthält noch den alten Quelltext, weil der Build von Hand angepasst wurde. Vor dem Mergen mit `grunt amd` neu erzeugen; lokal nicht möglich.
+- **Mittel, behoben:** `amd/build/focussetting.min.js.map` enthielt noch den alten Quelltext, weil der Build von Hand angepasst wurde. Am 2026-12-24 mit `grunt amd` des Kerns neu erzeugt (5.1 und 5.3 liefern dieselbe Datei). Alle übrigen Build-Dateien des Plugins sind dabei unverändert, die Quellkarte entspricht damit wieder dem Quelltext. Behat ist nicht gelaufen.
