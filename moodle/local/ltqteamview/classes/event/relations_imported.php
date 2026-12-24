@@ -25,7 +25,7 @@ namespace local_ltqteamview\event;
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class relations_imported extends \core\event\base {
+class relations_imported extends \core\event\base implements \local_ltqconsole\event\documented {
     /** @var string[] Numbers in other. */
     private const KEYS = ['rows', 'created', 'changed', 'removed', 'errors'];
 
@@ -90,5 +90,35 @@ class relations_imported extends \core\event\base {
      */
     public static function get_other_mapping() {
         return false;
+    }
+
+    /**
+     * JSON Schema of other (ADR-0024 decision 4).
+     *
+     * @return array
+     */
+    public static function get_other_schema(): array {
+        return [
+            '$schema' => 'https://json-schema.org/draft/2020-12/schema',
+            'type' => 'object',
+            'required' => ['rows', 'created', 'changed', 'removed', 'errors'],
+            'properties' => [
+                'rows' => ['type' => 'integer'],
+                'created' => ['type' => 'integer'],
+                'changed' => ['type' => 'integer'],
+                'removed' => ['type' => 'integer'],
+                'errors' => ['type' => 'integer'],
+            ],
+            'additionalProperties' => false,
+        ];
+    }
+
+    /**
+     * Catalogue information.
+     *
+     * @return array
+     */
+    public static function get_catalog_info(): array {
+        return ['personaldata' => false, 'auditcategory' => 'role', 'since' => '0.1.0'];
     }
 }

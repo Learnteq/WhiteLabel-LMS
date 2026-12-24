@@ -63,12 +63,20 @@ final class notifier_test extends compliance_testcase {
         $due = strtotime('2027-03-31 23:59:59 UTC');
         $this->set_time($due - 15 * DAYSECS);
         $this->assertSame(0, notifier::send_reminders(compat::now()));
+        $eventsink = $this->redirectEvents();
         foreach ([14, 7, 1] as $days) {
             $now = $due - ($days + 1) * DAYSECS + HOURSECS;
             $this->assertSame(0, notifier::send_reminders($now - 2 * HOURSECS), "Day before {$days}");
             $this->assertSame(1, notifier::send_reminders($now), "Offset {$days}");
             $this->assertSame(0, notifier::send_reminders($now + HOURSECS), "Repeat {$days}");
         }
+        $reminded = array_values(array_filter(
+            $eventsink->get_events(),
+            fn($e) => $e instanceof \local_ltqcompliance\event\reminder_sent
+        ));
+        $this->assert_other_matches_schema($eventsink->get_events(), \local_ltqcompliance\event\reminder_sent::class);
+        $eventsink->close();
+        $this->assertSame([14, 7, 1], array_map(fn($e) => (int) $e->other['offsetdays'], $reminded));
         $messages = $sink->get_messages();
         $this->assertCount(3, $messages);
         $this->assertSame((int) $user->id, (int) $messages[0]->useridto);
@@ -138,6 +146,7 @@ final class notifier_test extends compliance_testcase {
             $events->get_events(),
             fn($e) => $e instanceof \local_ltqcompliance\event\escalation_sent
         );
+        $this->assert_other_matches_schema($events->get_events(), \local_ltqcompliance\event\escalation_sent::class);
         $events->close();
         $this->assertCount(2, $escalations);
         $messages = $sink->get_messages();
@@ -198,12 +207,20 @@ final class notifier_test extends compliance_testcase {
         $this->assertTrue(team::is_member((int) $manager->id, (int) $user->id));
         $this->assertFalse(team::is_member((int) $manager->id, (int) $stranger->id));
         $sink = $this->redirectMessages();
+        $eventsink = $this->redirectEvents();
         $now = self::START + 20 * DAYSECS;
         $this->assertSame(1, notifier::remind_team((int) $manager->id, null, $now));
         $this->assertSame(0, notifier::remind_team((int) $manager->id, (int) $user->id, $now + HOURSECS));
         $this->assertSame(1, notifier::remind_team((int) $manager->id, (int) $user->id, $now + DAYSECS));
         $this->assertSame('reminder', $sink->get_messages()[0]->eventtype);
         $sink->close();
+        $reminded = array_filter(
+            $eventsink->get_events(),
+            fn($e) => $e instanceof \local_ltqcompliance\event\team_reminder_sent
+        );
+        $this->assert_other_matches_schema($eventsink->get_events(), \local_ltqcompliance\event\team_reminder_sent::class);
+        $eventsink->close();
+        $this->assertCount(2, $reminded);
 
         $events = $this->redirectEvents();
         try {
@@ -216,6 +233,7 @@ final class notifier_test extends compliance_testcase {
             $events->get_events(),
             fn($e) => $e instanceof \local_ltqcompliance\event\team_access_denied
         ));
+        $this->assert_other_matches_schema($events->get_events(), \local_ltqcompliance\event\team_access_denied::class);
         $events->close();
         $this->assertCount(1, $denied);
         $this->assertSame((int) $stranger->id, (int) $denied[0]->relateduserid);

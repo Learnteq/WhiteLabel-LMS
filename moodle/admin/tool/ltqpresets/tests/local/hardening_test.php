@@ -228,6 +228,8 @@ final class hardening_test extends \advanced_testcase {
         $applied = array_values(array_filter($sink->get_events(), fn($e) => $e instanceof preset_applied));
         $this->assertSame('host:7', $applied[0]->other['processid']);
         $this->assertSame('1.0.0', $applied[0]->other['schemaversion']);
+        $this->assert_other_matches_schema($sink->get_events(), preset_deleted::class);
+        $this->assert_other_matches_schema($sink->get_events(), preset_exported::class);
         $sink->close();
     }
 

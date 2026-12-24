@@ -125,6 +125,7 @@ final class external_test extends teamview_testcase {
             $sink->get_events(),
             fn($event) => $event instanceof \local_ltqteamview\event\team_status_viewed
         ));
+        $this->assert_other_matches_schema($sink->get_events(), \local_ltqteamview\event\team_status_viewed::class);
         $sink->close();
         $this->assertCount(2, $events);
         $this->assertSame(['teamsize' => 1, 'via' => 'ws'], $events[0]->other);
@@ -184,6 +185,7 @@ final class external_test extends teamview_testcase {
             $sink->get_events(),
             fn($event) => $event instanceof \local_ltqteamview\event\member_access_denied
         ));
+        $this->assert_other_matches_schema($sink->get_events(), \local_ltqteamview\event\member_access_denied::class);
         $sink->close();
         $this->assertCount(1, $events);
         $this->assertSame('ws', $events[0]->other['action']);

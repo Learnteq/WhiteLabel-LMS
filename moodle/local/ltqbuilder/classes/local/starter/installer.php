@@ -16,6 +16,7 @@
 
 namespace local_ltqbuilder\local\starter;
 
+use local_ltqbuilder\event\starter_installed;
 use local_ltqbuilder\local\compat;
 use local_ltqbuilder\local\media;
 use local_ltqbuilder\local\page_manager;
@@ -243,7 +244,13 @@ final class installer {
             ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
             'installedat' => $now,
         ]);
-        return $record->create();
+        $record->create();
+        starter_installed::create([
+            'context' => $system,
+            'objectid' => $record->get('id'),
+            'other' => ['starterkey' => $record->get('starterkey'), 'version' => $record->get('version')],
+        ])->trigger();
+        return $record;
     }
 
     /**

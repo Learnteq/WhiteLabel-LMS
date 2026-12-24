@@ -24,7 +24,7 @@ namespace local_ltqteamview\event;
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class member_access_denied extends \core\event\base {
+class member_access_denied extends \core\event\base implements \local_ltqconsole\event\documented {
     /**
      * Kind of change and education level.
      *
@@ -77,5 +77,31 @@ class member_access_denied extends \core\event\base {
      */
     public static function get_other_mapping() {
         return false;
+    }
+
+    /**
+     * JSON Schema of other (ADR-0024 decision 4).
+     *
+     * @return array
+     */
+    public static function get_other_schema(): array {
+        return [
+            '$schema' => 'https://json-schema.org/draft/2020-12/schema',
+            'type' => 'object',
+            'required' => ['action'],
+            'properties' => [
+                'action' => ['type' => 'string', 'enum' => ['view', 'ws']],
+            ],
+            'additionalProperties' => false,
+        ];
+    }
+
+    /**
+     * Catalogue information.
+     *
+     * @return array
+     */
+    public static function get_catalog_info(): array {
+        return ['personaldata' => true, 'auditcategory' => 'compliance', 'since' => '0.1.0'];
     }
 }

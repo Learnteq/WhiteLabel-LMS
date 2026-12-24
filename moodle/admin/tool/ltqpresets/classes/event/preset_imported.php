@@ -103,4 +103,33 @@ class preset_imported extends \core\event\base {
     public static function get_other_mapping() {
         return false;
     }
+
+    /**
+     * JSON Schema of other (ADR-0024 decision 4).
+     *
+     * @return array
+     */
+    public static function get_other_schema(): array {
+        return [
+            '$schema' => 'https://json-schema.org/draft/2020-12/schema',
+            'type' => 'object',
+            'required' => ['presetid', 'presetversion', 'sha256', 'replaced'],
+            'properties' => [
+                'presetid' => ['type' => 'string', 'maxLength' => 64],
+                'presetversion' => ['type' => 'string', 'maxLength' => 30],
+                'sha256' => ['type' => 'string', 'maxLength' => 64],
+                'replaced' => ['type' => 'boolean'],
+            ],
+            'additionalProperties' => false,
+        ];
+    }
+
+    /**
+     * Catalogue information.
+     *
+     * @return array
+     */
+    public static function get_catalog_info(): array {
+        return ['personaldata' => false, 'auditcategory' => 'preset', 'since' => '0.1.0'];
+    }
 }

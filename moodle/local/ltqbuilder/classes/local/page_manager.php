@@ -19,6 +19,7 @@ namespace local_ltqbuilder\local;
 use local_ltqbuilder\event\page_created;
 use local_ltqbuilder\event\page_deleted;
 use local_ltqbuilder\event\page_published;
+use local_ltqbuilder\event\page_unpublished;
 use local_ltqbuilder\event\revision_created;
 use local_ltqbuilder\event\revision_restored;
 use local_ltqbuilder\local\checks\checker;
@@ -433,6 +434,11 @@ final class page_manager {
         });
         if ($changed) {
             \cache_helper::purge_by_event('local_ltqbuilder_pages_changed');
+            page_unpublished::create([
+                'context' => $page->get_context(),
+                'objectid' => $page->get('id'),
+                'other' => ['pageuuid' => $page->get('uuid')],
+            ])->trigger();
         }
     }
 

@@ -41,6 +41,7 @@ require_once(__DIR__ . '/../fixtures/builder_setup.php');
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_ltqbuilder\event\page_created::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_ltqbuilder\event\revision_created::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_ltqbuilder\event\page_published::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_ltqbuilder\event\page_unpublished::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_ltqbuilder\event\revision_restored::class)]
 final class page_manager_test extends \advanced_testcase {
     use builder_setup;
@@ -309,6 +310,24 @@ final class page_manager_test extends \advanced_testcase {
         page_manager::acquire_lock($page, (int) $other->id);
         $this->expectException(\moodle_exception::class);
         page_manager::publish($page, (int) get_admin()->id);
+    }
+
+    public function test_withdraw_triggers_event(): void {
+        $page = $this->create_frontpage();
+        page_manager::publish($page, (int) get_admin()->id);
+        $sink = $this->redirectEvents();
+        page_manager::withdraw($page, (int) get_admin()->id);
+        // Nothing is published any more: the second call changes nothing and triggers no event.
+        page_manager::withdraw($page, (int) get_admin()->id);
+        $events = $sink->get_events();
+        $sink->close();
+        $this->assertCount(1, $events);
+        $this->assertInstanceOf(\local_ltqbuilder\event\page_unpublished::class, $events[0]);
+        $this->assert_other_matches_schema($events, \local_ltqbuilder\event\page_unpublished::class);
+        $this->assertSame((int) $page->get('id'), (int) $events[0]->objectid);
+        $this->assertSame($page->get('uuid'), $events[0]->other['pageuuid']);
+        $this->assertSame((int) get_admin()->id, (int) $events[0]->userid);
+        $this->assertSame(\context_system::instance()->id, $events[0]->contextid);
     }
 
     public function test_restore_creates_a_new_revision(): void {
