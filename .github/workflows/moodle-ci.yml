@@ -228,6 +228,15 @@ jobs:
       - name: Behat (End-to-End, Chrome, mit axe)
         if: ${{ !cancelled() && matrix.behat != 'none' }}
         run: moodle-plugin-ci behat --profile chrome --scss-deprecations
+      # moodle-plugin-ci legt nur die Datenbank an; PHPUnit und Behat nutzen eigene Präfixe. Deshalb wird die
+      # Hauptinstanz hier installiert. Letzter Schritt, weil er das Plugin deinstalliert.
+      - name: Deinstallation ohne Reste (US-E14-009 AK1)
+        if: ${{ !cancelled() }}
+        working-directory: moodle
+        run: |
+          php admin/cli/install_database.php --agree-license --adminpass="$(openssl rand -hex 16)" \
+            --adminemail=ci@example.com --fullname=CI --shortname=ci
+          php ../plugin/.github/scripts/check-uninstall.php ../plugin/moodle/${{ matrix.plugin }}
 
   docs:
     runs-on: ubuntu-24.04

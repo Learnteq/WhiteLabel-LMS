@@ -9,7 +9,7 @@ Dieses Dokument beschreibt die Technik der Pipeline. Der fachliche Ablauf (Runde
 | Stufe | Wann | Was läuft |
 |---|---|---|
 | docs | PR ändert nur Markdown und Doku | Doku-Prüfung (`docs/tools/check_all.py`), Privacy-Provider-Prüfung (`.github/scripts/check-privacy.php`, läuft in jeder Stufe), Web-Service-Signaturen gegen `tests/signatures/` (`.github/scripts/check-signatures.php`, läuft in jeder Stufe), Lizenzprüfung der Abhängigkeiten (`.github/scripts/check-licenses.php`), Secret-Scan |
-| quick | jede normale PR | betroffene Plugins auf dem neuesten Moodle-Zweig mit PostgreSQL: PHP-Lint, Codestil, PHPDoc, Plugin-Validierung, Savepoints, Mustache, Grunt, PHPUnit; ohne Behat. Dazu Secrets im Arbeitsstand, Semgrep nur auf dem Diff, Schwachstellen in Abhängigkeiten |
+| quick | jede normale PR | betroffene Plugins auf dem neuesten Moodle-Zweig mit PostgreSQL: PHP-Lint, Codestil, PHPDoc, Plugin-Validierung, Savepoints, Mustache, Grunt, PHPUnit, Deinstallation ohne Reste; ohne Behat. Dazu Secrets im Arbeitsstand, Semgrep nur auf dem Diff, Schwachstellen in Abhängigkeiten |
 | standard | Push auf main, Minor- und Patch-Release, PR an riskanten Dateien, Label `test:standard` | betroffene Plugins auf dem neuesten Moodle-Zweig mit PostgreSQL (mit Behat und axe) und mit MariaDB (ohne Behat). Dazu Secrets in der ganzen Historie, Semgrep komplett, IaC |
 | full | Label `test:full`, manueller Start, montags 02:17 UTC, Major-Release (`vX.0.0`, auch `-rc`) | alle Zeilen der Matrix mit Behat: Moodle 5.1, 5.2 und 5.3, je PostgreSQL 17 und MariaDB 11.4. Dazu DAST mit ZAP und Lasttest gegen die Testinstanz (nur mit `STAGING_URL`), SBOM, Lizenzbericht, optional CodeQL |
 
@@ -39,6 +39,7 @@ Sechs Zeilen in `.github/moodle-matrix.txt` ergänzen (je Moodle-Zweig PostgreSQ
 | Testart | Wo | Werkzeug |
 |---|---|---|
 | Unit und Integration | `moodle/<typ>/<name>/tests/` | PHPUnit mit echter Datenbank über moodle-plugin-ci |
+| Deinstallation je Plugin | `.github/scripts/check-uninstall.php`, letzter Schritt jedes Plugin-Jobs | installiert die Hauptinstanz, deinstalliert mit `admin/cli/uninstall_plugins.php` und prüft 0 Tabellen, Konfigurationseinträge, Dateien, Tasks und Capabilities (US-E14-009 AK1). Grenze: nur Daten aus der Installation, keine Nutzdaten; AK1 ist damit nur zum Teil abgedeckt |
 | End-to-End | `moodle/<typ>/<name>/tests/behat/` | Behat mit Chrome; Barrierefreiheit mit axe (`@accessibility`) |
 | Regression | im Plugin bei der betroffenen Klasse, mit Befund-ID; übergreifend in `tests/regression/` | PHPUnit, Behat |
 | Performance | `tests/perf/` | k6 gegen die Testinstanz, Schwellen im Skript |
