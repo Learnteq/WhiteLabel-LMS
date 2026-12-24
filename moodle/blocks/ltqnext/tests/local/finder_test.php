@@ -150,8 +150,9 @@ final class finder_test extends next_testcase {
         $course = $this->create_course();
         $this->create_page($course, 'Hidden', ['visible' => 0]);
         $this->create_page($course, 'Stealth', ['visibleoncoursepage' => 0]);
+        // The date condition of the core compares with the real time, not with the frozen clock of the tests.
         $restriction = json_encode(\core_availability\tree::get_root_json([
-            \availability_date\condition::get_json(\availability_date\condition::DIRECTION_FROM, self::NOW + WEEKSECS),
+            \availability_date\condition::get_json(\availability_date\condition::DIRECTION_FROM, time() + WEEKSECS),
         ], \core_availability\tree::OP_AND, true));
         $this->create_page($course, 'Not yet', ['availability' => $restriction]);
         $this->create_page($course, 'First visible');
