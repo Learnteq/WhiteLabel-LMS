@@ -35,11 +35,15 @@ final class sso_login_test extends \advanced_testcase {
      * @return string
      */
     private function login_page(): string {
+        global $OUTPUT;
+
         $page = new \moodle_page();
         $page->set_url('/login/index.php');
         $page->set_context(\context_system::instance());
         $page->force_theme('ltq');
         $renderer = $page->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+        // Moodle 5.1 and 5.2 pass the global renderer to the language menu of the login page.
+        $OUTPUT = $renderer;
         $form = new \core_auth\output\login([]);
         $form->identityproviders = [[
             'url' => new \moodle_url('/auth/oauth2/login.php', ['id' => 1]),
