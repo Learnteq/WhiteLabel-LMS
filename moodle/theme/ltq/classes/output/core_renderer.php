@@ -27,6 +27,7 @@ use theme_ltq\local\compat;
 use theme_ltq\local\course_header;
 use theme_ltq\local\course_sections;
 use theme_ltq\local\learning_path;
+use theme_ltq\local\sso_login;
 
 /**
  * The one renderer of theme_ltq (ADR-0014 decision 1).
@@ -49,6 +50,57 @@ class core_renderer extends \theme_boost\output\core_renderer {
 
     /** @var bool Whether the activity navigation of the theme is shown on this page. */
     private bool $ltqactivitynavigation = false;
+
+    /**
+     * Login form with the buttons of the identity providers above the local login (US-E01-002 AK1).
+     *
+     * The core template has no way to change the order, and its copy would differ per branch. So the core renders the
+     * form without the providers and the buttons are inserted before the form, which keeps the order of reading and
+     * focus. Without local login form, or if the form of the core is not found, the output of the core stays as it is.
+     *
+     * @param \core_auth\output\login $form Login page.
+     * @return string HTML.
+     */
+    public function render_login(\core_auth\output\login $form) {
+        $providers = $form->identityproviders;
+        $showform = get_config('core', 'showloginform') === false || get_config('core', 'showloginform');
+        if (empty($providers) || !$showform) {
+            return parent::render_login($form);
+        }
+        $form->identityproviders = [];
+        $html = parent::render_login($form);
+        $form->identityproviders = $providers;
+        $position = strpos($html, '<form class="login-form"');
+        if ($position === false) {
+            return parent::render_login($form);
+        }
+        $buttons = $this->render_from_template('theme_ltq/login_identityproviders', [
+            'identityproviders' => \auth_plugin_base::prepare_identity_providers_for_output($providers, $this),
+        ]);
+        return substr_replace($html, $buttons, $position, 0);
+    }
+
+    /**
+     * Error page. A failed sign-in because of the identity provider gets a plain message as live region, without
+     * debugging information and stack trace (US-E01-002 AK4).
+     *
+     * @param string $message Message.
+     * @param string $moreinfourl More information.
+     * @param string $link Link to continue.
+     * @param array $backtrace Back trace.
+     * @param string|null $debuginfo Debugging information.
+     * @param string $errorcode Error code.
+     * @return string HTML.
+     */
+    public function fatal_error($message, $moreinfourl, $link, $backtrace, $debuginfo = null, $errorcode = '') {
+        global $SCRIPT;
+        $outage = sso_login::outage_message((string) $SCRIPT, (string) $errorcode);
+        if ($outage === null) {
+            return parent::fatal_error($message, $moreinfourl, $link, $backtrace, $debuginfo, $errorcode);
+        }
+        $html = parent::fatal_error($outage, $moreinfourl, $link, null, null, $errorcode);
+        return str_replace('data-rel="fatalerror"', 'data-rel="fatalerror" role="alert"', $html);
+    }
 
     /**
      * One click toggle between light and dark mode (US-E12-003 AK4, AK5, AK7, AK8).

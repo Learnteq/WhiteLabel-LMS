@@ -29,7 +29,7 @@ $plugin->version = 2026122400;
 $plugin->requires = 2025100600;
 $plugin->supported = [501, 503];
 $plugin->maturity = MATURITY_ALPHA;
-$plugin->release = '0.5.0';
+$plugin->release = '0.6.0';
 $plugin->dependencies = [
     'theme_boost' => 2025100600,
 ];

@@ -1,5 +1,18 @@
 # Änderungen theme_ltq
 
+## 0.6.0 (unveröffentlicht)
+
+Version 2026122400 (US-E01-002). `requires` und `supported` unverändert, keine Datenbankänderung, keine neuen Einstellungen. 0.5.0 (Hintergrundbild der Login-Seite) liegt in einem eigenen Zweig.
+
+### Geändert
+
+- Die Schaltflächen der Identitätsanbieter stehen auf der Login-Seite über dem lokalen Anmeldeformular, auch in der Reihenfolge von Vorlesen und Fokus (AK1). Die Renderer-Methode `render_login()` lässt den Kern das Formular ohne Anbieter rendern und setzt die Schaltflächen davor; ein Template des Kerns wird nicht kopiert. Bei „Nur Single Sign-on“ bleibt die Ausgabe des Kerns.
+- Kann die Plattform nach der Rückkehr vom OAuth-2-Anbieter kein Token abrufen, zeigt die Fehlerseite statt der technischen Meldung den Namen des Anbieters und die Support-Adresse der Website als Live-Region, ohne Stacktrace (Teil von AK4). Die Adresse erscheint nur, wenn der Support für alle sichtbar ist (`supportavailability`), sonst „Ihre Ansprechstelle“.
+
+### Grenzen
+
+- Erreicht schon der Browser den Anbieter nicht, kommt er nicht zur Plattform zurück; dann gibt es keine Meldung. Fehler beim Abruf der Nutzerdaten und SAML 2.0 (`auth_saml2`) zeigen weiter die Meldung des Kerns beziehungsweise des Plugins.
+
 ## 0.5.0 (unveröffentlicht)
 
 Version 2026122400: Ankündigungen im Kurs-Header (US-E09-005, OP-7.V09 teilweise). `requires` und `supported` unverändert, keine Datenbankänderung, keine neuen Einstellungen, kein Template-Override.

@@ -111,4 +111,33 @@ class behat_theme_ltq extends behat_base {
             );
         }
     }
+
+    /**
+     * Configure an OpenID Connect provider with a button on the login page, without network access.
+     *
+     * @Given /^the ltq theme identity provider "(?P<name_string>[^"]*)" is configured$/
+     * @param string $name Name of the login button.
+     */
+    public function the_ltq_theme_identity_provider_is_configured(string $name): void {
+        $base = 'https://idp.example.org/';
+        $issuer = new \core\oauth2\issuer(0, (object) [
+            'name' => $name,
+            'loginpagename' => $name,
+            'baseurl' => $base,
+            'clientid' => 'lms',
+            'clientsecret' => 'behat-secret-value',
+            'showonloginpage' => \core\oauth2\issuer::LOGINONLY,
+            'image' => '',
+            'enabled' => 1,
+        ]);
+        $issuer->create();
+        foreach (['authorization_endpoint', 'token_endpoint', 'userinfo_endpoint'] as $endpoint) {
+            (new \core\oauth2\endpoint(0, (object) [
+                'issuerid' => $issuer->get('id'),
+                'name' => $endpoint,
+                'url' => $base . $endpoint,
+            ]))->create();
+        }
+        \core\plugininfo\auth::enable_plugin('oauth2', 1);
+    }
 }
