@@ -1,0 +1,41 @@
+# Licence information by path (https://reuse.software). Headers in a file take precedence.
+# Not yet assigned (decision of the owner): the files in the root directory, .github/, deploy/ and design/ without
+# fonts and icons.
+version = 1
+
+[[annotations]]
+path = "moodle/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Learnteq UG (haftungsbeschränkt)"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = "docs/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Learnteq UG (haftungsbeschränkt)"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Example content of the starter sites (see LICENSE.md in each directory).
+[[annotations]]
+path = "moodle/local/ltqbuilder/starter/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Learnteq UG (haftungsbeschränkt)"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["design/assets/fonts/*inter*", "moodle/theme/ltq/fonts/*inter*", "design/assets/fonts/*Inter*", "moodle/theme/ltq/fonts/*Inter*"]
+precedence = "override"
+SPDX-FileCopyrightText = "2016 The Inter Project Authors (https://github.com/rsms/inter)"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["design/assets/fonts/*tkinson*", "moodle/theme/ltq/fonts/*tkinson*"]
+precedence = "override"
+SPDX-FileCopyrightText = "2020 Braille Institute of America, Inc."
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = "design/assets/icons/**"
+precedence = "override"
+SPDX-FileCopyrightText = "Fonticons, Inc. (https://fontawesome.com)"
+SPDX-License-Identifier = "CC-BY-4.0"
