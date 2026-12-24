@@ -48,3 +48,20 @@ Je Zeile in der letzten Spalte `akzeptiert` oder `umsetzen` eintragen, mit Kürz
 | OP-7.N30-02 | US-E14-002 AK1 ist nicht abgenommen: Die 30 Referenzaufgaben (`tests/fixtures/reference_tasks.json`) und die Alltagsbegriffe stammen beide aus der Entwicklung; dass 30 von 30 treffen, belegt nur, dass Liste und Begriffe … | |
 | OP-7.N31-02 | Fachliche Entscheidungen zu US-E14-003: (1) Zuordnung der Einstellungen zu Bereichen, Gruppen und Stufen (`settingsareas/areas.json`) ist ein Vorschlag der Entwicklung nach dem Prototyp; abzunehmen. (2) Die Seite liest … | |
 | OP-7.N34-02 | US-E25-004: (1) AK2 verlangt den Gültigkeitszeitraum je Richtlinienversion, `tool_policy` speichert ihn nicht. Entscheiden: ab Einführung selbst aufzeichnen (eigene Tabelle, Genauigkeit nach Aufgabenintervall, ältere … | |
+
+## Weitere Entscheidungen vor der Vorabversion
+
+| Kennung | Worum es geht | Entscheidung |
+|---|---|---|
+| OP-7.B09 | Rest aus QA-B0.2.0-006 (lokale Sicherung des Editors): Die Kopie ungespeicherter Änderungen ist an die Person gebunden, verfällt nach 24 Stunden und wird beim Start des Editors (fremde und abgelaufene Kopien) und auf … | |
+| OP-7.F02 | Filter der Feedback-Texte in „Mein Feedback“ im Systemkontext statt im Kontext von Kurs oder Aktivität (QA-F0.1.0-004): Der HTML Purifier wirkt immer; Filter, die nur in einem Kurs oder einer Aktivität ein- oder … | |
+| OP-7.N22-03 | US-E09-003 nennt als Module `local_ltqcalendar` und `theme_ltq` („Theme vereinfacht den Zugang“). Umgesetzt ist der Zugang ohne Änderung am Theme: Link in der Kopfzeile des Kalenders über einen Hook des Kerns, wirksam … | |
+| OP-7.N22-05 | Entscheidung: Der Kalender-Feed enthält wie der Kern-Export "alle" die Termine sämtlicher für die Person sichtbaren Kursbereiche. Trennen Kursbereiche Kunden oder Abteilungen, muss der Feed auf die eigenen Bereiche … | |
+| OP-7.N32-01 | US-E19-014 ist mit Inkrement 32 nur in AK5 und nur auf Seite des Plugins umgesetzt: Die Metrik liegt vor, die Alarmregel ist ein Beispiel. Offen beim Plattformbetrieb: Regel einrichten, Label für Instanzen mit KI-Paket … | |
+| OP-7.P05 | US-E19-007 AK3 (lokale MathJax-Quelle konfiguriert): Das Preset „Souverän“ schaltet den MathJax-Filter aus; die lokale Quelle ist sicherheitskritisch (`filter_mathjaxloader/httpsurl`) und wird vom Betrieb in … | |
+| OP-7.S02 | US-E16-002 AK2 und AK3: `auth_oauth2` des Kerns nutzt in 5.1 bis 5.3 weder PKCE noch `nonce` noch eine Prüfung der ID-Token-Signatur und kein RP-initiated Logout; Vorschlag an Moodle HQ (Upstream first), bis dahin … | |
+| OP-7.T06 | Startvorlagen ohne Fragen (US-E05-002, Hinweis „didaktisch begründet: formative Checks, Feedback“): Tests und Feedbacks der fünf Startvorlagen enthalten keine Fragen, weil Fragen fachlich sind; sie sind für Lernende … | |
+| OP-7.V15 | Abweichung US-E06-009 AK2 (Filter „verspätet“): Der Kern hat in der Bewertungstabelle keinen Filter für verspätete Abgaben (`assign::get_filters()`: notsubmitted, draft, submitted, requiregrading, graded, … | |
+| OP-7.V16 | Abweichung US-E06-017 AK3 (Wortlaut): Unter dem Statusbereich des Themes zeigt die Statustabelle des Kerns weiter Kern-Strings („Submitted for grading“, „No submissions have been made yet“ bzw. Sprachpaket); bei … | |
+| OP-7.W03 | Abweichung US-E02-004 AK3 ohne JavaScript: Der aktive Eintrag der Primärnavigation trägt `aria-current="true"` aus dem Kern-Template `core/moremenu` statt `"page"`; mit JavaScript setzt das Modul `theme_ltq/navigation` … | |
+| OP-7.X08 | Persona der Story US-E20-002 ist P03 (Kursautorin); `tool/ltqexport:export` gibt es nur im System und in Kategorien (Archetyp Manager). Kursautorinnen sichern einzelne Kurse mit dem Backup des Kerns oder brauchen das … | |
