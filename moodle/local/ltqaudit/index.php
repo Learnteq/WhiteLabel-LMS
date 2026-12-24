@@ -27,6 +27,7 @@
 require(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use local_ltqaudit\local\auditors;
 use local_ltqaudit\local\catalogue;
 use local_ltqaudit\local\compat;
 use local_ltqaudit\local\report;
@@ -37,6 +38,9 @@ $page = max(0, optional_param('page', 0, PARAM_INT));
 $download = optional_param('download', '', PARAM_ALPHA);
 
 $url = new moodle_url('/local/ltqaudit/index.php', array_filter($filters, fn($value) => $value !== ''));
+// The access of an auditor ends with the date of the grant, before the capability is checked (US-E25-001 AK2).
+require_login(null, false);
+auditors::expire((int) $USER->id);
 admin_externalpage_setup('local_ltqaudit_seclog', '', null, $url);
 $context = context_system::instance();
 require_capability('local/ltqaudit:viewsecuritylog', $context);
@@ -75,6 +79,18 @@ if (!$enabled) {
 }
 
 [$total, $records] = seclog::search($query, $page * report::PERPAGE, report::PERPAGE);
+if (auditors::has_active((int) $USER->id)) {
+    // Every view of an auditor is recorded after the search, without the filter values (US-E25-001 AK3).
+    seclog::record_access(catalogue::LOG_VIEWED, [
+        'count' => count($records),
+        'total' => $total,
+        'category' => $filters['category'],
+        'userfilter' => $filters['user'] !== '',
+        'ipfilter' => $filters['ip'] !== '',
+        'datefilter' => $filters['datefrom'] !== '' || $filters['dateto'] !== '',
+        'page' => $page,
+    ]);
+}
 $categories = [['value' => '', 'label' => get_string('allcategories', 'local_ltqaudit'),
     'selected' => $filters['category'] === '']];
 foreach (catalogue::CATEGORIES as $category) {

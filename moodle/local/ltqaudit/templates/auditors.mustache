@@ -1,0 +1,101 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ltqaudit/auditors
+
+    Auditors of the security log: persons with read access until a date and the access that has ended
+    (US-E25-001).
+
+    Context variables required for this template:
+    * active, hasactive - Active access with person, expires, grantedby, grantedon and button (HTML of the core)
+    * ended, hasended - Ended access with person, grantedon, expires, ended and reason
+
+    Example context (json):
+    {
+        "hasactive": true,
+        "active": [
+            { "person": "Anna Auditor", "expires": "Friday, 8 January 2027, 10:00 AM", "grantedby": "Admin User",
+              "grantedon": "Friday, 25 December 2026, 10:00 AM", "button": "<button type=\"button\">Revoke</button>" }
+        ],
+        "hasended": true,
+        "ended": [
+            { "person": "Otto Old", "grantedon": "Tuesday, 1 December 2026, 9:00 AM",
+              "expires": "Tuesday, 15 December 2026, 9:00 AM", "ended": "Tuesday, 15 December 2026, 9:05 AM",
+              "reason": "Date reached" }
+        ]
+    }
+}}
+<div class="local-ltqaudit-auditors" data-region="local-ltqaudit-auditors">
+    <p>{{#str}} auditor:intro, local_ltqaudit {{/str}}</p>
+    <h3>{{#str}} auditor:active, local_ltqaudit {{/str}}</h3>
+    {{#hasactive}}
+        <div class="table-responsive" tabindex="0" role="region" aria-label="{{#cleanstr}} auditor:active, local_ltqaudit {{/cleanstr}}">
+            <table class="table generaltable" id="local-ltqaudit-auditors">
+                <thead>
+                    <tr>
+                        <th scope="col">{{#str}} auditor:person, local_ltqaudit {{/str}}</th>
+                        <th scope="col">{{#str}} auditor:expires, local_ltqaudit {{/str}}</th>
+                        <th scope="col">{{#str}} auditor:grantedby, local_ltqaudit {{/str}}</th>
+                        <th scope="col">{{#str}} auditor:grantedon, local_ltqaudit {{/str}}</th>
+                        <th scope="col">{{#str}} actions {{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#active}}
+                        <tr>
+                            <th scope="row">{{person}}</th>
+                            <td>{{expires}}</td>
+                            <td>{{grantedby}}</td>
+                            <td>{{grantedon}}</td>
+                            <td>{{{button}}}</td>
+                        </tr>
+                    {{/active}}
+                </tbody>
+            </table>
+        </div>
+    {{/hasactive}}
+    {{^hasactive}}
+        <p>{{#str}} auditor:none, local_ltqaudit {{/str}}</p>
+    {{/hasactive}}
+    {{#hasended}}
+        <h3>{{#str}} auditor:endedaccess, local_ltqaudit {{/str}}</h3>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="{{#cleanstr}} auditor:endedaccess, local_ltqaudit {{/cleanstr}}">
+            <table class="table generaltable" id="local-ltqaudit-auditors-ended">
+                <thead>
+                    <tr>
+                        <th scope="col">{{#str}} auditor:person, local_ltqaudit {{/str}}</th>
+                        <th scope="col">{{#str}} auditor:grantedon, local_ltqaudit {{/str}}</th>
+                        <th scope="col">{{#str}} auditor:expires, local_ltqaudit {{/str}}</th>
+                        <th scope="col">{{#str}} auditor:ended, local_ltqaudit {{/str}}</th>
+                        <th scope="col">{{#str}} auditor:reason, local_ltqaudit {{/str}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#ended}}
+                        <tr>
+                            <th scope="row">{{person}}</th>
+                            <td>{{grantedon}}</td>
+                            <td>{{expires}}</td>
+                            <td>{{ended}}</td>
+                            <td>{{reason}}</td>
+                        </tr>
+                    {{/ended}}
+                </tbody>
+            </table>
+        </div>
+    {{/hasended}}
+</div>

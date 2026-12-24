@@ -162,6 +162,15 @@ final class report {
         if ($eventname === catalogue::LOG_READ) {
             return get_string('event:logread', 'local_ltqaudit');
         }
+        if ($eventname === catalogue::LOG_VIEWED) {
+            return get_string('event:logviewed', 'local_ltqaudit');
+        }
+        if ($eventname === catalogue::AUDITOR_GRANTED) {
+            return get_string('event:auditorgranted', 'local_ltqaudit');
+        }
+        if ($eventname === catalogue::AUDITOR_ENDED) {
+            return get_string('event:auditorended', 'local_ltqaudit');
+        }
         $class = ltrim($eventname, '\\');
         if (class_exists($class) && is_subclass_of($class, \core\event\base::class)) {
             try {
