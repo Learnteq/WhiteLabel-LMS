@@ -36,6 +36,7 @@ theme/ltq/
     form/colourmode_form.php          Seite „Darstellung“ (Schriftgröße, Farbmodus, Schrift, Bewegung)
     output/core_renderer.php          der eine Renderer des Themes: Slots, Kurs-Header, Aktivitätsnavigation, Kursbild-Farbe,
                                       Bereiche der Aufgabe
+    hook/region_extend.php            Hook für Ausgaberegionen (course_after_sections)
     hook/slot_content.php             Hook für Slots (frontpage und login)
     api/palette.php                   öffentlicher Lesezugriff auf die Farb-Tokens inklusive Markenfarbe
     privacy/provider.php              Nutzerpräferenzen Farbmodus, Schriftgröße, Schrift, Bewegung
@@ -125,6 +126,12 @@ Das Modul `theme_ltq/colourmode` wird auf jeder Seite initialisiert, auch wenn d
 
 Startskript und CSP ab 5.3: Nutzt das Theme den Kern-Farbmodus, setzt der Kern für „System“ ein Inline-Skript in den Kopf, und das Theme fügt kein eigenes hinzu. Ohne Inline-Skript (CSP, ADR-0014 Nr. 6) wird der Kern-Callback `theme_boost\hook_listener::before_standard_head_html_generation_listener` über `$CFG->hooks_callback_overrides` abgeschaltet; das Theme erkennt das (Feature Detection in `compat::core_start_script_active()`) und bindet dann sein statisches Startskript ein. CSP-Konformität ab 5.3 setzt diese Konfiguration voraus.
 
+## Ausgaberegionen für andere Plugins (EP-01, ADR-0016)
+
+Über den Hook `\theme_ltq\hook\region_extend` ergänzen Plugins Inhalte, ohne Ausgaben des Kerns zu ersetzen. Bisher gibt es eine Region: `course_after_sections` auf der Kursseite (Seitentyp `course-view-*`, nicht die Seite eines einzelnen Abschnitts), im Hauptbereich unter der Abschnittsliste.
+
+Ein Plugin registriert einen Rückruf in `db/hooks.php`, prüft selbst Rechte und Feature-Flag und meldet mit `add($component, $priority, $factory)` eine Fabrik an, die ein `renderable` oder `null` liefert. Gerendert wird mit dem Kern-Renderer des Themes, ein eigenes Objekt braucht deshalb `templatable`. Höhere Priorität steht zuerst. Die eigentliche Arbeit gehört in die Fabrik: Ein Fehler dort entfernt nur diesen Beitrag. Wirft der Rückruf selbst, entfallen auch die Beiträge später aufgerufener Rückrufe. Fehler stehen im Fehlerprotokoll des Servers. Ohne Ausgabe entsteht kein Element; mit Ausgabe umschließt `<div data-ltq-region="course_after_sections">` alle Beiträge.
+
 ## Slots für andere Plugins (ADR-0015 Entscheidung 1)
 
 Das Theme stellt Slots über den eigenen Hook `\theme_ltq\hook\slot_content` bereit. Ein Plugin registriert einen Rückruf in `db/hooks.php`, prüft selbst Rechte und Feature-Flag und fügt fertig gerendertes, maskiertes HTML mit `add_content($html, $component, $priority)` hinzu. Das Theme kennt die Plugins nicht.
@@ -186,7 +193,7 @@ Renderer-Methoden im vorhandenen `theme_ltq\output\core_renderer` (kein weiterer
 | `render_local__linearnavigation__footer_content()` | nur ab 5.3 aufgerufen (der Kern rendert die Fußleiste der linearen Navigation über diese Methode, wenn sie existiert): Steht die Aktivitätsnavigation des Themes auf der Seite, setzt sie `ltqactivitynavigation` und `ltqcourseurl`, damit die Fußleiste ohne „Previous“ und „Next“ erscheint (QA-TH0.2.0-003); `ltq_has_activity_navigation()` meldet das |
 | `get_generated_color_for_id()` | Muster für Kurse ohne Bild in der Primärfarbe des Themes einschließlich Markenfarbe (`api\palette`) |
 | `standard_head_html()` | lädt zusätzlich `theme_ltq/navigation` und `theme_ltq/table_region` einmal je Seite; `table_region` prüft die Tabellen beim Laden, nach Größenänderungen, nach dem Kern-Ereignis `tableContentRefreshed` und nach jeder Änderung des Hauptbereichs mit neuen Tabellen erneut (QA-TH0.2.0-002); ab 0.3.0 für angemeldete Personen `theme_ltq/appearance` und im Bearbeitungsmodus der Kursseite `theme_ltq/course_editor` |
-| `main_content()` | ab 0.3.0 auf der Hauptseite einer Aufgabe (`mod-assign-view` ohne `action`) vor der Ausgabe des Kerns: Bewertungsfortschritt für Personen mit `mod/assign:grade` und Abgabestatus für Lernende (`ltq_assign_areas()`); Startseite und Login-Seite wie bisher mit Slots |
+| `main_content()` | ab 0.3.0 auf der Hauptseite einer Aufgabe (`mod-assign-view` ohne `action`) vor der Ausgabe des Kerns: Bewertungsfortschritt für Personen mit `mod/assign:grade` und Abgabestatus für Lernende (`ltq_assign_areas()`); Startseite und Login-Seite wie bisher mit Slots; ab 0.5.0 auf der Kursseite nach der Ausgabe des Kerns die Region `course_after_sections` (`ltq_region()`) |
 | `ltq_assign_areas()` | rendert `theme_ltq/assign_grading_progress` (Daten aus `local/assign_progress.php`) und `theme_ltq/assign_submission_status` (Daten aus `local/assign_status.php`); ein Fehler bricht die Seite nicht ab, die Ausgabe des Kerns bleibt |
 
 Statusbereiche der Aufgabe statt Renderer-Override (Entscheidung zu OP-7.T12, 02 Abschnitt 3.4 Ergänzung): Abgabestatus und Bewertungszusammenfassung des Kerns sind `html_table` in `mod_assign\output\renderer` ohne Template. Das Theme überschreibt diesen Renderer nicht, sondern stellt über die vorhandene Methode `main_content()` eigene Bereiche darüber; die Tabellen des Kerns bleiben darunter unverändert.
