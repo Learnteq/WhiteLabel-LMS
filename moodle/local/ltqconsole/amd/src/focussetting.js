@@ -43,7 +43,11 @@ export const init = () => {
     }
     row.classList.add('ltq-settingfound');
     row.scrollIntoView({block: 'center'});
-    let field = row.querySelector('input:not([type="hidden"]), select, textarea');
+    // Fields that cannot take the focus are passed over: the hidden input of a password setting (its edit button
+    // takes its place) and settings that are forced in config.php.
+    let field = Array.from(row.querySelectorAll(
+        'input:not([type="hidden"]), select, textarea, [data-passwordunmask="edit"]'
+    )).find((element) => !element.disabled && !element.classList.contains('d-none'));
     if (!field) {
         // A setting without a simple field, a file area for example: the row itself takes the focus.
         row.setAttribute('tabindex', '-1');

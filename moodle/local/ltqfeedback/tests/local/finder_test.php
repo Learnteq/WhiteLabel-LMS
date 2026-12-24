@@ -340,9 +340,10 @@ final class finder_test extends feedback_testcase {
         $this->grade_assign($hidden, $student, 50, 'Feedback');
         // Hide the activity in the course table only, so that the grade item stays visible.
         $DB->set_field('course_modules', 'visible', 0, ['id' => $hidden->cmid]);
+        // The date condition of the core compares with the real time, not with the frozen clock of the tests.
         $restricted = $this->create_assign($course, 'Restricted task', [
             'availability' => json_encode(\core_availability\tree::get_root_json([
-                \availability_date\condition::get_json('>=', self::NOW + WEEKSECS),
+                \availability_date\condition::get_json('>=', time() + WEEKSECS),
             ], \core_availability\tree::OP_AND, false)),
         ]);
         $this->grade_assign($restricted, $student, 60, 'Feedback');
