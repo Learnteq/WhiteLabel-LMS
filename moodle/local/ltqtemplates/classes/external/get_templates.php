@@ -118,7 +118,7 @@ class get_templates extends external_api {
                     new external_value(PARAM_INT, 'Category id'),
                     'Categories of the person for which the template is released'
                 ),
-            ])),
+            ]), 'Released course templates'),
         ]);
     }
 }

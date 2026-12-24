@@ -185,8 +185,8 @@ class compare_revisions extends base {
                     'label' => new external_value(PARAM_TEXT, 'Localised name of the field'),
                     'old' => new external_value(PARAM_TEXT, 'Old text of a text field, empty otherwise'),
                     'new' => new external_value(PARAM_TEXT, 'New text of a text field, empty otherwise'),
-                ])),
-            ])),
+                ]), 'Fields of the block that differ'),
+            ]), 'Blocks that differ between the two revisions'),
             'unchanged' => new external_value(PARAM_INT, 'Number of unchanged blocks'),
         ]);
     }

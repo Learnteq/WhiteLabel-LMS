@@ -87,7 +87,7 @@ class get_revisions extends base {
             'timename' => new external_value(PARAM_TEXT, 'Localised time of creation'),
         ];
         return new external_single_structure([
-            'revisions' => new external_multiple_structure(new external_single_structure($fields)),
+            'revisions' => new external_multiple_structure(new external_single_structure($fields), 'Revisions of the page'),
             'draftrevisionid' => new external_value(PARAM_INT, 'Latest revision'),
             'publishedrevisionid' => new external_value(PARAM_INT, 'Published revision, 0 if none'),
             'canrestore' => new external_value(PARAM_BOOL, 'Whether the caller may restore revisions'),

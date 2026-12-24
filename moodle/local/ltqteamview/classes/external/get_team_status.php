@@ -105,7 +105,7 @@ class get_team_status extends external_api {
                     'status' => new external_value(PARAM_ALPHA, 'assigned, inprogress, completed or overdue'),
                     'timedue' => new external_value(PARAM_INT, 'Deadline, 0 without one or without the field duedate'),
                 ]), 'Duty trainings, empty without the field completionstate'),
-            ])),
+            ]), 'Members of the team'),
             'visiblefields' => new external_multiple_structure(
                 new external_value(PARAM_ALPHANUMEXT, 'Field of the approval'),
                 'Fields the approval makes visible'
