@@ -1,0 +1,5 @@
+# ZAP-Regeln anpassen: ID<TAB>IGNORE|WARN|FAIL<TAB>Kommentar
+# 10021	FAIL	X-Content-Type-Options fehlt
+10021	FAIL	X-Content-Type-Options fehlt
+10020	FAIL	X-Frame-Options oder frame-ancestors fehlt
+10035	FAIL	HSTS fehlt
