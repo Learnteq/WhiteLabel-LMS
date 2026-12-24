@@ -8,3 +8,11 @@ paths = [
   '''(^|/)tests?/fixtures/''',
   '''\.env\.example$''',
 ]
+# Fehlalarme der ersten Prüfung: erfundene Testwerte, ein Starter-Schlüsselname, ein Doku-Satz (Valkey).
+regexes = [
+  '''abcdef0123456789''',
+  '''privkey-1234''',
+  '''k9VZp2QwX7mR4tLs8NbE1cYh''',
+  '''ss05_compliance''',
+  '''S3-kompatibler''',
+]
