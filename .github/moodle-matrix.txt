@@ -162,3 +162,12 @@ local/ltqenrol|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
 local/ltqenrol|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
 local/ltqenrol|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
 local/ltqenrol|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole
+# local/ltqterms hängt hart von local_ltqconsole ab (Feature-Schlüssel) und braucht es in allen Einträgen; auf
+# PostgreSQL kommt theme_ltq dazu (Seite mit dem Theme), auf MariaDB nicht (Nachweis mit Boost). Das lokale
+# Sprachpaket liegt im Datenverzeichnis und läuft auf beiden Datenbanken gleich.
+local/ltqterms|MOODLE_501_STABLE|8.2|pgsql|theme/ltq local/ltqconsole
+local/ltqterms|MOODLE_501_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqterms|MOODLE_502_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqterms|MOODLE_502_STABLE|8.4|mariadb|local/ltqconsole
+local/ltqterms|MOODLE_503_STABLE|8.3|pgsql|theme/ltq local/ltqconsole
+local/ltqterms|MOODLE_503_STABLE|8.4|mariadb|local/ltqconsole

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/ltqterms/db" VERSION="20261222" COMMENT="XMLDB file for Moodle local/ltqterms"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="local_ltqterms_owned" COMMENT="Language strings the plugin has customised in the local language pack, for a clean removal">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="lang" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false" COMMENT="Language code of the local language pack"/>
+        <FIELD NAME="componentname" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="Normalised name of the component of the string"/>
+        <FIELD NAME="stringid" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false" COMMENT="Identifier of the string"/>
+        <FIELD NAME="texthash" TYPE="char" LENGTH="40" NOTNULL="true" SEQUENCE="false" COMMENT="SHA-1 of the text the plugin wrote, to recognise later changes by others"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="lang-componentname" UNIQUE="false" FIELDS="lang, componentname"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>
