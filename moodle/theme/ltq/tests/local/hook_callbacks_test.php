@@ -45,6 +45,28 @@ final class hook_callbacks_test extends \advanced_testcase {
     }
 
     /**
+     * The theme reports its own limitation, only when it is the theme of the site (OP-7.Y06).
+     */
+    public function test_known_limitations(): void {
+        if (!class_exists(\local_ltqa11y\hook\known_limitations::class)) {
+            $this->markTestSkipped('local_ltqa11y is not installed.');
+        }
+        set_config('theme', 'boost');
+        $hook = new \local_ltqa11y\hook\known_limitations('en');
+        hook_callbacks::known_limitations($hook);
+        $this->assertSame([], $hook->get_limitations());
+
+        set_config('theme', 'ltq');
+        $hook = new \local_ltqa11y\hook\known_limitations('en');
+        hook_callbacks::known_limitations($hook);
+        $this->assertSame(['theme_ltq'], array_column($hook->get_limitations(), 'component'));
+        $this->assertSame(
+            get_string('limitation:darkalert:title', 'theme_ltq'),
+            $hook->get_limitations()[0]['title']
+        );
+    }
+
+    /**
      * Own layer (5.1, 5.2): the html element carries the rendered and the chosen mode.
      */
     public function test_html_attributes_own_layer(): void {

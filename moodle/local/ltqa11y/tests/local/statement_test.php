@@ -325,9 +325,8 @@ final class statement_test extends a11y_testcase {
         );
         $this->assertSame(['core_courseformat'], $this->builtin_components(['mfa' => false, 'theme' => 'boost'] + $all));
 
-        // Theme of the platform: only the dark notices, and only when the theme is installed.
-        $this->assertSame(['theme_ltq'], $this->builtin_components($all + ['theme' => 'ltq']));
-        $this->assertSame([], $this->builtin_components(['component:theme_ltq' => false, 'theme' => 'ltq'] + $all));
+        // Theme of the platform: no built-in entry, theme_ltq reports its limitations itself.
+        $this->assertSame([], $this->builtin_components($all + ['theme' => 'ltq']));
 
         // The footer link is no limitation any more: it is visible without opening the footer area.
         $this->assertNotContains('local_ltqa11y', $this->builtin_components($all + ['theme' => 'boost']));

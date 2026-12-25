@@ -30,6 +30,10 @@ $callbacks = [
         'callback' => [\theme_ltq\local\hook_callbacks::class, 'declare_features'],
     ],
     [
+        'hook' => \local_ltqa11y\hook\known_limitations::class,
+        'callback' => [\theme_ltq\local\hook_callbacks::class, 'known_limitations'],
+    ],
+    [
         'hook' => \core\hook\output\before_html_attributes::class,
         'callback' => [\theme_ltq\local\hook_callbacks::class, 'before_html_attributes'],
     ],

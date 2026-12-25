@@ -4,6 +4,7 @@
 
 Erste Vorabversion (Version 2026121100, MATURITY_ALPHA), Inkrement 13 der Phase 7.
 
+- Die Einschränkung zu `theme_ltq` meldet das Theme selbst über den Hook `known_limitations` (OP-7.Y06).
 - Erklärung zur Barrierefreiheit je Sprache und Version im Format `ltq-a11y-statement` 1.1.0 mit Schema-Datei (1.0.0 bleibt lesbar; 1.1.0 ergänzt Beschreibung der Dienstleistung, Erfüllung der Anforderungen und Marktüberwachungsbehörde nach BFSG sowie Links zu Leichter Sprache und Gebärdensprache nach § 4 BITV 2.0); Pflichtangaben nach Richtlinie (EU) 2016/2102, Durchführungsbeschluss (EU) 2018/1523, § 12b BGG mit § 7 BITV 2.0 bzw. § 14 und Anlage 3 BFSG; Rechtsgrundlage wählbar.
 - Editor mit Entwurf, Vorschau, Veröffentlichung als neue Version (Ereignis `statement_published`), Versionsliste und Vorschlag aus bekannten Einschränkungen über den Hook `known_limitations` und die bekannten Abweichungen der Suite.
 - Öffentliche Seite ohne Anmeldung mit Überschriftenstruktur und maschinenlesbarer Fassung (JSON).

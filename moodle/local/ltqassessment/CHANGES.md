@@ -2,6 +2,7 @@
 
 ## 0.1.0 (unveröffentlicht)
 
+- Die Web Services nennen ihren geprüften Feature-Schlüssel (`ltqfeature`), damit die API-Beschreibung `x-ltq-feature` angibt (OP-7.D08).
 - Bewertungs-Presets der Instanz (US-E06-003, US-E06-005, US-E06-008): Verwaltung für Administration (Liste, Anlegen, Bearbeiten, Löschen), Abschnitt „Bewertungs-Preset“ im Einstellungsformular von Aufgaben und Tests mit „Preset anwenden“ vor dem Speichern; Rastervorlage und Gewichtung 0 nach dem Speichern.
 - Drei geteilte Rastervorlagen (Hausarbeit, Präsentation, Projekt) und fünf Presets ab Werk, darunter „Anonyme Prüfungsabgabe“ und „Selbsttest“.
 - Notenschema-Assistent (US-E06-015) im Kursmenü: Schema, Zuordnung, Gewichte und Vorschau in vier Schritten, Notenbuchstaben (Hochschulnoten, IHK, Punkte 15 bis 0, bestanden/nicht bestanden), Prüfungen mit Nennung der Kategorie, Bestätigung vor dem Speichern, Rücknahme der letzten Änderung.

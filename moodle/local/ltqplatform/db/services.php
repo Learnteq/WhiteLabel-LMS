@@ -22,6 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// The key ltqfeature is metadata of the suite for the OpenAPI document of tool_ltqapidocs.
 defined('MOODLE_INTERNAL') || die();
 
 $functions = [
@@ -32,6 +33,7 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/ltqplatform:viewlimits',
         'loginrequired' => true,
+        'ltqfeature' => 'local_ltqplatform:limits',
     ],
     'local_ltqplatform_request_exam_capacity' => [
         'classname' => \local_ltqplatform\external\request_exam_capacity::class,
@@ -40,5 +42,6 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/ltqplatform:reserveexam',
         'loginrequired' => true,
+        'ltqfeature' => 'local_ltqplatform:examreservation',
     ],
 ];

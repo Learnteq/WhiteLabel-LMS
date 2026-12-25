@@ -2,6 +2,7 @@
 
 ## 0.1.0 (unveröffentlicht, Inkrement 8, Schritt 3a)
 
+- Die Web Services nennen ihren geprüften Feature-Schlüssel (`ltqfeature`), damit die API-Beschreibung `x-ltq-feature` angibt (OP-7.D08).
 - Metadaten an Kursen und Aktivitäten (EP-08, US-E28-005): Lernziele, Niveau, Lernzeit, Sprache, Lizenz, Herkunft des Inhalts mit Verfahren, prüfender Rolle und Prüfdatum; Tabelle `local_ltqcontent_meta`, adressiert über `contextid`, `component`, `itemtype`, `itemid`; PHP-API `\local_ltqcontent\api\metadata` mit Prüfung und Ereignis `metadata_updated`.
 - Abschnitt „Inhaltsmetadaten“ im Kursformular (Hooks `after_form_definition`, `after_form_validation`, `after_form_submission`) und im Aktivitätsformular (Callbacks `coursemodule_standard_elements`, `coursemodule_validation`, `coursemodule_edit_post_actions`), Recht `local/ltqcontent:editmetadata`, Flag `local_ltqcontent:metadata`.
 - Neutrale Anzeige am Ende der Kurs- und Aktivitätsseite (Hook `before_footer_html_generation` als Ersatz für EP-01), Herkunft als Text mit Screenreader-Beschriftung nur für `imported`, `machine`, `machine_edited`, nur bei gesetzten Werten; Einstellung `display`.
