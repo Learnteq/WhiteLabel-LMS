@@ -39,6 +39,10 @@ abstract class progress_testcase extends \advanced_testcase {
         $this->resetAfterTest();
         $this->mock_clock_with_frozen(self::NOW);
         compat::override_for_testing(null);
+        // The feature is off by default; the tests work on a site that switched it on.
+        $this->setAdminUser();
+        \local_ltqconsole\api\features::set_state('report_ltqprogress', \context_system::instance(), true);
+        $this->setUser(null);
     }
 
     /**

@@ -23,6 +23,7 @@ Feature: Accessibility of the course progress report
       | page     | C1     | Reading | 1          |
     And the following config values are set as admin:
       | messaging | 1 |
+    And the ltq course progress feature is switched on
     And the ltq course progress enrolment of "student2" in "C1" started "20" days ago
 
   Scenario: The report and the message form meet the standards, also at 320 pixels

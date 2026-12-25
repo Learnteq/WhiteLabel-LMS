@@ -28,8 +28,8 @@ final class hook_callbacks {
     public const FEATURE = 'report_ltqprogress';
 
     /**
-     * Declare the feature key in the control console (ADR-0013). On by default: the report shows teachers what the
-     * reports of the core show them already, in one table. The plugin stores no data.
+     * Declare the feature key in the control console (ADR-0013). Off by default: the report shows last access and
+     * inactivity per person, so the site switches it on deliberately (OP-7.N23-03). The plugin stores no data.
      *
      * @param \local_ltqconsole\hook\feature_registration $hook Hook.
      * @return void
@@ -37,7 +37,7 @@ final class hook_callbacks {
     public static function declare_features(\local_ltqconsole\hook\feature_registration $hook): void {
         $hook->add_feature(
             self::FEATURE,
-            default: true,
+            default: false,
             levels: [CONTEXT_SYSTEM],
             title: 'feature_progress',
             description: 'feature_progress_desc',

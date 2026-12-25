@@ -36,7 +36,7 @@ Das Plugin speichert keine personenbezogenen Daten (Muster P0). Nachrichten vers
 
 ## Abhängigkeiten
 
-- `local_ltqconsole` (hart): Feature-Schlüssel `report_ltqprogress`, ab Werk an, nur auf Instanzebene.
+- `local_ltqconsole` (hart): Feature-Schlüssel `report_ltqprogress`, ab Werk aus (der Bericht zeigt letzten Zugriff und Inaktivität je Person, OP-7.N23-03), nur auf Instanzebene.
 
 ## Tests
 

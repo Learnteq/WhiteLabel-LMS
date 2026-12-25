@@ -24,6 +24,7 @@ Feature: Course progress report for teachers
       | assign   | C1     | First report | 0          | 1                                   |
     And the following config values are set as admin:
       | messaging | 1 |
+    And the ltq course progress feature is switched on
 
   Scenario: A teacher reaches the report in two clicks and sees every participant
     Given I am on the "Course 1" course page logged in as teacher1

@@ -51,12 +51,16 @@ final class lifecycle_test extends progress_testcase {
     }
 
     /**
-     * The control console knows the feature key, on by default, on the instance level only.
+     * The control console knows the feature key, off by default, on the instance level only.
      */
     public function test_feature(): void {
         $features = \local_ltqconsole\api\features::class;
         $this->assertTrue($features::is_declared(hook_callbacks::FEATURE));
         $this->assertTrue($features::enabled(hook_callbacks::FEATURE));
+        $this->assertFalse($features::get_declaration(hook_callbacks::FEATURE)->default);
+        $this->setAdminUser();
+        $features::set_state(hook_callbacks::FEATURE, \context_system::instance(), null);
+        $this->assertFalse($features::enabled(hook_callbacks::FEATURE));
         $this->assertSame([CONTEXT_SYSTEM], array_values($features::get_declaration(hook_callbacks::FEATURE)->levels));
     }
 
