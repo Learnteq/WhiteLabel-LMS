@@ -21,11 +21,11 @@ use local_ltqa11y\hook\known_limitations;
 /**
  * Known limitations of the accessibility for the suggestion in the editor of the statement (US-E18-005 AK1, AK2).
  *
- * Plugins report their limitations through the hook known_limitations (theme_ltq reports its own). This plugin reports the known deviations of
- * the suite and of the core that the automated tests of the suite found (register of open items, OP-7.R03, OP-7.T09,
- * OP-7.L04), each only when the concerned component is active and the theme of the site and the release of the core
- * are those in which the finding occurs (feature detection in compat, QA-Y0.1.0-010). The result is a suggestion; the
- * admin checks every entry before the publication.
+ * Plugins report their limitations through the hook known_limitations (theme_ltq reports its own). This plugin reports
+ * the known deviations of the suite and of the core that the automated tests of the suite found (register of open
+ * items, OP-7.R03, OP-7.T09, OP-7.L04), each only when the concerned component is active and the theme of the site and
+ * the release of the core are those in which the finding occurs (feature detection in compat, QA-Y0.1.0-010). The
+ * result is a suggestion; the admin checks every entry before the publication.
  *
  * @package    local_ltqa11y
  * @copyright  2026 Learnteq UG (haftungsbeschränkt)
