@@ -176,17 +176,12 @@ body .tox:not(.tox-tinymce-inline) .tox-menubar {
     overflow-x: auto;
 }
 
+/* The region is the containing block of its content: hidden labels (.visually-hidden) are positioned absolutely and
+   would otherwise reach out of the region and widen the whole page on narrow screens. */
 .ltq-table-region {
+    position: relative;
     max-inline-size: 100%;
     overflow-x: auto;
-}
-
-/* Hidden labels are positioned absolutely and would reach out of the region and widen the whole page. Same rule as
-   the core has for .table-responsive; .visually-hidden sets its position with !important. */
-.ltq-table-region .visually-hidden:not(caption),
-.ltq-table-region .accesshide:not(caption) {
-    position: relative !important; /* stylelint-disable-line declaration-no-important */
-    display: block;
 }
 
 /* A container with overflow is the scroll container of sticky descendants. The grading table of mod_assign keeps its
