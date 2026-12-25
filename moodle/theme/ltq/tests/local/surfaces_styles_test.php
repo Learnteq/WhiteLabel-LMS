@@ -155,6 +155,8 @@ final class surfaces_styles_test extends \advanced_testcase {
             '#region-main img:not([class*=empty-placeholder-image])' => 'block-size:auto',
             '.ltq-table-region' => 'position:relative',
             '#adminsettings .form-setting .defaultsnext' => 'max-inline-size:100%',
+            '[data-bs-theme=dark] #page-admin-plugins #plugins-control-panel .uninstall a'
+                => 'color:var(--ltq-color-feedback-danger-text)',
         ];
         $found = [];
         foreach (self::compiled_rules() as [$selectors, $body]) {

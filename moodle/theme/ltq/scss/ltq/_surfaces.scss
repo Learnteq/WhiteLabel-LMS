@@ -617,3 +617,9 @@ table,
 [data-bs-theme="dark"] .tox .tox-statusbar__branding a:not(.btn):not(.nav-link):not(.dropdown-item):not(.list-group-item):not(.page-link) {
     color: var(--ltq-g-color-neutral-700);
 }
+
+// Plugins overview of the administration, dark mode on every branch (the core colour mode of 5.3 included): the link
+// to uninstall carries the static $danger of Boost (admin.scss), 3.5:1 on the dark surface.
+[data-bs-theme="dark"] #page-admin-plugins #plugins-control-panel .uninstall a {
+    color: var(--ltq-color-feedback-danger-text);
+}

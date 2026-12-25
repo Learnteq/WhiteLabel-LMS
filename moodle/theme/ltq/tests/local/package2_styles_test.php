@@ -151,7 +151,6 @@ final class package2_styles_test extends \advanced_testcase {
                 '[data-bs-theme="dark"] .activity-item .activity-completion .completion-dialog',
                 '[data-bs-theme="dark"] .block .block-controls .dropdown-toggle',
                 '[data-bs-theme="dark"] .block_recentlyaccesseditems a.card small',
-                '[data-bs-theme="dark"] #page-admin-plugins #plugins-control-panel .uninstall a',
             ] as $selector
         ) {
             $this->assertStringContainsString($selector, $boostdark);

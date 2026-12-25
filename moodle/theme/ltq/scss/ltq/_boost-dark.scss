@@ -353,9 +353,3 @@
 [data-bs-theme="dark"] .block_recentlyaccesseditems a.card small {
     color: var(--ltq-color-text-default);
 }
-
-/* Plugins overview of the administration: the link to uninstall carries the static $danger of Boost (admin.scss),
-   3.5:1 on the dark surface. */
-[data-bs-theme="dark"] #page-admin-plugins #plugins-control-panel .uninstall a {
-    color: var(--ltq-color-feedback-danger-text);
-}
