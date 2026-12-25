@@ -106,6 +106,22 @@ Beispiel für die SaaS-Schicht: `php admin/tool/ltqpresets/cli/apply.php --prese
 | `self-registration-consent` | Selbstregistrierung mit Einwilligungen (US-E01-004): `auth_email` an, Registrierung per E-Mail, Richtlinienwerkzeug `tool_policy`, kein reCAPTCHA, Passwortrichtlinie, E-Mail-Regeln, Löschen unbestätigter Konten nach 24 Stunden (US-E16-004 AK1, mit Warnung: Der Cron löscht auch bereits wartende ältere Konten; der Link wird erst durch die stündliche Löschaufgabe ungültig, ohne Cron gar nicht); legt keine Richtlinientexte an |
 | `package-starter`, `package-professional`, `package-enterprise` (1.1.0) | Paket-Presets (04, Abschnitt 9; ADR-0020): nur Feature-Flags, keine Preise, Zuschnitt als Platzhalter bis zur Entscheidung des Paketkatalogs. Jedes Paket-Preset führt den ganzen Katalog: enthaltene Flags an, alle anderen aus, damit ein Downgrade nichts eingeschaltet zurücklässt. Hat der Betrieb das Paket über `packagefeatures` schon eingeschränkt, werden Flags außerhalb übersprungen; der Flag-Dienst wertet sie dann ohnehin als aus |
 
+### Lokale MathJax-Quelle (US-E19-007 AK3, OP-7.P05)
+
+„Souverän“ schaltet den MathJax-Filter aus, weil der Kern MathJax ab Werk von cdn.jsdelivr.net lädt. Wer Formeln braucht, legt eine eigene Kopie ab. Das Preset kann die Adresse nicht setzen, sie ist sicherheitskritisch und gehört in `config.php`:
+
+1. MathJax in der Version herunterladen, die der Standardwert der Einstellung „MathJax-URL“ nennt (Website-Administration > Plugins > Filter > MathJax, `filter_mathjaxloader | httpsurl`), und auf einem eigenen Webserver über HTTPS bereitstellen.
+2. In `config.php` vor dem Laden von `lib/setup.php` die eigene Adresse erzwingen, mit demselben Pfad hinter dem Hostnamen wie im Standardwert:
+
+   ```php
+   $CFG->forced_plugin_settings['filter_mathjaxloader']['httpsurl'] = 'https://lms.example.org/…';
+   ```
+
+3. Den Filter „MathJax“ unter „Filter verwalten“ wieder einschalten.
+4. Prüfen: eine Seite mit Formel öffnen; in den Netzwerkanfragen des Browsers darf keine Anfrage an cdn.jsdelivr.net stehen.
+
+Der Ablauf ist auf keiner Instanz geprüft.
+
 ### Altersgrenze bei der Selbstregistrierung (US-E16-012)
 
 Es ist reine Konfiguration des Kerns. `youth-protection` schaltet die Selbstregistrierung aus und die Prüfung der digitalen Volljährigkeit ein; wird danach `self-registration-consent` angewendet, bleibt die Prüfung eingeschaltet. Die Grenzen stehen in `agedigitalconsentmap` des Kerns (Voreinstellung: 16 Jahre, also auch für Deutschland, Österreich 14 Jahre) und sind unter Website-Administration je Land änderbar. Gespeichert wird in der Sitzung nur, ob die Person minderjährig ist, kein Geburtsdatum. Den Hinweis für Minderjährige zeigt der Kern mit dem Support-Kontakt der Plattform. Eine Starter-Site Schule gibt es noch nicht; bis dahin wendet der Betrieb `youth-protection` an.
@@ -140,6 +156,6 @@ Ereignisse: `preset_applied` (mit `processid` und `schemaversion`), `preset_undo
 
 - Keine Web Services (weder Konsole noch Setup-Assistent brauchen sie bisher).
 - Keine Rollen- und Capability-Einträge, keine Builder-Seiten und keine Design-Tokens im Format; Theme-Einstellungen ohne Logo-Datei und ohne eigenes SCSS (OP-7.P04, US-E14-007 AK1 teilweise).
-- US-E19-007 AK3 (lokale MathJax-Quelle konfiguriert) ist nur über das Abschalten des Filters erfüllt; die lokale Quelle ist sicherheitskritisch (`filter_mathjaxloader/httpsurl`) und gehört in `config.php` des Betriebs (OP-7.P05).
+- US-E19-007 AK3 (lokale MathJax-Quelle konfiguriert) ist nur über das Abschalten des Filters erfüllt; die lokale Quelle ist sicherheitskritisch (`filter_mathjaxloader/httpsurl`) und gehört in `config.php` des Betriebs (OP-7.P05), siehe „Lokale MathJax-Quelle“.
 - US-E19-016 AK1 (Nachrichten nur an Lehrende und Gruppenmitglieder): `messagingallusers` = 0 begrenzt auf Kursteilnehmende; die feinere Begrenzung braucht Rollen- und Capability-Einträge im Format (OP-7.P04). AK6 (Rückgängig) wirkt nur, solange der Jugendschutz-Lauf der letzte Lauf ist und seine Werte unverändert sind.
 - Das Preset „Souverän“ erzwingt noch keine MFA für Admins (N1), weil das ohne eingerichteten Faktor bestehende Admin-Konten aussperren kann.
