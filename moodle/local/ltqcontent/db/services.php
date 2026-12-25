@@ -25,6 +25,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// The key ltqfeature is metadata of the suite for the OpenAPI document of tool_ltqapidocs.
 defined('MOODLE_INTERNAL') || die();
 
 $functions = [
@@ -36,6 +37,7 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/ltqcontent:read',
         'loginrequired' => true,
+        'ltqfeature' => 'local_ltqcontent:contentapi',
     ],
     'local_ltqcontent_get_content_text' => [
         'classname' => \local_ltqcontent\external\get_content_text::class,
@@ -44,6 +46,7 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/ltqcontent:read',
         'loginrequired' => true,
+        'ltqfeature' => 'local_ltqcontent:contentapi',
     ],
     'local_ltqcontent_get_metadata' => [
         'classname' => \local_ltqcontent\external\get_metadata::class,
@@ -52,6 +55,7 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/ltqcontent:read',
         'loginrequired' => true,
+        'ltqfeature' => 'local_ltqcontent:contentapi',
     ],
     'local_ltqcontent_set_metadata' => [
         'classname' => \local_ltqcontent\external\set_metadata::class,
@@ -60,6 +64,7 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/ltqcontent:editmetadata',
         'loginrequired' => true,
+        'ltqfeature' => 'local_ltqcontent:metadata',
     ],
     'local_ltqcontent_save_fieldprofile' => [
         'classname' => \local_ltqcontent\external\save_fieldprofile::class,
@@ -68,6 +73,7 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/ltqcontent:managefieldprofiles',
         'loginrequired' => true,
+        'ltqfeature' => 'local_ltqcontent:contentapi',
     ],
 ];
 

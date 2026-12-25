@@ -2,6 +2,7 @@
 
 ## 0.1.0 (2026-12-05, Inkrement 7, Schritt 3a)
 
+- Die Web Services nennen ihren geprüften Feature-Schlüssel (`ltqfeature`), damit die API-Beschreibung `x-ltq-feature` angibt (OP-7.D08).
 - Paketgrenzen nach `ltq-limits` 1.0 aus der erzwungenen Einstellung `limits`, Zählweisen `accounts_not_suspended`, `accounts` und `active_month`, von der Plattform gemessene Werte über `used`, Warnstufen aus `warnAt` (Standard 80 und 100 %).
 - Geplante Aufgabe `refresh_limits` (alle 10 Minuten) mit Tabelle `local_ltqplatform_limit`, Ereignis `limit_reached` und Nachricht im System und per E-Mail einmal je neu erreichter Stufe; Ad-hoc-Aufgabe `refresh_limits_now` nach einer Änderung der Einstellung; CLI `cli/refresh.php` mit `--json`.
 - Hinweis über den Hook `before_standard_top_of_body_html_generation` nur für `local/ltqplatform:viewlimits`, ohne Hinweis auf Login-, Wartungs-, Einbettungs- und Druckseiten, je Stufe ausblendbar (auch ohne JavaScript), Link zur Seite „Paketnutzung“ und zum Kundenportal (`portalurl`); je Seite nur ein Zugriff auf den Anwendungscache.

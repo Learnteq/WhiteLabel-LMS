@@ -22,6 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// The key ltqfeature is metadata of the suite for the OpenAPI document of tool_ltqapidocs.
 defined('MOODLE_INTERNAL') || die();
 
 $functions = [
@@ -33,5 +34,6 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/ltqassessment:managegradescheme, moodle/grade:manage',
         'loginrequired' => true,
+        'ltqfeature' => 'local_ltqassessment:gradescheme',
     ],
 ];
