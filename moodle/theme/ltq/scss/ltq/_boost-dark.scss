@@ -353,3 +353,11 @@
 [data-bs-theme="dark"] .block_recentlyaccesseditems a.card small {
     color: var(--ltq-color-text-default);
 }
+
+/* Boost 5.1 and 5.2: the skin of the editor stays light in dark mode; its branding link keeps the dark text of that skin
+   (axe color-contrast). The exclusions repeat those of the dark link colour above so this rule outranks it. With the
+   colour mode of the core (5.3) the editor loads its dark skin and this partial is not included. */
+/* stylelint-disable-next-line max-line-length */
+[data-bs-theme="dark"] .tox .tox-statusbar__branding a:not(.btn):not(.nav-link):not(.dropdown-item):not(.list-group-item):not(.page-link) {
+    color: var(--ltq-g-color-neutral-700);
+}

@@ -611,13 +611,6 @@ table,
     }
 }
 
-// The skin of the editor stays light in dark mode; its branding link keeps the dark text of that skin (axe color-contrast).
-// The exclusions repeat those of the dark link colour in _boost-dark.scss so this rule outranks it.
-// stylelint-disable-next-line max-line-length
-[data-bs-theme="dark"] .tox .tox-statusbar__branding a:not(.btn):not(.nav-link):not(.dropdown-item):not(.list-group-item):not(.page-link) {
-    color: var(--ltq-g-color-neutral-700);
-}
-
 // Plugins overview of the administration, dark mode on every branch (the core colour mode of 5.3 included): the link
 // to uninstall carries the static $danger of Boost (admin.scss), 3.5:1 on the dark surface.
 [data-bs-theme="dark"] #page-admin-plugins #plugins-control-panel .uninstall a {
