@@ -89,13 +89,17 @@ final class surfaces_styles_test extends \advanced_testcase {
 
     /**
      * !important appears only where an inline style or a utility class of Boost (with !important) has to be outranked:
-     * the covers (inline style of the generated pattern), the top bar (bg-body) and the card deck (mb-*).
+     * the covers (inline style of the generated pattern), the top bar (bg-body), the card deck (mb-*) and the second
+     * logo of the login form (d-flex).
      */
     public function test_important_only_for_covers(): void {
         preg_match_all('~([a-z-]+)\s*:[^;{}]*!important~', self::source(), $matches);
         $this->assertNotEmpty($matches[1]);
         foreach ($matches[1] as $property) {
-            $this->assertContains($property, ['background-image', 'background-size', 'background-color', 'margin-block-end']);
+            $this->assertContains(
+                $property,
+                ['background-image', 'background-size', 'background-color', 'margin-block-end', 'display']
+            );
         }
     }
 
@@ -135,6 +139,36 @@ final class surfaces_styles_test extends \advanced_testcase {
             }
         }
         $this->assertSame(['pageitem' => true, 'tox' => true], $found);
+    }
+
+    /**
+     * Polish of the surfaces: content and secondary navigation lie on the canvas, the login page shows one logo,
+     * underlined links and one password field, and the images of the empty states keep the fixed height of the core.
+     */
+    public function test_polish_rules_compiled(): void {
+        $expected = [
+            '#region-main' => 'background-color:var(--ltq-canvas)',
+            '.secondary-navigation .navigation' => 'background-color:var(--ltq-canvas)',
+            '.ltq-login__main:has(.ltq-brand__logo) #loginlogo' => 'display:none!important',
+            '.ltq-login .login-container a:not(.btn)' => 'text-decoration:underline',
+            '.ltq-login .login-form .toggle-sensitive-wrapper .toggle-sensitive-btn' => 'background-color:var(--ltq-input-bg)',
+            '#region-main img:not([class*=empty-placeholder-image])' => 'block-size:auto',
+        ];
+        $found = [];
+        foreach (self::compiled_rules() as [$selectors, $body]) {
+            $body = preg_replace('~\s+~', '', $body);
+            foreach ($selectors as $selector) {
+                $selector = str_replace('"', '', $selector);
+                if (isset($expected[$selector]) && str_contains($body, $expected[$selector])) {
+                    $found[$selector] = true;
+                }
+                // The automatic height must not reach the images of the empty states again.
+                if ($selector === '#region-main img') {
+                    $this->assertStringNotContainsString('block-size:auto', $body);
+                }
+            }
+        }
+        $this->assertSame(array_keys($expected), array_keys(array_intersect_key($expected, $found)));
     }
 
     /**

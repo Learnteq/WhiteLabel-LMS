@@ -60,6 +60,13 @@ body,
     background-color: var(--ltq-canvas);
 }
 
+// Boost compiles these two from $body-bg, the quieter step of the rails: on the canvas they would stand out as a
+// grey box around the content and the secondary navigation. The dark mode sets both in _boost-dark.scss.
+#region-main,
+.secondary-navigation .navigation {
+    background-color: var(--ltq-canvas);
+}
+
 body {
     font-feature-settings: "cv11", "ss03";
     -webkit-font-smoothing: antialiased;
@@ -518,6 +525,23 @@ table,
 .ltq-login h2 {
     font-weight: var(--ltq-g-font-weight-semibold);
     letter-spacing: -0.024em;
+}
+
+// The bar already shows the logo; the copy of the login form of the core above the heading would repeat it. The
+// copy carries the utility class d-flex of Boost.
+.ltq-login__main:has(.ltq-brand__logo) #loginlogo {
+    display: none !important; /* stylelint-disable-line declaration-no-important */
+}
+
+// Links of the form column stand alone, not in running text: underlined as in the dark mode, so they read as links.
+.ltq-login .login-container a:not(.btn) {
+    text-decoration: underline;
+}
+
+// Button to show the password: one field with the input, same border and fill (the dark mode: _boost-dark.scss).
+.ltq-login .login-form .toggle-sensitive-wrapper .toggle-sensitive-btn {
+    border-color: var(--ltq-input-border);
+    background-color: var(--ltq-input-bg);
 }
 
 .ltq-login__panel {

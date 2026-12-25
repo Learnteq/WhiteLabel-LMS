@@ -111,7 +111,9 @@
     max-inline-size: 100%;
 }
 
-#region-main img,
+// The images of the empty states of the core have no width of their own and take their size from a fixed height
+// (.empty-placeholder-image-sm, -md and -lg); with an automatic height they would fill the whole column.
+#region-main img:not([class*="empty-placeholder-image"]),
 #region-main video {
     block-size: auto;
 }

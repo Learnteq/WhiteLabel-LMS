@@ -11,6 +11,14 @@ Version 2026122400 (US-E01-002). `requires` und `supported` unverändert, keine 
 - Die Schaltflächen der Identitätsanbieter stehen auf der Login-Seite über dem lokalen Anmeldeformular, auch in der Reihenfolge von Vorlesen und Fokus (AK1). Die Renderer-Methode `render_login()` lässt den Kern das Formular ohne Anbieter rendern und setzt die Schaltflächen davor; ein Template des Kerns wird nicht kopiert. Bei „Nur Single Sign-on“ bleibt die Ausgabe des Kerns.
 - Kann die Plattform nach der Rückkehr vom OAuth-2-Anbieter kein Token abrufen, zeigt die Fehlerseite statt der technischen Meldung den Namen des Anbieters und die Support-Adresse der Website als Live-Region, ohne Stacktrace (Teil von AK4). Die Adresse erscheint nur, wenn der Support für alle sichtbar ist (`supportavailability`), sonst „Ihre Ansprechstelle“.
 
+### Behoben
+
+Feinschliff der Oberfläche nach Durchsicht der Testinstanz, ohne Versionsänderung (nur SCSS):
+
+- Inhaltsbereich und Sekundärnavigation liegen im hellen Modus auf der Seitenfläche; bisher stand dort ein grauer Kasten ohne Abschluss (ADR-0030, eine Arbeitsfläche).
+- Die Bilder der leeren Zustände des Kerns (zum Beispiel „keine Kurse“ auf dem Dashboard) behalten ihre feste Höhe; die Regel für fließende Bilder hatte sie auf die ganze Spaltenbreite vergrößert.
+- Login-Seite: Das Logo erscheint nur noch in der Kopfzeile, wenn es dort steht, nicht zusätzlich über der Überschrift. „Kennwort vergessen?“ und die Links zur Barrierefreiheit sind auch im hellen Modus unterstrichen. Der Schalter zum Anzeigen des Kennworts hat Rahmen und Füllung des Eingabefelds.
+
 ### Grenzen
 
 - Erreicht schon der Browser den Anbieter nicht, kommt er nicht zur Plattform zurück; dann gibt es keine Meldung. Fehler beim Abruf der Nutzerdaten und SAML 2.0 (`auth_saml2`) zeigen weiter die Meldung des Kerns beziehungsweise des Plugins.
