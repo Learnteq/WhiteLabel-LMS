@@ -410,7 +410,7 @@ final class ui {
      */
     private static function scroll_region(html_table $table): string {
         // The caption is escaped HTML; the attribute writer escapes again, so the label uses the decoded text.
-        return html_writer::div(html_writer::table($table), 'table-responsive', [
+        return html_writer::div(html_writer::table($table), 'table-responsive position-relative', [
             'tabindex' => '0',
             'role' => 'region',
             'aria-label' => html_entity_decode($table->caption, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
