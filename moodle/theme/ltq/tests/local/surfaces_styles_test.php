@@ -122,7 +122,8 @@ final class surfaces_styles_test extends \advanced_testcase {
 
     /**
      * Contrast fixes: the current item of the course index uses the heading colour on the selected surface and
-     * outranks the dark rule with the id; the branding link of the light editor skin keeps dark text in dark mode.
+     * outranks the dark rule with the id; the branding link of the editor keeps dark text in dark mode only where the
+     * skin of the editor stays light, that is without the colour mode of the core.
      */
     public function test_contrast_fixes_compiled(): void {
         $found = ['pageitem' => false, 'tox' => false];
@@ -138,7 +139,7 @@ final class surfaces_styles_test extends \advanced_testcase {
                 }
             }
         }
-        $this->assertSame(['pageitem' => true, 'tox' => true], $found);
+        $this->assertSame(['pageitem' => true, 'tox' => !compat::has_core_colour_mode()], $found);
     }
 
     /**
