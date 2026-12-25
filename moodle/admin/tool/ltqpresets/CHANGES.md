@@ -3,6 +3,7 @@
 ## 0.2.0 (2026-12-23, nicht veröffentlicht)
 
 - Einführungstour für das Dashboard (US-E01-005): vier übersetzte Schritte als Tour von `tool_usertours`, Feature-Schlüssel `tool_ltqpresets:onboardingtour` (Standard an) in der Steuerkonsole. Die Tour wird nach Installation oder Upgrade beim nächsten Cron-Lauf angelegt.
+- Auf schmalen Bildschirmen machten die Texte für Screenreader in den Aktionslinks der Tabellen die Seite breiter als den Bildschirm; der Scrollbereich der Tabellen schließt sie jetzt ein. Keine Versionsänderung.
 
 ## 0.1.1 (2026-12-22, Inkrement 33, nicht veröffentlicht)
 

@@ -65,6 +65,20 @@ final class ui_test extends \advanced_testcase {
     }
 
     /**
+     * The scroll region contains the absolutely positioned screen reader texts of the action links, so that they
+     * do not widen the page on narrow screens.
+     *
+     * @return void
+     */
+    public function test_scroll_region_contains_positioned_texts(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $preset = preset::from_json(json_encode(['schemaVersion' => '1.0.0',
+            'preset' => ['id' => 'narrow', 'name' => 'Narrow', 'version' => '1.0.0']]), preset::ORIGIN_IMPORTED);
+        $this->assertStringContainsString('class="table-responsive position-relative"', ui::presets_table([$preset]));
+    }
+
+    /**
      * The log shows the visible name of a setting and the readable value with the stored value in small print.
      *
      * @return void
