@@ -176,7 +176,10 @@ body .tox:not(.tox-tinymce-inline) .tox-menubar {
     overflow-x: auto;
 }
 
+/* The region is the containing block of its content: hidden labels (.visually-hidden) are positioned absolutely and
+   would otherwise reach out of the region and widen the whole page on narrow screens. */
 .ltq-table-region {
+    position: relative;
     max-inline-size: 100%;
     overflow-x: auto;
 }
@@ -189,6 +192,12 @@ body .tox:not(.tox-tinymce-inline) .tox-menubar {
 .path-mod-assign .gradingtable .ltq-table-region thead tr,
 .path-mod-assign .gradingtable [data-ltq-table-region] thead tr {
     position: static;
+}
+
+/* Administration settings: the wrapper of a field is an inline block and grew with a long option of a select (font of
+   the theme: 528 px at 375 px); the field already has max-width: 100% and now has a width to refer to. */
+#adminsettings .form-setting .defaultsnext {
+    max-inline-size: 100%;
 }
 
 [data-ltq-table-region="set"]:focus-visible {

@@ -18,6 +18,9 @@ Feinschliff der Oberfläche nach Durchsicht der Testinstanz, ohne Versionsänder
 - Inhaltsbereich und Sekundärnavigation liegen im hellen Modus auf der Seitenfläche; bisher stand dort ein grauer Kasten ohne Abschluss (ADR-0030, eine Arbeitsfläche).
 - Die Bilder der leeren Zustände des Kerns (zum Beispiel „keine Kurse“ auf dem Dashboard) behalten ihre feste Höhe; die Regel für fließende Bilder hatte sie auf die ganze Spaltenbreite vergrößert.
 - Login-Seite: Das Logo erscheint nur noch in der Kopfzeile, wenn es dort steht, nicht zusätzlich über der Überschrift. „Kennwort vergessen?“ und die Links zur Barrierefreiheit sind auch im hellen Modus unterstrichen. Der Schalter zum Anzeigen des Kennworts hat Rahmen und Füllung des Eingabefelds.
+- Breite Tabellen im Scrollbereich des Themes (`.ltq-table-region`): Verborgene Beschriftungen für Screenreader ragten aus dem Bereich und machten auf schmalen Bildschirmen die ganze Seite breiter (Page Builder bei 375 px: 565 px). Der Bereich ist jetzt ihr Bezugsrahmen (`position: relative`).
+- Dunkelmodus, Plugin-Übersicht der Administration: Der Link „Deinstallieren“ trug das feste Rot des Kerns (3,5:1) und nutzt jetzt das Token für Fehlertext.
+- Einstellungsseiten der Administration: Ein Auswahlfeld mit langem Eintrag (Schrift des Themes) machte die Seite bei 375 px 536 px breit; die Hülle des Feldes ist jetzt auf die Spaltenbreite begrenzt.
 
 ### Grenzen
 

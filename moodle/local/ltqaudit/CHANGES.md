@@ -1,5 +1,9 @@
 # Änderungen local_ltqaudit
 
+## Unveröffentlicht: Filter des Sicherheitsprotokolls
+
+- Die Filterfelder sind höchstens 16rem breit; die Hilfetexte brechen um. Bisher zog der Hilfetext das Feld „Konto“ über die ganze Zeile, und die beiden Datumsfelder standen in getrennten Zeilen. Nur CSS, keine Versionsänderung.
+
 ## Unveröffentlicht: registrierbare Berichtsquellen (US-E28-008)
 
 - Hook `local_ltqaudit\hook\report_sources` und Basisklasse `source_report` für Berichte anderer Plugins mit Pflichtrecht.

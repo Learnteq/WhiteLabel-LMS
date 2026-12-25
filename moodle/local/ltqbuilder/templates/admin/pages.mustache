@@ -61,6 +61,7 @@
 <div class="ltq-builder-admin">
     <p>{{#str}}pages_intro, local_ltqbuilder{{/str}}</p>
     {{#haspages}}
+    <div class="table-responsive">
     <table class="table generaltable" id="ltq-builder-pages">
         <caption class="visually-hidden">{{#str}}pages, local_ltqbuilder{{/str}}</caption>
         <thead>
@@ -93,6 +94,7 @@
             {{/pages}}
         </tbody>
     </table>
+    </div>
     {{/haspages}}
     {{^haspages}}
     <p>{{#str}}nopages, local_ltqbuilder{{/str}}</p>

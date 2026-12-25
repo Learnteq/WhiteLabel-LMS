@@ -110,4 +110,31 @@ final class admin_test extends \advanced_testcase {
         $this->assertStringNotContainsString('<script>alert', $html);
         $this->assertNotEmpty(page_manager::get_draft($page));
     }
+
+    /**
+     * The tables of pages and revisions scroll in a container of their own, so a narrow screen does not scroll the page.
+     */
+    public function test_tables_scroll_in_their_own_container(): void {
+        global $OUTPUT;
+        $pages = $OUTPUT->render_from_template('local_ltqbuilder/admin/pages', [
+            'haspages' => true,
+            'pages' => [['id' => 1, 'title' => 'Home', 'kind' => 'Front page', 'lang' => 'All languages',
+                'status' => 'Published', 'statusclass' => 'success', 'modified' => '1 December 2026',
+                'viewurl' => 'https://example.org/']],
+            'createurl' => 'https://example.org/',
+            'sesskey' => 'x',
+        ]);
+        $revisions = $OUTPUT->render_from_template('local_ltqbuilder/admin/revisions', [
+            'revisions' => [['id' => 1, 'number' => 1, 'time' => '1 December 2026', 'person' => 'Sandra Admin',
+                'status' => 'Draft', 'origin' => '', 'changes' => '', 'canrestore' => false]],
+            'actionurl' => 'https://example.org/',
+            'sesskey' => 'x',
+        ]);
+        foreach (['ltq-builder-pages' => $pages, 'ltq-builder-revisions' => $revisions] as $id => $html) {
+            $this->assertMatchesRegularExpression(
+                '~<div class="table-responsive">\s*<table class="table generaltable" id="' . $id . '">~',
+                $html
+            );
+        }
+    }
 }

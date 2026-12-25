@@ -1,5 +1,11 @@
 # Änderungen local_ltqbuilder
 
+## Unveröffentlicht
+
+### Behoben
+
+- Die Tabellen der Seiten und der Revisionen stehen in einem eigenen Scrollbereich (`table-responsive`). Auf schmalen Bildschirmen schob die Seitentabelle beim Laden die ganze Seite in die Breite, bis das Theme sie nachträglich einfasste; in Boost blieb es dabei. Nur Templates, keine Versionsänderung.
+
 ## 0.2.1 (2026-12-23, Alpha)
 
 ### Behoben
