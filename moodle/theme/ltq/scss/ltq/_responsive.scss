@@ -194,6 +194,12 @@ body .tox:not(.tox-tinymce-inline) .tox-menubar {
     position: static;
 }
 
+/* Administration settings: the wrapper of a field is an inline block and grew with a long option of a select (font of
+   the theme: 528 px at 375 px); the field already has max-width: 100% and now has a width to refer to. */
+#adminsettings .form-setting .defaultsnext {
+    max-inline-size: 100%;
+}
+
 [data-ltq-table-region="set"]:focus-visible {
     outline: var(--ltq-border-focus-width) solid var(--ltq-color-focus-ring);
     outline-offset: 2px;

@@ -154,6 +154,7 @@ final class surfaces_styles_test extends \advanced_testcase {
             '.ltq-login .login-form .toggle-sensitive-wrapper .toggle-sensitive-btn' => 'background-color:var(--ltq-input-bg)',
             '#region-main img:not([class*=empty-placeholder-image])' => 'block-size:auto',
             '.ltq-table-region' => 'position:relative',
+            '#adminsettings .form-setting .defaultsnext' => 'max-inline-size:100%',
         ];
         $found = [];
         foreach (self::compiled_rules() as [$selectors, $body]) {
