@@ -181,6 +181,14 @@ body .tox:not(.tox-tinymce-inline) .tox-menubar {
     overflow-x: auto;
 }
 
+/* Hidden labels are positioned absolutely and would reach out of the region and widen the whole page. Same rule as
+   the core has for .table-responsive; .visually-hidden sets its position with !important. */
+.ltq-table-region .visually-hidden:not(caption),
+.ltq-table-region .accesshide:not(caption) {
+    position: relative !important; /* stylelint-disable-line declaration-no-important */
+    display: block;
+}
+
 /* A container with overflow is the scroll container of sticky descendants. The grading table of mod_assign keeps its
    header row sticky with top: $navbar-height (in 5.1 to 5.3); inside the region of the theme that offset moved the
    header row 60 px down over the first submission and its action menu (CI round 1 of 0.3.0). The region only scrolls
