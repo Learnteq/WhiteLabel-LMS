@@ -35,6 +35,6 @@ final class services_test extends \basic_testcase {
         $this->assertSame([
             'local_ltqplatform_get_limit_status' => 'local_ltqplatform:limits',
             'local_ltqplatform_request_exam_capacity' => 'local_ltqplatform:examreservation',
-        ], array_map(static fn (array $function): ?string => $function['ltqfeature'] ?? null, $functions));
+        ], array_map(static fn(array $function): ?string => $function['ltqfeature'] ?? null, $functions));
     }
 }

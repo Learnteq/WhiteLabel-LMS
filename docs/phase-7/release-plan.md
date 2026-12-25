@@ -57,12 +57,12 @@ git archive --format=zip -o ltq-alle-plugins.zip main:moodle
 | Paket | Stand |
 |---|---|
 | 0 | Pakete gebaut. Auslieferung blockiert: Secret `DEPLOY_SSH_KEY` fehlt (Lauf `deploy` 51675025728, Aktion `pruefen`); Einrichtung in [DEPLOY.md](../../DEPLOY.md) |
-| 2 | Lasttest für angemeldete Abläufe vorbereitet (`tests/perf/angemeldet.js`), noch nie gelaufen: braucht `STAGING_URL`, `PERF_LOGIN_USER`, `PERF_LOGIN_PASSWORD` |
+| 2 | Lasttest für angemeldete Abläufe vorbereitet (`tests/perf/angemeldet.js`, lokaler Zweig `test/lasttest-anmeldung`), noch nie gelaufen: braucht `STAGING_URL`, `PERF_LOGIN_USER`, `PERF_LOGIN_PASSWORD`. Ohne Testkonto meldet der Job Erfolg, ohne etwas Angemeldetes zu prüfen |
 | 3 | Veraltete CI-Einträge im Register geschlossen; [Zuordnung](#zuordnung-der-übrigen-offenen-einträge-vorschlag) als Vorschlag |
 | 4 | [Entscheidungsvorlage](entscheidungen-vorabversion.md) liegt vor |
 | 7 | [QA-Bericht](../qa/berichte/vorabversion-phase-7-qa-bericht.md) und [Release-Notizen](release-notes-vorabversion.md) als Entwurf |
 
-Entscheidung nötig (OP-7.H03, R04): ADR-0013 Nr. 6 verlangt, dass die Konsole bei `block`, `tiny` und MFA-Faktoren den Kernschalter mitsetzt. Blöcke und `tiny_ltqa11yhint` erlauben aber Ausnahmen je Kurs; bei ausgeschaltetem Kernschalter wirkt eine Ausnahme „an“ nicht.
+Entscheidung nötig (OP-7.H03): ADR-0013 Nr. 6 verlangt, dass die Konsole bei `block`, `tiny` und MFA-Faktoren den Kernschalter mitsetzt. Blöcke und `tiny_ltqa11yhint` erlauben aber Ausnahmen je Kurs; bei ausgeschaltetem Kernschalter wirkt eine Ausnahme „an“ nicht. OP-7.R04 (`factor_ltqrecovery`, nur Instanzebene): Der Kernschalter ist ab Werk aus, der Feature-Schlüssel an; zu entscheiden ist, ob das Einschalten in der Konsole den MFA-Faktor scharf schalten darf (Security-Review OP-7.R05 offen).
 
 Seit Pull Request 79 läuft beim Push auf `main` keine CI mehr, der Gesamtlauf läuft monatlich.
 

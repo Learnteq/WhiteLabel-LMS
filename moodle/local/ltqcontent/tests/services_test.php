@@ -38,6 +38,6 @@ final class services_test extends \basic_testcase {
             'local_ltqcontent_get_metadata' => 'local_ltqcontent:contentapi',
             'local_ltqcontent_set_metadata' => 'local_ltqcontent:metadata',
             'local_ltqcontent_save_fieldprofile' => 'local_ltqcontent:contentapi',
-        ], array_map(static fn (array $function): ?string => $function['ltqfeature'] ?? null, $functions));
+        ], array_map(static fn(array $function): ?string => $function['ltqfeature'] ?? null, $functions));
     }
 }

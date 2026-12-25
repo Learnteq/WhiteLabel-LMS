@@ -34,6 +34,6 @@ final class services_test extends \basic_testcase {
         require(__DIR__ . '/../db/services.php');
         $this->assertSame([
             'local_ltqassessment_apply_gradescheme' => 'local_ltqassessment:gradescheme',
-        ], array_map(static fn (array $function): ?string => $function['ltqfeature'] ?? null, $functions));
+        ], array_map(static fn(array $function): ?string => $function['ltqfeature'] ?? null, $functions));
     }
 }
