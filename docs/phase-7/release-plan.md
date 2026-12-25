@@ -57,7 +57,7 @@ git archive --format=zip -o ltq-alle-plugins.zip main:moodle
 | Paket | Stand |
 |---|---|
 | 0 | Pakete gebaut. Auslieferung blockiert: Secret `DEPLOY_SSH_KEY` fehlt (Lauf `deploy` 51675025728, Aktion `pruefen`); Einrichtung in [DEPLOY.md](../../DEPLOY.md) |
-| 2 | Lasttest für angemeldete Abläufe vorbereitet (`tests/perf/angemeldet.js`, lokaler Zweig `test/lasttest-anmeldung`), noch nie gelaufen: braucht `STAGING_URL`, `PERF_LOGIN_USER`, `PERF_LOGIN_PASSWORD`. Ohne Testkonto meldet der Job Erfolg, ohne etwas Angemeldetes zu prüfen |
+| 2 | Lasttest für angemeldete Abläufe vorbereitet (`tests/perf/angemeldet.js`, Zweig `test/lasttest-anmeldung`), noch nie gelaufen: braucht `STAGING_URL`, `PERF_LOGIN_USER`, `PERF_LOGIN_PASSWORD`. Ohne Testkonto meldet der Job Erfolg, ohne etwas Angemeldetes zu prüfen |
 | 3 | Veraltete CI-Einträge im Register geschlossen; [Zuordnung](#zuordnung-der-übrigen-offenen-einträge-vorschlag) als Vorschlag |
 | 4 | [Entscheidungsvorlage](entscheidungen-vorabversion.md) liegt vor |
 | 7 | [QA-Bericht](../qa/berichte/vorabversion-phase-7-qa-bericht.md) und [Release-Notizen](release-notes-vorabversion.md) als Entwurf |
