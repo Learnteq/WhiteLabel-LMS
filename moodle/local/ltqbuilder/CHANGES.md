@@ -5,6 +5,7 @@
 ### Behoben
 
 - Die Tabellen der Seiten und der Revisionen stehen in einem eigenen Scrollbereich (`table-responsive`). Auf schmalen Bildschirmen schob die Seitentabelle beim Laden die ganze Seite in die Breite, bis das Theme sie nachträglich einfasste; in Boost blieb es dabei. Nur Templates, keine Versionsänderung.
+- Die Aktionslinks der Seitentabelle sind mindestens 24 Pixel hoch (WCAG 2.2, 2.5.8). Seit die Tabelle im Scrollbereich steht, waren sie 22 Pixel hoch und standen eng untereinander; der Barrierefreiheitstest der Seite schlug auf Moodle 5.3 fehl.
 
 ## 0.2.1 (2026-12-23, Alpha)
 
