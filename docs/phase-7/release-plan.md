@@ -56,7 +56,7 @@ git archive --format=zip -o ltq-alle-plugins.zip main:moodle
 
 | Paket | Stand |
 |---|---|
-| 0 | Pakete gebaut. Ausgeliefert am 25.12.2026: `main`, Commit `5826697`, auf lms-test.learnteq.de (Lauf `deploy` `pruefen` 51812401013, danach `ausliefern`); `web: 200`, Anmeldung möglich. Nicht geprüft: alle 28 Plugins ohne Warnung |
+| 0 | Pakete gebaut. Ausgeliefert am 25.12.2026: `main`, Commit `1e0e5c9` (PR 81 bis 86), auf lms-test.learnteq.de (Lauf `deploy` `pruefen` 51837769676, danach `ausliefern` 51837816016); `web: 200`, Anmeldung möglich. Plugin-Übersicht der Instanz: alle 28 Plugins der Suite aktuell, keine Warnung; `factor_ltqrecovery` ist ausgeschaltet |
 | 2 | Lasttest für angemeldete Abläufe vorbereitet (`tests/perf/angemeldet.js`, Zweig `test/lasttest-anmeldung`), noch nie gelaufen: braucht `STAGING_URL`, `PERF_LOGIN_USER`, `PERF_LOGIN_PASSWORD`. Ohne Testkonto meldet der Job Erfolg, ohne etwas Angemeldetes zu prüfen |
 | 3 | Veraltete CI-Einträge im Register geschlossen; [Zuordnung](#zuordnung-der-übrigen-offenen-einträge-vorschlag) als Vorschlag |
 | 4 | [Entscheidungsvorlage](entscheidungen-vorabversion.md) liegt vor |
