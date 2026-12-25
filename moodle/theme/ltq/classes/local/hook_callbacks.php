@@ -54,6 +54,29 @@ final class hook_callbacks {
     }
 
     /**
+     * Report the known accessibility limitations of the theme for the accessibility statement (US-E18-005 AK2).
+     *
+     * @param \local_ltqa11y\hook\known_limitations $hook The hook.
+     * @return void
+     */
+    public static function known_limitations(\local_ltqa11y\hook\known_limitations $hook): void {
+        global $CFG;
+        // Only the theme of the site counts; the admin checks course and user themes.
+        if (($CFG->theme ?? '') !== 'ltq') {
+            return;
+        }
+        $sm = get_string_manager();
+        $lang = $hook->get_lang();
+        $hook->add_limitation(
+            'theme_ltq',
+            $sm->get_string('limitation:darkalert:title', 'theme_ltq', null, $lang),
+            $sm->get_string('limitation:darkalert:description', 'theme_ltq', null, $lang),
+            'noncompliance',
+            $sm->get_string('limitation:darkalert:alternative', 'theme_ltq', null, $lang),
+        );
+    }
+
+    /**
      * Render the personal appearance (text size, font, motion) and the colour mode (own layer) on the html element.
      *
      * When the core colour mode is in use (5.3, switched on), the core listener of Boost sets the same attributes

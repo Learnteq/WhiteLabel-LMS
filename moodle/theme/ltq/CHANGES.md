@@ -2,6 +2,8 @@
 
 ## 0.6.0 (unveröffentlicht)
 
+Version 2026122500: Das Theme meldet seine bekannte Einschränkung (Links in Hinweisen im dunklen Modus) selbst an die Erklärung zur Barrierefreiheit (OP-7.Y06).
+
 Version 2026122400 (US-E01-002). `requires` und `supported` unverändert, keine Datenbankänderung, keine neuen Einstellungen. 0.5.0 (Hintergrundbild der Login-Seite) liegt in einem eigenen Zweig.
 
 ### Geändert
